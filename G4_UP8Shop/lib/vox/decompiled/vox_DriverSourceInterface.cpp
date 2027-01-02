@@ -2,13 +2,15 @@
 #include "VoxLegacyDecls.h"
 #include "vox_DriverSourceInterface.h"
 
+#include <cstdint>
+
 // ----------------------------------------------------------------------------
 // Function: vox::DriverSourceInterface::Destroy  (binary VA: 0x1008440)
 // Original: vox::DriverSourceInterface::~DriverSourceInterface
 // ----------------------------------------------------------------------------
 void vox::DriverSourceInterface::Destroy(vox::DriverSourceInterface::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D528);
+    *reinterpret_cast<uint32_t *>(self) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208D528));
 }
 
 // ----------------------------------------------------------------------------
@@ -17,7 +19,6 @@ void vox::DriverSourceInterface::Destroy(vox::DriverSourceInterface::Self *self)
 // ----------------------------------------------------------------------------
 void vox::DriverSourceInterface::SetDSPParameter()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
@@ -26,7 +27,6 @@ void vox::DriverSourceInterface::SetDSPParameter()
 // ----------------------------------------------------------------------------
 void vox::DriverSourceInterface::Update()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
@@ -35,7 +35,7 @@ void vox::DriverSourceInterface::Update()
 // ----------------------------------------------------------------------------
 int vox::DriverSourceInterface::AllowBufferReference()
 {
-  return 0;
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -44,7 +44,6 @@ int vox::DriverSourceInterface::AllowBufferReference()
 // ----------------------------------------------------------------------------
 void vox::DriverSourceInterface::FreeDisposableData()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
@@ -53,7 +52,7 @@ void vox::DriverSourceInterface::FreeDisposableData()
 // ----------------------------------------------------------------------------
 int vox::DriverSourceInterface::Serialize()
 {
-  return -1;
+    return -1;
 }
 
 // ----------------------------------------------------------------------------
@@ -62,8 +61,6 @@ int vox::DriverSourceInterface::Serialize()
 // ----------------------------------------------------------------------------
 void vox::DriverSourceInterface::Destroy_ea1008620(vox::DriverSourceInterface::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D528);
-  opDelete(self);
+    *reinterpret_cast<uint32_t *>(self) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208D528));
+    opDelete(self);
 }
-
-

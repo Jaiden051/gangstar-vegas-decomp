@@ -557,8 +557,7 @@ extern char g4rx_f8fc00[] __asm__("g4r_f8fc00");
 extern char g4rx_f8fde0[] __asm__("g4r_f8fde0");
 #define G4C_f8fde0 ((int32_t (*)(uint32_t *, int32_t, int32_t))((void *)g4rx_f8fde0))
 #define G4C_f97550 ((__typeof__(void (*)(int32_t)) * (*)(__typeof__(void (*)(int32_t)) *))((void *)g4sym_f97550))
-extern char g4rx_ff8820[] __asm__("g4r_ff8820");
-#define G4C_ff8820 ((int32_t (*)(int32_t, int32_t, uint32_t *))((void *)g4rx_ff8820))
+extern char g4rx_ff8820[] __asm__("VoxNativeSubDecoderIMAADPCM_DecodeBlock");
 /* === P3B1_RODATA_EXTERNS_BEGIN === */
 extern const uint8_t dword_1C7B5E0[];
 extern const uint8_t g4_ro_1c7c4b0[];
@@ -1150,7 +1149,6 @@ uint32_t * g4r_15914b0(uint32_t * g4p_this, int32_t * g4p_a2, int32_t g4p_a3);
 int32_t g4r_18f2f00(int32_t g4p_a1, uint32_t * g4p_a2, int32_t g4p_a3);
 int32_t * g4r_1762980(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
 int32_t * g4r_1772640(uint32_t * g4p_a1, int32_t g4p_a2, float * g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
-void g4r_ff90e0(int32_t g4p_a1, uint32_t * g4p_a2);
 __typeof__(int32_t (*)(int32_t, int32_t, int32_t)) * g4r_1264b50(__typeof__(int32_t (*)(int32_t, int32_t, int32_t)) * * g4p_a1, __typeof__(int32_t (*)(int32_t, int32_t, int32_t)) * g4p_a2);
 int32_t g4r_1896f60(int32_t * g4p_a1, int32_t * g4p_a2, uint32_t g4p_a3, uint32_t g4p_a4, int32_t g4p_a5);
 int32_t * g4r_1898b80(int32_t * g4p_a1, int32_t * g4p_a2, uint32_t * g4p_arg0);
@@ -8020,51 +8018,6 @@ int32_t * g4r_1772640(uint32_t * g4p_a1, int32_t g4p_a2, float * g4p_a3, int32_t
 #undef a3
 #undef a4
 #undef a5
-
-// x86 VA 0xff90e0  _ZN3vox27VoxNativeSubDecoderIMAADPCM34SetDecodingBufferToSegmentPositionEPNS_12SegmentStateE  (sp fixes: 0xff916a)
-void g4r_ff90e0(int32_t g4p_a1, uint32_t * g4p_a2)
-{
-  unsigned char _g4sf[64] __attribute__((aligned(16)));
-  __builtin_memset(_g4sf, 0, sizeof(_g4sf));
-  G4R_ENTER(0xff90e0u);
-#define a1 (*(int32_t *)(_g4sf + 48))
-#define a2 (*(uint32_t * *)(_g4sf + 52))
-  uint32_t v3;
-  int32_t v4;
-  uint32_t v5;
-  int32_t v6;
-#define v7 (*(uint32_t *)(_g4sf + 4))
-#define CurThreadIdEv (*(uint32_t *)(_g4sf + 8))
-  a1 = g4p_a1;
-  a2 = g4p_a2;
-  CurThreadIdEv = G4C_1016d70();
-  G4C_ba06a0((__int32)G4D_1bd351c, CurThreadIdEv);
-  v3 = a2[3];
-  v4 = a2[15];
-  v5 = *(_DWORD *)(a1 + 368) * (v3 / *(_DWORD *)(a1 + 368));
-  a2[3] = v5;
-  a2[2] = *(__int16 *)(a1 + 16) * (v5 / *(_DWORD *)(a1 + 368));
-  v7 = v3;
-  v6 = G4C_ff8820(
-         a1,
-         *(_DWORD *)(*(_DWORD *)(a1 + 372) + 4 * v4),
-         a2);
-  *(_DWORD *)(a1 + 4 * v4 + 376) = v6;
-  if ( v6 <= 0 )
-  {
-    *(_BYTE *)(a1 + 365) = 1;
-  }
-  else
-  {
-    *(_DWORD *)(a1 + 4 * v4 + 388) = v7 - a2[3];
-    a2[3] = v7;
-  }
-  G4C_ba06b0((__int32)G4D_1bd351c, CurThreadIdEv);
-}
-#undef a1
-#undef a2
-#undef v7
-#undef CurThreadIdEv
 
 // x86 VA 0x1264b50  _ZN5boost9function1IvRKNS_6system10error_codeEE9assign_toINS_3_bi6bind_tIvNS_4_mfi3mf2IvN6chatv212Connectivity9TCPClientES4_NS_4asio2ip23basic_resolver_iteratorINSF_3tcpEEEEENS7_5list3INS7_5valueIPSD_EENS_3argILi1EEENSL_ISI_EEEEEEEEvT_  (sp fixes: )
 __typeof__(int32_t (*)(int32_t, int32_t, int32_t)) * g4r_1264b50(__typeof__(int32_t (*)(int32_t, int32_t, int32_t)) * * g4p_a1, __typeof__(int32_t (*)(int32_t, int32_t, int32_t)) * g4p_a2)

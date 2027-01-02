@@ -1,161 +1,173 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_VoxFilter.h"
 
-// ============================================================================
-// G4_UP8Shop/lib/vox/decompiled/vox_VoxFilter.cpp
-// Library: vox | Module: vox_VoxFilter
-// Binary Address Span: 0x1005f90 .. 0x10068d0 (4 functions)
-// Decompiled via IDA Pro 9.5 MCP (Hex-Rays)
-// ============================================================================
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
 
-// ============================================================================
-// Address:   0x1005f90 (size: 32 bytes)
-// Symbol:    _ZN3vox9VoxFilterC1Ev
-// Demangled: vox::VoxFilter::VoxFilter(void)
-// ============================================================================
-// Alternative name is '_ZN3vox9VoxFilterC2Ev'
+namespace {
+
+// Verified layout of vox::VoxFilter (biquad filter coefficients and delay state).
+struct VoxFilterLayout {
+    float    b0;        // +0x00 (normalized b0 / a0)
+    float    b1;        // +0x04 (normalized b1 / a0)
+    float    b2;        // +0x08 (normalized b2 / a0)
+    float    negA1;     // +0x0c (normalized -a1 / a0)
+    float    negA2;     // +0x10 (normalized -a2 / a0)
+    float    state[4];  // +0x14..+0x23
+    uint32_t mode;      // +0x24
+};
+static_assert(offsetof(VoxFilterLayout, b0) == 0x00, "VoxFilterLayout::b0 offset");
+static_assert(offsetof(VoxFilterLayout, b1) == 0x04, "VoxFilterLayout::b1 offset");
+static_assert(offsetof(VoxFilterLayout, b2) == 0x08, "VoxFilterLayout::b2 offset");
+static_assert(offsetof(VoxFilterLayout, negA1) == 0x0c, "VoxFilterLayout::negA1 offset");
+static_assert(offsetof(VoxFilterLayout, negA2) == 0x10, "VoxFilterLayout::negA2 offset");
+static_assert(offsetof(VoxFilterLayout, mode) == 0x24, "VoxFilterLayout::mode offset");
+
+constexpr float  kTwoPiF         = 6.2831855f;
+constexpr double kHalfLn2        = 0.34657359027997264;
+constexpr double kInvSqrt2       = 0.7071067811865476;
+
+// High-shelf gain constants for -8 dB attenuation: A = 10^(-8 / 40).
+constexpr double kShelfGainA          = 0.3981071710586548;
+constexpr double kShelfAPlusOne       = 1.3981071710586548;
+constexpr double kShelfAMinusOne      = -0.6018928289413452;
+constexpr double kShelfOneMinusA      = 0.6018928289413452;
+constexpr double kShelfTwoSqrtA       = 1.2619146897610072;
+constexpr double kShelfNegTwoA        = -0.7962143421173096;
+
+inline void SetBypassCoefficients(VoxFilterLayout *filter)
+{
+    filter->b0    = 1.0f;
+    filter->b1    = 0.0f;
+    filter->b2    = 0.0f;
+    filter->negA1 = 0.0f;
+    filter->negA2 = 0.0f;
+}
+
+} // namespace
+
+// ----------------------------------------------------------------------------
+// Function: vox::VoxFilter::VoxFilter  (binary VA: 0x1005f90)
+// Original: vox::VoxFilter::VoxFilter
+// ----------------------------------------------------------------------------
 struct vox::VoxFilter::Self *vox::VoxFilter::VoxFilter(vox::VoxFilter::Self *self)
 {
-  *(uint32_t *)self = 1065353216;
-  *((uint32_t *)self + 1) = 0;
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 4) = 0;
-  *((uint32_t *)self + 9) = 0;
-  return self;
+    auto *filter = reinterpret_cast<VoxFilterLayout *>(self);
+    SetBypassCoefficients(filter);
+    filter->mode = 0;
+    return self;
 }
+
 // ----------------------------------------------------------------------------
 // Function: vox::VoxFilter::setDistanceShelf  (binary VA: 0x1006530)
 // Original: vox::VoxFilter::setDistanceShelf
 // ----------------------------------------------------------------------------
-void vox::VoxFilter::setDistanceShelf(vox::VoxFilter::Self *self, float a2, float a3)
+void vox::VoxFilter::setDistanceShelf(vox::VoxFilter::Self *self, float distanceGain, float sampleRate)
 {
-  float v3; // xmm1_4
-  float v4; // xmm0_4
-  float v5; // xmm0_4
-  double v6; // xmm0_8
-  float v7; // xmm6_4
-  float v8; // xmm2_4
-  float v9; // xmm7_4
-  float v10; // xmm4_4
-  float v11; // xmm7_4
-  float v12; // xmm3_4
-  float v13; // xmm1_4
-  double v14;
-  double v15;
-  double v16;
+    auto *filter = reinterpret_cast<VoxFilterLayout *>(self);
 
-  if ( a2 < 0.1f )
-  {
-    v4 = 6000.0;
-  }
-  else
-  {
-    v3 = (float)(2.0 - (float)((float)(a2 + -0.1f) * 1.1111112f)) * (float)((float)(a2 + -0.1f) * 1.1111112f);
-    v4 = (float)((float)(1.0 - v3) * 6000.0) + (float)(v3 * 25000.0);
-  }
-  if ( v4 >= (float)(0.49f * a3) )
-  {
-    *(uint32_t *)self = 1065353216;
-    *((uint32_t *)self + 1) = 0;
-    *((uint32_t *)self + 2) = 0;
-    *((uint32_t *)self + 3) = 0;
-    *((uint32_t *)self + 4) = 0;
-  }
-  else
-  {
-    v15 = (float)((float)(v4 * 6.2831855f) / a3);
-    v16 = sin(v15);
-    v14 = cos(v15);
-    v5 = v16 * 0.7071067811865476;
-    v6 = v5 * 1.2619146897610072;
-    v7 = v14 * 0.6018928289413452 + 1.3981071710586548 + v6;
-    v8 = v14 * 0.6018928289413452 + 1.3981071710586548 - v6;
-    v9 = (v14 * -0.6018928289413452 + 1.3981071710586548 + v6) * 0.3981071710586548;
-    v10 = (v14 * -0.6018928289413452 + 1.3981071710586548 - v6) * 0.3981071710586548;
-    *(float *)self = v9 * (float)(1.0 / v7);
-    *((float *)self + 2) = v10 * (float)(1.0 / v7);
-    v11 = (v14 * 1.3981071710586548 + -0.6018928289413452) * -0.7962143421173096;
-    v12 = -0.6018928289413452 - v14 * 1.3981071710586548 + (-0.6018928289413452 - v14 * 1.3981071710586548);
-    v13 = -(float)(1.0 / v7);
-    *((float *)self + 1) = v11 * (float)(1.0 / v7);
-    *((float *)self + 3) = v12 * v13;
-    *((float *)self + 4) = v8 * v13;
-  }
+    float cutoffHz;
+    if (distanceGain < 0.1f)
+    {
+        cutoffHz = 6000.0f;
+    }
+    else
+    {
+        const float norm = (distanceGain - 0.1f) * 1.1111112f;
+        const float ease = (2.0f - norm) * norm;
+        cutoffHz = (1.0f - ease) * 6000.0f + ease * 25000.0f;
+    }
+
+    if (cutoffHz >= 0.49f * sampleRate)
+    {
+        SetBypassCoefficients(filter);
+        return;
+    }
+
+    const double omega    = static_cast<float>((cutoffHz * kTwoPiF) / sampleRate);
+    const double sinOmega = std::sin(omega);
+    const double cosOmega = std::cos(omega);
+
+    const float  alpha       = static_cast<float>(sinOmega * kInvSqrt2);
+    const double twoSqrtAAlp = static_cast<double>(alpha) * kShelfTwoSqrtA;
+
+    const float a0     = static_cast<float>(cosOmega * kShelfOneMinusA + kShelfAPlusOne + twoSqrtAAlp);
+    const float a2     = static_cast<float>(cosOmega * kShelfOneMinusA + kShelfAPlusOne - twoSqrtAAlp);
+    const float b0     = static_cast<float>((cosOmega * kShelfAMinusOne + kShelfAPlusOne + twoSqrtAAlp) * kShelfGainA);
+    const float b2     = static_cast<float>((cosOmega * kShelfAMinusOne + kShelfAPlusOne - twoSqrtAAlp) * kShelfGainA);
+    const float b1     = static_cast<float>((cosOmega * kShelfAPlusOne + kShelfAMinusOne) * kShelfNegTwoA);
+    const float a1     = static_cast<float>((kShelfAMinusOne - cosOmega * kShelfAPlusOne) * 2.0);
+    const float invA0  = 1.0f / a0;
+    const float negInv = -invA0;
+
+    filter->b0    = b0 * invA0;
+    filter->b2    = b2 * invA0;
+    filter->b1    = b1 * invA0;
+    filter->negA1 = a1 * negInv;
+    filter->negA2 = a2 * negInv;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxFilter::setDistanceBandpass  (binary VA: 0x1006730)
 // Original: vox::VoxFilter::setDistanceBandpass
 // ----------------------------------------------------------------------------
-void vox::VoxFilter::setDistanceBandpass(vox::VoxFilter::Self *self, float a2, float a3, float a4)
+void vox::VoxFilter::setDistanceBandpass(
+    vox::VoxFilter::Self *self, float bandwidthOctaves, float centerFreqHz, float sampleRate)
 {
-  long double v4; // fst7
-  float v5; // xmm0_4
-  float v6; // xmm1_4
-  float v7; // xmm3_4
-  double v8;
-  double v9;
+    auto *filter = reinterpret_cast<VoxFilterLayout *>(self);
 
-  if ( a3 >= (float)(0.48f * a4) )
-  {
-    *(uint32_t *)self = 1065353216;
-    *((uint32_t *)self + 1) = 0;
-    *((uint32_t *)self + 2) = 0;
-    *((uint32_t *)self + 3) = 0;
-    *((uint32_t *)self + 4) = 0;
-  }
-  else
-  {
-    v8 = (float)((float)(fmaxf(a3, 0.1f) * 6.2831855f) / a4);
-    v9 = sin(v8);
-    v4 = sinh(fmaxf(fminf(a2, 30.0), 0.01f) * 0.34657359027997264 * v8 / v9);
-    *((uint32_t *)self + 1) = 0;
-    v5 = (double)v4 * v9;
-    v6 = cos(v8) * -2.0;
-    *(float *)self = (float)(1.0 / (float)(v5 + 1.0)) * v5;
-    v7 = -(float)(1.0 / (float)(v5 + 1.0));
-    *((float *)self + 2) = (float)-v5 * (float)(1.0 / (float)(v5 + 1.0));
-    *((float *)self + 3) = v6 * v7;
-    *((float *)self + 4) = (float)(1.0 - v5) * v7;
-  }
+    if (centerFreqHz >= 0.48f * sampleRate)
+    {
+        SetBypassCoefficients(filter);
+        return;
+    }
+
+    const double omega    = static_cast<float>((fmaxf(centerFreqHz, 0.1f) * kTwoPiF) / sampleRate);
+    const double sinOmega = std::sin(omega);
+    const double clampedBw = static_cast<double>(fmaxf(fminf(bandwidthOctaves, 30.0f), 0.01f));
+    const double sinhTerm = std::sinh(clampedBw * kHalfLn2 * omega / sinOmega);
+
+    filter->b1 = 0.0f;
+
+    const float alpha     = static_cast<float>(sinhTerm * sinOmega);
+    const float negTwoCos = static_cast<float>(std::cos(omega) * -2.0);
+    const float invA0     = 1.0f / (alpha + 1.0f);
+    const float negInvA0  = -invA0;
+
+    filter->b0    = invA0 * alpha;
+    filter->b2    = (-alpha) * invA0;
+    filter->negA1 = negTwoCos * negInvA0;
+    filter->negA2 = (1.0f - alpha) * negInvA0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxFilter::setNotch  (binary VA: 0x10068d0)
 // Original: vox::VoxFilter::setNotch
 // ----------------------------------------------------------------------------
-void vox::VoxFilter::setNotch(vox::VoxFilter::Self *self, float a2, float a3, float a4, float a5)
+void vox::VoxFilter::setNotch(
+    vox::VoxFilter::Self *self, float centerFreqHz, float gainDb, float bandwidthOctaves, float sampleRate)
 {
-  float v5; // xmm1_4
-  float v6; // xmm5_4
-  float v7; // xmm3_4
-  float v8; // xmm2_4
-  double v9;
-  double x;
+    auto *filter = reinterpret_cast<VoxFilterLayout *>(self);
 
-  if ( a3 > 0.0 || a2 >= (float)(0.48f * a5) )
-  {
-    *(uint32_t *)self = 1065353216;
-    *((uint32_t *)self + 1) = 0;
-    *((uint32_t *)self + 2) = 0;
-    *((uint32_t *)self + 3) = 0;
-    *((uint32_t *)self + 4) = 0;
-  }
-  else
-  {
-    v5 = pow(10.0, (float)(fmaxf(a3, -160.0) * 0.025f));
-    x = (float)((float)(fmaxf(a2, 0.1f) * 6.2831855f) / a5);
-    v9 = sin(x);
-    v6 = sinh(fmaxf(fminf(a4, 30.0), 0.0001f) * x * 0.34657359027997264 / v9) * v9;
-    v7 = cos(x) * -2.0;
-    v8 = 1.0 / (float)((float)(v6 / v5) + 1.0);
-    *(float *)self = (float)((float)(v5 * v6) + 1.0) * v8;
-    *((float *)self + 1) = v8 * v7;
-    *((float *)self + 2) = (float)(1.0 - (float)(v5 * v6)) * v8;
-    *((float *)self + 3) = v7 * (float)-v8;
-    *((float *)self + 4) = (float)(1.0 - (float)(v6 / v5)) * (float)-v8;
-  }
+    if (gainDb > 0.0f || centerFreqHz >= 0.48f * sampleRate)
+    {
+        SetBypassCoefficients(filter);
+        return;
+    }
+
+    const float  ampA      = static_cast<float>(std::pow(10.0, static_cast<double>(fmaxf(gainDb, -160.0f) * 0.025f)));
+    const double omega     = static_cast<float>((fmaxf(centerFreqHz, 0.1f) * kTwoPiF) / sampleRate);
+    const double sinOmega  = std::sin(omega);
+    const double clampedBw = static_cast<double>(fmaxf(fminf(bandwidthOctaves, 30.0f), 0.0001f));
+    const float  alpha     = static_cast<float>(std::sinh(clampedBw * omega * kHalfLn2 / sinOmega) * sinOmega);
+    const float  negTwoCos = static_cast<float>(std::cos(omega) * -2.0);
+    const float  invA0     = 1.0f / ((alpha / ampA) + 1.0f);
+    const float  negInvA0  = -invA0;
+
+    filter->b0    = ((ampA * alpha) + 1.0f) * invA0;
+    filter->b1    = invA0 * negTwoCos;
+    filter->b2    = (1.0f - (ampA * alpha)) * invA0;
+    filter->negA1 = negTwoCos * negInvA0;
+    filter->negA2 = (1.0f - (alpha / ampA)) * negInvA0;
 }
-
-

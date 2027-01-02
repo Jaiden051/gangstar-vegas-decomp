@@ -1144,8 +1144,6 @@ void g4r_f5c920(uint32_t * g4p_this, int32_t * * g4p_a2);
 char * g4r_f66ac0(uint32_t * g4p_a1, int32_t * * g4p_a2);
 uint32_t * g4r_f6a910(uint32_t * g4p_a1, uint32_t * g4p_a2);
 void g4r_f773b0(uint32_t * g4p_this);
-uint32_t * g4r_fdab00(uint32_t * g4p_this);
-uint32_t * g4r_fdab30(uint32_t * g4p_this);
 __typeof__(int32_t (*)(int32_t *)) * g4r_1242fc0(uint32_t * * g4p_this, uint32_t * g4p_a2, char * g4p_s);
 void g4r_1244670(uint32_t * g4p_this, uint32_t * g4p_a2);
 int32_t g4r_1244b50(int32_t g4p_a1, int32_t * g4p_a2, int32_t g4p_a3);
@@ -11573,64 +11571,6 @@ void g4r_f773b0(uint32_t * g4p_this)
 #undef v84
 #undef m
 #undef n
-
-// x86 VA 0xfdab00  _ZN3vox22Vox3DEmitterParametersC1Ev  (sp fixes: )
-uint32_t * g4r_fdab00(uint32_t * g4p_this)
-{
-  unsigned char _g4sf[16] __attribute__((aligned(16)));
-  __builtin_memset(_g4sf, 0, sizeof(_g4sf));
-  G4R_ENTER(0xfdab00u);
-#define this (*(uint32_t * *)(_g4sf + 4))
-  this = g4p_this;
-  *(this + 2) = 1065353216;
-  *(this + 3) = 1065353216;
-  *this = 0;
-  *(this + 1) = 2139095039;
-  *(this + 4) = 1135869952;
-  *(this + 5) = 1135869952;
-  *(this + 6) = 0;
-  return this;
-}
-#undef this
-
-// x86 VA 0xfdab30  _ZN3vox22Vox3DGeneralParametersC2Ev  (sp fixes: )
-uint32_t * g4r_fdab30(uint32_t * g4p_this)
-{
-  unsigned char _g4sf[16] __attribute__((aligned(16)));
-  __builtin_memset(_g4sf, 0, sizeof(_g4sf));
-  G4R_ENTER(0xfdab30u);
-#define this (*(uint32_t * *)(_g4sf + 8))
-  this = g4p_this;
-  *this = 1065353216;
-  *(this + 1) = 1135322726;
-  *(this + 2) = 1;
-  *(this + 3) = 0;
-  *(this + 9) = 1064682127;
-  *(this + 10) = 1052099215;
-  *(this + 11) = 1057887355;
-  *(this + 12) = 1109393408;
-  *(this + 13) = 0xBF000000;
-  *(this + 14) = 0xBDCCCCCD;
-  *(this + 15) = 0;
-  *(this + 16) = 1028443341;
-  *(this + 17) = 1084227584;
-  *(this + 18) = 1065353216;
-  *(this + 19) = 0;
-  *(this + 20) = 1077936128;
-  *(this + 21) = 1094713344;
-  *(this + 22) = 1065353216;
-  *(this + 23) = 0;
-  *(this + 24) = 1045220557;
-  *(this + 25) = 1153138688;
-  *(this + 26) = 1065353216;
-  *(this + 4) = 0;
-  *(this + 5) = 0;
-  *(this + 6) = 0;
-  *(this + 7) = 0;
-  *(this + 8) = 0;
-  return this;
-}
-#undef this
 
 // x86 VA 0x1242fc0  _ZN5boost21thread_resource_errorC2EiPKc  (sp fixes: )
 __typeof__(int32_t (*)(int32_t *)) * g4r_1242fc0(uint32_t * * g4p_this, uint32_t * g4p_a2, char * g4p_s)

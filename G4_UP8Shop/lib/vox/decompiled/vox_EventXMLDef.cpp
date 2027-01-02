@@ -1,204 +1,204 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_EventXMLDef.h"
 
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+
+namespace {
+
+struct ListNodeHeader {
+    ListNodeHeader *next;
+    ListNodeHeader *prev;
+};
+
+struct Uint32ListNode {
+    ListNodeHeader link;
+    uint32_t value;
+};
+
+struct Uint32Vector {
+    uint32_t *begin;
+    uint32_t *end;
+    uint32_t *capacityEnd;
+};
+
+struct EventXMLDefLayout {
+    uint32_t       eventId;         // +0x00
+    ListNodeHeader idListSentinel;  // +0x04..+0x0B (std::list<uint32_t>)
+    Uint32Vector   soundIds;        // +0x0C..+0x17 (std::vector<uint32_t>)
+    uint16_t       field18;         // +0x18
+    uint16_t       field1A;         // +0x1A
+    uint16_t       field1C;         // +0x1C
+    uint16_t       field1E;         // +0x1E
+    uint32_t       field20;         // +0x20
+    uint32_t       field24;         // +0x24
+    uint32_t       field28;         // +0x28 (split 64-bit copy for ARM32 4-byte alignment safety)
+    uint32_t       field2C;         // +0x2C
+    uint32_t       field30;         // +0x30
+    uint32_t       field34;         // +0x34
+};
+
+static_assert(sizeof(Uint32ListNode) == 12, "Uint32ListNode size mismatch");
+static_assert(offsetof(EventXMLDefLayout, idListSentinel) == 0x04, "idListSentinel offset mismatch");
+static_assert(offsetof(EventXMLDefLayout, soundIds) == 0x0C, "soundIds offset mismatch");
+static_assert(offsetof(EventXMLDefLayout, field18) == 0x18, "field18 offset mismatch");
+static_assert(offsetof(EventXMLDefLayout, field20) == 0x20, "field20 offset mismatch");
+static_assert(offsetof(EventXMLDefLayout, field28) == 0x28, "field28 offset mismatch");
+static_assert(offsetof(EventXMLDefLayout, field30) == 0x30, "field30 offset mismatch");
+static_assert(sizeof(EventXMLDefLayout) == 0x38, "EventXMLDefLayout size mismatch");
+
+void *VoxInternalNew(size_t byteCount)
+{
+    return reinterpret_cast<void *>(VoxAllocInternal(
+        byteCount,
+        0,
+        static_cast<int>(reinterpret_cast<uintptr_t>("../../../../../lib/vox/include/vox_memory.h")),
+        static_cast<int>(reinterpret_cast<uintptr_t>("internal_new")),
+        181));
+}
+
+void ListNodeHook(ListNodeHeader *node, ListNodeHeader *position)
+{
+    sub_1901920(static_cast<int>(reinterpret_cast<uintptr_t>(node)), position);
+}
+
+void ListNodeUnhook(ListNodeHeader *node)
+{
+    sub_1901940(node);
+}
+
+void ListNodeTransfer(ListNodeHeader *position, ListNodeHeader *first, ListNodeHeader *last)
+{
+    sub_19018A0(
+        position,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(first)),
+        last);
+}
+
+void AssignUint32List(ListNodeHeader *dstSentinel, const ListNodeHeader *srcSentinel)
+{
+    ListNodeHeader *dstNode = dstSentinel->next;
+    const ListNodeHeader *srcNode = srcSentinel->next;
+
+    while (dstNode != dstSentinel && srcNode != srcSentinel)
+    {
+        reinterpret_cast<Uint32ListNode *>(dstNode)->value =
+            reinterpret_cast<const Uint32ListNode *>(srcNode)->value;
+        dstNode = dstNode->next;
+        srcNode = srcNode->next;
+    }
+
+    if (srcNode != srcSentinel)
+    {
+        ListNodeHeader tempList{&tempList, &tempList};
+        while (srcNode != srcSentinel)
+        {
+            auto *newNode = reinterpret_cast<Uint32ListNode *>(VoxInternalNew(sizeof(Uint32ListNode)));
+            if (newNode != nullptr)
+                newNode->value = reinterpret_cast<const Uint32ListNode *>(srcNode)->value;
+            ListNodeHook(&newNode->link, &tempList);
+            srcNode = srcNode->next;
+        }
+
+        if (tempList.next != &tempList)
+        {
+            ListNodeTransfer(dstSentinel, tempList.next, &tempList);
+            ListNodeHeader *node = tempList.next;
+            while (node != &tempList)
+            {
+                ListNodeHeader *nextNode = node->next;
+                VoxFreeInternal(node);
+                node = nextNode;
+            }
+        }
+        return;
+    }
+
+    while (dstNode != dstSentinel)
+    {
+        ListNodeHeader *nextNode = dstNode->next;
+        ListNodeUnhook(dstNode);
+        VoxFreeInternal(dstNode);
+        dstNode = nextNode;
+    }
+}
+
+void AssignUint32Vector(Uint32Vector *dst, const Uint32Vector *src)
+{
+    const size_t srcCount = static_cast<size_t>(src->end - src->begin);
+    const size_t dstCapacity = static_cast<size_t>(dst->capacityEnd - dst->begin);
+
+    if (srcCount > dstCapacity)
+    {
+        uint32_t *newStorage = nullptr;
+        if (srcCount != 0)
+            newStorage = reinterpret_cast<uint32_t *>(VoxInternalNew(srcCount * sizeof(uint32_t)));
+
+        uint32_t *out = newStorage;
+        for (const uint32_t *it = src->begin; it != src->end; ++it, ++out)
+        {
+            if (out != nullptr)
+                *out = *it;
+        }
+
+        if (dst->begin != nullptr)
+            VoxFreeInternal(dst->begin);
+
+        dst->begin = newStorage;
+        dst->end = newStorage + srcCount;
+        dst->capacityEnd = newStorage + srcCount;
+        return;
+    }
+
+    const size_t dstCount = static_cast<size_t>(dst->end - dst->begin);
+    if (srcCount > dstCount)
+    {
+        if (dstCount != 0)
+            std::memmove(dst->begin, src->begin, dstCount * sizeof(uint32_t));
+
+        uint32_t *out = dst->begin + dstCount;
+        for (const uint32_t *it = src->begin + dstCount; it != src->end; ++it, ++out)
+        {
+            if (out != nullptr)
+                *out = *it;
+        }
+    }
+    else if (srcCount != 0)
+    {
+        std::memmove(dst->begin, src->begin, srcCount * sizeof(uint32_t));
+    }
+
+    dst->end = dst->begin + srcCount;
+}
+
+} // namespace
+
 // ----------------------------------------------------------------------------
 // Function: vox::EventXMLDef::opAssign  (binary VA: 0x1020dd0)
 // Original: vox::EventXMLDef::operator=
 // ----------------------------------------------------------------------------
-vox::EventXMLDef::Self * vox::EventXMLDef::opAssign(vox::EventXMLDef::Self *self, const vox::EventXMLDef::Self *a2)
+vox::EventXMLDef::Self *vox::EventXMLDef::opAssign(vox::EventXMLDef::Self *self, const vox::EventXMLDef::Self *other)
 {
-  const vox::EventXMLDef::Self *v2;
-  vox::EventXMLDef::Self *v3;
-  char *v4;
-  char *v5;
-  char *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  char *v9;
-  unsigned int v10;
-  int v11;
-  vox::EventXMLDef::Self *v12;
-  uint32_t *v14;
-  int v15;
-  uint32_t *v16;
-  void *v17;
-  int v18;
-  uint32_t *v19;
-  uint32_t *v20;
-  int v21;
-  char *v22;
-  uint8_t *v23;
-  int v24;
-  char *v25;
-  unsigned int v26;
-  uint32_t v27[2];
+    auto *dst = reinterpret_cast<EventXMLDefLayout *>(self);
+    const auto *src = reinterpret_cast<const EventXMLDefLayout *>(other);
 
-  v2 = a2;
-  v3 = self;
-  *(uint32_t *)self = *(uint32_t *)a2;
-  if ( a2 == self )
-    goto LABEL_15;
-  v4 = *((char **)self + 1);
-  v5 = *((char **)a2 + 1);
-  v22 = (char *)self + 4;
-  v25 = (char *)a2 + 4;
-  if ( v4 != (char *)self + 4 )
-  {
-    if ( v5 == (char *)a2 + 4 )
-      goto LABEL_6;
-    while ( 1 )
+    dst->eventId = src->eventId;
+    if (other != self)
     {
-      *((uint32_t *)v4 + 2) = *((uint32_t *)v5 + 2);
-      v4 = *(char **)v4;
-      v5 = *(char **)v5;
-      if ( v22 == v4 )
-        break;
-      if ( v25 == v5 )
-        goto LABEL_6;
+        AssignUint32List(&dst->idListSentinel, &src->idListSentinel);
+        AssignUint32Vector(&dst->soundIds, &src->soundIds);
     }
-  }
-  if ( v25 != v5 )
-  {
-    v27[0] = (uint32_t)(uintptr_t)(v27);
-    v27[1] = (uint32_t)(uintptr_t)(v27);
-    do
-    {
-      v18 = VoxAllocInternal(0xCu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-      if ( v18 != -8 )
-        *(uint32_t *)(v18 + 8) = *((uint32_t *)v5 + 2);
-      sub_1901920(v18, v27);
-      v5 = *(char **)v5;
-    }
-    while ( v25 != v5 );
-    if ( (uint32_t *)v27[0] != v27 )
-    {
-      sub_19018A0(v22, v27[0], v27);
-      v19 = (uint32_t *)v27[0];
-      if ( (uint32_t *)v27[0] != v27 )
-      {
-        while ( 1 )
-        {
-          v20 = (uint32_t *)*v19;
-          VoxFreeInternal(v19);
-          if ( v20 == v27 )
-            break;
-          v19 = v20;
-        }
-      }
-    }
-    goto LABEL_10;
-  }
-LABEL_6:
-  if ( v22 != v4 )
-  {
-    while ( 1 )
-    {
-      v6 = *(char **)v4;
-      sub_1901940(v4);
-      VoxFreeInternal(v4);
-      if ( v22 == v6 )
-        break;
-      v4 = v6;
-    }
-  }
-LABEL_10:
-  v7 = *((uint32_t **)a2 + 3);
-  v8 = *((uint32_t **)a2 + 4);
-  v23 = *((uint8_t **)self + 3);
-  v26 = v8 - v7;
-  if ( v26 > ((int32_t)(*((uint32_t *)self + 5) - (int)(uintptr_t)(v23))) >> 2 )
-  {
-    v15 = 0;
-    v24 = 0;
-    if ( v26 != 0 )
-    {
-      v24 = 4 * v26;
-      v15 = VoxAllocInternal(4 * v26, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-    }
-    if ( v7 != v8 )
-    {
-      v16 = (uint32_t *)v15;
-      do
-      {
-        if ( v16 != nullptr )
-          *v16 = *v7;
-        ++v7;
-        ++v16;
-      }
-      while ( v8 != v7 );
-    }
-    v17 = *((void **)self + 3);
-    if ( v17 != nullptr )
-    {
-      v21 = v15;
-      VoxFreeInternal(v17);
-      v15 = v21;
-    }
-    v12 = self;
-    *((uint32_t *)self + 3) = v15;
-    v11 = v24 + v15;
-    *((uint32_t *)self + 5) = v11;
-  }
-  else
-  {
-    v9 = *((char **)self + 4);
-    v10 = (v9 - (char *)(v23)) >> 2;
-    if ( v26 > v10 )
-    {
-      v14 = &v7[v10];
-      if ( v10 != 0 )
-      {
-        memmove(v23, v7, 4 * v10);
-        v9 = *((char **)self + 4);
-        v8 = *((uint32_t **)a2 + 4);
-        v23 = *((uint8_t **)self + 3);
-        v14 = (uint32_t *)(*((uint32_t *)a2 + 3) + ((v9 - (char *)(v23)) & 0xFFFFFFFC));
-      }
-      if ( v8 == v14 )
-      {
-        v11 = (int)(uintptr_t)(&v23[4 * v26]);
-        v12 = self;
-      }
-      else
-      {
-        do
-        {
-          if ( v9 != nullptr )
-            *(uint32_t *)v9 = *v14;
-          ++v14;
-          v9 += 4;
-        }
-        while ( v14 != v8 );
-        v12 = self;
-        v11 = *((uint32_t *)self + 3) + 4 * v26;
-      }
-    }
-    else if ( v26 != 0 )
-    {
-      memmove(v23, v7, 4 * v26);
-      v12 = self;
-      v11 = *((uint32_t *)self + 3) + 4 * v26;
-    }
-    else
-    {
-      v11 = *((uint32_t *)self + 3);
-      v12 = self;
-    }
-  }
-  *((uint32_t *)v12 + 4) = v11;
-  v2 = a2;
-  v3 = v12;
-LABEL_15:
-  *((uint16_t *)v3 + 12) = *((uint16_t *)v2 + 12);
-  *((uint16_t *)v3 + 13) = *((uint16_t *)v2 + 13);
-  *((uint16_t *)v3 + 14) = *((uint16_t *)v2 + 14);
-  *((uint16_t *)v3 + 15) = *((uint16_t *)v2 + 15);
-  *((uint32_t *)v3 + 8) = *((uint32_t *)v2 + 8);
-  *((uint32_t *)v3 + 9) = *((uint32_t *)v2 + 9);
-  *((uint64_t *)v3 + 5) = *((uint64_t *)v2 + 5);
-  *((uint32_t *)v3 + 12) = *((uint32_t *)v2 + 12);
-  *((uint32_t *)v3 + 13) = *((uint32_t *)v2 + 13);
-  return v3;
+
+    dst->field18 = src->field18;
+    dst->field1A = src->field1A;
+    dst->field1C = src->field1C;
+    dst->field1E = src->field1E;
+    dst->field20 = src->field20;
+    dst->field24 = src->field24;
+    dst->field28 = src->field28;
+    dst->field2C = src->field2C;
+    dst->field30 = src->field30;
+    dst->field34 = src->field34;
+    return self;
 }
-
-

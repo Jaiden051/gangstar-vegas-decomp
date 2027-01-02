@@ -5587,17 +5587,13 @@ extern char g4rx_fa0050[] __asm__("g4r_fa0050");
 #define G4C_fafc40 ((int32_t (*)(int32_t))((void *)g4sym_fafc40))
 #define G4C_fb0c30 ((int32_t (*)(int32_t, int32_t, int32_t))((void *)g4sym_fb0c30))
 #define G4C_fb47b0 ((uint8_t * (*)(uint8_t *, int32_t))((void *)g4sym_fb47b0))
-extern char g4rx_fdab00[] __asm__("g4r_fdab00");
-#define G4C_fdab00 ((uint32_t (*)(uint32_t *))((void *)g4rx_fdab00))
+extern char g4rx_fdab00[] __asm__("_ZN3vox22Vox3DEmitterParameters9ConstructEPNS0_4SelfE");
 #define G4C_fe1fb0 ((int32_t (*)(uint32_t *))((void *)g4sym_fe1fb0))
 #define G4C_fe3380 ((uint32_t (*)(uint32_t))((void *)g4sym_fe3380))
-extern char g4rx_fe74b0[] __asm__("g4r_fe74b0");
-#define G4C_fe74b0 ((uint32_t (*)(int32_t *, void *))((void *)g4rx_fe74b0))
+extern char g4rx_fe74b0[] __asm__("VoxMSWavSubDecoderIMAADPCM_DecodeBlock");
 #define G4C_fe83b0 ((uint32_t (*)(uint32_t *, uint8_t *, int32_t, uint32_t *))((void *)g4sym_fe83b0))
-extern char g4rx_ff7850[] __asm__("g4r_ff7850");
-#define G4C_ff7850 ((uint32_t (*)(int32_t *))((void *)g4rx_ff7850))
-extern char g4rx_ff8820[] __asm__("g4r_ff8820");
-#define G4C_ff8820 ((int32_t (*)(uint32_t *, uint32_t, uint32_t *))((void *)g4rx_ff8820))
+extern char g4rx_ff7850[] __asm__("_ZN3vox19VoxNativeSubDecoder20UpdateSegmentsStatesEPNS0_4SelfE");
+extern char g4rx_ff8820[] __asm__("VoxNativeSubDecoderIMAADPCM_DecodeBlock");
 #define G4C_ffc380 ((uint32_t (*)(int32_t, uint8_t *, int32_t, int32_t))((void *)g4sym_ffc380))
 /* === P3B1_RODATA_EXTERNS_BEGIN === */
 extern const uint8_t _ZN3glf28gThisGlfThread_sDefaultValueE[];
@@ -15613,11 +15609,6 @@ void g4r_f7b640(uint32_t * g4p_this, uint16_t * g4p_a2);
 void g4r_f7b860(uint32_t * g4p_this, uint32_t * g4p_a2);
 int32_t g4r_f7ba70(int32_t g4p_varA8_1, int32_t g4p_varA4_1, int32_t g4p_varA0_1, uint32_t * g4p_a4, float * g4p_a5);
 void g4r_f80c70(int32_t g4p_a1, char * g4p_src, uint32_t g4p_a3, uint32_t * g4p_a4);
-void g4r_fdfd30(uint32_t * g4p_this);
-uint32_t g4r_fe7d10(uint32_t * g4p_this, char * g4p_a2, int32_t g4p_a3);
-int32_t g4r_fe7e90(uint32_t * g4p_this, uint32_t g4p_a2);
-int32_t g4r_ff9340(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_var40_1, uint32_t * g4p_a3);
-int32_t g4r_ff9640(uint32_t * g4p_this, char * g4p_a2, int32_t g4p_var40_1);
 int32_t g4r_cde090(uint32_t * g4p_this, uint32_t g4p_a2, uint32_t g4p_a3, uint32_t * g4p_a4, uint32_t * g4p_a5);
 uint32_t * g4r_ce4be0(int32_t g4p_a1, uint32_t * g4p_a2, uint32_t * g4p_a3, int32_t g4p_a4);
 float * g4r_ec3eb0(uint32_t * g4p_this, uint32_t * g4p_arg4_1);
@@ -16182,10 +16173,6 @@ int32_t g4r_ef5850(uint32_t * g4p_this, uint32_t * g4p_a2);
 double g4r_f05450(uint32_t * g4p_this, int32_t g4p_a2);
 void g4r_f17e60(uint32_t * g4p_this, uint32_t * g4p_a2);
 int32_t g4r_fe3c80(int32_t * g4p_a1, int64_t g4p_a2);
-int32_t g4r_fe74b0(uint32_t * g4p_this, char * g4p_a2);
-int32_t g4r_fe8460(uint32_t * g4p_this, uint16_t * g4p_a2);
-int32_t g4r_ff8820(int32_t g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
-int32_t g4r_ffc430(int32_t g4p_a1, uint16_t * g4p_a2, uint32_t * g4p_a3);
 void g4r_1264f00(uint32_t * g4p_this, uint32_t * g4p_a2);
 uint32_t * g4r_13f62a0(int32_t g4p_a1, uint32_t * g4p_a2);
 int32_t g4r_13f6ec0(uint32_t * g4p_a1, char * * g4p_a2);

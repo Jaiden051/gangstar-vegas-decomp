@@ -1,10 +1,166 @@
 #include "Core/Utils/DecompTypes.h"
 #include "VoxLegacyDecls.h"
 #include "vox_FileInterface.h"
-extern "C" void g4r_1008da0(void);
-extern "C" void g4r_1008e60(void);
-extern "C" void g4r_1008ef0(void);
-extern "C" void g4r_1008f90(void);
+
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+
+namespace {
+
+constexpr size_t kMaxCowStringLength = 0x3FFFFFFCu;
+
+using ReadCallback = int (*)(void *buffer, int elementSize, int elementCount, void *handle);
+using WriteCallback = int (*)(const void *buffer, int elementSize, int elementCount, void *handle);
+using SeekCallback = int (*)(void *handle, int offset, int origin);
+using TellCallback = int (*)(void *handle);
+
+struct CowStringRep {
+    uint32_t length;
+    uint32_t capacity;
+    int32_t  refCount;
+};
+
+struct FileData {
+    char    *filePath;   // +0x00 (GNU libstdc++ COW string using vox::SAllocator)
+    void    *handle;     // +0x04
+    uint32_t isLimited;  // +0x08
+};
+
+struct FileInterfaceLayout {
+    uint32_t  vtable;    // +0x00
+    FileData *fileData;  // +0x04
+};
+
+static_assert(sizeof(CowStringRep) == 12, "CowStringRep size mismatch");
+static_assert(sizeof(FileData) == 12, "FileData size mismatch");
+static_assert(offsetof(FileData, filePath) == 0x00, "FileData::filePath offset mismatch");
+static_assert(offsetof(FileData, handle) == 0x04, "FileData::handle offset mismatch");
+static_assert(offsetof(FileData, isLimited) == 0x08, "FileData::isLimited offset mismatch");
+static_assert(sizeof(FileInterfaceLayout) == 8, "FileInterfaceLayout size mismatch");
+static_assert(offsetof(FileInterfaceLayout, fileData) == 0x04, "fileData offset mismatch");
+
+void TraceScopeEnter()
+{
+    vox::VoxThread::GetCurThreadId();
+    sub_BA06A0();
+}
+
+void TraceScopeExit()
+{
+    sub_BA06B0();
+}
+
+void ThrowLengthError(const char *msg)
+{
+    sub_1900180(const_cast<char *>(msg));
+}
+
+CowStringRep *GetStringRep(char *dataPtr)
+{
+    return reinterpret_cast<CowStringRep *>(dataPtr - sizeof(CowStringRep));
+}
+
+void ReleaseVoxCowString(char *dataPtr)
+{
+    CowStringRep *rep = GetStringRep(dataPtr);
+    if (rep != reinterpret_cast<CowStringRep *>(g4_empty_rep_vox))
+    {
+        if (__sync_fetch_and_add(&rep->refCount, -1) <= 0)
+            VoxFreeInternal(rep);
+    }
+}
+
+void SetStringLengthSharable(char *dataPtr, size_t newLen)
+{
+    CowStringRep *rep = GetStringRep(dataPtr);
+    if (rep != reinterpret_cast<CowStringRep *>(g4_empty_rep_vox))
+    {
+        rep->refCount = 0;
+        rep->length = static_cast<uint32_t>(newLen);
+        dataPtr[newLen] = '\0';
+    }
+}
+
+char *AssignVoxCowString(char **stringSlot, const char *src)
+{
+    const size_t len = std::strlen(src);
+    if (len > kMaxCowStringLength)
+        ThrowLengthError("basic_string::assign");
+
+    char *data = *stringSlot;
+    CowStringRep *rep = GetStringRep(data);
+
+    // Self-overlap fast path when buffer is unshared.
+    if (src >= data && src <= data + rep->length && rep->refCount <= 0)
+    {
+        if (len <= static_cast<size_t>(src - data))
+        {
+            if (len == 1)
+                *data = *src;
+            else
+                std::memcpy(data, src, len);
+        }
+        else if (src != data)
+        {
+            if (len == 1)
+                *data = *src;
+            else
+                std::memmove(data, src, len);
+        }
+        data = *stringSlot;
+        SetStringLengthSharable(data, len);
+        return data;
+    }
+
+    const size_t oldCapacity = rep->capacity;
+    size_t targetCapacity = len;
+    bool needsRealloc = (rep->refCount > 0);
+    if (len > oldCapacity)
+    {
+        targetCapacity = (len >= 2 * oldCapacity) ? len : (2 * oldCapacity);
+        needsRealloc = true;
+    }
+
+    if (needsRealloc)
+    {
+        size_t allocSize = targetCapacity + sizeof(CowStringRep) + 1;
+        if (targetCapacity + 29 > 0x1000 && targetCapacity > oldCapacity)
+        {
+            size_t roundedCapacity = targetCapacity - ((targetCapacity + 29) & 0xFFFu) + 4096;
+            if (roundedCapacity > kMaxCowStringLength)
+                roundedCapacity = kMaxCowStringLength;
+            targetCapacity = roundedCapacity;
+            allocSize = targetCapacity + sizeof(CowStringRep) + 1;
+        }
+
+        auto *newRep = reinterpret_cast<CowStringRep *>(VoxAllocInternal(
+            allocSize,
+            0,
+            static_cast<int>(reinterpret_cast<uintptr_t>("../../../../../lib/vox/include/vox_memory.h")),
+            static_cast<int>(reinterpret_cast<uintptr_t>("internal_new")),
+            181));
+        newRep->refCount = 0;
+        newRep->capacity = static_cast<uint32_t>(targetCapacity);
+
+        ReleaseVoxCowString(*stringSlot);
+        data = reinterpret_cast<char *>(newRep + 1);
+        *stringSlot = data;
+    }
+
+    SetStringLengthSharable(data, len);
+    if (len != 0)
+    {
+        data = *stringSlot;
+        if (len == 1)
+            *data = *src;
+        else
+            return static_cast<char *>(std::memcpy(data, src, len));
+    }
+    return data;
+}
+
+} // namespace
 
 // ----------------------------------------------------------------------------
 // Function: vox::FileInterface::GetFilePath  (binary VA: 0x10086e0)
@@ -12,12 +168,9 @@ extern "C" void g4r_1008f90(void);
 // ----------------------------------------------------------------------------
 int vox::FileInterface::GetFilePath(vox::FileInterface::Self *self)
 {
-  int v1;
-
-  v1 = *((uint32_t *)self + 1);
-  if ( v1 != 0 )
-    return *(uint32_t *)v1;
-  else
+    FileData *data = reinterpret_cast<const FileInterfaceLayout *>(self)->fileData;
+    if (data != nullptr)
+        return static_cast<int>(reinterpret_cast<uintptr_t>(data->filePath));
     return 0;
 }
 
@@ -27,12 +180,9 @@ int vox::FileInterface::GetFilePath(vox::FileInterface::Self *self)
 // ----------------------------------------------------------------------------
 int vox::FileInterface::GetFilePtr(vox::FileInterface::Self *self)
 {
-  int v1;
-
-  v1 = *((uint32_t *)self + 1);
-  if ( v1 != 0 )
-    return *(uint32_t *)(v1 + 4);
-  else
+    FileData *data = reinterpret_cast<const FileInterfaceLayout *>(self)->fileData;
+    if (data != nullptr)
+        return static_cast<int>(reinterpret_cast<uintptr_t>(data->handle));
     return 0;
 }
 
@@ -42,23 +192,16 @@ int vox::FileInterface::GetFilePtr(vox::FileInterface::Self *self)
 // ----------------------------------------------------------------------------
 void vox::FileInterface::Destroy(vox::FileInterface::Self *self)
 {
-  uint32_t *v1;
-  void *v2;
+    auto *file = reinterpret_cast<FileInterfaceLayout *>(self);
+    file->vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208D6A8));
 
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D6A8);
-  v1 = *((uint32_t **)self + 1);
-  if ( v1 != nullptr )
-  {
-    v2 = (void *)(*v1 - 12);
-    if ( v2 != (void *)g4_empty_rep_vox )
+    FileData *data = file->fileData;
+    if (data != nullptr)
     {
-      if ( __sync_fetch_and_add((volatile int32_t *)(*v1 - 4), 0xFFFFFFFF) <= 0 )
-        VoxFreeInternal(v2);
-      v1 = *((uint32_t **)self + 1);
+        ReleaseVoxCowString(data->filePath);
+        VoxFreeInternal(file->fileData);
     }
-    VoxFreeInternal(v1);
-  }
-  *((uint32_t *)self + 1) = 0;
+    file->fileData = nullptr;
 }
 
 // ----------------------------------------------------------------------------
@@ -67,17 +210,33 @@ void vox::FileInterface::Destroy(vox::FileInterface::Self *self)
 // ----------------------------------------------------------------------------
 void vox::FileInterface::Destroy_ea1008870(vox::FileInterface::Self *self)
 {
-  vox::FileInterface::Destroy(self);
-  opDelete(self);
+    vox::FileInterface::Destroy(self);
+    opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::FileInterface::Write  (binary VA: 0x1008da0)
 // Original: vox::FileInterface::Write
 // ----------------------------------------------------------------------------
-int vox::FileInterface::Write(vox::FileInterface::Self *self, const void *a2, int a3, int a4)
+int vox::FileInterface::Write(vox::FileInterface::Self *self, const void *buffer, int elementSize, int elementCount)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1008da0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
+    auto *file = reinterpret_cast<FileInterfaceLayout *>(self);
+    TraceScopeEnter();
+
+    int result = -1;
+    FileData *data = file->fileData;
+    if (data != nullptr)
+    {
+        result = 0;
+        if (buffer != nullptr && data->handle != nullptr && dword_20E2064 != 0)
+        {
+            auto writeFn = reinterpret_cast<WriteCallback>(static_cast<uintptr_t>(dword_20E2064));
+            result = writeFn(buffer, elementSize, elementCount, data->handle);
+        }
+    }
+
+    TraceScopeExit();
+    return result;
 }
 
 // ----------------------------------------------------------------------------
@@ -86,185 +245,112 @@ int vox::FileInterface::Write(vox::FileInterface::Self *self, const void *a2, in
 // ----------------------------------------------------------------------------
 int vox::FileInterface::Tell(vox::FileInterface::Self *self)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1008e60)((uint32_t)(uintptr_t)self);
+    auto *file = reinterpret_cast<FileInterfaceLayout *>(self);
+    TraceScopeEnter();
+
+    int result = -1;
+    FileData *data = file->fileData;
+    if (data != nullptr && data->handle != nullptr && dword_20E206C != 0)
+    {
+        auto tellFn = reinterpret_cast<TellCallback>(static_cast<uintptr_t>(dword_20E206C));
+        result = tellFn(data->handle);
+    }
+
+    TraceScopeExit();
+    return result;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::FileInterface::Seek  (binary VA: 0x1008ef0)
 // Original: vox::FileInterface::Seek
 // ----------------------------------------------------------------------------
-int vox::FileInterface::Seek(int a1, int a2, int a3)
+int vox::FileInterface::Seek(int selfAddr, int offset, int origin)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1008ef0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
+    auto *file = reinterpret_cast<FileInterfaceLayout *>(static_cast<uintptr_t>(static_cast<uint32_t>(selfAddr)));
+    TraceScopeEnter();
+
+    int result = -1;
+    FileData *data = file->fileData;
+    if (data != nullptr && data->handle != nullptr && dword_20E2068 != 0)
+    {
+        auto seekFn = reinterpret_cast<SeekCallback>(static_cast<uintptr_t>(dword_20E2068));
+        result = seekFn(data->handle, offset, origin);
+    }
+
+    TraceScopeExit();
+    return result;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::FileInterface::Read  (binary VA: 0x1008f90)
 // Original: vox::FileInterface::Read
 // ----------------------------------------------------------------------------
-int vox::FileInterface::Read(vox::FileInterface::Self *self, void *a2, int a3, int a4)
+int vox::FileInterface::Read(vox::FileInterface::Self *self, void *buffer, int elementSize, int elementCount)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1008f90)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
+    auto *file = reinterpret_cast<FileInterfaceLayout *>(self);
+    TraceScopeEnter();
+
+    int result = -1;
+    FileData *data = file->fileData;
+    if (data != nullptr)
+    {
+        result = 0;
+        if (buffer != nullptr && data->handle != nullptr && vox::FileSystemInterface::m_IOFunc != 0)
+        {
+            auto readFn = reinterpret_cast<ReadCallback>(vox::FileSystemInterface::m_IOFunc);
+            result = readFn(buffer, elementSize, elementCount, data->handle);
+        }
+    }
+
+    TraceScopeExit();
+    return result;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::FileInterface::Construct  (binary VA: 0x100b4c0)
 // Original: vox::FileInterface::FileInterface
 // ----------------------------------------------------------------------------
-vox::FileInterface::Self * vox::FileInterface::Construct(vox::FileInterface::Self *self)
+vox::FileInterface::Self *vox::FileInterface::Construct(vox::FileInterface::Self *self)
 {
-  uint32_t *v1;
-  vox::FileInterface::Self *result;
+    auto *file = reinterpret_cast<FileInterfaceLayout *>(self);
+    file->vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208D6A8));
 
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D6A8);
-  v1 = (uint32_t *)VoxAllocInternal(
-                   0xCu,
-                   0,
-                   (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_filesystem.cpp"),
-                   (int)(uintptr_t)("FileInterface"),
-                   753);
-  v1[2] = 0;
-  *v1 = (uint32_t)(uintptr_t)(&unk_20E1FB4);
-  *((uint32_t *)self + 1) = (uint32_t)(uintptr_t)(v1);
-  v1[1] = 0;
-  result = *((vox::FileInterface::Self **)self + 1);
-  *((uint32_t *)result + 2) = 0;
-  return result;
+    auto *data = reinterpret_cast<FileData *>(VoxAllocInternal(
+        sizeof(FileData),
+        0,
+        static_cast<int>(reinterpret_cast<uintptr_t>("F:/G4/G4_UP8Shop/lib/vox/src/vox_filesystem.cpp")),
+        static_cast<int>(reinterpret_cast<uintptr_t>("FileInterface")),
+        753));
+    data->filePath = reinterpret_cast<char *>(&unk_20E1FB4);
+    data->handle = nullptr;
+    data->isLimited = 0;
+    file->fileData = data;
+    return reinterpret_cast<vox::FileInterface::Self *>(data);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::FileInterface::Construct  (binary VA: 0x100b540)
 // Original: vox::FileInterface::FileInterface
 // ----------------------------------------------------------------------------
-vox::FileInterface::Self * vox::FileInterface::Construct(vox::FileInterface::Self *self, void *a2, char *s)
+vox::FileInterface::Self *vox::FileInterface::Construct(vox::FileInterface::Self *self, void *handle, char *filePath)
 {
-  uint32_t *v3;
-  vox::FileInterface::Self *result;
-  size_t v5;
-  vox::FileInterface::Self **v6;
-  size_t n;
-  bool v8; // cc
-  size_t v9;
-  int v10;
-  unsigned int v11;
-  size_t v12;
-  int v13;
-  vox::FileInterface::Self **v14;
-  void *v15;
-  char *v16;
-  int v17;
+    auto *file = reinterpret_cast<FileInterfaceLayout *>(self);
+    file->vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208D6A8));
 
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D6A8);
-  v3 = (uint32_t *)VoxAllocInternal(
-                   0xCu,
-                   0,
-                   (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_filesystem.cpp"),
-                   (int)(uintptr_t)("FileInterface"),
-                   771);
-  v3[2] = 0;
-  *v3 = (uint32_t)(uintptr_t)(&unk_20E1FB4);
-  *((uint32_t *)self + 1) = (uint32_t)(uintptr_t)(v3);
-  v3[1] = (uint32_t)(uintptr_t)(a2);
-  result = *((vox::FileInterface::Self **)self + 1);
-  *((uint32_t *)result + 2) = 0;
-  if ( s == nullptr )
-    return result;
-  v14 = *((vox::FileInterface::Self ***)self + 1);
-  v5 = strlen(s);
-  v6 = v14;
-  n = v5;
-  v8 = v5 <= 0x3FFFFFFC;
-  result = *v14;
-  if ( !v8 )
-    sub_1900180("basic_string::assign");
-  if ( s >= (char *)result && s <= (char *)result + *((uint32_t *)*v14 - 3) && *((int *)result - 1) <= 0 )
-  {
-    if ( n <= s - (char *)result )
-    {
-      if ( n != 1 )
-      {
-        memcpy(result, s, n);
-        result = *v14;
-        goto LABEL_27;
-      }
-    }
-    else
-    {
-      if ( s == (char *)result )
-        goto LABEL_27;
-      if ( n != 1 )
-      {
-        memmove(result, s, n);
-        result = *v14;
-        goto LABEL_27;
-      }
-    }
-    *(uint8_t *)result = *s;
-    result = *v14;
-LABEL_27:
-    if ( (void *)((char *)result - 12) != (void *)g4_empty_rep_vox )
-    {
-      *((uint32_t *)result - 1) = 0;
-      *((uint32_t *)result - 3) = n;
-      *((uint8_t *)result + n) = 0;
-    }
-    return result;
-  }
-  v9 = *((uint32_t *)result - 2);
-  if ( n > v9 )
-  {
-    v10 = 2 * v9;
-    if ( n >= 2 * v9 )
-      v10 = n;
-    v15 = (void *)v10;
-    goto LABEL_8;
-  }
-  v15 = (void *)n;
-  if ( *((int *)result - 1) > 0 )
-  {
-LABEL_8:
-    if ( (unsigned int)(uintptr_t)(v15) + 29 <= 0x1000 || v9 >= (unsigned int)(uintptr_t)(v15) )
-    {
-      v12 = (size_t)v15 + 13;
-    }
-    else
-    {
-      v11 = (unsigned int)(uintptr_t)(v15) - (((uint16_t)(uintptr_t)v15 + 29) & 0xFFF) + 4096;
-      if ( v11 > 0x3FFFFFFC )
-        v11 = 1073741820;
-      v15 = (void *)v11;
-      v12 = v11 + 13;
-    }
-    v13 = VoxAllocInternal(v12, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-    *(uint32_t *)(v13 + 8) = 0;
-    *(uint32_t *)(v13 + 4) = (uint32_t)(uintptr_t)(v15);
-    v6 = v14;
-    v17 = v13;
-    v16 = (char *)*v14 - 12;
-    if ( v16 != (char *)(void *)g4_empty_rep_vox
-      && __sync_fetch_and_add((volatile int32_t *)*v14 - 1, 0xFFFFFFFF) <= 0 )
-    {
-      VoxFreeInternal(v16);
-      v6 = v14;
-    }
-    result = (vox::FileInterface::Self *)(v17 + 12);
-    *v6 = (vox::FileInterface::Self *)(v17 + 12);
-  }
-  if ( (void *)((char *)result - 12) != (void *)g4_empty_rep_vox )
-  {
-    *((uint32_t *)result - 1) = 0;
-    *((uint32_t *)result - 3) = n;
-    *((uint8_t *)result + n) = 0;
-  }
-  if ( n != 0 )
-  {
-    result = *v6;
-    if ( n == 1 )
-      *(uint8_t *)result = *s;
-    else
-      return (vox::FileInterface::Self *)memcpy(result, s, n);
-  }
-  return result;
+    auto *data = reinterpret_cast<FileData *>(VoxAllocInternal(
+        sizeof(FileData),
+        0,
+        static_cast<int>(reinterpret_cast<uintptr_t>("F:/G4/G4_UP8Shop/lib/vox/src/vox_filesystem.cpp")),
+        static_cast<int>(reinterpret_cast<uintptr_t>("FileInterface")),
+        771));
+    data->filePath = reinterpret_cast<char *>(&unk_20E1FB4);
+    data->handle = handle;
+    data->isLimited = 0;
+    file->fileData = data;
+
+    if (filePath == nullptr)
+        return reinterpret_cast<vox::FileInterface::Self *>(data);
+
+    char *assignedPath = AssignVoxCowString(&file->fileData->filePath, filePath);
+    return reinterpret_cast<vox::FileInterface::Self *>(assignedPath);
 }
-
-

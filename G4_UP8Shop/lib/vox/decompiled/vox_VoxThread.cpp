@@ -1,53 +1,136 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_VoxThread.h"
 
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+
+namespace {
+
+using ThreadCallbackFn = void (*)(void *, void *);
+
+// Layout of vox::VoxThread (96 bytes).
+// lastUpdateTime sits at +0x14 (4 mod 8), so it is split into lo/hi uint32_t words
+// to preserve ARM32 4-byte struct alignment.
+struct VoxThreadLayout {
+    ThreadCallbackFn callback;         // +0x00
+    void            *callbackArg0;     // +0x04
+    void            *callbackArg1;     // +0x08
+    pthread_mutex_t *mutex;            // +0x0c (vox::Mutex)
+    uint8_t          isRunning;        // +0x10
+    uint8_t          isAlive;          // +0x11
+    uint8_t          isTerminated;     // +0x12
+    uint8_t          pad13;            // +0x13
+    uint32_t         lastUpdateTimeLo; // +0x14 (double, split for 4-byte align)
+    uint32_t         lastUpdateTimeHi; // +0x18
+    char             name[64];         // +0x1c..+0x5b
+    pthread_t       *threadHandle;     // +0x5c
+};
+
+static_assert(offsetof(VoxThreadLayout, callback) == 0x00, "callback offset");
+static_assert(offsetof(VoxThreadLayout, callbackArg0) == 0x04, "callbackArg0 offset");
+static_assert(offsetof(VoxThreadLayout, callbackArg1) == 0x08, "callbackArg1 offset");
+static_assert(offsetof(VoxThreadLayout, mutex) == 0x0c, "mutex offset");
+static_assert(offsetof(VoxThreadLayout, isRunning) == 0x10, "isRunning offset");
+static_assert(offsetof(VoxThreadLayout, isAlive) == 0x11, "isAlive offset");
+static_assert(offsetof(VoxThreadLayout, isTerminated) == 0x12, "isTerminated offset");
+static_assert(offsetof(VoxThreadLayout, lastUpdateTimeLo) == 0x14, "lastUpdateTimeLo offset");
+static_assert(offsetof(VoxThreadLayout, lastUpdateTimeHi) == 0x18, "lastUpdateTimeHi offset");
+static_assert(offsetof(VoxThreadLayout, name) == 0x1c, "name offset");
+static_assert(offsetof(VoxThreadLayout, threadHandle) == 0x5c, "threadHandle offset");
+static_assert(sizeof(VoxThreadLayout) == 96, "VoxThreadLayout size");
+
+constexpr const char *kThreadSrcFile         = "F:/G4/G4_UP8Shop/lib/vox/src/vox_thread_pthread.cpp";
+constexpr const char *kThreadCtorFunc        = "VoxThread";
+constexpr int         kThreadAllocLine       = 65;
+constexpr size_t      kMaxThreadNameChars    = 63;
+constexpr uint32_t    kMicrosecondsPerMs     = 1000u;
+constexpr double      kMillisecondsPerSec    = 1000.0;
+constexpr int         kDoubleFrameBudgetMs   = 66;
+constexpr int         kMaxSleepMs            = 33;
+constexpr int         kMinSleepMs            = 1;
+
+inline double ReadLastUpdateTime(const VoxThreadLayout *thread)
+{
+    uint32_t raw[2] = { thread->lastUpdateTimeLo, thread->lastUpdateTimeHi };
+    double value = 0.0;
+    std::memcpy(&value, raw, sizeof(value));
+    return value;
+}
+
+inline void WriteLastUpdateTime(VoxThreadLayout *thread, double value)
+{
+    uint32_t raw[2] = {};
+    std::memcpy(raw, &value, sizeof(value));
+    thread->lastUpdateTimeLo = raw[0];
+    thread->lastUpdateTimeHi = raw[1];
+}
+
+inline void NotifyProfilerThreadStart()
+{
+    sub_BA0680();
+}
+
+} // namespace
+
 // ----------------------------------------------------------------------------
 // Function: vox::VoxThread::Construct  (binary VA: 0x1016b20)
 // Original: vox::VoxThread::VoxThread
 // ----------------------------------------------------------------------------
-vox::VoxThread::Self * vox::VoxThread::Construct(vox::VoxThread::Self *self, void (*a2)(void *, void *), void *a3, void *a4, char *src)
+vox::VoxThread::Self * vox::VoxThread::Construct(
+    vox::VoxThread::Self *self,
+    void (*callback)(void *, void *),
+    void *arg0,
+    void *arg1,
+    char *threadName)
 {
-  vox::VoxThread::Self *result;
+    auto *thread = reinterpret_cast<VoxThreadLayout *>(self);
+    thread->callback     = callback;
+    thread->callbackArg0 = arg0;
+    thread->callbackArg1 = arg1;
+    vox::Mutex::Construct(reinterpret_cast<vox::Mutex::Self *>(&thread->mutex));
 
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(a2);
-  *((uint32_t *)self + 1) = (uint32_t)(uintptr_t)(a3);
-  *((uint32_t *)self + 2) = (uint32_t)(uintptr_t)(a4);
-  vox::Mutex::Construct((vox::VoxThread::Self *)((char *)self + 12));
-  result = *(vox::VoxThread::Self **)self;
-  *((uint8_t *)self + 16) = 1;
-  *((uint8_t *)self + 17) = 1;
-  *((uint8_t *)self + 18) = 0;
-  *(uint64_t *)((char *)self + 20) = 0;
-  if ( result != nullptr
-    && (result = (vox::VoxThread::Self *)VoxAllocInternal(
-                                     4u,
-                                     0,
-                                     (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_thread_pthread.cpp"),
-                                     (int)(uintptr_t)("VoxThread"),
-                                     65),
-        *((uint32_t *)self + 23) = (uint32_t)(uintptr_t)(result),
-        result != nullptr) )
-  {
-    if ( src != nullptr )
+    thread->isRunning    = 1;
+    thread->isAlive      = 1;
+    thread->isTerminated = 0;
+    WriteLastUpdateTime(thread, 0.0);
+
+    if (thread->callback == nullptr)
     {
-      strncpy((char *)self + 28, src, 0x3Fu);
-      *((uint8_t *)self + 91) = 0;
+        thread->isAlive = 0;
+        return nullptr;
+    }
+
+    auto *handle = reinterpret_cast<pthread_t *>(static_cast<uintptr_t>(VoxAllocInternal(
+        sizeof(pthread_t),
+        0,
+        static_cast<int>(reinterpret_cast<uintptr_t>(kThreadSrcFile)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(kThreadCtorFunc)),
+        kThreadAllocLine)));
+    thread->threadHandle = handle;
+
+    if (handle == nullptr)
+    {
+        thread->isAlive = 0;
+        return nullptr;
+    }
+
+    if (threadName != nullptr)
+    {
+        std::strncpy(thread->name, threadName, kMaxThreadNameChars);
+        thread->name[kMaxThreadNameChars] = '\0';
     }
     else
     {
-      strcpy((char *)self + 28, "VoxThread");
+        std::strcpy(thread->name, "VoxThread");
     }
-    return (vox::VoxThread::Self *)pthread_create(
-                               *((pthread_t **)self + 23),
-                               nullptr,
-                               (void *(*)(void *))vox::VoxRunnable::Run,
-                               self);
-  }
-  else
-  {
-    *((uint8_t *)self + 17) = 0;
-  }
-  return result;
+
+    const int err = pthread_create(
+        thread->threadHandle,
+        nullptr,
+        reinterpret_cast<void *(*)(void *)>(vox::VoxRunnable::Run),
+        self);
+    return reinterpret_cast<vox::VoxThread::Self *>(static_cast<intptr_t>(err));
 }
 
 // ----------------------------------------------------------------------------
@@ -56,7 +139,8 @@ vox::VoxThread::Self * vox::VoxThread::Construct(vox::VoxThread::Self *self, voi
 // ----------------------------------------------------------------------------
 int vox::VoxThread::IsTerminated(vox::VoxThread::Self *self)
 {
-  return *((uint8_t *)self + 18);
+    const auto *thread = reinterpret_cast<const VoxThreadLayout *>(self);
+    return thread->isTerminated;
 }
 
 // ----------------------------------------------------------------------------
@@ -65,10 +149,11 @@ int vox::VoxThread::IsTerminated(vox::VoxThread::Self *self)
 // ----------------------------------------------------------------------------
 pthread_mutex_t * vox::VoxThread::StopAsync(pthread_mutex_t **self)
 {
-  vox::Mutex::Lock(self + 3);
-  *((uint8_t *)self + 16) = 0;
-  *((uint8_t *)self + 17) = 0;
-  return vox::Mutex::Unlock(self + 3);
+    auto *thread = reinterpret_cast<VoxThreadLayout *>(self);
+    vox::Mutex::Lock(&thread->mutex);
+    thread->isRunning = 0;
+    thread->isAlive   = 0;
+    return vox::Mutex::Unlock(&thread->mutex);
 }
 
 // ----------------------------------------------------------------------------
@@ -77,17 +162,16 @@ pthread_mutex_t * vox::VoxThread::StopAsync(pthread_mutex_t **self)
 // ----------------------------------------------------------------------------
 int vox::VoxThread::Stop(vox::VoxThread::Self *self)
 {
-  int result;
+    auto *thread = reinterpret_cast<VoxThreadLayout *>(self);
+    vox::Mutex::Lock(&thread->mutex);
+    thread->isRunning = 0;
+    thread->isAlive   = 0;
+    vox::Mutex::Unlock(&thread->mutex);
 
-  vox::Mutex::Lock((pthread_mutex_t **)self + 3);
-  *((uint8_t *)self + 16) = 0;
-  *((uint8_t *)self + 17) = 0;
-  vox::Mutex::Unlock((pthread_mutex_t **)self + 3);
-  pthread_join(**((uint32_t **)self + 23), nullptr);
-  result = *((uint32_t *)self + 23);
-  if ( result != 0 )
-    return VoxFreeInternal(*((void **)self + 23));
-  return result;
+    pthread_join(*thread->threadHandle, nullptr);
+    if (thread->threadHandle != nullptr)
+        return VoxFreeInternal(thread->threadHandle);
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -96,8 +180,9 @@ int vox::VoxThread::Stop(vox::VoxThread::Self *self)
 // ----------------------------------------------------------------------------
 void vox::VoxThread::Destroy(pthread_mutex_t **self)
 {
-  vox::VoxThread::Stop((vox::VoxThread::Self *)self);
-  vox::Mutex::Destroy(self + 3);
+    auto *thread = reinterpret_cast<VoxThreadLayout *>(self);
+    vox::VoxThread::Stop(reinterpret_cast<vox::VoxThread::Self *>(self));
+    vox::Mutex::Destroy(&thread->mutex);
 }
 
 // ----------------------------------------------------------------------------
@@ -106,7 +191,8 @@ void vox::VoxThread::Destroy(pthread_mutex_t **self)
 // ----------------------------------------------------------------------------
 int vox::VoxThread::Sleep(vox::VoxThread::Self *self)
 {
-  return usleep(1000 * (uint32_t)(uintptr_t)(self));
+    const uint32_t milliseconds = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+    return usleep(kMicrosecondsPerMs * milliseconds);
 }
 
 // ----------------------------------------------------------------------------
@@ -115,7 +201,7 @@ int vox::VoxThread::Sleep(vox::VoxThread::Self *self)
 // ----------------------------------------------------------------------------
 pthread_t vox::VoxThread::GetCurThreadId()
 {
-  return pthread_self();
+    return pthread_self();
 }
 
 // ----------------------------------------------------------------------------
@@ -124,67 +210,44 @@ pthread_t vox::VoxThread::GetCurThreadId()
 // ----------------------------------------------------------------------------
 void vox::VoxThread::Update(vox::VoxThread::Self *self)
 {
-  pthread_mutex_t **v1;
-  char v2; // di
-  long double Time; // fst7
-  double v4; // xmm1_8
-  double v5; // xmm2_8
-  double v6; // xmm2_8
-  double v7; // xmm0_8
-  vox::VoxThread::Self *v8;
-  double v9;
-  char v10;
-  char v11;
+    auto *thread = reinterpret_cast<VoxThreadLayout *>(self);
 
-  v1 = (pthread_mutex_t **)((char *)self + 12);
-  vox::Mutex::Lock((pthread_mutex_t **)self + 3);
-  v2 = *((uint8_t *)self + 16);
-  v10 = *((uint8_t *)self + 17);
-  vox::Mutex::Unlock((pthread_mutex_t **)self + 3);
-  vox::VoxThread::GetCurThreadId();
-  sub_BA0680();
-  if ( v10 != 0 )
-  {
-    while ( 1 )
+    vox::Mutex::Lock(&thread->mutex);
+    uint8_t isRunning = thread->isRunning;
+    uint8_t isAlive   = thread->isAlive;
+    vox::Mutex::Unlock(&thread->mutex);
+
+    vox::VoxThread::GetCurThreadId();
+    NotifyProfilerThreadStart();
+
+    while (isAlive != 0)
     {
-      while ( 1 )
-      {
-        Time = GetTime();
-        v4 = Time;
-        if ( v2 != 0 )
+        const double startTimeSec = static_cast<double>(GetTime());
+        if (isRunning != 0)
+            thread->callback(thread->callbackArg0, thread->callbackArg1);
+
+        const double endTimeSec = static_cast<double>(GetTime());
+        const double frameDeltaSec = startTimeSec - ReadLastUpdateTime(thread);
+        WriteLastUpdateTime(thread, startTimeSec);
+
+        const int frameDeltaMs   = static_cast<int>(frameDeltaSec * kMillisecondsPerSec);
+        const int workDurationMs = static_cast<int>((endTimeSec - startTimeSec) * kMillisecondsPerSec);
+        int sleepMs = kDoubleFrameBudgetMs - frameDeltaMs - workDurationMs;
+        if (sleepMs <= 0)
+            sleepMs = kMinSleepMs;
+        else if (sleepMs > kMaxSleepMs)
+            sleepMs = kMaxSleepMs;
+
+        vox::VoxThread::Sleep(reinterpret_cast<vox::VoxThread::Self *>(static_cast<uintptr_t>(sleepMs)));
+
+        vox::Mutex::Lock(&thread->mutex);
+        isRunning = thread->isRunning;
+        isAlive   = thread->isAlive;
+        if (isRunning == 0 && isAlive == 0)
         {
-          (*(void (**)(uint32_t, uint32_t))self)(*((uint32_t *)self + 1), *((uint32_t *)self + 2));
-          v4 = Time;
+            // Original v1.8.2f behavior: only marks terminated when both flags are cleared.
+            thread->isTerminated = 1;
         }
-        v9 = GetTime();
-        v5 = v4 - *(double *)((char *)self + 20);
-        *(double *)((char *)self + 20) = v4;
-        v6 = v5 * 1000.0;
-        v7 = (v9 - v4) * 1000.0;
-        v8 = (vox::VoxThread::Self *)((char *)&dword_0 + 1);
-        if ( 66 - (int)v6 - (int)v7 > 0 )
-        {
-          LOBYTE(v8) = 33;
-          if ( 66 - (int)v6 - (int)v7 <= 33 )
-            v8 = (vox::VoxThread::Self *)(66 - (int)v6 - (int)v7);
-        }
-        vox::VoxThread::Sleep(v8);
-        vox::Mutex::Lock(v1);
-        v2 = *((uint8_t *)self + 16);
-        if ( v2 == 0 )
-          break;
-        v11 = *((uint8_t *)self + 17);
-        vox::Mutex::Unlock(v1);
-        if ( v11 == 0 )
-          return;
-      }
-      if ( *((uint8_t *)self + 17) == 0 )
-        break;
-      vox::Mutex::Unlock(v1);
+        vox::Mutex::Unlock(&thread->mutex);
     }
-    *((uint8_t *)self + 18) = 1;
-    vox::Mutex::Unlock(v1);
-  }
 }
-
-

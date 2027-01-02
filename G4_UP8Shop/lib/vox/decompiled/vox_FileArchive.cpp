@@ -2,15 +2,55 @@
 #include "VoxLegacyDecls.h"
 #include "vox_FileArchive.h"
 
+#include <cstddef>
+#include <cstdint>
+
+namespace {
+
+constexpr int kVtableGetFileInfoOffsetSize = 8;
+constexpr int kVtableGetZipFileName = 16;
+
+struct FileRangeLayout {
+    uint8_t isValid;  // +0x00
+    uint8_t pad[3];   // +0x01..+0x03
+    int32_t offset;   // +0x04
+    int32_t size;     // +0x08
+};
+
+struct VoxpackInfoLayout {
+    const char *name;     // +0x00
+    int32_t     version;  // +0x04
+    uint8_t     flag08;   // +0x08
+    uint8_t     flag09;   // +0x09
+    uint8_t     pad0A[2]; // +0x0A..+0x0B
+    uint32_t    field0C;  // +0x0C
+};
+
+static_assert(sizeof(FileRangeLayout) == 12, "FileRangeLayout size mismatch");
+static_assert(offsetof(FileRangeLayout, offset) == 0x04, "FileRangeLayout::offset mismatch");
+static_assert(offsetof(FileRangeLayout, size) == 0x08, "FileRangeLayout::size mismatch");
+static_assert(sizeof(VoxpackInfoLayout) == 16, "VoxpackInfoLayout size mismatch");
+static_assert(offsetof(VoxpackInfoLayout, version) == 0x04, "VoxpackInfoLayout::version mismatch");
+static_assert(offsetof(VoxpackInfoLayout, flag08) == 0x08, "VoxpackInfoLayout::flag08 mismatch");
+static_assert(offsetof(VoxpackInfoLayout, field0C) == 0x0C, "VoxpackInfoLayout::field0C mismatch");
+
+} // namespace
+
 // ----------------------------------------------------------------------------
 // Function: vox::FileArchive::getFileInfo  (binary VA: 0x1008730)
 // Original: vox::FileArchive::getFileInfo
 // ----------------------------------------------------------------------------
-int vox::FileArchive::getFileInfo(vox::FileArchive::Self *self, const char *a2, const char **a3, vox::FileArchive::FileRange::Self *a4)
+int vox::FileArchive::getFileInfo(
+    vox::FileArchive::Self *self,
+    const char *path,
+    const char **outArchiveName,
+    vox::FileArchive::FileRange::Self *outRange)
 {
-  *a3 = (const char *)G4_VCALL<int>(self, 16);
-  *(uint8_t *)a4 = 1;
-  return G4_VCALL<int>(self, 8, a2, (char *)a4 + 4, (char *)a4 + 8);
+    auto *range = reinterpret_cast<FileRangeLayout *>(outRange);
+    *outArchiveName = reinterpret_cast<const char *>(
+        static_cast<uintptr_t>(G4_VCALL<int>(self, kVtableGetZipFileName)));
+    range->isValid = 1;
+    return G4_VCALL<int>(self, kVtableGetFileInfoOffsetSize, path, &range->offset, &range->size);
 }
 
 // ----------------------------------------------------------------------------
@@ -19,104 +59,102 @@ int vox::FileArchive::getFileInfo(vox::FileArchive::Self *self, const char *a2, 
 // ----------------------------------------------------------------------------
 int vox::FileArchive::getArchiveLabelName(vox::FileArchive::Self *self)
 {
-  return G4_VCALL<int>(self, 16);
+    return G4_VCALL<int>(self, kVtableGetZipFileName);
 }
 
-
-
-// ============================================================================
-// Address:   0x100c560 (size: 22 bytes)
-// Symbol:    _ZN3vox11FileArchive9FileRangeC2Ev
-// Demangled: vox::FileArchive::FileRange::FileRange(void)
-// ============================================================================
-// Alternative name is '_ZN3vox11FileArchive9FileRangeC1Ev'
+// ----------------------------------------------------------------------------
+// Function: vox::FileArchive::FileRange::Construct  (binary VA: 0x100c560)
+// Original: vox::FileArchive::FileRange::FileRange(void)
+// ----------------------------------------------------------------------------
 struct vox::FileArchive::FileRange::Self *vox::FileArchive::FileRange::Construct(vox::FileArchive::FileRange::Self *self)
 {
-  *(uint8_t *)self = 0;
-  *((uint32_t *)self + 1) = 0;
-  *((uint32_t *)self + 2) = 0;
-  return self;
+    auto *range = reinterpret_cast<FileRangeLayout *>(self);
+    range->isValid = 0;
+    range->offset = 0;
+    range->size = 0;
+    return self;
 }
+
 // ----------------------------------------------------------------------------
 // Function: vox::FileArchive::FileRange::Subset  (binary VA: 0x100d420)
 // Original: vox::FileArchive::FileRange::Subset
 // ----------------------------------------------------------------------------
-int64_t vox::FileArchive::FileRange::Subset(int64_t self, int a2)
+int64_t vox::FileArchive::FileRange::Subset(int64_t selfAndOffset, int subSize)
 {
-  int64_t result; // rax
-  int v3;
+    // Hex-Rays packs (FileRange *this, int subOffset) into a 64-bit value.
+    auto *range = reinterpret_cast<FileRangeLayout *>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(selfAndOffset)));
+    const int32_t subOffset = static_cast<int32_t>(static_cast<uint64_t>(selfAndOffset) >> 32);
 
-  result = self;
-  if ( *(uint8_t *)self != 0 )
-  {
-    v3 = *(uint32_t *)(self + 8);
-    if ( SHIDWORD(self) > v3 )
+    if (range->isValid != 0)
     {
-      *(uint32_t *)(self + 4) += v3;
-      *(uint32_t *)(self + 8) = 0;
+        if (subOffset > range->size)
+        {
+            range->offset += range->size;
+            range->size = 0;
+        }
+        else
+        {
+            if (range->size < subOffset + subSize)
+                range->size -= subOffset;
+            else
+                range->size = subSize;
+            range->offset += subOffset;
+        }
     }
     else
     {
-      if ( v3 < (int32_t)(HIDWORD(self) + a2) )
-        *(uint32_t *)(self + 8) = v3 - HIDWORD(self);
-      else
-        *(uint32_t *)(self + 8) = a2;
-      *(uint32_t *)(self + 4) += HIDWORD(self);
+        range->offset = subOffset;
+        range->size = subSize;
+        range->isValid = 1;
     }
-  }
-  else
-  {
-    *(uint32_t *)(self + 4) = HIDWORD(self);
-    *(uint32_t *)(self + 8) = a2;
-    *(uint8_t *)self = 1;
-  }
-  return result;
+    return selfAndOffset;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::FileArchive::FileRange::Subset  (binary VA: 0x100d4a0)
 // Original: vox::FileArchive::FileRange::Subset
 // ----------------------------------------------------------------------------
-vox::FileArchive::FileRange::Self * vox::FileArchive::FileRange::Subset(vox::FileArchive::FileRange::Self *self, vox::FileArchive::FileRange::Self *a2)
+vox::FileArchive::FileRange::Self *vox::FileArchive::FileRange::Subset(
+    vox::FileArchive::FileRange::Self *self,
+    vox::FileArchive::FileRange::Self *other)
 {
-  vox::FileArchive::FileRange::Self *result;
-  int64_t v3;
-
-  result = a2;
-  if ( *(uint8_t *)a2 != 0 )
-  {
-    HIDWORD(v3) = *((uint32_t *)a2 + 1);
-    LODWORD(v3) = (uint32_t)(uintptr_t)(self);
-    return (vox::FileArchive::FileRange::Self *)vox::FileArchive::FileRange::Subset(v3, *((uint32_t *)a2 + 2));
-  }
-  return result;
+    const auto *otherRange = reinterpret_cast<const FileRangeLayout *>(other);
+    if (otherRange->isValid != 0)
+    {
+        const uint64_t packed =
+            (static_cast<uint64_t>(static_cast<uint32_t>(otherRange->offset)) << 32) |
+            static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+        return reinterpret_cast<vox::FileArchive::FileRange::Self *>(
+            static_cast<uintptr_t>(static_cast<uint32_t>(
+                vox::FileArchive::FileRange::Subset(static_cast<int64_t>(packed), otherRange->size))));
+    }
+    return other;
 }
 
-
-
-// ============================================================================
-// Address:   0x100d4e0 (size: 46 bytes)
-// Symbol:    _ZN3vox11FileArchive11VoxpackInfoC2Ev
-// Demangled: vox::FileArchive::VoxpackInfo::VoxpackInfo(void)
-// ============================================================================
-// Alternative name is '_ZN3vox11FileArchive11VoxpackInfoC1Ev'
+// ----------------------------------------------------------------------------
+// Function: vox::FileArchive::VoxpackInfo::Construct  (binary VA: 0x100d4e0)
+// Original: vox::FileArchive::VoxpackInfo::VoxpackInfo(void)
+// ----------------------------------------------------------------------------
 struct vox::FileArchive::VoxpackInfo *vox::FileArchive::VoxpackInfo::Construct(
-        vox::FileArchive::VoxpackInfo *self)
+    vox::FileArchive::VoxpackInfo *self)
 {
-  *((uint32_t *)self + 1) = -1;
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&unk_1B15112);
-  *((uint8_t *)self + 8) = 0;
-  *((uint8_t *)self + 9) = 0;
-  *((uint32_t *)self + 3) = 0;
-  return self;
+    auto *info = reinterpret_cast<VoxpackInfoLayout *>(self);
+    info->name = reinterpret_cast<const char *>(&unk_1B15112);
+    info->version = -1;
+    info->flag08 = 0;
+    info->flag09 = 0;
+    info->field0C = 0;
+    return self;
 }
+
 // ----------------------------------------------------------------------------
 // Function: vox::FileArchive::Destroy  (binary VA: 0x100d520)
 // Original: vox::FileArchive::~FileArchive
 // ----------------------------------------------------------------------------
 void vox::FileArchive::Destroy(vox::FileArchive::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D728);
+    *reinterpret_cast<uint32_t *>(self) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208D728));
 }
 
 // ----------------------------------------------------------------------------
@@ -125,7 +163,7 @@ void vox::FileArchive::Destroy(vox::FileArchive::Self *self)
 // ----------------------------------------------------------------------------
 int vox::FileArchive::getArchiveVoxpackInfo()
 {
-  return 0;
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -134,8 +172,6 @@ int vox::FileArchive::getArchiveVoxpackInfo()
 // ----------------------------------------------------------------------------
 void vox::FileArchive::Destroy_ea100d550(vox::FileArchive::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D728);
-  opDelete(self);
+    *reinterpret_cast<uint32_t *>(self) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208D728));
+    opDelete(self);
 }
-
-

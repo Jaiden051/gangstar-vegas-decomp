@@ -2,132 +2,124 @@
 #include "VoxLegacyDecls.h"
 #include "vox_ReverbHQParameters.h"
 
-// ============================================================================
-// G4_UP8Shop/lib/vox/decompiled/vox_ReverbHQParameters.cpp
-// Library: vox | Module: vox_ReverbHQParameters
-// Binary Address Span: 0xfc8830 .. 0xfc8930 (3 functions)
-// Decompiled via IDA Pro 9.5 MCP (Hex-Rays)
-// ============================================================================
+#include <cmath>
+#include <cstring>
 
-// ============================================================================
-// Address:   0xfc8830 (size: 229 bytes)
-// Symbol:    _ZN3vox18ReverbHQParametersC2Ev
-// Demangled: vox::ReverbHQParameters::ReverbHQParameters(void)
-// ============================================================================
-// Alternative name is '_ZN3vox18ReverbHQParametersC1Ev'
+namespace {
+
+struct ReverbHQParametersLayout {
+  float roomSize;        // +0x00
+  float diffusion;       // +0x04
+  float inputBandwidth;  // +0x08
+  float dampingFreqHz;   // +0x0C
+  float decayTimeSec;    // +0x10
+  float highFreqDecay;   // +0x14
+  uint8_t autoHfDecay;   // +0x18
+  uint8_t pad19[3];
+  float highFreqFactor;  // +0x1C
+  float earlyLevel;      // +0x20
+  float earlyMix;        // +0x24
+  float preDelaySec;     // +0x28
+  float lateLevel;       // +0x2C
+  float earlyDecaySec;   // +0x30
+  float dryLevel;        // +0x34
+  float wetLevel;        // +0x38
+  char presetName[29];   // +0x3C..+0x58
+  uint8_t pad59[3];      // +0x59..+0x5B
+};
+
+static_assert(offsetof(ReverbHQParametersLayout, autoHfDecay) == 0x18, "autoHfDecay offset mismatch");
+static_assert(offsetof(ReverbHQParametersLayout, presetName) == 0x3C, "presetName offset mismatch");
+static_assert(sizeof(ReverbHQParametersLayout) == 92, "ReverbHQParameters size mismatch");
+
+} // namespace
+
+// ----------------------------------------------------------------------------
+// Function: vox::ReverbHQParameters::ReverbHQParameters  (binary VA: 0xfc8830)
+// Original: vox::ReverbHQParameters::ReverbHQParameters
+// ----------------------------------------------------------------------------
 struct vox::ReverbHQParameters::Self *vox::ReverbHQParameters::ReverbHQParameters(vox::ReverbHQParameters::Self *self)
 {
-  unsigned int v1;
-  struct vox::ReverbHQParameters::Self *result;
-  int v3;
-  unsigned int v4;
-
-  v1 = -((int)(uintptr_t)(self) + 60) & 0xF;
-  *(uint32_t *)self = 1065353216;
-  *((uint32_t *)self + 1) = 1065353216;
-  *((uint32_t *)self + 2) = 1063507722;
-  *((uint32_t *)self + 3) = 1167867904;
-  *((uint32_t *)self + 4) = 1069463634;
-  *((uint32_t *)self + 5) = 1062501089;
-  *((uint32_t *)self + 9) = 1025087898;
-  *((uint32_t *)self + 10) = 1004888130;
-  *((uint32_t *)self + 8) = 1054515134;
-  *((uint32_t *)self + 11) = 1064430469;
-  *((uint32_t *)self + 12) = 1010055512;
-  *((uint32_t *)self + 7) = 1065252553;
-  *((uint8_t *)self + 24) = 1;
-  *((uint32_t *)self + 13) = 1065353216;
-  *((uint32_t *)self + 14) = 1045220557;
-  if ( v1 != 0 )
-  {
-    for ( result = nullptr; (unsigned int)(uintptr_t)(result) < v1; v3 = 29 - (uint32_t)(uintptr_t)(result) )
-    {
-      *((uint8_t *)result + (uint32_t)(uintptr_t)(self) + 60) = 0;
-      result = (struct vox::ReverbHQParameters::Self *)((char *)result + 1);
-    }
-  }
-  else
-  {
-    v3 = 29;
-    result = nullptr;
-  }
-  v4 = (29 - v1) & 0xFFFFFFF0;
-  if ( v4 == 0
-    || (result = (struct vox::ReverbHQParameters::Self *)((char *)result + v4),
-        v3 -= v4,
-        *(__m128i *)((char *)self + v1 + 60) = g4_m128_from<__m128i>(0LL),
-        29 - v1 != v4) )
-  {
-    result = (struct vox::ReverbHQParameters::Self *)((char *)result + (uint32_t)(uintptr_t)(self) + 60);
-    do
-    {
-      --v3;
-      *(uint8_t *)result = 0;
-      result = (struct vox::ReverbHQParameters::Self *)((char *)result + 1);
-    }
-    while ( v3 != 0 );
-  }
-  return result;
+  auto *params = reinterpret_cast<ReverbHQParametersLayout *>(self);
+  params->roomSize = 1.0f;
+  params->diffusion = 1.0f;
+  params->inputBandwidth = 0.89f;
+  params->dampingFreqHz = 5000.0f;
+  params->decayTimeSec = 1.49f;
+  params->highFreqDecay = 0.83f;
+  params->autoHfDecay = 1;
+  params->highFreqFactor = 0.994f;
+  params->earlyLevel = 0.427f;
+  params->earlyMix = 0.0375f;
+  params->preDelaySec = 0.007f;
+  params->lateLevel = 0.945f;
+  params->earlyDecaySec = 0.011f;
+  params->dryLevel = 1.0f;
+  params->wetLevel = 0.2f;
+  std::memset(params->presetName, 0, sizeof(params->presetName));
+  return reinterpret_cast<vox::ReverbHQParameters::Self *>(reinterpret_cast<char *>(self) + 89);
 }
+
 // ----------------------------------------------------------------------------
 // Function: vox::ReverbHQParameters::Destroy  (binary VA: 0xfc8920)
 // Original: vox::ReverbHQParameters::~ReverbHQParameters
 // ----------------------------------------------------------------------------
 void vox::ReverbHQParameters::Destroy()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::ReverbHQParameters::loadReverbSettings  (binary VA: 0xfc8930)
 // Original: vox::ReverbHQParameters::loadReverbSettings
 // ----------------------------------------------------------------------------
-// x86 realigns the stack (and esp,-16), so Hex-Rays turned the two local read
-// buffers into 25 phantom parameters. The real call is (this, file): a 28-byte
-// header ('CcnK' ... 'FxCk' ... preset magic) and 15 big-endian dwords.
-int vox::ReverbHQParameters::loadReverbSettings(vox::ReverbHQParameters::Self *self, vox::FileInterface::Self *a2)
+// Reads a VST FXP preset block: 28-byte header ('CcnK' ... 'FxCk' ... 'hr1V' magic),
+// 28-byte preset name, and 15 big-endian IEEE-754 float parameters.
+int vox::ReverbHQParameters::loadReverbSettings(vox::ReverbHQParameters::Self *self, vox::FileInterface::Self *file)
 {
   alignas(4) uint8_t header[28];
-  uint32_t data[15];
-  float f[15];
-  bool ok;
-  int i;
-  int nread;
+  uint32_t rawWords[15];
+  float values[15];
 
-  nread = G4_VCALL<int>(a2, 8, header, 1, 28);
-  ok = header[0] == 'C' && header[1] == 'c' && header[2] == 'n' && header[3] == 'K'
-    && header[8] == 'F' && header[9] == 'x' && header[10] == 'C' && header[11] == 'k';
-  for ( i = 16; i != 28; ++i )
+  const int bytesRead = G4_VCALL<int>(file, 8, header, 1, 28);
+  bool headerValid = header[0] == 'C' && header[1] == 'c' && header[2] == 'n' && header[3] == 'K'
+                  && header[8] == 'F' && header[9] == 'x' && header[10] == 'C' && header[11] == 'k';
+
+  // Preserve x86 -fsigned-char semantics (movzx uint8_t vs movsx char) when matching the 12-byte magic.
+  const char *expectedMagic = reinterpret_cast<const char *>(&byte_1CBE0D0);
+  for (int i = 16; i != 28; ++i)
   {
-    if ( header[i] != (uint8_t)((const char *)&byte_1CBE0D0)[i - 16] )
-      ok = false;
+    if (static_cast<int>(header[i]) != static_cast<int>(expectedMagic[i - 16]))
+      headerValid = false;
   }
-  if ( nread != 28 || !ok )
+
+  if (bytesRead != 28 || !headerValid)
     return 0;
-  G4_VCALL<void>(a2, 8, (char *)self + 60, 1, 28);
-  *((uint8_t *)self + 88) = 0;
-  G4_VCALL<void>(a2, 8, data, 4, 15);
-  for ( i = 0; i != 15; ++i )
+
+  auto *params = reinterpret_cast<ReverbHQParametersLayout *>(self);
+  G4_VCALL<void>(file, 8, params->presetName, 1, 28);
+  params->presetName[28] = '\0';
+
+  G4_VCALL<void>(file, 8, rawWords, 4, 15);
+  for (int i = 0; i != 15; ++i)
   {
-    data[i] = __builtin_bswap32(data[i]);
-    memcpy(&f[i], &data[i], 4);
+    rawWords[i] = __builtin_bswap32(rawWords[i]);
+    std::memcpy(&values[i], &rawWords[i], sizeof(float));
   }
-  *(uint32_t *)self = data[0];
-  *((uint32_t *)self + 1) = data[1];
-  *((uint32_t *)self + 2) = data[2];
-  *((float *)self + 3) = (float)(pow(2.0, 5.0f * f[3]) * 750.0);
-  *((float *)self + 4) = 8.0f * f[4];
-  *((uint32_t *)self + 5) = data[5];
-  *((uint8_t *)self + 24) = f[6] >= 0.5f;
-  *((uint32_t *)self + 7) = data[7];
-  *((uint32_t *)self + 8) = data[8];
-  *((uint32_t *)self + 9) = data[9];
-  *((float *)self + 10) = f[10] * 0.1f;
-  *((uint32_t *)self + 11) = data[11];
-  *((float *)self + 12) = 0.1f * f[12];
-  *((uint32_t *)self + 13) = data[13];
-  *((uint32_t *)self + 14) = data[14];
+
+  params->roomSize = values[0];
+  params->diffusion = values[1];
+  params->inputBandwidth = values[2];
+  params->dampingFreqHz = static_cast<float>(std::pow(2.0, 5.0f * values[3]) * 750.0);
+  params->decayTimeSec = 8.0f * values[4];
+  params->highFreqDecay = values[5];
+  params->autoHfDecay = values[6] >= 0.5f ? 1 : 0;
+  params->highFreqFactor = values[7];
+  params->earlyLevel = values[8];
+  params->earlyMix = values[9];
+  params->preDelaySec = values[10] * 0.1f;
+  params->lateLevel = values[11];
+  params->earlyDecaySec = 0.1f * values[12];
+  params->dryLevel = values[13];
+  params->wetLevel = values[14];
   return 1;
 }
-
-

@@ -2,29 +2,66 @@
 #include "VoxLegacyDecls.h"
 #include "vox_SegmentGroup.h"
 
+#include <cstddef>
+#include <cstdint>
+
+namespace {
+
+struct SegmentGroupLayout {
+    void    *vtable;          // +0x00
+    int32_t  selectMode;      // +0x04
+    uint32_t initialField08;  // +0x08
+    uint32_t initialField0C;  // +0x0c
+    uint32_t currentField10;  // +0x10
+    uint32_t currentField14;  // +0x14
+    uint32_t previousField18; // +0x18
+    uint32_t previousField1C; // +0x1c
+};
+static_assert(sizeof(SegmentGroupLayout) == 0x20, "SegmentGroupLayout size mismatch");
+static_assert(offsetof(SegmentGroupLayout, selectMode) == 0x04, "selectMode offset mismatch");
+static_assert(offsetof(SegmentGroupLayout, previousField1C) == 0x1C, "previousField1C offset mismatch");
+
+struct SegmentGroupDescLayout {
+    uint32_t reserved00[2];   // +0x00..+0x07
+    int32_t  selectMode;      // +0x08
+    uint32_t reserved0C;      // +0x0c
+    uint32_t param10;         // +0x10
+    uint32_t param14;         // +0x14
+};
+static_assert(offsetof(SegmentGroupDescLayout, selectMode) == 0x08, "selectMode offset mismatch");
+static_assert(offsetof(SegmentGroupDescLayout, param10) == 0x10, "param10 offset mismatch");
+static_assert(offsetof(SegmentGroupDescLayout, param14) == 0x14, "param14 offset mismatch");
+
+} // namespace
+
 // ----------------------------------------------------------------------------
 // Function: vox::SegmentGroup::Destroy  (binary VA: 0xff1180)
 // Original: vox::SegmentGroup::~SegmentGroup
 // ----------------------------------------------------------------------------
 void vox::SegmentGroup::Destroy(vox::SegmentGroup::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D0E8);
+    auto *group = reinterpret_cast<SegmentGroupLayout *>(self);
+    group->vtable = &off_208D0E8;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::SegmentGroup::SetState  (binary VA: 0xff11a0)
 // Original: vox::SegmentGroup::SetState
 // ----------------------------------------------------------------------------
-vox::SegmentGroup::Self * vox::SegmentGroup::SetState(vox::SegmentGroup::Self *self, vox::SegmentGroup::Self *a2)
+vox::SegmentGroup::Self *vox::SegmentGroup::SetState(
+    vox::SegmentGroup::Self *self,
+    vox::SegmentGroup::Self *other)
 {
-  *((uint32_t *)self + 2) = *((uint32_t *)a2 + 2);
-  *((uint32_t *)self + 3) = *((uint32_t *)a2 + 3);
-  *((uint32_t *)self + 4) = *((uint32_t *)a2 + 4);
-  *((uint32_t *)self + 5) = *((uint32_t *)a2 + 5);
-  *((uint32_t *)self + 6) = *((uint32_t *)a2 + 6);
-  *((uint32_t *)self + 7) = *((uint32_t *)a2 + 7);
-  *((uint32_t *)self + 1) = *((uint32_t *)a2 + 1);
-  return self;
+    auto *dst = reinterpret_cast<SegmentGroupLayout *>(self);
+    const auto *src = reinterpret_cast<const SegmentGroupLayout *>(other);
+    dst->initialField08 = src->initialField08;
+    dst->initialField0C = src->initialField0C;
+    dst->currentField10 = src->currentField10;
+    dst->currentField14 = src->currentField14;
+    dst->previousField18 = src->previousField18;
+    dst->previousField1C = src->previousField1C;
+    dst->selectMode = src->selectMode;
+    return self;
 }
 
 // ----------------------------------------------------------------------------
@@ -33,47 +70,48 @@ vox::SegmentGroup::Self * vox::SegmentGroup::SetState(vox::SegmentGroup::Self *s
 // ----------------------------------------------------------------------------
 void vox::SegmentGroup::Destroy_eaff1400(vox::SegmentGroup::Self *self)
 {
-  vox::SegmentGroup::Destroy(self);
-  opDelete(self);
+    vox::SegmentGroup::Destroy(self);
+    opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::SegmentGroup::Construct  (binary VA: 0xff1fc0)
-// Original: vox::SegmentGroup::SegmentGroup
+// Original: vox::SegmentGroup::SegmentGroup(vox::SegmentGroupDesc const&)
 // ----------------------------------------------------------------------------
-uint32_t * vox::SegmentGroup::Construct(uint32_t *a1, uint32_t *a2)
+uint32_t *vox::SegmentGroup::Construct(uint32_t *selfRaw, uint32_t *descRaw)
 {
-  int v3;
-  int v4;
-
-  *a1 = ((uint32_t)(uintptr_t)&off_208D0E8);
-  a1[1] = a2[2];
-  v3 = a2[5];
-  a1[3] = v3;
-  v4 = a2[4];
-  a1[2] = v4;
-  a1[4] = v4;
-  a1[5] = v3;
-  a1[6] = v4;
-  a1[7] = v3;
-  return a1;
+    auto *group = reinterpret_cast<SegmentGroupLayout *>(selfRaw);
+    const auto *desc = reinterpret_cast<const SegmentGroupDescLayout *>(descRaw);
+    group->vtable = &off_208D0E8;
+    group->selectMode = desc->selectMode;
+    group->initialField08 = desc->param10;
+    group->initialField0C = desc->param14;
+    group->currentField10 = desc->param10;
+    group->currentField14 = desc->param14;
+    group->previousField18 = desc->param10;
+    group->previousField1C = desc->param14;
+    return selfRaw;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::SegmentGroup::Construct  (binary VA: 0xff2000)
-// Original: vox::SegmentGroup::SegmentGroup
+// Original: vox::SegmentGroup::SegmentGroup(vox::SegmentGroup const&)
 // ----------------------------------------------------------------------------
-vox::SegmentGroup::Self * vox::SegmentGroup::Construct(vox::SegmentGroup::Self *self, vox::SegmentGroup::Self *a2)
+vox::SegmentGroup::Self *vox::SegmentGroup::Construct(
+    vox::SegmentGroup::Self *self,
+    vox::SegmentGroup::Self *other)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D0E8);
-  *((uint32_t *)self + 2) = *((uint32_t *)a2 + 2);
-  *((uint32_t *)self + 3) = *((uint32_t *)a2 + 3);
-  *((uint32_t *)self + 4) = *((uint32_t *)a2 + 4);
-  *((uint32_t *)self + 5) = *((uint32_t *)a2 + 5);
-  *((uint32_t *)self + 6) = *((uint32_t *)a2 + 6);
-  *((uint32_t *)self + 7) = *((uint32_t *)a2 + 7);
-  *((uint32_t *)self + 1) = *((uint32_t *)a2 + 1);
-  return self;
+    auto *dst = reinterpret_cast<SegmentGroupLayout *>(self);
+    const auto *src = reinterpret_cast<const SegmentGroupLayout *>(other);
+    dst->vtable = &off_208D0E8;
+    dst->initialField08 = src->initialField08;
+    dst->initialField0C = src->initialField0C;
+    dst->currentField10 = src->currentField10;
+    dst->currentField14 = src->currentField14;
+    dst->previousField18 = src->previousField18;
+    dst->previousField1C = src->previousField1C;
+    dst->selectMode = src->selectMode;
+    return self;
 }
 
 // ----------------------------------------------------------------------------
@@ -82,7 +120,6 @@ vox::SegmentGroup::Self * vox::SegmentGroup::Construct(vox::SegmentGroup::Self *
 // ----------------------------------------------------------------------------
 int vox::SegmentGroup::GetSelectMode(vox::SegmentGroup::Self *self)
 {
-  return *((uint32_t *)self + 1);
+    const auto *group = reinterpret_cast<const SegmentGroupLayout *>(self);
+    return group->selectMode;
 }
-
-

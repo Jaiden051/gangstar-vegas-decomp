@@ -1,22 +1,204 @@
 #include "Core/Utils/DecompTypes.h"
 #include "VoxLegacyDecls.h"
 #include "vox_DecoderMPC8Cursor.h"
-extern "C" void g4r_fdfe10(void);
-extern "C" void g4r_fe0c80(void);
 
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
 
+namespace {
 
+// libmpcdec mpc_reader callback table (embedded inside DecoderMPC8Cursor at +0x30).
+struct MpcReaderLayout {
+    void *read;     // +0x00
+    void *seek;     // +0x04
+    void *tell;     // +0x08
+    void *getSize;  // +0x0c
+    void *canSeek;  // +0x10
+    void *data;     // +0x14 (vox::StreamCursorInterface*)
+};
+static_assert(sizeof(MpcReaderLayout) == 24, "MpcReaderLayout size");
 
+// libmpcdec mpc_frame_info layout passed to mpc_demux_decode.
+struct MpcFrameInfo {
+    int32_t  samples;     // +0x00
+    int32_t  bits;        // +0x04 (-1 indicates EOF)
+    float   *buffer;      // +0x08
+    int32_t  isKeyFrame;  // +0x0c
+};
+static_assert(sizeof(MpcFrameInfo) == 16, "MpcFrameInfo size");
 
+// Verified layout of vox::DecoderMPC8Cursor (sizeof = 80).
+struct DecoderMPC8CursorLayout {
+    uint32_t        vtable;             // +0x00
+    uint32_t        channels;           // +0x04
+    uint32_t        sampleRate;         // +0x08
+    int32_t         bitsPerSample;      // +0x0c
+    uint32_t        sampleCount;        // +0x10
+    void           *decoder;            // +0x14
+    void           *streamCursor;       // +0x18
+    bool            loop;               // +0x1c
+    uint8_t         pad1d[3];           // +0x1d..+0x1f
+    uint32_t        currentSample;      // +0x20
+    int32_t         frameSampleCount;   // +0x24
+    int32_t         frameSampleOffset;  // +0x28
+    uint32_t       *demux;              // +0x2c
+    MpcReaderLayout reader;             // +0x30..+0x47
+    float          *decodeBuffer;       // +0x48
+    int32_t         lastError;          // +0x4c
+};
+static_assert(offsetof(DecoderMPC8CursorLayout, channels) == 0x04, "channels offset");
+static_assert(offsetof(DecoderMPC8CursorLayout, sampleCount) == 0x10, "sampleCount offset");
+static_assert(offsetof(DecoderMPC8CursorLayout, streamCursor) == 0x18, "streamCursor offset");
+static_assert(offsetof(DecoderMPC8CursorLayout, loop) == 0x1c, "loop offset");
+static_assert(offsetof(DecoderMPC8CursorLayout, currentSample) == 0x20, "currentSample offset");
+static_assert(offsetof(DecoderMPC8CursorLayout, demux) == 0x2c, "demux offset");
+static_assert(offsetof(DecoderMPC8CursorLayout, reader) == 0x30, "reader offset");
+static_assert(offsetof(DecoderMPC8CursorLayout, decodeBuffer) == 0x48, "decodeBuffer offset");
+static_assert(offsetof(DecoderMPC8CursorLayout, lastError) == 0x4c, "lastError offset");
+static_assert(sizeof(DecoderMPC8CursorLayout) == 80, "DecoderMPC8CursorLayout size");
 
+constexpr int32_t  kStreamVtableIsSeekable   = 20;
+constexpr int32_t  kDecoderVtableSeek        = 44;
+constexpr uint32_t kMpcDecodeBufferBytes     = 0x4800u; // MPC_DECODER_BUFFER_LENGTH * sizeof(float)
+constexpr size_t   kMpcDemuxProfileNameOff   = 344;
 
+// VoxJsonLinearSerializer internal list-stack layout helpers (offsets +0x0c, +0xc0, +0xc8).
+struct JsonBoolListNode {
+    JsonBoolListNode *next;  // +0x00
+    JsonBoolListNode *prev;  // +0x04
+    uint8_t           flag;  // +0x08
+};
+static_assert(offsetof(JsonBoolListNode, flag) == 0x08, "JsonBoolListNode::flag offset");
 
+inline uintptr_t JsonOstreamAddr(void *serializer)
+{
+    return reinterpret_cast<uintptr_t>(serializer) + 0x0cu;
+}
 
+inline JsonBoolListNode *JsonFirstStackSentinel(void *serializer)
+{
+    return reinterpret_cast<JsonBoolListNode *>(reinterpret_cast<uint8_t *>(serializer) + 0xc0);
+}
 
+inline JsonBoolListNode *JsonArrayStackSentinel(void *serializer)
+{
+    return reinterpret_cast<JsonBoolListNode *>(reinterpret_cast<uint8_t *>(serializer) + 0xc8);
+}
 
+inline void JsonWriteBytes(void *serializer, const char *str, size_t len)
+{
+    g4_std_compat::ostream_write(static_cast<int>(JsonOstreamAddr(serializer)), str, static_cast<int>(len));
+}
 
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_fdfd30(void);
+inline bool JsonWriteSeparatorIfActive(void *serializer)
+{
+    JsonBoolListNode *sentinel = JsonFirstStackSentinel(serializer);
+    JsonBoolListNode *head = sentinel->next;
+    if (head == sentinel)
+        return false;
+    if (head->flag != 0)
+        head->flag = 0;
+    else
+        JsonWriteBytes(serializer, ",", 1);
+    return true;
+}
+
+inline void JsonPushFlag(JsonBoolListNode *sentinel, uint8_t value)
+{
+    void *nodeMem = reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(0x0cu)));
+    if (reinterpret_cast<uintptr_t>(nodeMem) != static_cast<uintptr_t>(-8))
+        reinterpret_cast<JsonBoolListNode *>(nodeMem)->flag = value;
+    sub_1901920(nodeMem, sentinel->next);
+}
+
+inline void JsonWriteKeyPrefix(void *serializer, const char *key, size_t keyLen, const char *delim, size_t delimLen)
+{
+    JsonWriteBytes(serializer, "\"", 1);
+    JsonWriteBytes(serializer, key, keyLen);
+    JsonWriteBytes(serializer, delim, delimLen);
+}
+
+inline void JsonWriteStringField(void *serializer, const char *key, const char *value)
+{
+    if (!JsonWriteSeparatorIfActive(serializer))
+        return;
+    JsonWriteKeyPrefix(serializer, key, std::strlen(key), "\":\"", 3);
+    JsonWriteBytes(serializer, value, std::strlen(value));
+    JsonWriteBytes(serializer, "\"", 1);
+}
+
+inline void JsonWriteIntField(void *serializer, const char *key, int32_t value)
+{
+    if (!JsonWriteSeparatorIfActive(serializer))
+        return;
+    JsonWriteKeyPrefix(serializer, key, std::strlen(key), "\":", 2);
+    g4_std::ostream::op_shl_int(static_cast<int>(JsonOstreamAddr(serializer)), value);
+}
+
+inline void JsonWriteUIntField(void *serializer, const char *key, uint32_t value)
+{
+    if (!JsonWriteSeparatorIfActive(serializer))
+        return;
+    JsonWriteKeyPrefix(serializer, key, std::strlen(key), "\":", 2);
+    sub_192D8B0(static_cast<int>(JsonOstreamAddr(serializer)), static_cast<int>(value));
+}
+
+inline void JsonBeginTypedObject(void *serializer, const char *typeName)
+{
+    JsonBoolListNode *arraySentinel = JsonArrayStackSentinel(serializer);
+    JsonBoolListNode *arrayHead = arraySentinel->next;
+    if (arrayHead != arraySentinel && arrayHead->flag != 0)
+    {
+        if (!JsonWriteSeparatorIfActive(serializer))
+            return;
+    }
+
+    JsonPushFlag(JsonFirstStackSentinel(serializer), 1);
+    JsonPushFlag(arraySentinel, 0);
+    JsonWriteBytes(serializer, "{", 1);
+    JsonWriteStringField(serializer, "type", typeName);
+}
+
+inline void JsonEndObject(void *serializer)
+{
+    JsonBoolListNode *firstSentinel = JsonFirstStackSentinel(serializer);
+    JsonBoolListNode *arraySentinel = JsonArrayStackSentinel(serializer);
+    JsonBoolListNode *firstHead = firstSentinel->next;
+    if (firstHead == firstSentinel || arraySentinel->next == arraySentinel)
+        return;
+
+    sub_1901940(firstHead);
+    opDelete(firstHead);
+    JsonBoolListNode *arrayHead = arraySentinel->next;
+    sub_1901940(arrayHead);
+    opDelete(arrayHead);
+    JsonWriteBytes(serializer, "}", 1);
+}
+
+inline void CopyOrConvertSamples(
+    vox::DecoderMPC8Cursor::Self *self,
+    int32_t bitsPerSample,
+    int16_t *outBuffer,
+    int32_t destSampleOffset,
+    float *srcBuffer,
+    int32_t sampleValueCount)
+{
+    if (bitsPerSample == 32)
+    {
+        std::memcpy(
+            outBuffer + 2 * destSampleOffset,
+            srcBuffer,
+            static_cast<size_t>(sampleValueCount) * sizeof(float));
+    }
+    else
+    {
+        vox::DecoderMPC8Cursor::ConvertFloatToShort(
+            self, outBuffer + destSampleOffset, srcBuffer, sampleValueCount);
+    }
+}
+
+} // namespace
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderMPC8Cursor::HasData  (binary VA: 0xfdf960)
@@ -24,63 +206,45 @@ extern "C" void g4r_fdfd30(void);
 // ----------------------------------------------------------------------------
 bool vox::DecoderMPC8Cursor::HasData(vox::DecoderMPC8Cursor::Self *self)
 {
-  bool result;
-  unsigned int v2;
-  unsigned int v3;
+    auto *cursor = reinterpret_cast<DecoderMPC8CursorLayout *>(self);
+    if (cursor->streamCursor == nullptr || cursor->lastError != 0)
+        return false;
 
-  result = false;
-  if ( *((uint32_t *)self + 6) != 0 && *((uint32_t *)self + 19) == 0 )
-  {
-    v2 = *((uint32_t *)self + 8);
-    v3 = *((uint32_t *)self + 4);
-    if ( v2 >= v3 && *((uint8_t *)self + 28) != 0 )
-    {
-      G4_VCALL<void>(self, 44, 0);
-      v2 = *((uint32_t *)self + 8);
-      v3 = *((uint32_t *)self + 4);
-    }
-    return v2 < v3;
-  }
-  return result;
+    if (cursor->currentSample >= cursor->sampleCount && cursor->loop)
+        G4_VCALL<void>(cursor, kDecoderVtableSeek, 0);
+
+    return cursor->currentSample < cursor->sampleCount;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderMPC8Cursor::Seek  (binary VA: 0xfdf9b0)
 // Original: vox::DecoderMPC8Cursor::Seek
 // ----------------------------------------------------------------------------
-int vox::DecoderMPC8Cursor::Seek(vox::DecoderMPC8Cursor::Self *self, unsigned int a2)
+int vox::DecoderMPC8Cursor::Seek(vox::DecoderMPC8Cursor::Self *self, unsigned int samplePos)
 {
-  int result;
-  uint32_t *demux;
-  unsigned int sampleCount;
-  int error;
+    auto *cursor = reinterpret_cast<DecoderMPC8CursorLayout *>(self);
+    if (cursor->demux == nullptr)
+        return -1;
 
-  vox::VoxThread::GetCurThreadId();
-  sub_BA06A0();
-  result = -1;
-  demux = *((uint32_t **)self + 11);
-  if ( demux != nullptr )
-  {
-    sampleCount = *((uint32_t *)self + 4);
-    if ( a2 > sampleCount )
+    const uint32_t sampleCount = cursor->sampleCount;
+    if (samplePos > sampleCount)
     {
-      if ( *((uint8_t *)self + 28) == 0 )
-        a2 = sampleCount;
-      else
-        a2 = sampleCount != 0 ? a2 % sampleCount : 0;
+        if (cursor->loop)
+            samplePos = (sampleCount != 0) ? (samplePos % sampleCount) : 0;
+        else
+            samplePos = sampleCount;
     }
-    error = mpc_demux_seek_sample(demux, a2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
-    *((uint32_t *)self + 19) = error;
-    if ( error == 0 )
-    {
-      *((uint32_t *)self + 8) = a2;
-      *((uint32_t *)self + 9) = 0;
-      *((uint32_t *)self + 10) = 0;
-      result = 0;
-    }
-  }
-  sub_BA06B0();
-  return result;
+
+    const int error = mpc_demux_seek_sample(
+        cursor->demux, samplePos, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    cursor->lastError = error;
+    if (error != 0)
+        return -1;
+
+    cursor->currentSample     = samplePos;
+    cursor->frameSampleCount  = 0;
+    cursor->frameSampleOffset = 0;
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -89,7 +253,13 @@ int vox::DecoderMPC8Cursor::Seek(vox::DecoderMPC8Cursor::Self *self, unsigned in
 // ----------------------------------------------------------------------------
 void vox::DecoderMPC8Cursor::Destroy(vox::DecoderMPC8Cursor::Self *self)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_fdfd30)((uint32_t)(uintptr_t)self);
+    auto *cursor = reinterpret_cast<DecoderMPC8CursorLayout *>(self);
+    cursor->vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208CDC8));
+    if (cursor->demux != nullptr)
+        mpc_demux_exit(cursor->demux);
+    if (cursor->decodeBuffer != nullptr)
+        VoxFreeInternal(cursor->decodeBuffer);
+    cursor->vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208CD28));
 }
 
 // ----------------------------------------------------------------------------
@@ -98,8 +268,8 @@ void vox::DecoderMPC8Cursor::Destroy(vox::DecoderMPC8Cursor::Self *self)
 // ----------------------------------------------------------------------------
 void vox::DecoderMPC8Cursor::Destroy_eafdfdd0(vox::DecoderMPC8Cursor::Self *self)
 {
-  vox::DecoderMPC8Cursor::Destroy(self);
-  opDelete(self);
+    vox::DecoderMPC8Cursor::Destroy(self);
+    opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -108,468 +278,228 @@ void vox::DecoderMPC8Cursor::Destroy_eafdfdd0(vox::DecoderMPC8Cursor::Self *self
 // ----------------------------------------------------------------------------
 bool vox::DecoderMPC8Cursor::IsSeekable(vox::DecoderMPC8Cursor::Self *self)
 {
-  return (bool)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fdfe10)((uint32_t)(uintptr_t)self);
+    const auto *cursor = reinterpret_cast<const DecoderMPC8CursorLayout *>(self);
+    if (cursor->streamCursor == nullptr)
+        return false;
+
+    return cursor->sampleCount != 0
+        && G4_VCALL<uint8_t>(cursor->streamCursor, kStreamVtableIsSeekable) != 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderMPC8Cursor::Serialize  (binary VA: 0xfdfea0)
 // Original: vox::DecoderMPC8Cursor::Serialize
 // ----------------------------------------------------------------------------
-int vox::DecoderMPC8Cursor::Serialize(uint32_t *a1, void *a2_ptr, int a3, char a4)
+int vox::DecoderMPC8Cursor::Serialize(uint32_t *selfRaw, void *serializer, int flagsLow, char flagsHigh)
 {
-  int a2 = (int)(uintptr_t)a2_ptr;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  uint8_t *v8;
-  const char *v9;
-  int v10;
-  size_t v11;
-  void *v12;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  char *v19;
-  char *v20;
-  char *s;
-  char *v22;
-  char *v23;
-  char *v24;
-  char *v25;
-  void *v26;
-  uint8_t *v27;
+    (void)flagsLow;
+    const auto *cursor = reinterpret_cast<const DecoderMPC8CursorLayout *>(selfRaw);
 
-  v4 = *(uint32_t *)(a2 + 200);
-  if ( v4 == a2 + 200 )
-  {
-    v5 = a2 + 12;
-    v27 = (uint8_t *)(a2 + 192);
-  }
-  else
-  {
-    v5 = a2 + 12;
-    v27 = (uint8_t *)(a2 + 192);
-    if ( *(uint8_t *)(v4 + 8) != 0 )
-    {
-      v8 = *(uint8_t **)(a2 + 192);
-      if ( v8 == (uint8_t *)(a2 + 192) )
-        goto LABEL_11;
-      if ( v8[8] != 0 )
-        v8[8] = 0;
-      else
-        g4_std_compat::ostream_write(a2 + 12, ",", 1);
-    }
-  }
-  v19 = *(char **)(a2 + 192);
-  v6 = opNew(0xCu);
-  if ( v6 != -8 )
-    *(uint8_t *)(v6 + 8) = 1;
-  sub_1901920(v6, v19);
-  v20 = *(char **)(a2 + 200);
-  v7 = opNew(0xCu);
-  if ( v7 != -8 )
-    *(uint8_t *)(v7 + 8) = 0;
-  sub_1901920(v7, v20);
-  g4_std_compat::ostream_write(v5, "{", 1);
-  v8 = *(uint8_t **)(a2 + 192);
-  if ( v8 != v27 )
-  {
-    if ( v8[8] != 0 )
-      v8[8] = 0;
-    else
-      g4_std_compat::ostream_write(v5, ",", 1);
-    g4_std_compat::ostream_write(v5, "\"", 1);
-    g4_std_compat::ostream_write(v5, "type", 4);
-    g4_std_compat::ostream_write(v5, "\":\"", 3);
-    g4_std_compat::ostream_write(v5, "MPC", 3);
-    g4_std_compat::ostream_write(v5, "\"", 1);
-    v8 = *(uint8_t **)(a2 + 192);
-  }
-LABEL_11:
-  v9 = *(const char **)(a1[11] + 344);
-  if ( (a4 & 2) != 0 )
-  {
-    if ( v9 == nullptr )
-      v9 = "Unknown";
-    if ( v8 != v27 )
-    {
-      if ( v8[8] != 0 )
-      {
-        v8[8] = 0;
-        v10 = a2 + 12;
-      }
-      else
-      {
-        v25 = (char *)v9;
-        v10 = a2 + 12;
-        g4_std_compat::ostream_write(a2 + 12, ",", 1);
-        v9 = v25;
-      }
-      s = (char *)v9;
-      g4_std_compat::ostream_write(v10, "\"", 1);
-      g4_std_compat::ostream_write(v10, "compression", 11);
-      g4_std_compat::ostream_write(v10, "\":\"", 3);
-      v11 = strlen(s);
-      g4_std_compat::ostream_write(v10, s, v11);
-      g4_std_compat::ostream_write(v10, "\"", 1);
-      v8 = *(uint8_t **)(a2 + 192);
-    }
-  }
-  if ( (a4 & 4) != 0 && v27 != v8 )
-  {
-    if ( v8[8] != 0 )
-    {
-      v8[8] = 0;
-      v18 = a2 + 12;
-    }
-    else
-    {
-      v18 = a2 + 12;
-      g4_std_compat::ostream_write(a2 + 12, ",", 1);
-    }
-    v24 = (char *)a1[1];
-    g4_std_compat::ostream_write(v18, "\"", 1);
-    g4_std_compat::ostream_write(v18, "channel", 7);
-    g4_std_compat::ostream_write(v18, "\":", 2);
-    g4_std::ostream::op_shl_int(v18, v24);
-    v8 = *(uint8_t **)(a2 + 192);
-  }
-  if ( (a4 & 8) != 0 && v8 != v27 )
-  {
-    if ( v8[8] != 0 )
-    {
-      v8[8] = 0;
-      v17 = a2 + 12;
-    }
-    else
-    {
-      v17 = a2 + 12;
-      g4_std_compat::ostream_write(a2 + 12, ",", 1);
-    }
-    v23 = (char *)a1[2];
-    g4_std_compat::ostream_write(v17, "\"", 1);
-    g4_std_compat::ostream_write(v17, "sample_rate", 11);
-    g4_std_compat::ostream_write(v17, "\":", 2);
-    g4_std::ostream::op_shl_int(v17, v23);
-    v8 = *(uint8_t **)(a2 + 192);
-  }
-  if ( (a4 & 0x10) != 0 && v27 != v8 )
-  {
-    if ( v8[8] != 0 )
-    {
-      v8[8] = 0;
-      v16 = a2 + 12;
-    }
-    else
-    {
-      v16 = a2 + 12;
-      g4_std_compat::ostream_write(a2 + 12, ",", 1);
-    }
-    v22 = (char *)a1[4];
-    g4_std_compat::ostream_write(v16, "\"", 1);
-    g4_std_compat::ostream_write(v16, "sample_count", 12);
-    g4_std_compat::ostream_write(v16, "\":", 2);
-    sub_192D8B0(v16, v22);
-    v8 = *(uint8_t **)(a2 + 192);
-  }
-  if ( (a4 & 0x20) != 0 )
-  {
-    if ( v27 == v8 )
-      return 0;
-    if ( v8[8] != 0 )
-    {
-      v8[8] = 0;
-      v14 = a2 + 12;
-    }
-    else
-    {
-      v14 = a2 + 12;
-      g4_std_compat::ostream_write(a2 + 12, ",", 1);
-    }
-    v15 = a1[3];
-    g4_std_compat::ostream_write(v14, "\"", 1);
-    g4_std_compat::ostream_write(v14, "bit_per_sample", 14);
-    g4_std_compat::ostream_write(v14, "\":", 2);
-    g4_std::ostream::op_shl_int(v14, v15);
-    v8 = *(uint8_t **)(a2 + 192);
-  }
-  if ( v27 != v8 && a2 + 200 != *(uint32_t *)(a2 + 200) )
-  {
-    v26 = v8;
-    sub_1901940(v8);
-    opDelete(v26);
-    v12 = *(void **)(a2 + 200);
-    sub_1901940(v12);
-    opDelete(v12);
-    g4_std_compat::ostream_write(a2 + 12, "}", 1);
-  }
-  return 0;
+    JsonBeginTypedObject(serializer, "MPC");
+
+    const char *profileName = *reinterpret_cast<const char *const *>(
+        reinterpret_cast<const uint8_t *>(cursor->demux) + kMpcDemuxProfileNameOff);
+    if ((flagsHigh & 0x02) != 0)
+        JsonWriteStringField(serializer, "compression", (profileName != nullptr) ? profileName : "Unknown");
+    if ((flagsHigh & 0x04) != 0)
+        JsonWriteIntField(serializer, "channel", static_cast<int32_t>(cursor->channels));
+    if ((flagsHigh & 0x08) != 0)
+        JsonWriteIntField(serializer, "sample_rate", static_cast<int32_t>(cursor->sampleRate));
+    if ((flagsHigh & 0x10) != 0)
+        JsonWriteUIntField(serializer, "sample_count", cursor->sampleCount);
+    if ((flagsHigh & 0x20) != 0)
+        JsonWriteIntField(serializer, "bit_per_sample", cursor->bitsPerSample);
+
+    JsonEndObject(serializer);
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderMPC8Cursor::Construct  (binary VA: 0xfe05b0)
 // Original: vox::DecoderMPC8Cursor::DecoderMPC8Cursor
 // ----------------------------------------------------------------------------
-int vox::DecoderMPC8Cursor::Construct(int a1, int a2, int a3)
+int vox::DecoderMPC8Cursor::Construct(int selfRaw, int decoderRaw, int streamCursorRaw)
 {
-  int v3;
-  uint32_t *v4;
-  int v5;
-  int v6;
-  vox::VoxThread::Self *v8;
-  int CurThreadId;
-  alignas(16) uint32_t v10[91];
+    auto *cursor = reinterpret_cast<DecoderMPC8CursorLayout *>(static_cast<uintptr_t>(selfRaw));
+    cursor->vtable            = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208CDC8));
+    cursor->channels          = 0;
+    cursor->sampleRate        = 0;
+    cursor->bitsPerSample     = 0;
+    cursor->sampleCount       = 0;
+    cursor->decoder           = reinterpret_cast<void *>(static_cast<uintptr_t>(decoderRaw));
+    cursor->streamCursor      = reinterpret_cast<void *>(static_cast<uintptr_t>(streamCursorRaw));
+    cursor->loop              = false;
+    cursor->currentSample     = 0;
+    cursor->frameSampleCount  = 0;
+    cursor->frameSampleOffset = 0;
+    cursor->demux             = nullptr;
+    cursor->decodeBuffer      = nullptr;
+    cursor->lastError         = 0;
 
-  *(uint32_t *)(a1 + 20) = a2;
-  *(uint32_t *)(a1 + 24) = a3;
-  *(uint32_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 8) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint8_t *)(a1 + 28) = 0;
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_208CDC8);
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 72) = 0;
-  *(uint32_t *)(a1 + 76) = 0;
-  CurThreadId = vox::VoxThread::GetCurThreadId(v8);
-  sub_BA06A0("DecoderMPC8Cursor::DecoderMPC8Cursor", CurThreadId);
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 48) = (uint32_t)(uintptr_t)(mpc_read);
-  *(uint32_t *)(a1 + 52) = (uint32_t)(uintptr_t)(mpc_seek);
-  *(uint32_t *)(a1 + 56) = (uint32_t)(uintptr_t)(mpc_tell);
-  *(uint32_t *)(a1 + 64) = (uint32_t)(uintptr_t)(mpc_canseek);
-  *(uint32_t *)(a1 + 60) = (uint32_t)(uintptr_t)(mpc_getsize);
-  *(uint32_t *)(a1 + 68) = a3;
-  v3 = VoxAllocInternal(
-         0x4800u,
-         0,
-         (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_mpc8.cpp"),
-         (int)(uintptr_t)("DecoderMPC8Cursor"),
-         114);
-  *(uint32_t *)(a1 + 72) = v3;
-  if ( v3 != 0 )
-  {
-    v4 = (uint32_t *)mpc_demux_init(a1 + 48);
-    *(uint32_t *)(a1 + 44) = (uint32_t)(uintptr_t)(v4);
-  }
-  else
-  {
-    v4 = *(uint32_t **)(a1 + 44);
-  }
-  if ( v4 != nullptr && v4[1] != 0 && *v4 != 0 )
-  {
-    mpc_demux_get_info(v4, v10);
-    v5 = v10[1];
-    *(uint32_t *)(a1 + 12) = 16;
-    *(uint32_t *)(a1 + 4) = v5;
-    v6 = *(uint32_t *)(a2 + 4);
-    if ( v6 <= 0 )
-      v6 = v10[0];
-    *(uint32_t *)(a1 + 8) = v6;
-    *(uint32_t *)(a1 + 16) = v10[13];
-  }
-  else
-  {
-    *(uint32_t *)(a1 + 4) = 0;
-    *(uint32_t *)(a1 + 8) = 0;
-    *(uint32_t *)(a1 + 12) = 0;
-    *(uint32_t *)(a1 + 16) = 0;
-  }
-  { sub_BA06B0("DecoderMPC8Cursor::DecoderMPC8Cursor", CurThreadId); return 0; }
+    cursor->reader.read    = reinterpret_cast<void *>(mpc_read);
+    cursor->reader.seek    = reinterpret_cast<void *>(mpc_seek);
+    cursor->reader.tell    = reinterpret_cast<void *>(mpc_tell);
+    cursor->reader.getSize = reinterpret_cast<void *>(mpc_getsize);
+    cursor->reader.canSeek = reinterpret_cast<void *>(mpc_canseek);
+    cursor->reader.data    = cursor->streamCursor;
+
+    cursor->decodeBuffer = reinterpret_cast<float *>(static_cast<uintptr_t>(VoxAllocInternal(
+        kMpcDecodeBufferBytes,
+        0,
+        static_cast<int>(reinterpret_cast<uintptr_t>("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_mpc8.cpp")),
+        static_cast<int>(reinterpret_cast<uintptr_t>("DecoderMPC8Cursor")),
+        114)));
+
+    if (cursor->decodeBuffer != nullptr)
+    {
+        cursor->demux = mpc_demux_init(
+            reinterpret_cast<int (**)(uint32_t, int, int)>(&cursor->reader));
+    }
+
+    if (cursor->demux != nullptr && cursor->demux[1] != 0 && cursor->demux[0] != 0)
+    {
+        alignas(16) uint32_t streamInfo[91] = {};
+        mpc_demux_get_info(
+            static_cast<int>(reinterpret_cast<uintptr_t>(cursor->demux)),
+            reinterpret_cast<uint8_t *>(streamInfo));
+
+        cursor->bitsPerSample = 16;
+        cursor->channels      = streamInfo[1];
+        const int32_t overrideRate = *reinterpret_cast<const int32_t *>(
+            static_cast<uintptr_t>(decoderRaw) + 4);
+        cursor->sampleRate    = (overrideRate > 0) ? static_cast<uint32_t>(overrideRate) : streamInfo[0];
+        cursor->sampleCount   = streamInfo[13];
+    }
+    else
+    {
+        cursor->channels      = 0;
+        cursor->sampleRate    = 0;
+        cursor->bitsPerSample = 0;
+        cursor->sampleCount   = 0;
+    }
+
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderMPC8Cursor::ConvertFloatToShort  (binary VA: 0xfe0890)
 // Original: vox::DecoderMPC8Cursor::ConvertFloatToShort
 // ----------------------------------------------------------------------------
-void vox::DecoderMPC8Cursor::ConvertFloatToShort(vox::DecoderMPC8Cursor::Self *self, int16_t *a2, float *a3, int a4)
+void vox::DecoderMPC8Cursor::ConvertFloatToShort(
+    vox::DecoderMPC8Cursor::Self *self, int16_t *outSamples, float *inSamples, int sampleCount)
 {
-  int i;
-  int v5;
-  vox::VoxThread::Self *v6;
-
-  vox::VoxThread::GetCurThreadId(v6);
-  sub_BA06A0();
-  if ( a4 > 0 )
-  {
-    for ( i = 0; i != a4; ++i )
+    (void)self;
+    for (int i = 0; i < sampleCount; ++i)
     {
-      while ( 1 )
-      {
-        v5 = (int)(float)(a3[i] * 32768.0);
-        if ( (unsigned int)(v5 + 0x8000) <= 0xFFFF )
-          break;
-        a2[i++] = ((v5 >> 31) & 1) + 0x7FFF;
-        if ( i == a4 )
-          goto LABEL_6;
-      }
-      a2[i] = v5;
+        const int32_t scaled = static_cast<int32_t>(inSamples[i] * 32768.0f);
+        if (scaled < -32768)
+            outSamples[i] = -32768;
+        else if (scaled > 32767)
+            outSamples[i] = 32767;
+        else
+            outSamples[i] = static_cast<int16_t>(scaled);
     }
-  }
-LABEL_6:
-  sub_BA06B0();
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderMPC8Cursor::Decode  (binary VA: 0xfe0940)
 // Original: vox::DecoderMPC8Cursor::Decode
 // ----------------------------------------------------------------------------
-int vox::DecoderMPC8Cursor::Decode(vox::DecoderMPC8Cursor::Self *self, int16_t *a2, int a3)
+int vox::DecoderMPC8Cursor::Decode(vox::DecoderMPC8Cursor::Self *self, int16_t *outBuffer, int byteCount)
 {
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  char v9;
-  int v10;
-  int v12;
-  float *v13;
-  int v14;
-  int v15;
-  bool v16;
-  int v17;
-  int v18;
-  int v19;
-  vox::VoxThread::Self *dest;
-  union { int v21; int v22; };
-  union { int v23; int v24; };
-  int v25;
-  union {
-    alignas(16) uint8_t _g4_raw[16];
-    int _m0;
-    struct { uint8_t _p[4]; int _m; } _s1;
-    struct { uint8_t _p[8]; float *_m; } _s2;
-    struct { uint8_t _p[12]; int _m; } _s3;
-  } _g4_u0;
-  int &v26 = _g4_u0._m0;
-  int &v27 = _g4_u0._s1._m;
-  float *&src = _g4_u0._s2._m;
-  int &v29 = _g4_u0._s3._m;
+    auto *cursor = reinterpret_cast<DecoderMPC8CursorLayout *>(self);
+    if (cursor->demux == nullptr)
+        return 0;
 
-  v3 = 0;
-  vox::VoxThread::GetCurThreadId(dest);
-  sub_BA06A0();
-  if ( *((uint32_t *)self + 11) != 0 )
-  {
-    v25 = *((uint32_t *)self + 3);
-    v23 = *((uint32_t *)self + 1);
-    v4 = *((uint32_t *)self + 9);
-    v5 = 0;
-    v6 = a3 / (v23 * (v25 >> 3));
-    v7 = *((uint32_t *)self + 10);
-    v8 = v6;
-    if ( v7 < v4 )
+    const int32_t bitsPerSample  = cursor->bitsPerSample;
+    const int32_t channels       = static_cast<int32_t>(cursor->channels);
+    const int32_t requestedFrames = byteCount / (channels * (bitsPerSample >> 3));
+    int32_t remainingFrames = requestedFrames;
+    int32_t framesWritten   = 0;
+
+    // Drain any buffered samples left over from the previous decoded MPC frame.
+    if (cursor->frameSampleOffset < cursor->frameSampleCount)
     {
-      v12 = v4 - v7;
-      if ( v6 >= v4 - v7 )
-      {
-        v22 = v4 - v7;
-        if ( v25 == 32 )
-          memcpy(a2, (const void *)(*((uint32_t *)self + 18) + 4 * v23 * v7), 4 * v12 * v23);
-        else
-          vox::DecoderMPC8Cursor::ConvertFloatToShort(
-            self,
-            a2,
-            (float *)(*((uint32_t *)self + 18) + 4 * v23 * v7),
-            v12 * v23);
-        v5 = v22;
-        *((uint32_t *)self + 10) += v22;
-        v8 = v6 - v22;
-        *((uint32_t *)self + 8) += v22;
-      }
-      else
-      {
-        if ( v25 == 32 )
-          memcpy(a2, (const void *)(*((uint32_t *)self + 18) + 4 * v23 * v7), 4 * v6 * v23);
-        else
-          vox::DecoderMPC8Cursor::ConvertFloatToShort(
-            self,
-            a2,
-            (float *)(*((uint32_t *)self + 18) + 4 * v23 * v7),
-            v6 * v23);
-        *((uint32_t *)self + 10) += v6;
-        *((uint32_t *)self + 8) += v6;
-        v5 = a3 / (v23 * (v25 >> 3));
-        v8 = 0;
-      }
+        const int32_t bufferedFrames = cursor->frameSampleCount - cursor->frameSampleOffset;
+        const int32_t copyFrames     = (remainingFrames < bufferedFrames) ? remainingFrames : bufferedFrames;
+        float *srcPtr                = cursor->decodeBuffer + cursor->frameSampleOffset * channels;
+
+        CopyOrConvertSamples(self, bitsPerSample, outBuffer, 0, srcPtr, copyFrames * channels);
+
+        cursor->frameSampleOffset += copyFrames;
+        cursor->currentSample     += static_cast<uint32_t>(copyFrames);
+        framesWritten              = copyFrames;
+        remainingFrames            = requestedFrames - copyFrames;
     }
-    v21 = v5;
-    v9 = vox::DecoderMPC8Cursor::CheckForEndOfSample(self);
-    v10 = v21;
-    if ( v9 == 0 )
+
+    if (static_cast<uint8_t>(vox::DecoderMPC8Cursor::CheckForEndOfSample(self)) == 0 && remainingFrames > 0)
     {
-      v13 = *((float **)self + 18);
-      v26 = 0;
-      v27 = 0;
-      v29 = 0;
-      src = v13;
-      if ( v8 > 0 )
-      {
-        while ( 1 )
+        MpcFrameInfo frameInfo = {};
+        frameInfo.buffer = cursor->decodeBuffer;
+
+        while (remainingFrames > 0)
         {
-          v14 = mpc_demux_decode(*((uint32_t *)self + 11), &v26);
-          v15 = v26;
-          v16 = v27 == -1;
-          *((uint32_t *)self + 19) = v14;
-          *((uint32_t *)self + 10) = 0;
-          *((uint32_t *)self + 9) = v15;
-          if ( v16 )
-          {
-            v19 = *((uint32_t *)self + 4);
-            *((uint32_t *)self + 9) = 0;
-            *((uint32_t *)self + 8) = v19;
-            if ( v14 != 0 )
-              goto LABEL_21;
-            v15 = 0;
-          }
-          v17 = *((uint32_t *)self + 1);
-          v24 = v17 * (v6 - v8);
-          if ( v8 < v15 )
-          {
-            if ( *((uint32_t *)self + 3) == 32 )
-              memcpy(&a2[2 * v17 * (v6 - v8)], src, 4 * v8 * v17);
-            else
-              vox::DecoderMPC8Cursor::ConvertFloatToShort(self, &a2[v24], src, v8 * v17);
-            *((uint32_t *)self + 10) += v8;
-            *((uint32_t *)self + 8) += v8;
-            v8 = 0;
-            if ( (uint8_t)vox::DecoderMPC8Cursor::CheckForEndOfSample(self) != 0 )
+            const int32_t err = mpc_demux_decode(
+                cursor->demux, static_cast<int>(reinterpret_cast<uintptr_t>(&frameInfo)));
+            int32_t decodedFrames     = frameInfo.samples;
+            cursor->lastError         = err;
+            cursor->frameSampleOffset = 0;
+            cursor->frameSampleCount  = decodedFrames;
+
+            if (frameInfo.bits == -1)
             {
-LABEL_21:
-              v10 = v6 - v8;
-              break;
+                cursor->frameSampleCount = 0;
+                cursor->currentSample    = cursor->sampleCount;
+                if (err != 0)
+                    break;
+                decodedFrames = 0;
             }
-          }
-          else
-          {
-            if ( *((uint32_t *)self + 3) == 32 )
-              memcpy(&a2[2 * v24], src, 4 * v17 * v15);
-            else
-              vox::DecoderMPC8Cursor::ConvertFloatToShort(self, &a2[v24], src, v17 * v15);
-            v18 = *((uint32_t *)self + 9);
-            *((uint32_t *)self + 10) += v18;
-            *((uint32_t *)self + 8) += v18;
-            v8 -= v18;
-            if ( (uint8_t)vox::DecoderMPC8Cursor::CheckForEndOfSample(self) != 0 )
-              goto LABEL_21;
-          }
-          if ( v8 <= 0 )
-            goto LABEL_21;
+
+            const int32_t ch           = static_cast<int32_t>(cursor->channels);
+            const int32_t destOffset   = ch * (requestedFrames - remainingFrames);
+            const int32_t copyFrames   = (remainingFrames < decodedFrames) ? remainingFrames : decodedFrames;
+
+            CopyOrConvertSamples(self, cursor->bitsPerSample, outBuffer, destOffset, frameInfo.buffer, copyFrames * ch);
+
+            const int32_t advanceFrames = (remainingFrames < decodedFrames) ? remainingFrames : cursor->frameSampleCount;
+            cursor->frameSampleOffset += advanceFrames;
+            cursor->currentSample     += static_cast<uint32_t>(advanceFrames);
+            remainingFrames           -= advanceFrames;
+
+            if (static_cast<uint8_t>(vox::DecoderMPC8Cursor::CheckForEndOfSample(self)) != 0)
+                break;
         }
-      }
+
+        framesWritten = requestedFrames - remainingFrames;
     }
-    v3 = v10 * *((uint32_t *)self + 1) * (*((int *)self + 3) >> 3);
-  }
-  sub_BA06B0();
-  return v3;
+
+    return framesWritten * static_cast<int32_t>(cursor->channels) * (cursor->bitsPerSample >> 3);
+}
+
+// ----------------------------------------------------------------------------
+// Function: vox::DecoderMPC8Cursor::CheckForEndOfSample  (binary VA: 0xfe07d0)
+// Original: vox::DecoderMPC8Cursor::CheckForEndOfSample
+// ----------------------------------------------------------------------------
+int vox::DecoderMPC8Cursor::CheckForEndOfSample(void *self)
+{
+    auto *cursor = reinterpret_cast<DecoderMPC8CursorLayout *>(self);
+    if (cursor->currentSample != cursor->sampleCount)
+        return 0;
+
+    if (!cursor->loop)
+        return 1;
+
+    if (cursor->demux == nullptr)
+        return 0;
+
+    const int err = mpc_demux_seek_sample(
+        cursor->demux, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+    cursor->lastError = err;
+    if (err != 0)
+        return 1;
+
+    cursor->currentSample = 0;
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -578,7 +508,5 @@ LABEL_21:
 // ----------------------------------------------------------------------------
 void vox::DecoderMPC8Cursor::ConvertFixedToShort()
 {
-  reinterpret_cast<void (*)()>(&g4r_fe0c80)();
+    // Empty in v1.8.2f (libmpcdec built in floating-point mode).
 }
-
-

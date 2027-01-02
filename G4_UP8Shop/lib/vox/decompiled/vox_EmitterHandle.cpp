@@ -2,110 +2,126 @@
 #include "VoxLegacyDecls.h"
 #include "vox_EmitterHandle.h"
 
-// ============================================================================
-// G4_UP8Shop/lib/vox/decompiled/vox_EmitterHandle.cpp
-// Library: vox | Module: vox_EmitterHandle
-// Binary Address Span: 0x1025bf0 .. 0x1025e80 (5 functions)
-// Decompiled via IDA Pro 9.5 MCP (Hex-Rays)
-// ============================================================================
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
 
-// ============================================================================
-// Address:   0x1025bf0 (size: 142 bytes)
-// Symbol:    _ZN3vox13EmitterHandleC1ExPPNS_17VoxEngineInternalEPNS_9HandlableEjj
-// Demangled: vox::EmitterHandle::EmitterHandle(long long,vox::VoxEngineInternal **,vox::Handlable *,unsigned int,unsigned int)
-// ============================================================================
-// Alternative name is '_ZN3vox13EmitterHandleC2ExPPNS_17VoxEngineInternalEPNS_9HandlableEjj'
-struct vox::EmitterHandle::Self *vox::EmitterHandle::Construct(
-        vox::EmitterHandle::Self *self,
-        int64_t a2,
-        vox::VoxEngineInternal::Self **a3,
-        vox::Handlable::Self *a4,
-        unsigned int a5,
-        unsigned int a6)
+namespace {
+
+struct EmitterHandleLayout {
+  uintptr_t vptr;                          // +0x00
+  uint32_t idLo;                           // +0x04 (split int64_t for ARM32 4-byte alignment)
+  uint32_t idHi;                           // +0x08
+  uint32_t cookie0;                        // +0x0c
+  uint32_t cookie1;                        // +0x10
+  vox::Handlable::Self *object;            // +0x14
+  vox::VoxEngineInternal::Self **enginePtr; // +0x18
+  vox::Handlable::Self *cachedObject;      // +0x1c
+};
+
+static_assert(offsetof(EmitterHandleLayout, vptr) == 0x00, "layout mismatch");
+static_assert(offsetof(EmitterHandleLayout, idLo) == 0x04, "layout mismatch");
+static_assert(offsetof(EmitterHandleLayout, idHi) == 0x08, "layout mismatch");
+static_assert(offsetof(EmitterHandleLayout, cookie0) == 0x0c, "layout mismatch");
+static_assert(offsetof(EmitterHandleLayout, cookie1) == 0x10, "layout mismatch");
+static_assert(offsetof(EmitterHandleLayout, object) == 0x14, "layout mismatch");
+static_assert(offsetof(EmitterHandleLayout, enginePtr) == 0x18, "layout mismatch");
+static_assert(offsetof(EmitterHandleLayout, cachedObject) == 0x1c, "layout mismatch");
+static_assert(sizeof(EmitterHandleLayout) == 0x20, "size mismatch");
+
+void StoreSplitInt64(uint32_t &lo, uint32_t &hi, int64_t value)
 {
-  struct vox::EmitterHandle::Self *result;
-
-  result = self;
-  *((uint32_t *)self + 1) = a2;
-  *((uint32_t *)self + 3) = a5;
-  *((uint32_t *)self + 4) = a6;
-  *((uint32_t *)self + 2) = HIDWORD(a2);
-  *((uint32_t *)self + 5) = (uint32_t)(uintptr_t)(a4);
-  *((uint32_t *)self + 6) = (uint32_t)(uintptr_t)(a3);
-  *((uint32_t *)self + 7) = (uint32_t)(uintptr_t)(a4);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D8A8);
-  if ( a3 != nullptr && *a3 != nullptr )
-  {
-    if ( a4 != nullptr )
-      return (struct vox::EmitterHandle::Self *)G4_VCALL<int>(a4, 8);
-    else
-      return (struct vox::EmitterHandle::Self *)vox::VoxEngineInternal::IncreaseEmitterObjectRefCount(*a3, self);
-  }
-  return result;
+  uint64_t bits = 0;
+  std::memcpy(&bits, &value, sizeof(bits));
+  lo = static_cast<uint32_t>(bits & 0xffffffffu);
+  hi = static_cast<uint32_t>(bits >> 32);
 }
+
+} // namespace
+
+// ----------------------------------------------------------------------------
+// Function: vox::EmitterHandle::Construct  (binary VA: 0x1025bf0)
+// Original: vox::EmitterHandle::EmitterHandle
+// ----------------------------------------------------------------------------
+struct vox::EmitterHandle::Self *vox::EmitterHandle::Construct(
+    vox::EmitterHandle::Self *self,
+    int64_t id,
+    vox::VoxEngineInternal::Self **enginePtr,
+    vox::Handlable::Self *handlable,
+    unsigned int cookie0,
+    unsigned int cookie1)
+{
+  auto *handle = reinterpret_cast<EmitterHandleLayout *>(self);
+  StoreSplitInt64(handle->idLo, handle->idHi, id);
+  handle->cookie0 = cookie0;
+  handle->cookie1 = cookie1;
+  handle->object = handlable;
+  handle->enginePtr = enginePtr;
+  handle->cachedObject = handlable;
+  handle->vptr = reinterpret_cast<uintptr_t>(&off_208D8A8);
+
+  if (enginePtr != nullptr && *enginePtr != nullptr)
+  {
+    if (handlable != nullptr)
+      G4_VCALL<void>(handlable, 8);
+    else
+      vox::VoxEngineInternal::IncreaseEmitterObjectRefCount(*enginePtr, self);
+  }
+  return self;
+}
+
 // ----------------------------------------------------------------------------
 // Function: vox::EmitterHandle::Construct  (binary VA: 0x1025c80)
 // Original: vox::EmitterHandle::EmitterHandle
 // ----------------------------------------------------------------------------
-vox::EmitterHandle::Self * vox::EmitterHandle::Construct(vox::EmitterHandle::Self *self, const vox::EmitterHandle::Self *a2)
+vox::EmitterHandle::Self * vox::EmitterHandle::Construct(
+    vox::EmitterHandle::Self *self,
+    const vox::EmitterHandle::Self *otherSelf)
 {
-  vox::EmitterHandle::Self *result;
-  int v3;
-  vox::VoxEngineInternal::Self **v4;
+  auto *handle = reinterpret_cast<EmitterHandleLayout *>(self);
+  const auto *other = reinterpret_cast<const EmitterHandleLayout *>(otherSelf);
 
-  result = self;
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_204A0C8);
-  v3 = *((uint32_t *)a2 + 1);
-  *((uint32_t *)self + 2) = *((uint32_t *)a2 + 2);
-  *((uint32_t *)self + 1) = v3;
-  *((uint32_t *)self + 3) = *((uint32_t *)a2 + 3);
-  *((uint32_t *)self + 4) = *((uint32_t *)a2 + 4);
-  *((uint32_t *)self + 5) = *((uint32_t *)a2 + 5);
-  v4 = *((vox::VoxEngineInternal::Self ***)a2 + 6);
-  *((uint32_t *)self + 6) = (uint32_t)(uintptr_t)(v4);
-  *((uint32_t *)self + 7) = *((uint32_t *)a2 + 7);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D8A8);
-  if ( v4 != nullptr && *v4 != nullptr )
-    return (vox::EmitterHandle::Self *)vox::VoxEngineInternal::IncreaseEmitterObjectRefCount(*v4, self);
-  return result;
+  handle->vptr = reinterpret_cast<uintptr_t>(&off_204A0C8);
+  handle->idLo = other->idLo;
+  handle->idHi = other->idHi;
+  handle->cookie0 = other->cookie0;
+  handle->cookie1 = other->cookie1;
+  handle->object = other->object;
+  handle->enginePtr = other->enginePtr;
+  handle->cachedObject = other->cachedObject;
+  handle->vptr = reinterpret_cast<uintptr_t>(&off_208D8A8);
+
+  if (handle->enginePtr != nullptr && *handle->enginePtr != nullptr)
+    vox::VoxEngineInternal::IncreaseEmitterObjectRefCount(*handle->enginePtr, self);
+  return self;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::EmitterHandle::opAssign  (binary VA: 0x1025d80)
 // Original: vox::EmitterHandle::operator=
 // ----------------------------------------------------------------------------
-vox::EmitterHandle::Self * vox::EmitterHandle::opAssign(vox::EmitterHandle::Self *self, const vox::EmitterHandle::Self *a2)
+vox::EmitterHandle::Self * vox::EmitterHandle::opAssign(
+    vox::EmitterHandle::Self *self,
+    const vox::EmitterHandle::Self *otherSelf)
 {
-  vox::VoxEngineInternal::Self **v2;
-  vox::VoxEngineInternal::Self *v3;
-  vox::VoxEngineInternal::Self **v4;
-  int v5;
-  vox::VoxEngineInternal::Self *v6;
-
-  if ( self != a2 )
+  if (self != otherSelf)
   {
-    v2 = *((vox::VoxEngineInternal::Self ***)self + 6);
-    if ( v2 != nullptr )
-    {
-      v3 = *v2;
-      if ( v3 != nullptr )
-        vox::VoxEngineInternal::DecreaseEmitterObjectRefCount(v3, self);
-    }
-    v4 = *((vox::VoxEngineInternal::Self ***)a2 + 6);
-    *((uint32_t *)self + 6) = (uint32_t)(uintptr_t)(v4);
-    v5 = *((uint32_t *)a2 + 2);
-    *((uint32_t *)self + 1) = *((uint32_t *)a2 + 1);
-    *((uint32_t *)self + 2) = v5;
-    *((uint32_t *)self + 3) = *((uint32_t *)a2 + 3);
-    *((uint32_t *)self + 4) = *((uint32_t *)a2 + 4);
-    *((uint32_t *)self + 5) = *((uint32_t *)a2 + 5);
-    *((uint32_t *)self + 7) = *((uint32_t *)a2 + 7);
-    if ( v4 != nullptr )
-    {
-      v6 = *v4;
-      if ( v6 != nullptr )
-        vox::VoxEngineInternal::IncreaseEmitterObjectRefCount(v6, self);
-    }
+    auto *handle = reinterpret_cast<EmitterHandleLayout *>(self);
+    const auto *other = reinterpret_cast<const EmitterHandleLayout *>(otherSelf);
+
+    if (handle->enginePtr != nullptr && *handle->enginePtr != nullptr)
+      vox::VoxEngineInternal::DecreaseEmitterObjectRefCount(*handle->enginePtr, self);
+
+    handle->enginePtr = other->enginePtr;
+    handle->idLo = other->idLo;
+    handle->idHi = other->idHi;
+    handle->cookie0 = other->cookie0;
+    handle->cookie1 = other->cookie1;
+    handle->object = other->object;
+    handle->cachedObject = other->cachedObject;
+
+    if (handle->enginePtr != nullptr && *handle->enginePtr != nullptr)
+      vox::VoxEngineInternal::IncreaseEmitterObjectRefCount(*handle->enginePtr, self);
   }
   return self;
 }
@@ -116,18 +132,11 @@ vox::EmitterHandle::Self * vox::EmitterHandle::opAssign(vox::EmitterHandle::Self
 // ----------------------------------------------------------------------------
 void vox::EmitterHandle::Destroy(vox::EmitterHandle::Self *self)
 {
-  vox::VoxEngineInternal::Self **v1;
-  vox::VoxEngineInternal::Self *v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D8A8);
-  v1 = *((vox::VoxEngineInternal::Self ***)self + 6);
-  if ( v1 != nullptr )
-  {
-    v2 = *v1;
-    if ( v2 != nullptr )
-      vox::VoxEngineInternal::DecreaseEmitterObjectRefCount(v2, self);
-  }
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_204A0C8);
+  auto *handle = reinterpret_cast<EmitterHandleLayout *>(self);
+  handle->vptr = reinterpret_cast<uintptr_t>(&off_208D8A8);
+  if (handle->enginePtr != nullptr && *handle->enginePtr != nullptr)
+    vox::VoxEngineInternal::DecreaseEmitterObjectRefCount(*handle->enginePtr, self);
+  handle->vptr = reinterpret_cast<uintptr_t>(&off_204A0C8);
 }
 
 // ----------------------------------------------------------------------------
@@ -139,5 +148,3 @@ void vox::EmitterHandle::Destroy_ea1025e80(vox::EmitterHandle::Self *self)
   vox::EmitterHandle::Destroy(self);
   opDelete(self);
 }
-
-

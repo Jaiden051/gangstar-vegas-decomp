@@ -3,34 +3,160 @@
 #include "VoxLegacyDecls.h"
 #include "vox_engine.h"
 
+#include <cmath>
+#include <cstring>
 
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_103dee0(void);
+namespace {
+
+void *VoxAllocTag(std::size_t size, const char *file, const char *func, int line)
+{
+  return reinterpret_cast<void *>(static_cast<uintptr_t>(VoxAllocInternal(
+      size,
+      0,
+      static_cast<int>(reinterpret_cast<uintptr_t>(file)),
+      static_cast<int>(reinterpret_cast<uintptr_t>(func)),
+      line)));
+}
+
+struct JsonValueLayout {
+  JsonValueLayout *parent;      // +0x00
+  JsonValueLayout *nextSibling; // +0x04
+  JsonValueLayout *firstChild;  // +0x08
+  JsonValueLayout *lastChild;   // +0x0C
+  char *name;                   // +0x10
+  union {
+    char *stringValue;
+    int32_t intValue;
+    float floatValue;
+  };                            // +0x14
+  int32_t type;                 // +0x18 (0=null, 1=object, 2=array, 3=string, 4=int, 5=float, 6=bool)
+};
+
+static_assert(offsetof(JsonValueLayout, name) == 0x10, "JsonValue::name offset mismatch");
+static_assert(offsetof(JsonValueLayout, type) == 0x18, "JsonValue::type offset mismatch");
+static_assert(sizeof(JsonValueLayout) == 0x1C, "JsonValue size mismatch");
+
+struct EmitterCreationSettingsLayout {
+  float gain;              // +0x00 (index 0)
+  float minGainMod;        // +0x04 (index 1)
+  float maxGainMod;        // +0x08 (index 2)
+  uint8_t hasGainMod;      // +0x0C
+  uint8_t pad0D[3];
+  float pitch;             // +0x10 (index 4)
+  float minPitchMod;       // +0x14 (index 5)
+  float maxPitchMod;       // +0x18 (index 6)
+  uint8_t hasPitchMod;     // +0x1C
+  uint8_t loop;            // +0x1D
+  uint8_t randomOffset;    // +0x1E
+  uint8_t pad1F;
+  float delay;             // +0x20 (index 8)
+  int32_t groupId;         // +0x24 (index 9)
+  int32_t priorityBankId;  // +0x28 (index 10)
+  int32_t priority;        // +0x2C (index 11)
+  uint8_t is3D;            // +0x30
+  uint8_t pad31[7];
+  float maxDistance;       // +0x38 (index 14)
+  float refDistance;       // +0x3C (index 15)
+  float rolloff;           // +0x40 (index 16)
+  uint8_t pad44[0x34];
+  uint8_t killOnResume;    // +0x78 (+120)
+  uint8_t pad79[3];
+  float fadeOnPlay;        // +0x7C (index 31)
+  float fadeOnStop;        // +0x80 (index 32)
+  char *defaultMusicState; // +0x84 (index 33)
+  int32_t uid;             // +0x88 (index 34)
+};
+
+static_assert(offsetof(EmitterCreationSettingsLayout, hasGainMod) == 0x0C, "hasGainMod offset mismatch");
+static_assert(offsetof(EmitterCreationSettingsLayout, is3D) == 0x30, "is3D offset mismatch");
+static_assert(offsetof(EmitterCreationSettingsLayout, maxDistance) == 0x38, "maxDistance offset mismatch");
+static_assert(offsetof(EmitterCreationSettingsLayout, killOnResume) == 0x78, "killOnResume offset mismatch");
+static_assert(offsetof(EmitterCreationSettingsLayout, uid) == 0x88, "uid offset mismatch");
+
+bool TryReadJsonFloat(const JsonValueLayout *val, float *out)
+{
+  if (val == nullptr)
+    return false;
+  if (val->type == 4)
+  {
+    *out = static_cast<float>(val->intValue);
+    return true;
+  }
+  if (val->type == 5)
+  {
+    *out = val->floatValue;
+    return true;
+  }
+  return false;
+}
+
+const JsonValueLayout *GetJsonField(vox::Self *jsonObj, const char *key)
+{
+  return reinterpret_cast<const JsonValueLayout *>(static_cast<uintptr_t>(
+      vox::JsonObject::opIndex_ea1040ea0(reinterpret_cast<vox::JsonObject::Self *>(jsonObj), const_cast<char *>(key))));
+}
+
+struct MaskEntry {
+  const char *name;
+  int64_t mask;
+};
+
+int64_t LookupMaskTable(const char *name, const MaskEntry *entries, std::size_t count)
+{
+  if (name == nullptr)
+    return 0;
+  for (std::size_t i = 0; i < count; ++i)
+  {
+    if (std::strcmp(name, entries[i].name) == 0)
+      return entries[i].mask;
+  }
+  return 0;
+}
+
+uint32_t *ReportJsonError(const char *start, const char *pos, int escapedNewlines,
+                          const char *message, char *outErrorPos, char **outErrorDesc, char **outErrorLine)
+{
+  *reinterpret_cast<const char **>(outErrorPos) = pos;
+  *outErrorDesc = const_cast<char *>(message);
+  intptr_t line = 1 - escapedNewlines;
+  for (const char *p = pos; p != start; --p)
+  {
+    if (*p == '\n')
+      ++line;
+  }
+  *outErrorLine = reinterpret_cast<char *>(line);
+  return nullptr;
+}
+
+bool IsJsonNumberDelimiter(char ch)
+{
+  return ch == ' ' || ch == '\t' || ch == '\r' || ch == '\n' || ch == ',' || ch == ']' || ch == '}';
+}
+
+} // namespace
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderRawFactory  (binary VA: 0xfdf570)
 // Original: vox::DecoderRawFactory
 // ----------------------------------------------------------------------------
-int vox::DecoderRawFactory(vox::Self *self)
+int vox::DecoderRawFactory(vox::Self *params)
 {
-  int v1;
-
-  v1 = VoxAllocInternal(0x14u, 0, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_raw.cpp"), (int)(uintptr_t)("DecoderRawFactory"), 14);
-  vox::DecoderRaw::Construct(v1, self);
-  return v1;
+  const int decoder = static_cast<int>(reinterpret_cast<uintptr_t>(
+      VoxAllocTag(0x14u, "F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_raw.cpp", "DecoderRawFactory", 14)));
+  vox::DecoderRaw::Construct(decoder, params);
+  return decoder;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderMPC8Factory  (binary VA: 0xfe0540)
 // Original: vox::DecoderMPC8Factory
 // ----------------------------------------------------------------------------
-int vox::DecoderMPC8Factory(vox::Self *self)
+int vox::DecoderMPC8Factory(vox::Self *params)
 {
-  int v1;
-
-  v1 = VoxAllocInternal(8u, 0, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_mpc8.cpp"), (int)(uintptr_t)("DecoderMPC8Factory"), 68);
-  vox::DecoderMPC8::Construct(v1, self);
-  return v1;
+  const int decoder = static_cast<int>(reinterpret_cast<uintptr_t>(
+      VoxAllocTag(0x08u, "F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_mpc8.cpp", "DecoderMPC8Factory", 68)));
+  vox::DecoderMPC8::Construct(decoder, params);
+  return decoder;
 }
 
 // ----------------------------------------------------------------------------
@@ -39,16 +165,10 @@ int vox::DecoderMPC8Factory(vox::Self *self)
 // ----------------------------------------------------------------------------
 vox::DecoderMSWav::Self * vox::DecoderMSWavFactory()
 {
-  vox::DecoderMSWav::Self *v0;
-
-  v0 = (vox::DecoderMSWav::Self *)VoxAllocInternal(
-                              0x48u,
-                              0,
-                              (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_mswav.cpp"),
-                              (int)(uintptr_t)("DecoderMSWavFactory"),
-                              20);
-  vox::DecoderMSWav::Construct(v0);
-  return v0;
+  auto *decoder = static_cast<vox::DecoderMSWav::Self *>(
+      VoxAllocTag(0x48u, "F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_mswav.cpp", "DecoderMSWavFactory", 20));
+  vox::DecoderMSWav::Construct(decoder);
+  return decoder;
 }
 
 // ----------------------------------------------------------------------------
@@ -57,17 +177,11 @@ vox::DecoderMSWav::Self * vox::DecoderMSWavFactory()
 // ----------------------------------------------------------------------------
 uint32_t * vox::DecoderStbVorbisFactory()
 {
-  uint32_t *result;
-
-  result = (uint32_t *)VoxAllocInternal(
-                       0xCu,
-                       0,
-                       (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_stbvorbis.cpp"),
-                       (int)(uintptr_t)("DecoderStbVorbisFactory"),
-                       71);
-  result[1] = 0;
-  *result = ((uint32_t)(uintptr_t)&off_208CF88);
-  return result;
+  auto *decoder = static_cast<uint32_t *>(
+      VoxAllocTag(0x0Cu, "F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_stbvorbis.cpp", "DecoderStbVorbisFactory", 71));
+  decoder[1] = 0;
+  decoder[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208CF88));
+  return decoder;
 }
 
 // ----------------------------------------------------------------------------
@@ -76,55 +190,37 @@ uint32_t * vox::DecoderStbVorbisFactory()
 // ----------------------------------------------------------------------------
 vox::DecoderNative::Self * vox::DecoderNativeFactory()
 {
-  vox::DecoderNative::Self *v0;
-
-  v0 = (vox::DecoderNative::Self *)VoxAllocInternal(
-                               0x90u,
-                               0,
-                               (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_native.cpp"),
-                               (int)(uintptr_t)("DecoderNativeFactory"),
-                               24);
-  vox::DecoderNative::Construct(v0);
-  return v0;
+  auto *decoder = static_cast<vox::DecoderNative::Self *>(
+      VoxAllocTag(0x90u, "F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_native.cpp", "DecoderNativeFactory", 24));
+  vox::DecoderNative::Construct(decoder);
+  return decoder;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DistanceModelToString  (binary VA: 0x1004730)
 // Original: vox::DistanceModelToString
 // ----------------------------------------------------------------------------
-const char * vox::DistanceModelToString(vox::Self *self)
+const char * vox::DistanceModelToString(vox::Self *modelId)
 {
-  const char *result;
-
-  result = "Inverse Distance Clamped";
-  if ( self != (vox::Self *)((char *)&dword_0 + 1) )
+  switch (reinterpret_cast<uintptr_t>(modelId))
   {
-    result = "None";
-    if ( self != nullptr )
-    {
-      result = "Linear Distance Clamped";
-      if ( self != (vox::Self *)((char *)&dword_0 + 2) )
-      {
-        result = "Unknown";
-        if ( self == (vox::Self *)((char *)&dword_0 + 3) )
-          return "Exponential Distance Clamped";
-      }
-    }
+    case 0: return "None";
+    case 1: return "Inverse Distance Clamped";
+    case 2: return "Linear Distance Clamped";
+    case 3: return "Exponential Distance Clamped";
+    default: return "Unknown";
   }
-  return result;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::isDir  (binary VA: 0x100b450)
 // Original: vox::isDir
 // ----------------------------------------------------------------------------
-int vox::isDir(vox::Self *self, bool *a2)
+int vox::isDir(vox::Self *path, bool *outIsDir)
 {
-  int result;
-  struct stat buf;
-
-  result = (int)(uintptr_t)(stat((const char *)self, &buf));
-  *a2 = result == 0 && (buf.st_mode & 0xF000) == 0x4000;
+  struct stat st;
+  const int result = stat(reinterpret_cast<const char *>(path), &st);
+  *outIsDir = (result == 0) && ((st.st_mode & 0xF000u) == 0x4000u);
   return result;
 }
 
@@ -132,103 +228,60 @@ int vox::isDir(vox::Self *self, bool *a2)
 // Function: vox::closeStdIO  (binary VA: 0x1011450)
 // Original: vox::closeStdIO
 // ----------------------------------------------------------------------------
-int vox::closeStdIO(FILE *self)
+int vox::closeStdIO(FILE *stream)
 {
-  return fclose(self);
+  return fclose(stream);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::tellStdIO  (binary VA: 0x1011480)
 // Original: vox::tellStdIO
 // ----------------------------------------------------------------------------
-int vox::tellStdIO(FILE *self)
+int vox::tellStdIO(FILE *stream)
 {
-  return ftell(self);
+  return static_cast<int>(ftell(stream));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::seekStdIO  (binary VA: 0x10114b0)
 // Original: vox::seekStdIO
 // ----------------------------------------------------------------------------
-int vox::seekStdIO(FILE *stream, int off, int a3)
+int vox::seekStdIO(FILE *stream, int offset, int origin)
 {
-  int whence;
-
-  whence = 2;
-  if ( a3 != 2 )
-    whence = a3 == 1;
-  return fseek(stream, off, whence);
+  const int whence = (origin == 2) ? SEEK_END : (origin == 1 ? SEEK_CUR : SEEK_SET);
+  return fseek(stream, offset, whence);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::writeStdIO  (binary VA: 0x1011500)
 // Original: vox::writeStdIO
 // ----------------------------------------------------------------------------
-size_t vox::writeStdIO(vox::Self *self, size_t size, size_t n, FILE *s)
+size_t vox::writeStdIO(vox::Self *buffer, size_t size, size_t count, FILE *stream)
 {
-  return fwrite(self, size, n, s);
+  return fwrite(buffer, size, count, stream);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::readStdIO  (binary VA: 0x1011540)
 // Original: vox::readStdIO
 // ----------------------------------------------------------------------------
-size_t vox::readStdIO(vox::Self *self, size_t size, size_t n, FILE *stream)
+size_t vox::readStdIO(vox::Self *buffer, size_t size, size_t count, FILE *stream)
 {
-  return fread(self, size, n, stream);
+  return fread(buffer, size, count, stream);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::openStdIO  (binary VA: 0x1011580)
 // Original: vox::openStdIO
 // ----------------------------------------------------------------------------
-FILE * vox::openStdIO(const char *filename, int a2)
+FILE * vox::openStdIO(const char *filename, int mode)
 {
-  FILE *result;
-
-  switch ( a2 )
-  {
-    case 0:
-      result = fopen(filename, "r");
-      break;
-    case 1:
-      result = fopen(filename, "w");
-      break;
-    case 2:
-      result = fopen(filename, "a");
-      break;
-    case 3:
-      result = fopen(filename, "r+");
-      break;
-    case 4:
-      result = fopen(filename, "w+");
-      break;
-    case 5:
-      result = fopen(filename, "a+");
-      break;
-    case 6:
-      result = fopen(filename, "rb");
-      break;
-    case 7:
-      result = fopen(filename, "wb");
-      break;
-    case 8:
-      result = fopen(filename, "ab");
-      break;
-    case 9:
-      result = fopen(filename, (const char *)&off_1B152A5);
-      break;
-    case 10:
-      result = fopen(filename, (const char *)&off_1B1ABE3);
-      break;
-    case 11:
-      result = fopen(filename, "a+b");
-      break;
-    default:
-      result = nullptr;
-      break;
-  }
-  return result;
+  static constexpr const char *kModes[] = {
+    "r", "w", "a", "r+", "w+", "a+", "rb", "wb", "ab", "r+b", "w+b", "a+b"
+  };
+  if (mode < 0 || mode >= static_cast<int>(sizeof(kModes) / sizeof(kModes[0])))
+    return nullptr;
+  return fopen(filename, kModes[mode]);
 }
 
 // ----------------------------------------------------------------------------
@@ -237,16 +290,10 @@ FILE * vox::openStdIO(const char *filename, int a2)
 // ----------------------------------------------------------------------------
 vox::FileSystemStdio::Self * vox::VoxNewFileSystem()
 {
-  vox::FileSystemStdio::Self *v0;
-
-  v0 = (vox::FileSystemStdio::Self *)VoxAllocInternal(
-                                 0x10u,
-                                 0,
-                                 (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_filesystem_stdio.cpp"),
-                                 (int)(uintptr_t)("VoxNewFileSystem"),
-                                 95);
-  vox::FileSystemStdio::Construct(v0);
-  return v0;
+  auto *fs = static_cast<vox::FileSystemStdio::Self *>(
+      VoxAllocTag(0x10u, "F:/G4/G4_UP8Shop/lib/vox/src/vox_filesystem_stdio.cpp", "VoxNewFileSystem", 95));
+  vox::FileSystemStdio::Construct(fs);
+  return fs;
 }
 
 // ----------------------------------------------------------------------------
@@ -3512,1051 +3559,691 @@ LABEL_2:
 // Function: vox::CompareSoundpackHashes  (binary VA: 0x1020aa0)
 // Original: vox::CompareSoundpackHashes
 // ----------------------------------------------------------------------------
-bool vox::CompareSoundpackHashes(unsigned int a1, int a2, unsigned int a3)
+bool vox::CompareSoundpackHashes(unsigned int lhsHash, int unused, unsigned int rhsHash)
 {
-  return a1 < a3;
+  (void)unused;
+  return lhsHash < rhsHash;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::BehaviourToString  (binary VA: 0x1039840)
 // Original: vox::BehaviourToString
 // ----------------------------------------------------------------------------
-const char * vox::BehaviourToString(int a1)
+const char * vox::BehaviourToString(int behaviour)
 {
-  const char *result;
-
-  switch ( a1 )
+  switch (behaviour)
   {
-    case 0:
-      result = "Steal Oldest";
-      break;
-    case 1:
-      result = "Steal Lowest Priority";
-      break;
-    case 2:
-      result = "Steal Lowest Priority Oldest";
-      break;
-    case 3:
-      result = "Steal Quietest";
-      break;
-    case 4:
-      result = "Do Nothing";
-      break;
-    default:
-      result = "Unknown";
-      break;
+    case 0: return "Steal Oldest";
+    case 1: return "Steal Lowest Priority";
+    case 2: return "Steal Lowest Priority Oldest";
+    case 3: return "Steal Quietest";
+    case 4: return "Do Nothing";
+    default: return "Unknown";
   }
-  return result;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::StreamCFileFactory  (binary VA: 0x103bf40)
 // Original: vox::StreamCFileFactory
 // ----------------------------------------------------------------------------
-vox::StreamCFile::Self * vox::StreamCFileFactory(vox::Self *self)
+vox::StreamCFile::Self * vox::StreamCFileFactory(vox::Self *filePath)
 {
-  vox::StreamCFile::Self *v1;
-
-  v1 = (vox::StreamCFile::Self *)VoxAllocInternal(
-                             0xCu,
-                             0,
-                             (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_stream_cfile.cpp"),
-                             (int)(uintptr_t)("StreamCFileFactory"),
-                             18);
-  vox::StreamCFile::Construct(v1, (const char *)self);
-  return v1;
+  auto *stream = static_cast<vox::StreamCFile::Self *>(
+      VoxAllocTag(0x0Cu, "F:/G4/G4_UP8Shop/lib/vox/src/vox_stream_cfile.cpp", "StreamCFileFactory", 18));
+  vox::StreamCFile::Construct(stream, reinterpret_cast<const char *>(filePath));
+  return stream;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::StreamMemoryBufferFactory  (binary VA: 0x103cb60)
 // Original: vox::StreamMemoryBufferFactory
 // ----------------------------------------------------------------------------
-int vox::StreamMemoryBufferFactory(vox::Self *self)
+int vox::StreamMemoryBufferFactory(vox::Self *params)
 {
-  int v1;
-
-  v1 = VoxAllocInternal(
-         0x10u,
-         0,
-         (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_stream_memorybuffer.cpp"),
-         (int)(uintptr_t)("StreamMemoryBufferFactory"),
-         18);
-  vox::StreamMemoryBuffer::Construct(v1, (int)(uintptr_t)(self));
-  return v1;
+  const int stream = static_cast<int>(reinterpret_cast<uintptr_t>(
+      VoxAllocTag(0x10u, "F:/G4/G4_UP8Shop/lib/vox/src/vox_stream_memorybuffer.cpp", "StreamMemoryBufferFactory", 18)));
+  vox::StreamMemoryBuffer::Construct(stream, static_cast<int>(reinterpret_cast<uintptr_t>(params)));
+  return stream;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DebugFilterEmitterToMask  (binary VA: 0x103d240)
 // Original: vox::DebugFilterEmitterToMask
 // ----------------------------------------------------------------------------
-int64_t vox::DebugFilterEmitterToMask(vox::Self *self)
+int64_t vox::DebugFilterEmitterToMask(vox::Self *filterName)
 {
-  int64_t v2;
-
-  v2 = 0;
-  if ( self != nullptr )
-  {
-    v2 = 1;
-    if ( strcmp((const char *)self, (const char *)&off_1B23754) != 0 )
-    {
-      v2 = 2;
-      if ( strcmp((const char *)self, "data_uid") != 0 )
-      {
-        v2 = 4;
-        if ( strcmp((const char *)self, "gain_current") != 0 )
-        {
-          v2 = 8;
-          if ( strcmp((const char *)self, "gain_target") != 0 )
-          {
-            v2 = 16;
-            if ( strcmp((const char *)self, "pitch_current") != 0 )
-            {
-              v2 = 32;
-              if ( strcmp((const char *)self, "pitch_target") != 0 )
-              {
-                v2 = 64;
-                if ( strcmp((const char *)self, "state_current") != 0 )
-                {
-                  v2 = 128;
-                  if ( strcmp((const char *)self, "state_target") != 0 )
-                  {
-                    v2 = 256;
-                    if ( strcmp((const char *)self, "loop") != 0 )
-                    {
-                      v2 = 512;
-                      if ( strcmp((const char *)self, "group_id") != 0 )
-                      {
-                        v2 = 1024;
-                        if ( strcmp((const char *)self, "priority_bank_id") != 0 )
-                        {
-                          v2 = 2048;
-                          if ( strcmp((const char *)self, "priority_bank_slot") != 0 )
-                          {
-                            v2 = 4096;
-                            if ( strcmp((const char *)self, "priority") != 0 )
-                            {
-                              v2 = 0x2000;
-                              if ( strcmp((const char *)self, "reference_count") != 0 )
-                              {
-                                v2 = 0x4000;
-                                if ( strcmp((const char *)self, "bus_current") != 0 )
-                                {
-                                  v2 = 0x8000;
-                                  if ( strcmp((const char *)self, "bus_target") != 0 )
-                                  {
-                                    v2 = 0x10000;
-                                    if ( strcmp((const char *)self, "playback_position") != 0 )
-                                    {
-                                      v2 = 0x20000;
-                                      if ( strcmp((const char *)self, "playback_random_position") != 0 )
-                                      {
-                                        v2 = 0x40000;
-                                        if ( strcmp((const char *)self, "playback_delay") != 0 )
-                                        {
-                                          v2 = 0x80000;
-                                          if ( strcmp((const char *)self, "pause_count") != 0 )
-                                          {
-                                            v2 = 0x100000;
-                                            if ( strcmp((const char *)self, "user_data") != 0 )
-                                            {
-                                              v2 = 0x200000;
-                                              if ( strcmp((const char *)self, "driver_source") != 0 )
-                                              {
-                                                v2 = 0x400000;
-                                                if ( strcmp((const char *)self, "driver_source.gain") != 0 )
-                                                {
-                                                  v2 = 0x800000;
-                                                  if ( strcmp((const char *)self, "driver_source.pitch") != 0 )
-                                                  {
-                                                    v2 = 0x1000000;
-                                                    if ( strcmp((const char *)self, "driver_source.pan") != 0 )
-                                                    {
-                                                      v2 = 0x2000000;
-                                                      if ( strcmp((const char *)self, "driver_source.doppler") != 0 )
-                                                      {
-                                                        v2 = 0x8000000;
-                                                        if ( strcmp((const char *)self, "driver_source.position") != 0 )
-                                                        {
-                                                          v2 = 0x10000000;
-                                                          if ( strcmp((const char *)self, "driver_source.velocity") != 0 )
-                                                          {
-                                                            v2 = 0x20000000;
-                                                            if ( strcmp((const char *)self, "driver_source.direction") != 0 )
-                                                            {
-                                                              v2 = 0x4000000;
-                                                              if ( strcmp((const char *)self, "driver_source.3d") != 0 )
-                                                              {
-                                                                v2 = 0x40000000;
-                                                                if ( strcmp(
-                                                                       (const char *)self,
-                                                                       "driver_source.3d_params") != 0 )
-                                                                {
-                                                                  v2 = 0x80000000LL;
-                                                                  if ( strcmp(
-                                                                         (const char *)self,
-                                                                         "driver_source.3d_cone") != 0 )
-                                                                  {
-                                                                    v2 = 0x100000000LL;
-                                                                    if ( strcmp((const char *)self, "decoder") != 0 )
-                                                                    {
-                                                                      v2 = 0x200000000LL;
-                                                                      if ( strcmp(
-                                                                             (const char *)self,
-                                                                             "decoder.compression") != 0 )
-                                                                      {
-                                                                        v2 = 0x400000000LL;
-                                                                        if ( strcmp(
-                                                                               (const char *)self,
-                                                                               "decoder.channel") != 0 )
-                                                                        {
-                                                                          v2 = 0x800000000LL;
-                                                                          if ( strcmp(
-                                                                                 (const char *)self,
-                                                                                 "decoder.sample_rate") != 0 )
-                                                                          {
-                                                                            v2 = 0x1000000000LL;
-                                                                            if ( strcmp(
-                                                                                   (const char *)self,
-                                                                                   "decoder.sample_count") != 0 )
-                                                                            {
-                                                                              v2 = 0x2000000000LL;
-                                                                              if ( strcmp(
-                                                                                     (const char *)self,
-                                                                                     "decoder.bit_per_sample") != 0 )
-                                                                              {
-                                                                                v2 = 0x4000000000LL;
-                                                                                if ( strcmp(
-                                                                                       (const char *)self,
-                                                                                       "stream") != 0 )
-                                                                                {
-                                                                                  v2 = 0x8000000000LL;
-                                                                                  if ( strcmp(
-                                                                                         (const char *)self,
-                                                                                         "stream.size") != 0 )
-                                                                                  {
-                                                                                    v2 = 0;
-                                                                                    if ( strcmp(
-                                                                                           (const char *)self,
-                                                                                           "stream.position") == 0 )
-                                                                                      return 0x10000000000LL;
-                                                                                  }
-                                                                                }
-                                                                              }
-                                                                            }
-                                                                          }
-                                                                        }
-                                                                      }
-                                                                    }
-                                                                  }
-                                                                }
-                                                              }
-                                                            }
-                                                          }
-                                                        }
-                                                      }
-                                                    }
-                                                  }
-                                                }
-                                              }
-                                            }
-                                          }
-                                        }
-                                      }
-                                    }
-                                  }
-                                }
-                              }
-                            }
-                          }
-                        }
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-  return v2;
+  static constexpr MaskEntry kEntries[] = {
+    { "uid",                       0x1LL },
+    { "data_uid",                  0x2LL },
+    { "gain_current",              0x4LL },
+    { "gain_target",               0x8LL },
+    { "pitch_current",             0x10LL },
+    { "pitch_target",              0x20LL },
+    { "state_current",             0x40LL },
+    { "state_target",              0x80LL },
+    { "loop",                      0x100LL },
+    { "group_id",                  0x200LL },
+    { "priority_bank_id",          0x400LL },
+    { "priority_bank_slot",        0x800LL },
+    { "priority",                  0x1000LL },
+    { "reference_count",           0x2000LL },
+    { "bus_current",               0x4000LL },
+    { "bus_target",                0x8000LL },
+    { "playback_position",         0x10000LL },
+    { "playback_random_position",  0x20000LL },
+    { "playback_delay",            0x40000LL },
+    { "pause_count",               0x80000LL },
+    { "user_data",                 0x100000LL },
+    { "driver_source",             0x200000LL },
+    { "driver_source.gain",        0x400000LL },
+    { "driver_source.pitch",       0x800000LL },
+    { "driver_source.pan",         0x1000000LL },
+    { "driver_source.doppler",     0x2000000LL },
+    { "driver_source.3d",          0x4000000LL },
+    { "driver_source.position",    0x8000000LL },
+    { "driver_source.velocity",    0x10000000LL },
+    { "driver_source.direction",   0x20000000LL },
+    { "driver_source.3d_params",   0x40000000LL },
+    { "driver_source.3d_cone",     0x80000000LL },
+    { "decoder",                   0x100000000LL },
+    { "decoder.compression",       0x200000000LL },
+    { "decoder.channel",           0x400000000LL },
+    { "decoder.sample_rate",       0x800000000LL },
+    { "decoder.sample_count",      0x1000000000LL },
+    { "decoder.bit_per_sample",    0x2000000000LL },
+    { "stream",                    0x4000000000LL },
+    { "stream.size",               0x8000000000LL },
+    { "stream.position",           0x10000000000LL },
+  };
+  return LookupMaskTable(reinterpret_cast<const char *>(filterName), kEntries, sizeof(kEntries) / sizeof(kEntries[0]));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DebugFilterDriverToMask  (binary VA: 0x103d970)
 // Original: vox::DebugFilterDriverToMask
 // ----------------------------------------------------------------------------
-int64_t vox::DebugFilterDriverToMask(vox::Self *self)
+int64_t vox::DebugFilterDriverToMask(vox::Self *filterName)
 {
-  int64_t v2;
-
-  v2 = 0;
-  if ( self != nullptr )
-  {
-    v2 = 1;
-    if ( strcmp((const char *)self, "3d") != 0 )
-    {
-      v2 = 2;
-      if ( strcmp((const char *)self, "3d_params") != 0 )
-      {
-        v2 = 4;
-        if ( strcmp((const char *)self, "3d_listener") != 0 )
-        {
-          v2 = 8;
-          if ( strcmp((const char *)self, "3d_enhanced") != 0 )
-          {
-            v2 = 0;
-            if ( strcmp((const char *)self, "buses") == 0 )
-              return 16;
-          }
-        }
-      }
-    }
-  }
-  return v2;
+  static constexpr MaskEntry kEntries[] = {
+    { "3d",          0x1LL },
+    { "3d_params",   0x2LL },
+    { "3d_listener", 0x4LL },
+    { "3d_enhanced", 0x8LL },
+    { "buses",       0x10LL },
+  };
+  return LookupMaskTable(reinterpret_cast<const char *>(filterName), kEntries, sizeof(kEntries) / sizeof(kEntries[0]));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DebugFilterGroupToMask  (binary VA: 0x103dab0)
 // Original: vox::DebugFilterGroupToMask
 // ----------------------------------------------------------------------------
-int64_t vox::DebugFilterGroupToMask(vox::Self *self)
+int64_t vox::DebugFilterGroupToMask(vox::Self *filterName)
 {
-  int64_t v2;
-
-  v2 = 0;
-  if ( self != nullptr )
-  {
-    v2 = 1;
-    if ( strcmp((const char *)self, "gain_current") != 0 )
-    {
-      v2 = 2;
-      if ( strcmp((const char *)self, "gain_target") != 0 )
-      {
-        v2 = 4;
-        if ( strcmp((const char *)self, "gain_effective") != 0 )
-        {
-          v2 = 8;
-          if ( strcmp((const char *)self, "pitch_current") != 0 )
-          {
-            v2 = 16;
-            if ( strcmp((const char *)self, "pitch_target") != 0 )
-            {
-              v2 = 0;
-              if ( strcmp((const char *)self, "pitch_effective") == 0 )
-                return 32;
-            }
-          }
-        }
-      }
-    }
-  }
-  return v2;
+  static constexpr MaskEntry kEntries[] = {
+    { "gain_current",    0x1LL },
+    { "gain_target",     0x2LL },
+    { "gain_effective",  0x4LL },
+    { "pitch_current",   0x8LL },
+    { "pitch_target",    0x10LL },
+    { "pitch_effective", 0x20LL },
+  };
+  return LookupMaskTable(reinterpret_cast<const char *>(filterName), kEntries, sizeof(kEntries) / sizeof(kEntries[0]));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DebugFilterPriorityBankToMask  (binary VA: 0x103dc20)
 // Original: vox::DebugFilterPriorityBankToMask
 // ----------------------------------------------------------------------------
-int64_t vox::DebugFilterPriorityBankToMask(vox::Self *self)
+int64_t vox::DebugFilterPriorityBankToMask(vox::Self *filterName)
 {
-  int64_t v2;
-
-  v2 = 0;
-  if ( self != nullptr )
-  {
-    v2 = 1;
-    if ( strcmp((const char *)self, "threshold") != 0 )
-    {
-      v2 = 2;
-      if ( strcmp((const char *)self, "max_playback") != 0 )
-      {
-        v2 = 4;
-        if ( strcmp((const char *)self, "behaviour") != 0 )
-        {
-          v2 = 8;
-          if ( strcmp((const char *)self, "priority") != 0 )
-          {
-            v2 = 16;
-            if ( strcmp((const char *)self, "priority_child_override") != 0 )
-            {
-              v2 = 32;
-              if ( strcmp((const char *)self, "bank_element") != 0 )
-              {
-                v2 = 0;
-                if ( strcmp((const char *)self, "bank_child_element") == 0 )
-                  return 64;
-              }
-            }
-          }
-        }
-      }
-    }
-  }
-  return v2;
+  static constexpr MaskEntry kEntries[] = {
+    { "threshold",               0x1LL },
+    { "max_playback",            0x2LL },
+    { "behaviour",               0x4LL },
+    { "priority",                0x8LL },
+    { "priority_child_override", 0x10LL },
+    { "bank_element",            0x20LL },
+    { "bank_child_element",      0x40LL },
+  };
+  return LookupMaskTable(reinterpret_cast<const char *>(filterName), kEntries, sizeof(kEntries) / sizeof(kEntries[0]));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DebugFilterToMask  (binary VA: 0x103ddb0)
 // Original: vox::DebugFilterToMask
 // ----------------------------------------------------------------------------
-uint64_t vox::DebugFilterToMask(vox::Self *self, vox::Self *a2)
+uint64_t vox::DebugFilterToMask(vox::Self *categoryName, vox::Self *filterName)
 {
-  uint64_t v2;
-
-  if ( a2 == nullptr || self == nullptr )
+  if (categoryName == nullptr || filterName == nullptr)
     return 0;
-  if ( strcmp((const char *)self, "emitters") == 0 )
-    return vox::DebugFilterEmitterToMask(a2);
-  if ( strcmp((const char *)self, "driver") == 0 )
-    return vox::DebugFilterDriverToMask(a2);
-  if ( strcmp((const char *)self, "groups") == 0 )
-    return vox::DebugFilterGroupToMask(a2);
-  v2 = 0;
-  if ( strcmp((const char *)self, "priority_banks") == 0 )
-    return vox::DebugFilterPriorityBankToMask(a2);
-  return v2;
+
+  const auto *category = reinterpret_cast<const char *>(categoryName);
+  if (std::strcmp(category, "emitters") == 0)
+    return static_cast<uint64_t>(vox::DebugFilterEmitterToMask(filterName));
+  if (std::strcmp(category, "driver") == 0)
+    return static_cast<uint64_t>(vox::DebugFilterDriverToMask(filterName));
+  if (std::strcmp(category, "groups") == 0)
+    return static_cast<uint64_t>(vox::DebugFilterGroupToMask(filterName));
+  if (std::strcmp(category, "priority_banks") == 0)
+    return static_cast<uint64_t>(vox::DebugFilterPriorityBankToMask(filterName));
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::StateToString  (binary VA: 0x103de90)
 // Original: vox::StateToString
 // ----------------------------------------------------------------------------
-const char * vox::StateToString(vox::Self *self)
+const char * vox::StateToString(vox::Self *stateId)
 {
-  const char *result;
-
-  switch ( (unsigned int)(uintptr_t)(self) )
+  switch (static_cast<uint32_t>(reinterpret_cast<uintptr_t>(stateId)))
   {
-    case 0xFFFFFFFF:
-      result = "Error";
-      break;
-    case 0u:
-      result = "Initial";
-      break;
-    case 1u:
-      result = "Playing";
-      break;
-    case 2u:
-      result = "Paused";
-      break;
-    case 3u:
-      result = "Stopped";
-      break;
-    default:
-      result = "Unknown";
-      break;
+    case 0xFFFFFFFFu: return "Error";
+    case 0u: return "Initial";
+    case 1u: return "Playing";
+    case 2u: return "Paused";
+    case 3u: return "Stopped";
+    default: return "Unknown";
   }
-  return result;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::GetEmitterInfoFromJson  (binary VA: 0x103dee0)
 // Original: vox::GetEmitterInfoFromJson
 // ----------------------------------------------------------------------------
-int vox::GetEmitterInfoFromJson(vox::Self *self, const vox::JsonObject::Self *a2)
+int vox::GetEmitterInfoFromJson(vox::Self *jsonObj, const vox::JsonObject::Self *outSettingsPtr)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_103dee0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
+  auto *out = reinterpret_cast<EmitterCreationSettingsLayout *>(const_cast<vox::JsonObject::Self *>(outSettingsPtr));
+  vox::VoxEngine::Self *engine = vox::VoxEngine::GetVoxEngine();
+
+  const JsonValueLayout *val = GetJsonField(jsonObj, "uid");
+  if (val != nullptr && val->type == 4)
+    out->uid = val->intValue;
+
+  val = GetJsonField(jsonObj, "bank");
+  if (val != nullptr && val->type == 3)
+    out->priorityBankId = vox::VoxEngine::GetPriorityBankIdFromName(engine, val->stringValue);
+
+  val = GetJsonField(jsonObj, "group");
+  if (val != nullptr && val->type == 3)
+    out->groupId = vox::VoxEngine::GetGroupId(engine, val->stringValue);
+
+  val = GetJsonField(jsonObj, "randomoffset");
+  if (val != nullptr && val->type == 3)
+    out->randomOffset = strcasecmp(val->stringValue, "yes") == 0 ? 1 : 0;
+
+  val = GetJsonField(jsonObj, "priority");
+  if (val != nullptr && val->type == 4)
+    out->priority = val->intValue;
+
+  val = GetJsonField(jsonObj, "loop");
+  if (val != nullptr && val->type == 3)
+    out->loop = strcasecmp(val->stringValue, "yes") == 0 ? 1 : 0;
+
+  float num = 0.0f;
+  if (TryReadJsonFloat(GetJsonField(jsonObj, "delay"), &num))
+    out->delay = num;
+
+  val = GetJsonField(jsonObj, "3dmode");
+  if (val != nullptr && val->type == 3)
+    out->is3D = strcasecmp(val->stringValue, "yes") == 0 ? 1 : 0;
+
+  if (TryReadJsonFloat(GetJsonField(jsonObj, "refdist"), &num))
+    out->refDistance = num;
+  if (TryReadJsonFloat(GetJsonField(jsonObj, "maxdist"), &num))
+    out->maxDistance = num;
+  if (TryReadJsonFloat(GetJsonField(jsonObj, "rolloff"), &num))
+    out->rolloff = num;
+
+  val = GetJsonField(jsonObj, "killonresume");
+  if (val != nullptr && val->type == 3)
+    out->killOnResume = strcasecmp(val->stringValue, "yes") == 0 ? 1 : 0;
+
+  val = GetJsonField(jsonObj, "defaultmusicstate");
+  if (val != nullptr && val->type == 3)
+    out->defaultMusicState = val->stringValue;
+
+  if (TryReadJsonFloat(GetJsonField(jsonObj, "fadeonplay"), &num))
+    out->fadeOnPlay = num;
+  if (TryReadJsonFloat(GetJsonField(jsonObj, "fadeonstop"), &num))
+    out->fadeOnStop = num;
+
+  // Pitch in cents (1200 cents per octave): linear multiplier = 2^(cents / 1200).
+  if (TryReadJsonFloat(GetJsonField(jsonObj, "pitch"), &num))
+    out->pitch = static_cast<float>(std::pow(2.0, num * 0.00083333335f));
+
+  if (TryReadJsonFloat(GetJsonField(jsonObj, "minpitchmod"), &num))
+  {
+    out->minPitchMod = num;
+    if (num != 0.0f)
+      out->hasPitchMod = 1;
+  }
+  if (TryReadJsonFloat(GetJsonField(jsonObj, "maxpitchmod"), &num))
+  {
+    out->maxPitchMod = num;
+    if (num != 0.0f)
+      out->hasPitchMod = 1;
+  }
+
+  // Volume in dB (6 dB per doubling): linear gain = 2^(dB / 6), muted below 0.001.
+  if (TryReadJsonFloat(GetJsonField(jsonObj, "volume"), &num))
+  {
+    const float gain = static_cast<float>(std::pow(2.0, num * 0.16666667f));
+    out->gain = (gain < 0.001f) ? 0.0f : gain;
+  }
+  if (TryReadJsonFloat(GetJsonField(jsonObj, "mingainmod"), &num))
+  {
+    const float mod = static_cast<float>(std::pow(2.0, num * 0.16666667f));
+    out->minGainMod = mod;
+    if (mod != 1.0f)
+      out->hasGainMod = 1;
+  }
+  if (TryReadJsonFloat(GetJsonField(jsonObj, "maxgainmod"), &num))
+  {
+    const float mod = static_cast<float>(std::pow(2.0, num * 0.16666667f));
+    out->maxGainMod = mod;
+    if (mod != 1.0f)
+      out->hasGainMod = 1;
+  }
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::atoi  (binary VA: 0x103ff40)
 // Original: vox::atoi
 // ----------------------------------------------------------------------------
-char * vox::atoi(vox::Self *self, char *a2, char *a3)
+// Preserves -fsigned-char semantics from x86 (movsx char loads).
+char * vox::atoi(vox::Self *firstPtr, char *last, char *outPtr)
 {
-  char *result;
-  char v4;
-  char *v5;
-  int v6;
-  uint8_t v7;
-  int v8;
-  int v9;
-  int v10;
+  char *cur = reinterpret_cast<char *>(firstPtr);
+  if (cur == last)
+  {
+    *reinterpret_cast<int32_t *>(outPtr) = 0;
+    return cur;
+  }
 
-  result = (char *)self;
-  if ( self == (vox::Self *)a2 )
-    goto LABEL_5;
-  v4 = *(uint8_t *)self;
-  v5 = (char *)self + 1;
-  v6 = -1;
-  if ( *(uint8_t *)self != 45 )
+  int sign = 1;
+  char ch = *cur;
+  if (ch == '-')
   {
-    v6 = 1;
-    if ( v4 != 43 )
-      goto LABEL_4;
-    v5 = (char *)self + 1;
+    sign = -1;
+    ++cur;
+    if (cur == last)
+    {
+      *reinterpret_cast<int32_t *>(outPtr) = 0;
+      return cur;
+    }
+    ch = *cur;
   }
-  if ( v5 == a2 )
+  else if (ch == '+')
   {
-    result = v5;
-    goto LABEL_5;
+    ++cur;
+    if (cur == last)
+    {
+      *reinterpret_cast<int32_t *>(outPtr) = 0;
+      return cur;
+    }
+    ch = *cur;
   }
-  v4 = *((uint8_t *)self + 1);
-  result = v5;
-LABEL_4:
-  v7 = v4 - 48;
-  v8 = 0;
-  if ( v7 > 9u )
+
+  if (static_cast<uint8_t>(ch - '0') > 9u)
   {
-LABEL_5:
-    *(uint32_t *)a3 = 0;
-    return result;
+    *reinterpret_cast<int32_t *>(outPtr) = 0;
+    return cur;
   }
+
+  int value = 0;
   do
   {
-    v9 = 5 * v8;
-    v10 = *result++;
-    v8 = v10 + 2 * v9 - 48;
+    const int digit = static_cast<int>(*cur++) - '0';
+    value = value * 10 + digit;
   }
-  while ( a2 != result && (uint8_t)(*result - 48) <= 9u );
-  *(uint32_t *)a3 = v6 * v8;
-  return result;
+  while (cur != last && static_cast<uint8_t>(*cur - '0') <= 9u);
+
+  *reinterpret_cast<int32_t *>(outPtr) = sign * value;
+  return cur;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::hatoui  (binary VA: 0x103ffc0)
 // Original: vox::hatoui
 // ----------------------------------------------------------------------------
-char * vox::hatoui(vox::Self *self, char *a2, char *a3)
+// Preserves -fsigned-char semantics from x86 (movsx char loads).
+char * vox::hatoui(vox::Self *firstPtr, char *last, char *outPtr)
 {
-  int v3;
-  char *result;
-  int v5;
-  char v6;
+  uint32_t value = 0;
+  char *cur = reinterpret_cast<char *>(firstPtr);
 
-  v3 = 0;
-  result = (char *)self;
-  if ( self != (vox::Self *)a2 )
+  while (cur != last)
   {
-    while ( 1 )
-    {
-      v6 = *result;
-      if ( (uint8_t)(*result - 48) <= 9u )
-        break;
-      if ( (uint8_t)(v6 - 97) > 5u )
-      {
-        if ( (uint8_t)(v6 - 65) > 5u )
-          goto LABEL_8;
-        v5 = v6 - 55;
-LABEL_4:
-        ++result;
-        v3 = v5 + 16 * v3;
-        if ( a2 == result )
-          goto LABEL_8;
-      }
-      else
-      {
-        ++result;
-        v3 = v6 - 87 + 16 * v3;
-        if ( a2 == result )
-          goto LABEL_8;
-      }
-    }
-    v5 = v6 - 48;
-    goto LABEL_4;
+    const char ch = *cur;
+    int nibble = 0;
+    if (static_cast<uint8_t>(ch - '0') <= 9u)
+      nibble = static_cast<int>(ch) - '0';
+    else if (static_cast<uint8_t>(ch - 'a') <= 5u)
+      nibble = static_cast<int>(ch) - 'a' + 10;
+    else if (static_cast<uint8_t>(ch - 'A') <= 5u)
+      nibble = static_cast<int>(ch) - 'A' + 10;
+    else
+      break;
+
+    ++cur;
+    value = (value * 16u) + static_cast<uint32_t>(nibble);
   }
-LABEL_8:
-  *(uint32_t *)a3 = v3;
-  return result;
+
+  *reinterpret_cast<uint32_t *>(outPtr) = value;
+  return cur;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::atof  (binary VA: 0x1040050)
 // Original: vox::atof
 // ----------------------------------------------------------------------------
-char * vox::atof(vox::Self *self, char *a2, char *a3)
+// Preserves -fsigned-char semantics from x86 (movsx char loads).
+char * vox::atof(vox::Self *firstPtr, char *last, char *outPtr)
 {
-  float v3; // xmm0_4
-  char *result;
-  char v5;
-  float v6; // xmm3_4
-  float v7; // xmm0_4
-  int v8;
-  char v9;
-  char v10; // di
-  int v11;
-  int v12;
-  int v13;
-  float v14; // xmm1_4
-  float v15; // xmm2_4
-  int v16;
-  float v17; // xmm1_4
-  char *v18;
+  char *cur = reinterpret_cast<char *>(firstPtr);
+  if (cur == last)
+  {
+    *reinterpret_cast<float *>(outPtr) = 0.0f;
+    return cur;
+  }
 
-  v3 = 0.0;
-  result = (char *)self;
-  if ( self == (vox::Self *)a2 )
-    goto LABEL_22;
-  v5 = *(uint8_t *)self;
-  if ( *(uint8_t *)self == 45 )
+  float sign = 1.0f;
+  char ch = *cur;
+  if (ch == '-')
   {
-    v18 = (char *)self + 1;
-    v6 = -1.0;
+    sign = -1.0f;
+    ++cur;
+    if (cur == last)
+    {
+      *reinterpret_cast<float *>(outPtr) = 0.0f;
+      return cur;
+    }
+    ch = *cur;
   }
-  else
+  else if (ch == '+')
   {
-    v6 = 1.0;
-    if ( v5 != 43 )
-      goto LABEL_4;
-    v18 = (char *)self + 1;
+    ++cur;
+    if (cur == last)
+    {
+      *reinterpret_cast<float *>(outPtr) = 0.0f;
+      return cur;
+    }
+    ch = *cur;
   }
-  if ( v18 == a2 )
-  {
-    result = v18;
-    v3 = 0.0;
-    goto LABEL_22;
-  }
-  v5 = *((uint8_t *)self + 1);
-  result = v18;
-LABEL_4:
-  v7 = 0.0;
-  if ( (uint8_t)(v5 - 48) <= 9u )
+
+  float mantissa = 0.0f;
+  if (static_cast<uint8_t>(ch - '0') <= 9u)
   {
     do
     {
-      v8 = *result++ - 48;
-      v7 = (float)v8 + (float)(v7 * 10.0);
-      if ( a2 == result )
-        goto LABEL_31;
-      v5 = *result;
-    }
-    while ( (uint8_t)(*result - 48) <= 9u );
-  }
-  if ( v5 == 46 )
-  {
-    if ( a2 == result + 1 )
-    {
-      v3 = v7 * v6;
-      result = a2;
-      goto LABEL_22;
-    }
-    v5 = result[1];
-    if ( (uint8_t)(v5 - 48) <= 9u )
-    {
-      ++result;
-      v15 = 0.1f;
-      while ( 1 )
+      mantissa = mantissa * 10.0f + static_cast<float>(static_cast<int>(*cur++) - '0');
+      if (cur == last)
       {
-        v16 = *result++;
-        v17 = (float)(v16 - 48) * v15;
-        v15 = v15 * 0.1f;
-        v7 = v7 + v17;
-        if ( a2 == result )
-          break;
-        v5 = *result;
-        if ( (uint8_t)(*result - 48) > 9u )
-          goto LABEL_8;
+        *reinterpret_cast<float *>(outPtr) = mantissa * sign;
+        return cur;
       }
-LABEL_31:
-      v3 = v7 * v6;
-      goto LABEL_22;
+      ch = *cur;
     }
-    ++result;
+    while (static_cast<uint8_t>(ch - '0') <= 9u);
   }
-LABEL_8:
-  v3 = v7 * v6;
-  if ( v5 == 69 )
+
+  if (ch == '.')
   {
-    v9 = result[1];
-    if ( v9 != 45 )
+    ++cur;
+    if (cur == last)
     {
-LABEL_10:
-      if ( v9 == 43 )
-        result += 2;
-      else
-        ++result;
-      v10 = 0;
-      goto LABEL_13;
+      *reinterpret_cast<float *>(outPtr) = mantissa * sign;
+      return cur;
     }
-  }
-  else
-  {
-    if ( v5 != 101 )
-      goto LABEL_22;
-    v9 = result[1];
-    if ( v9 != 45 )
-      goto LABEL_10;
-  }
-  result += 2;
-  v10 = 1;
-LABEL_13:
-  if ( a2 == result )
-    goto LABEL_22;
-  v11 = 0;
-  if ( (uint8_t)(*result - 48) > 9u )
-    goto LABEL_22;
-  do
-  {
-    v12 = 5 * v11;
-    v13 = *result++;
-    v11 = v13 + 2 * v12 - 48;
-  }
-  while ( a2 != result && (uint8_t)(*result - 48) <= 9u );
-  if ( v11 == 0 )
-    goto LABEL_22;
-  v14 = 10.0;
-  if ( v11 > 1 )
-  {
-    do
+    ch = *cur;
+    if (static_cast<uint8_t>(ch - '0') <= 9u)
     {
-      --v11;
-      v14 = v14 * 10.0;
+      float place = 0.1f;
+      while (true)
+      {
+        mantissa += static_cast<float>(static_cast<int>(*cur++) - '0') * place;
+        place *= 0.1f;
+        if (cur == last)
+        {
+          *reinterpret_cast<float *>(outPtr) = mantissa * sign;
+          return cur;
+        }
+        ch = *cur;
+        if (static_cast<uint8_t>(ch - '0') > 9u)
+          break;
+      }
     }
-    while ( v11 != 1 );
   }
-  if ( v10 == 0 )
+
+  float result = mantissa * sign;
+  if (ch == 'E' || ch == 'e')
   {
-    v3 = v3 * v14;
-LABEL_22:
-    *(float *)a3 = v3;
-    return result;
+    const char expSignCh = cur[1];
+    bool negExp = false;
+    if (expSignCh == '-')
+    {
+      negExp = true;
+      cur += 2;
+    }
+    else if (expSignCh == '+')
+    {
+      cur += 2;
+    }
+    else
+    {
+      ++cur;
+    }
+
+    if (cur != last && static_cast<uint8_t>(*cur - '0') <= 9u)
+    {
+      int exponent = 0;
+      do
+      {
+        exponent = exponent * 10 + (static_cast<int>(*cur++) - '0');
+      }
+      while (cur != last && static_cast<uint8_t>(*cur - '0') <= 9u);
+
+      if (exponent != 0)
+      {
+        float scale = 10.0f;
+        for (int i = exponent; i > 1; --i)
+          scale *= 10.0f;
+        result = negExp ? (result / scale) : (result * scale);
+      }
+    }
   }
-  *(float *)a3 = v3 / v14;
-  return result;
+
+  *reinterpret_cast<float *>(outPtr) = result;
+  return cur;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::json_alloc  (binary VA: 0x1040260)
 // Original: vox::json_alloc
 // ----------------------------------------------------------------------------
-size_t vox::json_alloc(vox::Self *self)
+size_t vox::json_alloc(vox::Self *allocator)
 {
-  size_t result;
-  uint16_t *v2;
-  unsigned int v3;
-  uint16_t *v4;
-
-  result = vox::block_allocator::malloc(self, 0x1Cu);
-  v2 = (uint16_t *)result;
-  v3 = 28;
-  if ( (result & 1) != 0 )
-  {
-    v2 = (uint16_t *)(result + 1);
-    *(uint8_t *)result = 0;
-    LOWORD(v3) = 27;
-    if ( ((result + 1) & 2) == 0 )
-      goto LABEL_3;
-  }
-  else if ( (result & 2) == 0 )
-  {
-    goto LABEL_3;
-  }
-  *v2 = 0;
-  v3 -= 2;
-  ++v2;
-LABEL_3:
-  memset(v2, 0, 4 * (v3 >> 2));
-  v4 = &v2[2 * (v3 >> 2)];
-  if ( (v3 & 2) != 0 )
-    *v4++ = 0;
-  if ( (v3 & 1) != 0 )
-    *(uint8_t *)v4 = 0;
-  return result;
+  const size_t ptr = vox::block_allocator::malloc(allocator, sizeof(JsonValueLayout));
+  std::memset(reinterpret_cast<void *>(ptr), 0, sizeof(JsonValueLayout));
+  return ptr;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::json_append  (binary VA: 0x1040300)
 // Original: vox::json_append
 // ----------------------------------------------------------------------------
-int vox::json_append(int a1, uint32_t *a2)
+int vox::json_append(int parentAddr, uint32_t *childPtr)
 {
-  int result;
-  int v3;
-
-  result = a1;
-  *a2 = a1;
-  v3 = *(uint32_t *)(a1 + 12);
-  if ( v3 != 0 )
+  auto *parent = reinterpret_cast<JsonValueLayout *>(static_cast<uintptr_t>(parentAddr));
+  auto *child = reinterpret_cast<JsonValueLayout *>(childPtr);
+  child->parent = parent;
+  if (parent->lastChild != nullptr)
   {
-    *(uint32_t *)(v3 + 4) = (uint32_t)(uintptr_t)(a2);
-    *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(a2);
+    parent->lastChild->nextSibling = child;
+    parent->lastChild = child;
   }
   else
   {
-    *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(a2);
-    *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(a2);
+    parent->firstChild = child;
+    parent->lastChild = child;
   }
-  return result;
+  return parentAddr;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::json_parse  (binary VA: 0x1040320)
 // Original: vox::json_parse
 // ----------------------------------------------------------------------------
-uint32_t * vox::json_parse(vox::Self *self, char *a2, char **a3, char **a4, vox::Self *a5)
+uint32_t * vox::json_parse(vox::Self *sourcePtr, char *outErrorPos, char **outErrorDesc, char **outErrorLine, vox::Self *allocator)
 {
-  uint32_t *v5;
-  vox::Self *v6;
-  char i;
-  uint32_t *v9;
-  vox::Self *v10;
-  uint32_t *v11;
-  bool v12;
-  size_t v13;
-  char v14;
-  int v15;
-  char *v16;
-  char *v17;
-  vox::Self *v18;
-  vox::Self *v19;
-  char v20;
-  uint32_t *v21;
-  int v22;
-  vox::Self *v23;
-  char *v24;
-  vox::Self *v25;
-  char *v26;
-  unsigned int v27;
-  union {
-    int v28;
-    int v29;
-    uint32_t *v30;
-    int v31;
-    uint32_t *v32;
-    uint32_t *v33;
-    int v34;
-  };
-  union { char *v35; vox::Self *v36; };
-  union { vox::Self *v37; vox::Self *v38; };
-  int v39;
-  uint32_t *v40;
-  union { size_t v41; vox::Self *v42; };
-  union { vox::Self *v43; char v44; };
-  alignas(16) unsigned int v45[7];
+  char *const start = reinterpret_cast<char *>(sourcePtr);
+  char *cur = start;
+  JsonValueLayout *top = nullptr;
+  JsonValueLayout *root = nullptr;
+  char *pendingName = nullptr;
+  int escapedNewlines = 0;
 
-  v5 = nullptr;
-  v6 = self;
-  v39 = 0;
-  v43 = nullptr;
-  v40 = nullptr;
-  v37 = self;
-  i = *(uint8_t *)self;
-  while ( 2 )
+  while (*cur != '\0')
   {
-    if ( i == 0 )
-    {
-      if ( v5 == nullptr )
-        return v40;
-      v40 = nullptr;
-      *(uint32_t *)a2 = (uint32_t)(uintptr_t)(v6);
-      *a3 = "Not all objects/arrays have been properly closed";
-      *a4 = (char *)(1 - v39);
-      if ( v37 == v6 )
-        return v40;
-      do
-      {
-        if ( *(uint8_t *)v6 == 10 )
-          ++*a4;
-        v6 = (vox::Self *)((char *)v6 - 1);
-      }
-      while ( v6 != v37 );
-      return nullptr;
-    }
-    switch ( i )
+    const char ch = *cur;
+    switch (ch)
     {
       case '"':
-        if ( v5 == nullptr )
+      {
+        if (top == nullptr)
+          return ReportJsonError(start, cur, escapedNewlines, "Unexpected character", outErrorPos, outErrorDesc, outErrorLine);
+
+        ++cur;
+        char *const strStart = cur;
+        char *writePos = cur;
+
+        while (*cur != '\0')
         {
-          v40 = nullptr;
-          *(uint32_t *)a2 = (uint32_t)(uintptr_t)(v6);
-          *a3 = "Unexpected character";
-          *a4 = (char *)(1 - v39);
-          if ( v37 != v6 )
+          const char c = *cur;
+          if (static_cast<uint8_t>(c) <= 0x1Fu)
+            return ReportJsonError(start, strStart, escapedNewlines, "Control characters not allowed in strings", outErrorPos, outErrorDesc, outErrorLine);
+
+          if (c == '\\')
           {
-            do
+            switch (cur[1])
             {
-              if ( *(uint8_t *)v6 == 10 )
-                ++*a4;
-              v6 = (vox::Self *)((char *)v6 - 1);
-            }
-            while ( v6 != v37 );
-            return nullptr;
-          }
-          return v40;
-        }
-        v6 = (vox::Self *)((char *)v6 + 1);
-        v18 = v37;
-        v42 = v6;
-        v19 = v6;
-LABEL_51:
-        v20 = *(uint8_t *)v6;
-        if ( *(uint8_t *)v6 == 0 )
-          goto LABEL_56;
-        while ( 1 )
-        {
-          if ( (uint8_t)v20 <= 0x1Fu )
-          {
-            v40 = nullptr;
-            *(uint32_t *)a2 = (uint32_t)(uintptr_t)(v42);
-            *a3 = "Control characters not allowed in strings";
-            *a4 = (char *)(1 - v39);
-            if ( v18 != v42 )
-            {
-              v25 = v42;
-              do
-              {
-                if ( *(uint8_t *)v25 == 10 )
-                  ++*a4;
-                v25 = (vox::Self *)((char *)v25 - 1);
-              }
-              while ( v25 != v18 );
-              return nullptr;
-            }
-            return v40;
-          }
-          if ( v20 == 92 )
-          {
-            switch ( *((uint8_t *)v6 + 1) )
-            {
-              case '"':
-                *(uint8_t *)v19 = 34;
-                goto LABEL_78;
-              case '/':
-                *(uint8_t *)v19 = 47;
-                goto LABEL_78;
-              case '\\':
-                *(uint8_t *)v19 = 92;
-                goto LABEL_78;
-              case 'b':
-                *(uint8_t *)v19 = 8;
-                goto LABEL_78;
-              case 'f':
-                *(uint8_t *)v19 = 12;
-                goto LABEL_78;
-              case 'n':
-                *(uint8_t *)v19 = 10;
-                ++v39;
-                goto LABEL_78;
-              case 'r':
-                *(uint8_t *)v19 = 13;
-                goto LABEL_78;
-              case 't':
-                *(uint8_t *)v19 = 9;
-                goto LABEL_78;
+              case '"':  *writePos = '"';  break;
+              case '/':  *writePos = '/';  break;
+              case '\\': *writePos = '\\'; break;
+              case 'b':  *writePos = '\b'; break;
+              case 'f':  *writePos = '\f'; break;
+              case 'n':  *writePos = '\n'; ++escapedNewlines; break;
+              case 'r':  *writePos = '\r'; break;
+              case 't':  *writePos = '\t'; break;
               case 'u':
-                v36 = v18;
-                v33 = v5;
-                v24 = vox::hatoui((vox::Self *)((char *)v6 + 2), (char *)v6 + 6, (char *)v45);
-                v18 = v36;
-                v5 = v33;
-                if ( (char *)v6 + 6 != v24 )
+              {
+                uint32_t codepoint = 0;
+                if (vox::hatoui(reinterpret_cast<vox::Self *>(cur + 2), cur + 6, reinterpret_cast<char *>(&codepoint)) != cur + 6)
+                  return ReportJsonError(start, cur, escapedNewlines, "Bad unicode codepoint", outErrorPos, outErrorDesc, outErrorLine);
+
+                if (codepoint <= 0x7Fu)
                 {
-                  v40 = nullptr;
-                  *(uint32_t *)a2 = (uint32_t)(uintptr_t)(v6);
-                  *a3 = "Bad unicode codepoint";
-                  *a4 = (char *)(1 - v39);
-                  if ( v36 != v6 )
-                  {
-                    do
-                    {
-                      if ( *(uint8_t *)v6 == 10 )
-                        ++*a4;
-                      v6 = (vox::Self *)((char *)v6 - 1);
-                    }
-                    while ( v6 != v36 );
-                    return nullptr;
-                  }
-                  return v40;
+                  *writePos = static_cast<char>(codepoint);
                 }
-                v27 = v45[0];
-                if ( v45[0] > 0x7F )
+                else if (codepoint <= 0x7FFu)
                 {
-                  if ( v45[0] <= 0x7FF )
-                  {
-                    *(uint8_t *)v19 = (v45[0] >> 6) | 0xC0;
-                    *((uint8_t *)v19 + 1) = v27 & 0x3F | 0x80;
-                    v19 = (vox::Self *)((char *)v19 + 1);
-                  }
-                  else if ( v45[0] <= 0xFFFF )
-                  {
-                    *(uint8_t *)v19 = (v45[0] >> 12) | 0xE0;
-                    *((uint8_t *)v19 + 1) = (v27 >> 6) & 0x3F | 0x80;
-                    *((uint8_t *)v19 + 2) = v27 & 0x3F | 0x80;
-                    v19 = (vox::Self *)((char *)v19 + 2);
-                  }
+                  writePos[0] = static_cast<char>((codepoint >> 6) | 0xC0u);
+                  writePos[1] = static_cast<char>((codepoint & 0x3Fu) | 0x80u);
+                  ++writePos;
                 }
-                else
+                else if (codepoint <= 0xFFFFu)
                 {
-                  *(uint8_t *)v19 = v45[0];
+                  writePos[0] = static_cast<char>((codepoint >> 12) | 0xE0u);
+                  writePos[1] = static_cast<char>(((codepoint >> 6) & 0x3Fu) | 0x80u);
+                  writePos[2] = static_cast<char>((codepoint & 0x3Fu) | 0x80u);
+                  writePos += 2;
                 }
-                v6 = (vox::Self *)((char *)v6 + 4);
-LABEL_78:
-                v19 = (vox::Self *)((char *)v19 + 1);
-                v6 = (vox::Self *)((char *)v6 + 2);
+                cur += 4;
                 break;
+              }
               default:
-                v40 = nullptr;
-                *(uint32_t *)a2 = (uint32_t)(uintptr_t)(v42);
-                *a3 = "Unrecognized escape sequence";
-                *a4 = (char *)(1 - v39);
-                if ( v18 == v42 )
-                  return v40;
-                v23 = v42;
-                do
-                {
-                  if ( *(uint8_t *)v23 == 10 )
-                    ++*a4;
-                  v23 = (vox::Self *)((char *)v23 - 1);
-                }
-                while ( v23 != v18 );
-                return nullptr;
+                return ReportJsonError(start, strStart, escapedNewlines, "Unrecognized escape sequence", outErrorPos, outErrorDesc, outErrorLine);
             }
-            goto LABEL_51;
+            ++writePos;
+            cur += 2;
+            continue;
           }
-          if ( v20 == 34 )
-            break;
-          v6 = (vox::Self *)((char *)v6 + 1);
-          *(uint8_t *)v19 = v20;
-          v20 = *(uint8_t *)v6;
-          v19 = (vox::Self *)((char *)v19 + 1);
-          if ( *(uint8_t *)v6 == 0 )
+
+          if (c == '"')
           {
-LABEL_56:
-            v38 = v18;
-            goto LABEL_57;
+            *writePos = '\0';
+            ++cur;
+            break;
           }
+
+          *writePos++ = c;
+          ++cur;
         }
-        v38 = v18;
-        *(uint8_t *)v19 = 0;
-        v6 = (vox::Self *)((char *)v6 + 1);
-LABEL_57:
-        if ( v43 != nullptr || v5[6] != 1 )
+
+        if (pendingName == nullptr && top->type == 1)
         {
-          v31 = (int)(uintptr_t)(v5);
-          v21 = (uint32_t *)vox::json_alloc(a5);
-          v21[6] = 3;
-          v21[4] = (uint32_t)(uintptr_t)(v43);
-          v21[5] = (uint32_t)(uintptr_t)(v42);
-          vox::json_append(v31, v21);
-          v43 = nullptr;
-          v5 = (uint32_t *)v31;
-          v10 = v38;
+          pendingName = strStart;
         }
         else
         {
-          v43 = v42;
-          v10 = v38;
+          auto *val = reinterpret_cast<JsonValueLayout *>(vox::json_alloc(allocator));
+          val->type = 3;
+          val->name = pendingName;
+          val->stringValue = strStart;
+          vox::json_append(static_cast<int>(reinterpret_cast<uintptr_t>(top)), reinterpret_cast<uint32_t *>(val));
+          pendingName = nullptr;
         }
-        goto LABEL_22;
+        break;
+      }
+
       case ',':
-        if ( v5 != nullptr )
-          goto LABEL_35;
-        v40 = nullptr;
-        *(uint32_t *)a2 = (uint32_t)(uintptr_t)(v6);
-        *a3 = "Unexpected character";
-        *a4 = (char *)(1 - v39);
-        if ( v37 == v6 )
-          return v40;
-        do
+        if (top == nullptr)
+          return ReportJsonError(start, cur, escapedNewlines, "Unexpected character", outErrorPos, outErrorDesc, outErrorLine);
+        ++cur;
+        break;
+
+      case ':':
+        if (top == nullptr || top->type != 1)
+          return ReportJsonError(start, cur, escapedNewlines, "Unexpected character", outErrorPos, outErrorDesc, outErrorLine);
+        ++cur;
+        break;
+
+      case '{':
+      case '[':
+      {
+        auto *obj = reinterpret_cast<JsonValueLayout *>(vox::json_alloc(allocator));
+        obj->name = pendingName;
+        obj->type = (*cur == '{') ? 1 : 2;
+        ++cur;
+
+        if (top != nullptr)
         {
-          if ( *(uint8_t *)v6 == 10 )
-            ++*a4;
-          v6 = (vox::Self *)((char *)v6 - 1);
+          vox::json_append(static_cast<int>(reinterpret_cast<uintptr_t>(top)), reinterpret_cast<uint32_t *>(obj));
         }
-        while ( v6 != v37 );
-        return nullptr;
+        else
+        {
+          if (root != nullptr)
+            return ReportJsonError(start, cur, escapedNewlines, "Second root. Only one root allowed", outErrorPos, outErrorDesc, outErrorLine);
+          root = obj;
+        }
+        top = obj;
+        pendingName = nullptr;
+        break;
+      }
+
+      case '}':
+      case ']':
+      {
+        const int32_t expectedType = (ch == '}') ? 1 : 2;
+        if (top == nullptr || top->type != expectedType)
+          return ReportJsonError(start, cur, escapedNewlines, "Mismatch closing brace/bracket", outErrorPos, outErrorDesc, outErrorLine);
+        ++cur;
+        top = top->parent;
+        break;
+      }
+
       case '-':
       case '0':
       case '1':
@@ -4568,320 +4255,88 @@ LABEL_57:
       case '7':
       case '8':
       case '9':
-        if ( v5 == nullptr )
+      {
+        if (top == nullptr)
+          return ReportJsonError(start, cur, escapedNewlines, "Unexpected character", outErrorPos, outErrorDesc, outErrorLine);
+
+        auto *val = reinterpret_cast<JsonValueLayout *>(vox::json_alloc(allocator));
+        val->type = 4;
+        val->name = pendingName;
+
+        char *numEnd = cur;
+        while (!IsJsonNumberDelimiter(*numEnd))
         {
-          v40 = nullptr;
-          *(uint32_t *)a2 = (uint32_t)(uintptr_t)(v6);
-          *a3 = "Unexpected character";
-          *a4 = (char *)(1 - v39);
-          if ( v37 != v6 )
-          {
-            do
-            {
-              if ( *(uint8_t *)v6 == 10 )
-                ++*a4;
-              v6 = (vox::Self *)((char *)v6 - 1);
-            }
-            while ( v6 != v37 );
-            return nullptr;
-          }
-          return v40;
+          if (*numEnd == '.' || *numEnd == 'e' || *numEnd == 'E')
+            val->type = 5;
+          ++numEnd;
         }
-        v30 = v5;
-        v13 = vox::json_alloc(a5);
-        *(uint32_t *)(v13 + 24) = 4;
-        *(uint32_t *)(v13 + 16) = (uint32_t)(uintptr_t)(v43);
-        v41 = v13;
-        v14 = *(uint8_t *)v6;
-        v15 = (int)(uintptr_t)(v30);
-        if ( *(uint8_t *)v6 == 32
-          || v14 == 9
-          || v14 == 13
-          || v14 == 10
-          || v14 == 44
-          || v14 == 93
-          || (v17 = (char *)v6, v14 == 125) )
+
+        if (val->type == 4)
         {
-          v16 = (char *)v6;
-          goto LABEL_40;
+          if (vox::atoi(reinterpret_cast<vox::Self *>(cur), numEnd, reinterpret_cast<char *>(&val->intValue)) != numEnd)
+            return ReportJsonError(start, cur, escapedNewlines, "Bad integer number", outErrorPos, outErrorDesc, outErrorLine);
         }
-        do
+        else if (val->type == 5)
         {
-          if ( v14 == 101 || v14 == 46 || v14 == 69 )
-          {
-            ++v17;
-            *(uint32_t *)(v41 + 24) = 5;
-            v14 = *v17;
-            if ( *v17 == 9 )
-              break;
-          }
-          else
-          {
-            v14 = *++v17;
-            if ( *v17 == 9 )
-              break;
-          }
+          if (vox::atof(reinterpret_cast<vox::Self *>(cur), numEnd, reinterpret_cast<char *>(&val->floatValue)) != numEnd)
+            return ReportJsonError(start, cur, escapedNewlines, "Bad float number", outErrorPos, outErrorDesc, outErrorLine);
         }
-        while ( v14 != 32 && v14 != 13 && v14 != 10 && v14 != 44 && v14 != 93 && v14 != 125 );
-        v22 = *(uint32_t *)(v41 + 24);
-        if ( v22 != 4 )
-          goto LABEL_68;
-        v16 = v17;
-LABEL_40:
-        v35 = v16;
-        v17 = vox::atoi(v6, v16, (char *)(v41 + 20));
-        v15 = (int)(uintptr_t)(v30);
-        if ( v17 != v35 )
+
+        cur = numEnd;
+        vox::json_append(static_cast<int>(reinterpret_cast<uintptr_t>(top)), reinterpret_cast<uint32_t *>(val));
+        pendingName = nullptr;
+        break;
+      }
+
+      case 'n':
+      case 't':
+      case 'f':
+      {
+        if (top == nullptr)
+          return ReportJsonError(start, cur, escapedNewlines, "Unexpected character", outErrorPos, outErrorDesc, outErrorLine);
+
+        auto *val = reinterpret_cast<JsonValueLayout *>(vox::json_alloc(allocator));
+        val->name = pendingName;
+
+        if (cur[0] == 'n' && cur[1] == 'u' && cur[2] == 'l' && cur[3] == 'l')
         {
-          v40 = nullptr;
-          *(uint32_t *)a2 = (uint32_t)(uintptr_t)(v6);
-          *a3 = "Bad integer number";
-          *a4 = (char *)(1 - v39);
-          if ( v37 != v6 )
-          {
-            do
-            {
-              if ( *(uint8_t *)v6 == 10 )
-                ++*a4;
-              v6 = (vox::Self *)((char *)v6 - 1);
-            }
-            while ( v6 != v37 );
-            return nullptr;
-          }
-          return v40;
+          val->type = 0;
+          cur += 4;
         }
-        v22 = *(uint32_t *)(v41 + 24);
-LABEL_68:
-        if ( v22 == 5 )
+        else if (cur[0] == 't' && cur[1] == 'r' && cur[2] == 'u' && cur[3] == 'e')
         {
-          v34 = v15;
-          v26 = vox::atof(v6, v17, (char *)(v41 + 20));
-          v15 = v34;
-          if ( v26 != v17 )
-          {
-            v40 = nullptr;
-            *(uint32_t *)a2 = (uint32_t)(uintptr_t)(v6);
-            *a3 = "Bad float number";
-            *a4 = (char *)(1 - v39);
-            if ( v37 != v6 )
-            {
-              do
-              {
-                if ( *(uint8_t *)v6 == 10 )
-                  ++*a4;
-                v6 = (vox::Self *)((char *)v6 - 1);
-              }
-              while ( v6 != v37 );
-              return nullptr;
-            }
-            return v40;
-          }
+          val->type = 6;
+          val->intValue = 1;
+          cur += 4;
         }
-        v32 = (uint32_t *)v15;
-        v6 = (vox::Self *)v17;
-        vox::json_append(v15, (uint32_t *)v41);
-        v43 = nullptr;
-        v5 = v32;
-        v10 = v37;
-        goto LABEL_22;
-      case ':':
-        if ( v5 == nullptr || v5[6] != 1 )
+        else if (cur[0] == 'f' && cur[1] == 'a' && cur[2] == 'l' && cur[3] == 's' && cur[4] == 'e')
         {
-          v40 = nullptr;
-          *(uint32_t *)a2 = (uint32_t)(uintptr_t)(v6);
-          *a3 = "Unexpected character";
-          *a4 = (char *)(1 - v39);
-          if ( v37 != v6 )
-          {
-            do
-            {
-              if ( *(uint8_t *)v6 == 10 )
-                ++*a4;
-              v6 = (vox::Self *)((char *)v6 - 1);
-            }
-            while ( v6 != v37 );
-            return nullptr;
-          }
-          return v40;
-        }
-LABEL_35:
-        v6 = (vox::Self *)((char *)v6 + 1);
-        v10 = v37;
-        goto LABEL_22;
-      case '[':
-      case '{':
-        v29 = (int)(uintptr_t)(v5);
-        v11 = (uint32_t *)vox::json_alloc(a5);
-        v11[4] = (uint32_t)(uintptr_t)(v43);
-        v12 = *(uint8_t *)v6 != 123;
-        v6 = (vox::Self *)((char *)v6 + 1);
-        v11[6] = v12 + 1;
-        if ( v29 != 0 )
-        {
-          vox::json_append(v29, v11);
-          v5 = v11;
-          v43 = nullptr;
-          v10 = v37;
+          val->type = 6;
+          val->intValue = 0;
+          cur += 5;
         }
         else
         {
-          if ( v40 != nullptr )
-          {
-            v40 = nullptr;
-            *(uint32_t *)a2 = (uint32_t)(uintptr_t)(v6);
-            *a3 = "Second root. Only one root allowed";
-            *a4 = (char *)(1 - v39);
-            if ( v37 != v6 )
-            {
-              do
-              {
-                if ( *(uint8_t *)v6 == 10 )
-                  ++*a4;
-                v6 = (vox::Self *)((char *)v6 - 1);
-              }
-              while ( v6 != v37 );
-              return nullptr;
-            }
-            return v40;
-          }
-          v5 = v11;
-          v40 = v11;
-          v43 = nullptr;
-          v10 = v37;
+          return ReportJsonError(start, cur, escapedNewlines, "Unknown identifier", outErrorPos, outErrorDesc, outErrorLine);
         }
-        goto LABEL_22;
-      case ']':
-      case '}':
-        if ( v5 == nullptr || v5[6] != (i != 125) + 1 )
-        {
-          v40 = nullptr;
-          *(uint32_t *)a2 = (uint32_t)(uintptr_t)(v6);
-          *a3 = "Mismatch closing brace/bracket";
-          *a4 = (char *)(1 - v39);
-          if ( v37 != v6 )
-          {
-            do
-            {
-              if ( *(uint8_t *)v6 == 10 )
-                ++*a4;
-              v6 = (vox::Self *)((char *)v6 - 1);
-            }
-            while ( v6 != v37 );
-            return nullptr;
-          }
-          return v40;
-        }
-        v6 = (vox::Self *)((char *)v6 + 1);
-        v5 = (uint32_t *)*v5;
-        v10 = v37;
-        goto LABEL_22;
-      case 'f':
-      case 'n':
-      case 't':
-        if ( v5 == nullptr )
-        {
-          v40 = nullptr;
-          *(uint32_t *)a2 = (uint32_t)(uintptr_t)(v6);
-          *a3 = "Unexpected character";
-          *a4 = (char *)(1 - v39);
-          if ( v37 == v6 )
-            return v40;
-          do
-          {
-            if ( *(uint8_t *)v6 == 10 )
-              ++*a4;
-            v6 = (vox::Self *)((char *)v6 - 1);
-          }
-          while ( v6 != v37 );
-          return nullptr;
-        }
-        v28 = (int)(uintptr_t)(v5);
-        v9 = (uint32_t *)vox::json_alloc(a5);
-        v9[4] = (uint32_t)(uintptr_t)(v43);
-        v44 = *(uint8_t *)v6;
-        if ( *(uint8_t *)v6 != 110 )
-        {
-          if ( v44 == 116 )
-          {
-            if ( *((uint8_t *)v6 + 1) != 114 || *((uint8_t *)v6 + 2) != 117 || *((uint8_t *)v6 + 3) != 101 )
-              goto LABEL_105;
-            v9[6] = 6;
-            v9[5] = 1;
-            v6 = (vox::Self *)((char *)v6 + 4);
-          }
-          else
-          {
-            if ( v44 != 102
-              || *((uint8_t *)v6 + 1) != 97
-              || *((uint8_t *)v6 + 2) != 108
-              || *((uint8_t *)v6 + 3) != 115
-              || *((uint8_t *)v6 + 4) != 101 )
-            {
-              goto LABEL_105;
-            }
-            v9[6] = 6;
-            v9[5] = 0;
-            v6 = (vox::Self *)((char *)v6 + 5);
-          }
-          goto LABEL_21;
-        }
-        if ( *((uint8_t *)v6 + 1) == 117 && *((uint8_t *)v6 + 2) == 108 && *((uint8_t *)v6 + 3) == 108 )
-        {
-          v9[6] = 0;
-          v6 = (vox::Self *)((char *)v6 + 4);
-LABEL_21:
-          vox::json_append(v28, v9);
-          v43 = nullptr;
-          v5 = (uint32_t *)v28;
-          v10 = v37;
-LABEL_22:
-          for ( i = *(uint8_t *)v6; *(uint8_t *)v6 == 9; i = *(uint8_t *)v6 )
-LABEL_23:
-            v6 = (vox::Self *)((char *)v6 + 1);
-          if ( i == 32 || i == 13 || i == 10 )
-            goto LABEL_23;
-          v37 = v10;
-          continue;
-        }
-LABEL_105:
-        v40 = nullptr;
-        *(uint32_t *)a2 = (uint32_t)(uintptr_t)(v6);
-        *a3 = "Unknown identifier";
-        *a4 = (char *)(1 - v39);
-        if ( v37 != v6 )
-        {
-          do
-          {
-            if ( *(uint8_t *)v6 == 10 )
-              ++*a4;
-            v6 = (vox::Self *)((char *)v6 - 1);
-          }
-          while ( v6 != v37 );
-          return nullptr;
-        }
-        return v40;
+
+        vox::json_append(static_cast<int>(reinterpret_cast<uintptr_t>(top)), reinterpret_cast<uint32_t *>(val));
+        pendingName = nullptr;
+        break;
+      }
+
       default:
-        v40 = nullptr;
-        *(uint32_t *)a2 = (uint32_t)(uintptr_t)(v6);
-        *a3 = "Unexpected character";
-        *a4 = (char *)(1 - v39);
-        if ( v37 == v6 )
-          return v40;
-        do
-        {
-          while ( *(uint8_t *)v6 != 10 )
-          {
-            v6 = (vox::Self *)((char *)v6 - 1);
-            if ( v6 == v37 )
-              return nullptr;
-          }
-          v6 = (vox::Self *)((char *)v6 - 1);
-          ++*a4;
-        }
-        while ( v6 != v37 );
-        return nullptr;
+        return ReportJsonError(start, cur, escapedNewlines, "Unexpected character", outErrorPos, outErrorDesc, outErrorLine);
     }
+
+    while (*cur == '\t' || *cur == ' ' || *cur == '\r' || *cur == '\n')
+      ++cur;
   }
+
+  if (top != nullptr)
+    return ReportJsonError(start, cur, escapedNewlines, "Not all objects/arrays have been properly closed", outErrorPos, outErrorDesc, outErrorLine);
+
+  return reinterpret_cast<uint32_t *>(root);
 }
 
 // ----------------------------------------------------------------------------
@@ -4890,16 +4345,10 @@ LABEL_105:
 // ----------------------------------------------------------------------------
 vox::DriverAndroid::Self * vox::CreateDriver()
 {
-  vox::DriverAndroid::Self *v0;
-
-  v0 = (vox::DriverAndroid::Self *)VoxAllocInternal(
-                               0xE8u,
-                               0,
-                               (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_driver_android.cpp"),
-                               (int)(uintptr_t)("CreateDriver"),
-                               107);
-  vox::DriverAndroid::Construct(v0);
-  return v0;
+  auto *driver = static_cast<vox::DriverAndroid::Self *>(
+      VoxAllocTag(0xE8u, "F:/G4/G4_UP8Shop/lib/vox/src/vox_driver_android.cpp", "CreateDriver", 107));
+  vox::DriverAndroid::Construct(driver);
+  return driver;
 }
 
 // ----------------------------------------------------------------------------
@@ -4917,16 +4366,12 @@ int vox::DetectNeonInstructionsPresent()
 // ----------------------------------------------------------------------------
 int vox::neonInstructionsPresent()
 {
-  int result;
-
-  result = (uint8_t)byte_20E2CC1;
-  if ( byte_20E2CC0 == 0 )
+  if (byte_20E2CC0 == 0)
   {
-    result = vox::DetectNeonInstructionsPresent();
-    byte_20E2CC1 = result;
+    byte_20E2CC1 = static_cast<uint8_t>(vox::DetectNeonInstructionsPresent());
     byte_20E2CC0 = 1;
   }
-  return result;
+  return static_cast<uint8_t>(byte_20E2CC1);
 }
 
 

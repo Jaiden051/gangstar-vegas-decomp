@@ -2,13 +2,29 @@
 #include "VoxLegacyDecls.h"
 #include "vox_StreamInterface.h"
 
+#include <cstddef>
+#include <cstdint>
+
+namespace {
+
+struct StreamInterfaceLayout {
+    uint32_t vtable;  // +0x00
+    int32_t  size;    // +0x04
+};
+
+static_assert(sizeof(StreamInterfaceLayout) == 8, "StreamInterfaceLayout size mismatch");
+static_assert(offsetof(StreamInterfaceLayout, size) == 0x04, "size offset mismatch");
+
+} // namespace
+
 // ----------------------------------------------------------------------------
 // Function: vox::StreamInterface::Destroy  (binary VA: 0xfcf4a0)
 // Original: vox::StreamInterface::~StreamInterface
 // ----------------------------------------------------------------------------
 void vox::StreamInterface::Destroy(vox::StreamInterface::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208CBA8);
+    auto *stream = reinterpret_cast<StreamInterfaceLayout *>(self);
+    stream->vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208CBA8));
 }
 
 // ----------------------------------------------------------------------------
@@ -17,7 +33,6 @@ void vox::StreamInterface::Destroy(vox::StreamInterface::Self *self)
 // ----------------------------------------------------------------------------
 void vox::StreamInterface::Init()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
@@ -26,7 +41,6 @@ void vox::StreamInterface::Init()
 // ----------------------------------------------------------------------------
 void vox::StreamInterface::Shutdown()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
@@ -35,7 +49,7 @@ void vox::StreamInterface::Shutdown()
 // ----------------------------------------------------------------------------
 int vox::StreamInterface::Size(vox::StreamInterface::Self *self)
 {
-  return *((uint32_t *)self + 1);
+    return reinterpret_cast<const StreamInterfaceLayout *>(self)->size;
 }
 
 // ----------------------------------------------------------------------------
@@ -44,8 +58,7 @@ int vox::StreamInterface::Size(vox::StreamInterface::Self *self)
 // ----------------------------------------------------------------------------
 void vox::StreamInterface::Destroy_eafcf6a0(vox::StreamInterface::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208CBA8);
-  opDelete(self);
+    auto *stream = reinterpret_cast<StreamInterfaceLayout *>(self);
+    stream->vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208CBA8));
+    opDelete(self);
 }
-
-

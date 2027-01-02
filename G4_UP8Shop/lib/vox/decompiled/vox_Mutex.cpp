@@ -1,23 +1,39 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_Mutex.h"
 
+#include <cstddef>
+#include <cstdint>
+
+namespace {
+
+struct MutexLayout {
+    pthread_mutex_t *handle; // +0x00
+};
+static_assert(sizeof(MutexLayout) == 4, "vox::Mutex size mismatch");
+
+constexpr const char *kMutexSrcFile    = "F:/G4/G4_UP8Shop/lib/vox/src/vox_mutex_pthread.cpp";
+constexpr const char *kMutexCtorFunc   = "Mutex";
+constexpr int         kMutexAllocLine  = 29;
+
+} // namespace
+
 // ----------------------------------------------------------------------------
 // Function: vox::Mutex::Construct  (binary VA: 0x10169b0)
 // Original: vox::Mutex::Mutex
 // ----------------------------------------------------------------------------
 vox::Mutex::Self * vox::Mutex::Construct(vox::Mutex::Self *self)
 {
-  pthread_mutex_t *mutex;
+    auto *mutex = reinterpret_cast<MutexLayout *>(self);
+    auto *nativeMutex = reinterpret_cast<pthread_mutex_t *>(static_cast<uintptr_t>(VoxAllocInternal(
+        sizeof(pthread_mutex_t),
+        0,
+        static_cast<int>(reinterpret_cast<uintptr_t>(kMutexSrcFile)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(kMutexCtorFunc)),
+        kMutexAllocLine)));
 
-  mutex = (pthread_mutex_t *)VoxAllocInternal(
-                               4u,
-                               0,
-                               (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_mutex_pthread.cpp"),
-                               (int)(uintptr_t)("Mutex"),
-                               29);
-  ((int32_t *)(mutex))[0] = 0;
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(mutex);
-  return (vox::Mutex::Self *)pthread_mutex_init(mutex, nullptr);
+    *reinterpret_cast<int32_t *>(nativeMutex) = 0;
+    mutex->handle = nativeMutex;
+    return reinterpret_cast<vox::Mutex::Self *>(static_cast<intptr_t>(pthread_mutex_init(nativeMutex, nullptr)));
 }
 
 // ----------------------------------------------------------------------------
@@ -26,23 +42,25 @@ vox::Mutex::Self * vox::Mutex::Construct(vox::Mutex::Self *self)
 // ----------------------------------------------------------------------------
 void vox::Mutex::Destroy(pthread_mutex_t **self)
 {
-  if ( *self != nullptr )
-  {
-    pthread_mutex_destroy(*self);
-    if ( *self != nullptr )
-      VoxFreeInternal(*self);
-    *self = nullptr;
-  }
+    auto *mutex = reinterpret_cast<MutexLayout *>(self);
+    if (mutex->handle != nullptr)
+    {
+        pthread_mutex_destroy(mutex->handle);
+        VoxFreeInternal(mutex->handle);
+        mutex->handle = nullptr;
+    }
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::Mutex::Construct  (binary VA: 0x1016a70)
 // Original: vox::Mutex::Mutex
 // ----------------------------------------------------------------------------
-vox::Mutex::Self * vox::Mutex::Construct(vox::Mutex::Self *self, const vox::Mutex::Self *a2)
+vox::Mutex::Self * vox::Mutex::Construct(vox::Mutex::Self *self, const vox::Mutex::Self *other)
 {
-  *(uint32_t *)self = *(uint32_t *)a2;
-  return self;
+    auto *dst = reinterpret_cast<MutexLayout *>(self);
+    const auto *src = reinterpret_cast<const MutexLayout *>(other);
+    dst->handle = src->handle;
+    return self;
 }
 
 // ----------------------------------------------------------------------------
@@ -51,12 +69,10 @@ vox::Mutex::Self * vox::Mutex::Construct(vox::Mutex::Self *self, const vox::Mute
 // ----------------------------------------------------------------------------
 pthread_mutex_t * vox::Mutex::Lock(pthread_mutex_t **self)
 {
-  pthread_mutex_t *result;
-
-  result = *self;
-  if ( *self != nullptr )
-    return (pthread_mutex_t *)pthread_mutex_lock(*self);
-  return result;
+    auto *mutex = reinterpret_cast<MutexLayout *>(self);
+    if (mutex->handle != nullptr)
+        return reinterpret_cast<pthread_mutex_t *>(static_cast<intptr_t>(pthread_mutex_lock(mutex->handle)));
+    return nullptr;
 }
 
 // ----------------------------------------------------------------------------
@@ -65,12 +81,10 @@ pthread_mutex_t * vox::Mutex::Lock(pthread_mutex_t **self)
 // ----------------------------------------------------------------------------
 pthread_mutex_t * vox::Mutex::Unlock(pthread_mutex_t **self)
 {
-  pthread_mutex_t *result;
-
-  result = *self;
-  if ( *self != nullptr )
-    return (pthread_mutex_t *)pthread_mutex_unlock(*self);
-  return result;
+    auto *mutex = reinterpret_cast<MutexLayout *>(self);
+    if (mutex->handle != nullptr)
+        return reinterpret_cast<pthread_mutex_t *>(static_cast<intptr_t>(pthread_mutex_unlock(mutex->handle)));
+    return nullptr;
 }
 
 // ----------------------------------------------------------------------------
@@ -79,12 +93,8 @@ pthread_mutex_t * vox::Mutex::Unlock(pthread_mutex_t **self)
 // ----------------------------------------------------------------------------
 bool vox::Mutex::TryLock(pthread_mutex_t **self)
 {
-  bool result;
-
-  result = true;
-  if ( *self != nullptr )
-    return pthread_mutex_trylock(*self) == 0;
-  return result;
+    auto *mutex = reinterpret_cast<MutexLayout *>(self);
+    if (mutex->handle != nullptr)
+        return pthread_mutex_trylock(mutex->handle) == 0;
+    return true;
 }
-
-

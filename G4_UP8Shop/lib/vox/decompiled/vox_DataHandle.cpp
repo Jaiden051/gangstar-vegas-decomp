@@ -2,110 +2,130 @@
 #include "VoxLegacyDecls.h"
 #include "vox_DataHandle.h"
 
-// ============================================================================
-// G4_UP8Shop/lib/vox/decompiled/vox_DataHandle.cpp
-// Library: vox | Module: vox_DataHandle
-// Binary Address Span: 0x10263c0 .. 0x10267f0 (5 functions)
-// Decompiled via IDA Pro 9.5 MCP (Hex-Rays)
-// ============================================================================
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
 
-// ============================================================================
-// Address:   0x10263c0 (size: 142 bytes)
-// Symbol:    _ZN3vox10DataHandleC1ExPPNS_17VoxEngineInternalEPNS_9HandlableEjj
-// Demangled: vox::DataHandle::DataHandle(long long,vox::VoxEngineInternal **,vox::Handlable *,unsigned int,unsigned int)
-// ============================================================================
-// Alternative name is '_ZN3vox10DataHandleC2ExPPNS_17VoxEngineInternalEPNS_9HandlableEjj'
-struct vox::DataHandle::Self *vox::DataHandle::Construct(
-        vox::DataHandle::Self *self,
-        int64_t a2,
-        vox::VoxEngineInternal::Self **a3,
-        vox::Handlable::Self *a4,
-        unsigned int a5,
-        unsigned int a6)
+namespace {
+
+struct DataHandleLayout {
+  uintptr_t vptr;                          // +0x00
+  uint32_t idLo;                           // +0x04 (split int64_t for ARM32 4-byte alignment)
+  uint32_t idHi;                           // +0x08
+  uint32_t cookie0;                        // +0x0c
+  uint32_t cookie1;                        // +0x10
+  vox::Handlable::Self *object;            // +0x14
+  vox::VoxEngineInternal::Self **enginePtr; // +0x18
+  vox::Handlable::Self *cachedObject;      // +0x1c
+};
+
+static_assert(offsetof(DataHandleLayout, vptr) == 0x00, "layout mismatch");
+static_assert(offsetof(DataHandleLayout, idLo) == 0x04, "layout mismatch");
+static_assert(offsetof(DataHandleLayout, idHi) == 0x08, "layout mismatch");
+static_assert(offsetof(DataHandleLayout, cookie0) == 0x0c, "layout mismatch");
+static_assert(offsetof(DataHandleLayout, cookie1) == 0x10, "layout mismatch");
+static_assert(offsetof(DataHandleLayout, object) == 0x14, "layout mismatch");
+static_assert(offsetof(DataHandleLayout, enginePtr) == 0x18, "layout mismatch");
+static_assert(offsetof(DataHandleLayout, cachedObject) == 0x1c, "layout mismatch");
+static_assert(sizeof(DataHandleLayout) == 0x20, "size mismatch");
+
+void StoreSplitInt64(uint32_t &lo, uint32_t &hi, int64_t value)
 {
-  struct vox::DataHandle::Self *result;
-
-  result = self;
-  *((uint32_t *)self + 1) = a2;
-  *((uint32_t *)self + 3) = a5;
-  *((uint32_t *)self + 4) = a6;
-  *((uint32_t *)self + 2) = HIDWORD(a2);
-  *((uint32_t *)self + 5) = (uint32_t)(uintptr_t)(a4);
-  *((uint32_t *)self + 6) = (uint32_t)(uintptr_t)(a3);
-  *((uint32_t *)self + 7) = (uint32_t)(uintptr_t)(a4);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D888);
-  if ( a3 != nullptr && *a3 != nullptr )
-  {
-    if ( a4 != nullptr )
-      return (struct vox::DataHandle::Self *)G4_VCALL<int>(a4, 8);
-    else
-      return (struct vox::DataHandle::Self *)vox::VoxEngineInternal::IncreaseDataObjectRefCount(*a3, (int *)self);
-  }
-  return result;
+  uint64_t bits = 0;
+  std::memcpy(&bits, &value, sizeof(bits));
+  lo = static_cast<uint32_t>(bits & 0xffffffffu);
+  hi = static_cast<uint32_t>(bits >> 32);
 }
+
+} // namespace
+
+// ----------------------------------------------------------------------------
+// Function: vox::DataHandle::Construct  (binary VA: 0x10263c0)
+// Original: vox::DataHandle::DataHandle
+// ----------------------------------------------------------------------------
+struct vox::DataHandle::Self *vox::DataHandle::Construct(
+    vox::DataHandle::Self *self,
+    int64_t id,
+    vox::VoxEngineInternal::Self **enginePtr,
+    vox::Handlable::Self *handlable,
+    unsigned int cookie0,
+    unsigned int cookie1)
+{
+  auto *handle = reinterpret_cast<DataHandleLayout *>(self);
+  StoreSplitInt64(handle->idLo, handle->idHi, id);
+  handle->cookie0 = cookie0;
+  handle->cookie1 = cookie1;
+  handle->object = handlable;
+  handle->enginePtr = enginePtr;
+  handle->cachedObject = handlable;
+  handle->vptr = reinterpret_cast<uintptr_t>(&off_208D888);
+
+  if (enginePtr != nullptr && *enginePtr != nullptr)
+  {
+    if (handlable != nullptr)
+      G4_VCALL<void>(handlable, 8);
+    else
+      vox::VoxEngineInternal::IncreaseDataObjectRefCount(*enginePtr, reinterpret_cast<int *>(self));
+  }
+  return self;
+}
+
 // ----------------------------------------------------------------------------
 // Function: vox::DataHandle::Construct  (binary VA: 0x1026560)
 // Original: vox::DataHandle::DataHandle
 // ----------------------------------------------------------------------------
-vox::DataHandle::Self * vox::DataHandle::Construct(vox::DataHandle::Self *self, const vox::DataHandle::Self *a2)
+vox::DataHandle::Self * vox::DataHandle::Construct(
+    vox::DataHandle::Self *self,
+    const vox::DataHandle::Self *otherSelf)
 {
-  vox::DataHandle::Self *result;
-  int v3;
-  vox::HandlableContainer::Self **v4;
+  auto *handle = reinterpret_cast<DataHandleLayout *>(self);
+  const auto *other = reinterpret_cast<const DataHandleLayout *>(otherSelf);
 
-  result = self;
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_204A0C8);
-  v3 = *((uint32_t *)a2 + 1);
-  *((uint32_t *)self + 2) = *((uint32_t *)a2 + 2);
-  *((uint32_t *)self + 1) = v3;
-  *((uint32_t *)self + 3) = *((uint32_t *)a2 + 3);
-  *((uint32_t *)self + 4) = *((uint32_t *)a2 + 4);
-  *((uint32_t *)self + 5) = *((uint32_t *)a2 + 5);
-  v4 = *((vox::HandlableContainer::Self ***)a2 + 6);
-  *((uint32_t *)self + 6) = (uint32_t)(uintptr_t)(v4);
-  *((uint32_t *)self + 7) = *((uint32_t *)a2 + 7);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D888);
-  if ( v4 != nullptr && *v4 != nullptr )
-    return (vox::DataHandle::Self *)vox::VoxEngineInternal::IncreaseDataObjectRefCount(*v4, (int *)self);
-  return result;
+  handle->vptr = reinterpret_cast<uintptr_t>(&off_204A0C8);
+  handle->idLo = other->idLo;
+  handle->idHi = other->idHi;
+  handle->cookie0 = other->cookie0;
+  handle->cookie1 = other->cookie1;
+  handle->object = other->object;
+  handle->enginePtr = other->enginePtr;
+  handle->cachedObject = other->cachedObject;
+  handle->vptr = reinterpret_cast<uintptr_t>(&off_208D888);
+
+  if (handle->enginePtr != nullptr && *handle->enginePtr != nullptr)
+    vox::VoxEngineInternal::IncreaseDataObjectRefCount(
+        reinterpret_cast<vox::HandlableContainer::Self *>(*handle->enginePtr),
+        reinterpret_cast<int *>(self));
+  return self;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DataHandle::opAssign  (binary VA: 0x10266f0)
 // Original: vox::DataHandle::operator=
 // ----------------------------------------------------------------------------
-vox::DataHandle::Self * vox::DataHandle::opAssign(vox::DataHandle::Self *self, const vox::DataHandle::Self *a2)
+vox::DataHandle::Self * vox::DataHandle::opAssign(
+    vox::DataHandle::Self *self,
+    const vox::DataHandle::Self *otherSelf)
 {
-  vox::VoxEngineInternal::Self **v2;
-  vox::VoxEngineInternal::Self *v3;
-  vox::HandlableContainer::Self **v4;
-  int v5;
-  vox::HandlableContainer::Self *v6;
-
-  if ( self != a2 )
+  if (self != otherSelf)
   {
-    v2 = *((vox::VoxEngineInternal::Self ***)self + 6);
-    if ( v2 != nullptr )
-    {
-      v3 = *v2;
-      if ( v3 != nullptr )
-        vox::VoxEngineInternal::DecreaseDataObjectRefCount(v3, self);
-    }
-    v4 = *((vox::HandlableContainer::Self ***)a2 + 6);
-    *((uint32_t *)self + 6) = (uint32_t)(uintptr_t)(v4);
-    v5 = *((uint32_t *)a2 + 2);
-    *((uint32_t *)self + 1) = *((uint32_t *)a2 + 1);
-    *((uint32_t *)self + 2) = v5;
-    *((uint32_t *)self + 3) = *((uint32_t *)a2 + 3);
-    *((uint32_t *)self + 4) = *((uint32_t *)a2 + 4);
-    *((uint32_t *)self + 5) = *((uint32_t *)a2 + 5);
-    *((uint32_t *)self + 7) = *((uint32_t *)a2 + 7);
-    if ( v4 != nullptr )
-    {
-      v6 = *v4;
-      if ( v6 != nullptr )
-        vox::VoxEngineInternal::IncreaseDataObjectRefCount(v6, (int *)self);
-    }
+    auto *handle = reinterpret_cast<DataHandleLayout *>(self);
+    const auto *other = reinterpret_cast<const DataHandleLayout *>(otherSelf);
+
+    if (handle->enginePtr != nullptr && *handle->enginePtr != nullptr)
+      vox::VoxEngineInternal::DecreaseDataObjectRefCount(*handle->enginePtr, self);
+
+    handle->enginePtr = other->enginePtr;
+    handle->idLo = other->idLo;
+    handle->idHi = other->idHi;
+    handle->cookie0 = other->cookie0;
+    handle->cookie1 = other->cookie1;
+    handle->object = other->object;
+    handle->cachedObject = other->cachedObject;
+
+    if (handle->enginePtr != nullptr && *handle->enginePtr != nullptr)
+      vox::VoxEngineInternal::IncreaseDataObjectRefCount(
+          reinterpret_cast<vox::HandlableContainer::Self *>(*handle->enginePtr),
+          reinterpret_cast<int *>(self));
   }
   return self;
 }
@@ -116,18 +136,11 @@ vox::DataHandle::Self * vox::DataHandle::opAssign(vox::DataHandle::Self *self, c
 // ----------------------------------------------------------------------------
 void vox::DataHandle::Destroy(vox::DataHandle::Self *self)
 {
-  vox::VoxEngineInternal::Self **v1;
-  vox::VoxEngineInternal::Self *v2;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D888);
-  v1 = *((vox::VoxEngineInternal::Self ***)self + 6);
-  if ( v1 != nullptr )
-  {
-    v2 = *v1;
-    if ( v2 != nullptr )
-      vox::VoxEngineInternal::DecreaseDataObjectRefCount(v2, self);
-  }
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_204A0C8);
+  auto *handle = reinterpret_cast<DataHandleLayout *>(self);
+  handle->vptr = reinterpret_cast<uintptr_t>(&off_208D888);
+  if (handle->enginePtr != nullptr && *handle->enginePtr != nullptr)
+    vox::VoxEngineInternal::DecreaseDataObjectRefCount(*handle->enginePtr, self);
+  handle->vptr = reinterpret_cast<uintptr_t>(&off_204A0C8);
 }
 
 // ----------------------------------------------------------------------------
@@ -139,5 +152,3 @@ void vox::DataHandle::Destroy_ea10267f0(vox::DataHandle::Self *self)
   vox::DataHandle::Destroy(self);
   opDelete(self);
 }
-
-

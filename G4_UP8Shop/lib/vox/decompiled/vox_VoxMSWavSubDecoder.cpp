@@ -2,13 +2,71 @@
 #include "VoxLegacyDecls.h"
 #include "vox_VoxMSWavSubDecoder.h"
 
+#include <cstddef>
+#include <cstdint>
+
+namespace {
+
+struct WaveDataNode {
+    uint32_t      fileOffset;  // +0x00
+    uint32_t      dataSize;    // +0x04
+    WaveDataNode *next;        // +0x08
+};
+static_assert(sizeof(WaveDataNode) == 12, "WaveDataNode size");
+
+struct OverrideDataInfoLayout {
+    uint32_t reserved[3];  // +0x00..+0x0b
+    uint32_t dataSize;     // +0x0c
+};
+static_assert(offsetof(OverrideDataInfoLayout, dataSize) == 0x0c, "OverrideDataInfoLayout::dataSize offset");
+
+struct WaveChunkPartialLayout {
+    uint8_t                 prefix[0x28];      // +0x00..+0x27
+    uint32_t                dataSize;          // +0x28
+    uint8_t                 fact[0x0c];        // +0x2c..+0x37
+    OverrideDataInfoLayout *overrideDataInfo;  // +0x38
+    WaveDataNode           *dataChunkList;     // +0x3c
+};
+static_assert(offsetof(WaveChunkPartialLayout, dataSize) == 0x28, "dataSize offset");
+static_assert(offsetof(WaveChunkPartialLayout, overrideDataInfo) == 0x38, "overrideDataInfo offset");
+static_assert(offsetof(WaveChunkPartialLayout, dataChunkList) == 0x3c, "dataChunkList offset");
+
+// Verified layout of vox::VoxMSWavSubDecoder (sizeof = 48).
+struct VoxMSWavSubDecoderLayout {
+    uint32_t                vtable;          // +0x00
+    void                   *streamCursor;    // +0x04
+    WaveChunkPartialLayout *waveChunk;       // +0x08
+    WaveDataNode           *currentNode;     // +0x0c
+    uint32_t                channels;        // +0x10
+    uint32_t                sampleRate;      // +0x14
+    int32_t                 bitsPerSample;   // +0x18
+    uint32_t                sampleCount;     // +0x1c
+    uint32_t                chunkBytesRead;  // +0x20
+    uint32_t                currentSample;   // +0x24
+    bool                    loop;            // +0x28
+    bool                    eof;             // +0x29
+    uint8_t                 pad2a[2];        // +0x2a..+0x2b
+    uint32_t                dataSize;        // +0x2c
+};
+static_assert(offsetof(VoxMSWavSubDecoderLayout, streamCursor) == 0x04, "streamCursor offset");
+static_assert(offsetof(VoxMSWavSubDecoderLayout, waveChunk) == 0x08, "waveChunk offset");
+static_assert(offsetof(VoxMSWavSubDecoderLayout, currentNode) == 0x0c, "currentNode offset");
+static_assert(offsetof(VoxMSWavSubDecoderLayout, chunkBytesRead) == 0x20, "chunkBytesRead offset");
+static_assert(offsetof(VoxMSWavSubDecoderLayout, dataSize) == 0x2c, "dataSize offset");
+static_assert(sizeof(VoxMSWavSubDecoderLayout) == 48, "VoxMSWavSubDecoderLayout size");
+
+constexpr int32_t kStreamVtableSeek = 16;
+
+} // namespace
+
 // ----------------------------------------------------------------------------
 // Function: vox::VoxMSWavSubDecoder::Destroy  (binary VA: 0xfe7fb0)
 // Original: vox::VoxMSWavSubDecoder::~VoxMSWavSubDecoder
 // ----------------------------------------------------------------------------
 void vox::VoxMSWavSubDecoder::Destroy(vox::VoxMSWavSubDecoder::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208CEE0);
+    auto *sub = reinterpret_cast<VoxMSWavSubDecoderLayout *>(self);
+    sub->vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208CEE0));
 }
 
 // ----------------------------------------------------------------------------
@@ -17,8 +75,9 @@ void vox::VoxMSWavSubDecoder::Destroy(vox::VoxMSWavSubDecoder::Self *self)
 // ----------------------------------------------------------------------------
 void vox::VoxMSWavSubDecoder::Destroy_eafe7fd0(vox::VoxMSWavSubDecoder::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208CEE0);
-  opDelete(self);
+    auto *sub = reinterpret_cast<VoxMSWavSubDecoderLayout *>(self);
+    sub->vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208CEE0));
+    opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -27,61 +86,37 @@ void vox::VoxMSWavSubDecoder::Destroy_eafe7fd0(vox::VoxMSWavSubDecoder::Self *se
 // ----------------------------------------------------------------------------
 void vox::VoxMSWavSubDecoder::GoToNextDataChunk(vox::VoxMSWavSubDecoder::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-  uint32_t *v4;
+    auto *sub = reinterpret_cast<VoxMSWavSubDecoderLayout *>(self);
+    if (sub->waveChunk == nullptr || sub->streamCursor == nullptr)
+        return;
 
-  v1 = *((uint32_t *)self + 2);
-  if ( v1 != 0 )
-  {
-    v2 = *((uint32_t *)self + 1);
-    if ( v2 != 0 )
+    WaveDataNode *nextNode = (sub->currentNode != nullptr)
+        ? sub->currentNode->next
+        : sub->waveChunk->dataChunkList;
+
+    if (nextNode == nullptr)
     {
-      v3 = *((uint32_t *)self + 3);
-      if ( v3 != 0 )
-      {
-        v4 = *(uint32_t **)(v3 + 8);
-        if ( v4 == nullptr )
-        {
-          *((uint32_t *)self + 3) = 0;
-          *(uint32_t *)(v1 + 40) = 0;
-          return;
-        }
-        *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)(v4);
-      }
-      else
-      {
-        v4 = *(uint32_t **)(v1 + 60);
-        *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)(v4);
-      }
-      G4_VCALL<void>(v2, 16, *v4 + 8, 0);
-      *(uint32_t *)(*((uint32_t *)self + 2) + 40) = *(uint32_t *)(*((uint32_t *)self + 3) + 4);
-      *((uint32_t *)self + 8) = 0;
+        sub->currentNode         = nullptr;
+        sub->waveChunk->dataSize = 0;
+        return;
     }
-  }
+
+    sub->currentNode = nextNode;
+    G4_VCALL<void>(sub->streamCursor, kStreamVtableSeek, static_cast<int32_t>(nextNode->fileOffset + 8u), 0);
+    sub->waveChunk->dataSize = nextNode->dataSize;
+    sub->chunkBytesRead      = 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxMSWavSubDecoder::SetDataSize  (binary VA: 0x1046aa0)
 // Original: vox::VoxMSWavSubDecoder::SetDataSize
 // ----------------------------------------------------------------------------
-vox::VoxMSWavSubDecoder::Self * vox::VoxMSWavSubDecoder::SetDataSize(vox::VoxMSWavSubDecoder::Self *self)
+vox::VoxMSWavSubDecoder::Self *vox::VoxMSWavSubDecoder::SetDataSize(vox::VoxMSWavSubDecoder::Self *self)
 {
-  vox::VoxMSWavSubDecoder::Self *result;
-  int v2;
-  int v3;
-  int v4;
-
-  result = self;
-  v2 = *((uint32_t *)self + 2);
-  v3 = *(uint32_t *)(v2 + 56);
-  if ( v3 != 0 )
-    v4 = *(uint32_t *)(v3 + 12);
-  else
-    v4 = *(uint32_t *)(v2 + 40);
-  *((uint32_t *)self + 11) = v4;
-  return result;
+    auto *sub = reinterpret_cast<VoxMSWavSubDecoderLayout *>(self);
+    WaveChunkPartialLayout *wave = sub->waveChunk;
+    sub->dataSize = (wave->overrideDataInfo != nullptr)
+        ? wave->overrideDataInfo->dataSize
+        : wave->dataSize;
+    return self;
 }
-
-

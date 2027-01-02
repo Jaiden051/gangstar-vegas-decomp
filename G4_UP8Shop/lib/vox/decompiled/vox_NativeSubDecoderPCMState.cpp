@@ -8,8 +8,8 @@
 // ----------------------------------------------------------------------------
 void vox::NativeSubDecoderPCMState::Destroy(vox::NativePlaylistsManager::Self **self)
 {
-  *self = (vox::NativePlaylistsManager::Self *)((uint32_t)(uintptr_t)&off_208D3A8);
-  vox::NativeSubDecoderState::Destroy(self);
+    *reinterpret_cast<void **>(self) = &off_208D3A8;
+    vox::NativeSubDecoderState::Destroy(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -18,24 +18,19 @@ void vox::NativeSubDecoderPCMState::Destroy(vox::NativePlaylistsManager::Self **
 // ----------------------------------------------------------------------------
 void vox::NativeSubDecoderPCMState::Destroy_eaffd8f0(vox::NativePlaylistsManager::Self **self)
 {
-  vox::NativeSubDecoderPCMState::Destroy(self);
-  opDelete(self);
+    vox::NativeSubDecoderPCMState::Destroy(self);
+    opDelete(self);
 }
 
-
-
-// ============================================================================
-// Address:   0xffe500 (size: 67 bytes)
-// Symbol:    _ZN3vox24NativeSubDecoderPCMStateC1EPNS_22NativePlaylistsManagerE
-// Demangled: vox::NativeSubDecoderPCMState::NativeSubDecoderPCMState(vox::NativePlaylistsManager *)
-// ============================================================================
-// Alternative name is '_ZN3vox24NativeSubDecoderPCMStateC2EPNS_22NativePlaylistsManagerE'
+// ----------------------------------------------------------------------------
+// Function: vox::NativeSubDecoderPCMState::Construct  (binary VA: 0xffe500)
+// Original: vox::NativeSubDecoderPCMState::NativeSubDecoderPCMState(vox::NativePlaylistsManager *)
+// ----------------------------------------------------------------------------
 void (**vox::NativeSubDecoderPCMState::Construct(
-        vox::NativeSubDecoderPCMState::Self *self,
-        vox::NativePlaylistsManager::Self *a2))(vox::NativeSubDecoderPCMState::Self * self)
+    vox::NativeSubDecoderPCMState::Self *self,
+    vox::NativePlaylistsManager::Self *playlistsManager))(vox::NativeSubDecoderPCMState::Self *self)
 {
-  vox::NativeSubDecoderState::Construct(self, a2);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D3A8);
-  return (void (**)(vox::NativeSubDecoderPCMState::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_208D3A8));
+    vox::NativeSubDecoderState::Construct(self, playlistsManager);
+    *reinterpret_cast<void **>(self) = &off_208D3A8;
+    return reinterpret_cast<void (**)(vox::NativeSubDecoderPCMState::Self *)>(&off_208D3A8);
 }
-

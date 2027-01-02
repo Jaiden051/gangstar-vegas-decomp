@@ -2,53 +2,57 @@
 #include "VoxLegacyDecls.h"
 #include "vox_ReverbHQ.h"
 
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_fccd80(void);
+namespace {
+
+struct ReverbHQState {
+  void *vtable;
+  float sampleRate;
+  vox::ReverbHQC::Self *reverbHqc;
+  void *auxImpl;
+};
+
+static_assert(offsetof(ReverbHQState, vtable) == 0x00, "ReverbHQ::vtable offset mismatch");
+static_assert(offsetof(ReverbHQState, sampleRate) == 0x04, "ReverbHQ::sampleRate offset mismatch");
+static_assert(offsetof(ReverbHQState, reverbHqc) == 0x08, "ReverbHQ::reverbHqc offset mismatch");
+static_assert(offsetof(ReverbHQState, auxImpl) == 0x0C, "ReverbHQ::auxImpl offset mismatch");
+static_assert(sizeof(ReverbHQState) == 0x10, "ReverbHQ size mismatch");
+
+} // namespace
 
 // ----------------------------------------------------------------------------
 // Function: vox::ReverbHQ::ConnectToBus  (binary VA: 0xfc86f0)
 // Original: vox::ReverbHQ::ConnectToBus
 // ----------------------------------------------------------------------------
-int vox::ReverbHQ::ConnectToBus(vox::ReverbHQ::Self *self, float a2, int a3, int a4)
+int vox::ReverbHQ::ConnectToBus(vox::ReverbHQ::Self *self, float sampleRate, int channelCount, int format)
 {
-  int v4;
-  int result;
-
-  v4 = *((uint32_t *)self + 2);
-  result = 0;
-  if ( v4 != 0 )
-    return G4_VCALL<int>(v4, 12, LODWORD(a2), a3, a4);
-  return result;
+  auto *state = reinterpret_cast<ReverbHQState *>(self);
+  if (state->reverbHqc == nullptr)
+    return 0;
+  return G4_VCALL<int>(state->reverbHqc, 12, sampleRate, channelCount, format);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::ReverbHQ::Update  (binary VA: 0xfc8730)
 // Original: vox::ReverbHQ::Update
 // ----------------------------------------------------------------------------
-int vox::ReverbHQ::Update(vox::ReverbHQ::Self *self, const int *a2, int *a3, int a4)
+int vox::ReverbHQ::Update(vox::ReverbHQ::Self *self, const int *inBuffer, int *outBuffer, int frameCount)
 {
-  int result;
-
-  result = *((uint32_t *)self + 2);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 8, a2, a3, a4);
-  return result;
+  auto *state = reinterpret_cast<ReverbHQState *>(self);
+  if (state->reverbHqc == nullptr)
+    return 0;
+  return G4_VCALL<int>(state->reverbHqc, 8, inBuffer, outBuffer, frameCount);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::ReverbHQ::WillOutput  (binary VA: 0xfc8770)
 // Original: vox::ReverbHQ::WillOutput
 // ----------------------------------------------------------------------------
-int vox::ReverbHQ::WillOutput(vox::ReverbHQ::Self *self, bool a2)
+int vox::ReverbHQ::WillOutput(vox::ReverbHQ::Self *self, bool hasInput)
 {
-  int v2;
-  int result;
-
-  v2 = *((uint32_t *)self + 2);
-  result = 0;
-  if ( v2 != 0 )
-    return (*(int (**)(uint32_t, bool))(*(uint32_t *)v2 + 20))(*((uint32_t *)self + 2), a2);
-  return result;
+  auto *state = reinterpret_cast<ReverbHQState *>(self);
+  if (state->reverbHqc == nullptr)
+    return 0;
+  return G4_VCALL<int>(state->reverbHqc, 20, hasInput);
 }
 
 // ----------------------------------------------------------------------------
@@ -57,13 +61,11 @@ int vox::ReverbHQ::WillOutput(vox::ReverbHQ::Self *self, bool a2)
 // ----------------------------------------------------------------------------
 void vox::ReverbHQ::Destroy(vox::ReverbHQ::Self *self)
 {
-  int v1;
-
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208C9C8);
-  v1 = *((uint32_t *)self + 2);
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 4))(*((uint32_t *)self + 2));
-  vox::CustomDSP::Destroy(self);
+  auto *state = reinterpret_cast<ReverbHQState *>(self);
+  state->vtable = &off_208C9C8;
+  if (state->reverbHqc != nullptr)
+    G4_VCALL<void>(state->reverbHqc, 4);
+  vox::CustomDSP::Destroy(reinterpret_cast<vox::CustomDSP::Self *>(self));
 }
 
 // ----------------------------------------------------------------------------
@@ -82,53 +84,52 @@ void vox::ReverbHQ::Destroy_eafc87f0(vox::ReverbHQ::Self *self)
 // ----------------------------------------------------------------------------
 void vox::ReverbHQ::Construct(vox::ReverbHQ::Self *self)
 {
-  vox::ReverbHQC::Self *v1;
+  auto *state = reinterpret_cast<ReverbHQState *>(self);
+  vox::CustomDSP::Construct(reinterpret_cast<vox::CustomDSP::Self *>(self));
+  state->vtable = &off_208C9C8;
 
-  vox::CustomDSP::Construct(self);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208C9C8);
-  v1 = (vox::ReverbHQC::Self *)opNew(0x260u);
-  vox::ReverbHQC::Construct(v1);
-  *((uint32_t *)self + 2) = (uint32_t)(uintptr_t)(v1);
-  *((uint32_t *)self + 3) = 0;
+  auto *reverbHqc = reinterpret_cast<vox::ReverbHQC::Self *>(static_cast<uintptr_t>(opNew(0x260u)));
+  vox::ReverbHQC::Construct(reverbHqc);
+  state->reverbHqc = reverbHqc;
+  state->auxImpl = nullptr;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::ReverbHQ::SetParameters  (binary VA: 0xfccd40)
 // Original: vox::ReverbHQ::SetParameters
 // ----------------------------------------------------------------------------
-int vox::ReverbHQ::SetParameters(vox::ReverbHQ::Self *self, vox::ReverbHQParameters::Self *a2, float a3)
+int vox::ReverbHQ::SetParameters(vox::ReverbHQ::Self *self, vox::ReverbHQParameters::Self *params, float transitionSec)
 {
-  int result;
-
-  result = *((uint32_t *)self + 2);
-  if ( result != 0 )
-    return vox::ReverbHQC::SetParameters(*((vox::ReverbHQC::Self **)self + 2), a2, a3);
-  return result;
+  auto *state = reinterpret_cast<ReverbHQState *>(self);
+  if (state->reverbHqc == nullptr)
+    return 0;
+  return vox::ReverbHQC::SetParameters(state->reverbHqc, params, transitionSec);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::ReverbHQ::LoadParameterBank  (binary VA: 0xfccd80)
 // Original: vox::ReverbHQ::LoadParameterBank
 // ----------------------------------------------------------------------------
-int vox::ReverbHQ::LoadParameterBank(void ***self, const char *a2)
+int vox::ReverbHQ::LoadParameterBank(void ***self, const char *bankPath)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fccd80)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
+  bool loaded = true;
+  if (self[2] != nullptr)
+    loaded = (vox::ReverbHQC::LoadParameterBank(self[2], const_cast<char *>(bankPath)) & 0xFF) != 0;
+  if (self[3] == nullptr && self[2] == nullptr)
+    return 0;
+  return loaded ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::ReverbHQ::SetBankPresetByName  (binary VA: 0xfccdf0)
 // Original: vox::ReverbHQ::SetBankPresetByName
 // ----------------------------------------------------------------------------
-bool vox::ReverbHQ::SetBankPresetByName(vox::ReverbHQC::Self **self, char *a2, float a3)
+bool vox::ReverbHQ::SetBankPresetByName(vox::ReverbHQC::Self **self, char *presetName, float transitionSec)
 {
-  bool result;
-
-  result = true;
-  if ( *(self + 2) != nullptr )
-    result = (uint8_t)vox::ReverbHQC::SetBankPresetByName(*(self + 2), a2, a3) != 0;
-  if ( *(self + 3) == nullptr && *(self + 2) == nullptr )
+  bool applied = true;
+  if (self[2] != nullptr)
+    applied = static_cast<uint8_t>(vox::ReverbHQC::SetBankPresetByName(self[2], presetName, transitionSec)) != 0;
+  if (self[3] == nullptr && self[2] == nullptr)
     return false;
-  return result;
+  return applied;
 }
-
-

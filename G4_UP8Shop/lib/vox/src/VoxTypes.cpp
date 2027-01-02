@@ -8,134 +8,134 @@
 // External hand-written recovery for vox::VoxNativeSubDecoderIMAADPCM[9] (0xff91d0)
 extern "C" int g4_vox_VoxNativeSubDecoderIMAADPCM_Seek_seg(void *self, int samplePos, uint32_t *segState);
 
-// External Recovered/*.c G4R_ACTIVE prototypes (100% verified against slot_binding_audit.json)
+// External migrated lib/vox implementations (100% verified against compiled lib/vox .o symbols)
 extern "C" {
-void g4r_1002e60(uint32_t * g4p_this);
-void g4r_1002f10(uint32_t * g4p_this);
-void g4r_1003340(uint32_t * g4p_this);
-void g4r_1003660(uint32_t * g4p_this, int32_t g4p_a2, uint32_t * g4p_a3);
-void g4r_1003c70(uint32_t * g4p_this, int16_t * g4p_a2, int32_t g4p_a3);
-uint32_t * g4r_1006470(uint32_t * g4p_this);
-void g4r_1008140(uint32_t * g4p_this, int32_t * g4p_a2, int32_t g4p_a3);
-int32_t g4r_1008b30(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
-int32_t g4r_1008ca0(uint32_t * g4p_this, void * g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
-int32_t g4r_1008da0(uint32_t * g4p_this, void * g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
-int32_t g4r_1008e60(uint32_t * g4p_this);
-int32_t g4r_1008ef0(void * g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
-int32_t g4r_1008f90(uint32_t * g4p_this, void * g4p_a2, int32_t g4p_a3, int32_t g4p_a4);
-int32_t g4r_1009050(uint32_t * g4p_this, char * g4p_a2, int32_t g4p_a3, char * * g4p_a4, int32_t g4p_a5, int32_t g4p_a6);
-int32_t g4r_1009130(uint32_t * g4p_this, char * g4p_a2);
-int32_t g4r_10091d0(uint32_t * g4p_this, uint32_t * g4p_a2);
-void * g4r_1009260(uint32_t * g4p_a1, const char * g4p_a2, int32_t g4p_a3);
-int32_t g4r_1009300(uint32_t * g4p_this, int32_t g4p_a2, uint32_t * g4p_a3);
-int32_t g4r_10093c0(uint32_t * g4p_this, char * g4p_s1, uint32_t * g4p_a3);
-int32_t g4r_10094c0(uint32_t * g4p_this);
-int32_t g4r_1009a90(uint32_t * g4p_this, char * g4p_src);
-int32_t g4r_100c7f0(uint32_t * g4p_this, char * g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5);
-int32_t g4r_103b150(uint32_t * g4p_this, uint32_t * g4p_a2);
-void g4r_103b300(uint32_t * g4p_this);
-int32_t g4r_103c230(uint32_t * g4p_this, uint32_t * g4p_a2);
-int32_t g4r_103cfd0(uint32_t * g4p_this, uint32_t * g4p_a2);
-int32_t g4r_fccf20(uint32_t * g4p_this, uint32_t * g4p_a2);
-int32_t g4r_fccf60(uint32_t * g4p_this);
-uint32_t g4r_fccfe0(uint32_t * g4p_this, uint8_t * g4p_dest, int32_t g4p_a3);
-void g4r_fcd090(uint32_t * g4p_this);
-int32_t g4r_fcd180(uint32_t * g4p_this, int32_t g4p_a2, int32_t g4p_a3);
-int32_t g4r_fcd2a0(uint32_t * g4p_this);
-int32_t g4r_fcd330(uint32_t * g4p_this, uint8_t * g4p_a2, int32_t g4p_a3);
-int32_t g4r_fcd460(uint32_t * g4p_this);
-int32_t g4r_fcd520(uint32_t * g4p_this, int32_t g4p_a2, int32_t g4p_a3);
-int32_t g4r_fcd5e0(uint32_t * g4p_this);
-void g4r_fce170(uint32_t * g4p_this);
-void g4r_fdb520(uint32_t * g4p_this);
-int32_t g4r_fdead0(uint32_t * g4p_this, uint32_t * g4p_a2);
-int32_t g4r_fdeb10(uint32_t * g4p_this);
-int32_t g4r_fdebc0(uint32_t * g4p_this, uint32_t g4p_a2);
-int32_t g4r_fdec60(uint32_t * g4p_this, void * * g4p_a2, int32_t g4p_a3);
-int32_t g4r_fded70(uint32_t * g4p_this, char * g4p_a2, int32_t g4p_a3);
-int32_t g4r_fdee40(uint32_t * g4p_this);
-int32_t g4r_fdf920(uint32_t * g4p_this, uint32_t * g4p_a2);
-void g4r_fdfd30(uint32_t * g4p_this);
-int32_t g4r_fdfe10(uint32_t * g4p_this);
-int32_t g4r_fe5990(uint32_t * g4p_this, uint32_t * g4p_a2);
-int32_t g4r_fe59d0(uint32_t * g4p_this);
-int32_t g4r_fe5a50(uint32_t * g4p_this, uint32_t g4p_a2);
-int32_t g4r_fe5ad0(uint32_t * g4p_this);
-int32_t g4r_fe5b50(uint32_t * g4p_this, void * g4p_a2, int32_t g4p_a3);
-void g4r_fe5be0(uint32_t * g4p_this);
-uint32_t g4r_fe7d10(uint32_t * g4p_this, char * g4p_a2, int32_t g4p_a3);
-int32_t g4r_fe7e90(uint32_t * g4p_this, uint32_t g4p_a2);
-uint32_t g4r_fe8730(uint32_t * g4p_this, char * g4p_a2, int32_t g4p_a3);
-int32_t g4r_fe88b0(uint32_t * g4p_this, uint32_t g4p_a2);
-int32_t g4r_fe8ac0(uint32_t * g4p_this, uint32_t g4p_a2);
-int32_t g4r_fe9240(uint32_t * g4p_this, char * g4p_a2, int32_t g4p_a3);
-int32_t g4r_fe9390(uint32_t * g4p_this, uint32_t * g4p_a2);
-int32_t g4r_fe9420(uint32_t * g4p_this, uint32_t g4p_a2);
-void g4r_fe94c0(int32_t * * g4p_this);
-uint32_t g4r_fe9590(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t g4p_a3);
-int32_t g4r_fe96c0(uint32_t * g4p_this);
-int32_t g4r_fea250(uint32_t * g4p_this, uint32_t * g4p_a2);
-int32_t g4r_fea290(uint32_t * g4p_this);
-void g4r_fea310(uint32_t * g4p_this);
-void g4r_fea3d0(uint32_t * g4p_this);
-int32_t g4r_fec120(uint32_t * g4p_this, uint32_t g4p_a2);
-void g4r_fec1b0(uint32_t * g4p_this, int32_t g4p_a2);
-int32_t g4r_fec440(uint32_t * g4p_this, int16_t * g4p_a2, int32_t g4p_a3);
-void g4r_ff1580(uint32_t * g4p_this);
-void g4r_ff1690(void * * g4p_this, uint32_t * g4p_a2);
-void g4r_ff19b0(uint32_t * g4p_arg0, uint32_t * g4p_a2);
-void g4r_ff1ca0(uint32_t * g4p_this);
-void g4r_ff2500(uint32_t * g4p_this, int32_t g4p_a2);
-int32_t g4r_ff2c20(uint32_t * g4p_this);
-void g4r_ff4dd0(uint32_t * g4p_this);
-void g4r_ff8270(uint32_t * g4p_this);
-void g4r_ff8330(uint32_t * g4p_this);
-void g4r_ff90e0(void * g4p_a1, uint32_t * g4p_a2);
-int32_t g4r_ff9340(uint32_t * g4p_a1, void * g4p_a2, int32_t g4p_a3, uint32_t * g4p_a4);
-int32_t g4r_ff9640(uint32_t * g4p_this, char * g4p_s, int32_t g4p_a3);
-void g4r_ff9a70(void * g4p_a1, uint32_t * g4p_a2);
-int32_t g4r_ff9b30(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
-int32_t g4r_ff9d90(uint32_t * g4p_this, int32_t g4p_a2);
-void g4r_ffa250(uint32_t * g4p_this);
-int32_t g4r_ffa2b0(uint32_t * g4p_this, int32_t g4p_a2);
-int32_t g4r_ffa4a0(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
-int32_t g4r_ffb140(void * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
-int32_t g4r_ffb210(uint32_t * g4p_a1, void * g4p_a2, int32_t g4p_a3, uint32_t * g4p_a4);
-int32_t g4r_ffb460(uint32_t * g4p_this, char * g4p_s, int32_t g4p_a3);
-void g4r_ffb6e0(uint32_t * g4p_this);
-void g4r_ffbe80(uint32_t * g4p_this);
-void g4r_ffbf40(uint32_t * g4p_this);
-void g4r_ffc750(void * g4p_a1, uint32_t * g4p_a2);
-int32_t g4r_ffc850(void * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
-int32_t g4r_ffc9d0(uint32_t * g4p_a1, void * g4p_a2, int32_t g4p_a3, uint32_t * g4p_a4);
-int32_t g4r_ffccd0(uint32_t * g4p_this, char * g4p_s, int32_t g4p_a3);
-void g4r_ffd0f0(void * g4p_a1, uint32_t * g4p_a2);
-int32_t g4r_ffd1c0(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
-int32_t g4r_ffd420(uint32_t * g4p_this, int32_t g4p_a2);
-int32_t g4r_ffd930(void * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
-int32_t g4r_ffda20(uint32_t * g4p_this, char * g4p_s, int32_t g4p_a3);
-int32_t g4r_ffdcf0(uint32_t * g4p_a1, void * g4p_a2, int32_t g4p_a3, uint32_t * g4p_a4);
-int32_t g4r_ffdf70(uint32_t * g4p_this, int32_t g4p_a2);
-int32_t g4r_ffe220(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3);
-void g4r_ffe4a0(uint32_t * g4p_this);
-void g4r_ffeeb0(uint32_t * g4p_this);
-void g4r_ffef30(void * * g4p_this);
-void g4r_fff020(uint32_t * g4p_this, uint32_t * g4p_a2);
-int32_t g4r_fff0b0(uint32_t * g4p_this);
-int32_t g4r_fff160(uint32_t * g4p_this);
-void g4r_fff210(uint32_t * g4p_this);
-void g4r_fff2a0(uint32_t * g4p_this);
-void g4r_fff340(uint32_t * g4p_this, float g4p_a2);
-void g4r_fff410(uint32_t * g4p_this, float g4p_a2);
-double g4r_fff510(uint32_t * g4p_this);
-double g4r_fff5b0(uint32_t * g4p_this);
-int32_t g4r_fff650(uint32_t * g4p_this);
-void g4r_fff6d0(uint32_t * g4p_this, int32_t g4p_a2);
-void g4r_fff760(uint32_t * g4p_this, int32_t g4p_a2, char * g4p_s1);
-void g4r_fff830(uint32_t * g4p_this, float g4p_a2);
-void g4r_fff8b0(uint32_t * g4p_this, int32_t g4p_a2, void * g4p_a3);
-void g4r_fff930(uint32_t * g4p_this, int32_t g4p_a2, uint32_t * g4p_a3);
-void g4r_fffab0(uint32_t * g4p_this, void * g4p_a2, int32_t g4p_a3);
+void vox_impl_vox_DriverCallbackSourceInterface_Stop_1002e60(uint32_t * g4p_this) __asm__("_ZN3vox29DriverCallbackSourceInterface4StopEPNS0_4SelfE");
+void vox_impl_vox_DriverCallbackSourceInterface_Reset_1002f10(uint32_t * g4p_this) __asm__("_ZN3vox29DriverCallbackSourceInterface5ResetEPNS0_4SelfE");
+void vox_impl_vox_DriverCallbackInterface_Destroy_1003340(uint32_t * g4p_this) __asm__("_ZN3vox23DriverCallbackInterface7DestroyEPNS0_4SelfE");
+void vox_impl_vox_DriverCallbackInterface_Set3DParameter_ea1003660_1003660(uint32_t * g4p_this, int32_t g4p_a2, uint32_t * g4p_a3) __asm__("_ZN3vox23DriverCallbackInterface24Set3DParameter_ea1003660EPNS0_4SelfEiPj");
+void vox_impl_vox_DriverCallbackInterface_FillBuffer_ea1003c70_1003c70(uint32_t * g4p_this, int16_t * g4p_a2, int32_t g4p_a3) __asm__("_ZN3vox23DriverCallbackInterface20FillBuffer_ea1003c70EPNS0_4SelfEPsi");
+uint32_t * vox_impl_vox_DriverCallbackInterface_CreateDriverSource_1006470(uint32_t * g4p_this) __asm__("_ZN3vox23DriverCallbackInterface18CreateDriverSourceEPNS0_4SelfE");
+void vox_impl_vox_DriverCallbackSourceInterface_FillBuffer_1008140(uint32_t * g4p_this, int32_t * g4p_a2, int32_t g4p_a3) __asm__("_ZN3vox29DriverCallbackSourceInterface10FillBufferEPNS0_4SelfEPii");
+int32_t vox_impl_vox_FileLimited_Seek_1008b30(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3) __asm__("_ZN3vox11FileLimited4SeekEPjii");
+int32_t vox_impl_vox_FileLimited_Read_1008ca0(uint32_t * g4p_this, void * g4p_a2, int32_t g4p_a3, int32_t g4p_a4) __asm__("_ZN3vox11FileLimited4ReadEPNS0_4SelfEPvii");
+int32_t vox_impl_vox_FileInterface_Write_1008da0(uint32_t * g4p_this, void * g4p_a2, int32_t g4p_a3, int32_t g4p_a4) __asm__("_ZN3vox13FileInterface5WriteEPNS0_4SelfEPKvii");
+int32_t vox_impl_vox_FileInterface_Tell_1008e60(uint32_t * g4p_this) __asm__("_ZN3vox13FileInterface4TellEPNS0_4SelfE");
+int32_t vox_impl_vox_FileInterface_Seek_1008ef0(void * g4p_a1, int32_t g4p_a2, int32_t g4p_a3) __asm__("_ZN3vox13FileInterface4SeekEiii");
+int32_t vox_impl_vox_FileInterface_Read_1008f90(uint32_t * g4p_this, void * g4p_a2, int32_t g4p_a3, int32_t g4p_a4) __asm__("_ZN3vox13FileInterface4ReadEPNS0_4SelfEPvii");
+int32_t vox_impl_vox_FileSystemInterface_AddFolderArchive_1009050(uint32_t * g4p_this, char * g4p_a2, int32_t g4p_a3, char * * g4p_a4, int32_t g4p_a5, int32_t g4p_a6) __asm__("_ZN3vox19FileSystemInterface16AddFolderArchiveEPNS0_4SelfEPKciPS4_bb");
+int32_t vox_impl_vox_FileSystemInterface_RemoveArchive_1009130(uint32_t * g4p_this, char * g4p_a2) __asm__("_ZN3vox19FileSystemInterface13RemoveArchiveEPNS0_4SelfEPKc");
+int32_t vox_impl_vox_FileSystemInterface_CloseFile_ea10091d0_10091d0(uint32_t * g4p_this, uint32_t * g4p_a2) __asm__("_ZN3vox19FileSystemInterface19CloseFile_ea10091d0EPNS0_4SelfEPNS_13FileInterface4SelfE");
+void * vox_impl_vox_FileSystemInterface_OpenFile_1009260(uint32_t * g4p_a1, const char * g4p_a2, int32_t g4p_a3) __asm__("_ZN3vox19FileSystemInterface8OpenFileEiii");
+int32_t vox_impl_vox_FileSystemInterface_GetArchiveVoxpackInfo_1009300(uint32_t * g4p_this, int32_t g4p_a2, uint32_t * g4p_a3) __asm__("_ZN3vox19FileSystemInterface21GetArchiveVoxpackInfoEPNS0_4SelfEiPNS_11FileArchive11VoxpackInfoE");
+int32_t vox_impl_vox_FileSystemInterface_GetArchiveVoxpackInfo_10093c0(uint32_t * g4p_this, char * g4p_s1, uint32_t * g4p_a3) __asm__("_ZN3vox19FileSystemInterface21GetArchiveVoxpackInfoEPNS0_4SelfEPcPNS_11FileArchive11VoxpackInfoE");
+int32_t vox_impl_vox_FileSystemInterface_PopDirectory_10094c0(uint32_t * g4p_this) __asm__("_ZN3vox19FileSystemInterface12PopDirectoryEPNS0_4SelfE");
+int32_t vox_impl_vox_FileSystemInterface_PushDirectory_1009a90(uint32_t * g4p_this, char * g4p_src) __asm__("_ZN3vox19FileSystemInterface13PushDirectoryEPNS0_4SelfEPc");
+int32_t vox_impl_vox_FileSystemInterface_SetArchive_100c7f0(uint32_t * g4p_this, char * g4p_a2, int32_t g4p_a3, int32_t g4p_a4, int32_t g4p_a5) __asm__("_ZN3vox19FileSystemInterface10SetArchiveEPNS0_4SelfEPKcbbb");
+int32_t vox_impl_vox_StreamCFile_DestroyCursor_103b150(uint32_t * g4p_this, uint32_t * g4p_a2) __asm__("_ZN3vox11StreamCFile13DestroyCursorEPNS0_4SelfEPNS_21StreamCursorInterface4SelfE");
+void vox_impl_vox_StreamCFileCursor_Init_103b300(uint32_t * g4p_this) __asm__("_ZN3vox17StreamCFileCursor4InitEPNS0_4SelfE");
+int32_t vox_impl_vox_StreamMemoryBuffer_DestroyCursor_103c230(uint32_t * g4p_this, uint32_t * g4p_a2) __asm__("_ZN3vox18StreamMemoryBuffer13DestroyCursorEPNS0_4SelfEPNS_21StreamCursorInterface4SelfE");
+int32_t vox_impl_vox_StreamNativeSegment_DestroyCursor_103cfd0(uint32_t * g4p_this, uint32_t * g4p_a2) __asm__("_ZN3vox19StreamNativeSegment13DestroyCursorEPNS0_4SelfEPNS_21StreamCursorInterface4SelfE");
+int32_t vox_impl_vox_vs_VSStream_DestroyCursor_fccf20(uint32_t * g4p_this, uint32_t * g4p_a2) __asm__("_ZN3vox2vs8VSStream13DestroyCursorEPNS1_4SelfEPNS_21StreamCursorInterface4SelfE");
+int32_t vox_impl_vox_vs_VSBufferStreamCursor_EndOfStream_fccf60(uint32_t * g4p_this) __asm__("_ZN3vox2vs20VSBufferStreamCursor11EndOfStreamEPNS1_4SelfE");
+uint32_t vox_impl_vox_vs_VSBufferStreamCursor_Read_fccfe0(uint32_t * g4p_this, uint8_t * g4p_dest, int32_t g4p_a3) __asm__("_ZN3vox2vs20VSBufferStreamCursor4ReadEPNS1_4SelfEPhi");
+void vox_impl_vox_vs_VSStream_Destroy_fcd090(uint32_t * g4p_this) __asm__("_ZN3vox2vs8VSStream7DestroyEPNS1_4SelfE");
+int32_t vox_impl_vox_vs_VSFileStreamCursor_Seek_fcd180(uint32_t * g4p_this, int32_t g4p_a2, int32_t g4p_a3) __asm__("_ZN3vox2vs18VSFileStreamCursor4SeekEPNS1_4SelfEii");
+int32_t vox_impl_vox_vs_VSFileStreamCursor_Tell_fcd2a0(uint32_t * g4p_this) __asm__("_ZN3vox2vs18VSFileStreamCursor4TellEPNS1_4SelfE");
+int32_t vox_impl_vox_vs_VSFileStreamCursor_Read_fcd330(uint32_t * g4p_this, uint8_t * g4p_a2, int32_t g4p_a3) __asm__("_ZN3vox2vs18VSFileStreamCursor4ReadEPNS1_4SelfEPhi");
+int32_t vox_impl_vox_vs_VSFileStreamCursor_EndOfStream_fcd460(uint32_t * g4p_this) __asm__("_ZN3vox2vs18VSFileStreamCursor11EndOfStreamEPNS1_4SelfE");
+int32_t vox_impl_vox_vs_VSBufferStreamCursor_Seek_fcd520(uint32_t * g4p_this, int32_t g4p_a2, int32_t g4p_a3) __asm__("_ZN3vox2vs20VSBufferStreamCursor4SeekEPNS1_4SelfEii");
+int32_t vox_impl_vox_vs_VSBufferStreamCursor_Tell_fcd5e0(uint32_t * g4p_this) __asm__("_ZN3vox2vs20VSBufferStreamCursor4TellEPNS1_4SelfE");
+void vox_impl_vox_vs_VSBufferStreamCursor_Shutdown_fce170(uint32_t * g4p_this) __asm__("_ZN3vox2vs20VSBufferStreamCursor8ShutdownEPNS1_4SelfE");
+void vox_impl_vox_MiniBusManager_Destroy_fdb520(uint32_t * g4p_this) __asm__("_ZN3vox14MiniBusManager7DestroyEPPPv");
+int32_t vox_impl_vox_DecoderRaw_DestroyCursor_fdead0(uint32_t * g4p_this, uint32_t * g4p_a2) __asm__("_ZN3vox10DecoderRaw13DestroyCursorEPNS0_4SelfEPNS_22DecoderCursorInterface4SelfE");
+int32_t vox_impl_vox_DecoderRawCursor_HasData_fdeb10(uint32_t * g4p_this) __asm__("_ZN3vox16DecoderRawCursor7HasDataEPNS0_4SelfE");
+int32_t vox_impl_vox_DecoderRawCursor_Seek_fdebc0(uint32_t * g4p_this, uint32_t g4p_a2) __asm__("_ZN3vox16DecoderRawCursor4SeekEPNS0_4SelfEj");
+int32_t vox_impl_vox_DecoderRawCursor_DecodeRef_fdec60(uint32_t * g4p_this, void * * g4p_a2, int32_t g4p_a3) __asm__("_ZN3vox16DecoderRawCursor9DecodeRefEPNS0_4SelfEPPvi");
+int32_t vox_impl_vox_DecoderRawCursor_Decode_fded70(uint32_t * g4p_this, char * g4p_a2, int32_t g4p_a3) __asm__("_ZN3vox16DecoderRawCursor6DecodeEPNS0_4SelfEPci");
+int32_t vox_impl_vox_DecoderRawCursor_IsSeekable_fdee40(uint32_t * g4p_this) __asm__("_ZN3vox16DecoderRawCursor10IsSeekableEPNS0_4SelfE");
+int32_t vox_impl_vox_DecoderMPC8_DestroyCursor_fdf920(uint32_t * g4p_this, uint32_t * g4p_a2) __asm__("_ZN3vox11DecoderMPC813DestroyCursorEPNS0_4SelfEPNS_22DecoderCursorInterface4SelfE");
+void vox_impl_vox_DecoderMPC8Cursor_Destroy_fdfd30(uint32_t * g4p_this) __asm__("_ZN3vox17DecoderMPC8Cursor7DestroyEPNS0_4SelfE");
+int32_t vox_impl_vox_DecoderMPC8Cursor_IsSeekable_fdfe10(uint32_t * g4p_this) __asm__("_ZN3vox17DecoderMPC8Cursor10IsSeekableEPNS0_4SelfE");
+int32_t vox_impl_vox_DecoderMSWav_DestroyCursor_fe5990(uint32_t * g4p_this, uint32_t * g4p_a2) __asm__("_ZN3vox12DecoderMSWav13DestroyCursorEPNS0_4SelfEPNS_22DecoderCursorInterface4SelfE");
+int32_t vox_impl_vox_DecoderMSWavCursor_HasData_fe59d0(uint32_t * g4p_this) __asm__("_ZN3vox18DecoderMSWavCursor7HasDataEPNS0_4SelfE");
+int32_t vox_impl_vox_DecoderMSWavCursor_Seek_fe5a50(uint32_t * g4p_this, uint32_t g4p_a2) __asm__("_ZN3vox18DecoderMSWavCursor4SeekEPNS0_4SelfEj");
+int32_t vox_impl_vox_DecoderMSWavCursor_IsSeekable_fe5ad0(uint32_t * g4p_this) __asm__("_ZN3vox18DecoderMSWavCursor10IsSeekableEPNS0_4SelfE");
+int32_t vox_impl_vox_DecoderMSWavCursor_Decode_fe5b50(uint32_t * g4p_this, void * g4p_a2, int32_t g4p_a3) __asm__("_ZN3vox18DecoderMSWavCursor6DecodeEPNS0_4SelfEPvi");
+void vox_impl_vox_DecoderMSWavCursor_Destroy_fe5be0(uint32_t * g4p_this) __asm__("_ZN3vox18DecoderMSWavCursor7DestroyEPNS0_4SelfE");
+uint32_t VoxMSWavSubDecoderIMAADPCM_Decode(uint32_t * g4p_this, char * g4p_a2, int32_t g4p_a3);
+int32_t VoxMSWavSubDecoderIMAADPCM_Seek(uint32_t * g4p_this, uint32_t g4p_a2);
+uint32_t vox_impl_vox_VoxMSWavSubDecoderMSADPCM_Decode_fe8730(uint32_t * g4p_this, char * g4p_a2, int32_t g4p_a3) __asm__("_ZN3vox25VoxMSWavSubDecoderMSADPCM6DecodeEPNS0_4SelfEPci");
+int32_t VoxMSWavSubDecoderMSADPCM_Seek(uint32_t * g4p_this, uint32_t g4p_a2);
+int32_t vox_impl_vox_VoxMSWavSubDecoderPCM_Seek_fe8ac0(uint32_t * g4p_this, uint32_t g4p_a2) __asm__("_ZN3vox21VoxMSWavSubDecoderPCM4SeekEPNS0_4SelfEj");
+int32_t vox_impl_vox_VoxMSWavSubDecoderPCM_Decode_fe9240(uint32_t * g4p_this, char * g4p_a2, int32_t g4p_a3) __asm__("_ZN3vox21VoxMSWavSubDecoderPCM6DecodeEPNS0_4SelfEPci");
+int32_t vox_impl_vox_DecoderStbVorbis_DestroyCursor_fe9390(uint32_t * g4p_this, uint32_t * g4p_a2) __asm__("_ZN3vox16DecoderStbVorbis13DestroyCursorEPNS0_4SelfEPNS_22DecoderCursorInterface4SelfE");
+int32_t vox_impl_vox_DecoderStbVorbisCursor_Seek_fe9420(uint32_t * g4p_this, uint32_t g4p_a2) __asm__("_ZN3vox22DecoderStbVorbisCursor4SeekEPNS0_4SelfEj");
+void vox_impl_vox_DecoderStbVorbisCursor_Destroy_fe94c0(int32_t * * g4p_this) __asm__("_ZN3vox22DecoderStbVorbisCursor7DestroyEPNS0_4SelfE");
+uint32_t vox_impl_vox_DecoderStbVorbisCursor_Decode_fe9590(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t g4p_a3) __asm__("_ZN3vox22DecoderStbVorbisCursor6DecodeEPNS0_4SelfEPvj");
+int32_t vox_impl_vox_DecoderStbVorbisCursor_IsSeekable_fe96c0(uint32_t * g4p_this) __asm__("_ZN3vox22DecoderStbVorbisCursor10IsSeekableEPNS0_4SelfE");
+int32_t vox_impl_vox_DecoderNative_DestroyCursor_fea250(uint32_t * g4p_this, uint32_t * g4p_a2) __asm__("_ZN3vox13DecoderNative13DestroyCursorEPNS0_4SelfEPNS_22DecoderCursorInterface4SelfE");
+int32_t vox_impl_vox_DecoderNativeCursor_HasData_fea290(uint32_t * g4p_this) __asm__("_ZN3vox19DecoderNativeCursor7HasDataEPNS0_4SelfE");
+void vox_impl_vox_DecoderNativeCursor_Reset_fea310(uint32_t * g4p_this) __asm__("_ZN3vox19DecoderNativeCursor5ResetEPNS0_4SelfE");
+void vox_impl_vox_DecoderNativeCursor_Destroy_fea3d0(uint32_t * g4p_this) __asm__("_ZN3vox19DecoderNativeCursor7DestroyEPNS0_4SelfE");
+int32_t vox_impl_vox_DecoderNativeCursor_Seek_fec120(uint32_t * g4p_this, uint32_t g4p_a2) __asm__("_ZN3vox19DecoderNativeCursor4SeekEPPNS_19VoxNativeSubDecoder4SelfEj");
+void vox_impl_vox_DecoderNativeCursor_Rewind_fec1b0(uint32_t * g4p_this, int32_t g4p_a2) __asm__("_ZN3vox19DecoderNativeCursor6RewindEPNS0_4SelfEi");
+int32_t vox_impl_vox_DecoderNativeCursor_Decode_fec440(uint32_t * g4p_this, int16_t * g4p_a2, int32_t g4p_a3) __asm__("_ZN3vox19DecoderNativeCursor6DecodeEPPNS_19VoxNativeSubDecoder4SelfEPsi");
+void vox_impl_vox_RandomGroup_Destroy_ff1580(uint32_t * g4p_this) __asm__("_ZN3vox11RandomGroup7DestroyEPNS0_4SelfE");
+void vox_impl_vox_RandomGroup_SetState_ff1690(void * * g4p_this, uint32_t * g4p_a2) __asm__("_ZN3vox11RandomGroup8SetStateEPPvPNS0_4SelfE");
+void vox_impl_vox_RandomGroup_SetState_ff19b0(uint32_t * g4p_arg0, uint32_t * g4p_a2) __asm__("_ZN3vox11RandomGroup8SetStateEPjS1_");
+void vox_impl_vox_RandomGroup_SetToPreviousState_ff1ca0(uint32_t * g4p_this) __asm__("_ZN3vox11RandomGroup18SetToPreviousStateEPNS0_4SelfE");
+void vox_impl_vox_RandomGroup_Reset_ff2500(uint32_t * g4p_this, int32_t g4p_a2) __asm__("_ZN3vox11RandomGroup5ResetEPNS0_4SelfEi");
+int32_t vox_impl_vox_RandomGroup_GetGroupElementPosition_ff2c20(uint32_t * g4p_this) __asm__("_ZN3vox11RandomGroup23GetGroupElementPositionEPNS0_4SelfE");
+void vox_impl_vox_VoxNativeSubDecoder_Reset_ff4dd0(uint32_t * g4p_this) __asm__("_ZN3vox19VoxNativeSubDecoder5ResetEPPNS_22NativePlaylistsManager4SelfE");
+void vox_impl_vox_VoxNativeSubDecoderIMAADPCM_Reset_ff8270(uint32_t * g4p_this) __asm__("_ZN3vox27VoxNativeSubDecoderIMAADPCM5ResetEPNS0_4SelfE");
+void vox_impl_vox_VoxNativeSubDecoderIMAADPCM_Destroy_ff8330(uint32_t * g4p_this) __asm__("_ZN3vox27VoxNativeSubDecoderIMAADPCM7DestroyEPNS0_4SelfE");
+void VoxNativeSubDecoderIMAADPCM_SetDecodingBufferToSegmentPosition(void * g4p_a1, uint32_t * g4p_a2);
+int32_t VoxNativeSubDecoderIMAADPCM_DecodeSegment(uint32_t * g4p_a1, void * g4p_a2, int32_t g4p_a3, uint32_t * g4p_a4);
+int32_t VoxNativeSubDecoderIMAADPCM_DecodeCurrentSegmentWithOffset(uint32_t * g4p_this, char * g4p_s, int32_t g4p_a3);
+void vox_impl_vox_VoxNativeSubDecoderIMAADPCM_EmulateSetDecodingBufferToSegmentPosition_ff9a70(void * g4p_a1, uint32_t * g4p_a2) __asm__("_ZN3vox27VoxNativeSubDecoderIMAADPCM41EmulateSetDecodingBufferToSegmentPositionEiPj");
+int32_t vox_impl_vox_VoxNativeSubDecoderIMAADPCM_EmulateDecodeSegment_ff9b30(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3) __asm__("_ZN3vox27VoxNativeSubDecoderIMAADPCM20EmulateDecodeSegmentEPNS_19VoxNativeSubDecoder4SelfEii");
+int32_t vox_impl_vox_VoxNativeSubDecoderIMAADPCM_EmulateDecodeCurrentSegmentWithOffset_ff9d90(uint32_t * g4p_this, int32_t g4p_a2) __asm__("_ZN3vox27VoxNativeSubDecoderIMAADPCM37EmulateDecodeCurrentSegmentWithOffsetEPNS0_4SelfEi");
+void vox_impl_vox_VoxNativeSubDecoderMPC_Reset_ffa250(uint32_t * g4p_this) __asm__("_ZN3vox22VoxNativeSubDecoderMPC5ResetEPPNS_22NativePlaylistsManager4SelfE");
+int32_t vox_impl_vox_VoxNativeSubDecoderMPC_EmulateDecodeCurrentSegmentWithOffset_ffa2b0(uint32_t * g4p_this, int32_t g4p_a2) __asm__("_ZN3vox22VoxNativeSubDecoderMPC37EmulateDecodeCurrentSegmentWithOffsetEPNS0_4SelfEi");
+int32_t vox_impl_vox_VoxNativeSubDecoderMPC_EmulateDecodeSegment_ffa4a0(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3) __asm__("_ZN3vox22VoxNativeSubDecoderMPC20EmulateDecodeSegmentEPNS_19VoxNativeSubDecoder4SelfEiPj");
+int32_t vox_impl_vox_VoxNativeSubDecoderMPC_Seek_ffb140(void * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3) __asm__("_ZN3vox22VoxNativeSubDecoderMPC4SeekEiiPj");
+int32_t vox_impl_vox_VoxNativeSubDecoderMPC_DecodeSegment_ffb210(uint32_t * g4p_a1, void * g4p_a2, int32_t g4p_a3, uint32_t * g4p_a4) __asm__("_ZN3vox22VoxNativeSubDecoderMPC13DecodeSegmentEPNS_19VoxNativeSubDecoder4SelfEiiPj");
+int32_t vox_impl_vox_VoxNativeSubDecoderMPC_DecodeCurrentSegmentWithOffset_ffb460(uint32_t * g4p_this, char * g4p_s, int32_t g4p_a3) __asm__("_ZN3vox22VoxNativeSubDecoderMPC30DecodeCurrentSegmentWithOffsetEPNS0_4SelfEPci");
+void vox_impl_vox_VoxNativeSubDecoderMPC_Destroy_ffb6e0(uint32_t * g4p_this) __asm__("_ZN3vox22VoxNativeSubDecoderMPC7DestroyEPNS0_4SelfE");
+void vox_impl_vox_VoxNativeSubDecoderMSADPCM_Reset_ffbe80(uint32_t * g4p_this) __asm__("_ZN3vox26VoxNativeSubDecoderMSADPCM5ResetEPNS0_4SelfE");
+void vox_impl_vox_VoxNativeSubDecoderMSADPCM_Destroy_ffbf40(uint32_t * g4p_this) __asm__("_ZN3vox26VoxNativeSubDecoderMSADPCM7DestroyEPNS0_4SelfE");
+void VoxNativeSubDecoderMSADPCM_SetDecodingBufferToSegmentPosition(void * g4p_a1, uint32_t * g4p_a2);
+int32_t vox_impl_vox_VoxNativeSubDecoderMSADPCM_Seek_ffc850(void * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3) __asm__("_ZN3vox26VoxNativeSubDecoderMSADPCM4SeekEiiPj");
+int32_t vox_impl_vox_VoxNativeSubDecoderMSADPCM_DecodeSegment_ffc9d0(uint32_t * g4p_a1, void * g4p_a2, int32_t g4p_a3, uint32_t * g4p_a4) __asm__("_ZN3vox26VoxNativeSubDecoderMSADPCM13DecodeSegmentEPNS_19VoxNativeSubDecoder4SelfEiii");
+int32_t vox_impl_vox_VoxNativeSubDecoderMSADPCM_DecodeCurrentSegmentWithOffset_ffccd0(uint32_t * g4p_this, char * g4p_s, int32_t g4p_a3) __asm__("_ZN3vox26VoxNativeSubDecoderMSADPCM30DecodeCurrentSegmentWithOffsetEPNS0_4SelfEPci");
+void vox_impl_vox_VoxNativeSubDecoderMSADPCM_EmulateSetDecodingBufferToSegmentPosition_ffd0f0(void * g4p_a1, uint32_t * g4p_a2) __asm__("_ZN3vox26VoxNativeSubDecoderMSADPCM41EmulateSetDecodingBufferToSegmentPositionEiPj");
+int32_t vox_impl_vox_VoxNativeSubDecoderMSADPCM_EmulateDecodeSegment_ffd1c0(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3) __asm__("_ZN3vox26VoxNativeSubDecoderMSADPCM20EmulateDecodeSegmentEPNS_19VoxNativeSubDecoder4SelfEii");
+int32_t vox_impl_vox_VoxNativeSubDecoderMSADPCM_EmulateDecodeCurrentSegmentWithOffset_ffd420(uint32_t * g4p_this, int32_t g4p_a2) __asm__("_ZN3vox26VoxNativeSubDecoderMSADPCM37EmulateDecodeCurrentSegmentWithOffsetEPNS0_4SelfEi");
+int32_t vox_impl_vox_VoxNativeSubDecoderPCM_Seek_ffd930(void * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3) __asm__("_ZN3vox22VoxNativeSubDecoderPCM4SeekEiiPj");
+int32_t vox_impl_vox_VoxNativeSubDecoderPCM_DecodeCurrentSegmentWithOffset_ffda20(uint32_t * g4p_this, char * g4p_s, int32_t g4p_a3) __asm__("_ZN3vox22VoxNativeSubDecoderPCM30DecodeCurrentSegmentWithOffsetEPNS0_4SelfEPci");
+int32_t vox_impl_vox_VoxNativeSubDecoderPCM_DecodeSegment_ffdcf0(uint32_t * g4p_a1, void * g4p_a2, int32_t g4p_a3, uint32_t * g4p_a4) __asm__("_ZN3vox22VoxNativeSubDecoderPCM13DecodeSegmentEPNS_19VoxNativeSubDecoder4SelfEiiPj");
+int32_t vox_impl_vox_VoxNativeSubDecoderPCM_EmulateDecodeCurrentSegmentWithOffset_ffdf70(uint32_t * g4p_this, int32_t g4p_a2) __asm__("_ZN3vox22VoxNativeSubDecoderPCM37EmulateDecodeCurrentSegmentWithOffsetEPNS0_4SelfEi");
+int32_t vox_impl_vox_VoxNativeSubDecoderPCM_EmulateDecodeSegment_ffe220(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3) __asm__("_ZN3vox22VoxNativeSubDecoderPCM20EmulateDecodeSegmentEPNS_19VoxNativeSubDecoder4SelfEiPj");
+void vox_impl_vox_VoxNativeSubDecoderPCM_Reset_ffe4a0(uint32_t * g4p_this) __asm__("_ZN3vox22VoxNativeSubDecoderPCM5ResetEPPNS_22NativePlaylistsManager4SelfE");
+void vox_impl_vox_DriverCallbackSourceInterface_Cleanup_ffeeb0(uint32_t * g4p_this) __asm__("_ZN3vox29DriverCallbackSourceInterface7CleanupEPNS0_4SelfE");
+void vox_impl_vox_DriverCallbackSourceInterface_Destroy_ffef30(void * * g4p_this) __asm__("_ZN3vox29DriverCallbackSourceInterface7DestroyEPPv");
+void vox_impl_vox_DriverCallbackInterface_DestroyDriverSource_fff020(uint32_t * g4p_this, uint32_t * g4p_a2) __asm__("_ZN3vox23DriverCallbackInterface19DestroyDriverSourceEPNS0_4SelfEPNS_21DriverSourceInterface4SelfE");
+int32_t vox_impl_vox_DriverCallbackSourceInterface_NeedData_fff0b0(uint32_t * g4p_this) __asm__("_ZN3vox29DriverCallbackSourceInterface8NeedDataEPNS0_4SelfE");
+int32_t vox_impl_vox_DriverCallbackSourceInterface_GetState_fff160(uint32_t * g4p_this) __asm__("_ZN3vox29DriverCallbackSourceInterface8GetStateEPNS0_4SelfE");
+void vox_impl_vox_DriverCallbackSourceInterface_Play_fff210(uint32_t * g4p_this) __asm__("_ZN3vox29DriverCallbackSourceInterface4PlayEPNS0_4SelfE");
+void vox_impl_vox_DriverCallbackSourceInterface_Pause_fff2a0(uint32_t * g4p_this) __asm__("_ZN3vox29DriverCallbackSourceInterface5PauseEPNS0_4SelfE");
+void vox_impl_vox_DriverCallbackSourceInterface_SetGain_fff340(uint32_t * g4p_this, float g4p_a2) __asm__("_ZN3vox29DriverCallbackSourceInterface7SetGainEPNS0_4SelfEf");
+void vox_impl_vox_DriverCallbackSourceInterface_SetPitch_fff410(uint32_t * g4p_this, float g4p_a2) __asm__("_ZN3vox29DriverCallbackSourceInterface8SetPitchEPNS0_4SelfEf");
+double DriverCallbackSourceInterface_GetGain(uint32_t * g4p_this);
+double DriverCallbackSourceInterface_GetPitch(uint32_t * g4p_this);
+int32_t vox_impl_vox_DriverCallbackSourceInterface_GetByteOffset_fff650(uint32_t * g4p_this) __asm__("_ZN3vox29DriverCallbackSourceInterface13GetByteOffsetEPNS0_4SelfE");
+void vox_impl_vox_DriverCallbackSourceInterface_SetByteOffset_fff6d0(uint32_t * g4p_this, int32_t g4p_a2) __asm__("_ZN3vox29DriverCallbackSourceInterface13SetByteOffsetEPNS0_4SelfEi");
+void vox_impl_vox_DriverCallbackSourceInterface_SetDSPParameter_fff760(uint32_t * g4p_this, int32_t g4p_a2, char * g4p_s1) __asm__("_ZN3vox29DriverCallbackSourceInterface15SetDSPParameterEPNS0_4SelfEiPc");
+void vox_impl_vox_DriverCallbackSourceInterface_Update_fff830(uint32_t * g4p_this, float g4p_a2) __asm__("_ZN3vox29DriverCallbackSourceInterface6UpdateEPNS0_4SelfEf");
+void vox_impl_vox_DriverCallbackInterface_SetDSPParameter_fff8b0(uint32_t * g4p_this, int32_t g4p_a2, void * g4p_a3) __asm__("_ZN3vox23DriverCallbackInterface15SetDSPParameterEPNS0_4SelfEiPv");
+void vox_impl_vox_DriverCallbackSourceInterface_Set3DParameter_fff930(uint32_t * g4p_this, int32_t g4p_a2, uint32_t * g4p_a3) __asm__("_ZN3vox29DriverCallbackSourceInterface14Set3DParameterEPNS0_4SelfEiPj");
+void vox_impl_vox_DriverCallbackSourceInterface_UploadData_fffab0(uint32_t * g4p_this, void * g4p_a2, int32_t g4p_a3) __asm__("_ZN3vox29DriverCallbackSourceInterface10UploadDataEPNS0_4SelfEPvi");
 } // extern "C"
 
 namespace {
@@ -270,14 +270,14 @@ int SegmentGroup::SetState(SegmentGroup &other) {
 // ============================================================================
 // [VOX-1] vox::RandomGroup (0x208d128, 10 slots)
 // ============================================================================
-// [0] D1: 0xff1580 (one-way direct G4R_ACTIVE g4r_ff1580)
+// [0] D1: 0xff1580 (one-way migrated lib/vox vox_impl_vox_RandomGroup_Destroy_ff1580)
 RandomGroup::~RandomGroup() {
-    g4r_ff1580(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_RandomGroup_Destroy_ff1580(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [2] 0xff2c20 -> direct G4R_ACTIVE g4r_ff2c20
+// [2] 0xff2c20 -> migrated lib/vox vox_impl_vox_RandomGroup_GetGroupElementPosition_ff2c20
 int RandomGroup::GetGroupElementPosition() {
-    return static_cast<int>(g4r_ff2c20(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
+    return static_cast<int>(vox_impl_vox_RandomGroup_GetGroupElementPosition_ff2c20(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
 }
 
 // [3] 0xff14c0 -> one-way legacy RDI RandomGroup::PeekAtNextGroupElement
@@ -285,14 +285,14 @@ int RandomGroup::PeekAtNextGroupElement(int mode) {
     return RandomGroup::PeekAtNextGroupElement(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int>(mode));
 }
 
-// [4] 0xff2500 -> direct G4R_ACTIVE g4r_ff2500
+// [4] 0xff2500 -> migrated lib/vox vox_impl_vox_RandomGroup_Reset_ff2500
 void RandomGroup::Reset(int a2) {
-    g4r_ff2500(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(a2));
+    vox_impl_vox_RandomGroup_Reset_ff2500(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(a2));
 }
 
-// [6] 0xff1ca0 -> direct G4R_ACTIVE g4r_ff1ca0
+// [6] 0xff1ca0 -> migrated lib/vox vox_impl_vox_RandomGroup_SetToPreviousState_ff1ca0
 void RandomGroup::SetToPreviousState() {
-    g4r_ff1ca0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_RandomGroup_SetToPreviousState_ff1ca0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
 // [7] 0xff11e0 -> one-way legacy RDI RandomGroup::GetState
@@ -300,14 +300,14 @@ void RandomGroup::GetState(void *outState) {
     RandomGroup::GetState(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(outState));
 }
 
-// [8] 0xff1690 -> direct G4R_ACTIVE g4r_ff1690
+// [8] 0xff1690 -> migrated lib/vox vox_impl_vox_RandomGroup_SetState_ff1690
 void RandomGroup::SetState(RandomGroup &other) {
-    g4r_ff1690(reinterpret_cast<void * *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(&other));
+    vox_impl_vox_RandomGroup_SetState_ff1690(reinterpret_cast<void * *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(&other));
 }
 
-// [9] 0xff19b0 -> direct G4R_ACTIVE g4r_ff19b0
+// [9] 0xff19b0 -> migrated lib/vox vox_impl_vox_RandomGroup_SetState_ff19b0
 void RandomGroup::SetState(void *state) {
-    g4r_ff19b0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(state));
+    vox_impl_vox_RandomGroup_SetState_ff19b0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(state));
 }
 
 // ============================================================================
@@ -361,24 +361,24 @@ FileInterface::~FileInterface() {
     FileInterface::Destroy(reinterpret_cast<vox::FileInterface::Self *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [2] 0x1008f90 -> direct G4R_ACTIVE g4r_1008f90
+// [2] 0x1008f90 -> migrated lib/vox vox_impl_vox_FileInterface_Read_1008f90
 int FileInterface::Read(void *buf, int size, int count) {
-    return static_cast<int>(g4r_1008f90(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<void *>(buf), static_cast<int32_t>(size), static_cast<int32_t>(count)));
+    return static_cast<int>(vox_impl_vox_FileInterface_Read_1008f90(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<void *>(buf), static_cast<int32_t>(size), static_cast<int32_t>(count)));
 }
 
-// [3] 0x1008ef0 -> direct G4R_ACTIVE g4r_1008ef0
+// [3] 0x1008ef0 -> migrated lib/vox vox_impl_vox_FileInterface_Seek_1008ef0
 int FileInterface::Seek(int offset, int origin) {
-    return static_cast<int>(g4r_1008ef0(this, static_cast<int32_t>(offset), static_cast<int32_t>(origin)));
+    return static_cast<int>(vox_impl_vox_FileInterface_Seek_1008ef0(this, static_cast<int32_t>(offset), static_cast<int32_t>(origin)));
 }
 
-// [4] 0x1008e60 -> direct G4R_ACTIVE g4r_1008e60
+// [4] 0x1008e60 -> migrated lib/vox vox_impl_vox_FileInterface_Tell_1008e60
 int FileInterface::Tell() {
-    return static_cast<int>(g4r_1008e60(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
+    return static_cast<int>(vox_impl_vox_FileInterface_Tell_1008e60(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
 }
 
-// [5] 0x1008da0 -> direct G4R_ACTIVE g4r_1008da0
+// [5] 0x1008da0 -> migrated lib/vox vox_impl_vox_FileInterface_Write_1008da0
 int FileInterface::Write(const void *buf, int size, int count) {
-    return static_cast<int>(g4r_1008da0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<void *>(const_cast<void *>(reinterpret_cast<const void *>(buf))), static_cast<int32_t>(size), static_cast<int32_t>(count)));
+    return static_cast<int>(vox_impl_vox_FileInterface_Write_1008da0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<void *>(const_cast<void *>(reinterpret_cast<const void *>(buf))), static_cast<int32_t>(size), static_cast<int32_t>(count)));
 }
 
 // [6] 0x10086e0 -> one-way legacy RDI FileInterface::GetFilePath
@@ -397,14 +397,14 @@ void * FileInterface::GetFilePtr() {
 // [0] D1: 0x100d580 (wrapper calling base D1 — MUST be = default to prevent double-free!)
 FileLimited::~FileLimited() = default;
 
-// [2] 0x1008ca0 -> direct G4R_ACTIVE g4r_1008ca0
+// [2] 0x1008ca0 -> migrated lib/vox vox_impl_vox_FileLimited_Read_1008ca0
 int FileLimited::Read(void *buf, int size, int count) {
-    return static_cast<int>(g4r_1008ca0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<void *>(buf), static_cast<int32_t>(size), static_cast<int32_t>(count)));
+    return static_cast<int>(vox_impl_vox_FileLimited_Read_1008ca0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<void *>(buf), static_cast<int32_t>(size), static_cast<int32_t>(count)));
 }
 
-// [3] 0x1008b30 -> direct G4R_ACTIVE g4r_1008b30
+// [3] 0x1008b30 -> migrated lib/vox vox_impl_vox_FileLimited_Seek_1008b30
 int FileLimited::Seek(int offset, int origin) {
-    return static_cast<int>(g4r_1008b30(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(offset), static_cast<int32_t>(origin)));
+    return static_cast<int>(vox_impl_vox_FileLimited_Seek_1008b30(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(offset), static_cast<int32_t>(origin)));
 }
 
 // [4] 0x1008720 -> one-way legacy RDI FileLimited::Tell
@@ -448,19 +448,19 @@ FileSystemInterface::~FileSystemInterface() {
     FileSystemInterface::Destroy(reinterpret_cast<vox::FileSystemInterface::Self *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [2] 0x1009260 -> direct G4R_ACTIVE g4r_1009260
+// [2] 0x1009260 -> migrated lib/vox vox_impl_vox_FileSystemInterface_OpenFile_1009260
 void * FileSystemInterface::OpenFile(const char *path, int mode) {
-    return g4r_1009260(reinterpret_cast<uint32_t *>(this), path, static_cast<int32_t>(mode));
+    return vox_impl_vox_FileSystemInterface_OpenFile_1009260(reinterpret_cast<uint32_t *>(this), path, static_cast<int32_t>(mode));
 }
 
-// [3] 0x10091d0 -> direct G4R_ACTIVE g4r_10091d0
+// [3] 0x10091d0 -> migrated lib/vox vox_impl_vox_FileSystemInterface_CloseFile_ea10091d0_10091d0
 int FileSystemInterface::CloseFile(FileInterface *file) {
-    return static_cast<int>(g4r_10091d0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(file)));
+    return static_cast<int>(vox_impl_vox_FileSystemInterface_CloseFile_ea10091d0_10091d0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(file)));
 }
 
-// [4] 0x100c7f0 -> direct G4R_ACTIVE g4r_100c7f0
+// [4] 0x100c7f0 -> migrated lib/vox vox_impl_vox_FileSystemInterface_SetArchive_100c7f0
 int FileSystemInterface::SetArchive(const char *path, bool a3, bool a4, bool a5) {
-    return static_cast<int>(g4r_100c7f0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(const_cast<void *>(reinterpret_cast<const void *>(path))), static_cast<int32_t>(a3), static_cast<int32_t>(a4), static_cast<int32_t>(a5)));
+    return static_cast<int>(vox_impl_vox_FileSystemInterface_SetArchive_100c7f0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(const_cast<void *>(reinterpret_cast<const void *>(path))), static_cast<int32_t>(a3), static_cast<int32_t>(a4), static_cast<int32_t>(a5)));
 }
 
 // [5] 0x100c6d0 -> RDI / native
@@ -473,24 +473,24 @@ int FileSystemInterface::AddFileSegmentArchive(const char *path, int offset, int
     return FileSystemInterface::AddFileSegmentArchive(reinterpret_cast<vox::FileSystemInterface::Self *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<const char *>(path), static_cast<int>(offset), static_cast<int>(size), static_cast<bool>(a5), static_cast<bool>(a6), static_cast<bool>(a7), reinterpret_cast<const char *>(label));
 }
 
-// [7] 0x1009050 -> direct G4R_ACTIVE g4r_1009050
+// [7] 0x1009050 -> migrated lib/vox vox_impl_vox_FileSystemInterface_AddFolderArchive_1009050
 int FileSystemInterface::AddFolderArchive(const char *path, int count, const char **exts, bool a5, bool a6) {
-    return static_cast<int>(g4r_1009050(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(const_cast<void *>(reinterpret_cast<const void *>(path))), static_cast<int32_t>(count), reinterpret_cast<char * *>(const_cast<void *>(reinterpret_cast<const void *>(exts))), static_cast<int32_t>(a5), static_cast<int32_t>(a6)));
+    return static_cast<int>(vox_impl_vox_FileSystemInterface_AddFolderArchive_1009050(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(const_cast<void *>(reinterpret_cast<const void *>(path))), static_cast<int32_t>(count), reinterpret_cast<char * *>(const_cast<void *>(reinterpret_cast<const void *>(exts))), static_cast<int32_t>(a5), static_cast<int32_t>(a6)));
 }
 
-// [8] 0x1009130 -> direct G4R_ACTIVE g4r_1009130
+// [8] 0x1009130 -> migrated lib/vox vox_impl_vox_FileSystemInterface_RemoveArchive_1009130
 int FileSystemInterface::RemoveArchive(const char *path) {
-    return static_cast<int>(g4r_1009130(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(const_cast<void *>(reinterpret_cast<const void *>(path)))));
+    return static_cast<int>(vox_impl_vox_FileSystemInterface_RemoveArchive_1009130(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(const_cast<void *>(reinterpret_cast<const void *>(path)))));
 }
 
-// [9] 0x10093c0 -> direct G4R_ACTIVE g4r_10093c0
+// [9] 0x10093c0 -> migrated lib/vox vox_impl_vox_FileSystemInterface_GetArchiveVoxpackInfo_10093c0
 int FileSystemInterface::GetArchiveVoxpackInfo(const char *name, FileArchive::VoxpackInfo &info) {
-    return static_cast<int>(g4r_10093c0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(const_cast<void *>(reinterpret_cast<const void *>(name))), reinterpret_cast<uint32_t *>(&info)));
+    return static_cast<int>(vox_impl_vox_FileSystemInterface_GetArchiveVoxpackInfo_10093c0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(const_cast<void *>(reinterpret_cast<const void *>(name))), reinterpret_cast<uint32_t *>(&info)));
 }
 
-// [10] 0x1009300 -> direct G4R_ACTIVE g4r_1009300
+// [10] 0x1009300 -> migrated lib/vox vox_impl_vox_FileSystemInterface_GetArchiveVoxpackInfo_1009300
 int FileSystemInterface::GetArchiveVoxpackInfo(int index, FileArchive::VoxpackInfo &info) {
-    return static_cast<int>(g4r_1009300(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(index), reinterpret_cast<uint32_t *>(&info)));
+    return static_cast<int>(vox_impl_vox_FileSystemInterface_GetArchiveVoxpackInfo_1009300(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(index), reinterpret_cast<uint32_t *>(&info)));
 }
 
 // [11] 0x10086c0 -> one-way legacy RDI FileSystemInterface::GetArchiveCount
@@ -498,14 +498,14 @@ int FileSystemInterface::GetArchiveCount() {
     return FileSystemInterface::GetArchiveCount(reinterpret_cast<vox::FileSystemInterface::Self *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [12] 0x1009a90 -> direct G4R_ACTIVE g4r_1009a90
+// [12] 0x1009a90 -> migrated lib/vox vox_impl_vox_FileSystemInterface_PushDirectory_1009a90
 int FileSystemInterface::PushDirectory(const char *dir) {
-    return static_cast<int>(g4r_1009a90(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(const_cast<void *>(reinterpret_cast<const void *>(dir)))));
+    return static_cast<int>(vox_impl_vox_FileSystemInterface_PushDirectory_1009a90(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(const_cast<void *>(reinterpret_cast<const void *>(dir)))));
 }
 
-// [13] 0x10094c0 -> direct G4R_ACTIVE g4r_10094c0
+// [13] 0x10094c0 -> migrated lib/vox vox_impl_vox_FileSystemInterface_PopDirectory_10094c0
 int FileSystemInterface::PopDirectory() {
-    return static_cast<int>(g4r_10094c0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
+    return static_cast<int>(vox_impl_vox_FileSystemInterface_PopDirectory_10094c0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
 }
 
 // [14] 0x100ab40 -> one-way legacy RDI FileSystemInterface::IsDirectory
@@ -710,9 +710,9 @@ int StreamCFile::CreateNewCursor() {
     return StreamCFile::CreateNewCursor(reinterpret_cast<vox::StreamCFile::Self *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [6] 0x103b150 -> direct G4R_ACTIVE g4r_103b150
+// [6] 0x103b150 -> migrated lib/vox vox_impl_vox_StreamCFile_DestroyCursor_103b150
 int StreamCFile::DestroyCursor(StreamCursorInterface *cursor) {
-    return static_cast<int>(g4r_103b150(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(cursor)));
+    return static_cast<int>(vox_impl_vox_StreamCFile_DestroyCursor_103b150(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(cursor)));
 }
 
 // ============================================================================
@@ -723,9 +723,9 @@ StreamCFileCursor::~StreamCFileCursor() {
     StreamCFileCursor::Destroy(reinterpret_cast<vox::StreamCFileCursor::Self *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [2] 0x103b300 -> direct G4R_ACTIVE g4r_103b300
+// [2] 0x103b300 -> migrated lib/vox vox_impl_vox_StreamCFileCursor_Init_103b300
 void StreamCFileCursor::Init() {
-    g4r_103b300(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_StreamCFileCursor_Init_103b300(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
 // [3] 0x103b440 -> one-way legacy RDI StreamCFileCursor::Shutdown
@@ -771,9 +771,9 @@ int StreamMemoryBuffer::CreateNewCursor() {
     return static_cast<int>(reinterpret_cast<uintptr_t>(StreamMemoryBuffer::CreateNewCursor(reinterpret_cast<vox::StreamMemoryBuffer::Self *>(const_cast<void *>(static_cast<const void *>(this))))));
 }
 
-// [6] 0x103c230 -> direct G4R_ACTIVE g4r_103c230
+// [6] 0x103c230 -> migrated lib/vox vox_impl_vox_StreamMemoryBuffer_DestroyCursor_103c230
 int StreamMemoryBuffer::DestroyCursor(StreamCursorInterface *cursor) {
-    return static_cast<int>(g4r_103c230(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(cursor)));
+    return static_cast<int>(vox_impl_vox_StreamMemoryBuffer_DestroyCursor_103c230(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(cursor)));
 }
 
 // ============================================================================
@@ -851,9 +851,9 @@ int StreamNativeSegment::CreateNewCursor() {
     return static_cast<int>(reinterpret_cast<uintptr_t>(StreamNativeSegment::CreateNewCursor(reinterpret_cast<vox::StreamNativeSegment::Self *>(const_cast<void *>(static_cast<const void *>(this))))));
 }
 
-// [6] 0x103cfd0 -> direct G4R_ACTIVE g4r_103cfd0
+// [6] 0x103cfd0 -> migrated lib/vox vox_impl_vox_StreamNativeSegment_DestroyCursor_103cfd0
 int StreamNativeSegment::DestroyCursor(StreamCursorInterface *cursor) {
-    return static_cast<int>(g4r_103cfd0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(cursor)));
+    return static_cast<int>(vox_impl_vox_StreamNativeSegment_DestroyCursor_103cfd0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(cursor)));
 }
 
 namespace vs {
@@ -861,14 +861,14 @@ namespace vs {
 // ============================================================================
 // [VOX-2] vox::vs::VSStream (0x208ca28, 8 slots)
 // ============================================================================
-// [0] D1: 0xfcd090 (one-way direct G4R_ACTIVE g4r_fcd090)
+// [0] D1: 0xfcd090 (one-way migrated lib/vox vox_impl_vox_vs_VSStream_Destroy_fcd090)
 VSStream::~VSStream() {
-    g4r_fcd090(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_vs_VSStream_Destroy_fcd090(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [6] 0xfccf20 -> direct G4R_ACTIVE g4r_fccf20
+// [6] 0xfccf20 -> migrated lib/vox vox_impl_vox_vs_VSStream_DestroyCursor_fccf20
 int VSStream::DestroyCursor(StreamCursorInterface *cursor) {
-    return static_cast<int>(g4r_fccf20(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(cursor)));
+    return static_cast<int>(vox_impl_vox_vs_VSStream_DestroyCursor_fccf20(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(cursor)));
 }
 
 // ============================================================================
@@ -890,24 +890,24 @@ VSFileStreamCursor::~VSFileStreamCursor() {
     VSFileStreamCursor::Destroy(reinterpret_cast<vox::vs::VSFileStreamCursor::Self *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [4] 0xfcd180 -> direct G4R_ACTIVE g4r_fcd180
+// [4] 0xfcd180 -> migrated lib/vox vox_impl_vox_vs_VSFileStreamCursor_Seek_fcd180
 int VSFileStreamCursor::Seek(int offset, int origin) {
-    return static_cast<int>(g4r_fcd180(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(offset), static_cast<int32_t>(origin)));
+    return static_cast<int>(vox_impl_vox_vs_VSFileStreamCursor_Seek_fcd180(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(offset), static_cast<int32_t>(origin)));
 }
 
-// [6] 0xfcd2a0 -> direct G4R_ACTIVE g4r_fcd2a0
+// [6] 0xfcd2a0 -> migrated lib/vox vox_impl_vox_vs_VSFileStreamCursor_Tell_fcd2a0
 int VSFileStreamCursor::Tell() {
-    return static_cast<int>(g4r_fcd2a0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
+    return static_cast<int>(vox_impl_vox_vs_VSFileStreamCursor_Tell_fcd2a0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
 }
 
-// [7] 0xfcd330 -> direct G4R_ACTIVE g4r_fcd330
+// [7] 0xfcd330 -> migrated lib/vox vox_impl_vox_vs_VSFileStreamCursor_Read_fcd330
 int VSFileStreamCursor::Read(uint8_t *buf, int size) {
-    return static_cast<int>(g4r_fcd330(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint8_t *>(buf), static_cast<int32_t>(size)));
+    return static_cast<int>(vox_impl_vox_vs_VSFileStreamCursor_Read_fcd330(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint8_t *>(buf), static_cast<int32_t>(size)));
 }
 
-// [9] 0xfcd460 -> direct G4R_ACTIVE g4r_fcd460
+// [9] 0xfcd460 -> migrated lib/vox vox_impl_vox_vs_VSFileStreamCursor_EndOfStream_fcd460
 int VSFileStreamCursor::EndOfStream() {
-    return static_cast<int>(g4r_fcd460(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
+    return static_cast<int>(vox_impl_vox_vs_VSFileStreamCursor_EndOfStream_fcd460(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
 }
 
 // [13] 0xfcceb0 -> one-way legacy RDI VSFileStreamCursor::Copy
@@ -928,29 +928,29 @@ void VSBufferStreamCursor::Init() {
     VSBufferStreamCursor::Init(reinterpret_cast<vox::vs::VSBufferStreamCursor::Self *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [3] 0xfce170 -> direct G4R_ACTIVE g4r_fce170
+// [3] 0xfce170 -> migrated lib/vox vox_impl_vox_vs_VSBufferStreamCursor_Shutdown_fce170
 void VSBufferStreamCursor::Shutdown() {
-    g4r_fce170(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_vs_VSBufferStreamCursor_Shutdown_fce170(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [4] 0xfcd520 -> direct G4R_ACTIVE g4r_fcd520
+// [4] 0xfcd520 -> migrated lib/vox vox_impl_vox_vs_VSBufferStreamCursor_Seek_fcd520
 int VSBufferStreamCursor::Seek(int offset, int origin) {
-    return static_cast<int>(g4r_fcd520(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(offset), static_cast<int32_t>(origin)));
+    return static_cast<int>(vox_impl_vox_vs_VSBufferStreamCursor_Seek_fcd520(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(offset), static_cast<int32_t>(origin)));
 }
 
-// [6] 0xfcd5e0 -> direct G4R_ACTIVE g4r_fcd5e0
+// [6] 0xfcd5e0 -> migrated lib/vox vox_impl_vox_vs_VSBufferStreamCursor_Tell_fcd5e0
 int VSBufferStreamCursor::Tell() {
-    return static_cast<int>(g4r_fcd5e0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
+    return static_cast<int>(vox_impl_vox_vs_VSBufferStreamCursor_Tell_fcd5e0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
 }
 
-// [7] 0xfccfe0 -> direct G4R_ACTIVE g4r_fccfe0
+// [7] 0xfccfe0 -> migrated lib/vox vox_impl_vox_vs_VSBufferStreamCursor_Read_fccfe0
 int VSBufferStreamCursor::Read(uint8_t *buf, int size) {
-    return static_cast<int>(g4r_fccfe0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint8_t *>(buf), static_cast<int32_t>(size)));
+    return static_cast<int>(vox_impl_vox_vs_VSBufferStreamCursor_Read_fccfe0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint8_t *>(buf), static_cast<int32_t>(size)));
 }
 
-// [9] 0xfccf60 -> direct G4R_ACTIVE g4r_fccf60
+// [9] 0xfccf60 -> migrated lib/vox vox_impl_vox_vs_VSBufferStreamCursor_EndOfStream_fccf60
 int VSBufferStreamCursor::EndOfStream() {
-    return static_cast<int>(g4r_fccf60(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
+    return static_cast<int>(vox_impl_vox_vs_VSBufferStreamCursor_EndOfStream_fccf60(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
 }
 
 // [13] 0xfce0e0 -> one-way legacy RDI VSBufferStreamCursor::Copy
@@ -1023,9 +1023,9 @@ void * DecoderRaw::CreateNewCursor(StreamCursorInterface *streamCursor) {
     return reinterpret_cast<void *>(static_cast<uintptr_t>(DecoderRaw::CreateNewCursor(reinterpret_cast<vox::DecoderRaw::Self *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<vox::StreamCursorInterface::Self *>(streamCursor))));
 }
 
-// [5] 0xfdead0 -> direct G4R_ACTIVE g4r_fdead0
+// [5] 0xfdead0 -> migrated lib/vox vox_impl_vox_DecoderRaw_DestroyCursor_fdead0
 int DecoderRaw::DestroyCursor(DecoderCursorInterface *cursor) {
-    return static_cast<int>(g4r_fdead0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(cursor)));
+    return static_cast<int>(vox_impl_vox_DecoderRaw_DestroyCursor_fdead0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(cursor)));
 }
 
 // [7] 0xfdf820 -> one-way legacy RDI DecoderRaw::GetParam
@@ -1039,29 +1039,29 @@ int DecoderRaw::GetParam() {
 // [0] D1: 0xfdf830 (trivial empty D1)
 DecoderRawCursor::~DecoderRawCursor() = default;
 
-// [4] 0xfded70 -> direct G4R_ACTIVE g4r_fded70
+// [4] 0xfded70 -> migrated lib/vox vox_impl_vox_DecoderRawCursor_Decode_fded70
 int DecoderRawCursor::Decode(void *buf, int size) {
-    return static_cast<int>(g4r_fded70(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(buf), static_cast<int32_t>(size)));
+    return static_cast<int>(vox_impl_vox_DecoderRawCursor_Decode_fded70(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(buf), static_cast<int32_t>(size)));
 }
 
-// [5] 0xfdec60 -> direct G4R_ACTIVE g4r_fdec60
+// [5] 0xfdec60 -> migrated lib/vox vox_impl_vox_DecoderRawCursor_DecodeRef_fdec60
 int DecoderRawCursor::DecodeRef(void *&buf, int size) {
-    return static_cast<int>(g4r_fdec60(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<void * *>(&buf), static_cast<int32_t>(size)));
+    return static_cast<int>(vox_impl_vox_DecoderRawCursor_DecodeRef_fdec60(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<void * *>(&buf), static_cast<int32_t>(size)));
 }
 
-// [6] 0xfdeb10 -> direct G4R_ACTIVE g4r_fdeb10
+// [6] 0xfdeb10 -> migrated lib/vox vox_impl_vox_DecoderRawCursor_HasData_fdeb10
 int DecoderRawCursor::HasData() {
-    return static_cast<int>(g4r_fdeb10(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
+    return static_cast<int>(vox_impl_vox_DecoderRawCursor_HasData_fdeb10(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
 }
 
-// [7] 0xfdee40 -> direct G4R_ACTIVE g4r_fdee40
+// [7] 0xfdee40 -> migrated lib/vox vox_impl_vox_DecoderRawCursor_IsSeekable_fdee40
 int DecoderRawCursor::IsSeekable() {
-    return static_cast<int>(g4r_fdee40(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
+    return static_cast<int>(vox_impl_vox_DecoderRawCursor_IsSeekable_fdee40(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
 }
 
-// [11] 0xfdebc0 -> direct G4R_ACTIVE g4r_fdebc0
+// [11] 0xfdebc0 -> migrated lib/vox vox_impl_vox_DecoderRawCursor_Seek_fdebc0
 int DecoderRawCursor::Seek(unsigned int pos) {
-    return static_cast<int>(g4r_fdebc0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<uint32_t>(pos)));
+    return static_cast<int>(vox_impl_vox_DecoderRawCursor_Seek_fdebc0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<uint32_t>(pos)));
 }
 
 // [14] 0xfdf850 -> one-way legacy RDI DecoderRawCursor::AllowBufferReference
@@ -1085,17 +1085,17 @@ void * DecoderMPC8::CreateNewCursor(StreamCursorInterface *streamCursor) {
     return reinterpret_cast<void *>(static_cast<uintptr_t>(DecoderMPC8::CreateNewCursor(reinterpret_cast<vox::DecoderMPC8::Self *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<vox::StreamCursorInterface::Self *>(streamCursor))));
 }
 
-// [5] 0xfdf920 -> direct G4R_ACTIVE g4r_fdf920
+// [5] 0xfdf920 -> migrated lib/vox vox_impl_vox_DecoderMPC8_DestroyCursor_fdf920
 int DecoderMPC8::DestroyCursor(DecoderCursorInterface *cursor) {
-    return static_cast<int>(g4r_fdf920(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(cursor)));
+    return static_cast<int>(vox_impl_vox_DecoderMPC8_DestroyCursor_fdf920(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(cursor)));
 }
 
 // ============================================================================
 // [VOX-3] vox::DecoderMPC8Cursor (0x208cdc8, 16 slots)
 // ============================================================================
-// [0] D1: 0xfdfd30 (one-way direct G4R_ACTIVE g4r_fdfd30)
+// [0] D1: 0xfdfd30 (one-way migrated lib/vox vox_impl_vox_DecoderMPC8Cursor_Destroy_fdfd30)
 DecoderMPC8Cursor::~DecoderMPC8Cursor() {
-    g4r_fdfd30(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_DecoderMPC8Cursor_Destroy_fdfd30(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
 // [4] 0xfe0940 -> one-way legacy RDI DecoderMPC8Cursor::Decode
@@ -1108,9 +1108,9 @@ int DecoderMPC8Cursor::HasData() {
     return static_cast<int>(DecoderMPC8Cursor::HasData(reinterpret_cast<vox::DecoderMPC8Cursor::Self *>(const_cast<void *>(static_cast<const void *>(this)))));
 }
 
-// [7] 0xfdfe10 -> direct G4R_ACTIVE g4r_fdfe10
+// [7] 0xfdfe10 -> migrated lib/vox vox_impl_vox_DecoderMPC8Cursor_IsSeekable_fdfe10
 int DecoderMPC8Cursor::IsSeekable() {
-    return static_cast<int>(g4r_fdfe10(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
+    return static_cast<int>(vox_impl_vox_DecoderMPC8Cursor_IsSeekable_fdfe10(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
 }
 
 // [11] 0xfdf9b0 -> one-way legacy RDI DecoderMPC8Cursor::Seek
@@ -1126,29 +1126,29 @@ int DecoderMPC8Cursor::Serialize(void *serializer, uint64_t flags) {
 // ============================================================================
 // [VOX-3] vox::DecoderMSWavCursor (0x208ce68, 16 slots)
 // ============================================================================
-// [0] D1: 0xfe5be0 (one-way direct G4R_ACTIVE g4r_fe5be0)
+// [0] D1: 0xfe5be0 (one-way migrated lib/vox vox_impl_vox_DecoderMSWavCursor_Destroy_fe5be0)
 DecoderMSWavCursor::~DecoderMSWavCursor() {
-    g4r_fe5be0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_DecoderMSWavCursor_Destroy_fe5be0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [4] 0xfe5b50 -> direct G4R_ACTIVE g4r_fe5b50
+// [4] 0xfe5b50 -> migrated lib/vox vox_impl_vox_DecoderMSWavCursor_Decode_fe5b50
 int DecoderMSWavCursor::Decode(void *buf, int size) {
-    return static_cast<int>(g4r_fe5b50(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<void *>(buf), static_cast<int32_t>(size)));
+    return static_cast<int>(vox_impl_vox_DecoderMSWavCursor_Decode_fe5b50(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<void *>(buf), static_cast<int32_t>(size)));
 }
 
-// [6] 0xfe59d0 -> direct G4R_ACTIVE g4r_fe59d0
+// [6] 0xfe59d0 -> migrated lib/vox vox_impl_vox_DecoderMSWavCursor_HasData_fe59d0
 int DecoderMSWavCursor::HasData() {
-    return static_cast<int>(g4r_fe59d0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
+    return static_cast<int>(vox_impl_vox_DecoderMSWavCursor_HasData_fe59d0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
 }
 
-// [7] 0xfe5ad0 -> direct G4R_ACTIVE g4r_fe5ad0
+// [7] 0xfe5ad0 -> migrated lib/vox vox_impl_vox_DecoderMSWavCursor_IsSeekable_fe5ad0
 int DecoderMSWavCursor::IsSeekable() {
-    return static_cast<int>(g4r_fe5ad0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
+    return static_cast<int>(vox_impl_vox_DecoderMSWavCursor_IsSeekable_fe5ad0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
 }
 
-// [11] 0xfe5a50 -> direct G4R_ACTIVE g4r_fe5a50
+// [11] 0xfe5a50 -> migrated lib/vox vox_impl_vox_DecoderMSWavCursor_Seek_fe5a50
 int DecoderMSWavCursor::Seek(unsigned int pos) {
-    return static_cast<int>(g4r_fe5a50(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<uint32_t>(pos)));
+    return static_cast<int>(vox_impl_vox_DecoderMSWavCursor_Seek_fe5a50(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<uint32_t>(pos)));
 }
 
 // [12] 0xfe5970 -> one-way legacy RDI DecoderMSWavCursor::SetLoop
@@ -1174,9 +1174,9 @@ void * DecoderMSWav::CreateNewCursor(StreamCursorInterface *streamCursor) {
     return reinterpret_cast<void *>(DecoderMSWav::CreateNewCursor(reinterpret_cast<vox::DecoderMSWav::Self *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<vox::StreamCursorInterface::Self *>(streamCursor)));
 }
 
-// [5] 0xfe5990 -> direct G4R_ACTIVE g4r_fe5990
+// [5] 0xfe5990 -> migrated lib/vox vox_impl_vox_DecoderMSWav_DestroyCursor_fe5990
 int DecoderMSWav::DestroyCursor(DecoderCursorInterface *cursor) {
-    return static_cast<int>(g4r_fe5990(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(cursor)));
+    return static_cast<int>(vox_impl_vox_DecoderMSWav_DestroyCursor_fe5990(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(cursor)));
 }
 
 // ============================================================================
@@ -1192,22 +1192,22 @@ void * DecoderStbVorbis::CreateNewCursor(StreamCursorInterface *streamCursor) {
     return reinterpret_cast<void *>(static_cast<uintptr_t>(DecoderStbVorbis::CreateNewCursor(reinterpret_cast<vox::DecoderStbVorbis::Self *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<vox::StreamCursorInterface::Self *>(streamCursor))));
 }
 
-// [5] 0xfe9390 -> direct G4R_ACTIVE g4r_fe9390
+// [5] 0xfe9390 -> migrated lib/vox vox_impl_vox_DecoderStbVorbis_DestroyCursor_fe9390
 int DecoderStbVorbis::DestroyCursor(DecoderCursorInterface *cursor) {
-    return static_cast<int>(g4r_fe9390(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(cursor)));
+    return static_cast<int>(vox_impl_vox_DecoderStbVorbis_DestroyCursor_fe9390(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(cursor)));
 }
 
 // ============================================================================
 // [VOX-3] vox::DecoderStbVorbisCursor (0x208cfc8, 16 slots)
 // ============================================================================
-// [0] D1: 0xfe94c0 (one-way direct G4R_ACTIVE g4r_fe94c0)
+// [0] D1: 0xfe94c0 (one-way migrated lib/vox vox_impl_vox_DecoderStbVorbisCursor_Destroy_fe94c0)
 DecoderStbVorbisCursor::~DecoderStbVorbisCursor() {
-    g4r_fe94c0(reinterpret_cast<int32_t * *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_DecoderStbVorbisCursor_Destroy_fe94c0(reinterpret_cast<int32_t * *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [4] 0xfe9590 -> direct G4R_ACTIVE g4r_fe9590
+// [4] 0xfe9590 -> migrated lib/vox vox_impl_vox_DecoderStbVorbisCursor_Decode_fe9590
 int DecoderStbVorbisCursor::Decode(void *buf, int size) {
-    return static_cast<int>(g4r_fe9590(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(buf), static_cast<uint32_t>(size)));
+    return static_cast<int>(vox_impl_vox_DecoderStbVorbisCursor_Decode_fe9590(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(buf), static_cast<uint32_t>(size)));
 }
 
 // [6] 0xfe93d0 -> one-way legacy RDI DecoderStbVorbisCursor::HasData
@@ -1215,14 +1215,14 @@ int DecoderStbVorbisCursor::HasData() {
     return static_cast<int>(DecoderStbVorbisCursor::HasData(reinterpret_cast<vox::DecoderStbVorbisCursor::Self *>(const_cast<void *>(static_cast<const void *>(this)))));
 }
 
-// [7] 0xfe96c0 -> direct G4R_ACTIVE g4r_fe96c0
+// [7] 0xfe96c0 -> migrated lib/vox vox_impl_vox_DecoderStbVorbisCursor_IsSeekable_fe96c0
 int DecoderStbVorbisCursor::IsSeekable() {
-    return static_cast<int>(g4r_fe96c0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
+    return static_cast<int>(vox_impl_vox_DecoderStbVorbisCursor_IsSeekable_fe96c0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
 }
 
-// [11] 0xfe9420 -> direct G4R_ACTIVE g4r_fe9420
+// [11] 0xfe9420 -> migrated lib/vox vox_impl_vox_DecoderStbVorbisCursor_Seek_fe9420
 int DecoderStbVorbisCursor::Seek(unsigned int pos) {
-    return static_cast<int>(g4r_fe9420(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<uint32_t>(pos)));
+    return static_cast<int>(vox_impl_vox_DecoderStbVorbisCursor_Seek_fe9420(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<uint32_t>(pos)));
 }
 
 // [15] 0xfe9750 -> RDI / native
@@ -1243,9 +1243,9 @@ void * DecoderNative::CreateNewCursor(StreamCursorInterface *streamCursor) {
     return reinterpret_cast<void *>(static_cast<uintptr_t>(DecoderNative::CreateNewCursor(reinterpret_cast<vox::DecoderNative::Self *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<vox::StreamCursorInterface::Self *>(streamCursor))));
 }
 
-// [5] 0xfea250 -> direct G4R_ACTIVE g4r_fea250
+// [5] 0xfea250 -> migrated lib/vox vox_impl_vox_DecoderNative_DestroyCursor_fea250
 int DecoderNative::DestroyCursor(DecoderCursorInterface *cursor) {
-    return static_cast<int>(g4r_fea250(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(cursor)));
+    return static_cast<int>(vox_impl_vox_DecoderNative_DestroyCursor_fea250(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(cursor)));
 }
 
 // ============================================================================
@@ -1262,14 +1262,14 @@ VoxMSWavSubDecoderPCM::~VoxMSWavSubDecoderPCM() {
     VoxMSWavSubDecoderPCM::Destroy(reinterpret_cast<void **>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [2] 0xfe9240 -> direct G4R_ACTIVE g4r_fe9240
+// [2] 0xfe9240 -> migrated lib/vox vox_impl_vox_VoxMSWavSubDecoderPCM_Decode_fe9240
 int VoxMSWavSubDecoderPCM::Decode(void *buf, int size) {
-    return static_cast<int>(g4r_fe9240(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(buf), static_cast<int32_t>(size)));
+    return static_cast<int>(vox_impl_vox_VoxMSWavSubDecoderPCM_Decode_fe9240(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(buf), static_cast<int32_t>(size)));
 }
 
-// [3] 0xfe8ac0 -> direct G4R_ACTIVE g4r_fe8ac0
+// [3] 0xfe8ac0 -> migrated lib/vox vox_impl_vox_VoxMSWavSubDecoderPCM_Seek_fe8ac0
 int VoxMSWavSubDecoderPCM::Seek(unsigned int pos) {
-    return static_cast<int>(g4r_fe8ac0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<uint32_t>(pos)));
+    return static_cast<int>(vox_impl_vox_VoxMSWavSubDecoderPCM_Seek_fe8ac0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<uint32_t>(pos)));
 }
 
 // [4] 0xfe8a70 -> one-way legacy RDI VoxMSWavSubDecoderPCM::HasData
@@ -1285,14 +1285,14 @@ VoxMSWavSubDecoderIMAADPCM::~VoxMSWavSubDecoderIMAADPCM() {
     VoxMSWavSubDecoderIMAADPCM::Destroy(reinterpret_cast<void **>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [2] 0xfe7d10 -> direct G4R_ACTIVE g4r_fe7d10
+// [2] 0xfe7d10 -> migrated lib/vox VoxMSWavSubDecoderIMAADPCM_Decode
 int VoxMSWavSubDecoderIMAADPCM::Decode(void *buf, int size) {
-    return static_cast<int>(g4r_fe7d10(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(buf), static_cast<int32_t>(size)));
+    return static_cast<int>(VoxMSWavSubDecoderIMAADPCM_Decode(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(buf), static_cast<int32_t>(size)));
 }
 
-// [3] 0xfe7e90 -> direct G4R_ACTIVE g4r_fe7e90
+// [3] 0xfe7e90 -> migrated lib/vox VoxMSWavSubDecoderIMAADPCM_Seek
 int VoxMSWavSubDecoderIMAADPCM::Seek(unsigned int pos) {
-    return static_cast<int>(g4r_fe7e90(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<uint32_t>(pos)));
+    return static_cast<int>(VoxMSWavSubDecoderIMAADPCM_Seek(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<uint32_t>(pos)));
 }
 
 // [4] 0xfe71a0 -> one-way legacy RDI VoxMSWavSubDecoderIMAADPCM::HasData
@@ -1308,14 +1308,14 @@ VoxMSWavSubDecoderMSADPCM::~VoxMSWavSubDecoderMSADPCM() {
     VoxMSWavSubDecoderMSADPCM::Destroy(reinterpret_cast<void **>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [2] 0xfe8730 -> direct G4R_ACTIVE g4r_fe8730
+// [2] 0xfe8730 -> migrated lib/vox vox_impl_vox_VoxMSWavSubDecoderMSADPCM_Decode_fe8730
 int VoxMSWavSubDecoderMSADPCM::Decode(void *buf, int size) {
-    return static_cast<int>(g4r_fe8730(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(buf), static_cast<int32_t>(size)));
+    return static_cast<int>(vox_impl_vox_VoxMSWavSubDecoderMSADPCM_Decode_fe8730(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(buf), static_cast<int32_t>(size)));
 }
 
-// [3] 0xfe88b0 -> direct G4R_ACTIVE g4r_fe88b0
+// [3] 0xfe88b0 -> migrated lib/vox VoxMSWavSubDecoderMSADPCM_Seek
 int VoxMSWavSubDecoderMSADPCM::Seek(unsigned int pos) {
-    return static_cast<int>(g4r_fe88b0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<uint32_t>(pos)));
+    return static_cast<int>(VoxMSWavSubDecoderMSADPCM_Seek(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<uint32_t>(pos)));
 }
 
 // [4] 0xfe80a0 -> one-way legacy RDI VoxMSWavSubDecoderMSADPCM::HasData
@@ -1334,32 +1334,32 @@ int VoxNativeSubDecoder::HasData() {
     return VoxNativeSubDecoder::HasData(reinterpret_cast<vox::VoxNativeSubDecoder::Self *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [4] 0xff4dd0 -> direct G4R_ACTIVE g4r_ff4dd0
+// [4] 0xff4dd0 -> migrated lib/vox vox_impl_vox_VoxNativeSubDecoder_Reset_ff4dd0
 void VoxNativeSubDecoder::Reset() {
-    g4r_ff4dd0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_VoxNativeSubDecoder_Reset_ff4dd0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
 // ============================================================================
 // [VOX-3] vox::DecoderNativeCursor (0x208d068, 16 slots)
 // ============================================================================
-// [0] D1: 0xfea3d0 (one-way direct G4R_ACTIVE g4r_fea3d0)
+// [0] D1: 0xfea3d0 (one-way migrated lib/vox vox_impl_vox_DecoderNativeCursor_Destroy_fea3d0)
 DecoderNativeCursor::~DecoderNativeCursor() {
-    g4r_fea3d0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_DecoderNativeCursor_Destroy_fea3d0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [4] 0xfec440 -> direct G4R_ACTIVE g4r_fec440
+// [4] 0xfec440 -> migrated lib/vox vox_impl_vox_DecoderNativeCursor_Decode_fec440
 int DecoderNativeCursor::Decode(void *buf, int size) {
-    return static_cast<int>(g4r_fec440(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<int16_t *>(buf), static_cast<int32_t>(size)));
+    return static_cast<int>(vox_impl_vox_DecoderNativeCursor_Decode_fec440(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<int16_t *>(buf), static_cast<int32_t>(size)));
 }
 
-// [6] 0xfea290 -> direct G4R_ACTIVE g4r_fea290
+// [6] 0xfea290 -> migrated lib/vox vox_impl_vox_DecoderNativeCursor_HasData_fea290
 int DecoderNativeCursor::HasData() {
-    return static_cast<int>(g4r_fea290(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
+    return static_cast<int>(vox_impl_vox_DecoderNativeCursor_HasData_fea290(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
 }
 
-// [8] 0xfea310 -> direct G4R_ACTIVE g4r_fea310
+// [8] 0xfea310 -> migrated lib/vox vox_impl_vox_DecoderNativeCursor_Reset_fea310
 void DecoderNativeCursor::Reset() {
-    g4r_fea310(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_DecoderNativeCursor_Reset_fea310(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
 // [9] 0xfec3d0 -> one-way legacy RDI DecoderNativeCursor::GetRewindLimit
@@ -1367,14 +1367,14 @@ int DecoderNativeCursor::GetRewindLimit() {
     return DecoderNativeCursor::GetRewindLimit(reinterpret_cast<vox::VoxNativeSubDecoder::Self **>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [10] 0xfec1b0 -> direct G4R_ACTIVE g4r_fec1b0
+// [10] 0xfec1b0 -> migrated lib/vox vox_impl_vox_DecoderNativeCursor_Rewind_fec1b0
 void DecoderNativeCursor::Rewind(int samples) {
-    g4r_fec1b0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(samples));
+    vox_impl_vox_DecoderNativeCursor_Rewind_fec1b0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(samples));
 }
 
-// [11] 0xfec120 -> direct G4R_ACTIVE g4r_fec120
+// [11] 0xfec120 -> migrated lib/vox vox_impl_vox_DecoderNativeCursor_Seek_fec120
 int DecoderNativeCursor::Seek(unsigned int pos) {
-    return static_cast<int>(g4r_fec120(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<uint32_t>(pos)));
+    return static_cast<int>(vox_impl_vox_DecoderNativeCursor_Seek_fec120(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<uint32_t>(pos)));
 }
 
 // [12] 0xfec0f0 -> RDI / native
@@ -1400,19 +1400,19 @@ int VoxNativeSubDecoderPCM::Seek(unsigned int pos) {
     return VoxNativeSubDecoderPCM::Seek();
 }
 
-// [4] 0xffe4a0 -> direct G4R_ACTIVE g4r_ffe4a0
+// [4] 0xffe4a0 -> migrated lib/vox vox_impl_vox_VoxNativeSubDecoderPCM_Reset_ffe4a0
 void VoxNativeSubDecoderPCM::Reset() {
-    g4r_ffe4a0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_VoxNativeSubDecoderPCM_Reset_ffe4a0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [5] 0xffda20 -> direct G4R_ACTIVE g4r_ffda20
+// [5] 0xffda20 -> migrated lib/vox vox_impl_vox_VoxNativeSubDecoderPCM_DecodeCurrentSegmentWithOffset_ffda20
 int VoxNativeSubDecoderPCM::DecodeCurrentSegmentWithOffset(void *buf, int size) {
-    return static_cast<int>(g4r_ffda20(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(buf), static_cast<int32_t>(size)));
+    return static_cast<int>(vox_impl_vox_VoxNativeSubDecoderPCM_DecodeCurrentSegmentWithOffset_ffda20(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(buf), static_cast<int32_t>(size)));
 }
 
-// [6] 0xffdcf0 -> direct G4R_ACTIVE g4r_ffdcf0
+// [6] 0xffdcf0 -> migrated lib/vox vox_impl_vox_VoxNativeSubDecoderPCM_DecodeSegment_ffdcf0
 int VoxNativeSubDecoderPCM::DecodeSegment(void *buf, int size, uint32_t *segState) {
-    return static_cast<int>(g4r_ffdcf0(reinterpret_cast<uint32_t *>(this), buf, static_cast<int32_t>(size), segState));
+    return static_cast<int>(vox_impl_vox_VoxNativeSubDecoderPCM_DecodeSegment_ffdcf0(reinterpret_cast<uint32_t *>(this), buf, static_cast<int32_t>(size), segState));
 }
 
 // [8] 0xffe6d0 -> RDI / native
@@ -1421,9 +1421,9 @@ void VoxNativeSubDecoderPCM::ReleaseDecodingBuffer(int bufIdx) {
     VoxNativeSubDecoderPCM::ReleaseDecodingBuffer();
 }
 
-// [9] 0xffd930 -> direct G4R_ACTIVE g4r_ffd930
+// [9] 0xffd930 -> migrated lib/vox vox_impl_vox_VoxNativeSubDecoderPCM_Seek_ffd930
 int VoxNativeSubDecoderPCM::Seek(int samplePos, uint32_t *segState) {
-    return static_cast<int>(g4r_ffd930(this, static_cast<int32_t>(samplePos), segState));
+    return static_cast<int>(vox_impl_vox_VoxNativeSubDecoderPCM_Seek_ffd930(this, static_cast<int32_t>(samplePos), segState));
 }
 
 // [10] 0xffd860 -> one-way legacy RDI VoxNativeSubDecoderPCM::SetCurrentSegmentInitialPosition
@@ -1437,22 +1437,22 @@ void VoxNativeSubDecoderPCM::SetDecodingBufferToSegmentPosition(uint32_t *segSta
     VoxNativeSubDecoderPCM::SetDecodingBufferToSegmentPosition();
 }
 
-// [12] 0xffdf70 -> direct G4R_ACTIVE g4r_ffdf70
+// [12] 0xffdf70 -> migrated lib/vox vox_impl_vox_VoxNativeSubDecoderPCM_EmulateDecodeCurrentSegmentWithOffset_ffdf70
 int VoxNativeSubDecoderPCM::EmulateDecodeCurrentSegmentWithOffset(int size) {
-    return static_cast<int>(g4r_ffdf70(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(size)));
+    return static_cast<int>(vox_impl_vox_VoxNativeSubDecoderPCM_EmulateDecodeCurrentSegmentWithOffset_ffdf70(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(size)));
 }
 
-// [13] 0xffe220 -> direct G4R_ACTIVE g4r_ffe220
+// [13] 0xffe220 -> migrated lib/vox vox_impl_vox_VoxNativeSubDecoderPCM_EmulateDecodeSegment_ffe220
 int VoxNativeSubDecoderPCM::EmulateDecodeSegment(int size, uint32_t *segState) {
-    return static_cast<int>(g4r_ffe220(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(size), reinterpret_cast<uint32_t *>(segState)));
+    return static_cast<int>(vox_impl_vox_VoxNativeSubDecoderPCM_EmulateDecodeSegment_ffe220(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(size), reinterpret_cast<uint32_t *>(segState)));
 }
 
 // ============================================================================
 // [VOX-3] vox::VoxNativeSubDecoderIMAADPCM (0x208d248, 15 slots)
 // ============================================================================
-// [0] D1: 0xff8330 (one-way direct G4R_ACTIVE g4r_ff8330)
+// [0] D1: 0xff8330 (one-way migrated lib/vox vox_impl_vox_VoxNativeSubDecoderIMAADPCM_Destroy_ff8330)
 VoxNativeSubDecoderIMAADPCM::~VoxNativeSubDecoderIMAADPCM() {
-    g4r_ff8330(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_VoxNativeSubDecoderIMAADPCM_Destroy_ff8330(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
 // [3] 0xffa1a0 -> RDI / native
@@ -1461,19 +1461,19 @@ int VoxNativeSubDecoderIMAADPCM::Seek(unsigned int pos) {
     return VoxNativeSubDecoderIMAADPCM::Seek();
 }
 
-// [4] 0xff8270 -> direct G4R_ACTIVE g4r_ff8270
+// [4] 0xff8270 -> migrated lib/vox vox_impl_vox_VoxNativeSubDecoderIMAADPCM_Reset_ff8270
 void VoxNativeSubDecoderIMAADPCM::Reset() {
-    g4r_ff8270(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_VoxNativeSubDecoderIMAADPCM_Reset_ff8270(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [5] 0xff9640 -> direct G4R_ACTIVE g4r_ff9640
+// [5] 0xff9640 -> migrated lib/vox VoxNativeSubDecoderIMAADPCM_DecodeCurrentSegmentWithOffset
 int VoxNativeSubDecoderIMAADPCM::DecodeCurrentSegmentWithOffset(void *buf, int size) {
-    return static_cast<int>(g4r_ff9640(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(buf), static_cast<int32_t>(size)));
+    return static_cast<int>(VoxNativeSubDecoderIMAADPCM_DecodeCurrentSegmentWithOffset(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(buf), static_cast<int32_t>(size)));
 }
 
-// [6] 0xff9340 -> direct G4R_ACTIVE g4r_ff9340
+// [6] 0xff9340 -> migrated lib/vox VoxNativeSubDecoderIMAADPCM_DecodeSegment
 int VoxNativeSubDecoderIMAADPCM::DecodeSegment(void *buf, int size, uint32_t *segState) {
-    return static_cast<int>(g4r_ff9340(reinterpret_cast<uint32_t *>(this), buf, static_cast<int32_t>(size), segState));
+    return static_cast<int>(VoxNativeSubDecoderIMAADPCM_DecodeSegment(reinterpret_cast<uint32_t *>(this), buf, static_cast<int32_t>(size), segState));
 }
 
 // [7] 0xff8210 -> one-way legacy RDI VoxNativeSubDecoderIMAADPCM::GetDecodingBuffer
@@ -1496,32 +1496,32 @@ unsigned int VoxNativeSubDecoderIMAADPCM::SetCurrentSegmentInitialPosition(unsig
     return VoxNativeSubDecoderIMAADPCM::SetCurrentSegmentInitialPosition(reinterpret_cast<vox::VoxNativeSubDecoderIMAADPCM::Self *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<unsigned int>(pos));
 }
 
-// [11] 0xff90e0 -> direct G4R_ACTIVE g4r_ff90e0
+// [11] 0xff90e0 -> migrated lib/vox VoxNativeSubDecoderIMAADPCM_SetDecodingBufferToSegmentPosition
 void VoxNativeSubDecoderIMAADPCM::SetDecodingBufferToSegmentPosition(uint32_t *segState) {
-    g4r_ff90e0(this, segState);
+    VoxNativeSubDecoderIMAADPCM_SetDecodingBufferToSegmentPosition(this, segState);
 }
 
-// [12] 0xff9d90 -> direct G4R_ACTIVE g4r_ff9d90
+// [12] 0xff9d90 -> migrated lib/vox vox_impl_vox_VoxNativeSubDecoderIMAADPCM_EmulateDecodeCurrentSegmentWithOffset_ff9d90
 int VoxNativeSubDecoderIMAADPCM::EmulateDecodeCurrentSegmentWithOffset(int size) {
-    return static_cast<int>(g4r_ff9d90(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(size)));
+    return static_cast<int>(vox_impl_vox_VoxNativeSubDecoderIMAADPCM_EmulateDecodeCurrentSegmentWithOffset_ff9d90(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(size)));
 }
 
-// [13] 0xff9b30 -> direct G4R_ACTIVE g4r_ff9b30
+// [13] 0xff9b30 -> migrated lib/vox vox_impl_vox_VoxNativeSubDecoderIMAADPCM_EmulateDecodeSegment_ff9b30
 int VoxNativeSubDecoderIMAADPCM::EmulateDecodeSegment(int size, uint32_t *segState) {
-    return static_cast<int>(g4r_ff9b30(reinterpret_cast<uint32_t *>(this), static_cast<int32_t>(size), segState));
+    return static_cast<int>(vox_impl_vox_VoxNativeSubDecoderIMAADPCM_EmulateDecodeSegment_ff9b30(reinterpret_cast<uint32_t *>(this), static_cast<int32_t>(size), segState));
 }
 
-// [14] 0xff9a70 -> direct G4R_ACTIVE g4r_ff9a70
+// [14] 0xff9a70 -> migrated lib/vox vox_impl_vox_VoxNativeSubDecoderIMAADPCM_EmulateSetDecodingBufferToSegmentPosition_ff9a70
 void VoxNativeSubDecoderIMAADPCM::EmulateSetDecodingBufferToSegmentPosition(uint32_t *segState) {
-    g4r_ff9a70(this, segState);
+    vox_impl_vox_VoxNativeSubDecoderIMAADPCM_EmulateSetDecodingBufferToSegmentPosition_ff9a70(this, segState);
 }
 
 // ============================================================================
 // [VOX-3] vox::VoxNativeSubDecoderMSADPCM (0x208d348, 15 slots)
 // ============================================================================
-// [0] D1: 0xffbf40 (one-way direct G4R_ACTIVE g4r_ffbf40)
+// [0] D1: 0xffbf40 (one-way migrated lib/vox vox_impl_vox_VoxNativeSubDecoderMSADPCM_Destroy_ffbf40)
 VoxNativeSubDecoderMSADPCM::~VoxNativeSubDecoderMSADPCM() {
-    g4r_ffbf40(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_VoxNativeSubDecoderMSADPCM_Destroy_ffbf40(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
 // [3] 0xffd830 -> RDI / native
@@ -1530,19 +1530,19 @@ int VoxNativeSubDecoderMSADPCM::Seek(unsigned int pos) {
     return VoxNativeSubDecoderMSADPCM::Seek();
 }
 
-// [4] 0xffbe80 -> direct G4R_ACTIVE g4r_ffbe80
+// [4] 0xffbe80 -> migrated lib/vox vox_impl_vox_VoxNativeSubDecoderMSADPCM_Reset_ffbe80
 void VoxNativeSubDecoderMSADPCM::Reset() {
-    g4r_ffbe80(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_VoxNativeSubDecoderMSADPCM_Reset_ffbe80(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [5] 0xffccd0 -> direct G4R_ACTIVE g4r_ffccd0
+// [5] 0xffccd0 -> migrated lib/vox vox_impl_vox_VoxNativeSubDecoderMSADPCM_DecodeCurrentSegmentWithOffset_ffccd0
 int VoxNativeSubDecoderMSADPCM::DecodeCurrentSegmentWithOffset(void *buf, int size) {
-    return static_cast<int>(g4r_ffccd0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(buf), static_cast<int32_t>(size)));
+    return static_cast<int>(vox_impl_vox_VoxNativeSubDecoderMSADPCM_DecodeCurrentSegmentWithOffset_ffccd0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(buf), static_cast<int32_t>(size)));
 }
 
-// [6] 0xffc9d0 -> direct G4R_ACTIVE g4r_ffc9d0
+// [6] 0xffc9d0 -> migrated lib/vox vox_impl_vox_VoxNativeSubDecoderMSADPCM_DecodeSegment_ffc9d0
 int VoxNativeSubDecoderMSADPCM::DecodeSegment(void *buf, int size, uint32_t *segState) {
-    return static_cast<int>(g4r_ffc9d0(reinterpret_cast<uint32_t *>(this), buf, static_cast<int32_t>(size), segState));
+    return static_cast<int>(vox_impl_vox_VoxNativeSubDecoderMSADPCM_DecodeSegment_ffc9d0(reinterpret_cast<uint32_t *>(this), buf, static_cast<int32_t>(size), segState));
 }
 
 // [7] 0xffbe20 -> one-way legacy RDI VoxNativeSubDecoderMSADPCM::GetDecodingBuffer
@@ -1555,9 +1555,9 @@ void VoxNativeSubDecoderMSADPCM::ReleaseDecodingBuffer(int bufIdx) {
     VoxNativeSubDecoderMSADPCM::ReleaseDecodingBuffer(reinterpret_cast<vox::VoxNativeSubDecoderMSADPCM::Self *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int>(bufIdx));
 }
 
-// [9] 0xffc850 -> direct G4R_ACTIVE g4r_ffc850
+// [9] 0xffc850 -> migrated lib/vox vox_impl_vox_VoxNativeSubDecoderMSADPCM_Seek_ffc850
 int VoxNativeSubDecoderMSADPCM::Seek(int samplePos, uint32_t *segState) {
-    return static_cast<int>(g4r_ffc850(this, static_cast<int32_t>(samplePos), segState));
+    return static_cast<int>(vox_impl_vox_VoxNativeSubDecoderMSADPCM_Seek_ffc850(this, static_cast<int32_t>(samplePos), segState));
 }
 
 // [10] 0xffbd80 -> one-way legacy RDI VoxNativeSubDecoderMSADPCM::SetCurrentSegmentInitialPosition
@@ -1565,32 +1565,32 @@ unsigned int VoxNativeSubDecoderMSADPCM::SetCurrentSegmentInitialPosition(unsign
     return VoxNativeSubDecoderMSADPCM::SetCurrentSegmentInitialPosition(reinterpret_cast<vox::VoxNativeSubDecoderMSADPCM::Self *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<unsigned int>(pos));
 }
 
-// [11] 0xffc750 -> direct G4R_ACTIVE g4r_ffc750
+// [11] 0xffc750 -> migrated lib/vox VoxNativeSubDecoderMSADPCM_SetDecodingBufferToSegmentPosition
 void VoxNativeSubDecoderMSADPCM::SetDecodingBufferToSegmentPosition(uint32_t *segState) {
-    g4r_ffc750(this, segState);
+    VoxNativeSubDecoderMSADPCM_SetDecodingBufferToSegmentPosition(this, segState);
 }
 
-// [12] 0xffd420 -> direct G4R_ACTIVE g4r_ffd420
+// [12] 0xffd420 -> migrated lib/vox vox_impl_vox_VoxNativeSubDecoderMSADPCM_EmulateDecodeCurrentSegmentWithOffset_ffd420
 int VoxNativeSubDecoderMSADPCM::EmulateDecodeCurrentSegmentWithOffset(int size) {
-    return static_cast<int>(g4r_ffd420(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(size)));
+    return static_cast<int>(vox_impl_vox_VoxNativeSubDecoderMSADPCM_EmulateDecodeCurrentSegmentWithOffset_ffd420(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(size)));
 }
 
-// [13] 0xffd1c0 -> direct G4R_ACTIVE g4r_ffd1c0
+// [13] 0xffd1c0 -> migrated lib/vox vox_impl_vox_VoxNativeSubDecoderMSADPCM_EmulateDecodeSegment_ffd1c0
 int VoxNativeSubDecoderMSADPCM::EmulateDecodeSegment(int size, uint32_t *segState) {
-    return static_cast<int>(g4r_ffd1c0(reinterpret_cast<uint32_t *>(this), static_cast<int32_t>(size), segState));
+    return static_cast<int>(vox_impl_vox_VoxNativeSubDecoderMSADPCM_EmulateDecodeSegment_ffd1c0(reinterpret_cast<uint32_t *>(this), static_cast<int32_t>(size), segState));
 }
 
-// [14] 0xffd0f0 -> direct G4R_ACTIVE g4r_ffd0f0
+// [14] 0xffd0f0 -> migrated lib/vox vox_impl_vox_VoxNativeSubDecoderMSADPCM_EmulateSetDecodingBufferToSegmentPosition_ffd0f0
 void VoxNativeSubDecoderMSADPCM::EmulateSetDecodingBufferToSegmentPosition(uint32_t *segState) {
-    g4r_ffd0f0(this, segState);
+    vox_impl_vox_VoxNativeSubDecoderMSADPCM_EmulateSetDecodingBufferToSegmentPosition_ffd0f0(this, segState);
 }
 
 // ============================================================================
 // [VOX-3] vox::VoxNativeSubDecoderMPC (0x208d2c8, 14 slots)
 // ============================================================================
-// [0] D1: 0xffb6e0 (one-way direct G4R_ACTIVE g4r_ffb6e0)
+// [0] D1: 0xffb6e0 (one-way migrated lib/vox vox_impl_vox_VoxNativeSubDecoderMPC_Destroy_ffb6e0)
 VoxNativeSubDecoderMPC::~VoxNativeSubDecoderMPC() {
-    g4r_ffb6e0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_VoxNativeSubDecoderMPC_Destroy_ffb6e0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
 // [3] 0xffbb60 -> RDI / native
@@ -1599,19 +1599,19 @@ int VoxNativeSubDecoderMPC::Seek(unsigned int pos) {
     return VoxNativeSubDecoderMPC::Seek();
 }
 
-// [4] 0xffa250 -> direct G4R_ACTIVE g4r_ffa250
+// [4] 0xffa250 -> migrated lib/vox vox_impl_vox_VoxNativeSubDecoderMPC_Reset_ffa250
 void VoxNativeSubDecoderMPC::Reset() {
-    g4r_ffa250(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_VoxNativeSubDecoderMPC_Reset_ffa250(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [5] 0xffb460 -> direct G4R_ACTIVE g4r_ffb460
+// [5] 0xffb460 -> migrated lib/vox vox_impl_vox_VoxNativeSubDecoderMPC_DecodeCurrentSegmentWithOffset_ffb460
 int VoxNativeSubDecoderMPC::DecodeCurrentSegmentWithOffset(void *buf, int size) {
-    return static_cast<int>(g4r_ffb460(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(buf), static_cast<int32_t>(size)));
+    return static_cast<int>(vox_impl_vox_VoxNativeSubDecoderMPC_DecodeCurrentSegmentWithOffset_ffb460(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<char *>(buf), static_cast<int32_t>(size)));
 }
 
-// [6] 0xffb210 -> direct G4R_ACTIVE g4r_ffb210
+// [6] 0xffb210 -> migrated lib/vox vox_impl_vox_VoxNativeSubDecoderMPC_DecodeSegment_ffb210
 int VoxNativeSubDecoderMPC::DecodeSegment(void *buf, int size, uint32_t *segState) {
-    return static_cast<int>(g4r_ffb210(reinterpret_cast<uint32_t *>(this), buf, static_cast<int32_t>(size), segState));
+    return static_cast<int>(vox_impl_vox_VoxNativeSubDecoderMPC_DecodeSegment_ffb210(reinterpret_cast<uint32_t *>(this), buf, static_cast<int32_t>(size), segState));
 }
 
 // [8] 0xffbb80 -> RDI / native
@@ -1620,9 +1620,9 @@ void VoxNativeSubDecoderMPC::ReleaseDecodingBuffer(int bufIdx) {
     VoxNativeSubDecoderMPC::ReleaseDecodingBuffer();
 }
 
-// [9] 0xffb140 -> direct G4R_ACTIVE g4r_ffb140
+// [9] 0xffb140 -> migrated lib/vox vox_impl_vox_VoxNativeSubDecoderMPC_Seek_ffb140
 int VoxNativeSubDecoderMPC::Seek(int samplePos, uint32_t *segState) {
-    return static_cast<int>(g4r_ffb140(this, static_cast<int32_t>(samplePos), segState));
+    return static_cast<int>(vox_impl_vox_VoxNativeSubDecoderMPC_Seek_ffb140(this, static_cast<int32_t>(samplePos), segState));
 }
 
 // [10] 0xffa1b0 -> one-way legacy RDI VoxNativeSubDecoderMPC::SetCurrentSegmentInitialPosition
@@ -1636,14 +1636,14 @@ void VoxNativeSubDecoderMPC::SetDecodingBufferToSegmentPosition(uint32_t *segSta
     VoxNativeSubDecoderMPC::SetDecodingBufferToSegmentPosition();
 }
 
-// [12] 0xffa2b0 -> direct G4R_ACTIVE g4r_ffa2b0
+// [12] 0xffa2b0 -> migrated lib/vox vox_impl_vox_VoxNativeSubDecoderMPC_EmulateDecodeCurrentSegmentWithOffset_ffa2b0
 int VoxNativeSubDecoderMPC::EmulateDecodeCurrentSegmentWithOffset(int size) {
-    return static_cast<int>(g4r_ffa2b0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(size)));
+    return static_cast<int>(vox_impl_vox_VoxNativeSubDecoderMPC_EmulateDecodeCurrentSegmentWithOffset_ffa2b0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(size)));
 }
 
-// [13] 0xffa4a0 -> direct G4R_ACTIVE g4r_ffa4a0
+// [13] 0xffa4a0 -> migrated lib/vox vox_impl_vox_VoxNativeSubDecoderMPC_EmulateDecodeSegment_ffa4a0
 int VoxNativeSubDecoderMPC::EmulateDecodeSegment(int size, uint32_t *segState) {
-    return static_cast<int>(g4r_ffa4a0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(size), reinterpret_cast<uint32_t *>(segState)));
+    return static_cast<int>(vox_impl_vox_VoxNativeSubDecoderMPC_EmulateDecodeSegment_ffa4a0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(size), reinterpret_cast<uint32_t *>(segState)));
 }
 
 // ============================================================================
@@ -1764,9 +1764,9 @@ MiniAuxBus::~MiniAuxBus() = default;
 // ============================================================================
 // [VOX-4] vox::MiniBusManager (0x208cc48, 2 slots)
 // ============================================================================
-// [0] D1: 0xfdb520 (one-way direct G4R_ACTIVE g4r_fdb520)
+// [0] D1: 0xfdb520 (one-way migrated lib/vox vox_impl_vox_MiniBusManager_Destroy_fdb520)
 MiniBusManager::~MiniBusManager() {
-    g4r_fdb520(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_MiniBusManager_Destroy_fdb520(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
 // ============================================================================
@@ -1851,9 +1851,9 @@ EmitterObj::~EmitterObj() {
 // ============================================================================
 // [VOX-4] vox::DriverCallbackSourceInterface (0x208d448, 26 slots)
 // ============================================================================
-// [0] D1: 0xffef30 (one-way direct G4R_ACTIVE g4r_ffef30)
+// [0] D1: 0xffef30 (one-way migrated lib/vox vox_impl_vox_DriverCallbackSourceInterface_Destroy_ffef30)
 DriverCallbackSourceInterface::~DriverCallbackSourceInterface() {
-    g4r_ffef30(reinterpret_cast<void * *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_DriverCallbackSourceInterface_Destroy_ffef30(reinterpret_cast<void * *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
 // [2] 0xffecb0 -> one-way legacy RDI DriverCallbackSourceInterface::Init
@@ -1861,84 +1861,84 @@ void DriverCallbackSourceInterface::Init(void *driver, const DriverSourceParam &
     DriverCallbackSourceInterface::Init(reinterpret_cast<vox::DriverCallbackSourceInterface::Self *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(driver), reinterpret_cast<const vox::DriverSourceParam::Self *>(&param));
 }
 
-// [3] 0xfff210 -> direct G4R_ACTIVE g4r_fff210
+// [3] 0xfff210 -> migrated lib/vox vox_impl_vox_DriverCallbackSourceInterface_Play_fff210
 void DriverCallbackSourceInterface::Play() {
-    g4r_fff210(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_DriverCallbackSourceInterface_Play_fff210(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [4] 0x1002e60 -> direct G4R_ACTIVE g4r_1002e60
+// [4] 0x1002e60 -> migrated lib/vox vox_impl_vox_DriverCallbackSourceInterface_Stop_1002e60
 void DriverCallbackSourceInterface::Stop() {
-    g4r_1002e60(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_DriverCallbackSourceInterface_Stop_1002e60(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [5] 0xfff2a0 -> direct G4R_ACTIVE g4r_fff2a0
+// [5] 0xfff2a0 -> migrated lib/vox vox_impl_vox_DriverCallbackSourceInterface_Pause_fff2a0
 void DriverCallbackSourceInterface::Pause() {
-    g4r_fff2a0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_DriverCallbackSourceInterface_Pause_fff2a0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [6] 0x1002f10 -> direct G4R_ACTIVE g4r_1002f10
+// [6] 0x1002f10 -> migrated lib/vox vox_impl_vox_DriverCallbackSourceInterface_Reset_1002f10
 void DriverCallbackSourceInterface::Reset() {
-    g4r_1002f10(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_DriverCallbackSourceInterface_Reset_1002f10(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [7] 0xfff160 -> direct G4R_ACTIVE g4r_fff160
+// [7] 0xfff160 -> migrated lib/vox vox_impl_vox_DriverCallbackSourceInterface_GetState_fff160
 int DriverCallbackSourceInterface::GetState() {
-    return static_cast<int>(g4r_fff160(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
+    return static_cast<int>(vox_impl_vox_DriverCallbackSourceInterface_GetState_fff160(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
 }
 
-// [8] 0xfff650 -> direct G4R_ACTIVE g4r_fff650
+// [8] 0xfff650 -> migrated lib/vox vox_impl_vox_DriverCallbackSourceInterface_GetByteOffset_fff650
 int DriverCallbackSourceInterface::GetByteOffset() {
-    return static_cast<int>(g4r_fff650(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
+    return static_cast<int>(vox_impl_vox_DriverCallbackSourceInterface_GetByteOffset_fff650(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
 }
 
-// [9] 0xfff6d0 -> direct G4R_ACTIVE g4r_fff6d0
+// [9] 0xfff6d0 -> migrated lib/vox vox_impl_vox_DriverCallbackSourceInterface_SetByteOffset_fff6d0
 void DriverCallbackSourceInterface::SetByteOffset(int offset) {
-    g4r_fff6d0(reinterpret_cast<uint32_t *>(this), static_cast<int32_t>(offset));
+    vox_impl_vox_DriverCallbackSourceInterface_SetByteOffset_fff6d0(reinterpret_cast<uint32_t *>(this), static_cast<int32_t>(offset));
 }
 
-// [10] 0xfff0b0 -> direct G4R_ACTIVE g4r_fff0b0
+// [10] 0xfff0b0 -> migrated lib/vox vox_impl_vox_DriverCallbackSourceInterface_NeedData_fff0b0
 int DriverCallbackSourceInterface::NeedData() {
-    return static_cast<int>(g4r_fff0b0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
+    return static_cast<int>(vox_impl_vox_DriverCallbackSourceInterface_NeedData_fff0b0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
 }
 
-// [11] 0xfffab0 -> direct G4R_ACTIVE g4r_fffab0
+// [11] 0xfffab0 -> migrated lib/vox vox_impl_vox_DriverCallbackSourceInterface_UploadData_fffab0
 void DriverCallbackSourceInterface::UploadData(void *data, int size) {
-    g4r_fffab0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<void *>(data), static_cast<int32_t>(size));
+    vox_impl_vox_DriverCallbackSourceInterface_UploadData_fffab0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<void *>(data), static_cast<int32_t>(size));
 }
 
-// [12] 0xfff340 -> direct G4R_ACTIVE g4r_fff340
+// [12] 0xfff340 -> migrated lib/vox vox_impl_vox_DriverCallbackSourceInterface_SetGain_fff340
 void DriverCallbackSourceInterface::SetGain(float gain) {
-    g4r_fff340(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<float>(gain));
+    vox_impl_vox_DriverCallbackSourceInterface_SetGain_fff340(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<float>(gain));
 }
 
-// [13] 0xfff410 -> direct G4R_ACTIVE g4r_fff410
+// [13] 0xfff410 -> migrated lib/vox vox_impl_vox_DriverCallbackSourceInterface_SetPitch_fff410
 void DriverCallbackSourceInterface::SetPitch(float pitch) {
-    g4r_fff410(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<float>(pitch));
+    vox_impl_vox_DriverCallbackSourceInterface_SetPitch_fff410(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<float>(pitch));
 }
 
-// [14] 0xfff510 -> direct G4R_ACTIVE g4r_fff510
+// [14] 0xfff510 -> migrated lib/vox DriverCallbackSourceInterface_GetGain
 double DriverCallbackSourceInterface::GetGain() {
-    return g4r_fff510(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    return DriverCallbackSourceInterface_GetGain(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [15] 0xfff5b0 -> direct G4R_ACTIVE g4r_fff5b0
+// [15] 0xfff5b0 -> migrated lib/vox DriverCallbackSourceInterface_GetPitch
 double DriverCallbackSourceInterface::GetPitch() {
-    return g4r_fff5b0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    return DriverCallbackSourceInterface_GetPitch(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [16] 0xfff930 -> direct G4R_ACTIVE g4r_fff930
+// [16] 0xfff930 -> migrated lib/vox vox_impl_vox_DriverCallbackSourceInterface_Set3DParameter_fff930
 void DriverCallbackSourceInterface::Set3DParameter(int param, void *value) {
-    g4r_fff930(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(param), reinterpret_cast<uint32_t *>(value));
+    vox_impl_vox_DriverCallbackSourceInterface_Set3DParameter_fff930(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(param), reinterpret_cast<uint32_t *>(value));
 }
 
-// [17] 0xfff760 -> direct G4R_ACTIVE g4r_fff760
+// [17] 0xfff760 -> migrated lib/vox vox_impl_vox_DriverCallbackSourceInterface_SetDSPParameter_fff760
 void DriverCallbackSourceInterface::SetDSPParameter(int param, void *value) {
-    g4r_fff760(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(param), reinterpret_cast<char *>(value));
+    vox_impl_vox_DriverCallbackSourceInterface_SetDSPParameter_fff760(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(param), reinterpret_cast<char *>(value));
 }
 
-// [18] 0xfff830 -> direct G4R_ACTIVE g4r_fff830
+// [18] 0xfff830 -> migrated lib/vox vox_impl_vox_DriverCallbackSourceInterface_Update_fff830
 void DriverCallbackSourceInterface::Update(float dt) {
-    g4r_fff830(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<float>(dt));
+    vox_impl_vox_DriverCallbackSourceInterface_Update_fff830(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<float>(dt));
 }
 
 // [20] 0xffe730 -> one-way legacy RDI DriverCallbackSourceInterface::FreeDisposableData
@@ -1956,14 +1956,14 @@ int DriverCallbackSourceInterface::GetBufferCount() {
     return DriverCallbackSourceInterface::GetBufferCount(reinterpret_cast<vox::DriverCallbackSourceInterface::Self *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [24] 0xffeeb0 -> direct G4R_ACTIVE g4r_ffeeb0
+// [24] 0xffeeb0 -> migrated lib/vox vox_impl_vox_DriverCallbackSourceInterface_Cleanup_ffeeb0
 void DriverCallbackSourceInterface::Cleanup() {
-    g4r_ffeeb0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_DriverCallbackSourceInterface_Cleanup_ffeeb0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
-// [25] 0x1008140 -> direct G4R_ACTIVE g4r_1008140
+// [25] 0x1008140 -> migrated lib/vox vox_impl_vox_DriverCallbackSourceInterface_FillBuffer_1008140
 void DriverCallbackSourceInterface::FillBuffer(int *buf, int nbSamples) {
-    g4r_1008140(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<int32_t *>(buf), static_cast<int32_t>(nbSamples));
+    vox_impl_vox_DriverCallbackSourceInterface_FillBuffer_1008140(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<int32_t *>(buf), static_cast<int32_t>(nbSamples));
 }
 
 // ============================================================================
@@ -2017,9 +2017,9 @@ int DriverInterface::Serialize(void *serializer, uint64_t flags) {
 // ============================================================================
 // [VOX-4] vox::DriverCallbackInterface (0x208d4c8, 21 slots)
 // ============================================================================
-// [0] D1: 0x1003340 (one-way direct G4R_ACTIVE g4r_1003340)
+// [0] D1: 0x1003340 (one-way migrated lib/vox vox_impl_vox_DriverCallbackInterface_Destroy_1003340)
 DriverCallbackInterface::~DriverCallbackInterface() {
-    g4r_1003340(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
+    vox_impl_vox_DriverCallbackInterface_Destroy_1003340(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))));
 }
 
 // [2] 0x1003310 -> RDI / native
@@ -2034,24 +2034,24 @@ void DriverCallbackInterface::Update(float dt) {
     DriverCallbackInterface::Update();
 }
 
-// [10] 0x1003660 -> direct G4R_ACTIVE g4r_1003660
+// [10] 0x1003660 -> migrated lib/vox vox_impl_vox_DriverCallbackInterface_Set3DParameter_ea1003660_1003660
 void DriverCallbackInterface::Set3DParameter(int param, void *value) {
-    g4r_1003660(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(param), reinterpret_cast<uint32_t *>(value));
+    vox_impl_vox_DriverCallbackInterface_Set3DParameter_ea1003660_1003660(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(param), reinterpret_cast<uint32_t *>(value));
 }
 
-// [11] 0xfff8b0 -> direct G4R_ACTIVE g4r_fff8b0
+// [11] 0xfff8b0 -> migrated lib/vox vox_impl_vox_DriverCallbackInterface_SetDSPParameter_fff8b0
 void DriverCallbackInterface::SetDSPParameter(int param, void *value) {
-    g4r_fff8b0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(param), reinterpret_cast<void *>(value));
+    vox_impl_vox_DriverCallbackInterface_SetDSPParameter_fff8b0(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), static_cast<int32_t>(param), reinterpret_cast<void *>(value));
 }
 
-// [15] 0x1006470 -> direct G4R_ACTIVE g4r_1006470
+// [15] 0x1006470 -> migrated lib/vox vox_impl_vox_DriverCallbackInterface_CreateDriverSource_1006470
 void * DriverCallbackInterface::CreateDriverSource() {
-    return reinterpret_cast<void *>(g4r_1006470(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
+    return reinterpret_cast<void *>(vox_impl_vox_DriverCallbackInterface_CreateDriverSource_1006470(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this)))));
 }
 
-// [16] 0xfff020 -> direct G4R_ACTIVE g4r_fff020
+// [16] 0xfff020 -> migrated lib/vox vox_impl_vox_DriverCallbackInterface_DestroyDriverSource_fff020
 void DriverCallbackInterface::DestroyDriverSource(DriverSourceInterface *src) {
-    g4r_fff020(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(src));
+    vox_impl_vox_DriverCallbackInterface_DestroyDriverSource_fff020(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<uint32_t *>(src));
 }
 
 // [19] 0x1004770 -> RDI / native
@@ -2059,9 +2059,9 @@ int DriverCallbackInterface::Serialize(void *serializer, uint64_t flags) {
     return DriverCallbackInterface::Serialize(this, reinterpret_cast<uint32_t *>(serializer), static_cast<char>(flags & 0xFFu));
 }
 
-// [20] 0x1003c70 -> direct G4R_ACTIVE g4r_1003c70
+// [20] 0x1003c70 -> migrated lib/vox vox_impl_vox_DriverCallbackInterface_FillBuffer_ea1003c70_1003c70
 void DriverCallbackInterface::FillBuffer(int16_t *buf, int nbSamples) {
-    g4r_1003c70(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<int16_t *>(buf), static_cast<int32_t>(nbSamples));
+    vox_impl_vox_DriverCallbackInterface_FillBuffer_ea1003c70_1003c70(reinterpret_cast<uint32_t *>(const_cast<void *>(static_cast<const void *>(this))), reinterpret_cast<int16_t *>(buf), static_cast<int32_t>(nbSamples));
 }
 
 // ============================================================================

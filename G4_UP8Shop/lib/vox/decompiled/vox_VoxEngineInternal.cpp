@@ -1,68 +1,1603 @@
+// Core Vox audio engine implementation: data source and emitter lifecycle,
+// 3D listener/emitter parameter routing, group/priority control, and debug streaming.
+
 #include "Core/Utils/DecompTypes.h"
 #include "VoxLegacyDecls.h"
 #include "vox_VoxEngineInternal.h"
-extern "C" void g4r_1021810(void);
-extern "C" void g4r_10218e0(void);
-extern "C" void g4r_1023670(void);
-extern "C" void g4r_1029d80(void);
-extern "C" void g4r_102ab10(void);
-extern "C" void g4r_102ac30(void);
-extern "C" void g4r_102acf0(void);
 
-extern "C" void g4r_1030a10(void);
-extern "C" void g4r_102e920(void);
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
 
+// Owned by vox_EmitterObj.cpp (binary VA: 0x1030a10).
+extern "C" void VoxEmitterObj_ConstructWithCursor(
+    vox::EmitterObj::Self *self, int64_t id, const void *settings,
+    void *source, void *cursor, void *data);
 
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_1027280(void);
+namespace {
 
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_1027280(void);
+constexpr char kVoxInternalFile[] = "F:/G4/G4_UP8Shop/lib/vox/src/vox_internal.cpp";
+constexpr char kVoxMemoryFile[] = "../../../../../lib/vox/include/vox_memory.h";
+constexpr char kVoxMinibusFile[] = "../../../../../lib/vox/include/vox_minibus_system.h";
 
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_1026b50(void);
-extern "C" void g4r_1026f10(void);
+constexpr int32_t kMaxRegisteredFactories = 31;
+constexpr uint32_t kCookieSlotMask = 0xFu;
+constexpr int32_t kInvalidPriority = -1073741824;
+constexpr int32_t kDecoderTypeInteractiveMusic = 4;
+constexpr int32_t kDataStatusReady = 0;
+constexpr int32_t kDataStatusAsyncLoading = 2;
+constexpr uint32_t kLoadFlagRamBuffer = 0x1u;
+constexpr uint32_t kLoadFlagRawPcm = 0x2u;
+constexpr uint32_t kLoadFlagAsync = 0x10000u;
+constexpr int32_t kDistanceModelInverse = 1;
+constexpr int32_t kDistanceModelLinear = 2;
+constexpr int32_t kDistanceModelExponential = 3;
+constexpr uint32_t kDefaultReservedPtrCapacity = 128;
+constexpr size_t kHandleByteSize = 32;
+constexpr float kMaxUpdateDeltaSec = 0.1f;
+constexpr float kDefaultFadeTickSec = 0.0165f;
+constexpr float kDefaultMusicFadeSec = 0.05f;
+constexpr size_t kMaxPtrVectorElements = 0x3FFFFFFFu;
+
+using StreamFactoryFn = vox::StreamInterface *(*)(void *);
+using DecoderFactoryFn = vox::DecoderInterface *(*)(void *);
+
+// ----------------------------------------------------------------------------
+// Split 64-bit helpers (ARM32 alignof(int64_t/double) == 8 vs x86 4)
+// ----------------------------------------------------------------------------
+
+inline double ReadSplitDouble(uint32_t lo, uint32_t hi)
+{
+  const uint32_t words[2] = {lo, hi};
+  double value = 0.0;
+  std::memcpy(&value, words, sizeof(value));
+  return value;
+}
+
+inline void WriteSplitDouble(uint32_t &lo, uint32_t &hi, double value)
+{
+  uint32_t words[2];
+  std::memcpy(words, &value, sizeof(words));
+  lo = words[0];
+  hi = words[1];
+}
+
+inline int64_t ReadSplitInt64(uint32_t lo, uint32_t hi)
+{
+  const uint32_t words[2] = {lo, hi};
+  int64_t value = 0;
+  std::memcpy(&value, words, sizeof(value));
+  return value;
+}
+
+inline void WriteSplitInt64(uint32_t &lo, uint32_t &hi, int64_t value)
+{
+  uint32_t words[2];
+  std::memcpy(words, &value, sizeof(words));
+  lo = words[0];
+  hi = words[1];
+}
+
+inline int64_t DoubleBitsToInt64(double value)
+{
+  int64_t bits = 0;
+  std::memcpy(&bits, &value, sizeof(bits));
+  return bits;
+}
+
+// ----------------------------------------------------------------------------
+// Boundary allocation, tracing, and libstdc++ container helpers
+// ----------------------------------------------------------------------------
+
+inline void *VoxAlloc(size_t bytes, const char *file, const char *func, int line)
+{
+  return reinterpret_cast<void *>(static_cast<uintptr_t>(VoxAllocInternal(
+      bytes,
+      0,
+      static_cast<int>(reinterpret_cast<uintptr_t>(file)),
+      static_cast<int>(reinterpret_cast<uintptr_t>(func)),
+      line)));
+}
+
+inline void VoxFree(void *ptr)
+{
+  VoxFreeInternal(ptr);
+}
+
+inline void ListHook(void *node, void *position)
+{
+  sub_1901920(node, position);
+}
+
+inline void ListUnhook(void *node)
+{
+  sub_1901940(node);
+}
+
+inline void TraceScopeEnter()
+{
+  vox::VoxThread::GetCurThreadId();
+  sub_BA06A0();
+}
+
+inline void TraceScopeExit()
+{
+  sub_BA06B0();
+}
+
+inline void DestroyAndFreePolymorphic(void *obj)
+{
+  G4_VCALL<void>(obj, 0);
+  VoxFree(obj);
+}
+
+inline void ReleaseCowStringRep(uint32_t *strData)
+{
+  uint32_t *rep = strData - 3;
+  if (rep != dword_213B808 &&
+      static_cast<int32_t>(__sync_fetch_and_add(strData - 1, 0xFFFFFFFFu)) <= 0)
+  {
+    g4_std::string::Rep::M_destroy(rep);
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Verified binary layout structs (v1.8.2f x86 / ARM32 32-bit ABI)
+// ----------------------------------------------------------------------------
+
+struct VoxListHead {
+  VoxListHead *next;
+  VoxListHead *prev;
+
+  void InitEmpty()
+  {
+    next = this;
+    prev = this;
+  }
+
+  bool IsEmpty() const { return next == this; }
+};
+
+struct VoxListNodePtr {
+  VoxListHead links;
+  void *value;
+};
+
+struct VoxListNodeInt64 {
+  VoxListHead links;
+  uint32_t valueLo;
+  uint32_t valueHi;
+};
+
+struct VoxListNodeCowString {
+  VoxListHead links;
+  uint32_t *strData;
+};
+
+struct VoxListNodeBool {
+  VoxListHead links;
+  uint8_t value;
+  uint8_t pad[3];
+};
+
+struct VoxPtrVector {
+  void **begin;
+  void **end;
+  void **cap;
+
+  size_t Size() const { return static_cast<size_t>(end - begin); }
+  size_t Capacity() const { return static_cast<size_t>(cap - begin); }
+
+  void Reserve(size_t minCount, const char *funcName)
+  {
+    if (minCount > kMaxPtrVectorElements)
+      sub_1900180(const_cast<char *>("vector::reserve"));
+    if (Capacity() >= minCount)
+      return;
+
+    const size_t count = Size();
+    void **newStorage = static_cast<void **>(
+        VoxAlloc(minCount * sizeof(void *), kVoxMemoryFile, funcName, 181));
+    for (size_t i = 0; i < count; ++i)
+    {
+      if (newStorage != nullptr)
+        newStorage[i] = begin[i];
+    }
+    if (begin != nullptr)
+      VoxFree(begin);
+    begin = newStorage;
+    end = newStorage + count;
+    cap = newStorage + minCount;
+  }
+
+  void PushBack(void *value)
+  {
+    if (end != cap)
+    {
+      if (end != nullptr)
+        *end = value;
+      ++end;
+      return;
+    }
+
+    const size_t oldCount = Size();
+    size_t newCapacity = 1;
+    if (oldCount != 0)
+    {
+      const size_t doubled = oldCount * 2;
+      newCapacity = (doubled >= oldCount && doubled <= kMaxPtrVectorElements)
+                        ? doubled
+                        : kMaxPtrVectorElements;
+    }
+
+    void **newStorage = static_cast<void **>(
+        VoxAlloc(newCapacity * sizeof(void *), kVoxMemoryFile, "internal_new", 181));
+    if (newStorage != nullptr)
+    {
+      for (size_t i = 0; i < oldCount; ++i)
+        newStorage[i] = begin[i];
+      newStorage[oldCount] = value;
+    }
+    if (begin != nullptr)
+      VoxFree(begin);
+    begin = newStorage;
+    end = newStorage + oldCount + 1;
+    cap = newStorage + newCapacity;
+  }
+
+  void AssignSingleNull()
+  {
+    void **slot = static_cast<void **>(
+        VoxAlloc(sizeof(void *), kVoxMemoryFile, "internal_new", 181));
+    if (slot != nullptr)
+      *slot = nullptr;
+    if (begin != nullptr)
+      VoxFree(begin);
+    begin = slot;
+    end = slot + 1;
+    cap = slot + 1;
+  }
+};
+
+struct VoxRbTreeNode {
+  uint32_t color;
+  VoxRbTreeNode *parent;
+  VoxRbTreeNode *left;
+  VoxRbTreeNode *right;
+  uint32_t keyLo;
+  uint32_t keyHi;
+  void *value;
+};
+
+static_assert(offsetof(VoxRbTreeNode, value) == 0x18, "VoxRbTreeNode value offset mismatch");
+
+struct VoxDebugComponentNode {
+  uint32_t color;
+  VoxDebugComponentNode *parent;
+  VoxDebugComponentNode *left;
+  VoxDebugComponentNode *right;
+  uint32_t *nameStrData; // +0x10 (g4_std::string)
+  uint32_t flagsLo;      // +0x14
+  uint32_t flagsHi;      // +0x18
+};
+
+static_assert(offsetof(VoxDebugComponentNode, nameStrData) == 0x10, "component name offset");
+static_assert(offsetof(VoxDebugComponentNode, flagsLo) == 0x14, "component flags offset");
+
+struct HandlableContainerLayout {
+  uint32_t keyCompare;
+  uint32_t headerColor;
+  VoxRbTreeNode *root;
+  void *leftmost;
+  void *rightmost;
+  uint32_t nodeCount;
+  uint32_t nextIdLo;
+  uint32_t nextIdHi;
+
+  void InitEmpty()
+  {
+    headerColor = 0;
+    root = nullptr;
+    leftmost = &headerColor;
+    rightmost = &headerColor;
+    nodeCount = 0;
+    nextIdLo = 1;
+    nextIdHi = 0;
+  }
+
+  void ClearTree()
+  {
+    g4_std::Rb_tree_long_long_pair_long_long_00a3e4::M_erase(
+        static_cast<int>(reinterpret_cast<uintptr_t>(this)),
+        reinterpret_cast<uint32_t *>(root));
+    root = nullptr;
+    leftmost = &headerColor;
+    rightmost = &headerColor;
+    nodeCount = 0;
+  }
+
+  vox::HandlableContainer::Self *AsSelf()
+  {
+    return reinterpret_cast<vox::HandlableContainer::Self *>(this);
+  }
+};
+
+static_assert(sizeof(HandlableContainerLayout) == 0x20, "HandlableContainerLayout size mismatch");
+
+struct AccessControllerLayout {
+  uint32_t readerCount;
+  uint32_t writerFlag;
+  pthread_mutex_t *mutex;
+
+  void Init()
+  {
+    readerCount = 0;
+    writerFlag = 0;
+    vox::Mutex::Construct(reinterpret_cast<vox::Mutex::Self *>(&mutex));
+  }
+
+  void Destroy()
+  {
+    vox::Mutex::Unlock(&mutex);
+    vox::Mutex::Destroy(&mutex);
+  }
+
+  vox::AccessController::Self *AsSelf()
+  {
+    return reinterpret_cast<vox::AccessController::Self *>(this);
+  }
+};
+
+static_assert(sizeof(AccessControllerLayout) == 0x0C, "AccessControllerLayout size mismatch");
+
+struct Vox3DGeneralParametersLayout {
+  float dopplerFactor;       // +0x00 (param 0)
+  float speedOfSound;        // +0x04 (param 1)
+  int32_t distanceModel;     // +0x08 (param 2)
+  int32_t coordSystem;       // +0x0C (param 3)
+  uint32_t reserved10[5];    // +0x10..+0x23
+  float extendedParams[18];  // +0x24..+0x6B (params 7..24)
+
+  void InitDefaults()
+  {
+    // Verified bit-for-bit against vox::Vox3DGeneralParameters::Vox3DGeneralParameters (0xfdab30).
+    dopplerFactor = 1.0f;
+    speedOfSound = 343.3f;
+    distanceModel = kDistanceModelInverse;
+    coordSystem = 0;
+    std::memset(reserved10, 0, sizeof(reserved10));
+    extendedParams[0] = 0.96f;
+    extendedParams[1] = 0.355f;
+    extendedParams[2] = 0.555f;
+    extendedParams[3] = 40.0f;
+    extendedParams[4] = -0.5f;
+    extendedParams[5] = -0.1f;
+    extendedParams[6] = 0.0f;
+    extendedParams[7] = 0.05f;
+    extendedParams[8] = 5.0f;
+    extendedParams[9] = 1.0f;
+    extendedParams[10] = 0.0f;
+    extendedParams[11] = 3.0f;
+    extendedParams[12] = 12.0f;
+    extendedParams[13] = 1.0f;
+    extendedParams[14] = 0.0f;
+    extendedParams[15] = 0.2f;
+    extendedParams[16] = 1500.0f;
+    extendedParams[17] = 1.0f;
+  }
+};
+
+static_assert(offsetof(Vox3DGeneralParametersLayout, dopplerFactor) == 0x00, "3D general offset");
+static_assert(offsetof(Vox3DGeneralParametersLayout, distanceModel) == 0x08, "3D general offset");
+static_assert(offsetof(Vox3DGeneralParametersLayout, extendedParams) == 0x24, "3D general offset");
+static_assert(sizeof(Vox3DGeneralParametersLayout) == 0x6C, "3D general size mismatch");
+
+struct Vox3DEmitterParametersLayout {
+  int32_t sourceRelative;
+  float maxDistance;
+  float refDistance;
+  float rolloffFactor;
+  float coneInnerAngleDeg;
+  float coneOuterAngleDeg;
+  float coneOuterGain;
+};
+
+static_assert(sizeof(Vox3DEmitterParametersLayout) == 0x1C, "3D emitter params size mismatch");
+
+struct VoxEngineInternalLayout {
+  HandlableContainerLayout dataObjects;          // +0x000
+  HandlableContainerLayout pendingDataObjects;   // +0x020
+  VoxPtrVector dataScratchVec;                   // +0x040
+  AccessControllerLayout dataAccess;             // +0x04C
+  AccessControllerLayout pendingDataAccess;      // +0x058
+  VoxListHead dataSourcesToUpdate;               // +0x064
+  pthread_mutex_t *dataUpdateQueueMutex;         // +0x06C
+  HandlableContainerLayout emitters;             // +0x070
+  HandlableContainerLayout pendingEmitters;      // +0x090
+  VoxPtrVector deadEmitters;                     // +0x0B0
+  AccessControllerLayout emitterAccess;          // +0x0BC
+  AccessControllerLayout pendingEmitterAccess;   // +0x0C8
+  vox::PriorityBankManager::Self *priorityBankManager; // +0x0D4
+  vox::GroupManager::Self *groupManager;         // +0x0D8
+  pthread_mutex_t *engineMutex;                  // +0x0DC
+  float listenerPosition[3];                     // +0x0E0
+  float listenerVelocity[3];                     // +0x0EC
+  float listenerOrientation[6];                  // +0x0F8
+  Vox3DGeneralParametersLayout general3DParams;  // +0x110
+  uint8_t dirty3DParams[25];                     // +0x17C
+  uint8_t pad195[3];                             // +0x195
+  VoxListHead busRoutingChanges;                 // +0x198
+  StreamFactoryFn streamFactories[32];           // +0x1A0
+  int32_t streamFactoryCount;                    // +0x220
+  DecoderFactoryFn decoderFactories[32];         // +0x224
+  int32_t decoderFactoryCount;                   // +0x2A4
+  vox::DriverInterface *driver;                  // +0x2A8
+  uint32_t cookieGenerations[16];                // +0x2AC
+  uint32_t nextCookieSlot;                       // +0x2EC
+  VoxListHead callbackManager;                   // +0x2F0
+  int32_t suspendCount;                          // +0x2F8
+  vox::VoxDebugStreamManager::Self *debugStreamManager; // +0x2FC
+  uint32_t pad300;                               // +0x300
+  uint32_t initTimeLo;                           // +0x304 (4-mod-8 split double)
+  uint32_t initTimeHi;                           // +0x308
+  uint32_t updateBeginTimeLo;                    // +0x30C (4-mod-8 split double)
+  uint32_t updateBeginTimeHi;                    // +0x310
+  uint32_t updateEndTimeLo;                      // +0x314 (4-mod-8 split double)
+  uint32_t updateEndTimeHi;                      // +0x318
+};
+
+static_assert(offsetof(VoxEngineInternalLayout, dataObjects) == 0x000, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, pendingDataObjects) == 0x020, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, dataScratchVec) == 0x040, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, dataAccess) == 0x04C, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, pendingDataAccess) == 0x058, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, dataSourcesToUpdate) == 0x064, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, dataUpdateQueueMutex) == 0x06C, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, emitters) == 0x070, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, pendingEmitters) == 0x090, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, deadEmitters) == 0x0B0, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, emitterAccess) == 0x0BC, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, pendingEmitterAccess) == 0x0C8, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, priorityBankManager) == 0x0D4, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, groupManager) == 0x0D8, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, engineMutex) == 0x0DC, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, listenerPosition) == 0x0E0, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, listenerVelocity) == 0x0EC, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, listenerOrientation) == 0x0F8, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, general3DParams) == 0x110, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, dirty3DParams) == 0x17C, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, busRoutingChanges) == 0x198, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, streamFactories) == 0x1A0, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, streamFactoryCount) == 0x220, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, decoderFactories) == 0x224, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, decoderFactoryCount) == 0x2A4, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, driver) == 0x2A8, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, cookieGenerations) == 0x2AC, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, nextCookieSlot) == 0x2EC, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, callbackManager) == 0x2F0, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, suspendCount) == 0x2F8, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, debugStreamManager) == 0x2FC, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, initTimeLo) == 0x304, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, updateBeginTimeLo) == 0x30C, "layout mismatch");
+static_assert(offsetof(VoxEngineInternalLayout, updateEndTimeLo) == 0x314, "layout mismatch");
+static_assert(sizeof(VoxEngineInternalLayout) == 0x31C, "VoxEngineInternalLayout size mismatch");
+
+struct AudioFormatDesc {
+  int32_t channels;
+  int32_t sampleRate;
+  int32_t bitsPerSample;
+  int32_t sampleCount;
+};
+
+static_assert(sizeof(AudioFormatDesc) == 0x10, "AudioFormatDesc size mismatch");
+
+struct DecoderCursorHeader {
+  void *vptr;
+  AudioFormatDesc format;
+};
+
+static_assert(offsetof(DecoderCursorHeader, format) == 0x04, "DecoderCursorHeader offset");
+
+struct DataObjLayout {
+  void *vptr;                       // +0x00
+  uint32_t idLo;                    // +0x04 (4-mod-8 split int64_t)
+  uint32_t idHi;                    // +0x08
+  int32_t refCount;                 // +0x0C
+  uint32_t cookieSlot;              // +0x10
+  pthread_mutex_t *handlableMutex;  // +0x14
+  uint32_t groupId;                 // +0x18
+  int32_t priorityBankId;           // +0x1C
+  int32_t uid;                      // +0x20
+  AudioFormatDesc audioFormat;      // +0x24..+0x33
+  vox::StreamInterface *stream;     // +0x34
+  vox::DecoderInterface *decoder;   // +0x38
+  VoxListHead registeredEmitterIds; // +0x3C
+  int32_t userDataId;               // +0x44
+  uint8_t userDataFlag;             // +0x48
+  uint8_t pad49[3];                 // +0x49
+  uint8_t isQueuedForUpdate;        // +0x4C
+  uint8_t needToDie;                // +0x4D
+  uint8_t pad4E[2];                 // +0x4E
+  int32_t loadStatus;               // +0x50
+  uint32_t loadingFlags;            // +0x54
+  pthread_mutex_t *dataMutex;       // +0x58
+};
+
+static_assert(offsetof(DataObjLayout, cookieSlot) == 0x10, "DataObjLayout offset");
+static_assert(offsetof(DataObjLayout, groupId) == 0x18, "DataObjLayout offset");
+static_assert(offsetof(DataObjLayout, audioFormat) == 0x24, "DataObjLayout offset");
+static_assert(offsetof(DataObjLayout, stream) == 0x34, "DataObjLayout offset");
+static_assert(offsetof(DataObjLayout, decoder) == 0x38, "DataObjLayout offset");
+static_assert(offsetof(DataObjLayout, registeredEmitterIds) == 0x3C, "DataObjLayout offset");
+static_assert(offsetof(DataObjLayout, isQueuedForUpdate) == 0x4C, "DataObjLayout offset");
+static_assert(offsetof(DataObjLayout, loadStatus) == 0x50, "DataObjLayout offset");
+static_assert(offsetof(DataObjLayout, dataMutex) == 0x58, "DataObjLayout offset");
+static_assert(sizeof(DataObjLayout) == 0x5C, "DataObjLayout size mismatch");
+
+struct DriverSourceParamLayout {
+  void *vptr;
+  uint32_t flags;
+  int32_t bufferDurationMs;
+};
+
+static_assert(sizeof(DriverSourceParamLayout) == 0x0C, "DriverSourceParamLayout size mismatch");
+
+struct EmitterObjLayout {
+  void *vptr;                         // +0x000
+  uint32_t idLo;                      // +0x004 (4-mod-8 split int64_t)
+  uint32_t idHi;                      // +0x008
+  int32_t refCount;                   // +0x00C
+  uint32_t cookieSlot;                // +0x010
+  pthread_mutex_t *mutex;             // +0x014
+  uint8_t field18;                    // +0x018
+  uint8_t pad19[3];
+  int32_t bytesPerSecond;             // +0x01C
+  int32_t totalBytes;                 // +0x020
+  uint32_t groupId;                   // +0x024
+  int32_t priority;                   // +0x028
+  uint32_t priorityBankId;            // +0x02C
+  uint8_t inPriorityBank;             // +0x030
+  uint8_t pad31[3];
+  float gain;                         // +0x034
+  float gainModifier;                 // +0x038
+  float effectiveGain;                // +0x03C
+  float fadeGainStart;                // +0x040
+  float fadeGainTarget;               // +0x044
+  float fadeGainDuration;             // +0x048
+  float fadeGainElapsed;              // +0x04C
+  uint8_t fadeGainDone;               // +0x050
+  uint8_t pad51[3];
+  float fadeOutStart;                 // +0x054
+  float fadeOutTarget;                // +0x058
+  float fadeOutDuration;              // +0x05C
+  float fadeOutElapsed;               // +0x060
+  uint8_t fadeOutDone;                // +0x064
+  uint8_t pad65[3];
+  float field68;                      // +0x068
+  uint8_t field6C;                    // +0x06C
+  uint8_t pad6D[3];
+  float pitch;                        // +0x070
+  float pitchModifier;                // +0x074
+  float dopplerPitch;                 // +0x078
+  float effectivePitch;               // +0x07C
+  float fadePitchCurrent;             // +0x080
+  float fadePitchStart;               // +0x084
+  float fadePitchTarget;              // +0x088
+  float fadePitchDuration;            // +0x08C
+  float fadePitchElapsed;             // +0x090
+  uint8_t fadePitchDone;              // +0x094
+  uint8_t pad95[3];
+  float field98;                      // +0x098
+  uint8_t field9C;                    // +0x09C
+  uint8_t pad9D[3];
+  uint32_t fieldA0;                   // +0x0A0
+  uint32_t fieldA4;                   // +0x0A4
+  uint8_t fieldA8;                    // +0x0A8
+  uint8_t fieldA9;                    // +0x0A9
+  uint8_t fieldAA;                    // +0x0AA
+  uint8_t fieldAB;                    // +0x0AB
+  uint32_t fieldAC;                   // +0x0AC
+  uint8_t fieldB0;                    // +0x0B0
+  uint8_t padB1[3];
+  uint32_t fieldB4;                   // +0x0B4
+  uint32_t fieldB8;                   // +0x0B8
+  float fadeTickSec;                  // +0x0BC (0.0165f)
+  uint32_t stateCallbackFn;           // +0x0C0
+  uint32_t stateCallbackUserData;     // +0x0C4
+  uint8_t fieldC8;                    // +0x0C8
+  uint8_t padC9[3];
+  uint32_t fieldCC;                   // +0x0CC
+  uint8_t fieldD0;                    // +0x0D0
+  uint8_t fieldD1;                    // +0x0D1
+  uint8_t padD2[2];
+  DriverSourceParamLayout sourceParam; // +0x0D4
+  uint8_t fieldE0;                    // +0x0E0
+  uint8_t padE1[3];
+  uint32_t fieldE4;                   // +0x0E4
+  float musicFadeSec;                 // +0x0E8 (0.05f)
+  void *busNameStr;                   // +0x0EC (&byte_20E1FB4)
+  uint32_t fieldF0;                   // +0x0F0
+  uint32_t fieldF4;                   // +0x0F4
+  float posAndVel[7];                 // +0x0F8..+0x113
+  Vox3DEmitterParametersLayout params3D; // +0x114..+0x12F
+  uint8_t dirty3DFlags[10];           // +0x130..+0x139
+  uint8_t pad13A[2];
+  uint32_t field13C;                  // +0x13C
+  uint32_t field140;                  // +0x140
+  VoxPtrVector decodeBuffers;         // +0x144..+0x14F
+  int32_t currentBufferIndex;         // +0x150
+  uint32_t bufferCount;               // +0x154
+  int32_t bufferSizeBytes;            // +0x158
+  uint32_t field15C;                  // +0x15C
+  vox::DriverSourceInterface *driverSource;  // +0x160
+  vox::DecoderCursorInterface *decoderCursor; // +0x164
+  DataObjLayout *dataObj;             // +0x168
+  uint8_t hasError;                   // +0x16C
+  uint8_t mustInitDriverSource;       // +0x16D
+  uint8_t pad16E[2];
+  int32_t uid;                        // +0x170
+  uint32_t field174;                  // +0x174
+  float field178;                     // +0x178 (1.0f)
+  uint32_t field17C;                  // +0x17C
+  uint32_t field180;                  // +0x180
+  uint8_t field184;                   // +0x184 (1)
+  uint8_t pad185[3];
+  int32_t userDataId;                 // +0x188 (-1)
+  uint8_t userDataFlag;               // +0x18C
+  uint8_t pad18D[3];
+  uint32_t field190;                  // +0x190
+  uint32_t field194;                  // +0x194
+  int32_t decoderType;                // +0x198 (-1)
+  uint8_t field19C;                   // +0x19C
+  uint8_t pad19D[3];
+  VoxListHead dspParamQueue;          // +0x1A0..+0x1A7
+  void *defaultInteractiveMusicState; // +0x1A8 (&byte_20E1FB4)
+};
+
+static_assert(offsetof(EmitterObjLayout, cookieSlot) == 0x010, "EmitterObjLayout offset");
+static_assert(offsetof(EmitterObjLayout, priority) == 0x028, "EmitterObjLayout offset");
+static_assert(offsetof(EmitterObjLayout, priorityBankId) == 0x02C, "EmitterObjLayout offset");
+static_assert(offsetof(EmitterObjLayout, inPriorityBank) == 0x030, "EmitterObjLayout offset");
+static_assert(offsetof(EmitterObjLayout, sourceParam) == 0x0D4, "EmitterObjLayout offset");
+static_assert(offsetof(EmitterObjLayout, params3D) == 0x114, "EmitterObjLayout offset");
+static_assert(offsetof(EmitterObjLayout, dirty3DFlags) == 0x130, "EmitterObjLayout offset");
+static_assert(offsetof(EmitterObjLayout, decodeBuffers) == 0x144, "EmitterObjLayout offset");
+static_assert(offsetof(EmitterObjLayout, bufferSizeBytes) == 0x158, "EmitterObjLayout offset");
+static_assert(offsetof(EmitterObjLayout, driverSource) == 0x160, "EmitterObjLayout offset");
+static_assert(offsetof(EmitterObjLayout, decoderCursor) == 0x164, "EmitterObjLayout offset");
+static_assert(offsetof(EmitterObjLayout, dataObj) == 0x168, "EmitterObjLayout offset");
+static_assert(offsetof(EmitterObjLayout, hasError) == 0x16C, "EmitterObjLayout offset");
+static_assert(offsetof(EmitterObjLayout, decoderType) == 0x198, "EmitterObjLayout offset");
+static_assert(offsetof(EmitterObjLayout, dspParamQueue) == 0x1A0, "EmitterObjLayout offset");
+static_assert(offsetof(EmitterObjLayout, defaultInteractiveMusicState) == 0x1A8, "EmitterObjLayout offset");
+static_assert(sizeof(EmitterObjLayout) == 0x1AC, "EmitterObjLayout size mismatch");
+
+struct DataSourceCreationSettingsLayout {
+  int32_t streamType;
+  int32_t streamParam;
+  int32_t decoderType;
+  uint32_t decoderParam;
+  uint32_t loadingFlags;
+  int32_t uid;
+  uint32_t groupId;
+};
+
+static_assert(offsetof(DataSourceCreationSettingsLayout, loadingFlags) == 0x10, "settings offset");
+static_assert(offsetof(DataSourceCreationSettingsLayout, groupId) == 0x18, "settings offset");
+
+struct EmitterCreationSettingsLayout {
+  uint32_t reserved00[9];             // +0x00..+0x23
+  uint32_t groupId;                   // +0x24
+  uint32_t priorityBankId;            // +0x28
+  int32_t priority;                   // +0x2C
+  uint32_t reserved30;                // +0x30
+  int32_t isRelativeToListener;       // +0x34
+  float maxDistance;                  // +0x38
+  float refDistance;                  // +0x3C
+  float rolloffFactor;                // +0x40
+  uint32_t reserved44[3];             // +0x44..+0x4F
+  float position[3];                  // +0x50..+0x5B
+  uint32_t reserved5C[17];            // +0x5C..+0x9F
+  DriverSourceParamLayout sourceParam; // +0xA0..+0xAB
+};
+
+static_assert(offsetof(EmitterCreationSettingsLayout, groupId) == 0x24, "emitter settings offset");
+static_assert(offsetof(EmitterCreationSettingsLayout, priorityBankId) == 0x28, "emitter settings offset");
+static_assert(offsetof(EmitterCreationSettingsLayout, isRelativeToListener) == 0x34, "emitter settings offset");
+static_assert(offsetof(EmitterCreationSettingsLayout, position) == 0x50, "emitter settings offset");
+static_assert(offsetof(EmitterCreationSettingsLayout, sourceParam) == 0xA0, "emitter settings offset");
+
+struct MemoryBufferStreamParam {
+  void *dataPtr;
+  int32_t dataSize;
+  uint8_t flag0;
+  uint8_t ownBuffer;
+};
+
+struct BusRoutingChange {
+  char *sourceBusName;
+  char *destBusName;
+  char *routingType;
+  char *param1;
+  char *param2;
+  char *param3;
+};
+
+static_assert(sizeof(BusRoutingChange) == 0x18, "BusRoutingChange size mismatch");
+
+struct DebugInfoLayout {
+  uint32_t dataSourceCount;
+  uint32_t emitterCount;
+  uint32_t playingEmitterCount;
+  int32_t reservedMinusOne;
+};
+
+static_assert(sizeof(DebugInfoLayout) == 0x10, "DebugInfoLayout size mismatch");
+
+struct VoxDebugStreamLayout {
+  VoxListHead commandQueue;         // +0x00
+  VoxListHead messageQueue;         // +0x08
+  uint32_t reserved10;              // +0x10
+  uint32_t componentTreeHeader;     // +0x14
+  uint32_t componentTreeRoot;       // +0x18
+  VoxDebugComponentNode *componentLeftmost; // +0x1C
+  uint32_t componentRightmost;      // +0x20
+  uint32_t componentCount;          // +0x24
+  uint32_t updateIntervalFrames;    // +0x28
+  uint32_t framesSinceLastEmit;     // +0x2C
+  uint32_t maxQueuedMessages;       // +0x30
+  uint8_t isEnabled;                // +0x34
+  uint8_t isDestroyed;              // +0x35
+};
+
+static_assert(offsetof(VoxDebugStreamLayout, messageQueue) == 0x08, "debug stream offset");
+static_assert(offsetof(VoxDebugStreamLayout, componentTreeHeader) == 0x14, "debug stream offset");
+static_assert(offsetof(VoxDebugStreamLayout, componentLeftmost) == 0x1C, "debug stream offset");
+static_assert(offsetof(VoxDebugStreamLayout, componentCount) == 0x24, "debug stream offset");
+static_assert(offsetof(VoxDebugStreamLayout, framesSinceLastEmit) == 0x2C, "debug stream offset");
+static_assert(offsetof(VoxDebugStreamLayout, isEnabled) == 0x34, "debug stream offset");
+static_assert(offsetof(VoxDebugStreamLayout, isDestroyed) == 0x35, "debug stream offset");
+
+struct UserDataResult {
+  int32_t id;
+  uint8_t flag;
+};
+
+struct RawHandleStorage {
+  alignas(8) uint8_t bytes[kHandleByteSize];
+
+  vox::DataHandle::Self *AsDataHandle()
+  {
+    return reinterpret_cast<vox::DataHandle::Self *>(bytes);
+  }
+
+  vox::EmitterHandle::Self *AsEmitterHandle()
+  {
+    return reinterpret_cast<vox::EmitterHandle::Self *>(bytes);
+  }
+};
+
+struct VoxEmitterStateChangedCallbackLayout {
+  void *vptr;
+  uint8_t emitterHandle[kHandleByteSize];
+  uint32_t callbackFn;
+  uint32_t userData;
+  uint32_t externState;
+};
+
+static_assert(sizeof(VoxEmitterStateChangedCallbackLayout) == 0x30, "callback layout size mismatch");
+
+// ----------------------------------------------------------------------------
+// Typed cast and virtual dispatch helpers
+// ----------------------------------------------------------------------------
+
+template <typename Ptr>
+inline VoxEngineInternalLayout *AsEngine(Ptr ptr)
+{
+  return reinterpret_cast<VoxEngineInternalLayout *>(ptr);
+}
+
+inline VoxEngineInternalLayout *AsEngineFromInt(int ptr)
+{
+  return reinterpret_cast<VoxEngineInternalLayout *>(static_cast<uintptr_t>(ptr));
+}
+
+inline vox::VoxEngineInternal::Self *AsEngineSelf(VoxEngineInternalLayout *engine)
+{
+  return reinterpret_cast<vox::VoxEngineInternal::Self *>(engine);
+}
+
+inline DataObjLayout *AsDataObj(void *ptr)
+{
+  return static_cast<DataObjLayout *>(ptr);
+}
+
+inline EmitterObjLayout *AsEmitterObj(void *ptr)
+{
+  return static_cast<EmitterObjLayout *>(ptr);
+}
+
+inline VoxRbTreeNode *RbTreeNext(VoxRbTreeNode *node)
+{
+  return reinterpret_cast<VoxRbTreeNode *>(static_cast<uintptr_t>(sub_1904890(node)));
+}
+
+inline VoxDebugComponentNode *RbTreeNextComponent(VoxDebugComponentNode *node)
+{
+  return reinterpret_cast<VoxDebugComponentNode *>(static_cast<uintptr_t>(sub_1904890(node)));
+}
+
+// Preserves the 4-byte sret iterator ABI of HandlableContainer::{begin,end} (0x1027ba0/0x1027bb0).
+inline VoxRbTreeNode *ContainerBegin(HandlableContainerLayout *container)
+{
+  uint32_t iterStorage[8];
+  vox::HandlableContainer::begin(
+      reinterpret_cast<vox::HandlableContainer::Self *>(iterStorage),
+      static_cast<int>(reinterpret_cast<uintptr_t>(container)));
+  return reinterpret_cast<VoxRbTreeNode *>(static_cast<uintptr_t>(iterStorage[0]));
+}
+
+inline VoxRbTreeNode *ContainerEnd(HandlableContainerLayout *container)
+{
+  uint32_t iterStorage[8];
+  vox::HandlableContainer::end(
+      reinterpret_cast<vox::HandlableContainer::Self *>(iterStorage),
+      static_cast<int>(reinterpret_cast<uintptr_t>(container)));
+  return reinterpret_cast<VoxRbTreeNode *>(static_cast<uintptr_t>(iterStorage[0]));
+}
+
+inline int64_t HandleGetId(void *handle)
+{
+  return G4_VCALL<int64_t>(handle, 8);
+}
+
+inline void *HandleGetCachedObject(void *handle)
+{
+  return G4_VCALL<void *>(handle, 12);
+}
+
+inline void HandleGetCookie(void *handle, uint32_t *outGen, uint32_t *outSlot)
+{
+  G4_VCALL<void>(handle, 16, outGen, outSlot);
+}
+
+inline void HandleSetCookie(void *handle, uint32_t gen, uint32_t slot)
+{
+  G4_VCALL<void>(handle, 20, gen, slot);
+}
+
+inline void HandlableRetain(void *handlable)
+{
+  G4_VCALL<void>(handlable, 8);
+}
+
+inline void HandlableRelease(void *handlable)
+{
+  G4_VCALL<void>(handlable, 12);
+}
+
+inline int32_t StreamGetSize(vox::StreamInterface *stream)
+{
+  return G4_VCALL<int32_t>(stream, 16);
+}
+
+inline vox::StreamCursorInterface *StreamCreateCursor(vox::StreamInterface *stream)
+{
+  return G4_VCALL<vox::StreamCursorInterface *>(stream, 20);
+}
+
+inline void StreamDestroyCursor(vox::StreamInterface *stream, vox::StreamCursorInterface *cursor)
+{
+  G4_VCALL<void>(stream, 24, cursor);
+}
+
+inline void StreamCursorSeek(vox::StreamCursorInterface *cursor, int32_t offset, int32_t origin)
+{
+  G4_VCALL<void>(cursor, 16, offset, origin);
+}
+
+inline void StreamCursorRead(vox::StreamCursorInterface *cursor, void *buffer, int32_t bytes)
+{
+  G4_VCALL<void>(cursor, 28, buffer, bytes);
+}
+
+inline vox::DecoderCursorInterface *DecoderCreateCursor(
+    vox::DecoderInterface *decoder, vox::StreamCursorInterface *streamCursor)
+{
+  return G4_VCALL<vox::DecoderCursorInterface *>(decoder, 16, streamCursor);
+}
+
+inline void DecoderDestroyCursor(
+    vox::DecoderInterface *decoder, vox::DecoderCursorInterface *decoderCursor)
+{
+  G4_VCALL<void>(decoder, 20, decoderCursor);
+}
+
+inline int32_t DecoderGetType(vox::DecoderInterface *decoder)
+{
+  return G4_VCALL<int32_t>(decoder, 24);
+}
+
+inline uint32_t DecoderGetParam(vox::DecoderInterface *decoder)
+{
+  return G4_VCALL<uint32_t>(decoder, 28);
+}
+
+inline int32_t DecoderCursorDecode(
+    vox::DecoderCursorInterface *cursor, void *buffer, int32_t maxBytes)
+{
+  return G4_VCALL<int32_t>(cursor, 16, buffer, maxBytes);
+}
+
+inline void DecoderCursorSeek(vox::DecoderCursorInterface *cursor, uint32_t position)
+{
+  G4_VCALL<void>(cursor, 44, position);
+}
+
+inline vox::StreamCursorInterface *DecoderCursorGetStreamCursor(vox::DecoderCursorInterface *cursor)
+{
+  return G4_VCALL<vox::StreamCursorInterface *>(cursor, 52);
+}
+
+inline bool DecoderCursorAllowBufferReference(vox::DecoderCursorInterface *cursor)
+{
+  return G4_VCALL<uint8_t>(cursor, 56) != 0;
+}
+
+inline void DriverSourceInit(
+    vox::DriverSourceInterface *source, AudioFormatDesc *format, void *param)
+{
+  G4_VCALL<void>(source, 8, format, param);
+}
+
+inline bool DriverSourceAllowBufferReference(vox::DriverSourceInterface *source)
+{
+  return G4_VCALL<uint8_t>(source, 76) != 0;
+}
+
+inline int32_t DriverSourceGetBufferCount(vox::DriverSourceInterface *source)
+{
+  return G4_VCALL<int32_t>(source, 92);
+}
+
+inline void InitEmptyDataHandle(void *outHandle)
+{
+  auto *words = static_cast<uint32_t *>(outHandle);
+  words[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208D888));
+  words[1] = 0xFFFFFFFFu;
+  words[2] = 0xFFFFFFFFu;
+  std::memset(&words[3], 0, 20);
+}
+
+inline void ConstructInvalidDataHandle(void *outHandle)
+{
+  vox::DataHandle::Construct(
+      static_cast<vox::DataHandle::Self *>(outHandle), -1, nullptr, nullptr, 0, 0);
+}
+
+inline void ConstructInvalidEmitterHandle(void *outHandle)
+{
+  vox::EmitterHandle::Construct(
+      static_cast<vox::EmitterHandle::Self *>(outHandle), -1, nullptr, nullptr, 0, 0);
+}
+
+inline void ConstructDataHandleForObj(
+    vox::DataHandle::Self *outHandle, VoxEngineInternalLayout *engine, DataObjLayout *dataObj)
+{
+  const uint32_t slot = dataObj->cookieSlot;
+  vox::DataHandle::Construct(
+      outHandle,
+      ReadSplitInt64(dataObj->idLo, dataObj->idHi),
+      reinterpret_cast<vox::VoxEngineInternal::Self **>(&vox::VoxEngineInternal::s_voxEngineInternal),
+      reinterpret_cast<vox::Handlable::Self *>(dataObj),
+      engine->cookieGenerations[slot],
+      slot);
+}
+
+inline void ConstructEmitterHandleForObj(
+    vox::EmitterHandle::Self *outHandle, VoxEngineInternalLayout *engine, EmitterObjLayout *emitter)
+{
+  const uint32_t slot = emitter->cookieSlot;
+  vox::EmitterHandle::Construct(
+      outHandle,
+      ReadSplitInt64(emitter->idLo, emitter->idHi),
+      reinterpret_cast<vox::VoxEngineInternal::Self **>(&vox::VoxEngineInternal::s_voxEngineInternal),
+      reinterpret_cast<vox::Handlable::Self *>(emitter),
+      engine->cookieGenerations[slot],
+      slot);
+}
+
+inline void RegisterPendingDataObj(
+    vox::DataHandle::Self *outHandle, VoxEngineInternalLayout *engine, DataObjLayout *dataObj)
+{
+  const uint32_t slot = engine->nextCookieSlot;
+  dataObj->cookieSlot = slot;
+  RawHandleStorage tempHandle;
+  ConstructDataHandleForObj(tempHandle.AsDataHandle(), engine, dataObj);
+  engine->nextCookieSlot = (slot + 1u) & kCookieSlotMask;
+
+  vox::AccessController::GetWriteAccess(engine->pendingDataAccess.AsSelf());
+  vox::HandlableContainer::Add(
+      engine->pendingDataObjects.AsSelf(),
+      reinterpret_cast<vox::Handlable::Self *>(dataObj));
+  vox::AccessController::ReleaseWriteAccess(engine->pendingDataAccess.AsSelf());
+
+  vox::DataHandle::Construct(outHandle, tempHandle.AsDataHandle());
+  vox::DataHandle::Destroy(tempHandle.AsDataHandle());
+}
+
+inline void RegisterPendingEmitter(
+    vox::EmitterHandle::Self *outHandle,
+    VoxEngineInternalLayout *engine,
+    EmitterObjLayout *emitter,
+    bool setDefaultMasterDsp)
+{
+  const uint32_t slot = engine->nextCookieSlot;
+  emitter->cookieSlot = slot;
+  RawHandleStorage tempHandle;
+  ConstructEmitterHandleForObj(tempHandle.AsEmitterHandle(), engine, emitter);
+  engine->nextCookieSlot = (slot + 1u) & kCookieSlotMask;
+
+  vox::AccessController::GetWriteAccess(engine->pendingEmitterAccess.AsSelf());
+  vox::HandlableContainer::Add(
+      engine->pendingEmitters.AsSelf(),
+      reinterpret_cast<vox::Handlable::Self *>(emitter));
+  vox::AccessController::ReleaseWriteAccess(engine->pendingEmitterAccess.AsSelf());
+
+  if (setDefaultMasterDsp)
+  {
+    vox::EmitterObj::SetDSPParameter(
+        reinterpret_cast<vox::EmitterObj::Self *>(emitter), 0, const_cast<char *>("master"));
+  }
+
+  vox::EmitterHandle::Construct(outHandle, tempHandle.AsEmitterHandle());
+  vox::EmitterHandle::Destroy(tempHandle.AsEmitterHandle());
+}
+
+// ----------------------------------------------------------------------------
+// JSON debug serializer matching libstdc++ std::stringstream ABI for Serialize()
+// ----------------------------------------------------------------------------
+
+struct JsonDebugSerializer {
+  int precision;
+  int (**istreamVptr)(int);
+  int gcount;
+  int (**ostreamVptr)(int);
+  uint32_t strbufHdr[3];
+  uint8_t *inEnd;
+  void *outBeg;
+  uint8_t *outCur;
+  int outEnd;
+  char loc[4];
+  int mode;
+  uint32_t *str;
+  uint32_t iosBase[29];
+  char fill;
+  char fillInit;
+  int rdbuf;
+  int ctype;
+  int numPut;
+  int numGet;
+  VoxListHead isFirstItemStack;
+  VoxListHead isArrayStack;
+
+  void WriteRaw(const char *text, int len)
+  {
+    g4_std_compat::ostream_write(
+        reinterpret_cast<int *>(&ostreamVptr),
+        static_cast<int>(reinterpret_cast<uintptr_t>(text)),
+        len);
+  }
+
+  void SetStreamPrecision(int newPrecision)
+  {
+    precision = newPrecision;
+    const uintptr_t vbaseOffset =
+        reinterpret_cast<uintptr_t>(*(ostreamVptr - 3));
+    *reinterpret_cast<uint32_t *>(
+        reinterpret_cast<char *>(strbufHdr) + vbaseOffset) = static_cast<uint32_t>(newPrecision);
+  }
+
+  void Init()
+  {
+    precision = 6;
+    sub_1900810(iosBase);
+    iosBase[28] = 0;
+    fill = 0;
+    fillInit = 0;
+    rdbuf = 0;
+    ctype = 0;
+    numPut = 0;
+    iosBase[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20AA2C0));
+    numGet = 0;
+
+    istreamVptr = reinterpret_cast<int (**)(int)>(&off_20AAF2C);
+    *reinterpret_cast<int (***)(int)>(
+        reinterpret_cast<char *>(&istreamVptr) + *(&off_20AAF2C - 3)) =
+        reinterpret_cast<int (**)(int)>(&off_20AAF40);
+    gcount = 0;
+    sub_19119D0(
+        reinterpret_cast<char *>(&istreamVptr) +
+            reinterpret_cast<uintptr_t>(*(istreamVptr - 3)),
+        0);
+
+    ostreamVptr = reinterpret_cast<int (**)(int)>(&off_20AAEEC);
+    *reinterpret_cast<uint32_t *>(
+        reinterpret_cast<char *>(&ostreamVptr) + *(&off_20AAEEC - 3)) =
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20AAF00));
+    sub_19119D0(
+        reinterpret_cast<char *>(&ostreamVptr) +
+            reinterpret_cast<uintptr_t>(*(ostreamVptr - 3)),
+        0);
+
+    istreamVptr = reinterpret_cast<int (**)(int)>(&off_20AAF6C);
+    *reinterpret_cast<int (***)(int)>(
+        reinterpret_cast<char *>(&istreamVptr) + *(&off_20AAF6C - 3)) =
+        reinterpret_cast<int (**)(int)>(&off_20AAF94);
+
+    strbufHdr[1] = 0;
+    strbufHdr[2] = 0;
+    inEnd = nullptr;
+    outBeg = nullptr;
+    outCur = nullptr;
+    outEnd = 0;
+    istreamVptr = reinterpret_cast<int (**)(int)>(&off_20AAFEC);
+    iosBase[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20AB014));
+    ostreamVptr = reinterpret_cast<int (**)(int)>(&off_20AB000);
+    strbufHdr[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20AB2C8));
+    sub_1903A70(loc);
+    mode = 24;
+    strbufHdr[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20AADA8));
+    str = &dword_213B814;
+    sub_19119D0(iosBase, strbufHdr);
+
+    isFirstItemStack.InitEmpty();
+    isArrayStack.InitEmpty();
+    SetStreamPrecision(precision);
+  }
+
+  void Destroy()
+  {
+    auto freeStack = [](VoxListHead &stack) {
+      VoxListHead *node = stack.next;
+      while (node != &stack)
+      {
+        VoxListHead *next = node->next;
+        opDelete(node);
+        node = next;
+      }
+    };
+    freeStack(isArrayStack);
+    freeStack(isFirstItemStack);
+
+    istreamVptr = reinterpret_cast<int (**)(int)>(&off_20AAFEC);
+    iosBase[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20AB014));
+    ostreamVptr = reinterpret_cast<int (**)(int)>(&off_20AB000);
+    strbufHdr[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20AADA8));
+    ReleaseCowStringRep(str);
+
+    strbufHdr[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20AB2C8));
+    sub_1902180(loc);
+    istreamVptr = reinterpret_cast<int (**)(int)>(&off_20AAF6C);
+    *reinterpret_cast<int (***)(int)>(
+        reinterpret_cast<char *>(&istreamVptr) + *(&off_20AAF6C - 3)) =
+        reinterpret_cast<int (**)(int)>(&off_20AAF94);
+    ostreamVptr = reinterpret_cast<int (**)(int)>(&off_20AAEEC);
+    *reinterpret_cast<uint32_t *>(
+        reinterpret_cast<char *>(&ostreamVptr) + *(&off_20AAEEC - 3)) =
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20AAF00));
+    istreamVptr = reinterpret_cast<int (**)(int)>(&off_20AAF2C);
+    *reinterpret_cast<int (***)(int)>(
+        reinterpret_cast<char *>(&istreamVptr) + *(&off_20AAF2C - 3)) =
+        reinterpret_cast<int (**)(int)>(&off_20AAF40);
+    gcount = 0;
+    iosBase[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20AA2C0));
+    sub_1900B90(iosBase);
+  }
+
+  void PushStackFlag(VoxListHead &stack, uint8_t value)
+  {
+    auto *node = reinterpret_cast<VoxListNodeBool *>(static_cast<uintptr_t>(opNew(sizeof(VoxListNodeBool))));
+    if (reinterpret_cast<uintptr_t>(node) != static_cast<uintptr_t>(-8))
+      node->value = value;
+    ListHook(node, stack.next);
+  }
+
+  bool EmitCommaIfArrayElement()
+  {
+    if (isArrayStack.IsEmpty() ||
+        reinterpret_cast<VoxListNodeBool *>(isArrayStack.next)->value == 0)
+    {
+      return true;
+    }
+    if (isFirstItemStack.IsEmpty())
+      return false;
+
+    auto *firstFlag = reinterpret_cast<VoxListNodeBool *>(isFirstItemStack.next);
+    if (firstFlag->value != 0)
+      firstFlag->value = 0;
+    else
+      WriteRaw(",", 1);
+    return true;
+  }
+
+  void BeginContainer(uint8_t isArray, const char *openBrace)
+  {
+    if (!EmitCommaIfArrayElement())
+      return;
+    PushStackFlag(isFirstItemStack, 1);
+    PushStackFlag(isArrayStack, isArray);
+    WriteRaw(openBrace, 1);
+  }
+
+  void EndContainer(const char *closeBrace)
+  {
+    if (isFirstItemStack.IsEmpty() || isArrayStack.IsEmpty())
+      return;
+    VoxListHead *firstTop = isFirstItemStack.next;
+    ListUnhook(firstTop);
+    opDelete(firstTop);
+    VoxListHead *arrayTop = isArrayStack.next;
+    ListUnhook(arrayTop);
+    opDelete(arrayTop);
+    WriteRaw(closeBrace, 1);
+  }
+
+  void WriteKey(const char *key, int keyLen)
+  {
+    if (isFirstItemStack.IsEmpty())
+      return;
+    auto *firstFlag = reinterpret_cast<VoxListNodeBool *>(isFirstItemStack.next);
+    if (firstFlag->value != 0)
+      firstFlag->value = 0;
+    else
+      WriteRaw(",", 1);
+    WriteRaw("\"", 1);
+    WriteRaw(key, keyLen);
+    WriteRaw("\":", 2);
+  }
+
+  void WriteDoubleField(const char *key, int keyLen, double value)
+  {
+    if (isFirstItemStack.IsEmpty())
+      return;
+    WriteKey(key, keyLen);
+    g4_std::ostream::op_shl_double(&ostreamVptr, DoubleBitsToInt64(value));
+  }
+
+  void ExtractToCowString(uint32_t *outStrSlot)
+  {
+    uint32_t *tempSlot = &dword_213B814;
+    if (outCur != nullptr)
+    {
+      const uint8_t *endPtr = (outCur > inEnd) ? outCur : inEnd;
+      const uint8_t *begPtr = static_cast<const uint8_t *>(outBeg);
+      uint32_t *builtData = &dword_213B814;
+      if (endPtr != begPtr)
+      {
+        if (begPtr == nullptr)
+        {
+          if (endPtr != nullptr)
+            sub_18FFFD0("basic_string::_S_construct null not valid");
+          auto *rep = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_1938930(0, 0)));
+          builtData = rep + 3;
+          if (rep != dword_213B808)
+          {
+            rep[2] = 0;
+            rep[0] = 0;
+            *reinterpret_cast<uint8_t *>(builtData) = 0;
+          }
+        }
+        else
+        {
+          const size_t len = static_cast<size_t>(endPtr - begPtr);
+          auto *rep = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_1938930(len, 0)));
+          builtData = rep + 3;
+          if (len == 1)
+            *reinterpret_cast<uint8_t *>(builtData) = *begPtr;
+          else
+            std::memcpy(builtData, begPtr, len);
+          if (rep != dword_213B808)
+          {
+            rep[2] = 0;
+            rep[0] = static_cast<uint32_t>(len);
+            reinterpret_cast<uint8_t *>(builtData)[len] = 0;
+          }
+        }
+      }
+      g4_std::string::assign_str(&tempSlot, &builtData);
+      ReleaseCowStringRep(builtData);
+    }
+    else
+    {
+      g4_std::string::assign_str(&tempSlot, &str);
+    }
+
+    sub_1937C90(outStrSlot, &tempSlot);
+    ReleaseCowStringRep(tempSlot);
+  }
+};
+
+static_assert(offsetof(JsonDebugSerializer, istreamVptr) == 0x04, "serializer layout mismatch");
+static_assert(offsetof(JsonDebugSerializer, ostreamVptr) == 0x0C, "serializer layout mismatch");
+static_assert(offsetof(JsonDebugSerializer, strbufHdr) == 0x10, "serializer layout mismatch");
+static_assert(offsetof(JsonDebugSerializer, iosBase) == 0x38, "serializer layout mismatch");
+static_assert(offsetof(JsonDebugSerializer, fill) == 0xAC, "serializer layout mismatch");
+static_assert(offsetof(JsonDebugSerializer, isFirstItemStack) == 0xC0, "serializer layout mismatch");
+static_assert(offsetof(JsonDebugSerializer, isArrayStack) == 0xC8, "serializer layout mismatch");
+static_assert(sizeof(JsonDebugSerializer) == 0xD0, "JsonDebugSerializer size mismatch");
+
+// ----------------------------------------------------------------------------
+// Helper to apply an operation to every emitter belonging to a group
+// ----------------------------------------------------------------------------
+
+template <typename Fn>
+int ApplyToEmitterGroup(VoxEngineInternalLayout *engine, unsigned int groupId, Fn &&action)
+{
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  vox::AccessController::GetReadAccess(engine->pendingEmitterAccess.AsSelf());
+
+  HandlableContainerLayout *containers[2] = {&engine->emitters, &engine->pendingEmitters};
+  for (HandlableContainerLayout *container : containers)
+  {
+    VoxRbTreeNode *endNode = ContainerEnd(container);
+    for (VoxRbTreeNode *node = ContainerBegin(container); node != endNode; node = RbTreeNext(node))
+    {
+      auto *emitter = static_cast<vox::EmitterObj::Self *>(node->value);
+      if (static_cast<uint8_t>(vox::EmitterObj::IsChild(0.0L, emitter, groupId)) != 0)
+        action(emitter);
+    }
+  }
+
+  vox::AccessController::ReleaseReadAccess(engine->pendingEmitterAccess.AsSelf());
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
+}
+
+// ----------------------------------------------------------------------------
+// Migrated EmitterObj constructor (binary VA: 0x102e920)
+// Original: vox::EmitterObj::EmitterObj(long long, int, int,
+//   vox::DriverSourceParam&, vox::DriverSourceInterface*,
+//   vox::DecoderCursorInterface*, vox::DataObj*)
+// ----------------------------------------------------------------------------
+void VoxEmitterObj_ConstructFromDriverParam(
+    vox::EmitterObj::Self *emitterSelf,
+    int64_t id,
+    int priority,
+    int priorityBankId,
+    vox::DriverSourceParam::Self *sourceParam,
+    vox::DriverSourceInterface *driverSource,
+    vox::DecoderCursorInterface *decoderCursor,
+    vox::DataObj::Self *dataObjSelf)
+{
+  EmitterObjLayout *emitter = AsEmitterObj(emitterSelf);
+  const auto *paramIn = reinterpret_cast<const DriverSourceParamLayout *>(sourceParam);
+  DataObjLayout *dataObj = AsDataObj(dataObjSelf);
+
+  // Handlable base initialization.
+  emitter->vptr = &off_208D8C8;
+  WriteSplitInt64(emitter->idLo, emitter->idHi, id);
+  emitter->refCount = 0;
+  vox::Mutex::Construct(reinterpret_cast<vox::Mutex::Self *>(&emitter->mutex));
+
+  // EmitterObj fields initialization.
+  emitter->field18 = 0;
+  emitter->bytesPerSecond = 1;
+  emitter->vptr = &off_208D8E0;
+  emitter->priority = priority;
+  emitter->priorityBankId = static_cast<uint32_t>(priorityBankId);
+  emitter->groupId = 0;
+  emitter->inPriorityBank = 0;
+
+  emitter->gain = 1.0f;
+  emitter->gainModifier = 1.0f;
+  emitter->effectiveGain = 1.0f;
+  emitter->fadeGainStart = 0.0f;
+  emitter->fadeGainTarget = 1.0f;
+  emitter->fadeGainDuration = 0.0f;
+  emitter->fadeGainElapsed = 0.0f;
+  emitter->fadeGainDone = 1;
+  emitter->fadeOutStart = 0.0f;
+  emitter->fadeOutTarget = 1.0f;
+  emitter->fadeOutDuration = 0.0f;
+  emitter->fadeOutElapsed = 0.0f;
+  emitter->fadeOutDone = 1;
+  emitter->field68 = 1.0f;
+  emitter->field6C = 0;
+
+  emitter->pitch = 1.0f;
+  emitter->pitchModifier = 1.0f;
+  emitter->dopplerPitch = 1.0f;
+  emitter->effectivePitch = 1.0f;
+  emitter->fadePitchCurrent = 1.0f;
+  emitter->fadePitchStart = 0.0f;
+  emitter->fadePitchTarget = 1.0f;
+  emitter->fadePitchDuration = 0.0f;
+  emitter->fadePitchElapsed = 0.0f;
+  emitter->fadePitchDone = 1;
+  emitter->field98 = 1.0f;
+  emitter->field9C = 0;
+
+  emitter->fieldA0 = 0;
+  emitter->fieldA4 = 0;
+  emitter->fieldA8 = 0;
+  emitter->fieldA9 = 0;
+  emitter->fieldAA = 0;
+  emitter->fieldAB = 0;
+  emitter->fieldAC = 0;
+  emitter->fieldB0 = 0;
+  emitter->fieldB4 = 0;
+  emitter->fieldB8 = 0;
+  emitter->fadeTickSec = kDefaultFadeTickSec;
+  emitter->stateCallbackFn = 0;
+  emitter->stateCallbackUserData = 0;
+  emitter->fieldC8 = 0;
+  emitter->fieldCC = 0;
+  emitter->fieldD0 = 0;
+  emitter->fieldD1 = 0;
+
+  emitter->sourceParam.vptr = &off_208D968;
+  emitter->sourceParam.flags = paramIn->flags;
+  emitter->sourceParam.bufferDurationMs = paramIn->bufferDurationMs;
+
+  emitter->fieldE0 = 1;
+  emitter->fieldE4 = 0;
+  emitter->musicFadeSec = kDefaultMusicFadeSec;
+  emitter->busNameStr = byte_20E1FB4;
+  emitter->fieldF0 = 0;
+  emitter->fieldF4 = 0;
+  std::memset(emitter->posAndVel, 0, sizeof(emitter->posAndVel));
+  vox::Vox3DEmitterParameters::Construct(
+      reinterpret_cast<vox::Vox3DEmitterParameters::Self *>(&emitter->params3D));
+
+  emitter->driverSource = driverSource;
+  emitter->decoderCursor = decoderCursor;
+  emitter->dataObj = dataObj;
+  emitter->field13C = 0;
+  emitter->field140 = 0;
+  emitter->decodeBuffers = {nullptr, nullptr, nullptr};
+  emitter->bufferSizeBytes = 0;
+  emitter->field15C = 0;
+  emitter->hasError = 0;
+  emitter->mustInitDriverSource = 0;
+  emitter->uid = -1;
+  emitter->field174 = 0;
+  emitter->field178 = 1.0f;
+  emitter->field17C = 0;
+  emitter->field180 = 0;
+  emitter->field184 = 1;
+  emitter->userDataId = -1;
+  emitter->userDataFlag = 0;
+  emitter->field190 = 0;
+  emitter->field194 = 0;
+  emitter->decoderType = -1;
+  emitter->field19C = 0;
+  emitter->dspParamQueue.InitEmpty();
+  emitter->defaultInteractiveMusicState = byte_20E1FB4;
+
+  TraceScopeEnter();
+
+  const auto *cursorHdr = reinterpret_cast<const DecoderCursorHeader *>(emitter->decoderCursor);
+  if (DriverSourceAllowBufferReference(emitter->driverSource) &&
+      DecoderCursorAllowBufferReference(emitter->decoderCursor))
+  {
+    const int32_t bytesPerFrame = (cursorHdr->format.bitsPerSample * cursorHdr->format.channels) / 8;
+    emitter->bufferSizeBytes = cursorHdr->format.sampleCount * bytesPerFrame;
+  }
+  else
+  {
+    const int32_t durationMs =
+        (emitter->sourceParam.bufferDurationMs > 0) ? emitter->sourceParam.bufferDurationMs : 1;
+    const int32_t samplesPerBuffer = (cursorHdr->format.sampleRate * durationMs) / 1000;
+    const int32_t bytesPerFrame = (cursorHdr->format.bitsPerSample * cursorHdr->format.channels) / 8;
+    emitter->bufferSizeBytes = bytesPerFrame * samplesPerBuffer;
+  }
+
+  if (emitter->bufferSizeBytes <= 0)
+    emitter->hasError = 1;
+
+  std::memset(emitter->dirty3DFlags, 0, sizeof(emitter->dirty3DFlags));
+  emitter->currentBufferIndex = 0;
+  emitter->bufferCount = 0;
+
+  if (decoderCursor != nullptr && emitter->driverSource != nullptr)
+  {
+    const int32_t bytesPerSample = cursorHdr->format.bitsPerSample >> 3;
+    emitter->totalBytes = cursorHdr->format.sampleCount * cursorHdr->format.channels * bytesPerSample;
+    emitter->bytesPerSecond = cursorHdr->format.sampleRate * cursorHdr->format.channels * bytesPerSample;
+
+    if (!DriverSourceAllowBufferReference(emitter->driverSource))
+    {
+      emitter->bufferCount = 1;
+      if (DecoderCursorAllowBufferReference(emitter->decoderCursor))
+      {
+        emitter->decodeBuffers.AssignSingleNull();
+      }
+      else
+      {
+        void *decodeBuf = VoxAlloc(
+            static_cast<size_t>(emitter->bufferSizeBytes), kVoxInternalFile, "EmitterObj", 5296);
+        emitter->decodeBuffers.PushBack(decodeBuf);
+        if (emitter->decodeBuffers.begin[0] == nullptr)
+          emitter->bufferCount = 0;
+      }
+    }
+    else
+    {
+      const int32_t driverBufCount = DriverSourceGetBufferCount(emitter->driverSource);
+      if (DecoderCursorAllowBufferReference(emitter->decoderCursor))
+      {
+        emitter->bufferCount = 1;
+        emitter->decodeBuffers.AssignSingleNull();
+      }
+      else
+      {
+        emitter->decodeBuffers.Reserve(static_cast<size_t>(driverBufCount + 1), "internal_new");
+        for (int32_t i = 0; i <= driverBufCount; ++i)
+        {
+          void *decodeBuf = VoxAlloc(
+              static_cast<size_t>(emitter->bufferSizeBytes), kVoxInternalFile, "EmitterObj", 5277);
+          emitter->decodeBuffers.PushBack(decodeBuf);
+          if (emitter->decodeBuffers.begin[i] == nullptr)
+            break;
+          ++emitter->bufferCount;
+        }
+      }
+    }
+
+    if (emitter->bufferCount == 0)
+      emitter->hasError = 1;
+    vox::EmitterObj::SetDefaultParameters(reinterpret_cast<pthread_mutex_t **>(emitter));
+  }
+  else
+  {
+    emitter->hasError = 1;
+  }
+
+  if (emitter->dataObj->loadStatus == kDataStatusReady && emitter->dataObj->decoder != nullptr)
+    emitter->decoderType = DecoderGetType(emitter->dataObj->decoder);
+
+  TraceScopeExit();
+}
+
+} // namespace
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::AddPriorityBank  (binary VA: 0x1021750)
 // Original: vox::VoxEngineInternal::AddPriorityBank
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::AddPriorityBank(int a1, int a2)
+int vox::VoxEngineInternal::AddPriorityBank(int enginePtr, int settings)
 {
-  int result;
-
-  result = -1;
-  if ( *(uint32_t *)(a1 + 212) != 0 )
-    return vox::PriorityBankManager::AddPriorityBank(*(uint32_t *)(a1 + 212), a2);
-  return result;
+  VoxEngineInternalLayout *engine = AsEngineFromInt(enginePtr);
+  if (engine->priorityBankManager == nullptr)
+    return -1;
+  return vox::PriorityBankManager::AddPriorityBank(
+      static_cast<int>(reinterpret_cast<uintptr_t>(engine->priorityBankManager)), settings);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::ReconfigurePriorityBank  (binary VA: 0x1021790)
 // Original: vox::VoxEngineInternal::ReconfigurePriorityBank
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::ReconfigurePriorityBank(int a1, unsigned int a2, int a3)
+int vox::VoxEngineInternal::ReconfigurePriorityBank(int enginePtr, unsigned int bankId, int settings)
 {
-  int result;
-
-  result = 0;
-  if ( *(uint32_t *)(a1 + 212) != 0 )
-    return vox::PriorityBankManager::SetPriorityBank(*(vox::PriorityBankManager::Self **)(a1 + 212), a2, a3);
-  return result;
+  VoxEngineInternalLayout *engine = AsEngineFromInt(enginePtr);
+  if (engine->priorityBankManager == nullptr)
+    return 0;
+  return vox::PriorityBankManager::SetPriorityBank(engine->priorityBankManager, bankId, settings);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetPriorityBankId  (binary VA: 0x10217d0)
 // Original: vox::VoxEngineInternal::GetPriorityBankId
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::GetPriorityBankId(vox::PriorityBankManager::Self **self, char *a2)
+int vox::VoxEngineInternal::GetPriorityBankId(vox::PriorityBankManager::Self **self, char *bankName)
 {
-  int result;
-
-  result = -1;
-  if ( *(self + 53) != nullptr )
-    return vox::PriorityBankManager::GetPriorityBankId(*(self + 53), a2);
-  return result;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  if (engine->priorityBankManager == nullptr)
+    return -1;
+  return vox::PriorityBankManager::GetPriorityBankId(engine->priorityBankManager, bankName);
 }
 
 // ----------------------------------------------------------------------------
@@ -71,27 +1606,26 @@ int vox::VoxEngineInternal::GetPriorityBankId(vox::PriorityBankManager::Self **s
 // ----------------------------------------------------------------------------
 vox::FileSystemStdio::Self * vox::VoxEngineInternal::Initialize(vox::VoxEngineInternal::Self *self)
 {
-  return (vox::FileSystemStdio::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1021810)((uint32_t)(uintptr_t)self);
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  if (engine->driver == nullptr)
+    engine->driver = reinterpret_cast<vox::DriverInterface *>(vox::CreateDriver());
+  return reinterpret_cast<vox::FileSystemStdio::Self *>(vox::FileSystemInterface::GetInstance());
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::SetMicrophoneCallback  (binary VA: 0x1021860)
 // Original: vox::VoxEngineInternal::SetMicrophoneCallback
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::SetMicrophoneCallback(int a1, int a2)
+int vox::VoxEngineInternal::SetMicrophoneCallback(int enginePtr, int receptor)
 {
-  int result;
-  uint8_t v3;
+  VoxEngineInternalLayout *engine = AsEngineFromInt(enginePtr);
+  if (engine->driver == nullptr)
+    return 0;
 
-  result = 0;
-  if ( *(uint32_t *)(a1 + 680) != 0 )
-  {
-    vox::Mutex::Lock((pthread_mutex_t **)(a1 + 220));
-    v3 = (*(int (**)(uint32_t, int))(**(uint32_t **)(a1 + 680) + 68))(*(uint32_t *)(a1 + 680), a2);
-    vox::Mutex::Unlock((pthread_mutex_t **)(a1 + 220));
-    return v3;
-  }
-  return result;
+  vox::Mutex::Lock(&engine->engineMutex);
+  const uint8_t ok = G4_VCALL<uint8_t>(engine->driver, 68, receptor);
+  vox::Mutex::Unlock(&engine->engineMutex);
+  return ok;
 }
 
 // ----------------------------------------------------------------------------
@@ -100,7 +1634,13 @@ int vox::VoxEngineInternal::SetMicrophoneCallback(int a1, int a2)
 // ----------------------------------------------------------------------------
 pthread_mutex_t * vox::VoxEngineInternal::RemoveMicrophoneCallback(pthread_mutex_t **self)
 {
-  return (pthread_mutex_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_10218e0)((uint32_t)(uintptr_t)self);
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  if (engine->driver == nullptr)
+    return nullptr;
+
+  vox::Mutex::Lock(&engine->engineMutex);
+  G4_VCALL<void>(engine->driver, 72);
+  return vox::Mutex::Unlock(&engine->engineMutex);
 }
 
 // ----------------------------------------------------------------------------
@@ -118,7 +1658,6 @@ int vox::VoxEngineInternal::RegisterAudioDataSink()
 // ----------------------------------------------------------------------------
 void vox::VoxEngineInternal::UnregisterAudioDataSink()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
@@ -127,20 +1666,15 @@ void vox::VoxEngineInternal::UnregisterAudioDataSink()
 // ----------------------------------------------------------------------------
 void vox::VoxEngineInternal::Suspend(pthread_mutex_t **self)
 {
-  int v1;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  if (engine->driver == nullptr)
+    return;
 
-  if ( *(self + 170) != nullptr )
-  {
-    vox::Mutex::Lock(self + 55);
-    if ( *(self + 190) == nullptr )
-    {
-      v1 = (int)(uintptr_t)(*(self + 170));
-      if ( v1 != 0 )
-        (*(void (**)(uint32_t))(*(uint32_t *)v1 + 16))((uint32_t)(uintptr_t)(*(self + 170)));
-    }
-    *(self + 190) = (pthread_mutex_t *)((char *)*(self + 190) + 1);
-    vox::Mutex::Unlock(self + 55);
-  }
+  vox::Mutex::Lock(&engine->engineMutex);
+  if (engine->suspendCount == 0 && engine->driver != nullptr)
+    G4_VCALL<void>(engine->driver, 16);
+  ++engine->suspendCount;
+  vox::Mutex::Unlock(&engine->engineMutex);
 }
 
 // ----------------------------------------------------------------------------
@@ -149,15 +1683,11 @@ void vox::VoxEngineInternal::Suspend(pthread_mutex_t **self)
 // ----------------------------------------------------------------------------
 int vox::VoxEngineInternal::IsSuspended(pthread_mutex_t **self)
 {
-  int v1;
-  int v2;
-
-  vox::Mutex::Lock(self + 55);
-  v1 = (int)(uintptr_t)(*(self + 190));
-  LOBYTE(v1) = v1 > 0;
-  v2 = v1;
-  vox::Mutex::Unlock(self + 55);
-  return v2;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  const bool suspended = engine->suspendCount > 0;
+  vox::Mutex::Unlock(&engine->engineMutex);
+  return suspended ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -166,45 +1696,43 @@ int vox::VoxEngineInternal::IsSuspended(pthread_mutex_t **self)
 // ----------------------------------------------------------------------------
 pthread_mutex_t * vox::VoxEngineInternal::ResetDriver(pthread_mutex_t **self)
 {
-  int v1;
-
-  vox::Mutex::Lock(self + 55);
-  v1 = (int)(uintptr_t)(*(self + 170));
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 24))((uint32_t)(uintptr_t)(*(self + 170)));
-  return vox::Mutex::Unlock(self + 55);
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  if (engine->driver != nullptr)
+    G4_VCALL<void>(engine->driver, 24);
+  return vox::Mutex::Unlock(&engine->engineMutex);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::RegisterStreamType  (binary VA: 0x1021aa0)
 // Original: vox::VoxEngineInternal::RegisterStreamType
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::RegisterStreamType(vox::VoxEngineInternal::Self *self, vox::StreamInterface::Self *(*a2)(void *))
+int vox::VoxEngineInternal::RegisterStreamType(
+    vox::VoxEngineInternal::Self *self, vox::StreamInterface::Self *(*factory)(void *))
 {
-  int result;
-
-  result = *((uint32_t *)self + 136);
-  if ( result > 30 )
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  const int32_t id = engine->streamFactoryCount;
+  if (id >= kMaxRegisteredFactories)
     return -1;
-  *((uint32_t *)self + 136) = result + 1;
-  *((uint32_t *)self + result + 104) = (uint32_t)(uintptr_t)(a2);
-  return result;
+  engine->streamFactoryCount = id + 1;
+  engine->streamFactories[id] = reinterpret_cast<StreamFactoryFn>(factory);
+  return id;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::RegisterDecoderType  (binary VA: 0x1021ad0)
 // Original: vox::VoxEngineInternal::RegisterDecoderType
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::RegisterDecoderType(int a1, int a2)
+int vox::VoxEngineInternal::RegisterDecoderType(int enginePtr, int factory)
 {
-  int result;
-
-  result = *(uint32_t *)(a1 + 676);
-  if ( result > 30 )
+  VoxEngineInternalLayout *engine = AsEngineFromInt(enginePtr);
+  const int32_t id = engine->decoderFactoryCount;
+  if (id >= kMaxRegisteredFactories)
     return -1;
-  *(uint32_t *)(a1 + 676) = result + 1;
-  *(uint32_t *)(a1 + 4 * result + 548) = a2;
-  return result;
+  engine->decoderFactoryCount = id + 1;
+  engine->decoderFactories[id] =
+      reinterpret_cast<DecoderFactoryFn>(static_cast<uintptr_t>(factory));
+  return id;
 }
 
 // ----------------------------------------------------------------------------
@@ -213,198 +1741,163 @@ int vox::VoxEngineInternal::RegisterDecoderType(int a1, int a2)
 // ----------------------------------------------------------------------------
 int vox::VoxEngineInternal::DebugStreamCreate(vox::VoxEngineInternal::Self *self)
 {
-  vox::VoxDebugStreamManager::Self *v1;
-  int DebugStream;
-
-  v1 = *((vox::VoxDebugStreamManager::Self **)self + 191);
-  if ( v1 == nullptr )
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::VoxDebugStreamManager::Self *mgr = engine->debugStreamManager;
+  if (mgr == nullptr)
     return -1;
-  vox::VoxDebugStreamManager::Lock(*((vox::VoxDebugStreamManager::Self **)self + 191));
-  DebugStream = vox::VoxDebugStreamManager::CreateDebugStream(*((vox::VoxDebugStreamManager::Self **)self + 191));
-  vox::VoxDebugStreamManager::Unlock(v1);
-  return DebugStream;
+
+  vox::VoxDebugStreamManager::Lock(mgr);
+  const int streamId = vox::VoxDebugStreamManager::CreateDebugStream(engine->debugStreamManager);
+  vox::VoxDebugStreamManager::Unlock(mgr);
+  return streamId;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::DebugStreamDestroy  (binary VA: 0x1021b70)
 // Original: vox::VoxEngineInternal::DebugStreamDestroy
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::DebugStreamDestroy(vox::VoxEngineInternal::Self *self, int a2)
+int vox::VoxEngineInternal::DebugStreamDestroy(vox::VoxEngineInternal::Self *self, int streamId)
 {
-  int result;
-  vox::VoxDebugStreamManager::Self *v3;
-  uint8_t v4;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::VoxDebugStreamManager::Self *mgr = engine->debugStreamManager;
+  if (mgr == nullptr)
+    return 0;
 
-  result = 0;
-  v3 = *((vox::VoxDebugStreamManager::Self **)self + 191);
-  if ( v3 != nullptr )
-  {
-    vox::VoxDebugStreamManager::Lock(*((vox::VoxDebugStreamManager::Self **)self + 191));
-    v4 = vox::VoxDebugStreamManager::DestroyDebugStream(*((vox::VoxDebugStreamManager::Self **)self + 191), a2);
-    vox::VoxDebugStreamManager::Unlock(v3);
-    return v4;
-  }
-  return result;
+  vox::VoxDebugStreamManager::Lock(mgr);
+  const uint8_t destroyed =
+      vox::VoxDebugStreamManager::DestroyDebugStream(engine->debugStreamManager, streamId);
+  vox::VoxDebugStreamManager::Unlock(mgr);
+  return destroyed;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::DebugStreamGetMessageCount  (binary VA: 0x1021be0)
 // Original: vox::VoxEngineInternal::DebugStreamGetMessageCount
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::DebugStreamGetMessageCount(vox::VoxEngineInternal::Self *self, int a2)
+int vox::VoxEngineInternal::DebugStreamGetMessageCount(
+    vox::VoxEngineInternal::Self *self, int streamId)
 {
-  vox::VoxDebugStreamManager::Self *v2;
-  int Stream;
-  uint32_t *v4;
-  int i;
-
-  v2 = *((vox::VoxDebugStreamManager::Self **)self + 191);
-  if ( v2 == nullptr )
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::VoxDebugStreamManager::Self *mgr = engine->debugStreamManager;
+  if (mgr == nullptr)
     return -1;
-  vox::VoxDebugStreamManager::Lock(*((vox::VoxDebugStreamManager::Self **)self + 191));
-  Stream = (int)(uintptr_t)(vox::VoxDebugStreamManager::GetStream(*((vox::VoxDebugStreamManager::Self **)self + 191), a2));
-  if ( Stream == 0 || *(uint8_t *)(Stream + 53) != 0 )
+
+  vox::VoxDebugStreamManager::Lock(mgr);
+  auto *stream = reinterpret_cast<VoxDebugStreamLayout *>(
+      vox::VoxDebugStreamManager::GetStream(engine->debugStreamManager, streamId));
+  int count = -1;
+  if (stream != nullptr && stream->isDestroyed == 0)
   {
-    i = -1;
-    vox::VoxDebugStreamManager::Unlock(v2);
+    count = 0;
+    for (VoxListHead *node = stream->messageQueue.next;
+         node != &stream->messageQueue;
+         node = node->next)
+    {
+      ++count;
+    }
   }
-  else
-  {
-    v4 = *(uint32_t **)(Stream + 8);
-    for ( i = 0; (uint32_t *)(Stream + 8) != v4; ++i )
-      v4 = (uint32_t *)*v4;
-    vox::VoxDebugStreamManager::Unlock(v2);
-  }
-  return i;
+  vox::VoxDebugStreamManager::Unlock(mgr);
+  return count;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::DebugStreamGetTopMessageSize  (binary VA: 0x1021c70)
 // Original: vox::VoxEngineInternal::DebugStreamGetTopMessageSize
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::DebugStreamGetTopMessageSize(vox::VoxEngineInternal::Self *self, int a2)
+int vox::VoxEngineInternal::DebugStreamGetTopMessageSize(
+    vox::VoxEngineInternal::Self *self, int streamId)
 {
-  vox::VoxDebugStreamManager::Self *v2;
-  int Stream;
-  int v4;
-  int v6;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::VoxDebugStreamManager::Self *mgr = engine->debugStreamManager;
+  if (mgr == nullptr)
+    return -1;
 
-  v2 = *((vox::VoxDebugStreamManager::Self **)self + 191);
-  if ( v2 == nullptr )
-    return -1;
-  vox::VoxDebugStreamManager::Lock(*((vox::VoxDebugStreamManager::Self **)self + 191));
-  Stream = (int)(uintptr_t)(vox::VoxDebugStreamManager::GetStream(*((vox::VoxDebugStreamManager::Self **)self + 191), a2));
-  if ( Stream == 0 || *(uint8_t *)(Stream + 53) != 0 || (v4 = *(uint32_t *)(Stream + 8)) == Stream + 8 )
+  vox::VoxDebugStreamManager::Lock(mgr);
+  auto *stream = reinterpret_cast<VoxDebugStreamLayout *>(
+      vox::VoxDebugStreamManager::GetStream(engine->debugStreamManager, streamId));
+  int sizeWithNull = -1;
+  if (stream != nullptr && stream->isDestroyed == 0 && !stream->messageQueue.IsEmpty())
   {
-    vox::VoxDebugStreamManager::Unlock(v2);
-    return -1;
+    auto *front = reinterpret_cast<VoxListNodeCowString *>(stream->messageQueue.next);
+    sizeWithNull = static_cast<int>(*(front->strData - 3)) + 1;
   }
-  else
-  {
-    v6 = *(uint32_t *)(*(uint32_t *)(v4 + 8) - 12) + 1;
-    vox::VoxDebugStreamManager::Unlock(v2);
-    return v6;
-  }
+  vox::VoxDebugStreamManager::Unlock(mgr);
+  return sizeWithNull;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::DebugStreamGetMessage  (binary VA: 0x1021d10)
 // Original: vox::VoxEngineInternal::DebugStreamGetMessage
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::DebugStreamGetMessage(vox::VoxEngineInternal::Self *self, int a2, char *dest, int a4)
+int vox::VoxEngineInternal::DebugStreamGetMessage(
+    vox::VoxEngineInternal::Self *self, int streamId, char *dest, int bufferSize)
 {
-  int result;
-  vox::VoxDebugStreamManager::Self *v5;
-  int Stream;
-  int v7;
-  int v8;
-  uint32_t *src;
-  uint32_t *v10;
-  int v11;
-  size_t n;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::VoxDebugStreamManager::Self *mgr = engine->debugStreamManager;
+  if (mgr == nullptr)
+    return 0;
 
-  result = 0;
-  v5 = *((vox::VoxDebugStreamManager::Self **)self + 191);
-  if ( v5 != nullptr )
+  vox::VoxDebugStreamManager::Lock(mgr);
+  auto *stream = reinterpret_cast<VoxDebugStreamLayout *>(
+      vox::VoxDebugStreamManager::GetStream(engine->debugStreamManager, streamId));
+  if (stream == nullptr || stream->isDestroyed != 0 || stream->messageQueue.IsEmpty())
   {
-    vox::VoxDebugStreamManager::Lock(*((vox::VoxDebugStreamManager::Self **)self + 191));
-    Stream = (int)(uintptr_t)(vox::VoxDebugStreamManager::GetStream(*((vox::VoxDebugStreamManager::Self **)self + 191), a2));
-    v7 = Stream;
-    if ( Stream == 0
-      || *(uint8_t *)(Stream + 53) != 0
-      || (v8 = *(uint32_t *)(Stream + 8)) == v7 + 8
-      || (int32_t)(*((src = *(uint32_t **)(v8 + 8)) - 3)) >= a4 )
-    {
-      vox::VoxDebugStreamManager::Unlock(v5);
-      return 0;
-    }
-    else
-    {
-      n = *(src - 3);
-      memcpy(dest, src, n);
-      dest[n] = 0;
-      v10 = *(uint32_t **)(v7 + 8);
-      sub_1901940(v10);
-      v11 = v10[2];
-      if ( (uint32_t *)(v11 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v11 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy((void *)(v11 - 12));
-      }
-      VoxFreeInternal(v10);
-      vox::VoxDebugStreamManager::Unlock(v5);
-      return 1;
-    }
+    vox::VoxDebugStreamManager::Unlock(mgr);
+    return 0;
   }
-  return result;
+
+  auto *front = reinterpret_cast<VoxListNodeCowString *>(stream->messageQueue.next);
+  uint32_t *strData = front->strData;
+  const int32_t msgLen = static_cast<int32_t>(*(strData - 3));
+  if (msgLen >= bufferSize)
+  {
+    vox::VoxDebugStreamManager::Unlock(mgr);
+    return 0;
+  }
+
+  std::memcpy(dest, strData, static_cast<size_t>(msgLen));
+  dest[msgLen] = '\0';
+
+  ListUnhook(front);
+  ReleaseCowStringRep(front->strData);
+  VoxFree(front);
+  vox::VoxDebugStreamManager::Unlock(mgr);
+  return 1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::DebugStreamSendCommand  (binary VA: 0x1021e20)
 // Original: vox::VoxEngineInternal::DebugStreamSendCommand
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::DebugStreamSendCommand(vox::VoxEngineInternal::Self *self, int a2, char *a3)
+int vox::VoxEngineInternal::DebugStreamSendCommand(
+    vox::VoxEngineInternal::Self *self, int streamId, char *command)
 {
-  vox::VoxDebugStreamManager::Self *v3;
-  int Stream;
-  int v6;
-  int v7;
-  void *v8;
-  int v9;
-  int v10;
-  uint32_t v11[4];
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::VoxDebugStreamManager::Self *mgr = engine->debugStreamManager;
+  if (command == nullptr || mgr == nullptr)
+    return 0;
 
-  v3 = *((vox::VoxDebugStreamManager::Self **)self + 191);
-  if ( a3 == nullptr || v3 == nullptr )
-    return 0;
-  vox::VoxDebugStreamManager::Lock(*((vox::VoxDebugStreamManager::Self **)self + 191));
-  Stream = (int)(uintptr_t)(vox::VoxDebugStreamManager::GetStream(*((vox::VoxDebugStreamManager::Self **)self + 191), a2));
-  v6 = Stream;
-  if ( Stream != 0 && *(uint8_t *)(Stream + 53) == 0 )
+  vox::VoxDebugStreamManager::Lock(mgr);
+  auto *stream = reinterpret_cast<VoxDebugStreamLayout *>(
+      vox::VoxDebugStreamManager::GetStream(engine->debugStreamManager, streamId));
+  if (stream == nullptr || stream->isDestroyed != 0)
   {
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(v11), a3, (int)(uintptr_t)(&v10));
-    v7 = VoxAllocInternal(0xCu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-    if ( v7 != -8 )
-    {
-      v9 = v7;
-      g4_std::string::construct_copy(v7 + 8, v11);
-      v7 = v9;
-    }
-    sub_1901920(v7, v6);
-    v8 = (void *)(v11[0] - 12);
-    if ( (uint32_t *)(v11[0] - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v11[0] - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v8);
-    }
-    vox::VoxDebugStreamManager::Unlock(v3);
-    return 1;
-  }
-  else
-  {
-    vox::VoxDebugStreamManager::Unlock(v3);
+    vox::VoxDebugStreamManager::Unlock(mgr);
     return 0;
   }
+
+  uint32_t *cmdStr = nullptr;
+  g4_std::string::construct_from_cstr(&cmdStr, command);
+
+  auto *node = static_cast<VoxListNodeCowString *>(
+      VoxAlloc(sizeof(VoxListNodeCowString), kVoxMemoryFile, "internal_new", 181));
+  if (reinterpret_cast<uintptr_t>(node) != static_cast<uintptr_t>(-8))
+    g4_std::string::construct_copy(&node->strData, &cmdStr);
+  ListHook(node, &stream->commandQueue);
+
+  ReleaseCowStringRep(cmdStr);
+  vox::VoxDebugStreamManager::Unlock(mgr);
+  return 1;
 }
 
 // ----------------------------------------------------------------------------
@@ -413,7 +1906,8 @@ int vox::VoxEngineInternal::DebugStreamSendCommand(vox::VoxEngineInternal::Self 
 // ----------------------------------------------------------------------------
 long double vox::VoxEngineInternal::GetInitTime(vox::VoxEngineInternal::Self *self)
 {
-  return *(double *)((char *)self + 772);
+  const VoxEngineInternalLayout *engine = AsEngine(self);
+  return ReadSplitDouble(engine->initTimeLo, engine->initTimeHi);
 }
 
 // ----------------------------------------------------------------------------
@@ -422,316 +1916,42 @@ long double vox::VoxEngineInternal::GetInitTime(vox::VoxEngineInternal::Self *se
 // ----------------------------------------------------------------------------
 int vox::VoxEngineInternal::Update3D(vox::VoxEngineInternal::Self *self)
 {
-  int result;
-  bool v2;
-  uint32_t v3[9];
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  if (engine->driver == nullptr)
+    return 0;
 
-  result = *((uint32_t *)self + 170);
-  if ( result != 0 )
+  int lastResult = static_cast<int>(reinterpret_cast<uintptr_t>(engine->driver));
+
+  auto flushParam = [&](int dirtyIndex, int paramId, void *valuePtr) {
+    if (engine->dirty3DParams[dirtyIndex] != 0)
+    {
+      lastResult = G4_VCALL<int>(engine->driver, 40, paramId, valuePtr);
+      engine->dirty3DParams[dirtyIndex] = 0;
+    }
+  };
+
+  flushParam(0, 0, &engine->general3DParams.dopplerFactor);
+  flushParam(1, 1, &engine->general3DParams.speedOfSound);
+  flushParam(2, 2, &engine->general3DParams.distanceModel);
+  flushParam(3, 3, &engine->general3DParams.coordSystem);
+  flushParam(4, 4, engine->listenerPosition);
+  flushParam(5, 5, engine->listenerVelocity);
+
+  if (engine->dirty3DParams[6] != 0)
   {
-    if ( *((uint8_t *)self + 380) != 0 )
-    {
-      result = G4_VCALL<int>(result, 40, 0, (char *)self + 272);
-      *((uint8_t *)self + 380) = 0;
-    }
-    if ( *((uint8_t *)self + 381) != 0 )
-    {
-      result = (*(int (**)(uint32_t, int, char *))(**((uint32_t **)self + 170) + 40))(
-                 *((uint32_t *)self + 170),
-                 1,
-                 (char *)self + 276);
-      *((uint8_t *)self + 381) = 0;
-    }
-    if ( *((uint8_t *)self + 382) != 0 )
-    {
-      result = (*(int (**)(uint32_t, int, char *))(**((uint32_t **)self + 170) + 40))(
-                 *((uint32_t *)self + 170),
-                 2,
-                 (char *)self + 280);
-      *((uint8_t *)self + 382) = 0;
-    }
-    if ( *((uint8_t *)self + 383) != 0 )
-    {
-      result = (*(int (**)(uint32_t, int, char *))(**((uint32_t **)self + 170) + 40))(
-                 *((uint32_t *)self + 170),
-                 3,
-                 (char *)self + 284);
-      *((uint8_t *)self + 383) = 0;
-    }
-    if ( *((uint8_t *)self + 384) != 0 )
-    {
-      result = (*(int (**)(uint32_t, int, char *))(**((uint32_t **)self + 170) + 40))(
-                 *((uint32_t *)self + 170),
-                 4,
-                 (char *)self + 224);
-      *((uint8_t *)self + 384) = 0;
-    }
-    if ( *((uint8_t *)self + 385) != 0 )
-    {
-      result = (*(int (**)(uint32_t, int, char *))(**((uint32_t **)self + 170) + 40))(
-                 *((uint32_t *)self + 170),
-                 5,
-                 (char *)self + 236);
-      *((uint8_t *)self + 385) = 0;
-    }
-    if ( *((uint8_t *)self + 386) != 0 )
-    {
-      std::memcpy(v3, (char *)self + 248, 24);
-      result = (*(int (**)(uint32_t, int, uint32_t *))(**((uint32_t **)self + 170) + 40))(
-                 *((uint32_t *)self + 170),
-                 6,
-                 v3);
-      v2 = *((uint8_t *)self + 387) == 0;
-      *((uint8_t *)self + 386) = 0;
-      if ( v2 )
-      {
-LABEL_16:
-        if ( *((uint8_t *)self + 388) == 0 )
-          goto LABEL_17;
-        goto LABEL_37;
-      }
-    }
-    else if ( *((uint8_t *)self + 387) == 0 )
-    {
-      goto LABEL_16;
-    }
-    result = (*(int (**)(uint32_t, int, char *))(**((uint32_t **)self + 170) + 40))(
-               *((uint32_t *)self + 170),
-               7,
-               (char *)self + 308);
-    v2 = *((uint8_t *)self + 388) == 0;
-    *((uint8_t *)self + 387) = 0;
-    if ( v2 )
-    {
-LABEL_17:
-      if ( *((uint8_t *)self + 389) == 0 )
-        goto LABEL_18;
-      goto LABEL_38;
-    }
-LABEL_37:
-    result = (*(int (**)(uint32_t, int, char *))(**((uint32_t **)self + 170) + 40))(
-               *((uint32_t *)self + 170),
-               8,
-               (char *)self + 312);
-    v2 = *((uint8_t *)self + 389) == 0;
-    *((uint8_t *)self + 388) = 0;
-    if ( v2 )
-    {
-LABEL_18:
-      if ( *((uint8_t *)self + 390) == 0 )
-        goto LABEL_19;
-      goto LABEL_39;
-    }
-LABEL_38:
-    result = (*(int (**)(uint32_t, int, char *))(**((uint32_t **)self + 170) + 40))(
-               *((uint32_t *)self + 170),
-               9,
-               (char *)self + 316);
-    v2 = *((uint8_t *)self + 390) == 0;
-    *((uint8_t *)self + 389) = 0;
-    if ( v2 )
-    {
-LABEL_19:
-      if ( *((uint8_t *)self + 391) == 0 )
-        goto LABEL_20;
-      goto LABEL_40;
-    }
-LABEL_39:
-    result = (*(int (**)(uint32_t, int, char *))(**((uint32_t **)self + 170) + 40))(
-               *((uint32_t *)self + 170),
-               10,
-               (char *)self + 320);
-    v2 = *((uint8_t *)self + 391) == 0;
-    *((uint8_t *)self + 390) = 0;
-    if ( v2 )
-    {
-LABEL_20:
-      if ( *((uint8_t *)self + 392) == 0 )
-        goto LABEL_21;
-      goto LABEL_41;
-    }
-LABEL_40:
-    result = (*(int (**)(uint32_t, int, char *))(**((uint32_t **)self + 170) + 40))(
-               *((uint32_t *)self + 170),
-               11,
-               (char *)self + 324);
-    v2 = *((uint8_t *)self + 392) == 0;
-    *((uint8_t *)self + 391) = 0;
-    if ( v2 )
-    {
-LABEL_21:
-      if ( *((uint8_t *)self + 393) == 0 )
-        goto LABEL_22;
-      goto LABEL_42;
-    }
-LABEL_41:
-    result = (*(int (**)(uint32_t, int, char *))(**((uint32_t **)self + 170) + 40))(
-               *((uint32_t *)self + 170),
-               12,
-               (char *)self + 328);
-    v2 = *((uint8_t *)self + 393) == 0;
-    *((uint8_t *)self + 392) = 0;
-    if ( v2 )
-    {
-LABEL_22:
-      if ( *((uint8_t *)self + 394) == 0 )
-        goto LABEL_23;
-      goto LABEL_43;
-    }
-LABEL_42:
-    result = (*(int (**)(uint32_t, int, char *))(**((uint32_t **)self + 170) + 40))(
-               *((uint32_t *)self + 170),
-               13,
-               (char *)self + 332);
-    v2 = *((uint8_t *)self + 394) == 0;
-    *((uint8_t *)self + 393) = 0;
-    if ( v2 )
-    {
-LABEL_23:
-      if ( *((uint8_t *)self + 395) == 0 )
-        goto LABEL_24;
-      goto LABEL_44;
-    }
-LABEL_43:
-    result = (*(int (**)(uint32_t, int, char *))(**((uint32_t **)self + 170) + 40))(
-               *((uint32_t *)self + 170),
-               14,
-               (char *)self + 336);
-    v2 = *((uint8_t *)self + 395) == 0;
-    *((uint8_t *)self + 394) = 0;
-    if ( v2 )
-    {
-LABEL_24:
-      if ( *((uint8_t *)self + 396) == 0 )
-        goto LABEL_25;
-      goto LABEL_45;
-    }
-LABEL_44:
-    result = (*(int (**)(uint32_t, int, char *))(**((uint32_t **)self + 170) + 40))(
-               *((uint32_t *)self + 170),
-               15,
-               (char *)self + 340);
-    v2 = *((uint8_t *)self + 396) == 0;
-    *((uint8_t *)self + 395) = 0;
-    if ( v2 )
-    {
-LABEL_25:
-      if ( *((uint8_t *)self + 397) == 0 )
-        goto LABEL_26;
-      goto LABEL_46;
-    }
-LABEL_45:
-    result = (*(int (**)(uint32_t, int, char *))(**((uint32_t **)self + 170) + 40))(
-               *((uint32_t *)self + 170),
-               16,
-               (char *)self + 344);
-    v2 = *((uint8_t *)self + 397) == 0;
-    *((uint8_t *)self + 396) = 0;
-    if ( v2 )
-    {
-LABEL_26:
-      if ( *((uint8_t *)self + 398) == 0 )
-        goto LABEL_27;
-      goto LABEL_47;
-    }
-LABEL_46:
-    result = (*(int (**)(uint32_t, int, char *))(**((uint32_t **)self + 170) + 40))(
-               *((uint32_t *)self + 170),
-               17,
-               (char *)self + 348);
-    v2 = *((uint8_t *)self + 398) == 0;
-    *((uint8_t *)self + 397) = 0;
-    if ( v2 )
-    {
-LABEL_27:
-      if ( *((uint8_t *)self + 399) == 0 )
-        goto LABEL_28;
-      goto LABEL_48;
-    }
-LABEL_47:
-    result = (*(int (**)(uint32_t, int, char *))(**((uint32_t **)self + 170) + 40))(
-               *((uint32_t *)self + 170),
-               18,
-               (char *)self + 352);
-    v2 = *((uint8_t *)self + 399) == 0;
-    *((uint8_t *)self + 398) = 0;
-    if ( v2 )
-    {
-LABEL_28:
-      if ( *((uint8_t *)self + 400) == 0 )
-        goto LABEL_29;
-      goto LABEL_49;
-    }
-LABEL_48:
-    result = (*(int (**)(uint32_t, int, char *))(**((uint32_t **)self + 170) + 40))(
-               *((uint32_t *)self + 170),
-               19,
-               (char *)self + 356);
-    v2 = *((uint8_t *)self + 400) == 0;
-    *((uint8_t *)self + 399) = 0;
-    if ( v2 )
-    {
-LABEL_29:
-      if ( *((uint8_t *)self + 401) == 0 )
-        goto LABEL_30;
-      goto LABEL_50;
-    }
-LABEL_49:
-    result = (*(int (**)(uint32_t, int, char *))(**((uint32_t **)self + 170) + 40))(
-               *((uint32_t *)self + 170),
-               20,
-               (char *)self + 360);
-    v2 = *((uint8_t *)self + 401) == 0;
-    *((uint8_t *)self + 400) = 0;
-    if ( v2 )
-    {
-LABEL_30:
-      if ( *((uint8_t *)self + 402) == 0 )
-        goto LABEL_31;
-      goto LABEL_51;
-    }
-LABEL_50:
-    result = (*(int (**)(uint32_t, int, char *))(**((uint32_t **)self + 170) + 40))(
-               *((uint32_t *)self + 170),
-               21,
-               (char *)self + 364);
-    v2 = *((uint8_t *)self + 402) == 0;
-    *((uint8_t *)self + 401) = 0;
-    if ( v2 )
-    {
-LABEL_31:
-      if ( *((uint8_t *)self + 403) != 0 )
-      {
-LABEL_52:
-        result = (*(int (**)(uint32_t, int, char *))(**((uint32_t **)self + 170) + 40))(
-                   *((uint32_t *)self + 170),
-                   23,
-                   (char *)self + 372);
-        *((uint8_t *)self + 403) = 0;
-      }
-LABEL_32:
-      if ( *((uint8_t *)self + 404) != 0 )
-      {
-        result = (*(int (**)(uint32_t, int, char *))(**((uint32_t **)self + 170) + 40))(
-                   *((uint32_t *)self + 170),
-                   24,
-                   (char *)self + 376);
-        *((uint8_t *)self + 404) = 0;
-      }
-      return result;
-    }
-LABEL_51:
-    result = (*(int (**)(uint32_t, int, char *))(**((uint32_t **)self + 170) + 40))(
-               *((uint32_t *)self + 170),
-               22,
-               (char *)self + 368);
-    v2 = *((uint8_t *)self + 403) == 0;
-    *((uint8_t *)self + 402) = 0;
-    if ( v2 )
-      goto LABEL_32;
-    goto LABEL_52;
+    float orientationCopy[6];
+    std::memcpy(orientationCopy, engine->listenerOrientation, sizeof(orientationCopy));
+    lastResult = G4_VCALL<int>(engine->driver, 40, 6, orientationCopy);
+    engine->dirty3DParams[6] = 0;
   }
-  return result;
+
+  for (int i = 0; i < 18; ++i)
+  {
+    const int paramId = 7 + i;
+    flushParam(paramId, paramId, &engine->general3DParams.extendedParams[i]);
+  }
+
+  return lastResult;
 }
 
 // ----------------------------------------------------------------------------
@@ -740,97 +1960,73 @@ LABEL_51:
 // ----------------------------------------------------------------------------
 char * vox::VoxEngineInternal::UpdateDSP(vox::VoxEngineInternal::Self *self)
 {
-  char *v1;
-  char *result;
-  uint32_t *v3;
-  int v4;
-  void **v5;
-
-  v1 = (char *)self + 408;
-  while ( 1 )
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  while (!engine->busRoutingChanges.IsEmpty())
   {
-    result = *((char **)self + 102);
-    if ( v1 == result )
-      break;
-    while ( 1 )
+    auto *node = reinterpret_cast<VoxListNodePtr *>(engine->busRoutingChanges.prev);
+    auto *change = static_cast<BusRoutingChange *>(node->value);
+    ListUnhook(node);
+    VoxFree(node);
+
+    if (engine->driver != nullptr)
+      G4_VCALL<void>(engine->driver, 44, 0, change);
+
+    if (change != nullptr)
     {
-      do
-        result = *(char **)result;
-      while ( v1 != result );
-      v3 = *((uint32_t **)self + 103);
-      v5 = (void **)v3[2];
-      sub_1901940(v3);
-      VoxFreeInternal(v3);
-      v4 = *((uint32_t *)self + 170);
-      if ( v4 != 0 )
-        G4_VCALL<void>(v4, 44, 0, v5);
-      if ( v5 == nullptr )
-        break;
-      if ( *v5 != nullptr )
-        VoxFreeInternal(*v5);
-      if ( v5[1] != nullptr )
-        VoxFreeInternal(v5[1]);
-      VoxFreeInternal(v5);
-      result = *((char **)self + 102);
-      if ( v1 == result )
-        return result;
+      if (change->sourceBusName != nullptr)
+        VoxFree(change->sourceBusName);
+      if (change->destBusName != nullptr)
+        VoxFree(change->destBusName);
+      VoxFree(change);
     }
   }
-  return result;
+  return reinterpret_cast<char *>(engine->busRoutingChanges.next);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::LoadGroupSnapshotConfiguration  (binary VA: 0x10226c0)
 // Original: vox::VoxEngineInternal::LoadGroupSnapshotConfiguration
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::LoadGroupSnapshotConfiguration(pthread_mutex_t **self, const char *a2)
+int vox::VoxEngineInternal::LoadGroupSnapshotConfiguration(
+    pthread_mutex_t **self, const char *configPath)
 {
-  vox::GroupManager::Self *v2;
-  int SnapshotConfiguration;
-
-  vox::Mutex::Lock(self + 55);
-  v2 = (vox::GroupManager::Self *)*(self + 54);
-  SnapshotConfiguration = 0;
-  if ( v2 != nullptr )
-    SnapshotConfiguration = vox::GroupManager::LoadSnapshotConfiguration(v2, a2);
-  vox::Mutex::Unlock(self + 55);
-  return SnapshotConfiguration;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  int result = 0;
+  if (engine->groupManager != nullptr)
+    result = vox::GroupManager::LoadSnapshotConfiguration(engine->groupManager, configPath);
+  vox::Mutex::Unlock(&engine->engineMutex);
+  return result;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::PushGroupSnapshot  (binary VA: 0x1022730)
 // Original: vox::VoxEngineInternal::PushGroupSnapshot
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::PushGroupSnapshot(pthread_mutex_t **self, char *a2)
+int vox::VoxEngineInternal::PushGroupSnapshot(pthread_mutex_t **self, char *snapshotName)
 {
-  vox::GroupManager::Self *v2;
-  int v3;
-
-  vox::Mutex::Lock(self + 55);
-  v2 = (vox::GroupManager::Self *)*(self + 54);
-  v3 = 0;
-  if ( v2 != nullptr )
-    v3 = vox::GroupManager::PushGroupSnapshot(v2, a2);
-  vox::Mutex::Unlock(self + 55);
-  return v3;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  int result = 0;
+  if (engine->groupManager != nullptr)
+    result = vox::GroupManager::PushGroupSnapshot(engine->groupManager, snapshotName);
+  vox::Mutex::Unlock(&engine->engineMutex);
+  return result;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::PopGroupSnapshot  (binary VA: 0x10227a0)
 // Original: vox::VoxEngineInternal::PopGroupSnapshot
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::PopGroupSnapshot(pthread_mutex_t **self, char *a2)
+int vox::VoxEngineInternal::PopGroupSnapshot(pthread_mutex_t **self, char *snapshotName)
 {
-  vox::GroupManager::Self *v2;
-  int v3;
-
-  vox::Mutex::Lock(self + 55);
-  v2 = (vox::GroupManager::Self *)*(self + 54);
-  v3 = 0;
-  if ( v2 != nullptr )
-    v3 = vox::GroupManager::PopGroupSnapshot(v2, a2);
-  vox::Mutex::Unlock(self + 55);
-  return v3;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  int result = 0;
+  if (engine->groupManager != nullptr)
+    result = vox::GroupManager::PopGroupSnapshot(engine->groupManager, snapshotName);
+  vox::Mutex::Unlock(&engine->engineMutex);
+  return result;
 }
 
 // ----------------------------------------------------------------------------
@@ -839,25 +2035,25 @@ int vox::VoxEngineInternal::PopGroupSnapshot(pthread_mutex_t **self, char *a2)
 // ----------------------------------------------------------------------------
 pthread_mutex_t * vox::VoxEngineInternal::ResetGroupSnapshot(vox::VoxEngineInternal::Self *self)
 {
-  vox::Mutex::Lock((pthread_mutex_t **)self + 55);
-  if ( *((uint32_t *)self + 54) != 0 )
-    vox::GroupManager::ResetGroupSnapshot(*((vox::GroupManager::Self **)self + 54));
-  return vox::Mutex::Unlock((pthread_mutex_t **)self + 55);
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  if (engine->groupManager != nullptr)
+    vox::GroupManager::ResetGroupSnapshot(engine->groupManager);
+  return vox::Mutex::Unlock(&engine->engineMutex);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::SetMasterGain  (binary VA: 0x1022880)
 // Original: vox::VoxEngineInternal::SetMasterGain
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::VoxEngineInternal::SetMasterGain(pthread_mutex_t **self, float a2, float a3)
+pthread_mutex_t * vox::VoxEngineInternal::SetMasterGain(
+    pthread_mutex_t **self, float gain, float fadeTimeSec)
 {
-  vox::GroupManager::Self *v3;
-
-  vox::Mutex::Lock(self + 55);
-  v3 = (vox::GroupManager::Self *)*(self + 54);
-  if ( v3 != nullptr )
-    vox::GroupManager::SetVolume(v3, 0, fmaxf(fminf(a2, 1.0), 0.0), a3);
-  return vox::Mutex::Unlock(self + 55);
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  if (engine->groupManager != nullptr)
+    vox::GroupManager::SetVolume(engine->groupManager, 0, fmaxf(fminf(gain, 1.0f), 0.0f), fadeTimeSec);
+  return vox::Mutex::Unlock(&engine->engineMutex);
 }
 
 // ----------------------------------------------------------------------------
@@ -866,38 +2062,38 @@ pthread_mutex_t * vox::VoxEngineInternal::SetMasterGain(pthread_mutex_t **self, 
 // ----------------------------------------------------------------------------
 long double vox::VoxEngineInternal::GetMasterGain(pthread_mutex_t **self)
 {
-  vox::GroupManager::Self *v1;
-  long double result = 0.0;
-
-  vox::Mutex::Lock(self + 55);
-  v1 = (vox::GroupManager::Self *)*(self + 54);
-  if ( v1 != nullptr )
-    result = vox::GroupManager::GetVolume(v1, 0);
-  vox::Mutex::Unlock(self + 55);
-  return result;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  long double gain = 0.0;
+  vox::Mutex::Lock(&engine->engineMutex);
+  if (engine->groupManager != nullptr)
+    gain = vox::GroupManager::GetVolume(engine->groupManager, 0);
+  vox::Mutex::Unlock(&engine->engineMutex);
+  return gain;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::SetDataSourceToUpdate  (binary VA: 0x1022980)
 // Original: vox::VoxEngineInternal::SetDataSourceToUpdate
 // ----------------------------------------------------------------------------
-void vox::VoxEngineInternal::SetDataSourceToUpdate(pthread_mutex_t **self, vox::DataObj::Self *a2)
+void vox::VoxEngineInternal::SetDataSourceToUpdate(
+    pthread_mutex_t **self, vox::DataObj::Self *dataObjSelf)
 {
-  int v2;
+  if (dataObjSelf == nullptr)
+    return;
 
-  if ( a2 != nullptr )
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  DataObjLayout *dataObj = AsDataObj(dataObjSelf);
+  vox::Mutex::Lock(&engine->dataUpdateQueueMutex);
+  if (dataObj->isQueuedForUpdate == 0)
   {
-    vox::Mutex::Lock(self + 27);
-    if ( *((uint8_t *)a2 + 76) == 0 )
-    {
-      *((uint8_t *)a2 + 76) = 1;
-      v2 = VoxAllocInternal(0xCu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-      if ( v2 != -8 )
-        *(uint32_t *)(v2 + 8) = (uint32_t)(uintptr_t)(a2);
-      sub_1901920(v2, self + 25);
-    }
-    vox::Mutex::Unlock(self + 27);
+    dataObj->isQueuedForUpdate = 1;
+    auto *node = static_cast<VoxListNodePtr *>(
+        VoxAlloc(sizeof(VoxListNodePtr), kVoxMemoryFile, "internal_new", 181));
+    if (reinterpret_cast<uintptr_t>(node) != static_cast<uintptr_t>(-8))
+      node->value = dataObj;
+    ListHook(node, &engine->dataSourcesToUpdate);
   }
+  vox::Mutex::Unlock(&engine->dataUpdateQueueMutex);
 }
 
 // ----------------------------------------------------------------------------
@@ -906,16 +2102,14 @@ void vox::VoxEngineInternal::SetDataSourceToUpdate(pthread_mutex_t **self, vox::
 // ----------------------------------------------------------------------------
 int vox::VoxEngineInternal::GetCurrentDataSourceToUpdate(pthread_mutex_t **self)
 {
-  uint32_t *v1;
-  int v2;
-
-  vox::Mutex::Lock(self + 27);
-  v1 = (uint32_t *)(*(self + 25));
-  v2 = v1[2];
-  sub_1901940(v1);
-  VoxFreeInternal(v1);
-  vox::Mutex::Unlock(self + 27);
-  return v2;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->dataUpdateQueueMutex);
+  auto *front = reinterpret_cast<VoxListNodePtr *>(engine->dataSourcesToUpdate.next);
+  void *dataObj = front->value;
+  ListUnhook(front);
+  VoxFree(front);
+  vox::Mutex::Unlock(&engine->dataUpdateQueueMutex);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(dataObj));
 }
 
 // ----------------------------------------------------------------------------
@@ -924,403 +2118,328 @@ int vox::VoxEngineInternal::GetCurrentDataSourceToUpdate(pthread_mutex_t **self)
 // ----------------------------------------------------------------------------
 int vox::VoxEngineInternal::GetDataSourcesToUpdateSize(pthread_mutex_t **self)
 {
-  vox::VoxEngineInternal::Self *v1;
-  int i;
-
-  vox::Mutex::Lock(self + 27);
-  v1 = (vox::VoxEngineInternal::Self *)*(self + 25);
-  for ( i = 0; self + 25 != (pthread_mutex_t **)v1; ++i )
-    v1 = *(vox::VoxEngineInternal::Self **)v1;
-  vox::Mutex::Unlock(self + 27);
-  return i;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->dataUpdateQueueMutex);
+  int count = 0;
+  for (VoxListHead *node = engine->dataSourcesToUpdate.next;
+       node != &engine->dataSourcesToUpdate;
+       node = node->next)
+  {
+    ++count;
+  }
+  vox::Mutex::Unlock(&engine->dataUpdateQueueMutex);
+  return count;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::AddGroup  (binary VA: 0x1022af0)
 // Original: vox::VoxEngineInternal::AddGroup
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::AddGroup(int a1, int a2)
+int vox::VoxEngineInternal::AddGroup(int enginePtr, int settings)
 {
-  int v2;
-  int v3;
-
-  vox::Mutex::Lock((pthread_mutex_t **)(a1 + 220));
-  v2 = *(uint32_t *)(a1 + 216);
-  v3 = -1;
-  if ( v2 != 0 )
-    v3 = vox::GroupManager::AddGroup(v2, a2);
-  vox::Mutex::Unlock((pthread_mutex_t **)(a1 + 220));
-  return v3;
+  VoxEngineInternalLayout *engine = AsEngineFromInt(enginePtr);
+  vox::Mutex::Lock(&engine->engineMutex);
+  int groupId = -1;
+  if (engine->groupManager != nullptr)
+  {
+    groupId = vox::GroupManager::AddGroup(
+        static_cast<int>(reinterpret_cast<uintptr_t>(engine->groupManager)), settings);
+  }
+  vox::Mutex::Unlock(&engine->engineMutex);
+  return groupId;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::ReconfigureGroup  (binary VA: 0x1022b60)
 // Original: vox::VoxEngineInternal::ReconfigureGroup
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::ReconfigureGroup(int a1, int a2, int a3)
+int vox::VoxEngineInternal::ReconfigureGroup(int enginePtr, int groupId, int settings)
 {
-  vox::GroupManager::Self *v3;
-  int v4;
-
-  vox::Mutex::Lock((pthread_mutex_t **)(a1 + 220));
-  v3 = *(vox::GroupManager::Self **)(a1 + 216);
-  v4 = 0;
-  if ( v3 != nullptr )
-    v4 = vox::GroupManager::ReconfigureGroup(v3, a2, a3);
-  vox::Mutex::Unlock((pthread_mutex_t **)(a1 + 220));
-  return v4;
+  VoxEngineInternalLayout *engine = AsEngineFromInt(enginePtr);
+  vox::Mutex::Lock(&engine->engineMutex);
+  int ok = 0;
+  if (engine->groupManager != nullptr)
+    ok = vox::GroupManager::ReconfigureGroup(engine->groupManager, groupId, settings);
+  vox::Mutex::Unlock(&engine->engineMutex);
+  return ok;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetGroupId  (binary VA: 0x1022bd0)
 // Original: vox::VoxEngineInternal::GetGroupId
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::GetGroupId(pthread_mutex_t **self, char *a2)
+int vox::VoxEngineInternal::GetGroupId(pthread_mutex_t **self, char *groupName)
 {
-  vox::GroupManager::Self *v2;
-  int GroupId;
-
-  vox::Mutex::Lock(self + 55);
-  v2 = (vox::GroupManager::Self *)*(self + 54);
-  GroupId = -1;
-  if ( v2 != nullptr )
-    GroupId = vox::GroupManager::GetGroupId(v2, a2);
-  vox::Mutex::Unlock(self + 55);
-  return GroupId;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  int groupId = -1;
+  if (engine->groupManager != nullptr)
+    groupId = vox::GroupManager::GetGroupId(engine->groupManager, groupName);
+  vox::Mutex::Unlock(&engine->engineMutex);
+  return groupId;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetGroupName  (binary VA: 0x1022c40)
 // Original: vox::VoxEngineInternal::GetGroupName
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::GetGroupName(pthread_mutex_t **self, unsigned int a2, char *dest, size_t a4)
+int vox::VoxEngineInternal::GetGroupName(
+    pthread_mutex_t **self, unsigned int groupId, char *dest, size_t maxLen)
 {
-  vox::GroupManager::Self *v4;
-  int GroupName;
-
-  vox::Mutex::Lock(self + 55);
-  v4 = (vox::GroupManager::Self *)*(self + 54);
-  GroupName = 0;
-  if ( v4 != nullptr )
-    GroupName = vox::GroupManager::GetGroupName(v4, a2, dest, a4);
-  vox::Mutex::Unlock(self + 55);
-  return GroupName;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  int ok = 0;
+  if (engine->groupManager != nullptr)
+    ok = vox::GroupManager::GetGroupName(engine->groupManager, groupId, dest, maxLen);
+  vox::Mutex::Unlock(&engine->engineMutex);
+  return ok;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::IsGroupValid  (binary VA: 0x1022cc0)
 // Original: vox::VoxEngineInternal::IsGroupValid
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::IsGroupValid(pthread_mutex_t **self, unsigned int a2)
+int vox::VoxEngineInternal::IsGroupValid(pthread_mutex_t **self, unsigned int groupId)
 {
-  vox::GroupManager::Self *v2;
-  int IsGroupValid;
-
-  vox::Mutex::Lock(self + 55);
-  v2 = (vox::GroupManager::Self *)*(self + 54);
-  IsGroupValid = 0;
-  if ( v2 != nullptr )
-    IsGroupValid = vox::GroupManager::IsGroupValid(v2, a2);
-  vox::Mutex::Unlock(self + 55);
-  return IsGroupValid;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  int valid = 0;
+  if (engine->groupManager != nullptr)
+    valid = vox::GroupManager::IsGroupValid(engine->groupManager, groupId);
+  vox::Mutex::Unlock(&engine->engineMutex);
+  return valid;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::SetGroupVolume  (binary VA: 0x1022d30)
 // Original: vox::VoxEngineInternal::SetGroupVolume
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::VoxEngineInternal::SetGroupVolume(pthread_mutex_t **self, unsigned int a2, float a3, float a4)
+pthread_mutex_t * vox::VoxEngineInternal::SetGroupVolume(
+    pthread_mutex_t **self, unsigned int groupId, float volume, float fadeTimeSec)
 {
-  vox::GroupManager::Self *v4;
-
-  vox::Mutex::Lock(self + 55);
-  v4 = (vox::GroupManager::Self *)*(self + 54);
-  if ( v4 != nullptr )
-    vox::GroupManager::SetVolume(v4, a2, fmaxf(fminf(a3, 1.0), 0.0), a4);
-  return vox::Mutex::Unlock(self + 55);
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  if (engine->groupManager != nullptr)
+  {
+    vox::GroupManager::SetVolume(
+        engine->groupManager, groupId, fmaxf(fminf(volume, 1.0f), 0.0f), fadeTimeSec);
+  }
+  return vox::Mutex::Unlock(&engine->engineMutex);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetGroupVolume  (binary VA: 0x1022dc0)
 // Original: vox::VoxEngineInternal::GetGroupVolume
 // ----------------------------------------------------------------------------
-long double vox::VoxEngineInternal::GetGroupVolume(vox::VoxEngineInternal::Self *self, unsigned int a2)
+long double vox::VoxEngineInternal::GetGroupVolume(
+    vox::VoxEngineInternal::Self *self, unsigned int groupId)
 {
-  long double result = 0.0;
-  vox::Mutex::Lock((pthread_mutex_t **)self + 55);
-  if ( *((uint32_t *)self + 54) != 0 )
-    result = vox::GroupManager::GetVolume(*((vox::GroupManager::Self **)self + 54), a2);
-  vox::Mutex::Unlock((pthread_mutex_t **)self + 55);
-  return result;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  long double volume = 0.0;
+  vox::Mutex::Lock(&engine->engineMutex);
+  if (engine->groupManager != nullptr)
+    volume = vox::GroupManager::GetVolume(engine->groupManager, groupId);
+  vox::Mutex::Unlock(&engine->engineMutex);
+  return volume;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetGroupEffectiveVolume  (binary VA: 0x1022e30)
 // Original: vox::VoxEngineInternal::GetGroupEffectiveVolume
 // ----------------------------------------------------------------------------
-long double vox::VoxEngineInternal::GetGroupEffectiveVolume(vox::VoxEngineInternal::Self *self, unsigned int a2)
+long double vox::VoxEngineInternal::GetGroupEffectiveVolume(
+    vox::VoxEngineInternal::Self *self, unsigned int groupId)
 {
-  long double result = 0.0;
-  vox::Mutex::Lock((pthread_mutex_t **)self + 55);
-  if ( *((uint32_t *)self + 54) != 0 )
-    result = vox::GroupManager::GetEffectiveVolume(*((vox::GroupManager::Self **)self + 54), a2);
-  vox::Mutex::Unlock((pthread_mutex_t **)self + 55);
-  return result;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  long double volume = 0.0;
+  vox::Mutex::Lock(&engine->engineMutex);
+  if (engine->groupManager != nullptr)
+    volume = vox::GroupManager::GetEffectiveVolume(engine->groupManager, groupId);
+  vox::Mutex::Unlock(&engine->engineMutex);
+  return volume;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::SetGroupPitch  (binary VA: 0x1022ea0)
 // Original: vox::VoxEngineInternal::SetGroupPitch
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::VoxEngineInternal::SetGroupPitch(pthread_mutex_t **self, unsigned int a2, float a3, float a4)
+pthread_mutex_t * vox::VoxEngineInternal::SetGroupPitch(
+    pthread_mutex_t **self, unsigned int groupId, float pitch, float fadeTimeSec)
 {
-  vox::GroupManager::Self *v4;
-
-  vox::Mutex::Lock(self + 55);
-  v4 = (vox::GroupManager::Self *)*(self + 54);
-  if ( v4 != nullptr )
-    vox::GroupManager::SetPitch(v4, a2, fmaxf(fminf(a3, 2.0), 0.0), a4);
-  return vox::Mutex::Unlock(self + 55);
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  if (engine->groupManager != nullptr)
+  {
+    vox::GroupManager::SetPitch(
+        engine->groupManager, groupId, fmaxf(fminf(pitch, 2.0f), 0.0f), fadeTimeSec);
+  }
+  return vox::Mutex::Unlock(&engine->engineMutex);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetGroupPitch  (binary VA: 0x1022f30)
 // Original: vox::VoxEngineInternal::GetGroupPitch
 // ----------------------------------------------------------------------------
-long double vox::VoxEngineInternal::GetGroupPitch(vox::VoxEngineInternal::Self *self, unsigned int a2)
+long double vox::VoxEngineInternal::GetGroupPitch(
+    vox::VoxEngineInternal::Self *self, unsigned int groupId)
 {
-  long double result = 0.0;
-  vox::Mutex::Lock((pthread_mutex_t **)self + 55);
-  if ( *((uint32_t *)self + 54) != 0 )
-    result = vox::GroupManager::GetPitch(*((vox::GroupManager::Self **)self + 54), a2);
-  vox::Mutex::Unlock((pthread_mutex_t **)self + 55);
-  return result;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  long double pitch = 0.0;
+  vox::Mutex::Lock(&engine->engineMutex);
+  if (engine->groupManager != nullptr)
+    pitch = vox::GroupManager::GetPitch(engine->groupManager, groupId);
+  vox::Mutex::Unlock(&engine->engineMutex);
+  return pitch;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::SetGroupEnable  (binary VA: 0x1022fa0)
 // Original: vox::VoxEngineInternal::SetGroupEnable
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::VoxEngineInternal::SetGroupEnable(pthread_mutex_t **self, unsigned int a2, bool a3, float a4)
+pthread_mutex_t * vox::VoxEngineInternal::SetGroupEnable(
+    pthread_mutex_t **self, unsigned int groupId, bool enabled, float fadeTimeSec)
 {
-  vox::GroupManager::Self *v4;
-
-  vox::Mutex::Lock(self + 55);
-  v4 = (vox::GroupManager::Self *)*(self + 54);
-  if ( v4 != nullptr )
-    vox::GroupManager::SetEnable(v4, a2, a3, a4);
-  return vox::Mutex::Unlock(self + 55);
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  if (engine->groupManager != nullptr)
+    vox::GroupManager::SetEnable(engine->groupManager, groupId, enabled, fadeTimeSec);
+  return vox::Mutex::Unlock(&engine->engineMutex);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetGroupEnable  (binary VA: 0x1023020)
 // Original: vox::VoxEngineInternal::GetGroupEnable
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::GetGroupEnable(pthread_mutex_t **self, unsigned int a2)
+int vox::VoxEngineInternal::GetGroupEnable(pthread_mutex_t **self, unsigned int groupId)
 {
-  vox::GroupManager::Self *v2;
-  int Enable;
-
-  vox::Mutex::Lock(self + 55);
-  v2 = (vox::GroupManager::Self *)*(self + 54);
-  Enable = 0;
-  if ( v2 != nullptr )
-    Enable = vox::GroupManager::GetEnable(v2, a2);
-  vox::Mutex::Unlock(self + 55);
-  return Enable;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  int enabled = 0;
+  if (engine->groupManager != nullptr)
+    enabled = vox::GroupManager::GetEnable(engine->groupManager, groupId);
+  vox::Mutex::Unlock(&engine->engineMutex);
+  return enabled;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Set3DListenerPosition  (binary VA: 0x1023090)
 // Original: vox::VoxEngineInternal::Set3DListenerPosition
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::VoxEngineInternal::Set3DListenerPosition(pthread_mutex_t **self, float a2, float a3, float a4)
+pthread_mutex_t * vox::VoxEngineInternal::Set3DListenerPosition(
+    pthread_mutex_t **self, float x, float y, float z)
 {
-  vox::Mutex::Lock(self + 55);
-  *((uint8_t *)self + 384) = 1;
-  *((float *)self + 56) = a2;
-  *((float *)self + 57) = a3;
-  *((float *)self + 58) = a4;
-  return vox::Mutex::Unlock(self + 55);
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  engine->dirty3DParams[4] = 1;
+  engine->listenerPosition[0] = x;
+  engine->listenerPosition[1] = y;
+  engine->listenerPosition[2] = z;
+  return vox::Mutex::Unlock(&engine->engineMutex);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Set3DListenerVelocity  (binary VA: 0x1023100)
 // Original: vox::VoxEngineInternal::Set3DListenerVelocity
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::VoxEngineInternal::Set3DListenerVelocity(pthread_mutex_t **self, float a2, float a3, float a4)
+pthread_mutex_t * vox::VoxEngineInternal::Set3DListenerVelocity(
+    pthread_mutex_t **self, float vx, float vy, float vz)
 {
-  vox::Mutex::Lock(self + 55);
-  *((uint8_t *)self + 385) = 1;
-  *((float *)self + 59) = a2;
-  *((float *)self + 60) = a3;
-  *((float *)self + 61) = a4;
-  return vox::Mutex::Unlock(self + 55);
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  engine->dirty3DParams[5] = 1;
+  engine->listenerVelocity[0] = vx;
+  engine->listenerVelocity[1] = vy;
+  engine->listenerVelocity[2] = vz;
+  return vox::Mutex::Unlock(&engine->engineMutex);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Set3DListenerOrientation  (binary VA: 0x1023170)
 // Original: vox::VoxEngineInternal::Set3DListenerOrientation
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::VoxEngineInternal::Set3DListenerOrientation(pthread_mutex_t **self, float a2, float a3, float a4, float a5, float a6, float a7)
+pthread_mutex_t * vox::VoxEngineInternal::Set3DListenerOrientation(
+    pthread_mutex_t **self,
+    float forwardX, float forwardY, float forwardZ,
+    float upX, float upY, float upZ)
 {
-  vox::Mutex::Lock(self + 55);
-  *((uint8_t *)self + 386) = 1;
-  *((float *)self + 62) = a2;
-  *((float *)self + 63) = a3;
-  *((float *)self + 64) = a4;
-  *((float *)self + 65) = a5;
-  *((float *)self + 66) = a6;
-  *((float *)self + 67) = a7;
-  return vox::Mutex::Unlock(self + 55);
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  engine->dirty3DParams[6] = 1;
+  engine->listenerOrientation[0] = forwardX;
+  engine->listenerOrientation[1] = forwardY;
+  engine->listenerOrientation[2] = forwardZ;
+  engine->listenerOrientation[3] = upX;
+  engine->listenerOrientation[4] = upY;
+  engine->listenerOrientation[5] = upZ;
+  return vox::Mutex::Unlock(&engine->engineMutex);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Set3DGeneralParameter  (binary VA: 0x1023200)
 // Original: vox::VoxEngineInternal::Set3DGeneralParameter
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::VoxEngineInternal::Set3DGeneralParameter(pthread_mutex_t **self, const vox::Vox3DGeneralParameters *a2)
+pthread_mutex_t * vox::VoxEngineInternal::Set3DGeneralParameter(
+    pthread_mutex_t **self, const vox::Vox3DGeneralParameters *params)
 {
-  vox::Mutex::Lock(self + 55);
-  std::memcpy(self + 68, a2, 108);
-  *((uint8_t *)self + 380) = 1;
-  *((uint8_t *)self + 381) = 1;
-  *((uint8_t *)self + 382) = 1;
-  *((uint8_t *)self + 383) = 1;
-  *((uint8_t *)self + 387) = 1;
-  *((uint8_t *)self + 388) = 1;
-  *((uint8_t *)self + 389) = 1;
-  *((uint8_t *)self + 390) = 1;
-  *((uint8_t *)self + 391) = 1;
-  *((uint8_t *)self + 392) = 1;
-  *((uint8_t *)self + 393) = 1;
-  *((uint8_t *)self + 394) = 1;
-  *((uint8_t *)self + 395) = 1;
-  *((uint8_t *)self + 396) = 1;
-  *((uint8_t *)self + 397) = 1;
-  *((uint8_t *)self + 398) = 1;
-  *((uint8_t *)self + 399) = 1;
-  *((uint8_t *)self + 400) = 1;
-  *((uint8_t *)self + 401) = 1;
-  *((uint8_t *)self + 402) = 1;
-  *((uint8_t *)self + 403) = 1;
-  *((uint8_t *)self + 404) = 1;
-  return vox::Mutex::Unlock(self + 55);
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  std::memcpy(&engine->general3DParams, params, sizeof(engine->general3DParams));
+  for (int i = 0; i <= 3; ++i)
+    engine->dirty3DParams[i] = 1;
+  for (int i = 7; i <= 24; ++i)
+    engine->dirty3DParams[i] = 1;
+  return vox::Mutex::Unlock(&engine->engineMutex);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Set3DGeneralParameterf  (binary VA: 0x1023310)
 // Original: vox::VoxEngineInternal::Set3DGeneralParameterf
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::VoxEngineInternal::Set3DGeneralParameterf(pthread_mutex_t **self, int a2, float a3)
+pthread_mutex_t * vox::VoxEngineInternal::Set3DGeneralParameterf(
+    pthread_mutex_t **self, int paramId, float value)
 {
-  vox::Mutex::Lock(self + 55);
-  switch ( a2 )
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  if (paramId == 0)
   {
-    case 0:
-      *((uint8_t *)self + 380) = 1;
-      *((float *)self + 68) = a3;
-      break;
-    case 1:
-      *((uint8_t *)self + 381) = 1;
-      *((float *)self + 69) = a3;
-      break;
-    case 7:
-      *((uint8_t *)self + 387) = 1;
-      *((float *)self + 77) = a3;
-      break;
-    case 8:
-      *((uint8_t *)self + 388) = 1;
-      *((float *)self + 78) = a3;
-      break;
-    case 9:
-      *((uint8_t *)self + 389) = 1;
-      *((float *)self + 79) = a3;
-      break;
-    case 10:
-      *((uint8_t *)self + 390) = 1;
-      *((float *)self + 80) = a3;
-      break;
-    case 11:
-      *((uint8_t *)self + 391) = 1;
-      *((float *)self + 81) = a3;
-      break;
-    case 12:
-      *((uint8_t *)self + 392) = 1;
-      *((float *)self + 82) = a3;
-      break;
-    case 13:
-      *((uint8_t *)self + 393) = 1;
-      *((float *)self + 83) = a3;
-      break;
-    case 14:
-      *((uint8_t *)self + 394) = 1;
-      *((float *)self + 84) = a3;
-      break;
-    case 15:
-      *((uint8_t *)self + 395) = 1;
-      *((float *)self + 85) = a3;
-      break;
-    case 16:
-      *((uint8_t *)self + 396) = 1;
-      *((float *)self + 86) = a3;
-      break;
-    case 17:
-      *((uint8_t *)self + 397) = 1;
-      *((float *)self + 87) = a3;
-      break;
-    case 18:
-      *((uint8_t *)self + 398) = 1;
-      *((float *)self + 88) = a3;
-      break;
-    case 19:
-      *((uint8_t *)self + 399) = 1;
-      *((float *)self + 89) = a3;
-      break;
-    case 20:
-      *((uint8_t *)self + 400) = 1;
-      *((float *)self + 90) = a3;
-      break;
-    case 21:
-      *((uint8_t *)self + 401) = 1;
-      *((float *)self + 91) = a3;
-      break;
-    case 22:
-      *((uint8_t *)self + 402) = 1;
-      *((float *)self + 92) = a3;
-      break;
-    case 23:
-      *((uint8_t *)self + 403) = 1;
-      *((float *)self + 93) = a3;
-      break;
-    case 24:
-      *((uint8_t *)self + 404) = 1;
-      *((float *)self + 94) = a3;
-      break;
-    default:
-      return vox::Mutex::Unlock(self + 55);
+    engine->dirty3DParams[0] = 1;
+    engine->general3DParams.dopplerFactor = value;
   }
-  return vox::Mutex::Unlock(self + 55);
+  else if (paramId == 1)
+  {
+    engine->dirty3DParams[1] = 1;
+    engine->general3DParams.speedOfSound = value;
+  }
+  else if (paramId >= 7 && paramId <= 24)
+  {
+    engine->dirty3DParams[paramId] = 1;
+    engine->general3DParams.extendedParams[paramId - 7] = value;
+  }
+  return vox::Mutex::Unlock(&engine->engineMutex);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Set3DGeneralParameteri  (binary VA: 0x10235d0)
 // Original: vox::VoxEngineInternal::Set3DGeneralParameteri
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::VoxEngineInternal::Set3DGeneralParameteri(pthread_mutex_t **self, int a2, pthread_mutex_t *a3)
+pthread_mutex_t * vox::VoxEngineInternal::Set3DGeneralParameteri(
+    pthread_mutex_t **self, int paramId, pthread_mutex_t *value)
 {
-  vox::Mutex::Lock(self + 55);
-  if ( a2 == 2 )
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  if (paramId == 2)
   {
-    *((uint8_t *)self + 382) = 1;
-    *(self + 70) = a3;
+    engine->dirty3DParams[2] = 1;
+    engine->general3DParams.distanceModel =
+        static_cast<int32_t>(reinterpret_cast<uintptr_t>(value));
   }
-  else if ( a2 == 3 )
+  else if (paramId == 3)
   {
-    *((uint8_t *)self + 383) = 1;
-    *(self + 71) = a3;
+    engine->dirty3DParams[3] = 1;
+    engine->general3DParams.coordSystem =
+        static_cast<int32_t>(reinterpret_cast<uintptr_t>(value));
   }
-  return vox::Mutex::Unlock(self + 55);
+  return vox::Mutex::Unlock(&engine->engineMutex);
 }
 
 // ----------------------------------------------------------------------------
@@ -1329,362 +2448,327 @@ pthread_mutex_t * vox::VoxEngineInternal::Set3DGeneralParameteri(pthread_mutex_t
 // ----------------------------------------------------------------------------
 void vox::VoxEngineInternal::SetDefault3DParameters()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Construct  (binary VA: 0x1023670)
 // Original: vox::VoxEngineInternal::VoxEngineInternal
 // ----------------------------------------------------------------------------
-vox::VoxEngineInternal::Self * vox::VoxEngineInternal::Construct(long double a1, vox::VoxEngineInternal::Self *self)
+vox::VoxEngineInternal::Self * vox::VoxEngineInternal::Construct(
+    long double unusedPhantom, vox::VoxEngineInternal::Self *self)
 {
-  return (vox::VoxEngineInternal::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1023670)((uint32_t)(uintptr_t)self);
+  (void)unusedPhantom;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+
+  engine->dataObjects.InitEmpty();
+  engine->pendingDataObjects.InitEmpty();
+  engine->dataScratchVec = {nullptr, nullptr, nullptr};
+  engine->dataAccess.Init();
+  engine->pendingDataAccess.Init();
+  engine->dataSourcesToUpdate.InitEmpty();
+  vox::Mutex::Construct(reinterpret_cast<vox::Mutex::Self *>(&engine->dataUpdateQueueMutex));
+
+  engine->emitters.InitEmpty();
+  engine->pendingEmitters.InitEmpty();
+  engine->deadEmitters = {nullptr, nullptr, nullptr};
+  engine->emitterAccess.Init();
+  engine->pendingEmitterAccess.Init();
+
+  vox::Mutex::Construct(reinterpret_cast<vox::Mutex::Self *>(&engine->engineMutex));
+  std::memset(engine->listenerPosition, 0, sizeof(engine->listenerPosition));
+  std::memset(engine->listenerVelocity, 0, sizeof(engine->listenerVelocity));
+  std::memset(engine->listenerOrientation, 0, sizeof(engine->listenerOrientation));
+  engine->general3DParams.InitDefaults();
+
+  engine->busRoutingChanges.InitEmpty();
+  engine->callbackManager.InitEmpty();
+  engine->streamFactoryCount = 0;
+  engine->decoderFactoryCount = 0;
+
+  engine->deadEmitters.Reserve(kDefaultReservedPtrCapacity, "internal_new");
+  engine->dataScratchVec.Reserve(kDefaultReservedPtrCapacity, "internal_new");
+
+  vox::neonInstructionsPresent();
+  std::memset(engine->dirty3DParams, 0, sizeof(engine->dirty3DParams));
+  vox::VoxEngineInternal::SetDefault3DParameters();
+
+  auto *priorityMgr = static_cast<vox::PriorityBankManager::Self *>(
+      VoxAlloc(0x10u, kVoxInternalFile, "VoxEngineInternal", 61));
+  vox::PriorityBankManager::Construct(priorityMgr);
+  engine->priorityBankManager = priorityMgr;
+
+  auto *groupMgr = static_cast<vox::GroupManager::Self *>(
+      VoxAlloc(0x10u, kVoxInternalFile, "VoxEngineInternal", 62));
+  vox::GroupManager::Construct(groupMgr);
+  engine->groupManager = groupMgr;
+
+  engine->driver = nullptr;
+  std::memset(engine->cookieGenerations, 0, sizeof(engine->cookieGenerations));
+  engine->nextCookieSlot = 0;
+  engine->suspendCount = 0;
+  WriteSplitDouble(engine->initTimeLo, engine->initTimeHi, static_cast<double>(GetTime()));
+  engine->debugStreamManager = nullptr;
+  return self;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetVoxEngineInternal  (binary VA: 0x1023b80)
 // Original: vox::VoxEngineInternal::GetVoxEngineInternal
 // ----------------------------------------------------------------------------
-vox::VoxEngineInternal::Self * vox::VoxEngineInternal::GetVoxEngineInternal(long double a1)
+vox::VoxEngineInternal::Self * vox::VoxEngineInternal::GetVoxEngineInternal(
+    long double unusedPhantom)
 {
-  vox::VoxEngineInternal::Self *result;
-  vox::VoxEngineInternal::Self *v2;
-
-  result = (vox::VoxEngineInternal::Self *)vox::VoxEngineInternal::s_voxEngineInternal;
-  if ( vox::VoxEngineInternal::s_voxEngineInternal == 0 )
+  if (vox::VoxEngineInternal::s_voxEngineInternal == 0)
   {
-    v2 = (vox::VoxEngineInternal::Self *)VoxAllocInternal(
-                                     0x31Cu,
-                                     0,
-                                     (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_internal.cpp"),
-                                     (int)(uintptr_t)("GetVoxEngineInternal"),
-                                     40);
-    vox::VoxEngineInternal::Construct(a1, v2);
-    vox::VoxEngineInternal::s_voxEngineInternal = (uintptr_t)(uintptr_t)(v2);
-    return v2;
+    auto *instance = static_cast<vox::VoxEngineInternal::Self *>(
+        VoxAlloc(sizeof(VoxEngineInternalLayout), kVoxInternalFile, "GetVoxEngineInternal", 40));
+    vox::VoxEngineInternal::Construct(unusedPhantom, instance);
+    vox::VoxEngineInternal::s_voxEngineInternal = reinterpret_cast<uintptr_t>(instance);
+    return instance;
   }
-  return result;
+  return reinterpret_cast<vox::VoxEngineInternal::Self *>(
+      vox::VoxEngineInternal::s_voxEngineInternal);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Get3DListenerPosition  (binary VA: 0x1023c00)
 // Original: vox::VoxEngineInternal::Get3DListenerPosition
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::VoxEngineInternal::Get3DListenerPosition(pthread_mutex_t **self, float *a2, float *a3, float *a4)
+pthread_mutex_t * vox::VoxEngineInternal::Get3DListenerPosition(
+    pthread_mutex_t **self, float *outX, float *outY, float *outZ)
 {
-  vox::Mutex::Lock(self + 55);
-  *(uint32_t *)a2 = (uint32_t)(uintptr_t)(*(self + 56));
-  *(uint32_t *)a3 = (uint32_t)(uintptr_t)(*(self + 57));
-  *(uint32_t *)a4 = (uint32_t)(uintptr_t)(*(self + 58));
-  return vox::Mutex::Unlock(self + 55);
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  *outX = engine->listenerPosition[0];
+  *outY = engine->listenerPosition[1];
+  *outZ = engine->listenerPosition[2];
+  return vox::Mutex::Unlock(&engine->engineMutex);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Get3DListenerVelocity  (binary VA: 0x1023c70)
 // Original: vox::VoxEngineInternal::Get3DListenerVelocity
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::VoxEngineInternal::Get3DListenerVelocity(pthread_mutex_t **self, float *a2, float *a3, float *a4)
+pthread_mutex_t * vox::VoxEngineInternal::Get3DListenerVelocity(
+    pthread_mutex_t **self, float *outVx, float *outVy, float *outVz)
 {
-  vox::Mutex::Lock(self + 55);
-  *(uint32_t *)a2 = (uint32_t)(uintptr_t)(*(self + 59));
-  *(uint32_t *)a3 = (uint32_t)(uintptr_t)(*(self + 60));
-  *(uint32_t *)a4 = (uint32_t)(uintptr_t)(*(self + 61));
-  return vox::Mutex::Unlock(self + 55);
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  *outVx = engine->listenerVelocity[0];
+  *outVy = engine->listenerVelocity[1];
+  *outVz = engine->listenerVelocity[2];
+  return vox::Mutex::Unlock(&engine->engineMutex);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Get3DListenerOrientation  (binary VA: 0x1023ce0)
 // Original: vox::VoxEngineInternal::Get3DListenerOrientation
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::VoxEngineInternal::Get3DListenerOrientation(pthread_mutex_t **self, float *a2, float *a3, float *a4, float *a5, float *a6, float *a7)
+pthread_mutex_t * vox::VoxEngineInternal::Get3DListenerOrientation(
+    pthread_mutex_t **self,
+    float *outForwardX, float *outForwardY, float *outForwardZ,
+    float *outUpX, float *outUpY, float *outUpZ)
 {
-  vox::Mutex::Lock(self + 55);
-  *(uint32_t *)a2 = (uint32_t)(uintptr_t)(*(self + 62));
-  *(uint32_t *)a3 = (uint32_t)(uintptr_t)(*(self + 63));
-  *(uint32_t *)a4 = (uint32_t)(uintptr_t)(*(self + 64));
-  *(uint32_t *)a5 = (uint32_t)(uintptr_t)(*(self + 65));
-  *(uint32_t *)a6 = (uint32_t)(uintptr_t)(*(self + 66));
-  *(uint32_t *)a7 = (uint32_t)(uintptr_t)(*(self + 67));
-  return vox::Mutex::Unlock(self + 55);
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  *outForwardX = engine->listenerOrientation[0];
+  *outForwardY = engine->listenerOrientation[1];
+  *outForwardZ = engine->listenerOrientation[2];
+  *outUpX = engine->listenerOrientation[3];
+  *outUpY = engine->listenerOrientation[4];
+  *outUpZ = engine->listenerOrientation[5];
+  return vox::Mutex::Unlock(&engine->engineMutex);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Get3DGeneralParameter  (binary VA: 0x1023d70)
 // Original: vox::VoxEngineInternal::Get3DGeneralParameter
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::VoxEngineInternal::Get3DGeneralParameter(pthread_mutex_t **self, vox::Vox3DGeneralParameters *a2)
+pthread_mutex_t * vox::VoxEngineInternal::Get3DGeneralParameter(
+    pthread_mutex_t **self, vox::Vox3DGeneralParameters *outParams)
 {
-  vox::Mutex::Lock(self + 55);
-  std::memcpy(a2, self + 68, 108);
-  return vox::Mutex::Unlock(self + 55);
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  std::memcpy(outParams, &engine->general3DParams, sizeof(engine->general3DParams));
+  return vox::Mutex::Unlock(&engine->engineMutex);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Get3DGeneralParameterf  (binary VA: 0x1023dd0)
 // Original: vox::VoxEngineInternal::Get3DGeneralParameterf
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::VoxEngineInternal::Get3DGeneralParameterf(pthread_mutex_t **self, int a2, float *a3)
+pthread_mutex_t * vox::VoxEngineInternal::Get3DGeneralParameterf(
+    pthread_mutex_t **self, int paramId, float *outValue)
 {
-  vox::Mutex::Lock(self + 55);
-  switch ( a2 )
-  {
-    case 0:
-      *(uint32_t *)a3 = (uint32_t)(uintptr_t)(*(self + 68));
-      break;
-    case 1:
-      *(uint32_t *)a3 = (uint32_t)(uintptr_t)(*(self + 69));
-      break;
-    case 7:
-      *(uint32_t *)a3 = (uint32_t)(uintptr_t)(*(self + 77));
-      break;
-    case 8:
-      *(uint32_t *)a3 = (uint32_t)(uintptr_t)(*(self + 78));
-      break;
-    case 9:
-      *(uint32_t *)a3 = (uint32_t)(uintptr_t)(*(self + 79));
-      break;
-    case 10:
-      *(uint32_t *)a3 = (uint32_t)(uintptr_t)(*(self + 80));
-      break;
-    case 11:
-      *(uint32_t *)a3 = (uint32_t)(uintptr_t)(*(self + 81));
-      break;
-    case 12:
-      *(uint32_t *)a3 = (uint32_t)(uintptr_t)(*(self + 82));
-      break;
-    case 13:
-      *(uint32_t *)a3 = (uint32_t)(uintptr_t)(*(self + 83));
-      break;
-    case 14:
-      *(uint32_t *)a3 = (uint32_t)(uintptr_t)(*(self + 84));
-      break;
-    case 15:
-      *(uint32_t *)a3 = (uint32_t)(uintptr_t)(*(self + 85));
-      break;
-    case 16:
-      *(uint32_t *)a3 = (uint32_t)(uintptr_t)(*(self + 86));
-      break;
-    case 17:
-      *(uint32_t *)a3 = (uint32_t)(uintptr_t)(*(self + 87));
-      break;
-    case 18:
-      *(uint32_t *)a3 = (uint32_t)(uintptr_t)(*(self + 88));
-      break;
-    case 19:
-      *(uint32_t *)a3 = (uint32_t)(uintptr_t)(*(self + 89));
-      break;
-    case 20:
-      *(uint32_t *)a3 = (uint32_t)(uintptr_t)(*(self + 90));
-      break;
-    case 21:
-      *(uint32_t *)a3 = (uint32_t)(uintptr_t)(*(self + 91));
-      break;
-    case 22:
-      *(uint32_t *)a3 = (uint32_t)(uintptr_t)(*(self + 92));
-      break;
-    case 23:
-      *(uint32_t *)a3 = (uint32_t)(uintptr_t)(*(self + 93));
-      break;
-    case 24:
-      *(uint32_t *)a3 = (uint32_t)(uintptr_t)(*(self + 94));
-      break;
-    default:
-      return vox::Mutex::Unlock(self + 55);
-  }
-  return vox::Mutex::Unlock(self + 55);
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  if (paramId == 0)
+    *outValue = engine->general3DParams.dopplerFactor;
+  else if (paramId == 1)
+    *outValue = engine->general3DParams.speedOfSound;
+  else if (paramId >= 7 && paramId <= 24)
+    *outValue = engine->general3DParams.extendedParams[paramId - 7];
+  return vox::Mutex::Unlock(&engine->engineMutex);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Get3DGeneralParameteri  (binary VA: 0x1023fe0)
 // Original: vox::VoxEngineInternal::Get3DGeneralParameteri
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::VoxEngineInternal::Get3DGeneralParameteri(pthread_mutex_t **self, int a2, int *a3)
+pthread_mutex_t * vox::VoxEngineInternal::Get3DGeneralParameteri(
+    pthread_mutex_t **self, int paramId, int *outValue)
 {
-  vox::Mutex::Lock(self + 55);
-  if ( a2 == 2 )
-    *a3 = (int)(uintptr_t)(*(self + 70));
-  return vox::Mutex::Unlock(self + 55);
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  if (paramId == 2)
+    *outValue = engine->general3DParams.distanceModel;
+  return vox::Mutex::Unlock(&engine->engineMutex);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetEmitterAttenuation  (binary VA: 0x1024040)
 // Original: vox::VoxEngineInternal::_GetEmitterAttenuation
 // ----------------------------------------------------------------------------
-long double vox::VoxEngineInternal::GetEmitterAttenuation(pthread_mutex_t **self, const vox::emitter::CreationSettings::Self *a2)
+long double vox::VoxEngineInternal::GetEmitterAttenuation(
+    pthread_mutex_t **self, const vox::emitter::CreationSettings::Self *settingsSelf)
 {
-  float v2; // xmm3_4
-  float v3; // xmm1_4
-  float v4; // xmm0_4
-  float v5; // xmm2_4
-  float v6; // xmm0_4
-  float v7; // xmm1_4
-  float v8; // xmm0_4
-  float v9; // xmm1_4
-  float v11; // xmm0_4
-  float v12; // xmm2_4
-  float v13; // xmm3_4
-  float v14; // xmm2_4
-  float v15;
-  float v16[4];
-  float v17[4];
-  float v18[3];
-  int v19[5];
+  const auto *settings = reinterpret_cast<const EmitterCreationSettingsLayout *>(settingsSelf);
+  float listenerX = 0.0f;
+  float listenerY = 0.0f;
+  float listenerZ = 0.0f;
+  if (settings->isRelativeToListener == 0)
+    vox::VoxEngineInternal::Get3DListenerPosition(self, &listenerX, &listenerY, &listenerZ);
 
-  v2 = 0.0;
-  v3 = 0.0;
-  v4 = 0.0;
-  if ( *((uint32_t *)a2 + 13) == 0 )
+  const float dx = settings->position[0] - listenerX;
+  const float dy = settings->position[1] - listenerY;
+  const float dz = settings->position[2] - listenerZ;
+  const float distance = static_cast<float>(std::sqrt(dx * dx + dy * dy + dz * dz));
+
+  int distanceModel = 0;
+  vox::VoxEngineInternal::Get3DGeneralParameteri(self, 2, &distanceModel);
+
+  const float refDist = settings->refDistance;
+  const float maxDist = settings->maxDistance;
+  const float rolloff = settings->rolloffFactor;
+
+  if (distanceModel == kDistanceModelLinear)
   {
-    vox::VoxEngineInternal::Get3DListenerPosition(self, v16, v17, v18);
-    v4 = v16[0];
-    v3 = v17[0];
-    v2 = v18[0];
-  }
-  v5 = *((float *)a2 + 20) - v4;
-  v6 = *((float *)a2 + 21) - v3;
-  v7 = *((float *)a2 + 22);
-  v16[0] = v5;
-  v17[0] = v6;
-  v18[0] = v7 - v2;
-  v8 = sqrt((float)((float)((float)(v6 * v6) + (float)(v5 * v5)) + (float)(v18[0] * v18[0])));
-  v15 = v8;
-  vox::VoxEngineInternal::Get3DGeneralParameteri(self, 2, v19);
-  if ( v19[0] == 2 )
-  {
-    v14 = *((float *)a2 + 15);
-    v9 = 1.0;
-    if ( v14 <= v8 && (float)(*((float *)a2 + 14) - v14) > 0.0 )
-      return (float)((float)((float)((float)(fminf(v8, *((float *)a2 + 14)) - v14) * *((float *)a2 + 16))
-                           / (float)(v14 - *((float *)a2 + 14)))
-                   + 1.0);
-  }
-  else if ( v19[0] == 3 )
-  {
-    v12 = *((float *)a2 + 15);
-    v9 = 1.0;
-    if ( v12 <= v8 && v12 < 0.0 )
+    if (refDist <= distance && (maxDist - refDist) > 0.0f)
     {
-      v13 = *((float *)a2 + 16);
-      if ( v13 >= 0.0 )
-        return (float)pow((float)(fminf(v8, *((float *)a2 + 14)) / v12), (float)-v13);
+      return static_cast<float>(
+          (((fminf(distance, maxDist) - refDist) * rolloff) / (refDist - maxDist)) + 1.0f);
     }
   }
-  else
+  else if (distanceModel == kDistanceModelExponential)
   {
-    v9 = 1.0;
-    if ( v19[0] == 1 )
+    // Original v1.8.2f behavior: checks refDist < 0.0f (rather than > 0.0f).
+    if (refDist <= distance && refDist < 0.0f && rolloff >= 0.0f)
     {
-      v11 = *((float *)a2 + 15);
-      v9 = 1.0;
-      if ( v11 <= v15 && v11 != 0.0 )
-        return (float)((float)((float)((float)(fminf(v15, *((float *)a2 + 14)) - v11) * *((float *)a2 + 16)) + v11) / v11);
+      return static_cast<float>(
+          std::pow(static_cast<double>(fminf(distance, maxDist) / refDist),
+                   static_cast<double>(-rolloff)));
     }
   }
-  return v9;
+  else if (distanceModel == kDistanceModelInverse)
+  {
+    // Original v1.8.2f behavior: returns numerator/refDist rather than refDist/denominator.
+    if (refDist <= distance && refDist != 0.0f)
+    {
+      return static_cast<float>(
+          (((fminf(distance, maxDist) - refDist) * rolloff) + refDist) / refDist);
+    }
+  }
+  return 1.0f;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::CanPlay  (binary VA: 0x1024260)
 // Original: vox::VoxEngineInternal::CanPlay
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::CanPlay(vox::VoxEngineInternal::Self *self, const vox::emitter::CreationSettings::Self *a2)
+int vox::VoxEngineInternal::CanPlay(
+    vox::VoxEngineInternal::Self *self, const vox::emitter::CreationSettings::Self *settingsSelf)
 {
-  int result;
-  float EmitterAttenuation;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  if (engine->priorityBankManager == nullptr)
+    return 0;
 
-  result = 0;
-  if ( *((uint32_t *)self + 53) != 0 )
-  {
-    EmitterAttenuation = vox::VoxEngineInternal::GetEmitterAttenuation((pthread_mutex_t **)self, a2);
-    return vox::PriorityBankManager::CanAddEmitter(
-             (pthread_mutex_t **)*((vox::PriorityBankManager::Self **)self + 53),
-             *((uint32_t *)a2 + 10),
-             *((uint32_t *)a2 + 11),
-             EmitterAttenuation);
-  }
-  return result;
+  const auto *settings = reinterpret_cast<const EmitterCreationSettingsLayout *>(settingsSelf);
+  const float attenuation = static_cast<float>(
+      vox::VoxEngineInternal::GetEmitterAttenuation(
+          reinterpret_cast<pthread_mutex_t **>(self), settingsSelf));
+  return vox::PriorityBankManager::CanAddEmitter(
+      reinterpret_cast<pthread_mutex_t **>(engine->priorityBankManager),
+      settings->priorityBankId,
+      settings->priority,
+      attenuation);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::SetRoutingVolume  (binary VA: 0x10242d0)
 // Original: vox::VoxEngineInternal::SetRoutingVolume
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::SetRoutingVolume(int a1, char *s, char *src, char *a4, char *a5, char *a6, char *a7)
+int vox::VoxEngineInternal::SetRoutingVolume(
+    int enginePtr, char *sourceBus, char *destBus,
+    char *routingType, char *param1, char *param2, char *param3)
 {
-  char **v8;
-  signed int v9;
-  char *v10;
-  signed int v11;
-  char *v12;
-  int v13;
-  int v14;
-
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 220));
-  if ( src != nullptr && s != nullptr )
+  VoxEngineInternalLayout *engine = AsEngineFromInt(enginePtr);
+  vox::Mutex::Lock(reinterpret_cast<vox::Mutex::Self *>(&engine->engineMutex));
+  if (destBus != nullptr && sourceBus != nullptr)
   {
-    v8 = (char **)VoxAllocInternal(
-                    0x18u,
-                    0,
-                    (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_internal.cpp"),
-                    (int)(uintptr_t)("SetRoutingVolume"),
-                    4083);
-    *v8 = nullptr;
-    v8[1] = nullptr;
-    v8[2] = a4;
-    v8[3] = a5;
-    v8[4] = a6;
-    v8[5] = a7;
-    v9 = strlen(s);
-    if ( v9 > 0 )
+    auto *change = static_cast<BusRoutingChange *>(
+        VoxAlloc(sizeof(BusRoutingChange), kVoxInternalFile, "SetRoutingVolume", 4083));
+    change->sourceBusName = nullptr;
+    change->destBusName = nullptr;
+    change->routingType = routingType;
+    change->param1 = param1;
+    change->param2 = param2;
+    change->param3 = param3;
+
+    const int32_t srcLen = static_cast<int32_t>(std::strlen(sourceBus));
+    if (srcLen > 0)
     {
-      v10 = (char *)VoxAllocInternal(
-                      v9 + 1,
-                      0,
-                      (int)(uintptr_t)("../../../../../lib/vox/include/vox_minibus_system.h"),
-                      (int)(uintptr_t)("BusRoutingChange"),
-                      166);
-      *v8 = v10;
-      if ( v10 != nullptr )
-        strcpy(v10, s);
+      auto *copy = static_cast<char *>(
+          VoxAlloc(static_cast<size_t>(srcLen + 1), kVoxMinibusFile, "BusRoutingChange", 166));
+      change->sourceBusName = copy;
+      if (copy != nullptr)
+        std::strcpy(copy, sourceBus);
     }
-    v11 = strlen(src);
-    if ( v11 > 0 )
+
+    const int32_t dstLen = static_cast<int32_t>(std::strlen(destBus));
+    if (dstLen > 0)
     {
-      v12 = (char *)VoxAllocInternal(
-                      v11 + 1,
-                      0,
-                      (int)(uintptr_t)("../../../../../lib/vox/include/vox_minibus_system.h"),
-                      (int)(uintptr_t)("BusRoutingChange"),
-                      174);
-      v8[1] = v12;
-      if ( v12 != nullptr )
-        strcpy(v12, src);
+      auto *copy = static_cast<char *>(
+          VoxAlloc(static_cast<size_t>(dstLen + 1), kVoxMinibusFile, "BusRoutingChange", 174));
+      change->destBusName = copy;
+      if (copy != nullptr)
+        std::strcpy(copy, destBus);
     }
-    v13 = *(uint32_t *)(a1 + 408);
-    v14 = VoxAllocInternal(0xCu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-    if ( v14 != -8 )
-      *(uint32_t *)(v14 + 8) = (uint32_t)(uintptr_t)(v8);
-    sub_1901920(v14, v13);
+
+    auto *node = static_cast<VoxListNodePtr *>(
+        VoxAlloc(sizeof(VoxListNodePtr), kVoxMemoryFile, "internal_new", 181));
+    if (reinterpret_cast<uintptr_t>(node) != static_cast<uintptr_t>(-8))
+      node->value = change;
+    ListHook(node, engine->busRoutingChanges.next);
   }
-  return (int)(uintptr_t)(vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 220)));
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::Mutex::Unlock(reinterpret_cast<vox::Mutex::Self *>(&engine->engineMutex))));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::AttachDSP  (binary VA: 0x1024490)
 // Original: vox::VoxEngineInternal::AttachDSP
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::AttachDSP(pthread_mutex_t **self, char *a2, vox::CustomDSP::Self *a3)
+int vox::VoxEngineInternal::AttachDSP(
+    pthread_mutex_t **self, char *busName, vox::CustomDSP::Self *dsp)
 {
-  int v3;
-  vox::MiniAuxBus::Self ***Instance;
-
-  v3 = 0;
-  vox::Mutex::Lock(self + 55);
-  Instance = (vox::MiniAuxBus::Self ***)vox::MiniBusManager::GetInstance();
-  if ( Instance != nullptr )
-    v3 = vox::MiniBusManager::AttachDSP(Instance, a2, a3);
-  vox::Mutex::Unlock(self + 55);
-  return v3;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  int attached = 0;
+  vox::Mutex::Lock(&engine->engineMutex);
+  auto *busMgr = reinterpret_cast<vox::MiniAuxBus::Self ***>(vox::MiniBusManager::GetInstance());
+  if (busMgr != nullptr)
+    attached = vox::MiniBusManager::AttachDSP(busMgr, busName, dsp);
+  vox::Mutex::Unlock(&engine->engineMutex);
+  return attached;
 }
 
 // ----------------------------------------------------------------------------
@@ -1693,569 +2777,531 @@ int vox::VoxEngineInternal::AttachDSP(pthread_mutex_t **self, char *a2, vox::Cus
 // ----------------------------------------------------------------------------
 int vox::VoxEngineInternal::GetOutputMode(vox::VoxEngineInternal::Self *self)
 {
-  int v1;
-
-  v1 = *((uint32_t *)self + 170);
-  if ( v1 != 0 )
-    return (*(int (**)(uint32_t))(*(uint32_t *)v1 + 52))(*((uint32_t *)self + 170));
-  else
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  if (engine->driver == nullptr)
     return -1;
+  return G4_VCALL<int>(engine->driver, 52);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::SetOutputMode  (binary VA: 0x1024530)
 // Original: vox::VoxEngineInternal::SetOutputMode
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::SetOutputMode(int a1, int a2)
+int vox::VoxEngineInternal::SetOutputMode(int enginePtr, int outputMode)
 {
-  int v2;
-  int result;
-
-  v2 = *(uint32_t *)(a1 + 680);
-  result = 0;
-  if ( v2 != 0 )
-    return G4_VCALL<int>(v2, 48, a2);
-  return result;
+  VoxEngineInternalLayout *engine = AsEngineFromInt(enginePtr);
+  if (engine->driver == nullptr)
+    return 0;
+  return G4_VCALL<int>(engine->driver, 48, outputMode);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::RegisterExternalDataGenerator  (binary VA: 0x1024560)
 // Original: vox::VoxEngineInternal::RegisterExternalDataGenerator
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::RegisterExternalDataGenerator(int a1, int a2, char *s1)
+int vox::VoxEngineInternal::RegisterExternalDataGenerator(
+    int enginePtr, int generator, char *busName)
 {
-  int v3;
-  vox::MiniBusManager::Self *Instance;
-  int v5;
-  int v6;
-  int v7;
-  int v9;
-  vox::MiniBusManager::Self *v10;
-
-  v3 = 0;
-  vox::Mutex::Lock((pthread_mutex_t **)(a1 + 220));
-  if ( a2 != 0 )
+  VoxEngineInternalLayout *engine = AsEngineFromInt(enginePtr);
+  int registered = 0;
+  vox::Mutex::Lock(&engine->engineMutex);
+  if (generator != 0)
   {
-    Instance = vox::MiniBusManager::GetInstance();
-    if ( Instance != nullptr )
+    vox::MiniBusManager::Self *busMgr = vox::MiniBusManager::GetInstance();
+    if (busMgr != nullptr)
     {
-      v10 = Instance;
-      v5 = strcasecmp(s1, "AUX1");
-      v6 = 0;
-      v7 = (int)(uintptr_t)(v10);
-      if ( v5 != 0 )
-      {
-        v9 = strcasecmp(s1, "AUX2");
-        v7 = (int)(uintptr_t)(v10);
-        v6 = 2 - (v9 == 0);
-      }
-      v3 = 1;
-      vox::MiniBusManager::AttachDataGeneratorToBus(v7, v6, a2);
+      int busIndex = 0;
+      if (strcasecmp(busName, "AUX1") != 0)
+        busIndex = (strcasecmp(busName, "AUX2") == 0) ? 1 : 2;
+      registered = 1;
+      vox::MiniBusManager::AttachDataGeneratorToBus(
+          static_cast<int>(reinterpret_cast<uintptr_t>(busMgr)), busIndex, generator);
     }
   }
-  vox::Mutex::Unlock((pthread_mutex_t **)(a1 + 220));
-  return v3;
+  vox::Mutex::Unlock(&engine->engineMutex);
+  return registered;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::UnregisterExternalDataGenerator  (binary VA: 0x1024630)
 // Original: vox::VoxEngineInternal::UnregisterExternalDataGenerator
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::VoxEngineInternal::UnregisterExternalDataGenerator(int a1, int a2)
+pthread_mutex_t * vox::VoxEngineInternal::UnregisterExternalDataGenerator(
+    int enginePtr, int generator)
 {
-  pthread_mutex_t **v2;
-  vox::MiniBusManager::Self *Instance;
-
-  v2 = (pthread_mutex_t **)(a1 + 220);
-  vox::Mutex::Lock((pthread_mutex_t **)(a1 + 220));
-  if ( a2 == 0 )
-    return vox::Mutex::Unlock(v2);
-  Instance = vox::MiniBusManager::GetInstance();
-  if ( Instance == nullptr )
-    return vox::Mutex::Unlock(v2);
-  vox::MiniBusManager::DetachDataGeneratorFromBus(Instance, a2);
-  return vox::Mutex::Unlock(v2);
+  VoxEngineInternalLayout *engine = AsEngineFromInt(enginePtr);
+  vox::Mutex::Lock(&engine->engineMutex);
+  if (generator != 0)
+  {
+    vox::MiniBusManager::Self *busMgr = vox::MiniBusManager::GetInstance();
+    if (busMgr != nullptr)
+      vox::MiniBusManager::DetachDataGeneratorFromBus(busMgr, generator);
+  }
+  return vox::Mutex::Unlock(&engine->engineMutex);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetEmitterObject  (binary VA: 0x1025850)
 // Original: vox::VoxEngineInternal::GetEmitterObject
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::GetEmitterObject(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+int vox::VoxEngineInternal::GetEmitterObject(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  int64_t v2; // rax
-  int v3;
-  int v4;
-  int result;
-  int64_t v6; // rax
-  int v7;
-  int v8;
-  int v9;
-  uint32_t v10[1];
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  uint32_t cookieGen = 0;
+  uint32_t cookieSlot = 0;
+  HandleGetCookie(handle, &cookieGen, &cookieSlot);
 
-  G4_VCALL<void>(a2, 16, &v9, v10);
-  if ( *((uint32_t *)self + v10[0] + 171) != v9
-    || (result = (*(int (**)(vox::EmitterHandle::Self *))(*(uint32_t *)a2 + 12))(a2)) == 0 )
+  if (engine->cookieGenerations[cookieSlot] == cookieGen)
   {
-    v2 = ((int64_t (*)(vox::EmitterHandle::Self *))*(uint32_t *)(*(uint32_t *)a2 + 8))(a2);
-    v3 = vox::HandlableContainer::Find((vox::VoxEngineInternal::Self *)((char *)self + 112), v2);
-    if ( v3 != 0 )
-    {
-      v4 = *(uint32_t *)a2;
-      v10[0] = *(uint32_t *)(v3 + 16);
-      v7 = v3;
-      (*(void (**)(vox::EmitterHandle::Self *, uint32_t, uint32_t))(v4 + 20))(
-        a2,
-        *((uint32_t *)self + v10[0] + 171),
-        v10[0]);
-      return v7;
-    }
-    else
-    {
-      vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 200));
-      v6 = ((int64_t (*)(vox::EmitterHandle::Self *))*(uint32_t *)(*(uint32_t *)a2 + 8))(a2);
-      v8 = vox::HandlableContainer::Find((vox::VoxEngineInternal::Self *)((char *)self + 144), v6);
-      vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 200));
-      result = v8;
-      if ( v8 != 0 )
-      {
-        G4_VCALL<void>(a2, 20, *((uint32_t *)self + *(uint32_t *)(v8 + 16) + 171), *(uint32_t *)(v8 + 16));
-        return v8;
-      }
-    }
+    void *cached = HandleGetCachedObject(handle);
+    if (cached != nullptr)
+      return static_cast<int>(reinterpret_cast<uintptr_t>(cached));
   }
-  return result;
+
+  const int64_t handleId = HandleGetId(handle);
+  const int foundActive = vox::HandlableContainer::Find(engine->emitters.AsSelf(), handleId);
+  if (foundActive != 0)
+  {
+    const uint32_t slot = AsEmitterObj(reinterpret_cast<void *>(static_cast<uintptr_t>(foundActive)))->cookieSlot;
+    HandleSetCookie(handle, engine->cookieGenerations[slot], slot);
+    return foundActive;
+  }
+
+  vox::AccessController::GetReadAccess(engine->pendingEmitterAccess.AsSelf());
+  const int foundPending = vox::HandlableContainer::Find(
+      engine->pendingEmitters.AsSelf(), HandleGetId(handle));
+  vox::AccessController::ReleaseReadAccess(engine->pendingEmitterAccess.AsSelf());
+
+  if (foundPending != 0)
+  {
+    const uint32_t slot = AsEmitterObj(reinterpret_cast<void *>(static_cast<uintptr_t>(foundPending)))->cookieSlot;
+    HandleSetCookie(handle, engine->cookieGenerations[slot], slot);
+  }
+  return foundPending;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::SetPriorityBankId  (binary VA: 0x1025980)
 // Original: vox::VoxEngineInternal::SetPriorityBankId
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::SetPriorityBankId(vox::PriorityBankManager::Self **self, vox::EmitterHandle::Self *a2, unsigned int a3)
+int vox::VoxEngineInternal::SetPriorityBankId(
+    vox::PriorityBankManager::Self **self, vox::EmitterHandle::Self *handle, unsigned int bankId)
 {
-  int EmitterObject;
-  vox::PriorityBankManager::Self *v4;
-
-  vox::AccessController::GetReadAccess((vox::AccessController::Self *)(self + 47));
-  EmitterObject = vox::VoxEngineInternal::GetEmitterObject((vox::VoxEngineInternal::Self *)self, a2);
-  if ( EmitterObject != 0 )
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = AsEmitterObj(reinterpret_cast<void *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(AsEngineSelf(engine), handle))));
+  if (emitter != nullptr && engine->priorityBankManager != nullptr)
   {
-    v4 = *(self + 53);
-    if ( v4 != nullptr )
+    if (emitter->inPriorityBank != 0)
     {
-      if ( *(uint8_t *)(EmitterObject + 48) != 0 )
-      {
-        vox::PriorityBankManager::RemoveEmitter(v4, *(uint32_t *)(EmitterObject + 44), (vox::EmitterObj::Self *)EmitterObject);
-        *(uint32_t *)(EmitterObject + 44) = a3;
-        vox::PriorityBankManager::AddEmitter((pthread_mutex_t **)*(self + 53), a3, (vox::EmitterObj::Self *)EmitterObject);
-      }
-      else
-      {
-        *(uint32_t *)(EmitterObject + 44) = a3;
-      }
+      vox::PriorityBankManager::RemoveEmitter(
+          engine->priorityBankManager,
+          emitter->priorityBankId,
+          reinterpret_cast<vox::EmitterObj::Self *>(emitter));
+      emitter->priorityBankId = bankId;
+      vox::PriorityBankManager::AddEmitter(
+          reinterpret_cast<pthread_mutex_t **>(engine->priorityBankManager),
+          bankId,
+          reinterpret_cast<vox::EmitterObj::Self *>(emitter));
+    }
+    else
+    {
+      emitter->priorityBankId = bankId;
     }
   }
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::AccessController::Self *)(self + 47)));
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::IsValid  (binary VA: 0x1025a40)
 // Original: vox::VoxEngineInternal::IsValid
 // ----------------------------------------------------------------------------
-bool vox::VoxEngineInternal::IsValid(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+bool vox::VoxEngineInternal::IsValid(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  int EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  return EmitterObject != 0;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  const int emitter = vox::VoxEngineInternal::GetEmitterObject(self, handle);
+  vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
+  return emitter != 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetPriority  (binary VA: 0x1025aa0)
 // Original: vox::VoxEngineInternal::GetPriority
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::GetPriority(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+int vox::VoxEngineInternal::GetPriority(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  int EmitterObject;
-  int v3;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != 0 )
-    v3 = *(uint32_t *)(EmitterObject + 40);
-  else
-    v3 = -1073741824;
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  return v3;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  const auto *emitter = AsEmitterObj(reinterpret_cast<void *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle))));
+  const int priority = (emitter != nullptr) ? emitter->priority : kInvalidPriority;
+  vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
+  return priority;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::SetPriority  (binary VA: 0x1025b10)
 // Original: vox::VoxEngineInternal::SetPriority
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::SetPriority(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, int a3)
+int vox::VoxEngineInternal::SetPriority(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle, int priority)
 {
-  int EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != 0 )
-    *(uint32_t *)(EmitterObject + 40) = a3;
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = AsEmitterObj(reinterpret_cast<void *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle))));
+  if (emitter != nullptr)
+    emitter->priority = priority;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::IncreaseEmitterObjectRefCount  (binary VA: 0x1025b80)
 // Original: vox::VoxEngineInternal::IncreaseEmitterObjectRefCount
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::IncreaseEmitterObjectRefCount(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+int vox::VoxEngineInternal::IncreaseEmitterObjectRefCount(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  int EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != 0 )
-    G4_VCALL<void>(EmitterObject, 8);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  void *emitter = reinterpret_cast<void *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
+    HandlableRetain(emitter);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::DecreaseEmitterObjectRefCount  (binary VA: 0x1025d10)
 // Original: vox::VoxEngineInternal::DecreaseEmitterObjectRefCount
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::DecreaseEmitterObjectRefCount(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+int vox::VoxEngineInternal::DecreaseEmitterObjectRefCount(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  int EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != 0 )
-    G4_VCALL<void>(EmitterObject, 12);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  void *emitter = reinterpret_cast<void *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
+    HandlableRelease(emitter);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetDataObject  (binary VA: 0x1025ec0)
 // Original: vox::VoxEngineInternal::GetDataObject
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::GetDataObject(vox::HandlableContainer::Self *a1, int *a2)
+int vox::VoxEngineInternal::GetDataObject(vox::HandlableContainer::Self *engineSelf, int *handle)
 {
-  int64_t v2; // rax
-  int v3;
-  int v4;
-  int result;
-  int64_t v6; // rax
-  int v7;
-  int v8;
-  int v9;
-  uint32_t v10[1];
+  VoxEngineInternalLayout *engine = AsEngine(engineSelf);
+  uint32_t cookieGen = 0;
+  uint32_t cookieSlot = 0;
+  HandleGetCookie(handle, &cookieGen, &cookieSlot);
 
-  G4_VCALL<void>(a2, 16, &v9, v10);
-  if ( *((uint32_t *)a1 + v10[0] + 171) != v9 || (result = (*(int (**)(int *))(*a2 + 12))(a2)) == 0 )
+  if (engine->cookieGenerations[cookieSlot] == cookieGen)
   {
-    v2 = ((int64_t (*)(int *))*(uint32_t *)(*a2 + 8))(a2);
-    v3 = vox::HandlableContainer::Find(a1, v2);
-    if ( v3 != 0 )
-    {
-      v4 = *a2;
-      v10[0] = *(uint32_t *)(v3 + 16);
-      v7 = v3;
-      (*(void (**)(int *, uint32_t, uint32_t))(v4 + 20))(a2, *((uint32_t *)a1 + v10[0] + 171), v10[0]);
-      return v7;
-    }
-    else
-    {
-      vox::AccessController::GetReadAccess((vox::HandlableContainer::Self *)((char *)a1 + 88));
-      v6 = ((int64_t (*)(int *))*(uint32_t *)(*a2 + 8))(a2);
-      v8 = vox::HandlableContainer::Find((vox::HandlableContainer::Self *)((char *)a1 + 32), v6);
-      vox::AccessController::ReleaseReadAccess((vox::HandlableContainer::Self *)((char *)a1 + 88));
-      result = v8;
-      if ( v8 != 0 )
-      {
-        G4_VCALL<void>(a2, 20, *((uint32_t *)a1 + *(uint32_t *)(v8 + 16) + 171), *(uint32_t *)(v8 + 16));
-        return v8;
-      }
-    }
+    void *cached = HandleGetCachedObject(handle);
+    if (cached != nullptr)
+      return static_cast<int>(reinterpret_cast<uintptr_t>(cached));
   }
-  return result;
+
+  const int64_t handleId = HandleGetId(handle);
+  const int foundActive = vox::HandlableContainer::Find(engine->dataObjects.AsSelf(), handleId);
+  if (foundActive != 0)
+  {
+    const uint32_t slot = AsDataObj(reinterpret_cast<void *>(static_cast<uintptr_t>(foundActive)))->cookieSlot;
+    HandleSetCookie(handle, engine->cookieGenerations[slot], slot);
+    return foundActive;
+  }
+
+  vox::AccessController::GetReadAccess(engine->pendingDataAccess.AsSelf());
+  const int foundPending = vox::HandlableContainer::Find(
+      engine->pendingDataObjects.AsSelf(), HandleGetId(handle));
+  vox::AccessController::ReleaseReadAccess(engine->pendingDataAccess.AsSelf());
+
+  if (foundPending != 0)
+  {
+    const uint32_t slot = AsDataObj(reinterpret_cast<void *>(static_cast<uintptr_t>(foundPending)))->cookieSlot;
+    HandleSetCookie(handle, engine->cookieGenerations[slot], slot);
+  }
+  return foundPending;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetUserData  (binary VA: 0x1025fe0)
 // Original: vox::VoxEngineInternal::GetUserData
 // ----------------------------------------------------------------------------
-vox::VoxEngineInternal::Self * vox::VoxEngineInternal::GetUserData(vox::VoxEngineInternal::Self *self, vox::DataHandle::Self *a2, int *a3)
+vox::VoxEngineInternal::Self * vox::VoxEngineInternal::GetUserData(
+    vox::VoxEngineInternal::Self *outUserData, vox::DataHandle::Self *engineSelf, int *dataHandle)
 {
-  int DataObject;
-  union {
-    alignas(8) uint8_t _g4_raw[5];
-    int _m0;
-    struct { uint8_t _p[4]; char _m; } _s1;
-  } _g4_u0;
-  int &v5 = _g4_u0._m0;
-  char &v6 = _g4_u0._s1._m;
+  VoxEngineInternalLayout *engine = AsEngine(engineSelf);
+  auto *out = reinterpret_cast<UserDataResult *>(outUserData);
+  out->id = -1;
+  out->flag = 0;
 
-  *(uint32_t *)self = -1;
-  *((uint8_t *)self + 4) = 0;
-  vox::AccessController::GetReadAccess((vox::DataHandle::Self *)((char *)a2 + 76));
-  DataObject = vox::VoxEngineInternal::GetDataObject((vox::HandlableContainer::Self *)(a2), a3);
-  if ( DataObject != 0 )
+  vox::AccessController::GetReadAccess(engine->dataAccess.AsSelf());
+  const int dataObj = vox::VoxEngineInternal::GetDataObject(engine->dataObjects.AsSelf(), dataHandle);
+  if (dataObj != 0)
   {
-    vox::DataObj::GetUserData((vox::DataObj::Self *)&v5, DataObject);
-    *(uint32_t *)self = v5;
-    *((uint8_t *)self + 4) = v6;
+    UserDataResult fetched{};
+    vox::DataObj::GetUserData(reinterpret_cast<vox::DataObj::Self *>(&fetched), dataObj);
+    out->id = fetched.id;
+    out->flag = fetched.flag;
   }
-  vox::AccessController::ReleaseReadAccess((vox::DataHandle::Self *)((char *)a2 + 76));
-  return self;
+  vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+  return outUserData;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::SetUserData  (binary VA: 0x1026080)
 // Original: vox::VoxEngineInternal::SetUserData
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::SetUserData(vox::HandlableContainer::Self *a1, int *a2, int a3)
+int vox::VoxEngineInternal::SetUserData(
+    vox::HandlableContainer::Self *engineSelf, int *dataHandle, int userData)
 {
-  int DataObject;
-
-  vox::AccessController::GetReadAccess((vox::HandlableContainer::Self *)((char *)a1 + 76));
-  DataObject = vox::VoxEngineInternal::GetDataObject(a1, a2);
-  if ( DataObject != 0 )
-    vox::DataObj::SetUserData(DataObject, a3);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::HandlableContainer::Self *)((char *)a1 + 76)));
+  VoxEngineInternalLayout *engine = AsEngine(engineSelf);
+  vox::AccessController::GetReadAccess(engine->dataAccess.AsSelf());
+  const int dataObj = vox::VoxEngineInternal::GetDataObject(engineSelf, dataHandle);
+  if (dataObj != 0)
+    vox::DataObj::SetUserData(dataObj, userData);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetUid  (binary VA: 0x10260f0)
 // Original: vox::VoxEngineInternal::GetUid
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::GetUid(vox::HandlableContainer::Self *a1, int *a2)
+int vox::VoxEngineInternal::GetUid(vox::HandlableContainer::Self *engineSelf, int *dataHandle)
 {
-  int DataObject;
-  int v3;
-
-  vox::AccessController::GetReadAccess((vox::HandlableContainer::Self *)((char *)a1 + 76));
-  DataObject = vox::VoxEngineInternal::GetDataObject(a1, a2);
-  if ( DataObject != 0 )
-    v3 = *(uint32_t *)(DataObject + 32);
-  else
-    v3 = -1;
-  vox::AccessController::ReleaseReadAccess((vox::HandlableContainer::Self *)((char *)a1 + 76));
-  return v3;
+  VoxEngineInternalLayout *engine = AsEngine(engineSelf);
+  vox::AccessController::GetReadAccess(engine->dataAccess.AsSelf());
+  const auto *dataObj = AsDataObj(reinterpret_cast<void *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetDataObject(engineSelf, dataHandle))));
+  const int uid = (dataObj != nullptr) ? dataObj->uid : -1;
+  vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+  return uid;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::SetUid  (binary VA: 0x1026160)
 // Original: vox::VoxEngineInternal::SetUid
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::SetUid(vox::HandlableContainer::Self *a1, int *a2, int a3)
+int vox::VoxEngineInternal::SetUid(
+    vox::HandlableContainer::Self *engineSelf, int *dataHandle, int uid)
 {
-  int DataObject;
-
-  vox::AccessController::GetReadAccess((vox::HandlableContainer::Self *)((char *)a1 + 76));
-  DataObject = vox::VoxEngineInternal::GetDataObject(a1, a2);
-  if ( DataObject != 0 )
-    *(uint32_t *)(DataObject + 32) = a3;
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::HandlableContainer::Self *)((char *)a1 + 76)));
+  VoxEngineInternalLayout *engine = AsEngine(engineSelf);
+  vox::AccessController::GetReadAccess(engine->dataAccess.AsSelf());
+  auto *dataObj = AsDataObj(reinterpret_cast<void *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetDataObject(engineSelf, dataHandle))));
+  if (dataObj != nullptr)
+    dataObj->uid = uid;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::SetPriorityBankId  (binary VA: 0x10261c0)
 // Original: vox::VoxEngineInternal::SetPriorityBankId
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::SetPriorityBankId(vox::HandlableContainer::Self *a1, int *a2, int a3)
+int vox::VoxEngineInternal::SetPriorityBankId(
+    vox::HandlableContainer::Self *engineSelf, int *dataHandle, int bankId)
 {
-  int DataObject;
-
-  vox::AccessController::GetReadAccess((vox::HandlableContainer::Self *)((char *)a1 + 76));
-  DataObject = vox::VoxEngineInternal::GetDataObject(a1, a2);
-  if ( DataObject != 0 )
-    *(uint32_t *)(DataObject + 28) = a3;
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::HandlableContainer::Self *)((char *)a1 + 76)));
+  VoxEngineInternalLayout *engine = AsEngine(engineSelf);
+  vox::AccessController::GetReadAccess(engine->dataAccess.AsSelf());
+  auto *dataObj = AsDataObj(reinterpret_cast<void *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetDataObject(engineSelf, dataHandle))));
+  if (dataObj != nullptr)
+    dataObj->priorityBankId = bankId;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetDuration  (binary VA: 0x1026220)
 // Original: vox::VoxEngineInternal::GetDuration
 // ----------------------------------------------------------------------------
-long double vox::VoxEngineInternal::GetDuration(vox::HandlableContainer::Self *a1, int *a2)
+long double vox::VoxEngineInternal::GetDuration(
+    vox::HandlableContainer::Self *engineSelf, int *dataHandle)
 {
-  pthread_mutex_t **DataObject;
-  long double Duration; // fst7
-  float v5;
-
-  vox::AccessController::GetReadAccess((vox::HandlableContainer::Self *)((char *)a1 + 76));
-  DataObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetDataObject(a1, a2);
-  Duration = 0.0;
-  if ( DataObject != nullptr )
-    Duration = vox::DataObj::GetDuration(DataObject);
-  v5 = Duration;
-  vox::AccessController::ReleaseReadAccess((vox::HandlableContainer::Self *)((char *)a1 + 76));
-  return v5;
+  VoxEngineInternalLayout *engine = AsEngine(engineSelf);
+  vox::AccessController::GetReadAccess(engine->dataAccess.AsSelf());
+  auto *dataObj = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetDataObject(engineSelf, dataHandle)));
+  long double duration = 0.0;
+  if (dataObj != nullptr)
+    duration = vox::DataObj::GetDuration(dataObj);
+  const float durationFloat = static_cast<float>(duration);
+  vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+  return durationFloat;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::IsValid  (binary VA: 0x1026290)
 // Original: vox::VoxEngineInternal::IsValid
 // ----------------------------------------------------------------------------
-bool vox::VoxEngineInternal::IsValid(vox::HandlableContainer::Self *a1, int *a2)
+bool vox::VoxEngineInternal::IsValid(vox::HandlableContainer::Self *engineSelf, int *dataHandle)
 {
-  int DataObject;
-
-  vox::AccessController::GetReadAccess((vox::HandlableContainer::Self *)((char *)a1 + 76));
-  DataObject = vox::VoxEngineInternal::GetDataObject(a1, a2);
-  vox::AccessController::ReleaseReadAccess((vox::HandlableContainer::Self *)((char *)a1 + 76));
-  return DataObject != 0;
+  VoxEngineInternalLayout *engine = AsEngine(engineSelf);
+  vox::AccessController::GetReadAccess(engine->dataAccess.AsSelf());
+  const int dataObj = vox::VoxEngineInternal::GetDataObject(engineSelf, dataHandle);
+  vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+  return dataObj != 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::IsReady  (binary VA: 0x10262f0)
 // Original: vox::VoxEngineInternal::IsReady
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::IsReady(vox::HandlableContainer::Self *a1, int *a2)
+int vox::VoxEngineInternal::IsReady(vox::HandlableContainer::Self *engineSelf, int *dataHandle)
 {
-  int IsReady;
-  pthread_mutex_t **DataObject;
-
-  vox::AccessController::GetReadAccess((vox::HandlableContainer::Self *)((char *)a1 + 76));
-  IsReady = 0;
-  DataObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetDataObject(a1, a2);
-  if ( DataObject != nullptr )
-    IsReady = vox::DataObj::IsReady(DataObject);
-  vox::AccessController::ReleaseReadAccess((vox::HandlableContainer::Self *)((char *)a1 + 76));
-  return IsReady;
+  VoxEngineInternalLayout *engine = AsEngine(engineSelf);
+  vox::AccessController::GetReadAccess(engine->dataAccess.AsSelf());
+  auto *dataObj = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetDataObject(engineSelf, dataHandle)));
+  int ready = 0;
+  if (dataObj != nullptr)
+    ready = vox::DataObj::IsReady(dataObj);
+  vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+  return ready;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::IncreaseDataObjectRefCount  (binary VA: 0x1026360)
 // Original: vox::VoxEngineInternal::IncreaseDataObjectRefCount
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::IncreaseDataObjectRefCount(vox::HandlableContainer::Self *a1, int *a2)
+int vox::VoxEngineInternal::IncreaseDataObjectRefCount(
+    vox::HandlableContainer::Self *engineSelf, int *dataHandle)
 {
-  int DataObject;
-
-  vox::AccessController::GetReadAccess((vox::HandlableContainer::Self *)((char *)a1 + 76));
-  DataObject = vox::VoxEngineInternal::GetDataObject(a1, a2);
-  if ( DataObject != 0 )
-    G4_VCALL<void>(DataObject, 8);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::HandlableContainer::Self *)((char *)a1 + 76)));
+  VoxEngineInternalLayout *engine = AsEngine(engineSelf);
+  vox::AccessController::GetReadAccess(engine->dataAccess.AsSelf());
+  void *dataObj = reinterpret_cast<void *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetDataObject(engineSelf, dataHandle)));
+  if (dataObj != nullptr)
+    HandlableRetain(dataObj);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetData  (binary VA: 0x1026450)
 // Original: vox::VoxEngineInternal::GetData
 // ----------------------------------------------------------------------------
-vox::VoxEngineInternal::Self * vox::VoxEngineInternal::GetData(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, vox::EmitterHandle::Self *a3)
+vox::VoxEngineInternal::Self * vox::VoxEngineInternal::GetData(
+    vox::VoxEngineInternal::Self *outDataHandle,
+    vox::EmitterHandle::Self *engineSelf,
+    vox::EmitterHandle::Self *emitterHandle)
 {
-  vox::AccessController::Self *v3;
-  int EmitterObject;
-  int v5;
-  unsigned int v7;
-  unsigned int v8;
+  VoxEngineInternalLayout *engine = AsEngine(engineSelf);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  const auto *emitter = AsEmitterObj(reinterpret_cast<void *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(AsEngineSelf(engine), emitterHandle))));
 
-  v3 = (vox::AccessController::Self *)((vox::EmitterHandle::Self *)((char *)a2 + 188));
-  vox::AccessController::GetReadAccess((vox::EmitterHandle::Self *)((char *)a2 + 188));
-  EmitterObject = vox::VoxEngineInternal::GetEmitterObject((vox::VoxEngineInternal::Self *)(a2), a3);
-  if ( EmitterObject != 0 && (v5 = *(uint32_t *)(EmitterObject + 360)) != 0 )
+  if (emitter != nullptr && emitter->dataObj != nullptr)
   {
-    v8 = *(uint32_t *)(v5 + 4);
-    v7 = *(uint32_t *)(v5 + 8);
-    vox::AccessController::ReleaseReadAccess(v3);
+    const int64_t dataId = ReadSplitInt64(emitter->dataObj->idLo, emitter->dataObj->idHi);
+    vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
     vox::DataHandle::Construct(
-      (vox::DataHandle::Self *)self,
-      __SPAIR64__(v7, v8),
-      (vox::VoxEngineInternal::Self **)&vox::VoxEngineInternal::s_voxEngineInternal,
-      nullptr,
-      0,
-      0);
+        reinterpret_cast<vox::DataHandle::Self *>(outDataHandle),
+        dataId,
+        reinterpret_cast<vox::VoxEngineInternal::Self **>(&vox::VoxEngineInternal::s_voxEngineInternal),
+        nullptr,
+        0,
+        0);
   }
   else
   {
-    vox::AccessController::ReleaseReadAccess(v3);
-    vox::DataHandle::Construct((vox::DataHandle::Self *)self, -1, nullptr, nullptr, 0, 0);
+    vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
+    ConstructInvalidDataHandle(outDataHandle);
   }
-  return self;
+  return outDataHandle;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::ReleaseDatasource  (binary VA: 0x10265f0)
 // Original: vox::VoxEngineInternal::ReleaseDatasource
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::ReleaseDatasource(vox::VoxEngineInternal::Self *self, vox::DataHandle::Self *a2)
+int vox::VoxEngineInternal::ReleaseDatasource(
+    vox::VoxEngineInternal::Self *self, vox::DataHandle::Self *dataHandle)
 {
-  pthread_mutex_t **DataObject;
-  vox::DataObj::Self *v3;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 76));
-  DataObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetDataObject((vox::HandlableContainer::Self *)(self), (int *)a2);
-  v3 = (vox::DataObj::Self *)DataObject;
-  if ( DataObject != nullptr )
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->dataAccess.AsSelf());
+  auto *dataObj = reinterpret_cast<vox::DataObj::Self *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetDataObject(engine->dataObjects.AsSelf(),
+                                            reinterpret_cast<int *>(dataHandle))));
+  if (dataObj != nullptr)
   {
-    vox::DataObj::NeedToDie(DataObject);
-    vox::VoxEngineInternal::SetDataSourceToUpdate((pthread_mutex_t **)self, v3);
+    vox::DataObj::NeedToDie(reinterpret_cast<pthread_mutex_t **>(dataObj));
+    vox::VoxEngineInternal::SetDataSourceToUpdate(reinterpret_cast<pthread_mutex_t **>(self), dataObj);
   }
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 76)));
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::DecreaseDataObjectRefCount  (binary VA: 0x1026670)
 // Original: vox::VoxEngineInternal::DecreaseDataObjectRefCount
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::DecreaseDataObjectRefCount(vox::VoxEngineInternal::Self *self, vox::DataHandle::Self *a2)
+int vox::VoxEngineInternal::DecreaseDataObjectRefCount(
+    vox::VoxEngineInternal::Self *self, vox::DataHandle::Self *dataHandle)
 {
-  int DataObject;
-  vox::DataObj::Self *v3;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 76));
-  DataObject = vox::VoxEngineInternal::GetDataObject((vox::HandlableContainer::Self *)(self), (int *)a2);
-  v3 = (vox::DataObj::Self *)DataObject;
-  if ( DataObject != 0 )
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->dataAccess.AsSelf());
+  auto *dataObj = reinterpret_cast<vox::DataObj::Self *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetDataObject(engine->dataObjects.AsSelf(),
+                                            reinterpret_cast<int *>(dataHandle))));
+  if (dataObj != nullptr)
   {
-    G4_VCALL<void>(DataObject, 12);
-    vox::VoxEngineInternal::SetDataSourceToUpdate((pthread_mutex_t **)self, v3);
+    HandlableRelease(dataObj);
+    vox::VoxEngineInternal::SetDataSourceToUpdate(reinterpret_cast<pthread_mutex_t **>(self), dataObj);
   }
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 76)));
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::DetachEmitterObject  (binary VA: 0x1026980)
 // Original: vox::VoxEngineInternal::DetachEmitterObject
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::DetachEmitterObject(vox::VoxEngineInternal::Self *self, int64_t a2)
+int vox::VoxEngineInternal::DetachEmitterObject(vox::VoxEngineInternal::Self *self, int64_t emitterId)
 {
-  int result;
-  vox::AccessController::Self *v3;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  const int detached = vox::HandlableContainer::Detach(engine->emitters.AsSelf(), emitterId);
+  if (detached != 0)
+    return detached;
 
-  result = vox::HandlableContainer::Detach((vox::VoxEngineInternal::Self *)((char *)self + 112), a2);
-  if ( result == 0 )
-  {
-    vox::AccessController::GetWriteAccess((vox::VoxEngineInternal::Self *)((char *)self + 200));
-    v3 = (vox::AccessController::Self *)vox::HandlableContainer::Detach((vox::VoxEngineInternal::Self *)((char *)self + 144), a2);
-    vox::AccessController::ReleaseWriteAccess((vox::VoxEngineInternal::Self *)((char *)self + 200));
-    return (int)(uintptr_t)(v3);
-  }
-  return result;
+  vox::AccessController::GetWriteAccess(engine->pendingEmitterAccess.AsSelf());
+  const int detachedPending =
+      vox::HandlableContainer::Detach(engine->pendingEmitters.AsSelf(), emitterId);
+  vox::AccessController::ReleaseWriteAccess(engine->pendingEmitterAccess.AsSelf());
+  return detachedPending;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::DetachDataObject  (binary VA: 0x1026a20)
 // Original: vox::VoxEngineInternal::DetachDataObject
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::DetachDataObject(vox::VoxEngineInternal::Self *self, int64_t a2)
+int vox::VoxEngineInternal::DetachDataObject(vox::VoxEngineInternal::Self *self, int64_t dataId)
 {
-  int result;
-  vox::AccessController::Self *v3;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  const int detached = vox::HandlableContainer::Detach(engine->dataObjects.AsSelf(), dataId);
+  if (detached != 0)
+    return detached;
 
-  result = vox::HandlableContainer::Detach(self, a2);
-  if ( result == 0 )
-  {
-    vox::AccessController::GetWriteAccess((vox::VoxEngineInternal::Self *)((char *)self + 88));
-    v3 = (vox::AccessController::Self *)vox::HandlableContainer::Detach((vox::VoxEngineInternal::Self *)((char *)self + 32), a2);
-    vox::AccessController::ReleaseWriteAccess((vox::VoxEngineInternal::Self *)((char *)self + 88));
-    return (int)(uintptr_t)(v3);
-  }
-  return result;
+  vox::AccessController::GetWriteAccess(engine->pendingDataAccess.AsSelf());
+  const int detachedPending =
+      vox::HandlableContainer::Detach(engine->pendingDataObjects.AsSelf(), dataId);
+  vox::AccessController::ReleaseWriteAccess(engine->pendingDataAccess.AsSelf());
+  return detachedPending;
 }
 
 // ----------------------------------------------------------------------------
@@ -2264,7 +3310,8 @@ int vox::VoxEngineInternal::DetachDataObject(vox::VoxEngineInternal::Self *self,
 // ----------------------------------------------------------------------------
 uint64_t vox::VoxEngineInternal::GetFreeEmitterObjectId(vox::VoxEngineInternal::Self *self)
 {
-  return vox::HandlableContainer::GetFreeHandleId((vox::VoxEngineInternal::Self *)((char *)self + 112));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  return vox::HandlableContainer::GetFreeHandleId(engine->emitters.AsSelf());
 }
 
 // ----------------------------------------------------------------------------
@@ -2273,803 +3320,936 @@ uint64_t vox::VoxEngineInternal::GetFreeEmitterObjectId(vox::VoxEngineInternal::
 // ----------------------------------------------------------------------------
 uint64_t vox::VoxEngineInternal::GetFreeDataObjectId(vox::VoxEngineInternal::Self *self)
 {
-  return vox::HandlableContainer::GetFreeHandleId(self);
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  return vox::HandlableContainer::GetFreeHandleId(engine->dataObjects.AsSelf());
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::LoadDataSourceAsync  (binary VA: 0x1026b50)
 // Original: vox::VoxEngineInternal::LoadDataSourceAsync
 // ----------------------------------------------------------------------------
-vox::DataHandle::Self * vox::VoxEngineInternal::LoadDataSourceAsync(vox::DataHandle::Self *a1, vox::VoxEngineInternal::Self *a2, int a3, int a4, int a5, int a6, unsigned int a7, uint16_t a8)
+vox::DataHandle::Self * vox::VoxEngineInternal::LoadDataSourceAsync(
+    vox::DataHandle::Self *outHandle,
+    vox::VoxEngineInternal::Self *engineSelf,
+    int streamType, int streamParam,
+    int decoderType, int decoderParam,
+    unsigned int groupId, uint16_t loadingFlags)
 {
-  return (vox::DataHandle::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1026b50)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7, (uint32_t)a8);
+  VoxEngineInternalLayout *engine = AsEngine(engineSelf);
+  const uint32_t validGroupId =
+      (static_cast<uint8_t>(vox::VoxEngineInternal::IsGroupValid(
+           reinterpret_cast<pthread_mutex_t **>(engineSelf), groupId)) != 0)
+          ? groupId
+          : 0u;
+
+  if (streamType < 0 || streamType >= engine->streamFactoryCount ||
+      engine->streamFactories[streamType] == nullptr)
+  {
+    ConstructInvalidDataHandle(outHandle);
+    return outHandle;
+  }
+
+  vox::StreamInterface *stream = engine->streamFactories[streamType](
+      reinterpret_cast<void *>(static_cast<uintptr_t>(streamParam)));
+  if (stream == nullptr)
+  {
+    ConstructInvalidDataHandle(outHandle);
+    return outHandle;
+  }
+
+  vox::DecoderInterface *decoder = nullptr;
+  if (decoderType >= 0 && decoderType < engine->decoderFactoryCount &&
+      engine->decoderFactories[decoderType] != nullptr)
+  {
+    decoder = engine->decoderFactories[decoderType](
+        reinterpret_cast<void *>(static_cast<uintptr_t>(decoderParam)));
+  }
+
+  if (decoder == nullptr)
+  {
+    DestroyAndFreePolymorphic(stream);
+    ConstructInvalidDataHandle(outHandle);
+    return outHandle;
+  }
+
+  const uint64_t dataId = vox::VoxEngineInternal::GetFreeDataObjectId(engineSelf);
+  auto *dataObj = static_cast<DataObjLayout *>(
+      VoxAlloc(sizeof(DataObjLayout), kVoxInternalFile, "LoadDataSourceAsync", 1063));
+  dataObj->vptr = &off_208D8C8;
+  WriteSplitInt64(dataObj->idLo, dataObj->idHi, static_cast<int64_t>(dataId));
+  dataObj->refCount = 0;
+  vox::Mutex::Construct(reinterpret_cast<vox::Mutex::Self *>(&dataObj->handlableMutex));
+
+  dataObj->vptr = &off_208D940;
+  dataObj->groupId = validGroupId;
+  dataObj->priorityBankId = 0;
+  dataObj->uid = -1;
+  dataObj->audioFormat = {0, 0, 0, 0};
+  dataObj->stream = stream;
+  dataObj->decoder = decoder;
+  dataObj->registeredEmitterIds.InitEmpty();
+  dataObj->userDataId = -1;
+  dataObj->userDataFlag = 0;
+  dataObj->isQueuedForUpdate = 0;
+  dataObj->needToDie = 0;
+  dataObj->loadStatus = kDataStatusAsyncLoading;
+  dataObj->loadingFlags = loadingFlags;
+  vox::Mutex::Construct(reinterpret_cast<vox::Mutex::Self *>(&dataObj->dataMutex));
+
+  const uint32_t slot = engine->nextCookieSlot;
+  dataObj->cookieSlot = slot;
+  RawHandleStorage tempHandle;
+  ConstructDataHandleForObj(tempHandle.AsDataHandle(), engine, dataObj);
+  engine->nextCookieSlot = (slot + 1u) & kCookieSlotMask;
+
+  vox::AccessController::GetWriteAccess(engine->pendingDataAccess.AsSelf());
+  vox::HandlableContainer::Add(
+      engine->pendingDataObjects.AsSelf(),
+      reinterpret_cast<vox::Handlable::Self *>(dataObj));
+  vox::AccessController::ReleaseWriteAccess(engine->pendingDataAccess.AsSelf());
+
+  vox::VoxEngineInternal::SetDataSourceToUpdate(
+      reinterpret_cast<pthread_mutex_t **>(engineSelf),
+      reinterpret_cast<vox::DataObj::Self *>(dataObj));
+
+  vox::DataHandle::Construct(outHandle, tempHandle.AsDataHandle());
+  vox::DataHandle::Destroy(tempHandle.AsDataHandle());
+  return outHandle;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::LoadDataSourceAsync  (binary VA: 0x1026e20)
 // Original: vox::VoxEngineInternal::LoadDataSourceAsync
 // ----------------------------------------------------------------------------
-vox::VoxEngineInternal::Self * vox::VoxEngineInternal::LoadDataSourceAsync(vox::VoxEngineInternal::Self *self, const vox::data_source::CreationSettings::Self *a2, int a3)
+vox::VoxEngineInternal::Self * vox::VoxEngineInternal::LoadDataSourceAsync(
+    vox::VoxEngineInternal::Self *outHandle,
+    const vox::data_source::CreationSettings::Self *engineSelf,
+    int settingsPtr)
 {
-  uint8_t v4[44];
+  const auto *settings = reinterpret_cast<const DataSourceCreationSettingsLayout *>(
+      static_cast<uintptr_t>(settingsPtr));
+  InitEmptyDataHandle(outHandle);
 
-  *((uint32_t *)self + 1) = -1;
-  *((uint32_t *)self + 2) = -1;
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 4) = 0;
-  *((uint32_t *)self + 5) = 0;
-  *((uint32_t *)self + 6) = 0;
-  *((uint32_t *)self + 7) = 0;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D888);
+  RawHandleStorage loaded;
   vox::VoxEngineInternal::LoadDataSourceAsync(
-    (vox::DataHandle::Self *)v4,
-    a2,
-    *(uint32_t *)a3,
-    *(uint32_t *)(a3 + 4),
-    *(uint32_t *)(a3 + 8),
-    *(uint32_t *)(a3 + 12),
-    *(uint32_t *)(a3 + 24),
-    *(uint16_t *)(a3 + 16));
-  vox::DataHandle::opAssign(self, (const vox::DataHandle::Self *)v4);
-  vox::DataHandle::Destroy((vox::DataHandle::Self *)v4);
-  vox::VoxEngineInternal::SetUid(a2, (int *)self, *(uint32_t *)(a3 + 20));
-  return self;
+      loaded.AsDataHandle(),
+      reinterpret_cast<vox::VoxEngineInternal::Self *>(
+          const_cast<vox::data_source::CreationSettings::Self *>(engineSelf)),
+      settings->streamType,
+      settings->streamParam,
+      settings->decoderType,
+      static_cast<int>(settings->decoderParam),
+      settings->groupId,
+      static_cast<uint16_t>(settings->loadingFlags));
+  vox::DataHandle::opAssign(
+      reinterpret_cast<vox::DataHandle::Self *>(outHandle), loaded.AsDataHandle());
+  vox::DataHandle::Destroy(loaded.AsDataHandle());
+  vox::VoxEngineInternal::SetUid(
+      reinterpret_cast<vox::HandlableContainer::Self *>(
+          const_cast<vox::data_source::CreationSettings::Self *>(engineSelf)),
+      reinterpret_cast<int *>(outHandle),
+      settings->uid);
+  return outHandle;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::LoadDataSource  (binary VA: 0x1026f10)
 // Original: vox::VoxEngineInternal::LoadDataSource
 // ----------------------------------------------------------------------------
-vox::VoxEngineInternal::Self * vox::VoxEngineInternal::LoadDataSource(vox::VoxEngineInternal::Self *self, vox::VoxEngineInternal::Self *a2, int a3, int a4, int a5, unsigned int a6, unsigned int a7)
+vox::VoxEngineInternal::Self * vox::VoxEngineInternal::LoadDataSource(
+    vox::VoxEngineInternal::Self *outHandle,
+    vox::VoxEngineInternal::Self *engineSelf,
+    int streamType, int streamParam,
+    int decoderType, unsigned int decoderParam,
+    unsigned int groupId)
 {
-  return (vox::VoxEngineInternal::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1026f10)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7);
+  VoxEngineInternalLayout *engine = AsEngine(engineSelf);
+  const uint32_t validGroupId =
+      (static_cast<uint8_t>(vox::VoxEngineInternal::IsGroupValid(
+           reinterpret_cast<pthread_mutex_t **>(engineSelf), groupId)) != 0)
+          ? groupId
+          : 0u;
+
+  if (streamType < 0 || streamType >= engine->streamFactoryCount ||
+      engine->streamFactories[streamType] == nullptr)
+  {
+    ConstructInvalidDataHandle(outHandle);
+    return outHandle;
+  }
+
+  vox::StreamInterface *stream = engine->streamFactories[streamType](
+      reinterpret_cast<void *>(static_cast<uintptr_t>(streamParam)));
+  if (stream == nullptr)
+  {
+    ConstructInvalidDataHandle(outHandle);
+    return outHandle;
+  }
+
+  vox::DecoderInterface *decoder = nullptr;
+  if (decoderType >= 0 && decoderType < engine->decoderFactoryCount &&
+      engine->decoderFactories[decoderType] != nullptr)
+  {
+    decoder = engine->decoderFactories[decoderType](
+        reinterpret_cast<void *>(static_cast<uintptr_t>(decoderParam)));
+  }
+
+  if (decoder == nullptr)
+  {
+    DestroyAndFreePolymorphic(stream);
+    ConstructInvalidDataHandle(outHandle);
+    return outHandle;
+  }
+
+  vox::StreamCursorInterface *streamCursor = StreamCreateCursor(stream);
+  if (streamCursor != nullptr)
+  {
+    vox::DecoderCursorInterface *decoderCursor = DecoderCreateCursor(decoder, streamCursor);
+    if (decoderCursor != nullptr)
+    {
+      const AudioFormatDesc format =
+          reinterpret_cast<const DecoderCursorHeader *>(decoderCursor)->format;
+      DecoderDestroyCursor(decoder, decoderCursor);
+
+      if (format.channels > 0)
+      {
+        const uint64_t dataId = vox::VoxEngineInternal::GetFreeDataObjectId(engineSelf);
+        auto *dataObj = static_cast<DataObjLayout *>(
+            VoxAlloc(sizeof(DataObjLayout), kVoxInternalFile, "LoadDataSource", 978));
+        dataObj->vptr = &off_208D8C8;
+        WriteSplitInt64(dataObj->idLo, dataObj->idHi, static_cast<int64_t>(dataId));
+        dataObj->refCount = 0;
+        vox::Mutex::Construct(reinterpret_cast<vox::Mutex::Self *>(&dataObj->handlableMutex));
+
+        dataObj->vptr = &off_208D940;
+        dataObj->groupId = validGroupId;
+        dataObj->priorityBankId = 0;
+        dataObj->uid = -1;
+        dataObj->audioFormat = format;
+        dataObj->stream = stream;
+        dataObj->decoder = decoder;
+        dataObj->registeredEmitterIds.InitEmpty();
+        dataObj->userDataId = -1;
+        dataObj->userDataFlag = 0;
+        dataObj->isQueuedForUpdate = 0;
+        dataObj->needToDie = 0;
+        dataObj->loadStatus = kDataStatusReady;
+        vox::Mutex::Construct(reinterpret_cast<vox::Mutex::Self *>(&dataObj->dataMutex));
+
+        StreamDestroyCursor(stream, streamCursor);
+
+        if (dataObj != nullptr)
+        {
+          RegisterPendingDataObj(
+              reinterpret_cast<vox::DataHandle::Self *>(outHandle), engine, dataObj);
+          return outHandle;
+        }
+      }
+      else
+      {
+        StreamDestroyCursor(stream, streamCursor);
+      }
+    }
+    else
+    {
+      StreamDestroyCursor(stream, streamCursor);
+    }
+  }
+
+  DestroyAndFreePolymorphic(stream);
+  DestroyAndFreePolymorphic(decoder);
+  ConstructInvalidDataHandle(outHandle);
+  return outHandle;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::ConvertToRamBufferSource  (binary VA: 0x1027280)
 // Original: vox::VoxEngineInternal::ConvertToRamBufferSource
 // ----------------------------------------------------------------------------
-vox::VoxEngineInternal::Self * vox::VoxEngineInternal::ConvertToRamBufferSource(vox::VoxEngineInternal::Self *self, vox::DataHandle::Self *a2, int *a3)
+vox::VoxEngineInternal::Self * vox::VoxEngineInternal::ConvertToRamBufferSource(
+    vox::VoxEngineInternal::Self *outHandle, vox::DataHandle::Self *engineSelf, int *srcHandle)
 {
-  return (vox::VoxEngineInternal::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1027280)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
+  VoxEngineInternalLayout *engine = AsEngine(engineSelf);
+  vox::AccessController::GetReadAccess(engine->dataAccess.AsSelf());
+
+  DataObjLayout *dataObj = AsDataObj(reinterpret_cast<void *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetDataObject(engine->dataObjects.AsSelf(), srcHandle))));
+  if (dataObj == nullptr)
+  {
+    vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+    ConstructInvalidDataHandle(outHandle);
+    return outHandle;
+  }
+
+  RawHandleStorage resultHandle;
+  InitEmptyDataHandle(resultHandle.bytes);
+
+  vox::StreamInterface *stream = dataObj->stream;
+  vox::DecoderInterface *decoder = dataObj->decoder;
+  vox::StreamCursorInterface *streamCursor = nullptr;
+  if (dataObj->loadStatus == kDataStatusReady && decoder != nullptr && stream != nullptr)
+    streamCursor = StreamCreateCursor(stream);
+
+  if (streamCursor == nullptr)
+  {
+    vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+    vox::DataHandle::Construct(
+        reinterpret_cast<vox::DataHandle::Self *>(outHandle), resultHandle.AsDataHandle());
+    vox::DataHandle::Destroy(resultHandle.AsDataHandle());
+    return outHandle;
+  }
+
+  const int32_t streamSize = StreamGetSize(stream);
+  if (streamSize <= 0)
+  {
+    StreamDestroyCursor(stream, streamCursor);
+    vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+    ConstructInvalidDataHandle(outHandle);
+    vox::DataHandle::Destroy(resultHandle.AsDataHandle());
+    return outHandle;
+  }
+
+  void *ramBuffer = VoxAlloc(
+      static_cast<size_t>(streamSize), kVoxInternalFile, "ConvertToRamBufferSource", 1221);
+  if (ramBuffer != nullptr)
+  {
+    StreamCursorSeek(streamCursor, 0, 0);
+    StreamCursorRead(streamCursor, ramBuffer, streamSize);
+    StreamDestroyCursor(stream, streamCursor);
+    vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+
+    MemoryBufferStreamParam memParam{ramBuffer, streamSize, 0, 1};
+    const unsigned int groupId =
+        static_cast<unsigned int>(vox::DataObj::GetGroup(reinterpret_cast<pthread_mutex_t **>(dataObj)));
+    const uint32_t decoderParam = DecoderGetParam(decoder);
+    const int32_t decoderType = DecoderGetType(decoder);
+
+    RawHandleStorage loaded;
+    vox::VoxEngineInternal::LoadDataSource(
+        reinterpret_cast<vox::VoxEngineInternal::Self *>(loaded.bytes),
+        AsEngineSelf(engine),
+        0,
+        static_cast<int>(reinterpret_cast<uintptr_t>(&memParam)),
+        decoderType,
+        decoderParam,
+        groupId);
+    vox::DataHandle::opAssign(resultHandle.AsDataHandle(), loaded.AsDataHandle());
+    vox::DataHandle::Destroy(loaded.AsDataHandle());
+  }
+  else
+  {
+    StreamDestroyCursor(stream, streamCursor);
+    vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+  }
+
+  vox::DataHandle::Construct(
+      reinterpret_cast<vox::DataHandle::Self *>(outHandle), resultHandle.AsDataHandle());
+  vox::DataHandle::Destroy(resultHandle.AsDataHandle());
+  return outHandle;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::ConvertToRawSource  (binary VA: 0x1027590)
 // Original: vox::VoxEngineInternal::ConvertToRawSource
 // ----------------------------------------------------------------------------
-vox::VoxEngineInternal::Self * vox::VoxEngineInternal::ConvertToRawSource(vox::VoxEngineInternal::Self *self, vox::DataHandle::Self *a2, int *a3)
+vox::VoxEngineInternal::Self * vox::VoxEngineInternal::ConvertToRawSource(
+    vox::VoxEngineInternal::Self *outHandle, vox::DataHandle::Self *engineSelf, int *srcHandle)
 {
-  int DataObject;
-  int v4;
-  int v5;
-  int v6;
-  unsigned int *v7;
-  unsigned int *v8;
-  signed int v9;
-  int v10;
-  int v11;
-  unsigned int Group;
-  int v14;
-  int v15;
-  int v16;
-  vox::AccessController::Self *v17;
-  int v18;
-  int v19;
-  struct {
-    int dataPtr;
-    int dataSize;
-    char flag0;
-    char flag1;
-  } memBufDesc;
-  unsigned int audioFormat[4];
-  uint32_t v27[8];
-  alignas(4) uint8_t v28[32];
+  VoxEngineInternalLayout *engine = AsEngine(engineSelf);
+  vox::AccessController::GetReadAccess(engine->dataAccess.AsSelf());
 
-  v17 = (vox::AccessController::Self *)((vox::DataHandle::Self *)((char *)a2 + 76));
-  vox::AccessController::GetReadAccess((vox::DataHandle::Self *)((char *)a2 + 76));
-  DataObject = vox::VoxEngineInternal::GetDataObject(a2, a3);
-  v4 = DataObject;
-  if ( DataObject == 0 )
+  DataObjLayout *dataObj = AsDataObj(reinterpret_cast<void *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetDataObject(engine->dataObjects.AsSelf(), srcHandle))));
+  if (dataObj == nullptr)
   {
-    vox::AccessController::ReleaseReadAccess(v17);
-    vox::DataHandle::Construct((vox::DataHandle::Self *)self, -1, nullptr, nullptr, 0, 0);
-    return self;
+    vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+    ConstructInvalidDataHandle(outHandle);
+    return outHandle;
   }
-  v5 = *(uint32_t *)(DataObject + 52);
-  v27[1] = -1;
-  v27[0] = ((uint32_t)(uintptr_t)&off_208D888);
-  v6 = *(uint32_t *)(DataObject + 80);
-  v27[2] = -1;
-  memset(&v27[3], 0, 20);
-  v15 = v5;
-  if ( v6 == 0
-    && (v16 = *(uint32_t *)(v4 + 56), v5 != 0)
-    && (v18 = G4_VCALL<int>(v5, 20)) != 0 )
+
+  RawHandleStorage resultHandle;
+  InitEmptyDataHandle(resultHandle.bytes);
+
+  vox::StreamInterface *stream = dataObj->stream;
+  vox::DecoderInterface *decoder = dataObj->decoder;
+  vox::StreamCursorInterface *streamCursor = nullptr;
+  if (dataObj->loadStatus == kDataStatusReady && stream != nullptr)
+    streamCursor = StreamCreateCursor(stream);
+
+  if (streamCursor == nullptr)
   {
-    if ( v16 != 0
-      && (v7 = (unsigned int *)G4_VCALL<int>(v16, 16, v18), v8 = v7, v7 != nullptr) )
-    {
-      v9 = ((int)v7[3] >> 3) * v7[4] * v7[1];
-      if ( v9 <= 0 )
-      {
-        G4_VCALL<void>(v16, 20, v7);
-        G4_VCALL<void>(v15, 24, v18);
-        vox::AccessController::ReleaseReadAccess(v17);
-        vox::DataHandle::Construct((vox::DataHandle::Self *)self, -1, nullptr, nullptr, 0, 0);
-        goto LABEL_13;
-      }
-      v10 = VoxAllocInternal(
-              v9,
-              0,
-              (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_internal.cpp"),
-              (int)(uintptr_t)("ConvertToRawSource"),
-              1137);
-      v11 = 0;
-      v19 = v10;
-      if ( v10 != 0 )
-      {
-        G4_VCALL<void>(v8, 44, 0);
-        v11 = G4_VCALL<int>(v8, 16, v19, v9);
-      }
-      audioFormat[3] = 0;
-      audioFormat[2] = 0;
-      audioFormat[1] = 0;
-      audioFormat[0] = v8[1];
-      audioFormat[1] = v8[2];
-      audioFormat[2] = v8[3];
-      audioFormat[3] = v8[4];
-      v14 = v11;
-      G4_VCALL<void>(v16, 20, v8);
-      G4_VCALL<void>(v15, 24, v18);
-      vox::AccessController::ReleaseReadAccess(v17);
-      if ( v19 != 0 )
-      {
-        memBufDesc.dataSize = v14;
-        memBufDesc.flag0 = 0;
-        memBufDesc.dataPtr = v19;
-        memBufDesc.flag1 = 1;
-        Group = vox::DataObj::GetGroup((pthread_mutex_t **)v4);
-        vox::VoxEngineInternal::LoadDataSource(
-          (vox::VoxEngineInternal::Self *)v28,
-          a2,
-          0,
-          (int)(uintptr_t)(&memBufDesc),
-          0,
-          (unsigned int)(uintptr_t)(audioFormat),
-          Group);
-        vox::DataHandle::opAssign((vox::DataHandle::Self *)v27, (const vox::DataHandle::Self *)v28);
-        vox::DataHandle::Destroy((vox::DataHandle::Self *)v28);
-      }
-    }
-    else
-    {
-      G4_VCALL<void>(v15, 24, v18);
-    }
+    vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+    vox::DataHandle::Construct(
+        reinterpret_cast<vox::DataHandle::Self *>(outHandle), resultHandle.AsDataHandle());
+    vox::DataHandle::Destroy(resultHandle.AsDataHandle());
+    return outHandle;
   }
-  else
+
+  vox::DecoderCursorInterface *decoderCursor =
+      (decoder != nullptr) ? DecoderCreateCursor(decoder, streamCursor) : nullptr;
+  if (decoderCursor == nullptr)
   {
-    vox::AccessController::ReleaseReadAccess(v17);
+    // Original v1.8.2f behavior: destroys streamCursor without calling ReleaseReadAccess.
+    StreamDestroyCursor(stream, streamCursor);
+    vox::DataHandle::Construct(
+        reinterpret_cast<vox::DataHandle::Self *>(outHandle), resultHandle.AsDataHandle());
+    vox::DataHandle::Destroy(resultHandle.AsDataHandle());
+    return outHandle;
   }
-  vox::DataHandle::Construct(self, (const vox::DataHandle::Self *)v27);
-LABEL_13:
-  vox::DataHandle::Destroy((vox::DataHandle::Self *)v27);
-  return self;
+
+  const AudioFormatDesc srcFormat =
+      reinterpret_cast<const DecoderCursorHeader *>(decoderCursor)->format;
+  const int32_t decodedByteCount =
+      (srcFormat.bitsPerSample >> 3) * srcFormat.sampleCount * srcFormat.channels;
+  if (decodedByteCount <= 0)
+  {
+    DecoderDestroyCursor(decoder, decoderCursor);
+    StreamDestroyCursor(stream, streamCursor);
+    vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+    ConstructInvalidDataHandle(outHandle);
+    vox::DataHandle::Destroy(resultHandle.AsDataHandle());
+    return outHandle;
+  }
+
+  void *rawBuffer = VoxAlloc(
+      static_cast<size_t>(decodedByteCount), kVoxInternalFile, "ConvertToRawSource", 1137);
+  int32_t decodedBytes = 0;
+  if (rawBuffer != nullptr)
+  {
+    DecoderCursorSeek(decoderCursor, 0);
+    decodedBytes = DecoderCursorDecode(decoderCursor, rawBuffer, decodedByteCount);
+  }
+
+  AudioFormatDesc audioFormat = srcFormat;
+  DecoderDestroyCursor(decoder, decoderCursor);
+  StreamDestroyCursor(stream, streamCursor);
+  vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+
+  if (rawBuffer != nullptr)
+  {
+    MemoryBufferStreamParam memParam{rawBuffer, decodedBytes, 0, 1};
+    const unsigned int groupId =
+        static_cast<unsigned int>(vox::DataObj::GetGroup(reinterpret_cast<pthread_mutex_t **>(dataObj)));
+
+    RawHandleStorage loaded;
+    vox::VoxEngineInternal::LoadDataSource(
+        reinterpret_cast<vox::VoxEngineInternal::Self *>(loaded.bytes),
+        AsEngineSelf(engine),
+        0,
+        static_cast<int>(reinterpret_cast<uintptr_t>(&memParam)),
+        0,
+        static_cast<unsigned int>(reinterpret_cast<uintptr_t>(&audioFormat)),
+        groupId);
+    vox::DataHandle::opAssign(resultHandle.AsDataHandle(), loaded.AsDataHandle());
+    vox::DataHandle::Destroy(loaded.AsDataHandle());
+  }
+
+  vox::DataHandle::Construct(
+      reinterpret_cast<vox::DataHandle::Self *>(outHandle), resultHandle.AsDataHandle());
+  vox::DataHandle::Destroy(resultHandle.AsDataHandle());
+  return outHandle;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::LoadDataSource  (binary VA: 0x1027920)
 // Original: vox::VoxEngineInternal::LoadDataSource
 // ----------------------------------------------------------------------------
-vox::VoxEngineInternal::Self * vox::VoxEngineInternal::LoadDataSource(vox::VoxEngineInternal::Self *self, const vox::data_source::CreationSettings::Self *a2, int *a3)
+vox::VoxEngineInternal::Self * vox::VoxEngineInternal::LoadDataSource(
+    vox::VoxEngineInternal::Self *outHandle,
+    const vox::data_source::CreationSettings::Self *engineSelf,
+    int *settingsPtr)
 {
-  int v3;
-  vox::DataHandle::Self *v5;
-  alignas(4) uint8_t v6[32];
-  alignas(4) uint8_t v7[32];
-  alignas(4) uint8_t v8[32];
-  alignas(4) uint8_t v9[32];
-  alignas(4) uint8_t v10[32];
-  alignas(4) uint8_t v11[32];
+  const auto *settings = reinterpret_cast<const DataSourceCreationSettingsLayout *>(settingsPtr);
+  auto *engineAsSelf = reinterpret_cast<vox::VoxEngineInternal::Self *>(
+      const_cast<vox::data_source::CreationSettings::Self *>(engineSelf));
+  InitEmptyDataHandle(outHandle);
 
-  *((uint32_t *)self + 1) = -1;
-  *((uint32_t *)self + 2) = -1;
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 4) = 0;
-  *((uint32_t *)self + 5) = 0;
-  *((uint32_t *)self + 6) = 0;
-  *((uint32_t *)self + 7) = 0;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D888);
-  v3 = a3[4];
-  if ( (v3 & 0x10000) != 0 )
+  RawHandleStorage finalHandle;
+  const uint32_t flags = settings->loadingFlags;
+
+  if ((flags & kLoadFlagAsync) != 0)
   {
-    v5 = (vox::DataHandle::Self *)v6;
-    vox::VoxEngineInternal::LoadDataSourceAsync((vox::DataHandle::Self *)v6, a2, *a3, a3[1], a3[2], a3[3], a3[6], v3);
+    vox::VoxEngineInternal::LoadDataSourceAsync(
+        finalHandle.AsDataHandle(),
+        engineAsSelf,
+        settings->streamType,
+        settings->streamParam,
+        settings->decoderType,
+        static_cast<int>(settings->decoderParam),
+        settings->groupId,
+        static_cast<uint16_t>(flags));
   }
-  else if ( (v3 & 1) != 0 )
+  else if ((flags & kLoadFlagRamBuffer) != 0)
   {
-    vox::VoxEngineInternal::LoadDataSource((vox::VoxEngineInternal::Self *)v7, a2, *a3, a3[1], a3[2], a3[3], a3[6]);
-    vox::DataHandle::opAssign(self, (const vox::DataHandle::Self *)v7);
-    vox::DataHandle::Destroy((vox::DataHandle::Self *)v7);
-    v5 = (vox::DataHandle::Self *)v8;
-    vox::VoxEngineInternal::ConvertToRamBufferSource((vox::VoxEngineInternal::Self *)v8, a2, (int *)self);
+    RawHandleStorage initialHandle;
+    vox::VoxEngineInternal::LoadDataSource(
+        reinterpret_cast<vox::VoxEngineInternal::Self *>(initialHandle.bytes),
+        engineAsSelf,
+        settings->streamType,
+        settings->streamParam,
+        settings->decoderType,
+        settings->decoderParam,
+        settings->groupId);
+    vox::DataHandle::opAssign(
+        reinterpret_cast<vox::DataHandle::Self *>(outHandle), initialHandle.AsDataHandle());
+    vox::DataHandle::Destroy(initialHandle.AsDataHandle());
+
+    vox::VoxEngineInternal::ConvertToRamBufferSource(
+        reinterpret_cast<vox::VoxEngineInternal::Self *>(finalHandle.bytes),
+        reinterpret_cast<vox::DataHandle::Self *>(engineAsSelf),
+        reinterpret_cast<int *>(outHandle));
   }
-  else if ( v3 == 2 )
+  else if (flags == kLoadFlagRawPcm)
   {
-    vox::VoxEngineInternal::LoadDataSource((vox::VoxEngineInternal::Self *)v9, a2, *a3, a3[1], a3[2], a3[3], a3[6]);
-    vox::DataHandle::opAssign(self, (const vox::DataHandle::Self *)v9);
-    vox::DataHandle::Destroy((vox::DataHandle::Self *)v9);
-    v5 = (vox::DataHandle::Self *)v10;
-    vox::VoxEngineInternal::ConvertToRawSource((vox::VoxEngineInternal::Self *)v10, a2, (int *)self);
+    RawHandleStorage initialHandle;
+    vox::VoxEngineInternal::LoadDataSource(
+        reinterpret_cast<vox::VoxEngineInternal::Self *>(initialHandle.bytes),
+        engineAsSelf,
+        settings->streamType,
+        settings->streamParam,
+        settings->decoderType,
+        settings->decoderParam,
+        settings->groupId);
+    vox::DataHandle::opAssign(
+        reinterpret_cast<vox::DataHandle::Self *>(outHandle), initialHandle.AsDataHandle());
+    vox::DataHandle::Destroy(initialHandle.AsDataHandle());
+
+    vox::VoxEngineInternal::ConvertToRawSource(
+        reinterpret_cast<vox::VoxEngineInternal::Self *>(finalHandle.bytes),
+        reinterpret_cast<vox::DataHandle::Self *>(engineAsSelf),
+        reinterpret_cast<int *>(outHandle));
   }
   else
   {
-    v5 = (vox::DataHandle::Self *)v11;
-    vox::VoxEngineInternal::LoadDataSource((vox::VoxEngineInternal::Self *)v11, a2, *a3, a3[1], a3[2], a3[3], a3[6]);
+    vox::VoxEngineInternal::LoadDataSource(
+        reinterpret_cast<vox::VoxEngineInternal::Self *>(finalHandle.bytes),
+        engineAsSelf,
+        settings->streamType,
+        settings->streamParam,
+        settings->decoderType,
+        settings->decoderParam,
+        settings->groupId);
   }
-  vox::DataHandle::opAssign(self, v5);
-  vox::DataHandle::Destroy(v5);
-  vox::VoxEngineInternal::SetUid(a2, (int *)self, a3[5]);
-  return self;
+
+  vox::DataHandle::opAssign(
+      reinterpret_cast<vox::DataHandle::Self *>(outHandle), finalHandle.AsDataHandle());
+  vox::DataHandle::Destroy(finalHandle.AsDataHandle());
+  vox::VoxEngineInternal::SetUid(
+      reinterpret_cast<vox::HandlableContainer::Self *>(engineAsSelf),
+      reinterpret_cast<int *>(outHandle),
+      settings->uid);
+  return outHandle;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::ReleaseDatasourceGroup  (binary VA: 0x1027bc0)
 // Original: vox::VoxEngineInternal::ReleaseDatasourceGroup
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::ReleaseDatasourceGroup(long double a1, pthread_mutex_t **self, unsigned int a3)
+int vox::VoxEngineInternal::ReleaseDatasourceGroup(
+    long double unusedPhantom, pthread_mutex_t **self, unsigned int groupId)
 {
-  unsigned int v3;
-  int v4;
-  int v5;
-  vox::DataObj::Self *v6;
-  int v7;
-  int v8;
-  vox::DataObj::Self *v9;
-  unsigned int v11;
-  uint32_t v12[8];
+  VoxEngineInternalLayout *engine = AsEngine(self);
 
-  v3 = a3;
-  vox::AccessController::GetReadAccess((vox::AccessController::Self *)(self + 19));
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v12, (int)(uintptr_t)(self));
-  v4 = v12[0];
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)v12, (int)(uintptr_t)(self));
-  if ( v4 != v12[0] )
-  {
-    v5 = v12[0];
-    do
+  auto markGroupDataSourcesToDie = [&](HandlableContainerLayout &container) {
+    VoxRbTreeNode *endNode = ContainerEnd(&container);
+    for (VoxRbTreeNode *node = ContainerBegin(&container); node != endNode; node = RbTreeNext(node))
     {
-      while ( 1 )
+      auto *dataObj = static_cast<vox::DataObj::Self *>(node->value);
+      if (static_cast<uint8_t>(vox::DataObj::IsChild(unusedPhantom, dataObj, groupId)) != 0)
       {
-        v6 = *(vox::DataObj::Self **)(v4 + 24);
-        if ( (uint8_t)vox::DataObj::IsChild(a1, v6, a3) != 0 )
-          break;
-        v4 = sub_1904890(v4);
-        if ( v4 == v5 )
-          goto LABEL_6;
+        vox::DataObj::NeedToDie(reinterpret_cast<pthread_mutex_t **>(dataObj));
+        vox::VoxEngineInternal::SetDataSourceToUpdate(self, dataObj);
       }
-      vox::DataObj::NeedToDie((pthread_mutex_t **)v6);
-      vox::VoxEngineInternal::SetDataSourceToUpdate(self, v6);
-      v4 = sub_1904890(v4);
     }
-    while ( v4 != v5 );
-LABEL_6:
-    v3 = a3;
-  }
-  vox::AccessController::ReleaseReadAccess((vox::AccessController::Self *)(self + 19));
-  vox::AccessController::GetReadAccess((vox::AccessController::Self *)(self + 22));
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v12, (int)(uintptr_t)(self + 8));
-  v7 = v12[0];
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)v12, (int)(uintptr_t)(self + 8));
-  if ( v7 != v12[0] )
-  {
-    v11 = v3;
-    v8 = v12[0];
-    do
-    {
-      while ( 1 )
-      {
-        v9 = *(vox::DataObj::Self **)(v7 + 24);
-        if ( (uint8_t)vox::DataObj::IsChild(a1, v9, v11) != 0 )
-          break;
-        v7 = sub_1904890(v7);
-        if ( v7 == v8 )
-          return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::AccessController::Self *)(self + 22)));
-      }
-      vox::DataObj::NeedToDie((pthread_mutex_t **)v9);
-      vox::VoxEngineInternal::SetDataSourceToUpdate(self, v9);
-      v7 = sub_1904890(v7);
-    }
-    while ( v7 != v8 );
-  }
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::AccessController::Self *)(self + 22)));
+  };
+
+  vox::AccessController::GetReadAccess(engine->dataAccess.AsSelf());
+  markGroupDataSourcesToDie(engine->dataObjects);
+  vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+
+  vox::AccessController::GetReadAccess(engine->pendingDataAccess.AsSelf());
+  markGroupDataSourcesToDie(engine->pendingDataObjects);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->pendingDataAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetAllEmitters  (binary VA: 0x1027d50)
 // Original: vox::VoxEngineInternal::GetAllEmitters
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::GetAllEmitters(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, int a3)
+int vox::VoxEngineInternal::GetAllEmitters(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *outHandles, int maxHandles)
 {
-  int v3;
-  int v4;
-  vox::EmitterHandle::Self *v5;
-  int v6;
-  vox::EmitterHandle::Self *v7;
-  union { int v9; int v10; };
-  int v11;
-  alignas(16) uint8_t v12[32];
-  alignas(16) uint8_t v13[60];
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  int count = 0;
 
-  v3 = 0;
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 200));
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)&v11, (int)(uintptr_t)(self) + 112);
-  v4 = v11;
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)&v11, (int)(uintptr_t)(self) + 112);
-  v9 = v11;
-  if ( v11 != v4 && a3 > 0 )
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  vox::AccessController::GetReadAccess(engine->pendingEmitterAccess.AsSelf());
+
+  HandlableContainerLayout *containers[2] = {&engine->emitters, &engine->pendingEmitters};
+  for (HandlableContainerLayout *container : containers)
   {
-    v5 = a2;
-    do
+    VoxRbTreeNode *endNode = ContainerEnd(container);
+    for (VoxRbTreeNode *node = ContainerBegin(container);
+         node != endNode && count < maxHandles;
+         node = RbTreeNext(node))
     {
-      ++v3;
-      vox::EmitterHandle::Construct(
-        (vox::EmitterHandle::Self *)v12,
-        *(uint64_t *)(*(uint32_t *)(v4 + 24) + 4),
-        (vox::VoxEngineInternal::Self **)&vox::VoxEngineInternal::s_voxEngineInternal,
-        *(vox::Handlable::Self **)(v4 + 24),
-        *((uint32_t *)self + *(uint32_t *)(*(uint32_t *)(v4 + 24) + 16) + 171),
-        *(uint32_t *)(*(uint32_t *)(v4 + 24) + 16));
-      vox::EmitterHandle::opAssign(v5, (const vox::EmitterHandle::Self *)v12);
-      vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v12);
-      v4 = sub_1904890(v4);
-      if ( v9 == v4 )
-        break;
-      v5 = (vox::EmitterHandle::Self *)((char *)v5 + 32);
+      RawHandleStorage tempHandle;
+      ConstructEmitterHandleForObj(tempHandle.AsEmitterHandle(), engine, AsEmitterObj(node->value));
+      auto *dest = reinterpret_cast<vox::EmitterHandle::Self *>(
+          reinterpret_cast<char *>(outHandles) + kHandleByteSize * count);
+      vox::EmitterHandle::opAssign(dest, tempHandle.AsEmitterHandle());
+      vox::EmitterHandle::Destroy(tempHandle.AsEmitterHandle());
+      ++count;
     }
-    while ( v3 != a3 );
   }
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)&v11, (int)(uintptr_t)(self) + 144);
-  v6 = v11;
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)&v11, (int)(uintptr_t)(self) + 144);
-  v10 = v11;
-  if ( v6 != v11 && a3 > v3 )
-  {
-    v7 = (vox::EmitterHandle::Self *)((char *)a2 + 32 * v3);
-    do
-    {
-      ++v3;
-      vox::EmitterHandle::Construct(
-        (vox::EmitterHandle::Self *)v13,
-        *(uint64_t *)(*(uint32_t *)(v6 + 24) + 4),
-        (vox::VoxEngineInternal::Self **)&vox::VoxEngineInternal::s_voxEngineInternal,
-        *(vox::Handlable::Self **)(v6 + 24),
-        *((uint32_t *)self + *(uint32_t *)(*(uint32_t *)(v6 + 24) + 16) + 171),
-        *(uint32_t *)(*(uint32_t *)(v6 + 24) + 16));
-      vox::EmitterHandle::opAssign(v7, (const vox::EmitterHandle::Self *)v13);
-      vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v13);
-      v6 = sub_1904890(v6);
-      if ( v10 == v6 )
-        break;
-      v7 = (vox::EmitterHandle::Self *)((char *)v7 + 32);
-    }
-    while ( v3 != a3 );
-  }
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 200));
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  return v3;
+
+  vox::AccessController::ReleaseReadAccess(engine->pendingEmitterAccess.AsSelf());
+  vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
+  return count;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetEmitterHandles  (binary VA: 0x1027fa0)
 // Original: vox::VoxEngineInternal::GetEmitterHandles
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::GetEmitterHandles(vox::VoxEngineInternal::Self *self, vox::DataHandle::Self *a2, vox::EmitterHandle::Self *a3, int a4)
+int vox::VoxEngineInternal::GetEmitterHandles(
+    vox::VoxEngineInternal::Self *self,
+    vox::DataHandle::Self *dataHandle,
+    vox::EmitterHandle::Self *outHandles,
+    int maxHandles)
 {
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int i;
-  int v10;
-  int DataObject;
-  int v13;
-  alignas(16) uint8_t v14[32];
-  alignas(16) uint8_t v15[60];
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  int count = 0;
 
-  v4 = 0;
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 76));
-  DataObject = vox::VoxEngineInternal::GetDataObject(self, (int *)a2);
-  if ( DataObject != 0 )
+  vox::AccessController::GetReadAccess(engine->dataAccess.AsSelf());
+  DataObjLayout *targetData = AsDataObj(reinterpret_cast<void *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetDataObject(engine->dataObjects.AsSelf(),
+                                            reinterpret_cast<int *>(dataHandle)))));
+  if (targetData != nullptr)
   {
-    vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-    vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 200));
-    vox::HandlableContainer::begin((vox::HandlableContainer::Self *)&v13, (int)(uintptr_t)(self) + 112);
-    v5 = v13;
-    vox::HandlableContainer::end((vox::HandlableContainer::Self *)&v13, (int)(uintptr_t)(self) + 112);
-    v6 = v13;
-    if ( v13 != v5 && a4 > 0 )
+    vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+    vox::AccessController::GetReadAccess(engine->pendingEmitterAccess.AsSelf());
+
+    HandlableContainerLayout *containers[2] = {&engine->emitters, &engine->pendingEmitters};
+    for (HandlableContainerLayout *container : containers)
     {
-      do
+      VoxRbTreeNode *endNode = ContainerEnd(container);
+      for (VoxRbTreeNode *node = ContainerBegin(container);
+           node != endNode && count < maxHandles;
+           node = RbTreeNext(node))
       {
-        v7 = *(uint32_t *)(v5 + 24);
-        if ( DataObject == *(uint32_t *)(v7 + 360) )
+        EmitterObjLayout *emitter = AsEmitterObj(node->value);
+        if (emitter->dataObj == targetData)
         {
-          vox::EmitterHandle::Construct(
-            (vox::EmitterHandle::Self *)v14,
-            *(uint64_t *)(v7 + 4),
-            (vox::VoxEngineInternal::Self **)&vox::VoxEngineInternal::s_voxEngineInternal,
-            (vox::Handlable::Self *)v7,
-            *((uint32_t *)self + *(uint32_t *)(v7 + 16) + 171),
-            *(uint32_t *)(v7 + 16));
-          vox::EmitterHandle::opAssign((vox::EmitterHandle::Self *)((char *)a3 + 32 * v4++), (const vox::EmitterHandle::Self *)v14);
-          vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v14);
+          RawHandleStorage tempHandle;
+          ConstructEmitterHandleForObj(tempHandle.AsEmitterHandle(), engine, emitter);
+          auto *dest = reinterpret_cast<vox::EmitterHandle::Self *>(
+              reinterpret_cast<char *>(outHandles) + kHandleByteSize * count);
+          vox::EmitterHandle::opAssign(dest, tempHandle.AsEmitterHandle());
+          vox::EmitterHandle::Destroy(tempHandle.AsEmitterHandle());
+          ++count;
         }
-        v5 = sub_1904890(v5);
-      }
-      while ( v6 != v5 && v4 < a4 );
-    }
-    vox::HandlableContainer::begin((vox::HandlableContainer::Self *)&v13, (int)(uintptr_t)(self) + 144);
-    v8 = v13;
-    vox::HandlableContainer::end((vox::HandlableContainer::Self *)&v13, (int)(uintptr_t)(self) + 144);
-    for ( i = v13; i != v8 && v4 < a4; v8 = sub_1904890(v8) )
-    {
-      v10 = *(uint32_t *)(v8 + 24);
-      if ( DataObject == *(uint32_t *)(v10 + 360) )
-      {
-        vox::EmitterHandle::Construct(
-          (vox::EmitterHandle::Self *)v15,
-          *(uint64_t *)(v10 + 4),
-          (vox::VoxEngineInternal::Self **)&vox::VoxEngineInternal::s_voxEngineInternal,
-          (vox::Handlable::Self *)v10,
-          *((uint32_t *)self + *(uint32_t *)(v10 + 16) + 171),
-          *(uint32_t *)(v10 + 16));
-        vox::EmitterHandle::opAssign((vox::EmitterHandle::Self *)((char *)a3 + 32 * v4++), (const vox::EmitterHandle::Self *)v15);
-        vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v15);
       }
     }
-    vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 200));
-    vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
+
+    vox::AccessController::ReleaseReadAccess(engine->pendingEmitterAccess.AsSelf());
+    vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
   }
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 76));
-  return v4;
+  vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+  return count;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetAllDataSources  (binary VA: 0x1028230)
 // Original: vox::VoxEngineInternal::GetAllDataSources
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::GetAllDataSources(vox::VoxEngineInternal::Self *self, vox::DataHandle::Self *a2, int a3)
+int vox::VoxEngineInternal::GetAllDataSources(
+    vox::VoxEngineInternal::Self *self, vox::DataHandle::Self *outHandles, int maxHandles)
 {
-  int v3;
-  int v4;
-  vox::DataHandle::Self *v5;
-  int v6;
-  vox::DataHandle::Self *v7;
-  int v9;
-  int v10;
-  int v11;
-  alignas(4) uint8_t v12[32];
-  alignas(4) uint8_t v13[32];
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  int count = 0;
 
-  v3 = 0;
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 76));
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 88));
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)&v11, (int)(uintptr_t)(self));
-  v4 = v11;
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)&v11, (int)(uintptr_t)(self));
-  v9 = v11;
-  if ( v11 != v4 && a3 > 0 )
+  vox::AccessController::GetReadAccess(engine->dataAccess.AsSelf());
+  vox::AccessController::GetReadAccess(engine->pendingDataAccess.AsSelf());
+
+  HandlableContainerLayout *containers[2] = {&engine->dataObjects, &engine->pendingDataObjects};
+  for (HandlableContainerLayout *container : containers)
   {
-    v5 = a2;
-    do
+    VoxRbTreeNode *endNode = ContainerEnd(container);
+    for (VoxRbTreeNode *node = ContainerBegin(container);
+         node != endNode && count < maxHandles;
+         node = RbTreeNext(node))
     {
-      ++v3;
-      vox::DataHandle::Construct(
-        (vox::DataHandle::Self *)v12,
-        *(uint64_t *)(*(uint32_t *)(v4 + 24) + 4),
-        (vox::VoxEngineInternal::Self **)&vox::VoxEngineInternal::s_voxEngineInternal,
-        *(vox::Handlable::Self **)(v4 + 24),
-        *((uint32_t *)self + *(uint32_t *)(*(uint32_t *)(v4 + 24) + 16) + 171),
-        *(uint32_t *)(*(uint32_t *)(v4 + 24) + 16));
-      vox::DataHandle::opAssign(v5, (const vox::DataHandle::Self *)v12);
-      vox::DataHandle::Destroy((vox::DataHandle::Self *)v12);
-      v4 = sub_1904890(v4);
-      if ( v9 == v4 )
-        break;
-      v5 = (vox::DataHandle::Self *)((char *)v5 + 32);
+      RawHandleStorage tempHandle;
+      ConstructDataHandleForObj(tempHandle.AsDataHandle(), engine, AsDataObj(node->value));
+      auto *dest = reinterpret_cast<vox::DataHandle::Self *>(
+          reinterpret_cast<char *>(outHandles) + kHandleByteSize * count);
+      vox::DataHandle::opAssign(dest, tempHandle.AsDataHandle());
+      vox::DataHandle::Destroy(tempHandle.AsDataHandle());
+      ++count;
     }
-    while ( v3 != a3 );
   }
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)&v11, (int)(uintptr_t)(self) + 32);
-  v6 = v11;
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)&v11, (int)(uintptr_t)(self) + 32);
-  v10 = v11;
-  if ( v6 != v11 && a3 > v3 )
-  {
-    v7 = (vox::DataHandle::Self *)((char *)a2 + 32 * v3);
-    do
-    {
-      ++v3;
-      vox::DataHandle::Construct(
-        (vox::DataHandle::Self *)v13,
-        *(uint64_t *)(*(uint32_t *)(v6 + 24) + 4),
-        (vox::VoxEngineInternal::Self **)&vox::VoxEngineInternal::s_voxEngineInternal,
-        *(vox::Handlable::Self **)(v6 + 24),
-        *((uint32_t *)self + *(uint32_t *)(*(uint32_t *)(v6 + 24) + 16) + 171),
-        *(uint32_t *)(*(uint32_t *)(v6 + 24) + 16));
-      vox::DataHandle::opAssign(v7, (const vox::DataHandle::Self *)v13);
-      vox::DataHandle::Destroy((vox::DataHandle::Self *)v13);
-      v6 = sub_1904890(v6);
-      if ( v10 == v6 )
-        break;
-      v7 = (vox::DataHandle::Self *)((char *)v7 + 32);
-    }
-    while ( v3 != a3 );
-  }
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 88));
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 76));
-  return v3;
+
+  vox::AccessController::ReleaseReadAccess(engine->pendingDataAccess.AsSelf());
+  vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+  return count;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::KillEmitter  (binary VA: 0x1028650)
 // Original: vox::VoxEngineInternal::KillEmitter
 // ----------------------------------------------------------------------------
-void vox::VoxEngineInternal::KillEmitter(vox::VoxEngineInternal::Self *self, vox::EmitterObj::Self *a2)
+void vox::VoxEngineInternal::KillEmitter(
+    vox::VoxEngineInternal::Self *self, vox::EmitterObj::Self *emitterSelf)
 {
-  int v2;
-  int v3;
-  void (***v4)(uint32_t);
-  void (***v5)(uint32_t);
-  int v6;
-  int v7;
-  void *v8;
-  void (***v9)(uint32_t);
+  if (emitterSelf == nullptr)
+    return;
 
-  if ( a2 != nullptr )
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  EmitterObjLayout *emitter = AsEmitterObj(emitterSelf);
+
+  ++engine->cookieGenerations[emitter->cookieSlot];
+
+  if (emitter->inPriorityBank != 0)
   {
-    ++*((uint32_t *)self + *((uint32_t *)a2 + 4) + 171);
-    if ( *((uint8_t *)a2 + 48) != 0 )
-      vox::PriorityBankManager::RemoveEmitter(*((vox::PriorityBankManager::Self **)self + 53), *((uint32_t *)a2 + 11), a2);
-    if ( *((uint32_t *)a2 + 88) != 0 )
-    {
-      v2 = *((uint32_t *)self + 170);
-      if ( v2 != 0 )
-        G4_VCALL<void>(v2, 64, *((uint32_t *)a2 + 88));
-    }
-    vox::EmitterObj::CleanUp(a2);
-    vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 76));
-    v3 = *((uint32_t *)a2 + 90);
-    if ( v3 != 0 )
-    {
-      v4 = *((void (****)(uint32_t))a2 + 89);
-      v9 = v4;
-      if ( v4 != nullptr )
-      {
-        v5 = (void (***)(uint32_t))((int (*)(uint32_t))(*v4)[13])((uint32_t)(uintptr_t)(v4));
-        if ( v5 != nullptr )
-        {
-          v6 = *(uint32_t *)(v3 + 52);
-          if ( v6 != 0 )
-          {
-            G4_VCALL<void>(v6, 24, v5);
-          }
-          else
-          {
-            v8 = v5;
-            (**v5)((uint32_t)(uintptr_t)(v5));
-            VoxFreeInternal(v8);
-          }
-        }
-        v7 = *(uint32_t *)(v3 + 56);
-        if ( v7 != 0 )
-        {
-          G4_VCALL<void>(v7, 20, v9);
-        }
-        else
-        {
-          (**v9)((uint32_t)(uintptr_t)(v9));
-          VoxFreeInternal(v9);
-        }
-      }
-      vox::DataObj::UnregisterEmitter((pthread_mutex_t **)v3, *(uint64_t *)((char *)a2 + 4));
-      vox::VoxEngineInternal::SetDataSourceToUpdate((pthread_mutex_t **)self, (vox::DataObj::Self *)v3);
-    }
-    vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 76));
-    (**(void (***)(vox::EmitterObj::Self *))a2)(a2);
-    VoxFreeInternal(a2);
+    vox::PriorityBankManager::RemoveEmitter(
+        engine->priorityBankManager, emitter->priorityBankId, emitterSelf);
   }
+
+  if (emitter->driverSource != nullptr && engine->driver != nullptr)
+    G4_VCALL<void>(engine->driver, 64, emitter->driverSource);
+
+  vox::EmitterObj::CleanUp(emitterSelf);
+
+  vox::AccessController::GetReadAccess(engine->dataAccess.AsSelf());
+  DataObjLayout *dataObj = emitter->dataObj;
+  if (dataObj != nullptr)
+  {
+    vox::DecoderCursorInterface *decoderCursor = emitter->decoderCursor;
+    if (decoderCursor != nullptr)
+    {
+      vox::StreamCursorInterface *streamCursor = DecoderCursorGetStreamCursor(decoderCursor);
+      if (streamCursor != nullptr)
+      {
+        if (dataObj->stream != nullptr)
+          StreamDestroyCursor(dataObj->stream, streamCursor);
+        else
+          DestroyAndFreePolymorphic(streamCursor);
+      }
+
+      if (dataObj->decoder != nullptr)
+        DecoderDestroyCursor(dataObj->decoder, decoderCursor);
+      else
+        DestroyAndFreePolymorphic(decoderCursor);
+    }
+
+    vox::DataObj::UnregisterEmitter(
+        reinterpret_cast<pthread_mutex_t **>(dataObj),
+        ReadSplitInt64(emitter->idLo, emitter->idHi));
+    vox::VoxEngineInternal::SetDataSourceToUpdate(
+        reinterpret_cast<pthread_mutex_t **>(self),
+        reinterpret_cast<vox::DataObj::Self *>(dataObj));
+  }
+  vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+
+  DestroyAndFreePolymorphic(emitter);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::ReleaseDatasource  (binary VA: 0x10287e0)
 // Original: vox::VoxEngineInternal::ReleaseDatasource
 // ----------------------------------------------------------------------------
-void vox::VoxEngineInternal::ReleaseDatasource(vox::VoxEngineInternal::Self *self, vox::DataObj::Self *a2)
+void vox::VoxEngineInternal::ReleaseDatasource(
+    vox::VoxEngineInternal::Self *self, vox::DataObj::Self *dataObjSelf)
 {
-  vox::DataObj::Self *v2;
-  vox::DataObj::Self *v3;
-  vox::EmitterObj::Self *v4;
-  void (***v5)(uint32_t);
-  void (***v6)(uint32_t);
+  if (dataObjSelf == nullptr)
+    return;
 
-  if ( a2 != nullptr )
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  DataObjLayout *dataObj = AsDataObj(dataObjSelf);
+
+  ++engine->cookieGenerations[dataObj->cookieSlot];
+
+  vox::AccessController::GetWriteAccess(engine->emitterAccess.AsSelf());
+  while (!dataObj->registeredEmitterIds.IsEmpty())
   {
-    v2 = (vox::DataObj::Self *)((char *)a2 + 60);
-    ++*((uint32_t *)self + *((uint32_t *)a2 + 4) + 171);
-    vox::AccessController::GetWriteAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-    v3 = *((vox::DataObj::Self **)a2 + 15);
-    if ( (vox::DataObj::Self *)((char *)a2 + 60) != v3 )
-    {
-      do
-      {
-        do
-          v3 = *(vox::DataObj::Self **)v3;
-        while ( v2 != v3 );
-        v4 = (vox::EmitterObj::Self *)vox::VoxEngineInternal::DetachEmitterObject(self, *(uint64_t *)(*((uint32_t *)a2 + 16) + 8));
-        vox::VoxEngineInternal::KillEmitter(self, v4);
-        v3 = *((vox::DataObj::Self **)a2 + 15);
-      }
-      while ( v2 != v3 );
-    }
-    vox::AccessController::ReleaseWriteAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-    v5 = *((void (****)(uint32_t))a2 + 14);
-    if ( v5 != nullptr )
-    {
-      (**v5)(*((uint32_t *)a2 + 14));
-      VoxFreeInternal(v5);
-    }
-    v6 = *((void (****)(uint32_t))a2 + 13);
-    if ( v6 != nullptr )
-    {
-      (**v6)(*((uint32_t *)a2 + 13));
-      VoxFreeInternal(v6);
-    }
-    (**(void (***)(vox::DataObj::Self *))a2)(a2);
-    VoxFreeInternal(a2);
+    auto *backNode = reinterpret_cast<VoxListNodeInt64 *>(dataObj->registeredEmitterIds.prev);
+    const int64_t emitterId = ReadSplitInt64(backNode->valueLo, backNode->valueHi);
+    auto *emitter = reinterpret_cast<vox::EmitterObj::Self *>(static_cast<uintptr_t>(
+        vox::VoxEngineInternal::DetachEmitterObject(self, emitterId)));
+    vox::VoxEngineInternal::KillEmitter(self, emitter);
   }
+  vox::AccessController::ReleaseWriteAccess(engine->emitterAccess.AsSelf());
+
+  if (dataObj->decoder != nullptr)
+    DestroyAndFreePolymorphic(dataObj->decoder);
+  if (dataObj->stream != nullptr)
+    DestroyAndFreePolymorphic(dataObj->stream);
+
+  DestroyAndFreePolymorphic(dataObj);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Stop  (binary VA: 0x1029d80)
 // Original: vox::VoxEngineInternal::Stop
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::VoxEngineInternal::Stop(vox::PriorityBankManager::Self **self, vox::EmitterObj::Self *a2, float a3)
+pthread_mutex_t * vox::VoxEngineInternal::Stop(
+    vox::PriorityBankManager::Self **self, vox::EmitterObj::Self *emitterSelf, float fadeTimeSec)
 {
-  return (pthread_mutex_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1029d80)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3));
+  if (emitterSelf == nullptr)
+    return nullptr;
+
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  EmitterObjLayout *emitter = AsEmitterObj(emitterSelf);
+  if (emitter->inPriorityBank != 0)
+  {
+    vox::PriorityBankManager::RemoveEmitter(
+        engine->priorityBankManager, emitter->priorityBankId, emitterSelf);
+  }
+  emitter->inPriorityBank = 0;
+  return vox::EmitterObj::Stop(reinterpret_cast<pthread_mutex_t **>(emitterSelf), fadeTimeSec);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Stop  (binary VA: 0x1029df0)
 // Original: vox::VoxEngineInternal::Stop
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::Stop(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, float a3)
+int vox::VoxEngineInternal::Stop(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle, float fadeTimeSec)
 {
-  vox::EmitterObj::Self *EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (vox::EmitterObj::Self *)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  vox::VoxEngineInternal::Stop((vox::PriorityBankManager::Self **)self, EmitterObject, a3);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<vox::EmitterObj::Self *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  vox::VoxEngineInternal::Stop(
+      reinterpret_cast<vox::PriorityBankManager::Self **>(self), emitter, fadeTimeSec);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Pause  (binary VA: 0x102a080)
 // Original: vox::VoxEngineInternal::Pause
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::VoxEngineInternal::Pause(vox::VoxEngineInternal::Self *self, pthread_mutex_t **a2, float a3)
+pthread_mutex_t * vox::VoxEngineInternal::Pause(
+    vox::VoxEngineInternal::Self *self, pthread_mutex_t **emitterSelf, float fadeTimeSec)
 {
-  pthread_mutex_t *result;
-
-  result = (pthread_mutex_t *)a2;
-  if ( a2 != nullptr )
-    return vox::EmitterObj::Pause(a2, a3);
-  return result;
+  (void)self;
+  if (emitterSelf == nullptr)
+    return nullptr;
+  return vox::EmitterObj::Pause(emitterSelf, fadeTimeSec);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Pause  (binary VA: 0x102a0b0)
 // Original: vox::VoxEngineInternal::Pause
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::Pause(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, float a3)
+int vox::VoxEngineInternal::Pause(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle, float fadeTimeSec)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  vox::VoxEngineInternal::Pause(self, EmitterObject, a3);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  vox::VoxEngineInternal::Pause(self, emitter, fadeTimeSec);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Resume  (binary VA: 0x102a220)
 // Original: vox::VoxEngineInternal::Resume
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::VoxEngineInternal::Resume(vox::VoxEngineInternal::Self *self, pthread_mutex_t **a2, float a3)
+pthread_mutex_t * vox::VoxEngineInternal::Resume(
+    vox::VoxEngineInternal::Self *self, pthread_mutex_t **emitterSelf, float fadeTimeSec)
 {
-  pthread_mutex_t *result;
-
-  result = (pthread_mutex_t *)a2;
-  if ( a2 != nullptr )
-    return vox::EmitterObj::Resume(a2, a3);
-  return result;
+  (void)self;
+  if (emitterSelf == nullptr)
+    return nullptr;
+  return vox::EmitterObj::Resume(emitterSelf, fadeTimeSec);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Resume  (binary VA: 0x102a250)
 // Original: vox::VoxEngineInternal::Resume
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::Resume(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, float a3)
+int vox::VoxEngineInternal::Resume(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle, float fadeTimeSec)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  vox::VoxEngineInternal::Resume(self, EmitterObject, a3);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  vox::VoxEngineInternal::Resume(self, emitter, fadeTimeSec);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::RegisterForEmitterStateChangeNotification  (binary VA: 0x102a320)
 // Original: vox::VoxEngineInternal::RegisterForEmitterStateChangeNotification
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::RegisterForEmitterStateChangeNotification(int a1, vox::EmitterHandle::Self *a2, int a3, int a4)
+int vox::VoxEngineInternal::RegisterForEmitterStateChangeNotification(
+    int enginePtr, vox::EmitterHandle::Self *handle, int callbackFn, int userData)
 {
-  int EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::AccessController::Self *)(a1 + 188));
-  EmitterObject = vox::VoxEngineInternal::GetEmitterObject((vox::VoxEngineInternal::Self *)a1, a2);
-  if ( EmitterObject != 0 )
-    vox::EmitterObj::RegisterStateChangedCallback(EmitterObject, a3, a4);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::AccessController::Self *)(a1 + 188)));
+  VoxEngineInternalLayout *engine = AsEngineFromInt(enginePtr);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  const int emitter = vox::VoxEngineInternal::GetEmitterObject(AsEngineSelf(engine), handle);
+  if (emitter != 0)
+    vox::EmitterObj::RegisterStateChangedCallback(emitter, callbackFn, userData);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::UnregisterForEmitterStateChangeNotification  (binary VA: 0x102a400)
 // Original: vox::VoxEngineInternal::UnregisterForEmitterStateChangeNotification
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::UnregisterForEmitterStateChangeNotification(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+int vox::VoxEngineInternal::UnregisterForEmitterStateChangeNotification(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    vox::EmitterObj::UnregisterStateChangedCallback(EmitterObject);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
+    vox::EmitterObj::UnregisterStateChangedCallback(emitter);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::SetAutoKillAfterDone  (binary VA: 0x102a5c0)
 // Original: vox::VoxEngineInternal::SetAutoKillAfterDone
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::SetAutoKillAfterDone(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, bool a3)
+int vox::VoxEngineInternal::SetAutoKillAfterDone(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle, bool autoKill)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    vox::EmitterObj::SetAutoKillAfterDone(EmitterObject, a3);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
+    vox::EmitterObj::SetAutoKillAfterDone(emitter, autoKill);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::ReleaseEmitter  (binary VA: 0x102a690)
 // Original: vox::VoxEngineInternal::ReleaseEmitter
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::ReleaseEmitter(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+int vox::VoxEngineInternal::ReleaseEmitter(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    vox::EmitterObj::NeedToDie(EmitterObject);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
+    vox::EmitterObj::NeedToDie(emitter);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
@@ -3078,52 +4258,28 @@ int vox::VoxEngineInternal::ReleaseEmitter(vox::VoxEngineInternal::Self *self, v
 // ----------------------------------------------------------------------------
 int vox::VoxEngineInternal::KillEmittersOnResume(vox::PriorityBankManager::Self **self)
 {
-  int v1;
-  int i;
-  pthread_mutex_t **v3;
-  int v4;
-  int j;
-  pthread_mutex_t **v6;
-  uint32_t v8[8];
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  vox::AccessController::GetReadAccess(engine->pendingEmitterAccess.AsSelf());
 
-  vox::AccessController::GetReadAccess((vox::AccessController::Self *)(self + 47));
-  vox::AccessController::GetReadAccess((vox::AccessController::Self *)(self + 50));
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v8, (int)(uintptr_t)(self + 28));
-  v1 = v8[0];
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)v8, (int)(uintptr_t)(self + 28));
-  for ( i = v8[0]; v1 != i; v1 = sub_1904890(v1) )
+  HandlableContainerLayout *containers[2] = {&engine->emitters, &engine->pendingEmitters};
+  for (HandlableContainerLayout *container : containers)
   {
-    while ( 1 )
+    VoxRbTreeNode *endNode = ContainerEnd(container);
+    for (VoxRbTreeNode *node = ContainerBegin(container); node != endNode; node = RbTreeNext(node))
     {
-      v3 = *(pthread_mutex_t ***)(v1 + 24);
-      if ( (uint8_t)vox::EmitterObj::GetKillOnResume(v3) != 0 )
-        break;
-      v1 = sub_1904890(v1);
-      if ( v1 == i )
-        goto LABEL_6;
+      auto *emitter = static_cast<pthread_mutex_t **>(node->value);
+      if (static_cast<uint8_t>(vox::EmitterObj::GetKillOnResume(emitter)) != 0)
+      {
+        vox::VoxEngineInternal::Stop(
+            self, reinterpret_cast<vox::EmitterObj::Self *>(emitter), 0.0f);
+      }
     }
-    vox::VoxEngineInternal::Stop(self, (vox::EmitterObj::Self *)v3, 0.0);
   }
-LABEL_6:
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v8, (int)(uintptr_t)(self + 36));
-  v4 = v8[0];
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)v8, (int)(uintptr_t)(self + 36));
-  for ( j = v8[0]; v4 != j; v4 = sub_1904890(v4) )
-  {
-    while ( 1 )
-    {
-      v6 = *(pthread_mutex_t ***)(v4 + 24);
-      if ( (uint8_t)vox::EmitterObj::GetKillOnResume(v6) != 0 )
-        break;
-      v4 = sub_1904890(v4);
-      if ( v4 == j )
-        goto LABEL_11;
-    }
-    vox::VoxEngineInternal::Stop(self, (vox::EmitterObj::Self *)v6, 0.0);
-  }
-LABEL_11:
-  vox::AccessController::ReleaseReadAccess((vox::AccessController::Self *)(self + 50));
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::AccessController::Self *)(self + 47)));
+
+  vox::AccessController::ReleaseReadAccess(engine->pendingEmitterAccess.AsSelf());
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
@@ -3132,791 +4288,468 @@ LABEL_11:
 // ----------------------------------------------------------------------------
 pthread_mutex_t * vox::VoxEngineInternal::Resume(vox::VoxEngineInternal::Self *self)
 {
-  pthread_mutex_t *result;
-  int v2;
-  int v3;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  if (engine->driver == nullptr)
+    return nullptr;
 
-  result = *((pthread_mutex_t **)self + 170);
-  if ( result != nullptr )
+  vox::Mutex::Lock(&engine->engineMutex);
+  if (engine->suspendCount > 1)
   {
-    vox::Mutex::Lock((pthread_mutex_t **)self + 55);
-    v2 = *((uint32_t *)self + 190);
-    if ( v2 <= 1 )
-    {
-      if ( v2 == 1 )
-      {
-        vox::VoxEngineInternal::KillEmittersOnResume((vox::PriorityBankManager::Self **)self);
-        v3 = *((uint32_t *)self + 170);
-        if ( v3 != 0 )
-          (*(void (**)(uint32_t))(*(uint32_t *)v3 + 20))(*((uint32_t *)self + 170));
-        *((uint32_t *)self + 190) = 0;
-      }
-    }
-    else
-    {
-      *((uint32_t *)self + 190) = v2 - 1;
-    }
-    return vox::Mutex::Unlock((pthread_mutex_t **)self + 55);
+    --engine->suspendCount;
   }
-  return result;
+  else if (engine->suspendCount == 1)
+  {
+    vox::VoxEngineInternal::KillEmittersOnResume(
+        reinterpret_cast<vox::PriorityBankManager::Self **>(self));
+    if (engine->driver != nullptr)
+      G4_VCALL<void>(engine->driver, 20);
+    engine->suspendCount = 0;
+  }
+  return vox::Mutex::Unlock(&engine->engineMutex);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetKillOnResume  (binary VA: 0x102a960)
 // Original: vox::VoxEngineInternal::GetKillOnResume
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::GetKillOnResume(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+int vox::VoxEngineInternal::GetKillOnResume(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  int KillOnResume;
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  KillOnResume = 0;
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    KillOnResume = vox::EmitterObj::GetKillOnResume(EmitterObject);
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  return KillOnResume;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  int killOnResume = 0;
+  if (emitter != nullptr)
+    killOnResume = vox::EmitterObj::GetKillOnResume(emitter);
+  vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
+  return killOnResume;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::SetKillOnResume  (binary VA: 0x102aa30)
 // Original: vox::VoxEngineInternal::SetKillOnResume
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::SetKillOnResume(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, bool a3)
+int vox::VoxEngineInternal::SetKillOnResume(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle, bool killOnResume)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    vox::EmitterObj::SetKillOnResume(EmitterObject, a3);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
+    vox::EmitterObj::SetKillOnResume(emitter, killOnResume);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Resume  (binary VA: 0x102ab10)
 // Original: vox::VoxEngineInternal::Resume
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::VoxEngineInternal::Resume(vox::VoxEngineInternal::Self *self, pthread_mutex_t **a2)
+pthread_mutex_t * vox::VoxEngineInternal::Resume(
+    vox::VoxEngineInternal::Self *self, pthread_mutex_t **emitterSelf)
 {
-  return (pthread_mutex_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_102ab10)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
+  if (emitterSelf == nullptr)
+    return nullptr;
+  const float fadeOnPlaySec = static_cast<float>(vox::EmitterObj::GetFadeOnPlay(emitterSelf));
+  return vox::VoxEngineInternal::Resume(self, emitterSelf, fadeOnPlaySec);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Resume  (binary VA: 0x102ab60)
 // Original: vox::VoxEngineInternal::Resume
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::Resume(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+int vox::VoxEngineInternal::Resume(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  vox::VoxEngineInternal::Resume(self, EmitterObject);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  vox::VoxEngineInternal::Resume(self, emitter);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Pause  (binary VA: 0x102ac30)
 // Original: vox::VoxEngineInternal::Pause
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::VoxEngineInternal::Pause(vox::VoxEngineInternal::Self *self, pthread_mutex_t **a2)
+pthread_mutex_t * vox::VoxEngineInternal::Pause(
+    vox::VoxEngineInternal::Self *self, pthread_mutex_t **emitterSelf)
 {
-  return (pthread_mutex_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_102ac30)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
+  if (emitterSelf == nullptr)
+    return nullptr;
+  const float fadeOnStopSec = static_cast<float>(vox::EmitterObj::GetFadeOnStop(emitterSelf));
+  return vox::VoxEngineInternal::Pause(self, emitterSelf, fadeOnStopSec);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Pause  (binary VA: 0x102ac80)
 // Original: vox::VoxEngineInternal::Pause
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::Pause(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+int vox::VoxEngineInternal::Pause(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  vox::VoxEngineInternal::Pause(self, EmitterObject);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  vox::VoxEngineInternal::Pause(self, emitter);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Stop  (binary VA: 0x102acf0)
 // Original: vox::VoxEngineInternal::Stop
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::VoxEngineInternal::Stop(vox::PriorityBankManager::Self **self, pthread_mutex_t **a2)
+pthread_mutex_t * vox::VoxEngineInternal::Stop(
+    vox::PriorityBankManager::Self **self, pthread_mutex_t **emitterSelf)
 {
-  return (pthread_mutex_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_102acf0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
+  if (emitterSelf == nullptr)
+    return nullptr;
+  const float fadeOnStopSec = static_cast<float>(vox::EmitterObj::GetFadeOnStop(emitterSelf));
+  return vox::VoxEngineInternal::Stop(
+      self, reinterpret_cast<vox::EmitterObj::Self *>(emitterSelf), fadeOnStopSec);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Stop  (binary VA: 0x102ad40)
 // Original: vox::VoxEngineInternal::Stop
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::Stop(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+int vox::VoxEngineInternal::Stop(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  vox::VoxEngineInternal::Stop((vox::PriorityBankManager::Self **)self, EmitterObject);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  vox::VoxEngineInternal::Stop(
+      reinterpret_cast<vox::PriorityBankManager::Self **>(self), emitter);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetGroup  (binary VA: 0x102ae10)
 // Original: vox::VoxEngineInternal::GetGroup
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::GetGroup(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+int vox::VoxEngineInternal::GetGroup(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  int Group;
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  Group = 0;
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    Group = vox::EmitterObj::GetGroup(EmitterObject);
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  return Group;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  int groupId = 0;
+  if (emitter != nullptr)
+    groupId = vox::EmitterObj::GetGroup(emitter);
+  vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
+  return groupId;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::SetGroup  (binary VA: 0x102aed0)
 // Original: vox::VoxEngineInternal::SetGroup
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::SetGroup(pthread_mutex_t **self, vox::EmitterHandle::Self *a2, pthread_mutex_t *a3)
+int vox::VoxEngineInternal::SetGroup(
+    pthread_mutex_t **self, vox::EmitterHandle::Self *handle, pthread_mutex_t *groupId)
 {
-  pthread_mutex_t *v3;
-  pthread_mutex_t **EmitterObject;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  pthread_mutex_t *validGroup = groupId;
+  if (static_cast<uint8_t>(vox::VoxEngineInternal::IsGroupValid(
+          self, static_cast<unsigned int>(reinterpret_cast<uintptr_t>(groupId)))) == 0)
+  {
+    validGroup = nullptr;
+  }
 
-  v3 = a3;
-  if ( (uint8_t)vox::VoxEngineInternal::IsGroupValid(self, (unsigned int)(uintptr_t)(a3)) == 0 )
-    v3 = nullptr;
-  vox::AccessController::GetReadAccess((vox::AccessController::Self *)(self + 47));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject((vox::VoxEngineInternal::Self *)self, a2);
-  if ( EmitterObject != nullptr )
-    vox::EmitterObj::SetGroup(EmitterObject, v3);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::AccessController::Self *)(self + 47)));
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(AsEngineSelf(engine), handle)));
+  if (emitter != nullptr)
+    vox::EmitterObj::SetGroup(emitter, validGroup);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::IsMemberOfGroup  (binary VA: 0x102b000)
 // Original: vox::VoxEngineInternal::IsMemberOfGroup
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::IsMemberOfGroup(long double a1, vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a3, unsigned int a4, bool a5)
+int vox::VoxEngineInternal::IsMemberOfGroup(
+    long double unusedPhantom,
+    vox::VoxEngineInternal::Self *self,
+    vox::EmitterHandle::Self *handle,
+    unsigned int groupId,
+    bool recursive)
 {
-  int IsMemberOfGroup;
-  vox::EmitterObj::Self *EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  IsMemberOfGroup = 0;
-  EmitterObject = (vox::EmitterObj::Self *)vox::VoxEngineInternal::GetEmitterObject(self, a3);
-  if ( EmitterObject != nullptr )
-    IsMemberOfGroup = vox::EmitterObj::IsMemberOfGroup(a1, EmitterObject, a4, a5);
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  return IsMemberOfGroup;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<vox::EmitterObj::Self *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  int isMember = 0;
+  if (emitter != nullptr)
+    isMember = vox::EmitterObj::IsMemberOfGroup(unusedPhantom, emitter, groupId, recursive);
+  vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
+  return isMember;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::ResumeGroup  (binary VA: 0x102b110)
 // Original: vox::VoxEngineInternal::ResumeGroup
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::ResumeGroup(vox::VoxEngineInternal::Self *self, unsigned int a3)
+int vox::VoxEngineInternal::ResumeGroup(vox::VoxEngineInternal::Self *self, unsigned int groupId)
 {
-  unsigned int v3;
-  int v4;
-  int v5;
-  vox::EmitterObj::Self *v6;
-  int v7;
-  int v8;
-  vox::EmitterObj::Self *v9;
-  unsigned int v11;
-  uint32_t v12[8];
-
-  v3 = a3;
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 200));
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v12, (int)(uintptr_t)(self) + 112);
-  v4 = v12[0];
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)v12, (int)(uintptr_t)(self) + 112);
-  if ( v4 != v12[0] )
-  {
-    v5 = v12[0];
-    do
-    {
-      while ( 1 )
-      {
-        v6 = *(vox::EmitterObj::Self **)(v4 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v6, a3) != 0 )
-          break;
-        v4 = sub_1904890(v4);
-        if ( v4 == v5 )
-          goto LABEL_6;
-      }
-      vox::VoxEngineInternal::Resume(self, (pthread_mutex_t **)v6);
-      v4 = sub_1904890(v4);
-    }
-    while ( v4 != v5 );
-LABEL_6:
-    v3 = a3;
-  }
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v12, (int)(uintptr_t)(self) + 144);
-  v7 = v12[0];
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)v12, (int)(uintptr_t)(self) + 144);
-  if ( v7 != v12[0] )
-  {
-    v11 = v3;
-    v8 = v12[0];
-    do
-    {
-      while ( 1 )
-      {
-        v9 = *(vox::EmitterObj::Self **)(v7 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v9, v11) != 0 )
-          break;
-        v7 = sub_1904890(v7);
-        if ( v7 == v8 )
-          goto LABEL_12;
-      }
-      vox::VoxEngineInternal::Resume(self, (pthread_mutex_t **)v9);
-      v7 = sub_1904890(v7);
-    }
-    while ( v7 != v8 );
-  }
-LABEL_12:
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 200));
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  return ApplyToEmitterGroup(AsEngine(self), groupId, [&](vox::EmitterObj::Self *emitter) {
+    vox::VoxEngineInternal::Resume(self, reinterpret_cast<pthread_mutex_t **>(emitter));
+  });
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::ResumeGroup  (binary VA: 0x102b290)
 // Original: vox::VoxEngineInternal::ResumeGroup
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::ResumeGroup(vox::VoxEngineInternal::Self *self, unsigned int a3, float a4)
+int vox::VoxEngineInternal::ResumeGroup(
+    vox::VoxEngineInternal::Self *self, unsigned int groupId, float fadeTimeSec)
 {
-  unsigned int v4;
-  int v5;
-  int v6;
-  vox::EmitterObj::Self *v7;
-  int v8;
-  int v9;
-  vox::EmitterObj::Self *v10;
-  unsigned int v12;
-  uint32_t v13[8];
-
-  v4 = a3;
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 200));
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v13, (int)(uintptr_t)(self) + 112);
-  v5 = v13[0];
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)v13, (int)(uintptr_t)(self) + 112);
-  if ( v5 != v13[0] )
-  {
-    v6 = v13[0];
-    do
-    {
-      while ( 1 )
-      {
-        v7 = *(vox::EmitterObj::Self **)(v5 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v7, a3) != 0 )
-          break;
-        v5 = sub_1904890(v5);
-        if ( v5 == v6 )
-          goto LABEL_6;
-      }
-      vox::VoxEngineInternal::Resume(self, (pthread_mutex_t **)v7, a4);
-      v5 = sub_1904890(v5);
-    }
-    while ( v5 != v6 );
-LABEL_6:
-    v4 = a3;
-  }
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v13, (int)(uintptr_t)(self) + 144);
-  v8 = v13[0];
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)v13, (int)(uintptr_t)(self) + 144);
-  if ( v8 != v13[0] )
-  {
-    v12 = v4;
-    v9 = v13[0];
-    do
-    {
-      while ( 1 )
-      {
-        v10 = *(vox::EmitterObj::Self **)(v8 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v10, v12) != 0 )
-          break;
-        v8 = sub_1904890(v8);
-        if ( v8 == v9 )
-          goto LABEL_12;
-      }
-      vox::VoxEngineInternal::Resume(self, (pthread_mutex_t **)v10, a4);
-      v8 = sub_1904890(v8);
-    }
-    while ( v8 != v9 );
-  }
-LABEL_12:
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 200));
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  return ApplyToEmitterGroup(AsEngine(self), groupId, [&](vox::EmitterObj::Self *emitter) {
+    vox::VoxEngineInternal::Resume(
+        self, reinterpret_cast<pthread_mutex_t **>(emitter), fadeTimeSec);
+  });
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::PauseGroup  (binary VA: 0x102b430)
 // Original: vox::VoxEngineInternal::PauseGroup
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::PauseGroup(vox::VoxEngineInternal::Self *self, unsigned int a3)
+int vox::VoxEngineInternal::PauseGroup(vox::VoxEngineInternal::Self *self, unsigned int groupId)
 {
-  unsigned int v3;
-  int v4;
-  int v5;
-  vox::EmitterObj::Self *v6;
-  int v7;
-  int v8;
-  vox::EmitterObj::Self *v9;
-  unsigned int v11;
-  uint32_t v12[8];
-
-  v3 = a3;
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 200));
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v12, (int)(uintptr_t)(self) + 112);
-  v4 = v12[0];
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)v12, (int)(uintptr_t)(self) + 112);
-  if ( v4 != v12[0] )
-  {
-    v5 = v12[0];
-    do
-    {
-      while ( 1 )
-      {
-        v6 = *(vox::EmitterObj::Self **)(v4 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v6, a3) != 0 )
-          break;
-        v4 = sub_1904890(v4);
-        if ( v4 == v5 )
-          goto LABEL_6;
-      }
-      vox::VoxEngineInternal::Pause(self, (pthread_mutex_t **)v6);
-      v4 = sub_1904890(v4);
-    }
-    while ( v4 != v5 );
-LABEL_6:
-    v3 = a3;
-  }
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v12, (int)(uintptr_t)(self) + 144);
-  v7 = v12[0];
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)v12, (int)(uintptr_t)(self) + 144);
-  if ( v7 != v12[0] )
-  {
-    v11 = v3;
-    v8 = v12[0];
-    do
-    {
-      while ( 1 )
-      {
-        v9 = *(vox::EmitterObj::Self **)(v7 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v9, v11) != 0 )
-          break;
-        v7 = sub_1904890(v7);
-        if ( v7 == v8 )
-          goto LABEL_12;
-      }
-      vox::VoxEngineInternal::Pause(self, (pthread_mutex_t **)v9);
-      v7 = sub_1904890(v7);
-    }
-    while ( v7 != v8 );
-  }
-LABEL_12:
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 200));
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  return ApplyToEmitterGroup(AsEngine(self), groupId, [&](vox::EmitterObj::Self *emitter) {
+    vox::VoxEngineInternal::Pause(self, reinterpret_cast<pthread_mutex_t **>(emitter));
+  });
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::PauseGroup  (binary VA: 0x102b5b0)
 // Original: vox::VoxEngineInternal::PauseGroup
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::PauseGroup(vox::VoxEngineInternal::Self *self, unsigned int a3, float a4)
+int vox::VoxEngineInternal::PauseGroup(
+    vox::VoxEngineInternal::Self *self, unsigned int groupId, float fadeTimeSec)
 {
-  unsigned int v4;
-  int v5;
-  int v6;
-  vox::EmitterObj::Self *v7;
-  int v8;
-  int v9;
-  vox::EmitterObj::Self *v10;
-  unsigned int v12;
-  uint32_t v13[8];
-
-  v4 = a3;
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 200));
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v13, (int)(uintptr_t)(self) + 112);
-  v5 = v13[0];
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)v13, (int)(uintptr_t)(self) + 112);
-  if ( v5 != v13[0] )
-  {
-    v6 = v13[0];
-    do
-    {
-      while ( 1 )
-      {
-        v7 = *(vox::EmitterObj::Self **)(v5 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v7, a3) != 0 )
-          break;
-        v5 = sub_1904890(v5);
-        if ( v5 == v6 )
-          goto LABEL_6;
-      }
-      vox::VoxEngineInternal::Pause(self, (pthread_mutex_t **)v7, a4);
-      v5 = sub_1904890(v5);
-    }
-    while ( v5 != v6 );
-LABEL_6:
-    v4 = a3;
-  }
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v13, (int)(uintptr_t)(self) + 144);
-  v8 = v13[0];
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)v13, (int)(uintptr_t)(self) + 144);
-  if ( v8 != v13[0] )
-  {
-    v12 = v4;
-    v9 = v13[0];
-    do
-    {
-      while ( 1 )
-      {
-        v10 = *(vox::EmitterObj::Self **)(v8 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v10, v12) != 0 )
-          break;
-        v8 = sub_1904890(v8);
-        if ( v8 == v9 )
-          goto LABEL_12;
-      }
-      vox::VoxEngineInternal::Pause(self, (pthread_mutex_t **)v10, a4);
-      v8 = sub_1904890(v8);
-    }
-    while ( v8 != v9 );
-  }
-LABEL_12:
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 200));
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  return ApplyToEmitterGroup(AsEngine(self), groupId, [&](vox::EmitterObj::Self *emitter) {
+    vox::VoxEngineInternal::Pause(
+        self, reinterpret_cast<pthread_mutex_t **>(emitter), fadeTimeSec);
+  });
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::StopGroup  (binary VA: 0x102b750)
 // Original: vox::VoxEngineInternal::StopGroup
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::StopGroup(vox::PriorityBankManager::Self **self, unsigned int a3)
+int vox::VoxEngineInternal::StopGroup(vox::PriorityBankManager::Self **self, unsigned int groupId)
 {
-  unsigned int v3;
-  int v4;
-  int v5;
-  vox::EmitterObj::Self *v6;
-  int v7;
-  int v8;
-  vox::EmitterObj::Self *v9;
-  unsigned int v11;
-  uint32_t v12[8];
-
-  v3 = a3;
-  vox::AccessController::GetReadAccess((vox::AccessController::Self *)(self + 47));
-  vox::AccessController::GetReadAccess((vox::AccessController::Self *)(self + 50));
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v12, (int)(uintptr_t)(self + 28));
-  v4 = v12[0];
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)v12, (int)(uintptr_t)(self + 28));
-  if ( v4 != v12[0] )
-  {
-    v5 = v12[0];
-    do
-    {
-      while ( 1 )
-      {
-        v6 = *(vox::EmitterObj::Self **)(v4 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v6, a3) != 0 )
-          break;
-        v4 = sub_1904890(v4);
-        if ( v4 == v5 )
-          goto LABEL_6;
-      }
-      vox::VoxEngineInternal::Stop(self, (pthread_mutex_t **)v6);
-      v4 = sub_1904890(v4);
-    }
-    while ( v4 != v5 );
-LABEL_6:
-    v3 = a3;
-  }
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v12, (int)(uintptr_t)(self + 36));
-  v7 = v12[0];
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)v12, (int)(uintptr_t)(self + 36));
-  if ( v7 != v12[0] )
-  {
-    v11 = v3;
-    v8 = v12[0];
-    do
-    {
-      while ( 1 )
-      {
-        v9 = *(vox::EmitterObj::Self **)(v7 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v9, v11) != 0 )
-          break;
-        v7 = sub_1904890(v7);
-        if ( v7 == v8 )
-          goto LABEL_12;
-      }
-      vox::VoxEngineInternal::Stop(self, (pthread_mutex_t **)v9);
-      v7 = sub_1904890(v7);
-    }
-    while ( v7 != v8 );
-  }
-LABEL_12:
-  vox::AccessController::ReleaseReadAccess((vox::AccessController::Self *)(self + 50));
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::AccessController::Self *)(self + 47)));
+  return ApplyToEmitterGroup(AsEngine(self), groupId, [&](vox::EmitterObj::Self *emitter) {
+    vox::VoxEngineInternal::Stop(self, reinterpret_cast<pthread_mutex_t **>(emitter));
+  });
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::StopGroup  (binary VA: 0x102b8d0)
 // Original: vox::VoxEngineInternal::StopGroup
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::StopGroup(vox::PriorityBankManager::Self **self, unsigned int a3, float a4)
+int vox::VoxEngineInternal::StopGroup(
+    vox::PriorityBankManager::Self **self, unsigned int groupId, float fadeTimeSec)
 {
-  unsigned int v4;
-  int v5;
-  int v6;
-  vox::EmitterObj::Self *v7;
-  int v8;
-  int v9;
-  vox::EmitterObj::Self *v10;
-  unsigned int v12;
-  uint32_t v13[8];
-
-  v4 = a3;
-  vox::AccessController::GetReadAccess((vox::AccessController::Self *)(self + 47));
-  vox::AccessController::GetReadAccess((vox::AccessController::Self *)(self + 50));
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v13, (int)(uintptr_t)(self + 28));
-  v5 = v13[0];
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)v13, (int)(uintptr_t)(self + 28));
-  if ( v5 != v13[0] )
-  {
-    v6 = v13[0];
-    do
-    {
-      while ( 1 )
-      {
-        v7 = *(vox::EmitterObj::Self **)(v5 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v7, a3) != 0 )
-          break;
-        v5 = sub_1904890(v5);
-        if ( v5 == v6 )
-          goto LABEL_6;
-      }
-      vox::VoxEngineInternal::Stop(self, v7, a4);
-      v5 = sub_1904890(v5);
-    }
-    while ( v5 != v6 );
-LABEL_6:
-    v4 = a3;
-  }
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v13, (int)(uintptr_t)(self + 36));
-  v8 = v13[0];
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)v13, (int)(uintptr_t)(self + 36));
-  if ( v8 != v13[0] )
-  {
-    v12 = v4;
-    v9 = v13[0];
-    do
-    {
-      while ( 1 )
-      {
-        v10 = *(vox::EmitterObj::Self **)(v8 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v10, v12) != 0 )
-          break;
-        v8 = sub_1904890(v8);
-        if ( v8 == v9 )
-          goto LABEL_12;
-      }
-      vox::VoxEngineInternal::Stop(self, v10, a4);
-      v8 = sub_1904890(v8);
-    }
-    while ( v8 != v9 );
-  }
-LABEL_12:
-  vox::AccessController::ReleaseReadAccess((vox::AccessController::Self *)(self + 50));
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::AccessController::Self *)(self + 47)));
+  return ApplyToEmitterGroup(AsEngine(self), groupId, [&](vox::EmitterObj::Self *emitter) {
+    vox::VoxEngineInternal::Stop(self, emitter, fadeTimeSec);
+  });
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetGain  (binary VA: 0x102bac0)
 // Original: vox::VoxEngineInternal::GetGain
 // ----------------------------------------------------------------------------
-long double vox::VoxEngineInternal::GetGain(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+long double vox::VoxEngineInternal::GetGain(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  pthread_mutex_t **EmitterObject;
-  long double Gain; // fst7
-  float v5;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  Gain = 0.0;
-  if ( EmitterObject != nullptr )
-    Gain = vox::EmitterObj::GetGain(EmitterObject);
-  v5 = Gain;
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  return v5;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  long double gain = 0.0;
+  if (emitter != nullptr)
+    gain = vox::EmitterObj::GetGain(emitter);
+  const float gainFloat = static_cast<float>(gain);
+  vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
+  return gainFloat;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetUid  (binary VA: 0x102bb80)
 // Original: vox::VoxEngineInternal::GetUid
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::GetUid(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+int vox::VoxEngineInternal::GetUid(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  pthread_mutex_t **EmitterObject;
-  int Uid;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    Uid = vox::EmitterObj::GetUid(EmitterObject);
-  else
-    Uid = -1;
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  return Uid;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  const int uid = (emitter != nullptr) ? vox::EmitterObj::GetUid(emitter) : -1;
+  vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
+  return uid;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::SetGain  (binary VA: 0x102bcd0)
 // Original: vox::VoxEngineInternal::SetGain
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::SetGain(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, float a3, float a4)
+int vox::VoxEngineInternal::SetGain(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle,
+    float gain, float fadeTimeSec)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    vox::EmitterObj::SetGain(EmitterObject, a3, a4);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
+    vox::EmitterObj::SetGain(emitter, gain, fadeTimeSec);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetPitch  (binary VA: 0x102c020)
 // Original: vox::VoxEngineInternal::GetPitch
 // ----------------------------------------------------------------------------
-long double vox::VoxEngineInternal::GetPitch(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+long double vox::VoxEngineInternal::GetPitch(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  pthread_mutex_t **EmitterObject;
-  long double Pitch; // fst7
-  float v5;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  Pitch = 0.0;
-  if ( EmitterObject != nullptr )
-    Pitch = vox::EmitterObj::GetPitch(EmitterObject);
-  v5 = Pitch;
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  return v5;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  long double pitch = 0.0;
+  if (emitter != nullptr)
+    pitch = vox::EmitterObj::GetPitch(emitter);
+  const float pitchFloat = static_cast<float>(pitch);
+  vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
+  return pitchFloat;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::SetPitch  (binary VA: 0x102c1a0)
 // Original: vox::VoxEngineInternal::SetPitch
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::SetPitch(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, float a3, float a4)
+int vox::VoxEngineInternal::SetPitch(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle,
+    float pitch, float fadeTimeSec)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    vox::EmitterObj::SetPitch(EmitterObject, a3, a4);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
+    vox::EmitterObj::SetPitch(emitter, pitch, fadeTimeSec);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetLoop  (binary VA: 0x102c310)
 // Original: vox::VoxEngineInternal::GetLoop
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::GetLoop(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+int vox::VoxEngineInternal::GetLoop(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  int Loop;
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  Loop = 0;
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    Loop = vox::EmitterObj::GetLoop(EmitterObject);
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  return Loop;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  int loop = 0;
+  if (emitter != nullptr)
+    loop = vox::EmitterObj::GetLoop(emitter);
+  vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
+  return loop;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::SetLoop  (binary VA: 0x102c3e0)
 // Original: vox::VoxEngineInternal::SetLoop
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::SetLoop(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, bool a3)
+int vox::VoxEngineInternal::SetLoop(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle, bool loop)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    vox::EmitterObj::SetLoop(EmitterObject, a3);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
+    vox::EmitterObj::SetLoop(emitter, loop);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::IsReady  (binary VA: 0x102c4c0)
 // Original: vox::VoxEngineInternal::IsReady
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::IsReady(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+int vox::VoxEngineInternal::IsReady(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  int IsReady;
-  vox::EmitterObj::Self *EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  IsReady = 0;
-  EmitterObject = (vox::EmitterObj::Self *)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    IsReady = vox::EmitterObj::IsReady(EmitterObject);
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  return IsReady;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<vox::EmitterObj::Self *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  int ready = 0;
+  if (emitter != nullptr)
+    ready = vox::EmitterObj::IsReady(emitter);
+  vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
+  return ready;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Play  (binary VA: 0x102c5a0)
 // Original: vox::VoxEngineInternal::Play
 // ----------------------------------------------------------------------------
-void vox::VoxEngineInternal::Play(vox::PriorityBankManager::Self **self, vox::EmitterObj::Self *a2, bool a3, float a4)
+void vox::VoxEngineInternal::Play(
+    vox::PriorityBankManager::Self **self, vox::EmitterObj::Self *emitterSelf,
+    bool loop, float fadeTimeSec)
 {
-  vox::PriorityBankManager::Self *v4;
+  if (emitterSelf == nullptr)
+    return;
 
-  if ( a2 != nullptr )
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  EmitterObjLayout *emitter = AsEmitterObj(emitterSelf);
+  if (emitter->inPriorityBank != 0)
   {
-    if ( *((uint8_t *)a2 + 48) != 0 )
-    {
-      vox::PriorityBankManager::RemoveEmitter(*(self + 53), *((uint32_t *)a2 + 11), a2);
-      *((uint8_t *)a2 + 48) = 0;
-    }
-    v4 = *(self + 53);
-    if ( v4 != nullptr )
-    {
-      if ( (uint8_t)vox::PriorityBankManager::AddEmitter((pthread_mutex_t **)v4, *((uint32_t *)a2 + 11), a2) != 0 )
-      {
-        if ( (uint8_t)vox::EmitterObj::IsPlaying((pthread_mutex_t **)a2) != 0 )
-          vox::EmitterObj::Reset((pthread_mutex_t **)a2);
-        vox::EmitterObj::Play((pthread_mutex_t **)a2, a4);
-        vox::EmitterObj::SetLoop((pthread_mutex_t **)a2, a3);
-        *((uint8_t *)a2 + 48) = 1;
-      }
-      else
-      {
-        *((uint8_t *)a2 + 48) = 0;
-        vox::EmitterObj::Stop((pthread_mutex_t **)a2, 0.0);
-        vox::EmitterObj::ForceStateChanged(a2, true);
-      }
-    }
+    vox::PriorityBankManager::RemoveEmitter(
+        engine->priorityBankManager, emitter->priorityBankId, emitterSelf);
+    emitter->inPriorityBank = 0;
+  }
+
+  if (engine->priorityBankManager == nullptr)
+    return;
+
+  auto *emitterMutexPtr = reinterpret_cast<pthread_mutex_t **>(emitterSelf);
+  if (static_cast<uint8_t>(vox::PriorityBankManager::AddEmitter(
+          reinterpret_cast<pthread_mutex_t **>(engine->priorityBankManager),
+          emitter->priorityBankId,
+          emitterSelf)) != 0)
+  {
+    if (static_cast<uint8_t>(vox::EmitterObj::IsPlaying(emitterMutexPtr)) != 0)
+      vox::EmitterObj::Reset(emitterMutexPtr);
+    vox::EmitterObj::Play(emitterMutexPtr, fadeTimeSec);
+    vox::EmitterObj::SetLoop(emitterMutexPtr, loop);
+    emitter->inPriorityBank = 1;
+  }
+  else
+  {
+    emitter->inPriorityBank = 0;
+    vox::EmitterObj::Stop(emitterMutexPtr, 0.0f);
+    vox::EmitterObj::ForceStateChanged(emitterSelf, true);
   }
 }
 
@@ -3924,929 +4757,809 @@ void vox::VoxEngineInternal::Play(vox::PriorityBankManager::Self **self, vox::Em
 // Function: vox::VoxEngineInternal::Play  (binary VA: 0x102c6a0)
 // Original: vox::VoxEngineInternal::Play
 // ----------------------------------------------------------------------------
-void vox::VoxEngineInternal::Play(vox::PriorityBankManager::Self **self, pthread_mutex_t **a2, bool a3)
+void vox::VoxEngineInternal::Play(
+    vox::PriorityBankManager::Self **self, pthread_mutex_t **emitterSelf, bool loop)
 {
-  float FadeOnPlay;
-
-  if ( a2 != nullptr )
-  {
-    FadeOnPlay = vox::EmitterObj::GetFadeOnPlay(a2);
-    vox::VoxEngineInternal::Play(self, (vox::EmitterObj::Self *)a2, a3, FadeOnPlay);
-  }
+  if (emitterSelf == nullptr)
+    return;
+  const float fadeOnPlaySec = static_cast<float>(vox::EmitterObj::GetFadeOnPlay(emitterSelf));
+  vox::VoxEngineInternal::Play(
+      self, reinterpret_cast<vox::EmitterObj::Self *>(emitterSelf), loop, fadeOnPlaySec);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::PlayGroup  (binary VA: 0x102c700)
 // Original: vox::VoxEngineInternal::PlayGroup
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::PlayGroup(vox::PriorityBankManager::Self **self, unsigned int a3)
+int vox::VoxEngineInternal::PlayGroup(vox::PriorityBankManager::Self **self, unsigned int groupId)
 {
-  unsigned int v3;
-  int v4;
-  int v5;
-  vox::EmitterObj::Self *v6;
-  char Loop;
-  int v8;
-  int v9;
-  vox::EmitterObj::Self *v10;
-  char v11;
-  unsigned int v13;
-  uint32_t v14[8];
-
-  v3 = a3;
-  vox::AccessController::GetReadAccess((vox::AccessController::Self *)(self + 47));
-  vox::AccessController::GetReadAccess((vox::AccessController::Self *)(self + 50));
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v14, (int)(uintptr_t)(self + 28));
-  v4 = v14[0];
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)v14, (int)(uintptr_t)(self + 28));
-  if ( v4 != v14[0] )
-  {
-    v5 = v14[0];
-    do
-    {
-      while ( 1 )
-      {
-        v6 = *(vox::EmitterObj::Self **)(v4 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v6, a3) != 0 )
-          break;
-        v4 = sub_1904890(v4);
-        if ( v4 == v5 )
-          goto LABEL_6;
-      }
-      Loop = vox::EmitterObj::GetLoop((pthread_mutex_t **)v6);
-      vox::VoxEngineInternal::Play(self, (pthread_mutex_t **)v6, Loop);
-      v4 = sub_1904890(v4);
-    }
-    while ( v4 != v5 );
-LABEL_6:
-    v3 = a3;
-  }
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v14, (int)(uintptr_t)(self + 36));
-  v8 = v14[0];
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)v14, (int)(uintptr_t)(self + 36));
-  if ( v8 != v14[0] )
-  {
-    v13 = v3;
-    v9 = v14[0];
-    do
-    {
-      while ( 1 )
-      {
-        v10 = *(vox::EmitterObj::Self **)(v8 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v10, v13) != 0 )
-          break;
-        v8 = sub_1904890(v8);
-        if ( v8 == v9 )
-          goto LABEL_12;
-      }
-      v11 = vox::EmitterObj::GetLoop((pthread_mutex_t **)v10);
-      vox::VoxEngineInternal::Play(self, (pthread_mutex_t **)v10, v11);
-      v8 = sub_1904890(v8);
-    }
-    while ( v8 != v9 );
-  }
-LABEL_12:
-  vox::AccessController::ReleaseReadAccess((vox::AccessController::Self *)(self + 50));
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::AccessController::Self *)(self + 47)));
+  return ApplyToEmitterGroup(AsEngine(self), groupId, [&](vox::EmitterObj::Self *emitter) {
+    auto *emitterPtr = reinterpret_cast<pthread_mutex_t **>(emitter);
+    const bool loop = vox::EmitterObj::GetLoop(emitterPtr) != 0;
+    vox::VoxEngineInternal::Play(self, emitterPtr, loop);
+  });
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::PlayGroup  (binary VA: 0x102c8a0)
 // Original: vox::VoxEngineInternal::PlayGroup
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::PlayGroup(vox::PriorityBankManager::Self **self, unsigned int a3, float a4)
+int vox::VoxEngineInternal::PlayGroup(
+    vox::PriorityBankManager::Self **self, unsigned int groupId, float fadeTimeSec)
 {
-  unsigned int v4;
-  int v5;
-  int v6;
-  vox::EmitterObj::Self *v7;
-  char Loop;
-  int v9;
-  int v10;
-  vox::EmitterObj::Self *v11;
-  char v12;
-  unsigned int v14;
-  uint32_t v15[8];
-
-  v4 = a3;
-  vox::AccessController::GetReadAccess((vox::AccessController::Self *)(self + 47));
-  vox::AccessController::GetReadAccess((vox::AccessController::Self *)(self + 50));
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v15, (int)(uintptr_t)(self + 28));
-  v5 = v15[0];
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)v15, (int)(uintptr_t)(self + 28));
-  if ( v5 != v15[0] )
-  {
-    v6 = v15[0];
-    do
-    {
-      while ( 1 )
-      {
-        v7 = *(vox::EmitterObj::Self **)(v5 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v7, a3) != 0 )
-          break;
-        v5 = sub_1904890(v5);
-        if ( v5 == v6 )
-          goto LABEL_6;
-      }
-      Loop = vox::EmitterObj::GetLoop((pthread_mutex_t **)v7);
-      vox::VoxEngineInternal::Play(self, v7, Loop, a4);
-      v5 = sub_1904890(v5);
-    }
-    while ( v5 != v6 );
-LABEL_6:
-    v4 = a3;
-  }
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v15, (int)(uintptr_t)(self + 36));
-  v9 = v15[0];
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)v15, (int)(uintptr_t)(self + 36));
-  if ( v9 != v15[0] )
-  {
-    v14 = v4;
-    v10 = v15[0];
-    do
-    {
-      while ( 1 )
-      {
-        v11 = *(vox::EmitterObj::Self **)(v9 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v11, v14) != 0 )
-          break;
-        v9 = sub_1904890(v9);
-        if ( v9 == v10 )
-          goto LABEL_12;
-      }
-      v12 = vox::EmitterObj::GetLoop((pthread_mutex_t **)v11);
-      vox::VoxEngineInternal::Play(self, v11, v12, a4);
-      v9 = sub_1904890(v9);
-    }
-    while ( v9 != v10 );
-  }
-LABEL_12:
-  vox::AccessController::ReleaseReadAccess((vox::AccessController::Self *)(self + 50));
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::AccessController::Self *)(self + 47)));
+  return ApplyToEmitterGroup(AsEngine(self), groupId, [&](vox::EmitterObj::Self *emitter) {
+    const bool loop = vox::EmitterObj::GetLoop(reinterpret_cast<pthread_mutex_t **>(emitter)) != 0;
+    vox::VoxEngineInternal::Play(self, emitter, loop, fadeTimeSec);
+  });
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetDebugInfo  (binary VA: 0x102ca50)
 // Original: vox::VoxEngineInternal::GetDebugInfo
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::GetDebugInfo(uint32_t *a1, uint32_t *a2)
+int vox::VoxEngineInternal::GetDebugInfo(uint32_t *enginePtr, uint32_t *outInfoPtr)
 {
-  int v2;
-  int v3;
-  uint32_t v5[8];
+  VoxEngineInternalLayout *engine = AsEngine(enginePtr);
+  auto *outInfo = reinterpret_cast<DebugInfoLayout *>(outInfoPtr);
 
-  vox::AccessController::GetReadAccess((vox::AccessController::Self *)(a1 + 19));
-  *a2 = a1[5];
-  vox::AccessController::ReleaseReadAccess((vox::AccessController::Self *)(a1 + 19));
-  vox::AccessController::GetReadAccess((vox::AccessController::Self *)(a1 + 47));
-  a2[1] = a1[33];
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v5, (int)(uintptr_t)(a1 + 28));
-  v2 = v5[0];
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)v5, (int)(uintptr_t)(a1 + 28));
-  v3 = v5[0];
-  for ( a2[2] = 0; v2 != v3; v2 = sub_1904890(v2) )
+  vox::AccessController::GetReadAccess(engine->dataAccess.AsSelf());
+  outInfo->dataSourceCount = engine->dataObjects.nodeCount;
+  vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  outInfo->emitterCount = engine->emitters.nodeCount;
+  outInfo->playingEmitterCount = 0;
+
+  VoxRbTreeNode *endNode = ContainerEnd(&engine->emitters);
+  for (VoxRbTreeNode *node = ContainerBegin(&engine->emitters);
+       node != endNode;
+       node = RbTreeNext(node))
   {
-    if ( (uint8_t)vox::EmitterObj::IsPlaying(*(pthread_mutex_t ***)(v2 + 24)) != 0 )
-      ++a2[2];
+    if (static_cast<uint8_t>(vox::EmitterObj::IsPlaying(static_cast<pthread_mutex_t **>(node->value))) != 0)
+      ++outInfo->playingEmitterCount;
   }
-  a2[3] = -1;
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::AccessController::Self *)(a1 + 47)));
+
+  outInfo->reservedMinusOne = -1;
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::IsPlaying  (binary VA: 0x102cb20)
 // Original: vox::VoxEngineInternal::IsPlaying
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::IsPlaying(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+int vox::VoxEngineInternal::IsPlaying(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  int IsPlaying;
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  IsPlaying = 0;
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    IsPlaying = vox::EmitterObj::IsPlaying(EmitterObject);
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  return IsPlaying;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  int playing = 0;
+  if (emitter != nullptr)
+    playing = vox::EmitterObj::IsPlaying(emitter);
+  vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
+  return playing;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::IsDone  (binary VA: 0x102cc30)
 // Original: vox::VoxEngineInternal::IsDone
 // ----------------------------------------------------------------------------
-bool vox::VoxEngineInternal::IsDone(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+bool vox::VoxEngineInternal::IsDone(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  bool IsDone;
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  IsDone = true;
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    IsDone = vox::EmitterObj::IsDone(EmitterObject);
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  return IsDone;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  bool done = true;
+  if (emitter != nullptr)
+    done = vox::EmitterObj::IsDone(emitter);
+  vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
+  return done;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::IsAlive  (binary VA: 0x102cd50)
 // Original: vox::VoxEngineInternal::IsAlive
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::IsAlive(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+int vox::VoxEngineInternal::IsAlive(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  int IsAlive;
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  IsAlive = 0;
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    IsAlive = vox::EmitterObj::IsAlive(EmitterObject);
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  return IsAlive;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  int alive = 0;
+  if (emitter != nullptr)
+    alive = vox::EmitterObj::IsAlive(emitter);
+  vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
+  return alive;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetStatus  (binary VA: 0x102ce60)
 // Original: vox::VoxEngineInternal::GetStatus
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::GetStatus(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+int vox::VoxEngineInternal::GetStatus(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  int Status;
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  Status = 0;
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    Status = vox::EmitterObj::GetStatus(EmitterObject);
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  return Status;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  int status = 0;
+  if (emitter != nullptr)
+    status = vox::EmitterObj::GetStatus(emitter);
+  vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
+  return status;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetPauseCount  (binary VA: 0x102cf20)
 // Original: vox::VoxEngineInternal::GetPauseCount
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::GetPauseCount(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+int vox::VoxEngineInternal::GetPauseCount(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  pthread_mutex_t **EmitterObject;
-  int PauseCount;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    PauseCount = vox::EmitterObj::GetPauseCount(EmitterObject);
-  else
-    PauseCount = -1;
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  return PauseCount;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  const int pauseCount = (emitter != nullptr) ? vox::EmitterObj::GetPauseCount(emitter) : -1;
+  vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
+  return pauseCount;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetPlayCursor  (binary VA: 0x102d040)
 // Original: vox::VoxEngineInternal::GetPlayCursor
 // ----------------------------------------------------------------------------
-long double vox::VoxEngineInternal::GetPlayCursor(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+long double vox::VoxEngineInternal::GetPlayCursor(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  pthread_mutex_t **EmitterObject;
-  long double PlayCursor; // fst7
-  float v5;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  PlayCursor = 0.0;
-  if ( EmitterObject != nullptr )
-    PlayCursor = vox::EmitterObj::GetPlayCursor(EmitterObject);
-  v5 = PlayCursor;
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  return v5;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  long double cursor = 0.0;
+  if (emitter != nullptr)
+    cursor = vox::EmitterObj::GetPlayCursor(emitter);
+  const float cursorFloat = static_cast<float>(cursor);
+  vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
+  return cursorFloat;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetTotalPlayTime  (binary VA: 0x102d150)
 // Original: vox::VoxEngineInternal::GetTotalPlayTime
 // ----------------------------------------------------------------------------
-long double vox::VoxEngineInternal::GetTotalPlayTime(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+long double vox::VoxEngineInternal::GetTotalPlayTime(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  pthread_mutex_t **EmitterObject;
-  long double TotalPlayTime; // fst7
-  float v5;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  TotalPlayTime = 0.0;
-  if ( EmitterObject != nullptr )
-    TotalPlayTime = vox::EmitterObj::GetTotalPlayTime(EmitterObject);
-  v5 = TotalPlayTime;
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  return v5;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  long double totalTime = 0.0;
+  if (emitter != nullptr)
+    totalTime = vox::EmitterObj::GetTotalPlayTime(emitter);
+  const float totalTimeFloat = static_cast<float>(totalTime);
+  vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
+  return totalTimeFloat;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::SetPlayCursor  (binary VA: 0x102d2c0)
 // Original: vox::VoxEngineInternal::SetPlayCursor
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::SetPlayCursor(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, float a3)
+int vox::VoxEngineInternal::SetPlayCursor(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle, float cursorSec)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    vox::EmitterObj::SetPlayCursor(EmitterObject, a3);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
+    vox::EmitterObj::SetPlayCursor(emitter, cursorSec);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetRandomStartPositionMode  (binary VA: 0x102d3c0)
 // Original: vox::VoxEngineInternal::GetRandomStartPositionMode
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::GetRandomStartPositionMode(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+int vox::VoxEngineInternal::GetRandomStartPositionMode(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  int RandomStartPositionMode;
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  RandomStartPositionMode = 0;
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    RandomStartPositionMode = vox::EmitterObj::GetRandomStartPositionMode(EmitterObject);
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  return RandomStartPositionMode;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  int mode = 0;
+  if (emitter != nullptr)
+    mode = vox::EmitterObj::GetRandomStartPositionMode(emitter);
+  vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
+  return mode;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::SetRandomStartPositionMode  (binary VA: 0x102d4c0)
 // Original: vox::VoxEngineInternal::SetRandomStartPositionMode
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::SetRandomStartPositionMode(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, bool a3)
+int vox::VoxEngineInternal::SetRandomStartPositionMode(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle, bool enabled)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    vox::EmitterObj::SetRandomStartPositionMode(EmitterObject, a3);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
+    vox::EmitterObj::SetRandomStartPositionMode(emitter, enabled);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetPlaybackDelay  (binary VA: 0x102d5d0)
 // Original: vox::VoxEngineInternal::GetPlaybackDelay
 // ----------------------------------------------------------------------------
-long double vox::VoxEngineInternal::GetPlaybackDelay(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+long double vox::VoxEngineInternal::GetPlaybackDelay(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  pthread_mutex_t **EmitterObject;
-  long double PlaybackDelay; // fst7
-  float v5;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  PlaybackDelay = 0.0;
-  if ( EmitterObject != nullptr )
-    PlaybackDelay = vox::EmitterObj::GetPlaybackDelay(EmitterObject);
-  v5 = PlaybackDelay;
-  vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  return v5;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  long double delay = 0.0;
+  if (emitter != nullptr)
+    delay = vox::EmitterObj::GetPlaybackDelay(emitter);
+  const float delayFloat = static_cast<float>(delay);
+  vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
+  return delayFloat;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::SetPlaybackDelay  (binary VA: 0x102d6d0)
 // Original: vox::VoxEngineInternal::SetPlaybackDelay
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::SetPlaybackDelay(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, float a3)
+int vox::VoxEngineInternal::SetPlaybackDelay(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle, float delaySec)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    vox::EmitterObj::SetPlaybackDelay(EmitterObject, a3);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
+    vox::EmitterObj::SetPlaybackDelay(emitter, delaySec);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::SetUserData  (binary VA: 0x102db10)
 // Original: vox::VoxEngineInternal::SetUserData
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::SetUserData(int a1, vox::EmitterHandle::Self *a2, int a3)
+int vox::VoxEngineInternal::SetUserData(
+    int enginePtr, vox::EmitterHandle::Self *handle, int userData)
 {
-  int EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::AccessController::Self *)(a1 + 188));
-  EmitterObject = vox::VoxEngineInternal::GetEmitterObject((vox::VoxEngineInternal::Self *)a1, a2);
-  if ( EmitterObject != 0 )
-    vox::EmitterObj::SetUserData(EmitterObject, a3);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::AccessController::Self *)(a1 + 188)));
+  VoxEngineInternalLayout *engine = AsEngineFromInt(enginePtr);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  const int emitter = vox::VoxEngineInternal::GetEmitterObject(AsEngineSelf(engine), handle);
+  if (emitter != 0)
+    vox::EmitterObj::SetUserData(emitter, userData);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::GetUserData  (binary VA: 0x102dbf0)
 // Original: vox::VoxEngineInternal::GetUserData
 // ----------------------------------------------------------------------------
-vox::VoxEngineInternal::Self * vox::VoxEngineInternal::GetUserData(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, vox::EmitterHandle::Self *a3)
+vox::VoxEngineInternal::Self * vox::VoxEngineInternal::GetUserData(
+    vox::VoxEngineInternal::Self *outUserData,
+    vox::EmitterHandle::Self *engineSelf,
+    vox::EmitterHandle::Self *emitterHandle)
 {
-  int EmitterObject;
-  union {
-    alignas(8) uint8_t _g4_raw[5];
-    int _m0;
-    struct { uint8_t _p[4]; char _m; } _s1;
-  } _g4_u0;
-  int &v5 = _g4_u0._m0;
-  char &v6 = _g4_u0._s1._m;
+  VoxEngineInternalLayout *engine = AsEngine(engineSelf);
+  auto *out = reinterpret_cast<UserDataResult *>(outUserData);
+  out->id = -1;
+  out->flag = 0;
 
-  *(uint32_t *)self = -1;
-  *((uint8_t *)self + 4) = 0;
-  vox::AccessController::GetReadAccess((vox::EmitterHandle::Self *)((char *)a2 + 188));
-  EmitterObject = vox::VoxEngineInternal::GetEmitterObject((vox::VoxEngineInternal::Self *)(a2), a3);
-  if ( EmitterObject != 0 )
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  const int emitter = vox::VoxEngineInternal::GetEmitterObject(AsEngineSelf(engine), emitterHandle);
+  if (emitter != 0)
   {
-    vox::EmitterObj::GetUserData((vox::EmitterObj::Self *)&v5, EmitterObject);
-    *(uint32_t *)self = v5;
-    *((uint8_t *)self + 4) = v6;
+    UserDataResult fetched{};
+    vox::EmitterObj::GetUserData(reinterpret_cast<vox::EmitterObj::Self *>(&fetched), emitter);
+    out->id = fetched.id;
+    out->flag = fetched.flag;
   }
-  vox::AccessController::ReleaseReadAccess((vox::EmitterHandle::Self *)((char *)a2 + 188));
-  return self;
+  vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
+  return outUserData;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Set3DEmitterParameteri  (binary VA: 0x102dcf0)
 // Original: vox::VoxEngineInternal::Set3DEmitterParameteri
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::Set3DEmitterParameteri(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, int a3, pthread_mutex_t *a4)
+int vox::VoxEngineInternal::Set3DEmitterParameteri(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle,
+    int paramId, pthread_mutex_t *value)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    vox::EmitterObj::Set3DParameteri(EmitterObject, a3, a4);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
+    vox::EmitterObj::Set3DParameteri(emitter, paramId, value);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Set3DEmitterParameterf  (binary VA: 0x102de70)
 // Original: vox::VoxEngineInternal::Set3DEmitterParameterf
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::Set3DEmitterParameterf(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, int a3, float a4)
+int vox::VoxEngineInternal::Set3DEmitterParameterf(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle,
+    int paramId, float value)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    vox::EmitterObj::Set3DParameterf(EmitterObject, a3, a4);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
+    vox::EmitterObj::Set3DParameterf(emitter, paramId, value);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Set3DEmitterParameters  (binary VA: 0x102def0)
 // Original: vox::VoxEngineInternal::Set3DEmitterParameters
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::Set3DEmitterParameters(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, const vox::Vox3DEmitterParameters::Self *a3)
+int vox::VoxEngineInternal::Set3DEmitterParameters(
+    vox::VoxEngineInternal::Self *self,
+    vox::EmitterHandle::Self *handle,
+    const vox::Vox3DEmitterParameters::Self *paramsSelf)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  const auto *params = reinterpret_cast<const Vox3DEmitterParametersLayout *>(paramsSelf);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
   {
-    vox::EmitterObj::Set3DParameteri(EmitterObject, 0, *(pthread_mutex_t **)a3);
-    vox::EmitterObj::Set3DParameterf(EmitterObject, 1, *((float *)a3 + 1));
-    vox::EmitterObj::Set3DParameterf(EmitterObject, 2, *((float *)a3 + 2));
-    vox::EmitterObj::Set3DParameterf(EmitterObject, 3, *((float *)a3 + 3));
-    vox::EmitterObj::Set3DParameterf(EmitterObject, 4, *((float *)a3 + 4));
-    vox::EmitterObj::Set3DParameterf(EmitterObject, 5, *((float *)a3 + 5));
-    vox::EmitterObj::Set3DParameterf(EmitterObject, 6, *((float *)a3 + 6));
+    vox::EmitterObj::Set3DParameteri(
+        emitter, 0, reinterpret_cast<pthread_mutex_t *>(static_cast<intptr_t>(params->sourceRelative)));
+    vox::EmitterObj::Set3DParameterf(emitter, 1, params->maxDistance);
+    vox::EmitterObj::Set3DParameterf(emitter, 2, params->refDistance);
+    vox::EmitterObj::Set3DParameterf(emitter, 3, params->rolloffFactor);
+    vox::EmitterObj::Set3DParameterf(emitter, 4, params->coneInnerAngleDeg);
+    vox::EmitterObj::Set3DParameterf(emitter, 5, params->coneOuterAngleDeg);
+    vox::EmitterObj::Set3DParameterf(emitter, 6, params->coneOuterGain);
   }
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Set3DEmitterDirection  (binary VA: 0x102e110)
 // Original: vox::VoxEngineInternal::Set3DEmitterDirection
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::Set3DEmitterDirection(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, float a3, float a4, float a5)
+int vox::VoxEngineInternal::Set3DEmitterDirection(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle,
+    float x, float y, float z)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    vox::EmitterObj::Set3DParameter3f(EmitterObject, 9, a3, a4, a5);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
+    vox::EmitterObj::Set3DParameter3f(emitter, 9, x, y, z);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Set3DEmitterVelocity  (binary VA: 0x102e1a0)
 // Original: vox::VoxEngineInternal::Set3DEmitterVelocity
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::Set3DEmitterVelocity(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, float a3, float a4, float a5)
+int vox::VoxEngineInternal::Set3DEmitterVelocity(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle,
+    float vx, float vy, float vz)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    vox::EmitterObj::Set3DParameter3f(EmitterObject, 8, a3, a4, a5);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
+    vox::EmitterObj::Set3DParameter3f(emitter, 8, vx, vy, vz);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Set3DEmitterPosition  (binary VA: 0x102e230)
 // Original: vox::VoxEngineInternal::Set3DEmitterPosition
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::Set3DEmitterPosition(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, float a3, float a4, float a5)
+int vox::VoxEngineInternal::Set3DEmitterPosition(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle,
+    float x, float y, float z)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    vox::EmitterObj::Set3DParameter3f(EmitterObject, 7, a3, a4, a5);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
+    vox::EmitterObj::Set3DParameter3f(emitter, 7, x, y, z);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Get3DEmitterParameteri  (binary VA: 0x102f590)
 // Original: vox::VoxEngineInternal::Get3DEmitterParameteri
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::Get3DEmitterParameteri(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, int a3, int *a4)
+int vox::VoxEngineInternal::Get3DEmitterParameteri(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle,
+    int paramId, int *outValue)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    vox::EmitterObj::Get3DParameteri(EmitterObject, a3, a4);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
+    vox::EmitterObj::Get3DParameteri(emitter, paramId, outValue);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Get3DEmitterParameterf  (binary VA: 0x102f6e0)
 // Original: vox::VoxEngineInternal::Get3DEmitterParameterf
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::Get3DEmitterParameterf(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, int a3, float *a4)
+int vox::VoxEngineInternal::Get3DEmitterParameterf(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle,
+    int paramId, float *outValue)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    vox::EmitterObj::Get3DParameterf(EmitterObject, a3, a4);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
+    vox::EmitterObj::Get3DParameterf(emitter, paramId, outValue);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Get3DEmitterParameters  (binary VA: 0x102f760)
 // Original: vox::VoxEngineInternal::Get3DEmitterParameters
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::Get3DEmitterParameters(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, vox::Vox3DEmitterParameters::Self *a3)
+int vox::VoxEngineInternal::Get3DEmitterParameters(
+    vox::VoxEngineInternal::Self *self,
+    vox::EmitterHandle::Self *handle,
+    vox::Vox3DEmitterParameters::Self *outParamsSelf)
 {
-  pthread_mutex_t **EmitterObject;
-  pthread_mutex_t **v4;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  v4 = EmitterObject;
-  if ( EmitterObject != nullptr )
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  auto *outParams = reinterpret_cast<Vox3DEmitterParametersLayout *>(outParamsSelf);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
   {
-    vox::EmitterObj::Get3DParameteri(EmitterObject, 0, (int *)a3);
-    vox::EmitterObj::Get3DParameterf(v4, 1, (float *)a3 + 1);
-    vox::EmitterObj::Get3DParameterf(v4, 2, (float *)a3 + 2);
-    vox::EmitterObj::Get3DParameterf(v4, 3, (float *)a3 + 3);
-    vox::EmitterObj::Get3DParameterf(v4, 4, (float *)a3 + 4);
-    vox::EmitterObj::Get3DParameterf(v4, 5, (float *)a3 + 5);
-    vox::EmitterObj::Get3DParameterf(v4, 6, (float *)a3 + 6);
+    vox::EmitterObj::Get3DParameteri(emitter, 0, &outParams->sourceRelative);
+    vox::EmitterObj::Get3DParameterf(emitter, 1, &outParams->maxDistance);
+    vox::EmitterObj::Get3DParameterf(emitter, 2, &outParams->refDistance);
+    vox::EmitterObj::Get3DParameterf(emitter, 3, &outParams->rolloffFactor);
+    vox::EmitterObj::Get3DParameterf(emitter, 4, &outParams->coneInnerAngleDeg);
+    vox::EmitterObj::Get3DParameterf(emitter, 5, &outParams->coneOuterAngleDeg);
+    vox::EmitterObj::Get3DParameterf(emitter, 6, &outParams->coneOuterGain);
   }
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Get3DEmitterDirection  (binary VA: 0x102f950)
 // Original: vox::VoxEngineInternal::Get3DEmitterDirection
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::Get3DEmitterDirection(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, float *a3, float *a4, float *a5)
+int vox::VoxEngineInternal::Get3DEmitterDirection(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle,
+    float *outX, float *outY, float *outZ)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    vox::EmitterObj::Get3DParameter3f(EmitterObject, 9, a3, a4, a5);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
+    vox::EmitterObj::Get3DParameter3f(emitter, 9, outX, outY, outZ);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Get3DEmitterVelocity  (binary VA: 0x102f9e0)
 // Original: vox::VoxEngineInternal::Get3DEmitterVelocity
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::Get3DEmitterVelocity(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, float *a3, float *a4, float *a5)
+int vox::VoxEngineInternal::Get3DEmitterVelocity(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle,
+    float *outVx, float *outVy, float *outVz)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    vox::EmitterObj::Get3DParameter3f(EmitterObject, 8, a3, a4, a5);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
+    vox::EmitterObj::Get3DParameter3f(emitter, 8, outVx, outVy, outVz);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Get3DEmitterPosition  (binary VA: 0x102fa70)
 // Original: vox::VoxEngineInternal::Get3DEmitterPosition
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::Get3DEmitterPosition(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, float *a3, float *a4, float *a5)
+int vox::VoxEngineInternal::Get3DEmitterPosition(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle,
+    float *outX, float *outY, float *outZ)
 {
-  pthread_mutex_t **EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    vox::EmitterObj::Get3DParameter3f(EmitterObject, 7, a3, a4, a5);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
+    vox::EmitterObj::Get3DParameter3f(emitter, 7, outX, outY, outZ);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::SetDSPEmitterParameter  (binary VA: 0x102fcf0)
 // Original: vox::VoxEngineInternal::SetDSPEmitterParameter
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::SetDSPEmitterParameter(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, int a3, char *a4)
+int vox::VoxEngineInternal::SetDSPEmitterParameter(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle,
+    int paramId, char *value)
 {
-  vox::EmitterObj::Self *EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (vox::EmitterObj::Self *)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    vox::EmitterObj::SetDSPParameter(EmitterObject, a3, a4);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<vox::EmitterObj::Self *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
+    vox::EmitterObj::SetDSPParameter(emitter, paramId, value);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::CreateEmitterAsync  (binary VA: 0x1030660)
 // Original: vox::VoxEngineInternal::CreateEmitterAsync
 // ----------------------------------------------------------------------------
-vox::VoxEngineInternal::Self * vox::VoxEngineInternal::CreateEmitterAsync(vox::VoxEngineInternal::Self *self, vox::DataHandle::Self *a2, const vox::emitter::CreationSettings::Self *a3, vox::emitter::CreationSettings::Self *a4)
+vox::VoxEngineInternal::Self * vox::VoxEngineInternal::CreateEmitterAsync(
+    vox::VoxEngineInternal::Self *outHandle,
+    vox::DataHandle::Self *engineSelf,
+    const vox::emitter::CreationSettings::Self *dataHandle,
+    vox::emitter::CreationSettings::Self *settingsSelf)
 {
-  int DataObject;
-  vox::DataObj::Self *v5;
-  uint64_t FreeEmitterObjectId; // rax
-  unsigned int v7;
-  unsigned int v8;
-  pthread_mutex_t **v9;
-  pthread_mutex_t **v10;
-  pthread_mutex_t *v11;
-  pthread_mutex_t **v12;
-  pthread_mutex_t **v13;
-  int v15;
-  int v16;
-  pthread_mutex_t *Group;
-  int v18;
-  union { vox::DataObj::Self *v19; vox::DataObj::Self *v20; pthread_mutex_t **v21; pthread_mutex_t **v22; };
-  union { vox::EmitterObj::Self *v23; pthread_mutex_t **v24; pthread_mutex_t **v25; pthread_mutex_t **v26; };
-  char v27;
-  vox::DriverSourceInterface::Self *v28;
-  vox::AccessController::Self *v29;
-  int32_t audioFormat[4];
-  alignas(16) uint8_t v34[44];
+  VoxEngineInternalLayout *engine = AsEngine(engineSelf);
+  auto *settings = reinterpret_cast<EmitterCreationSettingsLayout *>(settingsSelf);
+  vox::AccessController::GetReadAccess(engine->dataAccess.AsSelf());
 
-  v29 = (vox::AccessController::Self *)((vox::DataHandle::Self *)((char *)a2 + 76));
-  vox::AccessController::GetReadAccess((vox::DataHandle::Self *)((char *)a2 + 76));
-  DataObject = vox::VoxEngineInternal::GetDataObject(a2, (int *)a3);
-  if ( DataObject == 0 )
-    goto LABEL_13;
-  if ( *((uint32_t *)a2 + 170) == 0 )
+  DataObjLayout *dataObj = AsDataObj(reinterpret_cast<void *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetDataObject(
+          engine->dataObjects.AsSelf(),
+          reinterpret_cast<int *>(const_cast<vox::emitter::CreationSettings::Self *>(dataHandle))))));
+  if (dataObj == nullptr || engine->driver == nullptr)
   {
-    audioFormat[0] = *(uint32_t *)(DataObject + 36);
-    audioFormat[1] = *(uint32_t *)(DataObject + 40);
-    audioFormat[2] = *(uint32_t *)(DataObject + 44);
-    audioFormat[3] = *(uint32_t *)(DataObject + 48);
-    goto LABEL_13;
+    vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+    ConstructInvalidEmitterHandle(outHandle);
+    return outHandle;
   }
-  v19 = (vox::DataObj::Self *)DataObject;
-  if ( (uint8_t)vox::DataObj::IsReady((pthread_mutex_t **)DataObject) != 0 )
+
+  vox::DriverSourceInterface *driverSource = nullptr;
+  bool deferDriverInit = false;
+
+  if (static_cast<uint8_t>(vox::DataObj::IsReady(reinterpret_cast<pthread_mutex_t **>(dataObj))) != 0)
   {
-    v15 = *((uint32_t *)a2 + 170);
-    audioFormat[0] = *((uint32_t *)v19 + 9);
-    audioFormat[1] = *((uint32_t *)v19 + 10);
-    audioFormat[2] = *((uint32_t *)v19 + 11);
-    audioFormat[3] = *((uint32_t *)v19 + 12);
-    if ( v15 == 0 )
-      goto LABEL_13;
-    if ( audioFormat[0] <= 0 )
-      goto LABEL_13;
-    v16 = G4_VCALL<int>(v15, 60);
-    v28 = (vox::DriverSourceInterface::Self *)v16;
-    if ( v16 == 0 )
-      goto LABEL_13;
-    G4_VCALL<void>(v16, 8, audioFormat, (int)(uintptr_t)(a4) + 160);
-    v27 = 0;
-    v5 = v19;
+    AudioFormatDesc format = dataObj->audioFormat;
+    if (engine->driver == nullptr || format.channels <= 0)
+    {
+      vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+      ConstructInvalidEmitterHandle(outHandle);
+      return outHandle;
+    }
+
+    driverSource = G4_VCALL<vox::DriverSourceInterface *>(engine->driver, 60);
+    if (driverSource == nullptr)
+    {
+      vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+      ConstructInvalidEmitterHandle(outHandle);
+      return outHandle;
+    }
+
+    DriverSourceInit(driverSource, &format, &settings->sourceParam);
   }
   else
   {
-    v28 = (vox::DriverSourceInterface::Self *)(*(int (**)(uint32_t))(**((uint32_t **)a2 + 170) + 60))(*((uint32_t *)a2 + 170));
-    v5 = v19;
-    if ( v28 == nullptr )
-      goto LABEL_13;
-    v27 = 1;
+    driverSource = G4_VCALL<vox::DriverSourceInterface *>(engine->driver, 60);
+    if (driverSource == nullptr)
+    {
+      vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+      ConstructInvalidEmitterHandle(outHandle);
+      return outHandle;
+    }
+    deferDriverInit = true;
   }
-  v20 = v5;
-  FreeEmitterObjectId = vox::VoxEngineInternal::GetFreeEmitterObjectId((vox::VoxEngineInternal::Self *)(a2));
-  v7 = HIDWORD(FreeEmitterObjectId);
-  v8 = FreeEmitterObjectId;
-  v23 = (vox::EmitterObj::Self *)VoxAllocInternal(
-                             0x1ACu,
-                             0,
-                             (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_internal.cpp"),
-                             (int)(uintptr_t)("CreateEmitterAsync"),
-                             1697);
-  vox::EmitterObj::Construct(v23, __SPAIR64__(v7, v8), a4, v28, v20);
-  v9 = (pthread_mutex_t **)v23;
-  v10 = (pthread_mutex_t **)v20;
-  if ( v23 != nullptr )
+
+  const uint64_t emitterId = vox::VoxEngineInternal::GetFreeEmitterObjectId(AsEngineSelf(engine));
+  auto *emitterSelf = static_cast<vox::EmitterObj::Self *>(
+      VoxAlloc(sizeof(EmitterObjLayout), kVoxInternalFile, "CreateEmitterAsync", 1697));
+  vox::EmitterObj::Construct(
+      emitterSelf,
+      static_cast<int64_t>(emitterId),
+      settingsSelf,
+      reinterpret_cast<vox::DriverSourceInterface::Self *>(driverSource),
+      reinterpret_cast<vox::DataObj::Self *>(dataObj));
+
+  if (emitterSelf == nullptr)
   {
-    if ( v27 != 0 )
-    {
-      vox::EmitterObj::SetMustInitDriverSource(v23);
-      v10 = (pthread_mutex_t **)v20;
-      v9 = (pthread_mutex_t **)v23;
-      v11 = *((pthread_mutex_t **)a4 + 9);
-      if ( v11 != (pthread_mutex_t *)-1 )
-        goto LABEL_9;
-    }
-    else
-    {
-      v11 = *((pthread_mutex_t **)a4 + 9);
-      if ( v11 != (pthread_mutex_t *)-1 )
-      {
-LABEL_9:
-        v24 = v9;
-        v21 = v10;
-        vox::EmitterObj::SetGroup(v9, v11);
-        v12 = v21;
-        v13 = v24;
-LABEL_10:
-        v25 = v13;
-        vox::DataObj::RegisterEmitter(v12, *(uint64_t *)(v13 + 1));
-        vox::AccessController::ReleaseReadAccess(v29);
-        v25[4] = *((pthread_mutex_t **)a2 + 187);
-        vox::EmitterHandle::Construct(
-          (vox::EmitterHandle::Self *)v34,
-          *(uint64_t *)(v25 + 1),
-          (vox::VoxEngineInternal::Self **)&vox::VoxEngineInternal::s_voxEngineInternal,
-          (vox::Handlable::Self *)v25,
-          *((uint32_t *)a2 + *((uint32_t *)a2 + 187) + 171),
-          *((uint32_t *)a2 + 187));
-        *((uint32_t *)a2 + 187) = ((uint8_t)*((uint32_t *)a2 + 187) + 1) & 0xF;
-        vox::AccessController::GetWriteAccess((vox::DataHandle::Self *)((char *)a2 + 200));
-        vox::HandlableContainer::Add((vox::DataHandle::Self *)((char *)a2 + 144), (vox::Handlable::Self *)v25);
-        vox::AccessController::ReleaseWriteAccess((vox::DataHandle::Self *)((char *)a2 + 200));
-        vox::EmitterHandle::Construct(self, (const vox::EmitterHandle::Self *)v34);
-        vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v34);
-        return self;
-      }
-    }
-    v22 = v10;
-    v26 = v9;
-    Group = (pthread_mutex_t *)vox::DataObj::GetGroup(v10);
-    vox::EmitterObj::SetGroup(v26, Group);
-    v13 = v26;
-    v12 = v22;
-    goto LABEL_10;
+    if (engine->driver != nullptr)
+      G4_VCALL<void>(engine->driver, 64, driverSource);
+    vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+    ConstructInvalidEmitterHandle(outHandle);
+    return outHandle;
   }
-  v18 = *((uint32_t *)a2 + 170);
-  if ( v18 != 0 )
-    G4_VCALL<void>(v18, 64, v28);
-LABEL_13:
-  vox::AccessController::ReleaseReadAccess(v29);
-  vox::EmitterHandle::Construct((vox::EmitterHandle::Self *)self, -1, nullptr, nullptr, 0, 0);
-  return self;
+
+  if (deferDriverInit)
+    vox::EmitterObj::SetMustInitDriverSource(emitterSelf);
+
+  pthread_mutex_t *groupId =
+      reinterpret_cast<pthread_mutex_t *>(static_cast<uintptr_t>(settings->groupId));
+  if (settings->groupId == 0xFFFFFFFFu)
+  {
+    groupId = reinterpret_cast<pthread_mutex_t *>(static_cast<intptr_t>(
+        vox::DataObj::GetGroup(reinterpret_cast<pthread_mutex_t **>(dataObj))));
+  }
+  vox::EmitterObj::SetGroup(reinterpret_cast<pthread_mutex_t **>(emitterSelf), groupId);
+
+  EmitterObjLayout *emitter = AsEmitterObj(emitterSelf);
+  vox::DataObj::RegisterEmitter(
+      reinterpret_cast<pthread_mutex_t **>(dataObj),
+      ReadSplitInt64(emitter->idLo, emitter->idHi));
+  vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+
+  RegisterPendingEmitter(
+      reinterpret_cast<vox::EmitterHandle::Self *>(outHandle), engine, emitter, false);
+  return outHandle;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::CreateEmitter  (binary VA: 0x1031750)
 // Original: vox::VoxEngineInternal::CreateEmitter
 // ----------------------------------------------------------------------------
-vox::VoxEngineInternal::Self * vox::VoxEngineInternal::CreateEmitter(vox::VoxEngineInternal::Self *self, vox::DataHandle::Self *a2, const vox::emitter::CreationSettings::Self *a3, vox::emitter::CreationSettings::Self *a4)
+vox::VoxEngineInternal::Self * vox::VoxEngineInternal::CreateEmitter(
+    vox::VoxEngineInternal::Self *outHandle,
+    vox::DataHandle::Self *engineSelf,
+    const vox::emitter::CreationSettings::Self *dataHandle,
+    vox::emitter::CreationSettings::Self *settingsSelf)
 {
-  pthread_mutex_t **DataObject;
-  int v5;
-  int v6;
-  vox::DecoderCursorInterface::Self *v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  uint64_t FreeEmitterObjectId; // rax
-  unsigned int v14;
-  unsigned int v15;
-  pthread_mutex_t *Group;
-  vox::EmitterObj::Self *v17;
-  vox::DataObj::Self *v18;
-  vox::AccessController::Self *v19;
-  int v20;
-  int v21;
-  int v22;
-  vox::DriverSourceInterface::Self *v23;
-  alignas(16) g4_int128_t v24;
-  alignas(16) uint8_t v25[60];
+  VoxEngineInternalLayout *engine = AsEngine(engineSelf);
+  auto *settings = reinterpret_cast<EmitterCreationSettingsLayout *>(settingsSelf);
+  vox::AccessController::GetReadAccess(engine->dataAccess.AsSelf());
 
-  v19 = (vox::AccessController::Self *)((vox::DataHandle::Self *)((char *)a2 + 76));
-  vox::AccessController::GetReadAccess((vox::DataHandle::Self *)((char *)a2 + 76));
-  DataObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetDataObject(a2, (int *)a3);
-  v18 = (vox::DataObj::Self *)DataObject;
-  if ( DataObject == nullptr )
-    goto LABEL_16;
-  if ( (uint8_t)vox::DataObj::IsReady(DataObject) == 0 )
-    goto LABEL_16;
-  v20 = *((uint32_t *)v18 + 13);
-  if ( *((uint32_t *)v18 + 20) != 0 )
-    goto LABEL_16;
-  v21 = *((uint32_t *)v18 + 14);
-  if ( v21 == 0 )
-    goto LABEL_16;
-  if ( v20 == 0 )
-    goto LABEL_16;
-  v5 = G4_VCALL<int>(v20, 20);
-  v22 = v5;
-  if ( v5 == 0 )
-    goto LABEL_16;
-  v6 = G4_VCALL<int>(v21, 16, v5);
-  v7 = (vox::DecoderCursorInterface::Self *)v6;
-  if ( v6 == 0 )
+  DataObjLayout *dataObj = AsDataObj(reinterpret_cast<void *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetDataObject(
+          engine->dataObjects.AsSelf(),
+          reinterpret_cast<int *>(const_cast<vox::emitter::CreationSettings::Self *>(dataHandle))))));
+
+  if (dataObj == nullptr ||
+      static_cast<uint8_t>(vox::DataObj::IsReady(reinterpret_cast<pthread_mutex_t **>(dataObj))) == 0 ||
+      dataObj->loadStatus != kDataStatusReady ||
+      dataObj->decoder == nullptr ||
+      dataObj->stream == nullptr)
   {
-    G4_VCALL<void>(v20, 24, v22);
-    goto LABEL_16;
+    vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+    ConstructInvalidEmitterHandle(outHandle);
+    return outHandle;
   }
-  v24 = *(g4_int128_t *)(v6 + 4);
-  if ( (int)v24 <= 0
-    || (v8 = *((uint32_t *)a2 + 170)) == 0
-    || (v9 = (*(int (**)(uint32_t))(*(uint32_t *)v8 + 60))(*((uint32_t *)a2 + 170)),
-        v23 = (vox::DriverSourceInterface::Self *)v9,
-        v9 == 0) )
+
+  vox::StreamInterface *stream = dataObj->stream;
+  vox::DecoderInterface *decoder = dataObj->decoder;
+  vox::StreamCursorInterface *streamCursor = StreamCreateCursor(stream);
+  if (streamCursor == nullptr)
   {
-    G4_VCALL<void>(v20, 24, v22);
-    G4_VCALL<void>(v21, 20, v7);
-LABEL_16:
-    vox::AccessController::ReleaseReadAccess(v19);
-    vox::EmitterHandle::Construct((vox::EmitterHandle::Self *)self, -1, nullptr, nullptr, 0, 0);
-    return self;
+    vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+    ConstructInvalidEmitterHandle(outHandle);
+    return outHandle;
   }
-  G4_VCALL<void>(v9, 8, &v24, (int)(uintptr_t)(a4) + 160);
-  if ( G4_VCALL<uint8_t>(v23, 76) != 0
-    && G4_VCALL<uint8_t>(v7, 56) != 0 )
+
+  vox::DecoderCursorInterface *decoderCursor = DecoderCreateCursor(decoder, streamCursor);
+  if (decoderCursor == nullptr)
   {
-    v10 = (int32_t)(*((uint32_t *)v7 + 4) * (int32_t)(*((uint32_t *)v7 + 3))) / 8;
+    StreamDestroyCursor(stream, streamCursor);
+    vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+    ConstructInvalidEmitterHandle(outHandle);
+    return outHandle;
+  }
+
+  AudioFormatDesc format = reinterpret_cast<const DecoderCursorHeader *>(decoderCursor)->format;
+  vox::DriverSourceInterface *driverSource = nullptr;
+  if (format.channels > 0 && engine->driver != nullptr)
+    driverSource = G4_VCALL<vox::DriverSourceInterface *>(engine->driver, 60);
+
+  if (driverSource == nullptr)
+  {
+    StreamDestroyCursor(stream, streamCursor);
+    DecoderDestroyCursor(decoder, decoderCursor);
+    vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+    ConstructInvalidEmitterHandle(outHandle);
+    return outHandle;
+  }
+
+  DriverSourceInit(driverSource, &format, &settings->sourceParam);
+
+  const auto *cursorHdr = reinterpret_cast<const DecoderCursorHeader *>(decoderCursor);
+  int32_t estimatedBytes = 0;
+  if (DriverSourceAllowBufferReference(driverSource) &&
+      DecoderCursorAllowBufferReference(decoderCursor))
+  {
+    estimatedBytes = (cursorHdr->format.sampleCount * cursorHdr->format.bitsPerSample) / 8;
   }
   else
   {
-    v10 = (int32_t)(*((uint32_t *)v7 + 2) * (int32_t)((*((uint32_t *)v7 + 3) * (int32_t)((int32_t)(*((uint32_t *)v7 + 1))) / 8))) / 4;
+    const int32_t bytesPerFrame = (cursorHdr->format.bitsPerSample * cursorHdr->format.channels) / 8;
+    estimatedBytes = (cursorHdr->format.sampleRate * bytesPerFrame) / 4;
   }
-  if ( v10 <= 0
-    || (FreeEmitterObjectId = vox::VoxEngineInternal::GetFreeEmitterObjectId((vox::VoxEngineInternal::Self *)(a2)),
-        v14 = HIDWORD(FreeEmitterObjectId),
-        v15 = FreeEmitterObjectId,
-        v17 = (vox::EmitterObj::Self *)VoxAllocInternal(
-                                   0x1ACu,
-                                   0,
-                                   (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_internal.cpp"),
-                                   (int)(uintptr_t)("CreateEmitter"),
-                                   1515),
-        // EmitterObj(id, settings, source, cursor, data), x86 0x1030a10
-        reinterpret_cast<void (*)(vox::EmitterObj::Self *, int64_t, const void *, void *, void *, void *)>(&g4r_1030a10)(v17, __SPAIR64__(v14, v15), a4, v23, v7, v18),
-        v17 == nullptr) )
+
+  vox::EmitterObj::Self *emitterSelf = nullptr;
+  if (estimatedBytes > 0)
   {
-    G4_VCALL<void>(v20, 24, v22);
-    G4_VCALL<void>(v21, 20, v7);
-    v11 = *((uint32_t *)a2 + 170);
-    if ( v11 != 0 )
-      G4_VCALL<void>(v11, 64, v23);
-    goto LABEL_16;
+    const uint64_t emitterId = vox::VoxEngineInternal::GetFreeEmitterObjectId(AsEngineSelf(engine));
+    emitterSelf = static_cast<vox::EmitterObj::Self *>(
+        VoxAlloc(sizeof(EmitterObjLayout), kVoxInternalFile, "CreateEmitter", 1515));
+    VoxEmitterObj_ConstructWithCursor(
+        emitterSelf,
+        static_cast<int64_t>(emitterId),
+        settingsSelf,
+        driverSource,
+        decoderCursor,
+        dataObj);
   }
-  Group = *((pthread_mutex_t **)a4 + 9);
-  if ( Group == (pthread_mutex_t *)-1 )
-    Group = (pthread_mutex_t *)vox::DataObj::GetGroup((pthread_mutex_t **)v18);
-  vox::EmitterObj::SetGroup((pthread_mutex_t **)v17, Group);
-  vox::DataObj::RegisterEmitter((pthread_mutex_t **)v18, *(uint64_t *)((char *)v17 + 4));
-  vox::AccessController::ReleaseReadAccess(v19);
-  *((uint32_t *)v17 + 4) = *((uint32_t *)a2 + 187);
-  vox::EmitterHandle::Construct(
-    (vox::EmitterHandle::Self *)v25,
-    *(uint64_t *)((char *)v17 + 4),
-    (vox::VoxEngineInternal::Self **)&vox::VoxEngineInternal::s_voxEngineInternal,
-    (vox::Handlable::Self *)v17,
-    *((uint32_t *)a2 + *((uint32_t *)a2 + 187) + 171),
-    *((uint32_t *)a2 + 187));
-  *((uint32_t *)a2 + 187) = ((uint8_t)*((uint32_t *)a2 + 187) + 1) & 0xF;
-  vox::AccessController::GetWriteAccess((vox::DataHandle::Self *)((char *)a2 + 200));
-  vox::HandlableContainer::Add((vox::DataHandle::Self *)((char *)a2 + 144), v17);
-  vox::AccessController::ReleaseWriteAccess((vox::DataHandle::Self *)((char *)a2 + 200));
-  vox::EmitterHandle::Construct(self, (const vox::EmitterHandle::Self *)v25);
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v25);
-  return self;
+
+  if (emitterSelf == nullptr)
+  {
+    StreamDestroyCursor(stream, streamCursor);
+    DecoderDestroyCursor(decoder, decoderCursor);
+    if (engine->driver != nullptr)
+      G4_VCALL<void>(engine->driver, 64, driverSource);
+    vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+    ConstructInvalidEmitterHandle(outHandle);
+    return outHandle;
+  }
+
+  pthread_mutex_t *groupId =
+      reinterpret_cast<pthread_mutex_t *>(static_cast<uintptr_t>(settings->groupId));
+  if (settings->groupId == 0xFFFFFFFFu)
+  {
+    groupId = reinterpret_cast<pthread_mutex_t *>(static_cast<intptr_t>(
+        vox::DataObj::GetGroup(reinterpret_cast<pthread_mutex_t **>(dataObj))));
+  }
+  vox::EmitterObj::SetGroup(reinterpret_cast<pthread_mutex_t **>(emitterSelf), groupId);
+
+  EmitterObjLayout *emitter = AsEmitterObj(emitterSelf);
+  vox::DataObj::RegisterEmitter(
+      reinterpret_cast<pthread_mutex_t **>(dataObj),
+      ReadSplitInt64(emitter->idLo, emitter->idHi));
+  vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+
+  RegisterPendingEmitter(
+      reinterpret_cast<vox::EmitterHandle::Self *>(outHandle), engine, emitter, false);
+  return outHandle;
 }
 
 // ----------------------------------------------------------------------------
@@ -4855,654 +5568,164 @@ LABEL_16:
 // ----------------------------------------------------------------------------
 void vox::VoxEngineInternal::UpdateDebugStream(vox::VoxDebugStreamManager::Self **self)
 {
-  vox::VoxDebugStreamManager::Self *v1;
-  vox::VoxDebugStreamManager::Self *v2;
-  int v3;
-  unsigned int v4;
-  bool v5;
-  uint32_t *v6;
-  unsigned int i;
-  void *v8;
-  int v9;
-  void *v10;
-  int v11;
-  void **v12;
-  int v13;
-  void *v14;
-  int v15;
-  int v16;
-  int v17;
-  void **v18;
-  int v19;
-  void *v20;
-  int v21;
-  int v22;
-  char *GroupName;
-  void *v24;
-  void *v25;
-  void *v26;
-  void *v27;
-  void *v28;
-  void *v29;
-  uint8_t *v30;
-  uint32_t *v31;
-  size_t v32;
-  uint32_t *v33;
-  uint32_t *v34;
-  uint32_t *v35;
-  void *v36;
-  vox::VoxDebugStreamManager::Self *v37;
-  int v38;
-  void *v39;
-  void **v40;
-  void **v41;
-  void **v42;
-  void **v43;
-  uint32_t *v44;
-  void **v45;
-  int v46;
-  void *v47;
-  int v48;
-  void *v49;
-  void *v50;
-  int v51;
-  uint32_t *v52;
-  size_t v53;
-  uint32_t *v54;
-  uint32_t *v55;
-  int v56;
-  char *na;
-  size_t n;
-  size_t nb;
-  size_t nc;
-  int Group;
-  unsigned int v62;
-  unsigned int v63;
-  unsigned int v64;
-  uint32_t *v65;
-  uint32_t *StreamList;
-  int v67;
-  uint32_t *v68;
-  double v69;
-  double v70;
-  double v71;
-  double v72;
-  int v73;
-  int v74;
-  int v75;
-  vox::VoxEngineInternal::Self *v76;
-  uint32_t v77[1];
-  uint32_t v78[1];
-  uint32_t v79[1];
-  uint32_t *v80;
-  uint32_t *v81;
-  struct {
-    int precision;
-    int (**istream_vptr)(int);
-    int gcount;
-    int (**ostream_vptr)(int);
-    uint32_t strbuf_hdr[3];
-    uint8_t *in_end;
-    void *out_beg;
-    uint8_t *out_cur;
-    int out_end;
-    char loc[4];
-    int mode;
-    uint32_t *str;
-    uint32_t ios_base[29];
-    char fill;
-    char fill_init;
-    int rdbuf;
-    int ctype;
-    int num_put;
-    int num_get;
-    void *list1[2];
-    void *list2[2];
-  } serializer;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::VoxDebugStreamManager::Self *mgr = engine->debugStreamManager;
+  if (mgr == nullptr)
+    return;
 
-  v76 = (vox::VoxEngineInternal::Self *)self;
-  v1 = *(self + 191);
-  if ( v1 != nullptr )
+  vox::VoxDebugStreamManager::Lock(mgr);
+  vox::VoxDebugStreamManager::PrepareStreamList(engine->debugStreamManager);
+  vox::VoxDebugStreamManager::Unlock(mgr);
+
+  auto *streamList = reinterpret_cast<VoxListHead *>(
+      vox::VoxDebugStreamManager::GetStreamList(engine->debugStreamManager));
+  for (VoxListHead *listNode = streamList->next; listNode != streamList; listNode = listNode->next)
   {
-    vox::VoxDebugStreamManager::Lock(*(self + 191));
-    vox::VoxDebugStreamManager::PrepareStreamList(*((vox::VoxDebugStreamManager::Self **)v76 + 191));
-    vox::VoxDebugStreamManager::Unlock(v1);
-    StreamList = (uint32_t *)vox::VoxDebugStreamManager::GetStreamList(*((vox::VoxDebugStreamManager::Self **)v76 + 191));
-    v68 = (uint32_t *)*StreamList;
-    if ( (uint32_t *)*StreamList != StreamList )
+    auto *stream = static_cast<VoxDebugStreamLayout *>(
+        reinterpret_cast<VoxListNodePtr *>(listNode)->value);
+
+    if (engine->debugStreamManager != nullptr)
     {
-      do
-      {
-        v2 = *((vox::VoxDebugStreamManager::Self **)v76 + 191);
-        v3 = v68[2];
-        if ( v2 != nullptr )
-        {
-          vox::VoxDebugStreamManager::Lock(v2);
-          vox::VoxDebugStream::ProcessCommand((vox::VoxDebugStream::Self *)v3);
-          vox::VoxDebugStreamManager::Unlock(v2);
-        }
-        else
-        {
-          vox::VoxDebugStream::ProcessCommand((vox::VoxDebugStream::Self *)v68[2]);
-        }
-        v4 = *(uint32_t *)(v3 + 44) + 1;
-        v5 = *(uint8_t *)(v3 + 52) == 0;
-        *(uint32_t *)(v3 + 44) = v4;
-        if ( v5 || *(uint32_t *)(v3 + 36) == 0 )
-          goto LABEL_99;
-        v6 = *(uint32_t **)(v3 + 8);
-        v65 = (uint32_t *)(v3 + 8);
-        for ( i = 0; v65 != v6; ++i )
-          v6 = (uint32_t *)*v6;
-        if ( *(uint32_t *)(v3 + 48) <= i || v4 < *(uint32_t *)(v3 + 40) )
-          goto LABEL_99;
-        *(uint32_t *)(v3 + 44) = 0;
-        serializer.precision = 6;
-        sub_1900810(serializer.ios_base);
-        serializer.ios_base[28] = 0;
-        serializer.fill = 0;
-        serializer.fill_init = 0;
-        serializer.rdbuf = 0;
-        serializer.ctype = 0;
-        serializer.num_put = 0;
-        serializer.ios_base[0] = (uint32_t)(uintptr_t)(&off_20AA2C0);
-        serializer.num_get = 0;
-        serializer.istream_vptr = (int (**)(int))(uintptr_t)(&off_20AAF2C);
-        *(int (***)(int))((char *)&serializer.istream_vptr + (uint32_t)*(&off_20AAF2C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF40);
-        serializer.gcount = 0;
-        sub_19119D0((char *)&serializer.istream_vptr + (uint32_t)(uintptr_t)(*(serializer.istream_vptr - 3)), 0);
-        serializer.ostream_vptr = (int (**)(int))(uintptr_t)(&off_20AAEEC);
-        *(uint32_t *)((char *)&serializer.ostream_vptr + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
-        sub_19119D0((char *)&serializer.ostream_vptr + (uint32_t)(uintptr_t)(*(serializer.ostream_vptr - 3)), 0);
-        serializer.istream_vptr = (int (**)(int))(uintptr_t)(&off_20AAF6C);
-        *(int (***)(int))((char *)&serializer.istream_vptr + (uint32_t)*(&off_20AAF6C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF94);
-        serializer.strbuf_hdr[1] = 0;
-        serializer.strbuf_hdr[2] = 0;
-        serializer.in_end = nullptr;
-        serializer.out_beg = nullptr;
-        serializer.out_cur = nullptr;
-        serializer.out_end = 0;
-        serializer.istream_vptr = (int (**)(int))(uintptr_t)(&off_20AAFEC);
-        serializer.ios_base[0] = (uint32_t)(uintptr_t)(&off_20AB014);
-        serializer.ostream_vptr = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
-        serializer.strbuf_hdr[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
-        sub_1903A70(serializer.loc);
-        serializer.mode = 24;
-        serializer.strbuf_hdr[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-        serializer.str = &dword_213B814;
-        sub_19119D0(serializer.ios_base, serializer.strbuf_hdr);
-        serializer.list1[0] = serializer.list1;
-        serializer.list1[1] = serializer.list1;
-        serializer.list2[0] = serializer.list2;
-        serializer.list2[1] = serializer.list2;
-        v74 = serializer.precision;
-        *(uint32_t *)((char *)serializer.strbuf_hdr + (uint32_t)(uintptr_t)(*(serializer.ostream_vptr - 3))) = serializer.precision;
-        if ( serializer.list2[0] != serializer.list2 && *((uint8_t *)serializer.list2[0] + 8) != 0 )
-        {
-          if ( serializer.list1[0] == serializer.list1 )
-            goto LABEL_21;
-          if ( *((uint8_t *)serializer.list1[0] + 8) != 0 )
-            *((uint8_t *)serializer.list1[0] + 8) = 0;
-          else
-            g4_std_compat::ostream_write(&serializer.ostream_vptr, ",", 1);
-        }
-        v8 = serializer.list1[0];
-        v9 = opNew(0xCu);
-        if ( v9 != -8 )
-          *(uint8_t *)(v9 + 8) = 1;
-        sub_1901920(v9, v8);
-        v10 = serializer.list2[0];
-        v11 = opNew(0xCu);
-        if ( v11 != -8 )
-          *(uint8_t *)(v11 + 8) = 0;
-        sub_1901920(v11, v10);
-        g4_std_compat::ostream_write(&serializer.ostream_vptr, "{", 1);
-        v74 = serializer.precision;
-LABEL_21:
-        serializer.precision = 12;
-        v71 = *(double *)((char *)v76 + 780);
-        v69 = *(double *)((char *)v76 + 772);
-        *(uint32_t *)((char *)serializer.strbuf_hdr + (uint32_t)(uintptr_t)(*(serializer.ostream_vptr - 3))) = 12;
-        if ( serializer.list1[0] != serializer.list1 )
-        {
-          if ( *((uint8_t *)serializer.list1[0] + 8) != 0 )
-            *((uint8_t *)serializer.list1[0] + 8) = 0;
-          else
-            g4_std_compat::ostream_write(&serializer.ostream_vptr, ",", 1);
-          g4_std_compat::ostream_write(&serializer.ostream_vptr, "\"", 1);
-          g4_std_compat::ostream_write(&serializer.ostream_vptr, "update_begin_timestamp", 22);
-          g4_std_compat::ostream_write(&serializer.ostream_vptr, "\":", 2);
-          g4_std::ostream::op_shl_double(&serializer.ostream_vptr, COERCE__INT64(v71 - v69));
-          v72 = *(double *)((char *)v76 + 788);
-          v70 = *(double *)((char *)v76 + 772);
-          if ( serializer.list1[0] != serializer.list1 )
-          {
-            if ( *((uint8_t *)serializer.list1[0] + 8) != 0 )
-              *((uint8_t *)serializer.list1[0] + 8) = 0;
-            else
-              g4_std_compat::ostream_write(&serializer.ostream_vptr, ",", 1);
-            g4_std_compat::ostream_write(&serializer.ostream_vptr, "\"", 1);
-            g4_std_compat::ostream_write(&serializer.ostream_vptr, "update_end_timestamp", 20);
-            g4_std_compat::ostream_write(&serializer.ostream_vptr, "\":", 2);
-            g4_std::ostream::op_shl_double(&serializer.ostream_vptr, COERCE__INT64(v72 - v70));
-          }
-        }
-        serializer.precision = v74;
-        *(uint32_t *)((char *)serializer.strbuf_hdr + (uint32_t)(uintptr_t)(*(serializer.ostream_vptr - 3))) = v74;
-        if ( serializer.list1[0] == serializer.list1 )
-        {
-          v12 = serializer.list1;
-        }
-        else
-        {
-          if ( *((uint8_t *)serializer.list1[0] + 8) != 0 )
-            *((uint8_t *)serializer.list1[0] + 8) = 0;
-          else
-            g4_std_compat::ostream_write(&serializer.ostream_vptr, ",", 1);
-          g4_std_compat::ostream_write(&serializer.ostream_vptr, "\"", 1);
-          g4_std_compat::ostream_write(&serializer.ostream_vptr, "components", 10);
-          g4_std_compat::ostream_write(&serializer.ostream_vptr, "\":", 2);
-          v12 = (void **)serializer.list1[0];
-        }
-        if ( serializer.list2[0] != serializer.list2 && *((uint8_t *)serializer.list2[0] + 8) != 0 )
-        {
-          if ( v12 == serializer.list1 )
-            goto LABEL_43;
-          if ( *((uint8_t *)v12 + 8) != 0 )
-            *((uint8_t *)v12 + 8) = 0;
-          else
-            g4_std_compat::ostream_write(&serializer.ostream_vptr, ",", 1);
-          v12 = (void **)serializer.list1[0];
-        }
-        v13 = opNew(0xCu);
-        if ( v13 != -8 )
-          *(uint8_t *)(v13 + 8) = 1;
-        sub_1901920(v13, v12);
-        v14 = serializer.list2[0];
-        v15 = opNew(0xCu);
-        if ( v15 != -8 )
-          *(uint8_t *)(v15 + 8) = 0;
-        sub_1901920(v15, v14);
-        g4_std_compat::ostream_write(&serializer.ostream_vptr, "{", 1);
-LABEL_43:
-        v75 = *(uint32_t *)(v3 + 28);
-        v67 = v3 + 20;
-        if ( v75 != v3 + 20 )
-        {
-          while ( 1 )
-          {
-            v16 = v75 + 16;
-            if ( g4_std::string::compare(v75 + 16, "emitters") == 0 )
-              break;
-            if ( g4_std::string::compare(v16, "driver") != 0 )
-            {
-              if ( g4_std::string::compare(v16, "groups") != 0 )
-              {
-                if ( g4_std::string::compare(v16, "priority_banks") == 0 )
-                {
-                  v56 = *((uint32_t *)v76 + 53);
-                  if ( v56 != 0 )
-                  {
-                    if ( serializer.list1[0] != serializer.list1 )
-                    {
-                      if ( *((uint8_t *)serializer.list1[0] + 8) != 0 )
-                        *((uint8_t *)serializer.list1[0] + 8) = 0;
-                      else
-                        g4_std_compat::ostream_write(&serializer.ostream_vptr, ",", 1);
-                      g4_std_compat::ostream_write(&serializer.ostream_vptr, "\"", 1);
-                      g4_std_compat::ostream_write(&serializer.ostream_vptr, "priority_banks", 14);
-                      g4_std_compat::ostream_write(&serializer.ostream_vptr, "\":", 2);
-                      v56 = *((uint32_t *)v76 + 53);
-                    }
-                    vox::PriorityBankManager::Serialize((int *)(uintptr_t)v56, (uint32_t *)&serializer.precision, ((uint64_t)*(uint32_t *)(v75 + 24) << 32) | *(uint32_t *)(v75 + 20));
-                  }
-                }
-              }
-              else
-              {
-                v51 = *((uint32_t *)v76 + 54);
-                if ( v51 != 0 )
-                {
-                  if ( serializer.list1[0] != serializer.list1 )
-                  {
-                    if ( *((uint8_t *)serializer.list1[0] + 8) != 0 )
-                      *((uint8_t *)serializer.list1[0] + 8) = 0;
-                    else
-                      g4_std_compat::ostream_write(&serializer.ostream_vptr, ",", 1);
-                    g4_std_compat::ostream_write(&serializer.ostream_vptr, "\"", 1);
-                    g4_std_compat::ostream_write(&serializer.ostream_vptr, "groups", 6);
-                    g4_std_compat::ostream_write(&serializer.ostream_vptr, "\":", 2);
-                    v51 = *((uint32_t *)v76 + 54);
-                  }
-                  vox::GroupManager::Serialize((int *)(uintptr_t)v51, (int)(uintptr_t)&serializer.precision, ((uint64_t)*(uint32_t *)(v75 + 24) << 32) | *(uint32_t *)(v75 + 20));
-                }
-              }
-              goto LABEL_66;
-            }
-            if ( *((uint32_t *)v76 + 170) != 0 )
-            {
-              if ( serializer.list1[0] == serializer.list1 )
-              {
-                v45 = serializer.list1;
-              }
-              else
-              {
-                if ( *((uint8_t *)serializer.list1[0] + 8) != 0 )
-                  *((uint8_t *)serializer.list1[0] + 8) = 0;
-                else
-                  g4_std_compat::ostream_write(&serializer.ostream_vptr, ",", 1);
-                g4_std_compat::ostream_write(&serializer.ostream_vptr, "\"", 1);
-                g4_std_compat::ostream_write(&serializer.ostream_vptr, "driver", 6);
-                g4_std_compat::ostream_write(&serializer.ostream_vptr, "\":", 2);
-                v45 = (void **)serializer.list1[0];
-              }
-              if ( serializer.list2[0] == serializer.list2 || *((uint8_t *)serializer.list2[0] + 8) == 0 )
-              {
-LABEL_113:
-                v46 = opNew(0xCu);
-                if ( v46 != -8 )
-                  *(uint8_t *)(v46 + 8) = 1;
-                sub_1901920(v46, v45);
-                v47 = serializer.list2[0];
-                v48 = opNew(0xCu);
-                if ( v48 != -8 )
-                  *(uint8_t *)(v48 + 8) = 1;
-                sub_1901920(v48, v47);
-                g4_std_compat::ostream_write(&serializer.ostream_vptr, "[", 1);
-              }
-              else if ( v45 != serializer.list1 )
-              {
-                if ( *((uint8_t *)v45 + 8) != 0 )
-                  *((uint8_t *)v45 + 8) = 0;
-                else
-                  g4_std_compat::ostream_write(&serializer.ostream_vptr, ",", 1);
-                v45 = (void **)serializer.list1[0];
-                goto LABEL_113;
-              }
-              (*(void (**)(uint32_t, int *, uint32_t, uint32_t))(**((uint32_t **)v76 + 170) + 76))(
-                *((uint32_t *)v76 + 170),
-                &serializer.precision,
-                *(uint32_t *)(v75 + 20),
-                *(uint32_t *)(v75 + 24));
-              v49 = serializer.list1[0];
-              if ( serializer.list1[0] != serializer.list1 && serializer.list2[0] != serializer.list2 )
-              {
-                sub_1901940(serializer.list1[0]);
-                opDelete(v49);
-                v50 = serializer.list2[0];
-                sub_1901940(serializer.list2[0]);
-                opDelete(v50);
-                g4_std_compat::ostream_write(&serializer.ostream_vptr, "]", 1);
-              }
-            }
-LABEL_66:
-            v75 = sub_1904890(v75);
-            if ( v67 == v75 )
-              goto LABEL_67;
-          }
-          vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)v76 + 188));
-          vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v77, (int)(uintptr_t)(v76) + 112);
-          v17 = v77[0];
-          vox::HandlableContainer::end((vox::HandlableContainer::Self *)v77, (int)(uintptr_t)(v76) + 112);
-          v73 = v77[0];
-          if ( serializer.list1[0] == serializer.list1 )
-          {
-            v18 = serializer.list1;
-          }
-          else
-          {
-            if ( *((uint8_t *)serializer.list1[0] + 8) != 0 )
-              *((uint8_t *)serializer.list1[0] + 8) = 0;
-            else
-              g4_std_compat::ostream_write(&serializer.ostream_vptr, ",", 1);
-            g4_std_compat::ostream_write(&serializer.ostream_vptr, "\"", 1);
-            g4_std_compat::ostream_write(&serializer.ostream_vptr, "emitters", 8);
-            g4_std_compat::ostream_write(&serializer.ostream_vptr, "\":", 2);
-            v18 = (void **)serializer.list1[0];
-          }
-          if ( serializer.list2[0] == serializer.list2 || *((uint8_t *)serializer.list2[0] + 8) == 0 )
-          {
-LABEL_55:
-            v19 = opNew(0xCu);
-            if ( v19 != -8 )
-              *(uint8_t *)(v19 + 8) = 1;
-            sub_1901920(v19, v18);
-            v20 = serializer.list2[0];
-            v21 = opNew(0xCu);
-            if ( v21 != -8 )
-              *(uint8_t *)(v21 + 8) = 1;
-            sub_1901920(v21, v20);
-            g4_std_compat::ostream_write(&serializer.ostream_vptr, "[", 1);
-          }
-          else if ( v18 != serializer.list1 )
-          {
-            if ( *((uint8_t *)v18 + 8) != 0 )
-              *((uint8_t *)v18 + 8) = 0;
-            else
-              g4_std_compat::ostream_write(&serializer.ostream_vptr, ",", 1);
-            v18 = (void **)serializer.list1[0];
-            goto LABEL_55;
-          }
-          while ( v73 != v17 )
-          {
-            v22 = *(uint32_t *)(v17 + 24);
-            Group = vox::EmitterObj::GetGroup((pthread_mutex_t **)v22);
-            na = (char *)vox::PriorityBankManager::GetBankName(
-                           *((vox::PriorityBankManager::Self **)v76 + 53),
-                           *(uint32_t *)(v22 + 44));
-            GroupName = (char *)vox::GroupManager::GetGroupName(*((vox::GroupManager::Self **)v76 + 54), Group);
-            vox::EmitterObj::Serialize(
-              (vox::EmitterObj::Self *)v22,
-              &serializer.precision,
-              *(uint32_t *)(v75 + 20),
-              *(uint32_t *)(v75 + 24),
-              GroupName,
-              na);
-            v17 = sub_1904890(v17);
-          }
-          v24 = serializer.list1[0];
-          if ( serializer.list1[0] != serializer.list1 && serializer.list2[0] != serializer.list2 )
-          {
-            sub_1901940(serializer.list1[0]);
-            opDelete(v24);
-            v25 = serializer.list2[0];
-            sub_1901940(serializer.list2[0]);
-            opDelete(v25);
-            g4_std_compat::ostream_write(&serializer.ostream_vptr, "]", 1);
-          }
-          vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)v76 + 188));
-          goto LABEL_66;
-        }
-LABEL_67:
-        v26 = serializer.list1[0];
-        if ( serializer.list1[0] != serializer.list1 && serializer.list2[0] != serializer.list2 )
-        {
-          sub_1901940(serializer.list1[0]);
-          opDelete(v26);
-          v27 = serializer.list2[0];
-          sub_1901940(serializer.list2[0]);
-          opDelete(v27);
-          g4_std_compat::ostream_write(&serializer.ostream_vptr, "}", 1);
-          v28 = serializer.list1[0];
-          if ( serializer.list1[0] != serializer.list1 && serializer.list2[0] != serializer.list2 )
-          {
-            sub_1901940(serializer.list1[0]);
-            opDelete(v28);
-            v29 = serializer.list2[0];
-            sub_1901940(serializer.list2[0]);
-            opDelete(v29);
-            g4_std_compat::ostream_write(&serializer.ostream_vptr, "}", 1);
-          }
-        }
-        v78[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-        v79[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-        if ( serializer.out_cur != nullptr )
-        {
-          v30 = (uint8_t *)(serializer.out_beg);
-          if ( serializer.out_cur > serializer.in_end )
-          {
-            if ( serializer.out_cur == serializer.out_beg )
-            {
-              v34 = &dword_213B814;
-            }
-            else
-            {
-              if ( serializer.out_beg == nullptr )
-                goto LABEL_160;
-              n = serializer.out_cur - (uint8_t *)serializer.out_beg;
-              v31 = (uint32_t *)sub_1938930(serializer.out_cur - (uint8_t *)serializer.out_beg, 0);
-              v32 = n;
-              v33 = v31;
-              v34 = v31 + 3;
-              if ( n == 1 )
-              {
-                *((uint8_t *)v31 + 12) = *v30;
-              }
-              else
-              {
-                v62 = (unsigned int)(uintptr_t)(v31);
-                memcpy(v31 + 3, v30, n);
-                v32 = n;
-                v33 = (uint32_t *)v62;
-              }
-              if ( v33 != dword_213B808 )
-              {
-                v33[2] = 0;
-                *v33 = v32;
-                *((uint8_t *)v33 + v32 + 12) = 0;
-              }
-            }
-            v81 = v34;
-            g4_std::string::assign_str(v79, &v81);
-            v35 = v81 - 3;
-            if ( v81 - 3 == dword_213B808 || (int32_t)__sync_fetch_and_add(v81 - 1, 0xFFFFFFFF) > 0 )
-              goto LABEL_81;
-LABEL_141:
-            g4_std::string::Rep::M_destroy(v35);
-            goto LABEL_81;
-          }
-          if ( serializer.in_end == serializer.out_beg )
-          {
-            v55 = &dword_213B814;
-          }
-          else
-          {
-            if ( serializer.out_beg != nullptr )
-            {
-              nb = serializer.in_end - (uint8_t *)serializer.out_beg;
-              v52 = (uint32_t *)sub_1938930(serializer.in_end - (uint8_t *)serializer.out_beg, 0);
-              v53 = nb;
-              v54 = v52;
-              v55 = v52 + 3;
-              if ( nb != 1 )
-                goto LABEL_136;
-              *((uint8_t *)v52 + 12) = *v30;
-            }
-            else
-            {
-              if ( serializer.in_end != nullptr )
-LABEL_160:
-                sub_18FFFD0("basic_string::_S_construct null not valid");
-              v54 = (uint32_t *)sub_1938930(0, 0);
-              v55 = v54 + 3;
-              v53 = 0;
-LABEL_136:
-              v64 = (unsigned int)(uintptr_t)(v54);
-              nc = v53;
-              memcpy(v55, v30, v53);
-              v53 = nc;
-              v54 = (uint32_t *)v64;
-            }
-            if ( v54 != dword_213B808 )
-            {
-              v54[2] = 0;
-              *v54 = v53;
-              *((uint8_t *)v55 + v53) = 0;
-            }
-          }
-          v80 = v55;
-          g4_std::string::assign_str(v79, &v80);
-          v35 = v80 - 3;
-          if ( v80 - 3 == dword_213B808 || (int32_t)__sync_fetch_and_add(v80 - 1, 0xFFFFFFFF) > 0 )
-            goto LABEL_81;
-          goto LABEL_141;
-        }
-        g4_std::string::assign_str(v79, &serializer.str);
-LABEL_81:
-        sub_1937C90(v78, v79);
-        v36 = (void *)(v79[0] - 12);
-        if ( (uint32_t *)(v79[0] - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v79[0] - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v36);
-        }
-        v37 = *((vox::VoxDebugStreamManager::Self **)v76 + 191);
-        if ( v37 != nullptr )
-          vox::VoxDebugStreamManager::Lock(*((vox::VoxDebugStreamManager::Self **)v76 + 191));
-        v38 = VoxAllocInternal(0xCu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-        if ( v38 != -8 )
-        {
-          v63 = v38;
-          g4_std::string::construct_copy(v38 + 8, v78);
-          v38 = v63;
-        }
-        sub_1901920(v38, v65);
-        if ( v37 != nullptr )
-          vox::VoxDebugStreamManager::Unlock(v37);
-        v39 = (void *)(v78[0] - 12);
-        if ( (uint32_t *)(v78[0] - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v78[0] - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v39);
-        }
-        v40 = (void **)serializer.list2[0];
-        if ( serializer.list2[0] != serializer.list2 )
-        {
-          while ( 1 )
-          {
-            v41 = (void **)*v40;
-            opDelete(v40);
-            if ( v41 == serializer.list2 )
-              break;
-            v40 = v41;
-          }
-        }
-        v42 = (void **)serializer.list1[0];
-        if ( serializer.list1[0] != serializer.list1 )
-        {
-          while ( 1 )
-          {
-            v43 = (void **)*v42;
-            opDelete(v42);
-            if ( v43 == serializer.list1 )
-              break;
-            v42 = v43;
-          }
-        }
-        serializer.istream_vptr = (int (**)(int))(uintptr_t)(&off_20AAFEC);
-        serializer.ios_base[0] = (uint32_t)(uintptr_t)(&off_20AB014);
-        serializer.ostream_vptr = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
-        serializer.strbuf_hdr[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-        v44 = serializer.str - 3;
-        if ( serializer.str - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(serializer.str - 1, 0xFFFFFFFF) <= 0 )
-          g4_std::string::Rep::M_destroy(v44);
-        serializer.strbuf_hdr[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
-        sub_1902180(serializer.loc);
-        serializer.istream_vptr = (int (**)(int))(uintptr_t)(&off_20AAF6C);
-        *(int (***)(int))((char *)&serializer.istream_vptr + (uint32_t)*(&off_20AAF6C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF94);
-        serializer.ostream_vptr = (int (**)(int))(uintptr_t)(&off_20AAEEC);
-        *(uint32_t *)((char *)&serializer.ostream_vptr + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
-        serializer.istream_vptr = (int (**)(int))(uintptr_t)(&off_20AAF2C);
-        *(int (***)(int))((char *)&serializer.istream_vptr + (uint32_t)*(&off_20AAF2C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF40);
-        serializer.gcount = 0;
-        serializer.ios_base[0] = (uint32_t)(uintptr_t)(&off_20AA2C0);
-        sub_1900B90(serializer.ios_base);
-LABEL_99:
-        v5 = StreamList == (uint32_t *)*v68;
-        v68 = (uint32_t *)*v68;
-      }
-      while ( !v5 );
+      vox::VoxDebugStreamManager::Self *lockMgr = engine->debugStreamManager;
+      vox::VoxDebugStreamManager::Lock(lockMgr);
+      vox::VoxDebugStream::ProcessCommand(reinterpret_cast<vox::VoxDebugStream::Self *>(stream));
+      vox::VoxDebugStreamManager::Unlock(lockMgr);
     }
+    else
+    {
+      vox::VoxDebugStream::ProcessCommand(reinterpret_cast<vox::VoxDebugStream::Self *>(stream));
+    }
+
+    const uint32_t frameCounter = stream->framesSinceLastEmit + 1;
+    stream->framesSinceLastEmit = frameCounter;
+    if (stream->isEnabled == 0 || stream->componentCount == 0)
+      continue;
+
+    uint32_t queuedMessages = 0;
+    for (VoxListHead *msgNode = stream->messageQueue.next;
+         msgNode != &stream->messageQueue;
+         msgNode = msgNode->next)
+    {
+      ++queuedMessages;
+    }
+    if (stream->maxQueuedMessages <= queuedMessages ||
+        frameCounter < stream->updateIntervalFrames)
+    {
+      continue;
+    }
+
+    stream->framesSinceLastEmit = 0;
+
+    JsonDebugSerializer serializer;
+    serializer.Init();
+    serializer.BeginContainer(0, "{");
+
+    const int savedPrecision = serializer.precision;
+    serializer.SetStreamPrecision(12);
+    const double initTime = ReadSplitDouble(engine->initTimeLo, engine->initTimeHi);
+    const double beginTime = ReadSplitDouble(engine->updateBeginTimeLo, engine->updateBeginTimeHi);
+    const double endTime = ReadSplitDouble(engine->updateEndTimeLo, engine->updateEndTimeHi);
+    if (!serializer.isFirstItemStack.IsEmpty())
+    {
+      serializer.WriteDoubleField("update_begin_timestamp", 22, beginTime - initTime);
+      serializer.WriteDoubleField("update_end_timestamp", 20, endTime - initTime);
+    }
+    serializer.SetStreamPrecision(savedPrecision);
+
+    serializer.WriteKey("components", 10);
+    serializer.BeginContainer(0, "{");
+
+    auto *compEnd = reinterpret_cast<VoxDebugComponentNode *>(&stream->componentTreeHeader);
+    for (VoxDebugComponentNode *comp = stream->componentLeftmost;
+         comp != compEnd;
+         comp = RbTreeNextComponent(comp))
+    {
+      const int nameFieldPtr = static_cast<int>(reinterpret_cast<uintptr_t>(&comp->nameStrData));
+      const uint64_t compFlags =
+          (static_cast<uint64_t>(comp->flagsHi) << 32) | static_cast<uint64_t>(comp->flagsLo);
+
+      if (g4_std::string::compare(nameFieldPtr, "emitters") == 0)
+      {
+        vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+        VoxRbTreeNode *emitterNode = ContainerBegin(&engine->emitters);
+        VoxRbTreeNode *emitterEnd = ContainerEnd(&engine->emitters);
+
+        serializer.WriteKey("emitters", 8);
+        serializer.BeginContainer(1, "[");
+        for (; emitterNode != emitterEnd; emitterNode = RbTreeNext(emitterNode))
+        {
+          EmitterObjLayout *emitter = AsEmitterObj(emitterNode->value);
+          const int groupId = vox::EmitterObj::GetGroup(reinterpret_cast<pthread_mutex_t **>(emitter));
+          char *bankName = reinterpret_cast<char *>(static_cast<uintptr_t>(
+              vox::PriorityBankManager::GetBankName(engine->priorityBankManager, emitter->priorityBankId)));
+          char *groupName = vox::GroupManager::GetGroupName(engine->groupManager, groupId);
+          vox::EmitterObj::Serialize(
+              reinterpret_cast<vox::EmitterObj::Self *>(emitter),
+              reinterpret_cast<uint32_t *>(&serializer.precision),
+              comp->flagsLo,
+              comp->flagsHi,
+              groupName,
+              bankName);
+        }
+        serializer.EndContainer("]");
+        vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
+      }
+      else if (g4_std::string::compare(nameFieldPtr, "driver") == 0)
+      {
+        if (engine->driver != nullptr)
+        {
+          serializer.WriteKey("driver", 6);
+          serializer.BeginContainer(1, "[");
+          G4_VCALL<void>(
+              engine->driver, 76, &serializer.precision, comp->flagsLo, comp->flagsHi);
+          serializer.EndContainer("]");
+        }
+      }
+      else if (g4_std::string::compare(nameFieldPtr, "groups") == 0)
+      {
+        if (engine->groupManager != nullptr)
+        {
+          serializer.WriteKey("groups", 6);
+          vox::GroupManager::Serialize(
+              reinterpret_cast<int *>(engine->groupManager),
+              static_cast<int>(reinterpret_cast<uintptr_t>(&serializer.precision)),
+              compFlags);
+        }
+      }
+      else if (g4_std::string::compare(nameFieldPtr, "priority_banks") == 0)
+      {
+        if (engine->priorityBankManager != nullptr)
+        {
+          serializer.WriteKey("priority_banks", 14);
+          vox::PriorityBankManager::Serialize(
+              reinterpret_cast<int *>(engine->priorityBankManager),
+              reinterpret_cast<uint32_t *>(&serializer.precision),
+              compFlags);
+        }
+      }
+    }
+
+    serializer.EndContainer("}");
+    serializer.EndContainer("}");
+
+    uint32_t *jsonPayload = &dword_213B814;
+    serializer.ExtractToCowString(reinterpret_cast<uint32_t *>(&jsonPayload));
+
+    vox::VoxDebugStreamManager::Self *pushMgr = engine->debugStreamManager;
+    if (pushMgr != nullptr)
+      vox::VoxDebugStreamManager::Lock(pushMgr);
+
+    auto *msgNode = static_cast<VoxListNodeCowString *>(
+        VoxAlloc(sizeof(VoxListNodeCowString), kVoxMemoryFile, "internal_new", 181));
+    if (reinterpret_cast<uintptr_t>(msgNode) != static_cast<uintptr_t>(-8))
+      g4_std::string::construct_copy(&msgNode->strData, &jsonPayload);
+    ListHook(msgNode, &stream->messageQueue);
+
+    if (pushMgr != nullptr)
+      vox::VoxDebugStreamManager::Unlock(pushMgr);
+
+    ReleaseCowStringRep(jsonPayload);
+    serializer.Destroy();
   }
 }
 
@@ -5512,479 +5735,485 @@ LABEL_99:
 // ----------------------------------------------------------------------------
 int vox::VoxEngineInternal::PrintDebug(pthread_mutex_t **self)
 {
-  int v1;
-  int v2;
-  int *v3;
-  int *j;
-  pthread_mutex_t **v5;
-  int v7;
-  pthread_mutex_t **v8;
-  int i;
-  uint32_t v10[8];
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::Mutex::Lock(&engine->engineMutex);
+  if (engine->driver != nullptr)
+    G4_VCALL<void>(engine->driver, 56);
+  vox::Mutex::Unlock(&engine->engineMutex);
 
-  v8 = self + 55;
-  vox::Mutex::Lock(self + 55);
-  v1 = (int)(uintptr_t)(*(self + 170));
-  if ( v1 != 0 )
-    (*(void (**)(uint32_t))(*(uint32_t *)v1 + 56))((uint32_t)(uintptr_t)(*(self + 170)));
-  vox::Mutex::Unlock(v8);
-  vox::AccessController::GetReadAccess((vox::AccessController::Self *)(self + 19));
-  vox::AccessController::GetReadAccess((vox::AccessController::Self *)(self + 47));
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v10, (int)(uintptr_t)(self));
-  v7 = v10[0];
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)v10, (int)(uintptr_t)(self));
-  for ( i = v10[0]; i != v7; v7 = sub_1904890(v7) )
+  vox::AccessController::GetReadAccess(engine->dataAccess.AsSelf());
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+
+  VoxRbTreeNode *dataEnd = ContainerEnd(&engine->dataObjects);
+  for (VoxRbTreeNode *node = ContainerBegin(&engine->dataObjects);
+       node != dataEnd;
+       node = RbTreeNext(node))
   {
-    vox::DataObj::PrintDebug(*(pthread_mutex_t ***)(v7 + 24));
-    vox::Mutex::Lock(v8);
-    v2 = *(uint32_t *)(v7 + 24);
-    v3 = *(int **)(v2 + 60);
-    for ( j = (int *)(v2 + 60); j != v3; v3 = (int *)*v3 )
+    DataObjLayout *dataObj = AsDataObj(node->value);
+    vox::DataObj::PrintDebug(reinterpret_cast<pthread_mutex_t **>(dataObj));
+
+    vox::Mutex::Lock(&engine->engineMutex);
+    for (VoxListHead *idNode = dataObj->registeredEmitterIds.next;
+         idNode != &dataObj->registeredEmitterIds;
+         idNode = idNode->next)
     {
-      v5 = (pthread_mutex_t **)vox::HandlableContainer::Find(
-                                 (vox::HandlableContainer::Self *)(self + 28),
-                                 *((uint64_t *)v3 + 1));
-      if ( v5 != nullptr )
-        vox::EmitterObj::PrintDebug(v5);
+      auto *emitterIdEntry = reinterpret_cast<VoxListNodeInt64 *>(idNode);
+      const int64_t emitterId = ReadSplitInt64(emitterIdEntry->valueLo, emitterIdEntry->valueHi);
+      auto *emitter = reinterpret_cast<pthread_mutex_t **>(static_cast<uintptr_t>(
+          vox::HandlableContainer::Find(engine->emitters.AsSelf(), emitterId)));
+      if (emitter != nullptr)
+        vox::EmitterObj::PrintDebug(emitter);
     }
-    vox::Mutex::Unlock(v8);
+    vox::Mutex::Unlock(&engine->engineMutex);
   }
-  vox::AccessController::ReleaseReadAccess((vox::AccessController::Self *)(self + 47));
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::AccessController::Self *)(self + 19)));
+
+  vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::CreateEmitterAsync  (binary VA: 0x1034db0)
 // Original: vox::VoxEngineInternal::CreateEmitterAsync
 // ----------------------------------------------------------------------------
-vox::VoxEngineInternal::Self * vox::VoxEngineInternal::CreateEmitterAsync(vox::VoxEngineInternal::Self *self, vox::DataHandle::Self *a2, int *a3, void *a4, int a5)
+vox::VoxEngineInternal::Self * vox::VoxEngineInternal::CreateEmitterAsync(
+    vox::VoxEngineInternal::Self *outHandle,
+    vox::DataHandle::Self *engineSelf,
+    int *dataHandle,
+    void *priority,
+    int sourceParamPtr)
 {
-  int v5;
-  uint64_t FreeEmitterObjectId;
-  pthread_mutex_t *Group;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  char v15;
-  vox::DriverSourceInterface::Self *v16;
-  vox::AccessController::Self *v17;
-  int v18;
-  int DataObject;
-  uint32_t v20[4];
-  uint32_t v21[4];
-  alignas(4) uint8_t v22[32];
+  VoxEngineInternalLayout *engine = AsEngine(engineSelf);
+  vox::AccessController::GetReadAccess(engine->dataAccess.AsSelf());
 
-  v17 = (vox::AccessController::Self *)((vox::DataHandle::Self *)((char *)a2 + 76));
-  vox::AccessController::GetReadAccess((vox::DataHandle::Self *)((char *)a2 + 76));
-  DataObject = vox::VoxEngineInternal::GetDataObject(a2, a3);
-  if ( DataObject == 0 )
-    goto LABEL_18;
-  vox::DriverSourceParam::Construct((vox::DriverSourceParam::Self *)v20);
-  if ( a5 != 0 )
+  DataObjLayout *dataObj = AsDataObj(reinterpret_cast<void *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetDataObject(engine->dataObjects.AsSelf(), dataHandle))));
+  if (dataObj == nullptr)
   {
-    v20[1] = *(uint32_t *)(a5 + 4);
-    v20[2] = *(uint32_t *)(a5 + 8);
+    vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+    ConstructInvalidEmitterHandle(outHandle);
+    return outHandle;
   }
-  if ( (uint8_t)vox::DataObj::IsReady((pthread_mutex_t **)DataObject) == 0 )
+
+  DriverSourceParamLayout sourceParam{};
+  vox::DriverSourceParam::Construct(reinterpret_cast<vox::DriverSourceParam::Self *>(&sourceParam));
+  if (sourceParamPtr != 0)
   {
-    v5 = *((uint32_t *)a2 + 170);
-    if ( v5 != 0 )
+    const auto *src = reinterpret_cast<const DriverSourceParamLayout *>(
+        static_cast<uintptr_t>(sourceParamPtr));
+    sourceParam.flags = src->flags;
+    sourceParam.bufferDurationMs = src->bufferDurationMs;
+  }
+
+  vox::DriverSourceInterface *driverSource = nullptr;
+  bool deferDriverInit = false;
+
+  if (static_cast<uint8_t>(vox::DataObj::IsReady(reinterpret_cast<pthread_mutex_t **>(dataObj))) == 0 &&
+      engine->driver != nullptr)
+  {
+    driverSource = G4_VCALL<vox::DriverSourceInterface *>(engine->driver, 60);
+    if (driverSource == nullptr)
     {
-      v16 = (vox::DriverSourceInterface::Self *)(*(int (**)(uint32_t))(*(uint32_t *)v5 + 60))(*((uint32_t *)a2 + 170));
-      if ( v16 != nullptr )
-      {
-        v15 = 1;
-        goto LABEL_8;
-      }
-LABEL_18:
-      vox::AccessController::ReleaseReadAccess(v17);
-      vox::EmitterHandle::Construct((vox::EmitterHandle::Self *)self, -1, nullptr, nullptr, 0, 0);
-      return self;
+      vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+      ConstructInvalidEmitterHandle(outHandle);
+      return outHandle;
     }
+    deferDriverInit = true;
   }
-  v9 = *(uint32_t *)(DataObject + 36);
-  v21[1] = *(uint32_t *)(DataObject + 40);
-  v21[2] = *(uint32_t *)(DataObject + 44);
-  v10 = *(uint32_t *)(DataObject + 48);
-  v21[0] = v9;
-  v21[3] = v10;
-  if ( v9 <= 0 )
-    goto LABEL_18;
-  v11 = *((uint32_t *)a2 + 170);
-  if ( v11 == 0 )
-    goto LABEL_18;
-  v12 = (*(int (**)(uint32_t))(*(uint32_t *)v11 + 60))(*((uint32_t *)a2 + 170));
-  v16 = (vox::DriverSourceInterface::Self *)v12;
-  if ( v12 == 0 )
-    goto LABEL_18;
-  G4_VCALL<void>(v12, 8, v21, v20);
-  v15 = 0;
-LABEL_8:
-  FreeEmitterObjectId = vox::VoxEngineInternal::GetFreeEmitterObjectId((vox::VoxEngineInternal::Self *)(a2));
-  v14 = *(uint32_t *)(DataObject + 28);
-  v18 = VoxAllocInternal(
-          0x1ACu,
-          0,
-          (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_internal.cpp"),
-          (int)(uintptr_t)("CreateEmitterAsync"),
-          1777);
-  vox::EmitterObj::Construct(
-    (vox::EmitterObj::Self *)v18,
-    FreeEmitterObjectId,
-    (int)(uintptr_t)(a4),
-    v14,
-    (vox::DriverSourceParam::Self *)v20,
-    v16,
-    (vox::DataObj::Self *)DataObject);
-  if ( v18 == 0 )
+  else
   {
-    v13 = *((uint32_t *)a2 + 170);
-    if ( v13 != 0 )
-      G4_VCALL<void>(v13, 64, v16);
-    goto LABEL_18;
+    AudioFormatDesc format = dataObj->audioFormat;
+    if (format.channels <= 0 || engine->driver == nullptr)
+    {
+      vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+      ConstructInvalidEmitterHandle(outHandle);
+      return outHandle;
+    }
+
+    driverSource = G4_VCALL<vox::DriverSourceInterface *>(engine->driver, 60);
+    if (driverSource == nullptr)
+    {
+      vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+      ConstructInvalidEmitterHandle(outHandle);
+      return outHandle;
+    }
+
+    DriverSourceInit(driverSource, &format, &sourceParam);
   }
-  if ( v15 != 0 )
-    vox::EmitterObj::SetMustInitDriverSource((vox::EmitterObj::Self *)v18);
-  Group = (pthread_mutex_t *)vox::DataObj::GetGroup((pthread_mutex_t **)DataObject);
-  vox::EmitterObj::SetGroup((pthread_mutex_t **)v18, Group);
-  vox::DataObj::RegisterEmitter((pthread_mutex_t **)DataObject, *(uint64_t *)(v18 + 4));
-  vox::AccessController::ReleaseReadAccess(v17);
-  *(uint32_t *)(v18 + 16) = *((uint32_t *)a2 + 187);
-  vox::EmitterHandle::Construct(
-    (vox::EmitterHandle::Self *)v22,
-    *(uint64_t *)(v18 + 4),
-    (vox::VoxEngineInternal::Self **)&vox::VoxEngineInternal::s_voxEngineInternal,
-    (vox::Handlable::Self *)v18,
-    *((uint32_t *)a2 + *((uint32_t *)a2 + 187) + 171),
-    *((uint32_t *)a2 + 187));
-  *((uint32_t *)a2 + 187) = ((uint8_t)*((uint32_t *)a2 + 187) + 1) & 0xF;
-  vox::AccessController::GetWriteAccess((vox::DataHandle::Self *)((char *)a2 + 200));
-  vox::HandlableContainer::Add((vox::DataHandle::Self *)((char *)a2 + 144), (vox::Handlable::Self *)v18);
-  vox::AccessController::ReleaseWriteAccess((vox::DataHandle::Self *)((char *)a2 + 200));
-  vox::EmitterObj::SetDSPParameter((vox::EmitterObj::Self *)v18, 0, "master");
-  vox::EmitterHandle::Construct(self, (const vox::EmitterHandle::Self *)v22);
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v22);
-  return self;
+
+  const uint64_t emitterId = vox::VoxEngineInternal::GetFreeEmitterObjectId(AsEngineSelf(engine));
+  const int priorityBankId = dataObj->priorityBankId;
+  auto *emitterSelf = static_cast<vox::EmitterObj::Self *>(
+      VoxAlloc(sizeof(EmitterObjLayout), kVoxInternalFile, "CreateEmitterAsync", 1777));
+  vox::EmitterObj::Construct(
+      emitterSelf,
+      static_cast<int64_t>(emitterId),
+      static_cast<int>(reinterpret_cast<uintptr_t>(priority)),
+      priorityBankId,
+      reinterpret_cast<vox::DriverSourceParam::Self *>(&sourceParam),
+      reinterpret_cast<vox::DriverSourceInterface::Self *>(driverSource),
+      reinterpret_cast<vox::DataObj::Self *>(dataObj));
+
+  if (emitterSelf == nullptr)
+  {
+    if (engine->driver != nullptr)
+      G4_VCALL<void>(engine->driver, 64, driverSource);
+    vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+    ConstructInvalidEmitterHandle(outHandle);
+    return outHandle;
+  }
+
+  if (deferDriverInit)
+    vox::EmitterObj::SetMustInitDriverSource(emitterSelf);
+
+  auto *groupId = reinterpret_cast<pthread_mutex_t *>(static_cast<intptr_t>(
+      vox::DataObj::GetGroup(reinterpret_cast<pthread_mutex_t **>(dataObj))));
+  vox::EmitterObj::SetGroup(reinterpret_cast<pthread_mutex_t **>(emitterSelf), groupId);
+
+  EmitterObjLayout *emitter = AsEmitterObj(emitterSelf);
+  vox::DataObj::RegisterEmitter(
+      reinterpret_cast<pthread_mutex_t **>(dataObj),
+      ReadSplitInt64(emitter->idLo, emitter->idHi));
+  vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+
+  RegisterPendingEmitter(
+      reinterpret_cast<vox::EmitterHandle::Self *>(outHandle), engine, emitter, true);
+  return outHandle;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::CreateEmitter  (binary VA: 0x1035120)
 // Original: vox::VoxEngineInternal::CreateEmitter
 // ----------------------------------------------------------------------------
-vox::VoxEngineInternal::Self * vox::VoxEngineInternal::CreateEmitter(vox::VoxEngineInternal::Self *self, vox::DataHandle::Self *a2, int *a3, void *a4, int a5)
+vox::VoxEngineInternal::Self * vox::VoxEngineInternal::CreateEmitter(
+    vox::VoxEngineInternal::Self *outHandle,
+    vox::DataHandle::Self *engineSelf,
+    int *dataHandle,
+    void *priority,
+    int sourceParamPtr)
 {
-  pthread_mutex_t **DataObject;
-  int v6;
-  int v7;
-  vox::DecoderCursorInterface::Self *v8;
-  int v9;
-  uint64_t FreeEmitterObjectId;
-  pthread_mutex_t *Group;
-  int v13;
-  int v14;
-  int v15;
-  vox::DecoderCursorInterface::Self *v16;
-  vox::DecoderCursorInterface::Self *v17;
-  int v18;
-  vox::DriverSourceInterface::Self *v19;
-  int v20;
-  pthread_mutex_t *v21;
-  pthread_mutex_t *v22;
-  vox::AccessController::Self *v23;
-  pthread_mutex_t **v24;
-  uint32_t v25[4];
-  uint32_t v26[4];
-  g4_int128_t v27;
-  alignas(4) uint8_t v28[32];
+  VoxEngineInternalLayout *engine = AsEngine(engineSelf);
+  vox::AccessController::GetReadAccess(engine->dataAccess.AsSelf());
 
-  v23 = (vox::AccessController::Self *)((vox::DataHandle::Self *)((char *)a2 + 76));
-  vox::AccessController::GetReadAccess((vox::DataHandle::Self *)((char *)a2 + 76));
-  DataObject = (pthread_mutex_t **)vox::VoxEngineInternal::GetDataObject(a2, a3);
-  v24 = DataObject;
-  if ( DataObject != nullptr && (uint8_t)vox::DataObj::IsReady(DataObject) != 0 )
+  DataObjLayout *dataObj = AsDataObj(reinterpret_cast<void *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetDataObject(engine->dataObjects.AsSelf(), dataHandle))));
+
+  if (dataObj == nullptr ||
+      static_cast<uint8_t>(vox::DataObj::IsReady(reinterpret_cast<pthread_mutex_t **>(dataObj))) == 0 ||
+      dataObj->loadStatus != kDataStatusReady ||
+      dataObj->decoder == nullptr ||
+      dataObj->stream == nullptr)
   {
-    v22 = v24[13];
-    if ( v24[20] == nullptr )
-    {
-      v21 = v24[14];
-      if ( v21 != nullptr && v22 != nullptr )
-      {
-        v6 = (*(int (**)(pthread_mutex_t *))(((int32_t *)(v22))[0] + 20))(v22);
-        v20 = v6;
-        if ( v6 != 0 )
-        {
-          v7 = (*(int (**)(pthread_mutex_t *, int))(((int32_t *)(v21))[0] + 16))(v21, v6);
-          v8 = (vox::DecoderCursorInterface::Self *)v7;
-          if ( v7 != 0 )
-          {
-            v27 = *(g4_int128_t *)(v7 + 4);
-            if ( (int)v27 <= 0 || *((uint32_t *)a2 + 170) == 0 )
-              goto LABEL_22;
-            v15 = v7;
-            vox::DriverSourceParam::Construct((vox::DriverSourceParam::Self *)v25);
-            if ( a5 != 0 )
-            {
-              v25[1] = *(uint32_t *)(a5 + 4);
-              v25[2] = *(uint32_t *)(a5 + 8);
-            }
-            v9 = (*(int (**)(uint32_t))(**((uint32_t **)a2 + 170) + 60))(*((uint32_t *)a2 + 170));
-            v19 = (vox::DriverSourceInterface::Self *)v9;
-            v8 = (vox::DecoderCursorInterface::Self *)v15;
-            if ( v9 != 0 )
-            {
-              (*(void (**)(int, g4_int128_t *, uint32_t *))(*(uint32_t *)v9 + 8))(v9, &v27, v25);
-              v8 = (vox::DecoderCursorInterface::Self *)v15;
-            }
-            v25[0] = ((uint32_t)(uintptr_t)&off_208D968);
-            if ( v19 != nullptr )
-            {
-              v16 = v8;
-              vox::DriverSourceParam::Construct((vox::DriverSourceParam::Self *)v26);
-              if ( a5 != 0 )
-              {
-                v26[1] = *(uint32_t *)(a5 + 4);
-                v26[2] = *(uint32_t *)(a5 + 8);
-              }
-              FreeEmitterObjectId = vox::VoxEngineInternal::GetFreeEmitterObjectId((vox::VoxEngineInternal::Self *)(a2));
-              v18 = (int)(uintptr_t)(v24[7]);
-              v14 = VoxAllocInternal(
-                      0x1ACu,
-                      0,
-                      (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_internal.cpp"),
-                      (int)(uintptr_t)("CreateEmitter"),
-                      1619);
-              // EmitterObj(id, int, int, param, source, cursor, data), x86 0x102e920
-              reinterpret_cast<void (*)(vox::EmitterObj::Self *, int64_t, int, int, void *, void *, void *, void *)>(&g4r_102e920)(
-                (vox::EmitterObj::Self *)v14,
-                FreeEmitterObjectId,
-                (int)(uintptr_t)(a4),
-                v18,
-                (vox::DriverSourceParam::Self *)v26,
-                v19,
-                v16,
-                (vox::DataObj::Self *)v24);
-              if ( v14 != 0 )
-              {
-                Group = (pthread_mutex_t *)vox::DataObj::GetGroup(v24);
-                vox::EmitterObj::SetGroup((pthread_mutex_t **)v14, Group);
-                vox::DataObj::RegisterEmitter(v24, *(uint64_t *)(v14 + 4));
-                vox::AccessController::ReleaseReadAccess(v23);
-                *(uint32_t *)(v14 + 16) = *((uint32_t *)a2 + 187);
-                vox::EmitterHandle::Construct(
-                  (vox::EmitterHandle::Self *)v28,
-                  *(uint64_t *)(v14 + 4),
-                  (vox::VoxEngineInternal::Self **)&vox::VoxEngineInternal::s_voxEngineInternal,
-                  (vox::Handlable::Self *)v14,
-                  *((uint32_t *)a2 + *((uint32_t *)a2 + 187) + 171),
-                  *((uint32_t *)a2 + 187));
-                *((uint32_t *)a2 + 187) = ((uint8_t)*((uint32_t *)a2 + 187) + 1) & 0xF;
-                vox::AccessController::GetWriteAccess((vox::DataHandle::Self *)((char *)a2 + 200));
-                vox::HandlableContainer::Add((vox::DataHandle::Self *)((char *)a2 + 144), (vox::Handlable::Self *)v14);
-                vox::AccessController::ReleaseWriteAccess((vox::DataHandle::Self *)((char *)a2 + 200));
-                vox::EmitterObj::SetDSPParameter((vox::EmitterObj::Self *)v14, 0, "master");
-                vox::EmitterHandle::Construct(self, (const vox::EmitterHandle::Self *)v28);
-                vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v28);
-                return self;
-              }
-              (*(void (**)(pthread_mutex_t *, int))(((int32_t *)(v22))[0] + 24))(v22, v20);
-              (*(void (**)(pthread_mutex_t *, vox::DecoderCursorInterface::Self *))(((int32_t *)(v21))[0] + 20))(v21, v16);
-              v13 = *((uint32_t *)a2 + 170);
-              if ( v13 != 0 )
-                G4_VCALL<void>(v13, 64, v19);
-            }
-            else
-            {
-LABEL_22:
-              v17 = v8;
-              (*(void (**)(pthread_mutex_t *, int))(((int32_t *)(v22))[0] + 24))(v22, v20);
-              (*(void (**)(pthread_mutex_t *, vox::DecoderCursorInterface::Self *))(((int32_t *)(v21))[0] + 20))(v21, v17);
-            }
-          }
-          else
-          {
-            (*(void (**)(pthread_mutex_t *, int))(((int32_t *)(v22))[0] + 24))(v22, v20);
-          }
-        }
-      }
-    }
+    vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+    ConstructInvalidEmitterHandle(outHandle);
+    return outHandle;
   }
-  vox::AccessController::ReleaseReadAccess(v23);
-  vox::EmitterHandle::Construct((vox::EmitterHandle::Self *)self, -1, nullptr, nullptr, 0, 0);
-  return self;
+
+  vox::StreamInterface *stream = dataObj->stream;
+  vox::DecoderInterface *decoder = dataObj->decoder;
+  vox::StreamCursorInterface *streamCursor = StreamCreateCursor(stream);
+  if (streamCursor == nullptr)
+  {
+    vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+    ConstructInvalidEmitterHandle(outHandle);
+    return outHandle;
+  }
+
+  vox::DecoderCursorInterface *decoderCursor = DecoderCreateCursor(decoder, streamCursor);
+  if (decoderCursor == nullptr)
+  {
+    StreamDestroyCursor(stream, streamCursor);
+    vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+    ConstructInvalidEmitterHandle(outHandle);
+    return outHandle;
+  }
+
+  AudioFormatDesc format = reinterpret_cast<const DecoderCursorHeader *>(decoderCursor)->format;
+  if (format.channels <= 0 || engine->driver == nullptr)
+  {
+    StreamDestroyCursor(stream, streamCursor);
+    DecoderDestroyCursor(decoder, decoderCursor);
+    vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+    ConstructInvalidEmitterHandle(outHandle);
+    return outHandle;
+  }
+
+  DriverSourceParamLayout initParam{};
+  vox::DriverSourceParam::Construct(reinterpret_cast<vox::DriverSourceParam::Self *>(&initParam));
+  if (sourceParamPtr != 0)
+  {
+    const auto *src = reinterpret_cast<const DriverSourceParamLayout *>(
+        static_cast<uintptr_t>(sourceParamPtr));
+    initParam.flags = src->flags;
+    initParam.bufferDurationMs = src->bufferDurationMs;
+  }
+
+  vox::DriverSourceInterface *driverSource =
+      G4_VCALL<vox::DriverSourceInterface *>(engine->driver, 60);
+  if (driverSource != nullptr)
+    DriverSourceInit(driverSource, &format, &initParam);
+  initParam.vptr = &off_208D968;
+
+  if (driverSource == nullptr)
+  {
+    StreamDestroyCursor(stream, streamCursor);
+    DecoderDestroyCursor(decoder, decoderCursor);
+    vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+    ConstructInvalidEmitterHandle(outHandle);
+    return outHandle;
+  }
+
+  DriverSourceParamLayout emitterParam{};
+  vox::DriverSourceParam::Construct(reinterpret_cast<vox::DriverSourceParam::Self *>(&emitterParam));
+  if (sourceParamPtr != 0)
+  {
+    const auto *src = reinterpret_cast<const DriverSourceParamLayout *>(
+        static_cast<uintptr_t>(sourceParamPtr));
+    emitterParam.flags = src->flags;
+    emitterParam.bufferDurationMs = src->bufferDurationMs;
+  }
+
+  const uint64_t emitterId = vox::VoxEngineInternal::GetFreeEmitterObjectId(AsEngineSelf(engine));
+  const int priorityBankId = dataObj->priorityBankId;
+  auto *emitterSelf = static_cast<vox::EmitterObj::Self *>(
+      VoxAlloc(sizeof(EmitterObjLayout), kVoxInternalFile, "CreateEmitter", 1619));
+  VoxEmitterObj_ConstructFromDriverParam(
+      emitterSelf,
+      static_cast<int64_t>(emitterId),
+      static_cast<int>(reinterpret_cast<uintptr_t>(priority)),
+      priorityBankId,
+      reinterpret_cast<vox::DriverSourceParam::Self *>(&emitterParam),
+      driverSource,
+      decoderCursor,
+      reinterpret_cast<vox::DataObj::Self *>(dataObj));
+
+  if (emitterSelf == nullptr)
+  {
+    StreamDestroyCursor(stream, streamCursor);
+    DecoderDestroyCursor(decoder, decoderCursor);
+    if (engine->driver != nullptr)
+      G4_VCALL<void>(engine->driver, 64, driverSource);
+    vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+    ConstructInvalidEmitterHandle(outHandle);
+    return outHandle;
+  }
+
+  auto *groupId = reinterpret_cast<pthread_mutex_t *>(static_cast<intptr_t>(
+      vox::DataObj::GetGroup(reinterpret_cast<pthread_mutex_t **>(dataObj))));
+  vox::EmitterObj::SetGroup(reinterpret_cast<pthread_mutex_t **>(emitterSelf), groupId);
+
+  EmitterObjLayout *emitter = AsEmitterObj(emitterSelf);
+  vox::DataObj::RegisterEmitter(
+      reinterpret_cast<pthread_mutex_t **>(dataObj),
+      ReadSplitInt64(emitter->idLo, emitter->idHi));
+  vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
+
+  RegisterPendingEmitter(
+      reinterpret_cast<vox::EmitterHandle::Self *>(outHandle), engine, emitter, true);
+  return outHandle;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::SetInteractiveMusicState  (binary VA: 0x1036910)
 // Original: vox::VoxEngineInternal::SetInteractiveMusicState
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::SetInteractiveMusicState(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, char *a3)
+int vox::VoxEngineInternal::SetInteractiveMusicState(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle, char *stateName)
 {
-  vox::EmitterObj::Self *EmitterObject;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = (vox::EmitterObj::Self *)vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  if ( EmitterObject != nullptr )
-    vox::EmitterObj::SetInteractiveMusicState(EmitterObject, a3, false, false);
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *emitter = reinterpret_cast<vox::EmitterObj::Self *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle)));
+  if (emitter != nullptr)
+    vox::EmitterObj::SetInteractiveMusicState(emitter, stateName, false, false);
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::PlayInteractiveMusic  (binary VA: 0x1036990)
 // Original: vox::VoxEngineInternal::PlayInteractiveMusic
 // ----------------------------------------------------------------------------
-void vox::VoxEngineInternal::PlayInteractiveMusic(vox::PriorityBankManager::Self **self, vox::EmitterObj::Self *a2, char *a3)
+void vox::VoxEngineInternal::PlayInteractiveMusic(
+    vox::PriorityBankManager::Self **self, vox::EmitterObj::Self *emitterSelf, char *stateName)
 {
-  if ( a2 != nullptr )
-  {
-    vox::EmitterObj::SetInteractiveMusicState(a2, a3, true, a3 != nullptr);
-    vox::VoxEngineInternal::Play(self, (pthread_mutex_t **)a2, false);
-  }
+  if (emitterSelf == nullptr)
+    return;
+  vox::EmitterObj::SetInteractiveMusicState(emitterSelf, stateName, true, stateName != nullptr);
+  vox::VoxEngineInternal::Play(self, reinterpret_cast<pthread_mutex_t **>(emitterSelf), false);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::PlayInteractiveMusic  (binary VA: 0x1036a00)
 // Original: vox::VoxEngineInternal::PlayInteractiveMusic
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::PlayInteractiveMusic(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, char *a3)
+int vox::VoxEngineInternal::PlayInteractiveMusic(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle, char *stateName)
 {
-  int EmitterObject;
-  vox::EmitterObj::Self *v4;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  v4 = (vox::EmitterObj::Self *)EmitterObject;
-  if ( EmitterObject != 0
-    && (*(int (**)(uint32_t))(**(uint32_t **)(*(uint32_t *)(EmitterObject + 360) + 56) + 24))(*(uint32_t *)(*(uint32_t *)(EmitterObject + 360) + 56)) == 4 )
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  EmitterObjLayout *emitter = AsEmitterObj(reinterpret_cast<void *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle))));
+  if (emitter != nullptr &&
+      DecoderGetType(emitter->dataObj->decoder) == kDecoderTypeInteractiveMusic)
   {
-    vox::VoxEngineInternal::PlayInteractiveMusic((vox::PriorityBankManager::Self **)self, v4, a3);
+    vox::VoxEngineInternal::PlayInteractiveMusic(
+        reinterpret_cast<vox::PriorityBankManager::Self **>(self),
+        reinterpret_cast<vox::EmitterObj::Self *>(emitter),
+        stateName);
   }
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Play  (binary VA: 0x1036aa0)
 // Original: vox::VoxEngineInternal::Play
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::Play(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2)
+int vox::VoxEngineInternal::Play(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle)
 {
-  int EmitterObject;
-  vox::EmitterObj::Self *v3;
-  char Loop;
-  char *DefaultInteractiveMusicState;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  v3 = (vox::EmitterObj::Self *)EmitterObject;
-  if ( EmitterObject != 0 )
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  EmitterObjLayout *emitter = AsEmitterObj(reinterpret_cast<void *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle))));
+  if (emitter != nullptr)
   {
-    if ( (*(int (**)(uint32_t))(**(uint32_t **)(*(uint32_t *)(EmitterObject + 360) + 56) + 24))(*(uint32_t *)(*(uint32_t *)(EmitterObject + 360) + 56)) == 4 )
+    auto *emitterSelf = reinterpret_cast<vox::EmitterObj::Self *>(emitter);
+    if (DecoderGetType(emitter->dataObj->decoder) == kDecoderTypeInteractiveMusic)
     {
-      DefaultInteractiveMusicState = (char *)vox::EmitterObj::GetDefaultInteractiveMusicState(v3);
-      vox::VoxEngineInternal::PlayInteractiveMusic((vox::PriorityBankManager::Self **)self, v3, DefaultInteractiveMusicState);
+      auto *defaultState = reinterpret_cast<char *>(
+          static_cast<uintptr_t>(vox::EmitterObj::GetDefaultInteractiveMusicState(emitterSelf)));
+      vox::VoxEngineInternal::PlayInteractiveMusic(
+          reinterpret_cast<vox::PriorityBankManager::Self **>(self), emitterSelf, defaultState);
     }
     else
     {
-      Loop = vox::EmitterObj::GetLoop((pthread_mutex_t **)v3);
-      vox::VoxEngineInternal::Play((vox::PriorityBankManager::Self **)self, (pthread_mutex_t **)v3, Loop);
+      const bool loop = vox::EmitterObj::GetLoop(reinterpret_cast<pthread_mutex_t **>(emitter)) != 0;
+      vox::VoxEngineInternal::Play(
+          reinterpret_cast<vox::PriorityBankManager::Self **>(self),
+          reinterpret_cast<pthread_mutex_t **>(emitter),
+          loop);
     }
   }
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Play  (binary VA: 0x1036b50)
 // Original: vox::VoxEngineInternal::Play
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::Play(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, bool a3)
+int vox::VoxEngineInternal::Play(
+    vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *handle, bool loop)
 {
-  int EmitterObject;
-  vox::EmitterObj::Self *v4;
-  char *DefaultInteractiveMusicState;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  v4 = (vox::EmitterObj::Self *)EmitterObject;
-  if ( EmitterObject != 0 )
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  EmitterObjLayout *emitter = AsEmitterObj(reinterpret_cast<void *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle))));
+  if (emitter != nullptr)
   {
-    if ( (*(int (**)(uint32_t))(**(uint32_t **)(*(uint32_t *)(EmitterObject + 360) + 56) + 24))(*(uint32_t *)(*(uint32_t *)(EmitterObject + 360) + 56)) == 4 )
+    auto *emitterSelf = reinterpret_cast<vox::EmitterObj::Self *>(emitter);
+    if (DecoderGetType(emitter->dataObj->decoder) == kDecoderTypeInteractiveMusic)
     {
-      DefaultInteractiveMusicState = (char *)vox::EmitterObj::GetDefaultInteractiveMusicState(v4);
-      vox::VoxEngineInternal::PlayInteractiveMusic((vox::PriorityBankManager::Self **)self, v4, DefaultInteractiveMusicState);
+      auto *defaultState = reinterpret_cast<char *>(
+          static_cast<uintptr_t>(vox::EmitterObj::GetDefaultInteractiveMusicState(emitterSelf)));
+      vox::VoxEngineInternal::PlayInteractiveMusic(
+          reinterpret_cast<vox::PriorityBankManager::Self **>(self), emitterSelf, defaultState);
     }
     else
     {
-      vox::VoxEngineInternal::Play((vox::PriorityBankManager::Self **)self, (pthread_mutex_t **)v4, a3);
+      vox::VoxEngineInternal::Play(
+          reinterpret_cast<vox::PriorityBankManager::Self **>(self),
+          reinterpret_cast<pthread_mutex_t **>(emitter),
+          loop);
     }
   }
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::PlayInteractiveMusic  (binary VA: 0x1036c10)
 // Original: vox::VoxEngineInternal::PlayInteractiveMusic
 // ----------------------------------------------------------------------------
-void vox::VoxEngineInternal::PlayInteractiveMusic(vox::PriorityBankManager::Self **self, vox::EmitterObj::Self *a2, char *a3, float a4)
+void vox::VoxEngineInternal::PlayInteractiveMusic(
+    vox::PriorityBankManager::Self **self,
+    vox::EmitterObj::Self *emitterSelf,
+    char *stateName,
+    float fadeTimeSec)
 {
-  if ( a2 != nullptr )
-  {
-    vox::EmitterObj::SetInteractiveMusicState(a2, a3, true, a3 != nullptr);
-    vox::VoxEngineInternal::Play(self, a2, false, a4);
-  }
+  if (emitterSelf == nullptr)
+    return;
+  vox::EmitterObj::SetInteractiveMusicState(emitterSelf, stateName, true, stateName != nullptr);
+  vox::VoxEngineInternal::Play(self, emitterSelf, false, fadeTimeSec);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::PlayInteractiveMusic  (binary VA: 0x1036c80)
 // Original: vox::VoxEngineInternal::PlayInteractiveMusic
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::PlayInteractiveMusic(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, char *a3, float a4)
+int vox::VoxEngineInternal::PlayInteractiveMusic(
+    vox::VoxEngineInternal::Self *self,
+    vox::EmitterHandle::Self *handle,
+    char *stateName,
+    float fadeTimeSec)
 {
-  int EmitterObject;
-  vox::EmitterObj::Self *v5;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  v5 = (vox::EmitterObj::Self *)EmitterObject;
-  if ( EmitterObject != 0
-    && (*(int (**)(uint32_t))(**(uint32_t **)(*(uint32_t *)(EmitterObject + 360) + 56) + 24))(*(uint32_t *)(*(uint32_t *)(EmitterObject + 360) + 56)) == 4 )
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  EmitterObjLayout *emitter = AsEmitterObj(reinterpret_cast<void *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle))));
+  if (emitter != nullptr &&
+      DecoderGetType(emitter->dataObj->decoder) == kDecoderTypeInteractiveMusic)
   {
-    vox::VoxEngineInternal::PlayInteractiveMusic((vox::PriorityBankManager::Self **)self, v5, a3, a4);
+    vox::VoxEngineInternal::PlayInteractiveMusic(
+        reinterpret_cast<vox::PriorityBankManager::Self **>(self),
+        reinterpret_cast<vox::EmitterObj::Self *>(emitter),
+        stateName,
+        fadeTimeSec);
   }
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::Play  (binary VA: 0x1036d20)
 // Original: vox::VoxEngineInternal::Play
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::Play(vox::VoxEngineInternal::Self *self, vox::EmitterHandle::Self *a2, bool a3, float a4)
+int vox::VoxEngineInternal::Play(
+    vox::VoxEngineInternal::Self *self,
+    vox::EmitterHandle::Self *handle,
+    bool loop,
+    float fadeTimeSec)
 {
-  int EmitterObject;
-  vox::EmitterObj::Self *v5;
-  char *DefaultInteractiveMusicState;
-
-  vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-  EmitterObject = vox::VoxEngineInternal::GetEmitterObject(self, a2);
-  v5 = (vox::EmitterObj::Self *)EmitterObject;
-  if ( EmitterObject != 0 )
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  EmitterObjLayout *emitter = AsEmitterObj(reinterpret_cast<void *>(static_cast<uintptr_t>(
+      vox::VoxEngineInternal::GetEmitterObject(self, handle))));
+  if (emitter != nullptr)
   {
-    if ( (*(int (**)(uint32_t))(**(uint32_t **)(*(uint32_t *)(EmitterObject + 360) + 56) + 24))(*(uint32_t *)(*(uint32_t *)(EmitterObject + 360) + 56)) == 4 )
+    auto *emitterSelf = reinterpret_cast<vox::EmitterObj::Self *>(emitter);
+    if (DecoderGetType(emitter->dataObj->decoder) == kDecoderTypeInteractiveMusic)
     {
-      DefaultInteractiveMusicState = (char *)vox::EmitterObj::GetDefaultInteractiveMusicState(v5);
+      auto *defaultState = reinterpret_cast<char *>(
+          static_cast<uintptr_t>(vox::EmitterObj::GetDefaultInteractiveMusicState(emitterSelf)));
       vox::VoxEngineInternal::PlayInteractiveMusic(
-        (vox::PriorityBankManager::Self **)self,
-        v5,
-        DefaultInteractiveMusicState,
-        a4);
+          reinterpret_cast<vox::PriorityBankManager::Self **>(self),
+          emitterSelf,
+          defaultState,
+          fadeTimeSec);
     }
     else
     {
-      vox::VoxEngineInternal::Play((vox::PriorityBankManager::Self **)self, v5, a3, a4);
+      vox::VoxEngineInternal::Play(
+          reinterpret_cast<vox::PriorityBankManager::Self **>(self),
+          emitterSelf,
+          loop,
+          fadeTimeSec);
     }
   }
-  return (int)(uintptr_t)(vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 188)));
+  return static_cast<int>(reinterpret_cast<uintptr_t>(
+      vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf())));
 }
 
 // ----------------------------------------------------------------------------
@@ -5993,306 +6222,196 @@ int vox::VoxEngineInternal::Play(vox::VoxEngineInternal::Self *self, vox::Emitte
 // ----------------------------------------------------------------------------
 void vox::VoxEngineInternal::UpdateSources(void **self)
 {
-  int CurrentDataSourceToUpdate;
-  vox::AccessController::Self *i;
-  int DataSourcesToUpdateSize;
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  TraceScopeEnter();
 
-  vox::VoxThread::GetCurThreadId();
-  sub_BA06A0();
-  if ( (int)(uintptr_t)(*(self + 190)) <= 0 )
+  if (engine->suspendCount <= 0)
   {
-    vox::VoxThread::GetCurThreadId();
-    sub_BA06A0();
-    vox::AccessController::GetWriteAccess((vox::AccessController::Self *)(self + 19));
-    vox::AccessController::GetWriteAccess((vox::AccessController::Self *)(self + 22));
-    if ( (int)(uintptr_t)(*(self + 13)) > 0 )
+    TraceScopeEnter();
+    vox::AccessController::GetWriteAccess(engine->dataAccess.AsSelf());
+    vox::AccessController::GetWriteAccess(engine->pendingDataAccess.AsSelf());
+    if (static_cast<int32_t>(engine->pendingDataObjects.nodeCount) > 0)
     {
-      vox::HandlableContainer::Merge((vox::HandlableContainer::Self *)self, (vox::HandlableContainer::Self *)(self + 8));
-      g4_std::Rb_tree_long_long_pair_long_long_00a3e4::M_erase(
-        (int)(uintptr_t)(self + 8),
-        *(self + 10));
-      *(self + 10) = nullptr;
-      *(self + 11) = self + 9;
-      *(self + 12) = self + 9;
-      *(self + 13) = nullptr;
+      vox::HandlableContainer::Merge(
+          engine->dataObjects.AsSelf(), engine->pendingDataObjects.AsSelf());
+      engine->pendingDataObjects.ClearTree();
     }
-    vox::AccessController::ReleaseWriteAccess((vox::AccessController::Self *)(self + 22));
-    vox::AccessController::ReleaseWriteAccess((vox::AccessController::Self *)(self + 19));
-    sub_BA06B0();
-    DataSourcesToUpdateSize = vox::VoxEngineInternal::GetDataSourcesToUpdateSize((pthread_mutex_t **)self);
-    if ( DataSourcesToUpdateSize > 0 )
+    vox::AccessController::ReleaseWriteAccess(engine->pendingDataAccess.AsSelf());
+    vox::AccessController::ReleaseWriteAccess(engine->dataAccess.AsSelf());
+    TraceScopeExit();
+
+    const int queuedCount = vox::VoxEngineInternal::GetDataSourcesToUpdateSize(
+        reinterpret_cast<pthread_mutex_t **>(self));
+    for (int i = 0; i < queuedCount; ++i)
     {
-      for ( i = nullptr; i != (vox::AccessController::Self *)DataSourcesToUpdateSize; i = (vox::AccessController::Self *)((char *)i + 1) )
+      vox::AccessController::GetWriteAccess(engine->dataAccess.AsSelf());
+      DataObjLayout *dataObj = AsDataObj(reinterpret_cast<void *>(static_cast<uintptr_t>(
+          vox::VoxEngineInternal::GetCurrentDataSourceToUpdate(
+              reinterpret_cast<pthread_mutex_t **>(self)))));
+      if (static_cast<uint8_t>(vox::DataObj::ShouldDie(
+              reinterpret_cast<pthread_mutex_t **>(dataObj))) != 0)
       {
-        vox::AccessController::GetWriteAccess((vox::AccessController::Self *)(self + 19));
-        CurrentDataSourceToUpdate = vox::VoxEngineInternal::GetCurrentDataSourceToUpdate((pthread_mutex_t **)self);
-        if ( (uint8_t)vox::DataObj::ShouldDie((pthread_mutex_t **)CurrentDataSourceToUpdate) != 0 )
+        vox::VoxEngineInternal::DetachDataObject(
+            AsEngineSelf(engine), ReadSplitInt64(dataObj->idLo, dataObj->idHi));
+        vox::AccessController::ReleaseWriteAccess(engine->dataAccess.AsSelf());
+        vox::VoxEngineInternal::ReleaseDatasource(
+            AsEngineSelf(engine), reinterpret_cast<vox::DataObj::Self *>(dataObj));
+      }
+      else
+      {
+        dataObj->isQueuedForUpdate = 0;
+        vox::AccessController::ReleaseWriteAccess(engine->dataAccess.AsSelf());
+
+        vox::AccessController::GetReadAccess(engine->dataAccess.AsSelf());
+        if (vox::DataObj::Update(reinterpret_cast<vox::DataObj::Self *>(dataObj)) == -1)
         {
-          vox::VoxEngineInternal::DetachDataObject(
-            (vox::VoxEngineInternal::Self *)self,
-            *(uint64_t *)(CurrentDataSourceToUpdate + 4));
-          vox::AccessController::ReleaseWriteAccess((vox::AccessController::Self *)(self + 19));
-          vox::VoxEngineInternal::ReleaseDatasource(
-            (vox::VoxEngineInternal::Self *)self,
-            (vox::DataObj::Self *)CurrentDataSourceToUpdate);
+          vox::VoxEngineInternal::SetDataSourceToUpdate(
+              reinterpret_cast<pthread_mutex_t **>(self),
+              reinterpret_cast<vox::DataObj::Self *>(dataObj));
         }
-        else
-        {
-          *(uint8_t *)(CurrentDataSourceToUpdate + 76) = 0;
-          vox::AccessController::ReleaseWriteAccess((vox::AccessController::Self *)(self + 19));
-          vox::AccessController::GetReadAccess((vox::AccessController::Self *)(self + 19));
-          if ( vox::DataObj::Update((vox::DataObj::Self *)CurrentDataSourceToUpdate) == -1 )
-            vox::VoxEngineInternal::SetDataSourceToUpdate(
-              (pthread_mutex_t **)self,
-              (vox::DataObj::Self *)CurrentDataSourceToUpdate);
-          vox::AccessController::ReleaseReadAccess((vox::AccessController::Self *)(self + 19));
-        }
+        vox::AccessController::ReleaseReadAccess(engine->dataAccess.AsSelf());
       }
     }
   }
-  sub_BA06B0();
+
+  TraceScopeExit();
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxEngineInternal::UpdateEmitters  (binary VA: 0x1036fb0)
 // Original: vox::VoxEngineInternal::UpdateEmitters
 // ----------------------------------------------------------------------------
-void vox::VoxEngineInternal::UpdateEmitters(vox::VoxEngineInternal::Self *self, float a3)
+void vox::VoxEngineInternal::UpdateEmitters(vox::VoxEngineInternal::Self *self, float deltaSec)
 {
-  int v3;
-  int v4;
-  unsigned int Group;
-  unsigned int v6;
-  uint32_t *v7;
-  int v8;
-  int v9;
-  char *v10;
-  unsigned int v11;
-  vox::EmitterHandle::Self **v12;
-  char *v13;
-  uint32_t *v14;
-  char *v15;
-  char *v16;
-  uint32_t *v17;
-  int v18;
-  vox::EmitterObj::Self *v19;
-  unsigned int v20;
-  float v21;
-  float v22;
-  vox::EmitterHandle::Self *v23;
-  vox::VoxCallback::Self *v24;
-  int v25;
-  float v26;
-  int j;
-  size_t i;
-  int v29;
-  int v30;
-  char *v31;
-  int v32;
-  unsigned int v33;
-  int v34;
-  int v35;
-  vox::HandlableContainer::Self *v36;
-  vox::AccessController::Self *v37;
-  vox::VoxCallbackManager::Self *v38;
-  uint32_t v39[1];
-  int v40;
-  int v41;
-  int v42;
-  alignas(4) uint8_t v43[32];
-  alignas(4) uint8_t v44[32];
+  VoxEngineInternalLayout *engine = AsEngine(self);
+  TraceScopeEnter();
 
-  vox::VoxThread::GetCurThreadId();
-  sub_BA06A0();
-  vox::Mutex::Lock((pthread_mutex_t **)self + 55);
-  if ( *((int *)self + 190) > 0 )
+  vox::Mutex::Lock(&engine->engineMutex);
+  if (engine->suspendCount > 0)
   {
-    vox::Mutex::Unlock((pthread_mutex_t **)self + 55);
+    vox::Mutex::Unlock(&engine->engineMutex);
+    TraceScopeExit();
+    return;
   }
-  else
+
+  const float clampedDeltaSec = fmaxf(fminf(deltaSec, kMaxUpdateDeltaSec), 0.0f);
+  vox::VoxEngineInternal::Update3D(self);
+  vox::VoxEngineInternal::UpdateDSP(self);
+  if (engine->driver != nullptr)
+    G4_VCALL<void>(engine->driver, 36, clampedDeltaSec);
+  if (engine->groupManager != nullptr)
+    vox::GroupManager::Update(engine->groupManager, clampedDeltaSec);
+  vox::Mutex::Unlock(&engine->engineMutex);
+
+  // Merge newly created emitters from the pending container.
+  vox::AccessController::GetWriteAccess(engine->emitterAccess.AsSelf());
+  vox::AccessController::GetWriteAccess(engine->pendingEmitterAccess.AsSelf());
+  if (static_cast<int32_t>(engine->pendingEmitters.nodeCount) > 0)
   {
-    v26 = fmaxf(fminf(a3, 0.1f), 0.0);
-    vox::VoxEngineInternal::Update3D(self);
-    vox::VoxEngineInternal::UpdateDSP(self);
-    v3 = *((uint32_t *)self + 170);
-    if ( v3 != 0 )
-      (*(void (**)(uint32_t, float))(*(uint32_t *)v3 + 36))(*((uint32_t *)self + 170), COERCE_FLOAT(LODWORD(v26)));
-    if ( *((uint32_t *)self + 54) != 0 )
-      vox::GroupManager::Update(*((vox::GroupManager::Self **)self + 54), v26);
-    vox::Mutex::Unlock((pthread_mutex_t **)self + 55);
-    v37 = (vox::AccessController::Self *)((vox::VoxEngineInternal::Self *)((char *)self + 188));
-    vox::AccessController::GetWriteAccess((vox::VoxEngineInternal::Self *)((char *)self + 188));
-    vox::AccessController::GetWriteAccess((vox::VoxEngineInternal::Self *)((char *)self + 200));
-    v36 = (vox::HandlableContainer::Self *)((vox::VoxEngineInternal::Self *)((char *)self + 112));
-    if ( *((int *)self + 41) > 0 )
+    vox::HandlableContainer::Merge(
+        engine->emitters.AsSelf(), engine->pendingEmitters.AsSelf());
+    engine->pendingEmitters.ClearTree();
+  }
+  vox::AccessController::ReleaseWriteAccess(engine->pendingEmitterAccess.AsSelf());
+  vox::AccessController::ReleaseWriteAccess(engine->emitterAccess.AsSelf());
+
+  // Update all active emitters and queue state-change notifications.
+  vox::AccessController::GetReadAccess(engine->emitterAccess.AsSelf());
+  auto *callbackMgr = reinterpret_cast<vox::VoxCallbackManager::Self *>(&engine->callbackManager);
+
+  VoxRbTreeNode *endNode = ContainerEnd(&engine->emitters);
+  for (VoxRbTreeNode *node = ContainerBegin(&engine->emitters);
+       node != endNode;
+       node = RbTreeNext(node))
+  {
+    EmitterObjLayout *emitter = AsEmitterObj(node->value);
+    auto *emitterMutexPtr = reinterpret_cast<pthread_mutex_t **>(emitter);
+    auto *emitterSelf = reinterpret_cast<vox::EmitterObj::Self *>(emitter);
+
+    if (engine->groupManager != nullptr)
     {
-      vox::HandlableContainer::Merge(
-        (vox::VoxEngineInternal::Self *)((char *)self + 112),
-        (vox::VoxEngineInternal::Self *)((char *)self + 144));
-      g4_std::Rb_tree_long_long_pair_long_long_00a3e4::M_erase(
-        (int)(uintptr_t)(self) + 144,
-        *((void **)self + 38));
-      *((uint32_t *)self + 38) = 0;
-      *((uint32_t *)self + 39) = (uint32_t)(uintptr_t)((char *)self + 148);
-      *((uint32_t *)self + 40) = (uint32_t)(uintptr_t)((char *)self + 148);
-      *((uint32_t *)self + 41) = 0;
+      const unsigned int groupId = static_cast<unsigned int>(vox::EmitterObj::GetGroup(emitterMutexPtr));
+      const float effectiveVol =
+          static_cast<float>(vox::GroupManager::GetEffectiveVolume(engine->groupManager, groupId));
+      vox::EmitterObj::SetGainModifier(emitterSelf, effectiveVol);
+
+      const unsigned int pitchGroupId =
+          static_cast<unsigned int>(vox::EmitterObj::GetGroup(emitterMutexPtr));
+      const float effectivePitch =
+          static_cast<float>(vox::GroupManager::GetEffectivePitch(engine->groupManager, pitchGroupId));
+      vox::EmitterObj::SetPitchModifier(emitterSelf, effectivePitch);
     }
-    vox::AccessController::ReleaseWriteAccess((vox::VoxEngineInternal::Self *)((char *)self + 200));
-    vox::AccessController::ReleaseWriteAccess(v37);
-    vox::AccessController::GetReadAccess(v37);
-    vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v39, (int)(uintptr_t)(v36));
-    v4 = v39[0];
-    vox::HandlableContainer::end((vox::HandlableContainer::Self *)v39, (int)(uintptr_t)(v36));
-    v38 = (vox::VoxCallbackManager::Self *)((vox::VoxEngineInternal::Self *)((char *)self + 752));
-    for ( i = v39[0]; i != v4; v4 = sub_1904890(v4) )
+
+    vox::EmitterObj::Update(emitterMutexPtr, clampedDeltaSec);
+
+    uint32_t callbackFn = 0;
+    uint32_t callbackUserData = 0;
+    uint32_t externState = 0;
+    if (static_cast<uint8_t>(vox::EmitterObj::NeedToSendStateChangedCallback(
+            static_cast<int>(reinterpret_cast<uintptr_t>(emitter)),
+            &callbackFn,
+            &callbackUserData,
+            &externState)) != 0)
     {
-      while ( 1 )
-      {
-        if ( *((uint32_t *)self + 54) != 0 )
-        {
-          Group = vox::EmitterObj::GetGroup(*(pthread_mutex_t ***)(v4 + 24));
-          v21 = (float)vox::GroupManager::GetEffectiveVolume(*((vox::GroupManager::Self **)self + 54), Group);
-          vox::EmitterObj::SetGainModifier(*(vox::EmitterObj::Self **)(v4 + 24), v21);
-          v6 = vox::EmitterObj::GetGroup(*(pthread_mutex_t ***)(v4 + 24));
-          v22 = (float)vox::GroupManager::GetEffectivePitch(*((vox::GroupManager::Self **)self + 54), v6);
-          vox::EmitterObj::SetPitchModifier(*(vox::EmitterObj::Self **)(v4 + 24), v22);
-        }
-        vox::EmitterObj::Update(*(pthread_mutex_t ***)(v4 + 24), v26);
-        if ( (uint8_t)vox::EmitterObj::NeedToSendStateChangedCallback(*(uint32_t *)(v4 + 24), &v40, &v41, &v42) != 0 )
-          break;
-        v4 = sub_1904890(v4);
-        if ( i == v4 )
-          goto LABEL_15;
-      }
+      RawHandleStorage handleTmp;
+      RawHandleStorage handleCopy;
+      ConstructEmitterHandleForObj(handleTmp.AsEmitterHandle(), engine, emitter);
+      vox::EmitterHandle::Construct(handleCopy.AsEmitterHandle(), handleTmp.AsEmitterHandle());
+
+      auto *cb = static_cast<VoxEmitterStateChangedCallbackLayout *>(
+          VoxAlloc(sizeof(VoxEmitterStateChangedCallbackLayout),
+                   kVoxInternalFile, "UpdateEmitters", 438));
+      cb->vptr = &off_208D918;
       vox::EmitterHandle::Construct(
-        (vox::EmitterHandle::Self *)v43,
-        *(uint64_t *)(*(uint32_t *)(v4 + 24) + 4),
-        (vox::VoxEngineInternal::Self **)&vox::VoxEngineInternal::s_voxEngineInternal,
-        *(vox::Handlable::Self **)(v4 + 24),
-        *((uint32_t *)self + *(uint32_t *)(*(uint32_t *)(v4 + 24) + 16) + 171),
-        *(uint32_t *)(*(uint32_t *)(v4 + 24) + 16));
-      vox::EmitterHandle::Construct((vox::EmitterHandle::Self *)v44, (const vox::EmitterHandle::Self *)v43);
-      v7 = (uint32_t *)VoxAllocInternal(
-                       0x30u,
-                       0,
-                       (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_internal.cpp"),
-                       (int)(uintptr_t)("UpdateEmitters"),
-                       438);
-      v32 = v42;
-      v34 = v41;
-      v30 = v40;
-      *v7 = ((uint32_t)(uintptr_t)&off_208D918);
-      v24 = (vox::VoxCallback::Self *)v7;
-      vox::EmitterHandle::Construct((vox::EmitterHandle::Self *)(v7 + 1), (const vox::EmitterHandle::Self *)v44);
-      *((uint32_t *)v24 + 9) = v30;
-      *((uint32_t *)v24 + 10) = v34;
-      *((uint32_t *)v24 + 11) = v32;
-      vox::VoxCallbackManager::Add(v38, v24);
-      vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v44);
-      vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v43);
+          reinterpret_cast<vox::EmitterHandle::Self *>(cb->emitterHandle),
+          handleCopy.AsEmitterHandle());
+      cb->callbackFn = callbackFn;
+      cb->userData = callbackUserData;
+      cb->externState = externState;
+
+      vox::VoxCallbackManager::Add(callbackMgr, reinterpret_cast<vox::VoxCallback::Self *>(cb));
+      vox::EmitterHandle::Destroy(handleCopy.AsEmitterHandle());
+      vox::EmitterHandle::Destroy(handleTmp.AsEmitterHandle());
     }
-LABEL_15:
-    vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v39, (int)(uintptr_t)(v36));
-    v8 = v39[0];
-    vox::HandlableContainer::end((vox::HandlableContainer::Self *)v39, (int)(uintptr_t)(v36));
-    for ( j = v39[0]; j != v8; v8 = sub_1904890(v8) )
-    {
-      while ( (uint8_t)vox::EmitterObj::ShouldDie(*(pthread_mutex_t ***)(v8 + 24)) == 0 )
-      {
-LABEL_20:
-        v8 = sub_1904890(v8);
-        if ( j == v8 )
-          goto LABEL_41;
-      }
-      v10 = *((char **)self + 45);
-      if ( v10 != *((char **)self + 46) )
-      {
-        v9 = 0;
-        if ( v10 != nullptr )
-        {
-          *(uint32_t *)v10 = *(uint32_t *)(v8 + 24);
-          v9 = *((uint32_t *)self + 45);
-        }
-        *((uint32_t *)self + 45) = v9 + 4;
-        goto LABEL_20;
-      }
-      v11 = (int)(uintptr_t)(&v10[-*((uint32_t *)self + 44)]) >> 2;
-      v29 = 4;
-      if ( v11 != 0 )
-      {
-        if ( v11 > 2 * v11 || 2 * v11 > 0x3FFFFFFF )
-          v29 = -4;
-        else
-          v29 = 8 * v11;
-      }
-      v23 = *(vox::EmitterHandle::Self **)(v8 + 24);
-      v25 = (int)(uintptr_t)(&v10[-*((uint32_t *)self + 44)]) >> 2;
-      v35 = VoxAllocInternal(v29, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-      v33 = v35 + 4;
-      v12 = (vox::EmitterHandle::Self **)(v35 + 4 * v25);
-      if ( v12 != nullptr )
-        *v12 = v23;
-      v13 = *((char **)self + 44);
-      v31 = v13;
-      if ( v10 != v13 )
-      {
-        v14 = (uint32_t *)v35;
-        do
-        {
-          if ( v14 != nullptr )
-            *v14 = *(uint32_t *)v13;
-          v13 += 4;
-          ++v14;
-        }
-        while ( v10 != v13 );
-        v33 = v35 + 4 * ((unsigned int)(v10 - (v31 + 4)) >> 2) + 8;
-      }
-      v15 = *((char **)self + 45);
-      if ( v10 != v15 )
-      {
-        v16 = v10;
-        v17 = (uint32_t *)v33;
-        do
-        {
-          if ( v17 != nullptr )
-            *v17 = *(uint32_t *)v16;
-          v16 += 4;
-          ++v17;
-        }
-        while ( v15 != v16 );
-        v33 += 4 * ((unsigned int)(v15 - (v10 + 4)) >> 2) + 4;
-      }
-      if ( *((uint32_t *)self + 44) != 0 )
-        VoxFreeInternal(*((void **)self + 44));
-      *((uint32_t *)self + 44) = v35;
-      *((uint32_t *)self + 45) = v33;
-      *((uint32_t *)self + 46) = v29 + v35;
-    }
-LABEL_41:
-    if ( *((uint32_t *)self + 53) != 0 )
-      vox::PriorityBankManager::Update(*((vox::PriorityBankManager::Self **)self + 53));
-    vox::AccessController::ReleaseReadAccess(v37);
-    if ( (unsigned int)(*((uint32_t *)self + 45) - *((uint32_t *)self + 44)) >> 2 != 0 )
-    {
-      vox::AccessController::GetWriteAccess(v37);
-      v18 = *((uint32_t *)self + 45);
-      if ( (unsigned int)(v18 - *((uint32_t *)self + 44)) >> 2 != 0 )
-      {
-        do
-        {
-          v19 = (vox::EmitterObj::Self *)vox::HandlableContainer::Detach(v36, *(uint64_t *)(*(uint32_t *)(v18 - 4) + 4));
-          vox::VoxEngineInternal::KillEmitter(self, v19);
-          v18 = *((uint32_t *)self + 45) - 4;
-          v20 = (unsigned int)(v18 - *((uint32_t *)self + 44)) >> 2;
-          *((uint32_t *)self + 45) = v18;
-        }
-        while ( v20 != 0 );
-      }
-      vox::AccessController::ReleaseWriteAccess(v37);
-    }
-    vox::VoxCallbackManager::SendAll(v38);
   }
-  sub_BA06B0();
+
+  // Collect emitters marked for destruction.
+  VoxRbTreeNode *killEnd = ContainerEnd(&engine->emitters);
+  for (VoxRbTreeNode *node = ContainerBegin(&engine->emitters);
+       node != killEnd;
+       node = RbTreeNext(node))
+  {
+    if (static_cast<uint8_t>(vox::EmitterObj::ShouldDie(
+            static_cast<pthread_mutex_t **>(node->value))) != 0)
+    {
+      engine->deadEmitters.PushBack(node->value);
+    }
+  }
+
+  if (engine->priorityBankManager != nullptr)
+    vox::PriorityBankManager::Update(engine->priorityBankManager);
+
+  vox::AccessController::ReleaseReadAccess(engine->emitterAccess.AsSelf());
+
+  // Detach and destroy dead emitters under write lock.
+  if (engine->deadEmitters.Size() != 0)
+  {
+    vox::AccessController::GetWriteAccess(engine->emitterAccess.AsSelf());
+    while (engine->deadEmitters.Size() != 0)
+    {
+      EmitterObjLayout *deadEmitter = AsEmitterObj(*(engine->deadEmitters.end - 1));
+      auto *detached = reinterpret_cast<vox::EmitterObj::Self *>(static_cast<uintptr_t>(
+          vox::HandlableContainer::Detach(
+              engine->emitters.AsSelf(),
+              ReadSplitInt64(deadEmitter->idLo, deadEmitter->idHi))));
+      vox::VoxEngineInternal::KillEmitter(self, detached);
+      --engine->deadEmitters.end;
+    }
+    vox::AccessController::ReleaseWriteAccess(engine->emitterAccess.AsSelf());
+  }
+
+  vox::VoxCallbackManager::SendAll(callbackMgr);
+  TraceScopeExit();
 }
 
 // ----------------------------------------------------------------------------
@@ -6301,197 +6420,29 @@ LABEL_41:
 // ----------------------------------------------------------------------------
 void ** vox::VoxEngineInternal::ReleaseAllDatasource(void **self)
 {
-  void **v1;
-  int v2;
-  int i;
-  int v4;
-  int j;
-  uint32_t *k;
-  uint32_t *v7;
-  uint32_t *v8;
-  uint32_t *v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  int v14;
-  int v15;
-  uint32_t *v16;
-  uint32_t *v17;
-  uint32_t *v18;
-  uint32_t *v19;
-  uint32_t *v20;
-  uint32_t *v21;
-  uint32_t *v22;
-  uint32_t *v23;
-  union { int v25; int v26; int v27; int v28; };
-  uint32_t *v29;
-  uint32_t *v30;
-  uint32_t *v31;
-  uint32_t *v32;
-  uint32_t *v33;
-  uint32_t *v34;
-  uint32_t *v35;
-  uint32_t *v36;
-  uint32_t v37[8];
+  VoxEngineInternalLayout *engine = AsEngine(self);
 
-  v1 = self;
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v37, (int)(uintptr_t)(self));
-  v25 = v37[0];
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)v37, (int)(uintptr_t)(self));
-  v2 = v37[0];
-  for ( i = v25; i != v2; i = sub_1904890(v26) )
+  VoxRbTreeNode *activeEnd = ContainerEnd(&engine->dataObjects);
+  for (VoxRbTreeNode *node = ContainerBegin(&engine->dataObjects);
+       node != activeEnd;
+       node = RbTreeNext(node))
   {
-    v26 = i;
-    vox::VoxEngineInternal::ReleaseDatasource((vox::VoxEngineInternal::Self *)self, *(vox::DataObj::Self **)(i + 24));
+    vox::VoxEngineInternal::ReleaseDatasource(
+        AsEngineSelf(engine), static_cast<vox::DataObj::Self *>(node->value));
   }
-  g4_std::Rb_tree_long_long_pair_long_long_00a3e4::M_erase(
-    (int)(uintptr_t)(self),
-    *(self + 2));
-  *(self + 2) = nullptr;
-  *(self + 3) = self + 1;
-  *(self + 4) = self + 1;
-  *(self + 5) = nullptr;
-  vox::HandlableContainer::begin((vox::HandlableContainer::Self *)v37, (int)(uintptr_t)(self + 8));
-  v27 = v37[0];
-  vox::HandlableContainer::end((vox::HandlableContainer::Self *)v37, (int)(uintptr_t)(self + 8));
-  v4 = v37[0];
-  for ( j = v27; j != v4; j = sub_1904890(v28) )
+  engine->dataObjects.ClearTree();
+
+  VoxRbTreeNode *pendingEnd = ContainerEnd(&engine->pendingDataObjects);
+  for (VoxRbTreeNode *node = ContainerBegin(&engine->pendingDataObjects);
+       node != pendingEnd;
+       node = RbTreeNext(node))
   {
-    v28 = j;
-    vox::VoxEngineInternal::ReleaseDatasource((vox::VoxEngineInternal::Self *)self, *(vox::DataObj::Self **)(j + 24));
+    vox::VoxEngineInternal::ReleaseDatasource(
+        AsEngineSelf(engine), static_cast<vox::DataObj::Self *>(node->value));
   }
-  v31 = (uint32_t *)(*(self + 10));
-  if ( v31 != nullptr )
-  {
-    for ( k = (uint32_t *)(*(self + 10)); ; k = v23 )
-    {
-      v7 = (uint32_t *)k[3];
-      v32 = v7;
-      if ( v7 != nullptr )
-      {
-        while ( 1 )
-        {
-          v8 = (uint32_t *)v7[3];
-          v33 = v8;
-          if ( v8 != nullptr )
-          {
-            while ( 1 )
-            {
-              v9 = (uint32_t *)v8[3];
-              v34 = v9;
-              if ( v9 != nullptr )
-              {
-                while ( 1 )
-                {
-                  v10 = (uint32_t *)v9[3];
-                  v35 = v10;
-                  if ( v10 != nullptr )
-                  {
-                    while ( 1 )
-                    {
-                      v11 = (uint32_t *)v10[3];
-                      v36 = v11;
-                      if ( v11 != nullptr )
-                      {
-                        while ( 1 )
-                        {
-                          v12 = (uint32_t *)v11[3];
-                          v30 = v12;
-                          if ( v12 != nullptr )
-                          {
-                            while ( 1 )
-                            {
-                              v13 = (uint32_t *)v12[3];
-                              v29 = v13;
-                              if ( v13 != nullptr )
-                              {
-                                while ( 1 )
-                                {
-                                  v14 = v13[3];
-                                  if ( v14 != 0 )
-                                  {
-                                    while ( 1 )
-                                    {
-                                      g4_std::Rb_tree_long_long_pair_long_long_00a3e4::M_erase(
-                                        (int)(uintptr_t)(self + 8),
-                                        *(void **)(v14 + 12));
-                                      v15 = *(uint32_t *)(v14 + 8);
-                                      VoxFreeInternal((void *)v14);
-                                      if ( v15 == 0 )
-                                        break;
-                                      v14 = v15;
-                                    }
-                                  }
-                                  v16 = (uint32_t *)v29[2];
-                                  VoxFreeInternal(v29);
-                                  if ( v16 == nullptr )
-                                    break;
-                                  v29 = v16;
-                                  v13 = v16;
-                                }
-                              }
-                              v17 = (uint32_t *)v30[2];
-                              VoxFreeInternal(v30);
-                              if ( v17 == nullptr )
-                                break;
-                              v30 = v17;
-                              v12 = v17;
-                            }
-                          }
-                          v18 = (uint32_t *)v36[2];
-                          VoxFreeInternal(v36);
-                          if ( v18 == nullptr )
-                            break;
-                          v36 = v18;
-                          v11 = v18;
-                        }
-                      }
-                      v19 = (uint32_t *)v35[2];
-                      VoxFreeInternal(v35);
-                      if ( v19 == nullptr )
-                        break;
-                      v35 = v19;
-                      v10 = v19;
-                    }
-                  }
-                  v20 = (uint32_t *)v34[2];
-                  VoxFreeInternal(v34);
-                  if ( v20 == nullptr )
-                    break;
-                  v34 = v20;
-                  v9 = v20;
-                }
-              }
-              v21 = (uint32_t *)v33[2];
-              VoxFreeInternal(v33);
-              if ( v21 == nullptr )
-                break;
-              v33 = v21;
-              v8 = v21;
-            }
-          }
-          v22 = (uint32_t *)v32[2];
-          VoxFreeInternal(v32);
-          if ( v22 == nullptr )
-            break;
-          v32 = v22;
-          v7 = v22;
-        }
-      }
-      v23 = (uint32_t *)v31[2];
-      VoxFreeInternal(v31);
-      if ( v23 == nullptr )
-        break;
-      v31 = v23;
-    }
-    v1 = self;
-  }
-  v1[10] = nullptr;
-  v1[13] = nullptr;
-  v1[11] = v1 + 9;
-  v1[12] = v1 + 9;
-  return v1 + 9;
+  engine->pendingDataObjects.ClearTree();
+
+  return reinterpret_cast<void **>(&engine->pendingDataObjects.headerColor);
 }
 
 // ----------------------------------------------------------------------------
@@ -6500,125 +6451,82 @@ void ** vox::VoxEngineInternal::ReleaseAllDatasource(void **self)
 // ----------------------------------------------------------------------------
 void vox::VoxEngineInternal::Destroy(vox::VoxEngineInternal::Self *self)
 {
-  void (***v1)(uint32_t);
-  char *v2;
-  char *v3;
-  uint32_t *v4;
-  void **v5;
-  void *v6;
-  char *v7;
-  char *v8;
-  vox::VoxEngineInternal::Self **v9;
-  vox::VoxEngineInternal::Self *v10;
-  void **v11;
-  void **v12;
+  VoxEngineInternalLayout *engine = AsEngine(self);
 
-  vox::VoxEngineInternal::ReleaseAllDatasource((void **)self);
+  vox::VoxEngineInternal::ReleaseAllDatasource(reinterpret_cast<void **>(self));
   vox::VoxNativeSubDecoder::Clean();
-  if ( *((uint32_t *)self + 53) != 0 )
+
+  if (engine->priorityBankManager != nullptr)
   {
-    vox::PriorityBankManager::Destroy(*((vox::PriorityBankManager::Self **)self + 53));
-    VoxFreeInternal(*((void **)self + 53));
+    vox::PriorityBankManager::Destroy(engine->priorityBankManager);
+    VoxFree(engine->priorityBankManager);
   }
-  if ( *((uint32_t *)self + 54) != 0 )
+  if (engine->groupManager != nullptr)
   {
-    vox::GroupManager::Destroy(*((vox::GroupManager::Self **)self + 54));
-    VoxFreeInternal(*((void **)self + 54));
+    vox::GroupManager::Destroy(engine->groupManager);
+    VoxFree(engine->groupManager);
   }
-  v1 = *((void (****)(uint32_t))self + 170);
-  if ( v1 != nullptr )
-  {
-    (**v1)(*((uint32_t *)self + 170));
-    VoxFreeInternal(*((void **)self + 170));
-  }
+  if (engine->driver != nullptr)
+    DestroyAndFreePolymorphic(engine->driver);
+
   vox::FileSystemInterface::DestroyInstance();
-  v2 = (char *)self + 408;
-  while ( 1 )
+
+  // Drain and free any pending bus routing changes.
+  while (!engine->busRoutingChanges.IsEmpty())
   {
-    v3 = *((char **)self + 102);
-    if ( v2 == v3 )
-      break;
-    while ( 1 )
+    auto *node = reinterpret_cast<VoxListNodePtr *>(engine->busRoutingChanges.prev);
+    auto *change = static_cast<BusRoutingChange *>(node->value);
+    ListUnhook(node);
+    VoxFree(node);
+    if (change != nullptr)
     {
-      do
-        v3 = *(char **)v3;
-      while ( v2 != v3 );
-      v4 = *((uint32_t **)self + 103);
-      v11 = (void **)v4[2];
-      sub_1901940(v4);
-      VoxFreeInternal(v4);
-      v5 = v11;
-      if ( v11 == nullptr )
-        break;
-      if ( *v11 != nullptr )
-      {
-        VoxFreeInternal(*v11);
-        v5 = v11;
-      }
-      v6 = v5[1];
-      if ( v6 != nullptr )
-      {
-        v12 = v5;
-        VoxFreeInternal(v6);
-        v5 = v12;
-      }
-      VoxFreeInternal(v5);
-      v3 = *((char **)self + 102);
-      if ( v2 == v3 )
-        goto LABEL_16;
+      if (change->sourceBusName != nullptr)
+        VoxFree(change->sourceBusName);
+      if (change->destBusName != nullptr)
+        VoxFree(change->destBusName);
+      VoxFree(change);
     }
   }
-LABEL_16:
-  if ( *((uint32_t *)self + 191) != 0 )
+
+  if (engine->debugStreamManager != nullptr)
   {
-    vox::VoxDebugStreamManager::Destroy(*((vox::VoxDebugStreamManager::Self **)self + 191));
-    VoxFreeInternal(*((void **)self + 191));
+    vox::VoxDebugStreamManager::Destroy(engine->debugStreamManager);
+    VoxFree(engine->debugStreamManager);
   }
+
   vox::MiniBusManager::ReleaseInstance();
   vox::VoxEngineInternal::s_voxEngineInternal = 0;
-  vox::VoxCallbackManager::Destroy((vox::VoxEngineInternal::Self *)((char *)self + 752));
-  v7 = *((char **)self + 102);
-  if ( v7 != v2 )
+
+  vox::VoxCallbackManager::Destroy(
+      reinterpret_cast<vox::VoxCallbackManager::Self *>(&engine->callbackManager));
+
+  for (VoxListHead *node = engine->busRoutingChanges.next; node != &engine->busRoutingChanges; )
   {
-    while ( 1 )
-    {
-      v8 = *(char **)v7;
-      VoxFreeInternal(v7);
-      if ( v8 == v2 )
-        break;
-      v7 = v8;
-    }
+    VoxListHead *next = node->next;
+    VoxFree(node);
+    node = next;
   }
-  vox::Mutex::Destroy((pthread_mutex_t **)self + 55);
-  vox::Mutex::Unlock((pthread_mutex_t **)self + 52);
-  vox::Mutex::Destroy((pthread_mutex_t **)self + 52);
-  vox::Mutex::Unlock((pthread_mutex_t **)self + 49);
-  vox::Mutex::Destroy((pthread_mutex_t **)self + 49);
-  if ( *((uint32_t *)self + 44) != 0 )
-    VoxFreeInternal(*((void **)self + 44));
-  vox::HandlableContainer::Destroy((vox::VoxEngineInternal::Self *)((char *)self + 144));
-  vox::HandlableContainer::Destroy((vox::VoxEngineInternal::Self *)((char *)self + 112));
-  vox::Mutex::Destroy((pthread_mutex_t **)self + 27);
-  v9 = *((vox::VoxEngineInternal::Self ***)self + 25);
-  if ( v9 != (vox::VoxEngineInternal::Self **)((char *)self + 100) )
+
+  vox::Mutex::Destroy(&engine->engineMutex);
+  engine->pendingEmitterAccess.Destroy();
+  engine->emitterAccess.Destroy();
+  if (engine->deadEmitters.begin != nullptr)
+    VoxFree(engine->deadEmitters.begin);
+  vox::HandlableContainer::Destroy(engine->pendingEmitters.AsSelf());
+  vox::HandlableContainer::Destroy(engine->emitters.AsSelf());
+
+  vox::Mutex::Destroy(&engine->dataUpdateQueueMutex);
+  for (VoxListHead *node = engine->dataSourcesToUpdate.next; node != &engine->dataSourcesToUpdate; )
   {
-    while ( 1 )
-    {
-      v10 = *v9;
-      VoxFreeInternal(v9);
-      if ( v10 == (vox::VoxEngineInternal::Self *)((char *)self + 100) )
-        break;
-      v9 = (vox::VoxEngineInternal::Self **)v10;
-    }
+    VoxListHead *next = node->next;
+    VoxFree(node);
+    node = next;
   }
-  vox::Mutex::Unlock((pthread_mutex_t **)self + 24);
-  vox::Mutex::Destroy((pthread_mutex_t **)self + 24);
-  vox::Mutex::Unlock((pthread_mutex_t **)self + 21);
-  vox::Mutex::Destroy((pthread_mutex_t **)self + 21);
-  if ( *((uint32_t *)self + 16) != 0 )
-    VoxFreeInternal(*((void **)self + 16));
-  vox::HandlableContainer::Destroy((vox::VoxEngineInternal::Self *)((char *)self + 32));
-  vox::HandlableContainer::Destroy(self);
+
+  engine->pendingDataAccess.Destroy();
+  engine->dataAccess.Destroy();
+  if (engine->dataScratchVec.begin != nullptr)
+    VoxFree(engine->dataScratchVec.begin);
+  vox::HandlableContainer::Destroy(engine->pendingDataObjects.AsSelf());
+  vox::HandlableContainer::Destroy(engine->dataObjects.AsSelf());
 }
-
-

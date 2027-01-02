@@ -1,142 +1,71 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_ReverbHQPresetBank.h"
 
-// ============================================================================
-// G4_UP8Shop/lib/vox/decompiled/vox_ReverbHQPresetBank.cpp
-// Library: vox | Module: vox_ReverbHQPresetBank
-// Binary Address Span: 0xfc8b50 .. 0xfc9140 (5 functions)
-// Decompiled via IDA Pro 9.5 MCP (Hex-Rays)
-// ============================================================================
+#include <cstring>
 
-// ============================================================================
-// Address:   0xfc8b50 (size: 20 bytes)
-// Symbol:    _ZN3vox18ReverbHQPresetBankC2Ev
-// Demangled: vox::ReverbHQPresetBank::ReverbHQPresetBank(void)
-// ============================================================================
-// Alternative name is '_ZN3vox18ReverbHQPresetBankC1Ev'
+namespace {
+
+constexpr std::size_t kReverbParamStride = 92;
+constexpr std::size_t kReverbParamCopySize = 89;
+constexpr std::size_t kReverbParamNameOffset = 60;
+
+struct ReverbHQPresetBankState {
+  int32_t presetCount;
+  char *presetsData;
+};
+
+static_assert(offsetof(ReverbHQPresetBankState, presetCount) == 0x00, "presetCount offset mismatch");
+static_assert(offsetof(ReverbHQPresetBankState, presetsData) == 0x04, "presetsData offset mismatch");
+static_assert(sizeof(ReverbHQPresetBankState) == 0x08, "ReverbHQPresetBank size mismatch");
+
+void WriteDefaultPreset(vox::ReverbHQParameters::Self *outParams)
+{
+  alignas(4) char defaultPreset[kReverbParamStride];
+  vox::ReverbHQParameters::ReverbHQParameters(reinterpret_cast<vox::ReverbHQParameters::Self *>(defaultPreset));
+  std::memcpy(outParams, defaultPreset, kReverbParamCopySize);
+  vox::ReverbHQParameters::Destroy();
+}
+
+} // namespace
+
+// ----------------------------------------------------------------------------
+// Function: vox::ReverbHQPresetBank::ReverbHQPresetBank  (binary VA: 0xfc8b50)
+// Original: vox::ReverbHQPresetBank::ReverbHQPresetBank
+// ----------------------------------------------------------------------------
 struct vox::ReverbHQPresetBank::Self *vox::ReverbHQPresetBank::ReverbHQPresetBank(vox::ReverbHQPresetBank::Self *self)
 {
-  *(uint32_t *)self = 0;
-  *((uint32_t *)self + 1) = 0;
+  auto *state = reinterpret_cast<ReverbHQPresetBankState *>(self);
+  state->presetCount = 0;
+  state->presetsData = nullptr;
   return self;
 }
+
 // ----------------------------------------------------------------------------
 // Function: vox::ReverbHQPresetBank::Destroy  (binary VA: 0xfc8b70)
 // Original: vox::ReverbHQPresetBank::~ReverbHQPresetBank
 // ----------------------------------------------------------------------------
 void vox::ReverbHQPresetBank::Destroy(void **self)
 {
-  if ( *(self + 1) != nullptr )
-    VoxFreeInternal(*(self + 1));
+  if (self[1] != nullptr)
+    VoxFreeInternal(self[1]);
 }
 
-// [Deduplicated EA block removed; canonical definition kept in dedicated module]
+// [Deduplicated EA block removed; canonical definition kept in Plugins/DSP/CustomDSP.cpp]
 
 // ----------------------------------------------------------------------------
 // Function: vox::ReverbHQPresetBank::getPreset  (binary VA: 0xfc8f60)
 // Original: vox::ReverbHQPresetBank::getPreset
 // ----------------------------------------------------------------------------
-int vox::ReverbHQPresetBank::getPreset(vox::ReverbHQPresetBank::Self *self, int a2, vox::ReverbHQParameters::Self *a3)
+int vox::ReverbHQPresetBank::getPreset(vox::ReverbHQPresetBank::Self *self, int index, vox::ReverbHQParameters::Self *outParams)
 {
-  int v3;
-  vox::ReverbHQParameters::Self *v4;
-  char *v5;
-  unsigned int v6;
-  int v7;
-  uint16_t *v8;
-  char *v9;
-  char *v11;
-  unsigned int v12;
-  int v13;
-  uint16_t *v14;
-  char *v15;
-  char v16;
-  alignas(4) char defaultPresetA[92];
-  alignas(4) char defaultPresetB[92];
+  auto *state = reinterpret_cast<ReverbHQPresetBankState *>(self);
+  if (state->presetsData != nullptr && index >= 0 && index < state->presetCount)
+  {
+    std::memcpy(outParams, state->presetsData + kReverbParamStride * index, kReverbParamCopySize);
+    return 1;
+  }
 
-  v3 = *((uint32_t *)self + 1);
-  v4 = a3;
-  if ( v3 != 0 )
-  {
-    if ( a2 >= 0 && (int32_t)(*(uint32_t *)self) > a2 )
-    {
-      v5 = (char *)(v3 + 92 * a2);
-      v6 = 89;
-      if ( ((uint8_t)(uintptr_t)a3 & 1) != 0 )
-      {
-        v16 = *v5++;
-        *(uint8_t *)a3 = v16;
-        v4 = (vox::ReverbHQParameters::Self *)((char *)a3 + 1);
-        v6 = 88;
-      }
-      if ( ((uint8_t)(uintptr_t)v4 & 2) != 0 )
-      {
-        v6 -= 2;
-        *(uint16_t *)v4 = *(uint16_t *)v5;
-        v5 += 2;
-        v4 = (vox::ReverbHQParameters::Self *)((char *)v4 + 2);
-      }
-      v7 = 0;
-      std::memcpy(v4, v5, 4 * (v6 >> 2));
-      v9 = &v5[4 * (v6 >> 2)];
-      v8 = (uint16_t *)((char *)v4 + 4 * (v6 >> 2));
-      if ( (v6 & 2) != 0 )
-      {
-        *v8 = *(uint16_t *)v9;
-        v7 = 1;
-        if ( (v6 & 1) == 0 )
-          return 1;
-      }
-      else if ( (v6 & 1) == 0 )
-      {
-        return 1;
-      }
-      LOBYTE(v8[v7]) = v9[v7 * 2];
-      return 1;
-    }
-    vox::ReverbHQParameters::ReverbHQParameters((vox::ReverbHQParameters::Self *)defaultPresetB);
-    v11 = defaultPresetB;
-    v12 = 89;
-    if ( ((uint8_t)(uintptr_t)a3 & 1) != 0 )
-    {
-      v11 = &defaultPresetB[1];
-      *(uint8_t *)a3 = defaultPresetB[0];
-      v4 = (vox::ReverbHQParameters::Self *)((char *)a3 + 1);
-      v12 = 88;
-    }
-  }
-  else
-  {
-    vox::ReverbHQParameters::ReverbHQParameters((vox::ReverbHQParameters::Self *)defaultPresetA);
-    v11 = defaultPresetA;
-    v12 = 89;
-    if ( ((uint8_t)(uintptr_t)a3 & 1) != 0 )
-    {
-      v11 = &defaultPresetA[1];
-      *(uint8_t *)a3 = defaultPresetA[0];
-      v4 = (vox::ReverbHQParameters::Self *)((char *)a3 + 1);
-      v12 = 88;
-    }
-  }
-  if ( ((uint8_t)(uintptr_t)v4 & 2) != 0 )
-  {
-    v12 -= 2;
-    *(uint16_t *)v4 = *(uint16_t *)v11;
-    v11 += 2;
-    v4 = (vox::ReverbHQParameters::Self *)((char *)v4 + 2);
-  }
-  v13 = 0;
-  std::memcpy(v4, v11, 4 * (v12 >> 2));
-  v15 = &v11[4 * (v12 >> 2)];
-  v14 = (uint16_t *)((char *)v4 + 4 * (v12 >> 2));
-  if ( (v12 & 2) != 0 )
-  {
-    *v14 = *(uint16_t *)v15;
-    v13 = 1;
-  }
-  if ( (v12 & 1) != 0 )
-    LOBYTE(v14[v13]) = v15[v13 * 2];
-  vox::ReverbHQParameters::Destroy();
+  WriteDefaultPreset(outParams);
   return 0;
 }
 
@@ -144,115 +73,22 @@ int vox::ReverbHQPresetBank::getPreset(vox::ReverbHQPresetBank::Self *self, int 
 // Function: vox::ReverbHQPresetBank::getPresetByName  (binary VA: 0xfc9140)
 // Original: vox::ReverbHQPresetBank::getPresetByName
 // ----------------------------------------------------------------------------
-int vox::ReverbHQPresetBank::getPresetByName(vox::ReverbHQPresetBank::Self *self, char *s1, vox::ReverbHQParameters::Self *a3)
+int vox::ReverbHQPresetBank::getPresetByName(vox::ReverbHQPresetBank::Self *self, char *presetName, vox::ReverbHQParameters::Self *outParams)
 {
-  char *v3;
-  int v4;
-  int v5;
-  vox::ReverbHQParameters::Self *v6;
-  unsigned int v7;
-  int v8;
-  uint16_t *v9;
-  char *v10;
-  vox::ReverbHQParameters::Self *v12;
-  char *v13;
-  unsigned int v14;
-  int v15;
-  uint16_t *v16;
-  char *v17;
-  char v18;
-  alignas(4) char defaultPresetA[92];
-  alignas(4) char defaultPresetB[92];
+  auto *state = reinterpret_cast<ReverbHQPresetBankState *>(self);
+  if (state->presetsData != nullptr)
+  {
+    for (int i = 0; i < state->presetCount; ++i)
+    {
+      char *entry = state->presetsData + kReverbParamStride * i;
+      if (strcasecmp(presetName, entry + kReverbParamNameOffset) == 0)
+      {
+        std::memcpy(outParams, entry, kReverbParamCopySize);
+        return 1;
+      }
+    }
+  }
 
-  v3 = *((char **)self + 1);
-  if ( v3 == nullptr )
-  {
-    vox::ReverbHQParameters::ReverbHQParameters((vox::ReverbHQParameters::Self *)defaultPresetA);
-    v12 = a3;
-    v13 = defaultPresetA;
-    v14 = 89;
-    if ( ((uint8_t)(uintptr_t)a3 & 1) != 0 )
-    {
-      v13 = &defaultPresetA[1];
-      *(uint8_t *)a3 = defaultPresetA[0];
-      v12 = (vox::ReverbHQParameters::Self *)((char *)a3 + 1);
-      v14 = 88;
-    }
-    goto LABEL_17;
-  }
-  v4 = *(uint32_t *)self;
-  v5 = 0;
-  if ( *(int *)self <= 0 )
-  {
-LABEL_15:
-    vox::ReverbHQParameters::ReverbHQParameters((vox::ReverbHQParameters::Self *)defaultPresetB);
-    v12 = a3;
-    v13 = defaultPresetB;
-    v14 = 89;
-    if ( ((uint8_t)(uintptr_t)a3 & 1) != 0 )
-    {
-      v13 = &defaultPresetB[1];
-      *(uint8_t *)a3 = defaultPresetB[0];
-      v12 = (vox::ReverbHQParameters::Self *)((char *)a3 + 1);
-      v14 = 88;
-    }
-LABEL_17:
-    if ( ((uint8_t)(uintptr_t)v12 & 2) != 0 )
-    {
-      v14 -= 2;
-      *(uint16_t *)v12 = *(uint16_t *)v13;
-      v13 += 2;
-      v12 = (vox::ReverbHQParameters::Self *)((char *)v12 + 2);
-    }
-    v15 = 0;
-    std::memcpy(v12, v13, 4 * (v14 >> 2));
-    v17 = &v13[4 * (v14 >> 2)];
-    v16 = (uint16_t *)((char *)v12 + 4 * (v14 >> 2));
-    if ( (v14 & 2) != 0 )
-    {
-      *v16 = *(uint16_t *)v17;
-      v15 = 1;
-    }
-    if ( (v14 & 1) != 0 )
-      LOBYTE(v16[v15]) = v17[v15 * 2];
-    vox::ReverbHQParameters::Destroy();
-    return 0;
-  }
-  while ( strcasecmp(s1, v3 + 60) != 0 )
-  {
-    ++v5;
-    v3 += 92;
-    if ( v5 == v4 )
-      goto LABEL_15;
-  }
-  v6 = a3;
-  v7 = 89;
-  if ( ((uint8_t)(uintptr_t)a3 & 1) != 0 )
-  {
-    v18 = *v3++;
-    *(uint8_t *)a3 = v18;
-    v6 = (vox::ReverbHQParameters::Self *)((char *)a3 + 1);
-    v7 = 88;
-  }
-  if ( ((uint8_t)(uintptr_t)v6 & 2) != 0 )
-  {
-    v7 -= 2;
-    *(uint16_t *)v6 = *(uint16_t *)v3;
-    v3 += 2;
-    v6 = (vox::ReverbHQParameters::Self *)((char *)v6 + 2);
-  }
-  v8 = 0;
-  std::memcpy(v6, v3, 4 * (v7 >> 2));
-  v10 = &v3[4 * (v7 >> 2)];
-  v9 = (uint16_t *)((char *)v6 + 4 * (v7 >> 2));
-  if ( (v7 & 2) != 0 )
-  {
-    *v9 = *(uint16_t *)v10;
-    v8 = 1;
-  }
-  if ( (v7 & 1) != 0 )
-    LOBYTE(v9[v8]) = v10[v8 * 2];
-  return 1;
+  WriteDefaultPreset(outParams);
+  return 0;
 }
-
-

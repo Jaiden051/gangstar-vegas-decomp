@@ -2,79 +2,92 @@
 #include "VoxLegacyDecls.h"
 #include "vox_StreamNativeSegmentCursor.h"
 
+#include <cstddef>
+#include <cstdint>
+
+namespace {
+
+constexpr int kSeekSet = 0;
+constexpr int kSeekCur = 1;
+constexpr int kSeekEnd = 2;
+
+constexpr int kVtableCursorSeek = 16;
+constexpr int kVtableCursorRead = 28;
+
+struct NativeSegmentDescriptor {
+    void   *sourceCursor;   // +0x00
+    int32_t segmentOffset;  // +0x04
+    int32_t segmentSize;    // +0x08
+};
+
+struct StreamNativeSegmentCursorLayout {
+    uint32_t                    vtable;      // +0x00
+    vox::StreamInterface::Self *stream;      // +0x04
+    NativeSegmentDescriptor    *descriptor;  // +0x08 (points to stream + 8)
+    int32_t                     position;    // +0x0C
+};
+
+static_assert(sizeof(NativeSegmentDescriptor) == 12, "NativeSegmentDescriptor size mismatch");
+static_assert(sizeof(StreamNativeSegmentCursorLayout) == 16, "StreamNativeSegmentCursorLayout size mismatch");
+static_assert(offsetof(StreamNativeSegmentCursorLayout, descriptor) == 0x08, "descriptor offset mismatch");
+static_assert(offsetof(StreamNativeSegmentCursorLayout, position) == 0x0C, "position offset mismatch");
+
+void TraceScopeEnter()
+{
+    vox::VoxThread::GetCurThreadId();
+    sub_BA06A0();
+}
+
+void TraceScopeExit()
+{
+    sub_BA06B0();
+}
+
+} // namespace
+
 // ----------------------------------------------------------------------------
 // Function: vox::StreamNativeSegmentCursor::EndOfStream  (binary VA: 0x103cc60)
 // Original: vox::StreamNativeSegmentCursor::EndOfStream
 // ----------------------------------------------------------------------------
 bool vox::StreamNativeSegmentCursor::EndOfStream(vox::StreamNativeSegmentCursor::Self *self)
 {
-  uint32_t *v1;
-  bool v2;
-  int v3;
-  bool v5;
+    auto *cursor = reinterpret_cast<const StreamNativeSegmentCursorLayout *>(self);
+    TraceScopeEnter();
 
-  vox::VoxThread::GetCurThreadId();
-  sub_BA06A0();
-  v1 = *((uint32_t **)self + 2);
-  v2 = true;
-  if ( *v1 != 0 )
-  {
-    v3 = *((uint32_t *)self + 3);
-    if ( v3 < (int32_t)v1[2] )
-      v2 = v3 == -1;
-  }
-  v5 = v2;
-  sub_BA06B0();
-  return v5;
+    bool atEnd = true;
+    const NativeSegmentDescriptor *desc = cursor->descriptor;
+    if (desc->sourceCursor != nullptr && cursor->position < desc->segmentSize)
+        atEnd = (cursor->position == -1);
+
+    TraceScopeExit();
+    return atEnd;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::StreamNativeSegmentCursor::Read  (binary VA: 0x103ccf0)
 // Original: vox::StreamNativeSegmentCursor::Read
 // ----------------------------------------------------------------------------
-int vox::StreamNativeSegmentCursor::Read(vox::StreamNativeSegmentCursor::Self *self, uint8_t *a2, int a3)
+int vox::StreamNativeSegmentCursor::Read(vox::StreamNativeSegmentCursor::Self *self, uint8_t *buffer, int byteCount)
 {
-  int *v3;
-  int v4;
-  int v6;
-  int *v7;
-  int v8;
-  bool v9; // cc
-  int v10;
-  int v11;
-  int v12;
-  int v13;
+    auto *cursor = reinterpret_cast<StreamNativeSegmentCursorLayout *>(self);
+    TraceScopeEnter();
 
-  vox::VoxThread::GetCurThreadId();
-  sub_BA06A0();
-  v3 = *((int **)self + 2);
-  v4 = *v3;
-  if ( a3 > 0 && v4 != 0 )
-  {
-    v6 = *((uint32_t *)self + 3);
-    v12 = 0;
-    if ( v6 >= 0
-      && v6 < v3[2]
-      && G4_VCALL<int>(v4, 16, v3[1] + *((uint32_t *)self + 3), 0) != -1 )
+    int bytesRead = 0;
+    NativeSegmentDescriptor *desc = cursor->descriptor;
+    if (byteCount > 0 && desc->sourceCursor != nullptr &&
+        cursor->position >= 0 && cursor->position < desc->segmentSize)
     {
-      v7 = *((int **)self + 2);
-      v8 = v7[2] - *((uint32_t *)self + 3);
-      v9 = (int32_t)(*((uint32_t *)self + 3) + a3) <= v7[2];
-      v10 = *v7;
-      v13 = v8;
-      v11 = a3;
-      if ( !v9 )
-        v11 = v13;
-      v12 = G4_VCALL<int>(v10, 28, a2, v11);
-      *((uint32_t *)self + 3) += v12;
+        if (G4_VCALL<int>(desc->sourceCursor, kVtableCursorSeek, desc->segmentOffset + cursor->position, kSeekSet) != -1)
+        {
+            const int remaining = desc->segmentSize - cursor->position;
+            const int readLen = (cursor->position + byteCount <= desc->segmentSize) ? byteCount : remaining;
+            bytesRead = G4_VCALL<int>(desc->sourceCursor, kVtableCursorRead, buffer, readLen);
+            cursor->position += bytesRead;
+        }
     }
-  }
-  else
-  {
-    v12 = 0;
-  }
-  sub_BA06B0();
-  return v12;
+
+    TraceScopeExit();
+    return bytesRead;
 }
 
 // ----------------------------------------------------------------------------
@@ -83,63 +96,54 @@ int vox::StreamNativeSegmentCursor::Read(vox::StreamNativeSegmentCursor::Self *s
 // ----------------------------------------------------------------------------
 int vox::StreamNativeSegmentCursor::Tell(vox::StreamNativeSegmentCursor::Self *self)
 {
-  int v1;
+    auto *cursor = reinterpret_cast<const StreamNativeSegmentCursorLayout *>(self);
+    TraceScopeEnter();
 
-  vox::VoxThread::GetCurThreadId();
-  sub_BA06A0();
-  if ( **((uint32_t **)self + 2) != 0 )
-    v1 = *((uint32_t *)self + 3);
-  else
-    v1 = -1;
-  sub_BA06B0();
-  return v1;
+    const int pos = (cursor->descriptor->sourceCursor != nullptr) ? cursor->position : -1;
+
+    TraceScopeExit();
+    return pos;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::StreamNativeSegmentCursor::Seek  (binary VA: 0x103ce80)
 // Original: vox::StreamNativeSegmentCursor::Seek
 // ----------------------------------------------------------------------------
-int vox::StreamNativeSegmentCursor::Seek(vox::StreamNativeSegmentCursor::Self *self, int a2, int a3)
+int vox::StreamNativeSegmentCursor::Seek(vox::StreamNativeSegmentCursor::Self *self, int offset, int origin)
 {
-  uint32_t *v3;
-  int v4;
-  int v6;
+    auto *cursor = reinterpret_cast<StreamNativeSegmentCursorLayout *>(self);
+    TraceScopeEnter();
 
-  vox::VoxThread::GetCurThreadId();
-  sub_BA06A0();
-  v3 = *((uint32_t **)self + 2);
-  if ( *v3 != 0 )
-  {
-    v4 = *((uint32_t *)self + 3);
-    switch ( a3 )
+    int result = -1;
+    NativeSegmentDescriptor *desc = cursor->descriptor;
+    if (desc->sourceCursor != nullptr)
     {
-      case 1:
-        v4 += a2;
-        break;
-      case 2:
-        v4 = v3[2] - a2;
-        break;
-      case 0:
-        v4 = a2;
-        break;
-      default:
-        break;
+        int targetPos = cursor->position;
+        switch (origin)
+        {
+            case kSeekCur:
+                targetPos += offset;
+                break;
+            case kSeekEnd:
+                targetPos = desc->segmentSize - offset;
+                break;
+            case kSeekSet:
+                targetPos = offset;
+                break;
+            default:
+                break;
+        }
+
+        if (targetPos >= 0 && targetPos <= desc->segmentSize &&
+            G4_VCALL<int>(desc->sourceCursor, kVtableCursorSeek, targetPos + desc->segmentOffset, kSeekSet) == 0)
+        {
+            cursor->position = targetPos;
+            result = 0;
+        }
     }
-    v6 = -1;
-    if ( v4 >= 0
-      && v4 <= (int32_t)v3[2]
-      && G4_VCALL<int>(*v3, 16, v4 + v3[1], 0) == 0 )
-    {
-      *((uint32_t *)self + 3) = v4;
-      v6 = 0;
-    }
-  }
-  else
-  {
-    v6 = -1;
-  }
-  sub_BA06B0();
-  return v6;
+
+    TraceScopeExit();
+    return result;
 }
 
 // ----------------------------------------------------------------------------
@@ -148,22 +152,24 @@ int vox::StreamNativeSegmentCursor::Seek(vox::StreamNativeSegmentCursor::Self *s
 // ----------------------------------------------------------------------------
 void vox::StreamNativeSegmentCursor::Shutdown()
 {
-  vox::VoxThread::GetCurThreadId();
-  sub_BA06A0();
-  sub_BA06B0();
+    TraceScopeEnter();
+    TraceScopeExit();
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::StreamNativeSegmentCursor::Construct  (binary VA: 0x103d070)
 // Original: vox::StreamNativeSegmentCursor::StreamNativeSegmentCursor
 // ----------------------------------------------------------------------------
-vox::StreamNativeSegmentCursor::Self * vox::StreamNativeSegmentCursor::Construct(vox::StreamNativeSegmentCursor::Self *self, vox::StreamInterface::Self *a2)
+vox::StreamNativeSegmentCursor::Self *vox::StreamNativeSegmentCursor::Construct(
+    vox::StreamNativeSegmentCursor::Self *self,
+    vox::StreamInterface::Self *stream)
 {
-  *((uint32_t *)self + 1) = (uint32_t)(uintptr_t)(a2);
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208DB28);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 2) = (uint32_t)(uintptr_t)((char *)a2 + 8);
-  return self;
+    auto *cursor = reinterpret_cast<StreamNativeSegmentCursorLayout *>(self);
+    cursor->vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208DB28));
+    cursor->stream = stream;
+    cursor->descriptor = reinterpret_cast<NativeSegmentDescriptor *>(reinterpret_cast<char *>(stream) + 8);
+    cursor->position = 0;
+    return self;
 }
 
 // ----------------------------------------------------------------------------
@@ -172,7 +178,7 @@ vox::StreamNativeSegmentCursor::Self * vox::StreamNativeSegmentCursor::Construct
 // ----------------------------------------------------------------------------
 int vox::StreamNativeSegmentCursor::IsSeekable()
 {
-  return 1;
+    return 1;
 }
 
 // ----------------------------------------------------------------------------
@@ -181,9 +187,10 @@ int vox::StreamNativeSegmentCursor::IsSeekable()
 // ----------------------------------------------------------------------------
 void vox::StreamNativeSegmentCursor::Destroy(vox::StreamNativeSegmentCursor::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208DB28);
-  reinterpret_cast<vox::StreamNativeSegmentCursor *>(self)->Shutdown();
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208CB48);
+    auto *cursor = reinterpret_cast<StreamNativeSegmentCursorLayout *>(self);
+    cursor->vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208DB28));
+    reinterpret_cast<vox::StreamNativeSegmentCursor *>(self)->Shutdown();
+    cursor->vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208CB48));
 }
 
 // ----------------------------------------------------------------------------
@@ -192,10 +199,6 @@ void vox::StreamNativeSegmentCursor::Destroy(vox::StreamNativeSegmentCursor::Sel
 // ----------------------------------------------------------------------------
 void vox::StreamNativeSegmentCursor::Destroy_ea103d1f0(vox::StreamNativeSegmentCursor::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208DB28);
-  reinterpret_cast<vox::StreamNativeSegmentCursor *>(self)->Shutdown();
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208CB48);
-  opDelete(self);
+    vox::StreamNativeSegmentCursor::Destroy(self);
+    opDelete(self);
 }
-
-

@@ -1,11 +1,43 @@
 // Reconstructed from lib/x86/libGangstar4.so via IDA Pro MCP (Hex-Rays)
 // Exact embedded __FILE__ path string in .rodata (0x1bd1cd0):
 //   F:/G4/G4_UP8Shop/lib/vox/Plugins/VehicleSounds/vehicle_sounds_common.cpp
-// Referenced by 6 function(s) in libGangstar4.so
 
-// ============================================================================
 #include "Core/Utils/DecompTypes.h"
-extern "C" void g4r_fcd8d0(void);
+
+namespace {
+
+constexpr const char *kVsCommonSourcePath =
+    "F:/G4/G4_UP8Shop/lib/vox/Plugins/VehicleSounds/vehicle_sounds_common.cpp";
+
+struct VSBufferMapHeader {
+  uint32_t compPad;    // +0x00
+  uint32_t color;      // +0x04 (sentinel header node starts here)
+  void *root;          // +0x08
+  void *leftmost;      // +0x0C
+  void *rightmost;     // +0x10
+  uint32_t nodeCount;  // +0x14
+};
+
+struct VSBufferPoolLayout {
+  VSBufferMapHeader *bufferMap; // +0x00
+  uint32_t mutex;               // +0x04
+};
+
+static_assert(sizeof(VSBufferMapHeader) == 0x18, "VSBufferMapHeader size mismatch");
+static_assert(offsetof(VSBufferPoolLayout, mutex) == 0x04, "VSBufferPool::mutex offset mismatch");
+static_assert(sizeof(VSBufferPoolLayout) == 0x08, "VSBufferPool size mismatch");
+
+void *VoxAllocTag(std::size_t size, const char *func, int line)
+{
+  return reinterpret_cast<void *>(static_cast<uintptr_t>(VoxAllocInternal(
+      size,
+      0,
+      static_cast<int>(reinterpret_cast<uintptr_t>(kVsCommonSourcePath)),
+      static_cast<int>(reinterpret_cast<uintptr_t>(func)),
+      line)));
+}
+
+} // namespace
 
 // ----------------------------------------------------------------------------
 // Function: vox::vs::VSBufferPool::Construct  (binary VA: 0xfcd840)
@@ -13,22 +45,18 @@ extern "C" void g4r_fcd8d0(void);
 // ----------------------------------------------------------------------------
 vox::vs::VSBufferPool::Self * vox::vs::VSBufferPool::Construct(vox::vs::VSBufferPool::Self *self)
 {
-  vox::vs::VSBufferPool::Self *result;
+  auto *pool = reinterpret_cast<VSBufferPoolLayout *>(self);
+  vox::Mutex::Construct(reinterpret_cast<vox::Mutex::Self *>(&pool->mutex));
 
-  vox::Mutex::Construct((vox::vs::VSBufferPool::Self *)((char *)self + 4));
-  result = (vox::vs::VSBufferPool::Self *)VoxAllocInternal(
-                                      0x18u,
-                                      0,
-                                      (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/Plugins/VehicleSounds/vehicle_sounds_common.cpp"),
-                                      (int)(uintptr_t)("VSBufferPool"),
-                                      114);
-  *((uint32_t *)result + 1) = 0;
-  *((uint32_t *)result + 2) = 0;
-  *((uint32_t *)result + 5) = 0;
-  *((uint32_t *)result + 3) = (uint32_t)(uintptr_t)((char *)result + 4);
-  *((uint32_t *)result + 4) = (uint32_t)(uintptr_t)((char *)result + 4);
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(result);
-  return result;
+  auto *map = static_cast<VSBufferMapHeader *>(VoxAllocTag(sizeof(VSBufferMapHeader), "VSBufferPool", 114));
+  void *headerSentinel = &map->color;
+  map->color = 0;
+  map->root = nullptr;
+  map->nodeCount = 0;
+  map->leftmost = headerSentinel;
+  map->rightmost = headerSentinel;
+  pool->bufferMap = map;
+  return reinterpret_cast<vox::vs::VSBufferPool::Self *>(map);
 }
 
 // ----------------------------------------------------------------------------
@@ -37,31 +65,17 @@ vox::vs::VSBufferPool::Self * vox::vs::VSBufferPool::Construct(vox::vs::VSBuffer
 // ----------------------------------------------------------------------------
 int vox::vs::VSBufferPool::CreateInstance()
 {
-  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_fcd8d0)();
+  const pthread_t threadId = vox::VoxThread::GetCurThreadId();
+  sub_BA06A0("VSBufferPool::CreateInstance", threadId);
+
+  if (vox::vs::VSBufferPool::s_pInstance == 0)
+  {
+    auto *pool = static_cast<vox::vs::VSBufferPool::Self *>(
+        VoxAllocTag(sizeof(VSBufferPoolLayout), "CreateInstance", 92));
+    vox::vs::VSBufferPool::Construct(pool);
+    vox::vs::VSBufferPool::s_pInstance = reinterpret_cast<uintptr_t>(pool);
+  }
+
+  sub_BA06B0("VSBufferPool::CreateInstance", threadId);
+  return 0;
 }
-
-
-
-// ============================================================================
-// Referencing Function: 0xfcd980 .. 0xfcdf19 (1433 bytes)
-// Symbol:               _ZN3vox2vs12VSBufferPool12CreateBufferEi
-// Demangled:            vox::vs::VSBufferPool::CreateBuffer(int)
-// ============================================================================
-
-// ============================================================================
-// Referencing Function: 0xfce3b0 .. 0xfce5b2 (514 bytes)
-// Symbol:               _ZN3vox2vs8VSStream11ParseHeaderEv
-// Demangled:            vox::vs::VSStream::ParseHeader(void)
-// ============================================================================
-
-// ============================================================================
-// Referencing Function: 0xfce710 .. 0xfce778 (104 bytes)
-// Symbol:               _ZN3vox2vs15VSStreamFactoryEPv
-// Demangled:            vox::vs::VSStreamFactory(void *)
-// ============================================================================
-
-// ============================================================================
-// Referencing Function: 0xfcf0c0 .. 0xfcf1ae (238 bytes)
-// Symbol:               _ZN3vox2vs8VSStream15CreateNewCursorEiib
-// Demangled:            vox::vs::VSStream::CreateNewCursor(int,int,bool)
-// ============================================================================

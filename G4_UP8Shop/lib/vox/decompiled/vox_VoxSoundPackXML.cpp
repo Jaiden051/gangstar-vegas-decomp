@@ -2,23 +2,381 @@
 #include "VoxLegacyDecls.h"
 #include "vox_VoxSoundPackXML.h"
 
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+
+namespace {
+
+constexpr int    kFileModeReadBinary = 6;
+constexpr int    kSeekSet = 0;
+constexpr int    kSeekEnd = 2;
+constexpr int    kVtableFsOpenFile = 8;
+constexpr int    kVtableFsCloseFile = 12;
+constexpr int    kVtableFileRead = 8;
+constexpr int    kVtableFileSeek = 12;
+constexpr int    kVtableFileTell = 16;
+
+constexpr double kResetEventTimestamp = -999999.0; // 0xC12E847E00000000
+
+struct StdCowString {
+    char *data;
+};
+
+struct ListNodeHeader {
+    ListNodeHeader *next;
+    ListNodeHeader *prev;
+};
+
+struct Int32ListNode {
+    ListNodeHeader link;
+    int32_t        value;
+};
+
+struct Int32Vector {
+    int32_t *begin;
+    int32_t *end;
+    int32_t *capacityEnd;
+};
+
+struct SoundXMLDefLayout {
+    uint32_t field00;           // +0x00
+    char    *label;             // +0x04
+    char    *filePath;          // +0x08
+    uint32_t field0C;           // +0x0C
+    int8_t   dataSourceType;    // +0x10 (signed char: -fsigned-char movsx)
+    int8_t   bankIndex;         // +0x11 (signed char: -fsigned-char movsx)
+    int8_t   groupIndex;        // +0x12 (signed char: -fsigned-char movsx)
+    uint8_t  flag13;            // +0x13
+    char    *userData;          // +0x14
+    uint32_t is3DMode;          // +0x18 (0=2D, 1=3D mode A, other=3D mode B)
+    uint32_t field1C;           // +0x1C
+    uint32_t field20;           // +0x20
+    uint32_t field24;           // +0x24
+    uint32_t field28;           // +0x28
+    uint32_t field2C;           // +0x2C
+    uint32_t field30;           // +0x30
+    uint8_t  flag34;            // +0x34
+    uint8_t  pad35[3];          // +0x35..+0x37
+    uint32_t field38;           // +0x38
+    uint32_t field3C;           // +0x3C
+    uint32_t field40;           // +0x40
+    uint8_t  flag44;            // +0x44
+    uint8_t  flag45;            // +0x45
+    uint8_t  pad46[2];          // +0x46..+0x47
+    uint32_t field48;           // +0x48
+    uint32_t field4C;           // +0x4C
+    uint8_t  flag50;            // +0x50
+    uint8_t  pad51[3];          // +0x51..+0x53
+    uint32_t field54;           // +0x54
+    int32_t  customParamCount;  // +0x58
+    char   **customParams;      // +0x5C
+};
+
+struct GroupXMLDefLayout {
+    StdCowString field00;    // +0x00
+    StdCowString name;       // +0x04
+    uint32_t     field08;    // +0x08
+    uint32_t     field0C;    // +0x0C
+    uint32_t     field10;    // +0x10
+    uint8_t      flag14;     // +0x14
+    uint8_t      pad15[59];  // +0x15..+0x4F
+};
+
+struct BankXMLDefLayout {
+    StdCowString name;     // +0x00
+    uint32_t     field04;  // +0x04
+    uint32_t     field08;  // +0x08
+    uint32_t     field0C;  // +0x0C
+    uint32_t     field10;  // +0x10
+    uint8_t      flag14;   // +0x14
+    uint8_t      pad15[3]; // +0x15..+0x17
+    uint32_t     field18;  // +0x18
+};
+
+struct EventXMLDefLayout {
+    char          *name;              // +0x00
+    ListNodeHeader historyList;       // +0x04..+0x0B
+    Int32Vector    soundUids;         // +0x0C..+0x17
+    uint16_t       playMode;          // +0x18 (0=random, 1/2=sequential)
+    int16_t        noRepeatCount;     // +0x1A
+    int16_t        probability;       // +0x1C
+    uint16_t       sequentialCursor;  // +0x1E
+    float          cooldownSec;       // +0x20
+    uint32_t       limitMode;         // +0x24 (1=counter, other=time)
+    uint32_t       lastTriggerLo;     // +0x28 (split double for ARM32 4-byte alignment safety)
+    uint32_t       lastTriggerHi;     // +0x2C
+    int32_t        customParamCount;  // +0x30
+    char         **customParams;      // +0x34
+};
+
+struct HashTableEntry {
+    uint32_t hash;
+    int32_t  uid;
+};
+
+struct VoxSoundPackXMLInternalDataLayout {
+    uint32_t           configHeader[3];  // +0x00..+0x0B
+    void              *configBuf0C;      // +0x0C
+    void              *configBuf10;      // +0x10
+    void              *configBuf14;      // +0x14
+    SoundXMLDefLayout *soundsBegin;      // +0x18
+    SoundXMLDefLayout *soundsEnd;        // +0x1C
+    SoundXMLDefLayout *soundsCap;        // +0x20
+    GroupXMLDefLayout *groupsBegin;      // +0x24
+    GroupXMLDefLayout *groupsEnd;        // +0x28
+    GroupXMLDefLayout *groupsCap;        // +0x2C
+    BankXMLDefLayout  *banksBegin;       // +0x30
+    BankXMLDefLayout  *banksEnd;         // +0x34
+    BankXMLDefLayout  *banksCap;         // +0x38
+    EventXMLDefLayout *eventsBegin;      // +0x3C
+    EventXMLDefLayout *eventsEnd;        // +0x40
+    EventXMLDefLayout *eventsCap;        // +0x44
+    HashTableEntry    *eventHashBegin;   // +0x48
+    HashTableEntry    *eventHashEnd;     // +0x4C
+    HashTableEntry    *eventHashCap;     // +0x50
+    HashTableEntry    *soundHashBegin;   // +0x54
+    HashTableEntry    *soundHashEnd;     // +0x58
+    HashTableEntry    *soundHashCap;     // +0x5C
+    char              *lowerCaseBuf;     // +0x60
+    int32_t            lowerCaseBufCap;  // +0x64
+};
+
+struct DataSourceSettingsLayout {
+    uint32_t field00;           // +0x00
+    char    *filePath;          // +0x04
+    int32_t  dataSourceType;    // +0x08
+    uint32_t field0C;           // +0x0C
+    uint32_t field10;           // +0x10
+    int32_t  soundUid;          // +0x14
+    int32_t  groupIndex;        // +0x18
+    int32_t  customParamCount;  // +0x1C
+    char   **customParams;      // +0x20
+};
+
+struct EmitterSettingsLayout {
+    uint32_t field00;           // +0x00
+    uint32_t field04;           // +0x04
+    uint32_t field08;           // +0x08
+    uint8_t  flag0C;            // +0x0C
+    uint8_t  pad0D[3];          // +0x0D..+0x0F
+    uint32_t field10;           // +0x10
+    uint32_t field14;           // +0x14
+    uint32_t field18;           // +0x18
+    uint8_t  flag1C;            // +0x1C
+    uint8_t  flag1D;            // +0x1D
+    uint8_t  flag1E;            // +0x1E
+    uint8_t  pad1F;             // +0x1F
+    uint32_t field20;           // +0x20
+    uint32_t groupId;           // +0x24
+    uint32_t priorityBankId;    // +0x28
+    uint32_t field2C;           // +0x2C
+    uint8_t  is3D;              // +0x30
+    uint8_t  pad31[3];          // +0x31..+0x33
+    uint32_t mode3DFlag;        // +0x34
+    uint32_t field38;           // +0x38
+    uint32_t field3C;           // +0x3C
+    uint32_t field40;           // +0x40
+    uint32_t pad44[12];         // +0x44..+0x73
+    char    *userData;          // +0x74
+    uint8_t  flag78;            // +0x78
+    uint8_t  pad79[3];          // +0x79..+0x7B
+    uint32_t field7C;           // +0x7C
+    uint32_t field80;           // +0x80
+    uint32_t pad84;             // +0x84
+    int32_t  soundUid;          // +0x88
+    uint32_t field8C;           // +0x8C
+    uint32_t field90;           // +0x90
+    uint32_t field94;           // +0x94
+    int32_t  customParamCount;  // +0x98
+    char   **customParams;      // +0x9C
+};
+
+struct BankInfoOutLayout {
+    char    *name;              // +0x00
+    uint32_t field04;           // +0x04
+    uint32_t reserved08[5];     // +0x08..+0x1B
+    uint32_t field1C;           // +0x1C
+    uint32_t field20;           // +0x20
+    uint32_t field24;           // +0x24
+    uint8_t  flag28;            // +0x28
+    uint8_t  pad29[3];          // +0x29..+0x2B
+    uint32_t field2C;           // +0x2C
+};
+
+struct GroupInfoOutLayout {
+    char    *name;      // +0x00
+    uint32_t field04;   // +0x04
+    uint32_t field08;   // +0x08
+    uint32_t field0C;   // +0x0C
+    uint8_t  enabled;   // +0x10
+    uint8_t  pad11[3];  // +0x11..+0x13
+};
+
+struct EventInfoOutLayout {
+    int32_t  eventUid;          // +0x00
+    char    *name;              // +0x04
+    int32_t *soundUids;         // +0x08
+    int32_t  soundUidCount;     // +0x0C
+    int32_t  playMode;          // +0x10
+    uint16_t noRepeatCount;     // +0x14
+    uint16_t probability;       // +0x16
+    float    cooldownSec;       // +0x18
+    uint32_t limitMode;         // +0x1C
+    int32_t  customParamCount;  // +0x20
+    char   **customParams;      // +0x24
+};
+
+static_assert(sizeof(SoundXMLDefLayout) == 96, "SoundXMLDefLayout size mismatch");
+static_assert(offsetof(SoundXMLDefLayout, dataSourceType) == 0x10, "SoundXMLDef::dataSourceType offset mismatch");
+static_assert(offsetof(SoundXMLDefLayout, bankIndex) == 0x11, "SoundXMLDef::bankIndex offset mismatch");
+static_assert(offsetof(SoundXMLDefLayout, groupIndex) == 0x12, "SoundXMLDef::groupIndex offset mismatch");
+static_assert(offsetof(SoundXMLDefLayout, customParams) == 0x5C, "SoundXMLDef::customParams offset mismatch");
+static_assert(sizeof(GroupXMLDefLayout) == 80, "GroupXMLDefLayout size mismatch");
+static_assert(sizeof(BankXMLDefLayout) == 28, "BankXMLDefLayout size mismatch");
+static_assert(sizeof(EventXMLDefLayout) == 56, "EventXMLDefLayout size mismatch");
+static_assert(offsetof(EventXMLDefLayout, lastTriggerLo) == 0x28, "EventXMLDef::lastTriggerLo offset mismatch");
+static_assert(sizeof(VoxSoundPackXMLInternalDataLayout) == 0x68, "VoxSoundPackXMLInternalDataLayout size mismatch");
+static_assert(offsetof(EmitterSettingsLayout, is3D) == 0x30, "EmitterSettings::is3D offset mismatch");
+static_assert(offsetof(EmitterSettingsLayout, userData) == 0x74, "EmitterSettings::userData offset mismatch");
+static_assert(offsetof(EmitterSettingsLayout, flag78) == 0x78, "EmitterSettings::flag78 offset mismatch");
+static_assert(offsetof(EmitterSettingsLayout, soundUid) == 0x88, "EmitterSettings::soundUid offset mismatch");
+static_assert(offsetof(EmitterSettingsLayout, customParams) == 0x9C, "EmitterSettings::customParams offset mismatch");
+static_assert(sizeof(BankInfoOutLayout) == 48, "BankInfoOutLayout size mismatch");
+static_assert(offsetof(BankInfoOutLayout, field1C) == 0x1C, "BankInfoOut::field1C offset mismatch");
+static_assert(offsetof(BankInfoOutLayout, field20) == 0x20, "BankInfoOut::field20 offset mismatch");
+static_assert(offsetof(BankInfoOutLayout, field24) == 0x24, "BankInfoOut::field24 offset mismatch");
+static_assert(offsetof(BankInfoOutLayout, flag28) == 0x28, "BankInfoOut::flag28 offset mismatch");
+static_assert(offsetof(BankInfoOutLayout, field2C) == 0x2C, "BankInfoOut::field2C offset mismatch");
+static_assert(offsetof(GroupInfoOutLayout, enabled) == 0x10, "GroupInfoOut::enabled offset mismatch");
+
+void *VoxInternalNew(size_t byteCount)
+{
+    return reinterpret_cast<void *>(VoxAllocInternal(
+        byteCount,
+        0,
+        static_cast<int>(reinterpret_cast<uintptr_t>("../../../../../lib/vox/include/vox_memory.h")),
+        static_cast<int>(reinterpret_cast<uintptr_t>("internal_new")),
+        181));
+}
+
+double ReadEventLastTrigger(const EventXMLDefLayout &ev)
+{
+    double value = 0.0;
+    std::memcpy(&value, &ev.lastTriggerLo, sizeof(double));
+    return value;
+}
+
+void WriteEventLastTrigger(EventXMLDefLayout &ev, double value)
+{
+    std::memcpy(&ev.lastTriggerLo, &value, sizeof(double));
+}
+
+void AppendInt32ToVector(Int32Vector &vec, int32_t value)
+{
+    if (vec.end == vec.capacityEnd)
+    {
+        const size_t oldCount = static_cast<size_t>(vec.end - vec.begin);
+        size_t newCap = 1;
+        if (oldCount != 0)
+            newCap = (oldCount > 0x1FFFFFFFu) ? 0x3FFFFFFFu : (oldCount * 2);
+
+        auto *newBuf = reinterpret_cast<int32_t *>(VoxInternalNew(newCap * sizeof(int32_t)));
+        if (oldCount != 0)
+            std::memcpy(newBuf, vec.begin, oldCount * sizeof(int32_t));
+        if (vec.begin != nullptr)
+            VoxFreeInternal(vec.begin);
+
+        vec.begin = newBuf;
+        vec.end = newBuf + oldCount;
+        vec.capacityEnd = newBuf + newCap;
+    }
+
+    *vec.end = value;
+    ++vec.end;
+}
+
+void ClearInternalDataContents(VoxSoundPackXMLInternalDataLayout *data)
+{
+    VoxFreeInternal(data->configBuf0C);
+    data->configBuf0C = nullptr;
+    VoxFreeInternal(data->configBuf10);
+    data->configBuf10 = nullptr;
+    VoxFreeInternal(data->configBuf14);
+    data->configBuf14 = nullptr;
+
+    for (SoundXMLDefLayout *snd = data->soundsBegin; snd != data->soundsEnd; ++snd)
+    {
+        if (snd->label != nullptr)
+            VoxFreeInternal(snd->label);
+        if (snd->filePath != nullptr)
+            VoxFreeInternal(snd->filePath);
+        if (snd->userData != nullptr)
+            VoxFreeInternal(snd->userData);
+        if (snd->customParams != nullptr)
+        {
+            if (snd->customParams[0] != nullptr)
+                VoxFreeInternal(snd->customParams[0]);
+            VoxFreeInternal(snd->customParams);
+        }
+    }
+    data->soundsEnd = data->soundsBegin;
+
+    for (GroupXMLDefLayout *grp = data->groupsBegin; grp != data->groupsEnd; ++grp)
+    {
+        g4_std::string::Destroy(&grp->name);
+        g4_std::string::Destroy(&grp->field00);
+    }
+    data->groupsEnd = data->groupsBegin;
+
+    for (BankXMLDefLayout *bank = data->banksBegin; bank != data->banksEnd; ++bank)
+        g4_std::string::Destroy(&bank->name);
+    data->banksEnd = data->banksBegin;
+
+    for (EventXMLDefLayout *ev = data->eventsBegin; ev != data->eventsEnd; ++ev)
+    {
+        if (ev->name != nullptr)
+            VoxFreeInternal(ev->name);
+        if (ev->customParams != nullptr)
+        {
+            if (ev->customParams[0] != nullptr)
+                VoxFreeInternal(ev->customParams[0]);
+            VoxFreeInternal(ev->customParams);
+        }
+        if (ev->soundUids.begin != nullptr)
+            VoxFreeInternal(ev->soundUids.begin);
+
+        ListNodeHeader *node = ev->historyList.next;
+        while (node != &ev->historyList)
+        {
+            ListNodeHeader *nextNode = node->next;
+            VoxFreeInternal(node);
+            node = nextNode;
+        }
+    }
+    data->eventsEnd = data->eventsBegin;
+
+    data->eventHashEnd = data->eventHashBegin;
+    data->soundHashEnd = data->soundHashBegin;
+}
+
+} // namespace
+
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::Construct  (binary VA: 0x1019b20)
 // Original: vox::VoxSoundPackXML::VoxSoundPackXML
 // ----------------------------------------------------------------------------
-vox::VoxSoundPackXML::Self * vox::VoxSoundPackXML::Construct(vox::VoxSoundPackXML::Self *self)
+vox::VoxSoundPackXML::Self *vox::VoxSoundPackXML::Construct(vox::VoxSoundPackXML::Self *self)
 {
-  vox::VoxSoundPackXMLInternalData::Self *v1;
-
-  v1 = (vox::VoxSoundPackXMLInternalData::Self *)VoxAllocInternal(
-                                             0x68u,
-                                             0,
-                                             (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_soundpack_xml.cpp"),
-                                             (int)(uintptr_t)("VoxSoundPackXML"),
-                                             440);
-  vox::VoxSoundPackXMLInternalData::Construct(v1);
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(v1);
-  return self;
+    auto *internalData = reinterpret_cast<vox::VoxSoundPackXMLInternalData::Self *>(VoxAllocInternal(
+        sizeof(VoxSoundPackXMLInternalDataLayout),
+        0,
+        static_cast<int>(reinterpret_cast<uintptr_t>("F:/G4/G4_UP8Shop/lib/vox/src/vox_soundpack_xml.cpp")),
+        static_cast<int>(reinterpret_cast<uintptr_t>("VoxSoundPackXML")),
+        440));
+    vox::VoxSoundPackXMLInternalData::Construct(internalData);
+    *reinterpret_cast<vox::VoxSoundPackXMLInternalData::Self **>(self) = internalData;
+    return self;
 }
 
 // ----------------------------------------------------------------------------
@@ -27,1030 +385,668 @@ vox::VoxSoundPackXML::Self * vox::VoxSoundPackXML::Construct(vox::VoxSoundPackXM
 // ----------------------------------------------------------------------------
 void vox::VoxSoundPackXML::Destroy(void ***self)
 {
-  if ( *self != nullptr )
-  {
-    vox::VoxSoundPackXMLInternalData::Destroy(*self);
-    VoxFreeInternal(*self);
-  }
-  *self = nullptr;
+    if (*self != nullptr)
+    {
+        vox::VoxSoundPackXMLInternalData::Destroy(*self);
+        VoxFreeInternal(*self);
+    }
+    *self = nullptr;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::GetConfigInfo  (binary VA: 0x1019be0)
 // Original: vox::VoxSoundPackXML::GetConfigInfo
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::GetConfigInfo(uint32_t **a1, uint32_t *a2)
+int vox::VoxSoundPackXML::GetConfigInfo(uint32_t **selfPtr, uint32_t *outConfig)
 {
-  int result;
+    if (*selfPtr == nullptr)
+        return 0;
 
-  result = 0;
-  if ( *a1 != nullptr )
-  {
-    *a2 = **a1;
-    a2[1] = (*a1)[1];
-    a2[2] = (*a1)[2];
-    a2[3] = (*a1)[3];
-    a2[4] = (*a1)[4];
-    a2[5] = (*a1)[5];
+    std::memcpy(outConfig, *selfPtr, 6 * sizeof(uint32_t));
     return 1;
-  }
-  return result;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::GetBankUid  (binary VA: 0x1019c30)
 // Original: vox::VoxSoundPackXML::GetBankUid
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::GetBankUid(vox::VoxSoundPackXML::Self *self, char *a2)
+int vox::VoxSoundPackXML::GetBankUid(vox::VoxSoundPackXML::Self *self, char *bankName)
 {
-  unsigned int v2;
-  int v3;
-  int v4;
-  int v5;
+    auto *data = *reinterpret_cast<VoxSoundPackXMLInternalDataLayout **>(self);
+    if (data == nullptr)
+        return -1;
 
-  v2 = 0xFFFFFFFF;
-  v3 = *(uint32_t *)self;
-  if ( *(uint32_t *)self != 0 )
-  {
-    v4 = *(uint32_t *)(v3 + 48);
-    if ( -1227133513 * (((int32_t)(*(uint32_t *)(v3 + 52) - v4)) >> 2) != 0 )
+    const size_t bankCount = static_cast<size_t>(data->banksEnd - data->banksBegin);
+    for (size_t i = 0; i < bankCount; ++i)
     {
-      v5 = 0;
-      v2 = 0;
-      while ( g4_std::string::compare(v5 + v4, a2) != 0 )
-      {
-        ++v2;
-        v5 += 28;
-        v4 = *(uint32_t *)(*(uint32_t *)self + 48);
-        if ( v2 >= -1227133513 * (((int32_t)(*(uint32_t *)(*(uint32_t *)self + 52) - v4)) >> 2) )
-          return -1;
-      }
+        if (g4_std::string::compare(&data->banksBegin[i].name, bankName) == 0)
+            return static_cast<int>(i);
     }
-  }
-  return v2;
+    return -1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::GetBankInfo  (binary VA: 0x1019cc0)
 // Original: vox::VoxSoundPackXML::GetBankInfo
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::GetBankInfo(int *a1, unsigned int a2, int a3)
+int vox::VoxSoundPackXML::GetBankInfo(int *selfPtr, unsigned int bankUid, int outInfoAddr)
 {
-  int result;
-  int v4;
-  int v5;
+    auto *data = reinterpret_cast<VoxSoundPackXMLInternalDataLayout *>(static_cast<uintptr_t>(static_cast<uint32_t>(*selfPtr)));
+    if (data == nullptr)
+        return 0;
 
-  result = 0;
-  v4 = *a1;
-  if ( *a1 != 0 )
-  {
-    v5 = *(uint32_t *)(v4 + 48);
-    if ( a2 < -1227133513 * (((int32_t)(*(uint32_t *)(v4 + 52) - v5)) >> 2) )
-    {
-      *(uint32_t *)a3 = *(uint32_t *)(v5 + 28 * a2);
-      *(uint32_t *)(a3 + 4) = *(uint32_t *)(*(uint32_t *)(*a1 + 48) + 28 * a2 + 12);
-      *(uint32_t *)(a3 + 28) = *(uint32_t *)(*(uint32_t *)(*a1 + 48) + 28 * a2 + 8);
-      *(uint32_t *)(a3 + 32) = *(uint32_t *)(*(uint32_t *)(*a1 + 48) + 28 * a2 + 4);
-      *(uint32_t *)(a3 + 36) = *(uint32_t *)(*(uint32_t *)(*a1 + 48) + 28 * a2 + 16);
-      *(uint8_t *)(a3 + 40) = *(uint8_t *)(*(uint32_t *)(*a1 + 48) + 28 * a2 + 20);
-      *(uint32_t *)(a3 + 44) = *(uint32_t *)(*(uint32_t *)(*a1 + 48) + 28 * a2 + 24);
-      return 1;
-    }
-  }
-  return result;
+    const size_t bankCount = static_cast<size_t>(data->banksEnd - data->banksBegin);
+    if (bankUid >= bankCount)
+        return 0;
+
+    const BankXMLDefLayout &bank = data->banksBegin[bankUid];
+    auto *out = reinterpret_cast<BankInfoOutLayout *>(static_cast<uintptr_t>(static_cast<uint32_t>(outInfoAddr)));
+    out->name = bank.name.data;
+    out->field04 = bank.field0C;
+    out->field1C = bank.field08;
+    out->field20 = bank.field04;
+    out->field24 = bank.field10;
+    out->flag28 = bank.flag14;
+    out->field2C = bank.field18;
+    return 1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::GetBankInfo  (binary VA: 0x1019d60)
 // Original: vox::VoxSoundPackXML::GetBankInfo
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::GetBankInfo(vox::VoxSoundPackXML::Self *a1, char *a2, int a3)
+int vox::VoxSoundPackXML::GetBankInfo(vox::VoxSoundPackXML::Self *self, char *bankName, int outInfoAddr)
 {
-  int result;
-  unsigned int BankUid;
+    if (*reinterpret_cast<void **>(self) == nullptr)
+        return 0;
 
-  result = 0;
-  if ( *(uint32_t *)a1 != 0 )
-  {
-    BankUid = vox::VoxSoundPackXML::GetBankUid(a1, a2);
-    return vox::VoxSoundPackXML::GetBankInfo((int *)a1, BankUid, a3);
-  }
-  return result;
+    const unsigned int bankUid = static_cast<unsigned int>(vox::VoxSoundPackXML::GetBankUid(self, bankName));
+    return vox::VoxSoundPackXML::GetBankInfo(reinterpret_cast<int *>(self), bankUid, outInfoAddr);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::GetGroupUid  (binary VA: 0x1019dc0)
 // Original: vox::VoxSoundPackXML::GetGroupUid
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::GetGroupUid(vox::VoxSoundPackXML::Self *self, char *a2)
+int vox::VoxSoundPackXML::GetGroupUid(vox::VoxSoundPackXML::Self *self, char *groupName)
 {
-  unsigned int v2;
-  int v3;
-  int v4;
-  int v5;
+    auto *data = *reinterpret_cast<VoxSoundPackXMLInternalDataLayout **>(self);
+    if (data == nullptr)
+        return -1;
 
-  v2 = 0xFFFFFFFF;
-  v3 = *(uint32_t *)self;
-  if ( *(uint32_t *)self != 0 )
-  {
-    v4 = *(uint32_t *)(v3 + 36);
-    if ( -858993459 * (((int32_t)(*(uint32_t *)(v3 + 40) - v4)) >> 4) != 0 )
+    const size_t groupCount = static_cast<size_t>(data->groupsEnd - data->groupsBegin);
+    for (size_t i = 0; i < groupCount; ++i)
     {
-      v5 = 0;
-      v2 = 0;
-      while ( g4_std::string::compare(v4 + v5 + 4, a2) != 0 )
-      {
-        ++v2;
-        v5 += 80;
-        v4 = *(uint32_t *)(*(uint32_t *)self + 36);
-        if ( v2 >= -858993459 * (((int32_t)(*(uint32_t *)(*(uint32_t *)self + 40) - v4)) >> 4) )
-          return -1;
-      }
+        if (g4_std::string::compare(&data->groupsBegin[i].name, groupName) == 0)
+            return static_cast<int>(i);
     }
-  }
-  return v2;
+    return -1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::GetGroupInfo  (binary VA: 0x1019e60)
 // Original: vox::VoxSoundPackXML::GetGroupInfo
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::GetGroupInfo(int *a1, unsigned int a2, int a3)
+int vox::VoxSoundPackXML::GetGroupInfo(int *selfPtr, unsigned int groupUid, int outInfoAddr)
 {
-  int result;
-  int v4;
-  int v5;
+    auto *data = reinterpret_cast<VoxSoundPackXMLInternalDataLayout *>(static_cast<uintptr_t>(static_cast<uint32_t>(*selfPtr)));
+    if (data == nullptr)
+        return 0;
 
-  result = 0;
-  v4 = *a1;
-  if ( *a1 != 0 )
-  {
-    v5 = *(uint32_t *)(v4 + 36);
-    if ( a2 < -858993459 * (((int32_t)(*(uint32_t *)(v4 + 40) - v5)) >> 4) )
-    {
-      *(uint32_t *)a3 = *(uint32_t *)(v5 + 80 * a2 + 4);
-      *(uint32_t *)(a3 + 4) = *(uint32_t *)(*(uint32_t *)(*a1 + 36) + 80 * a2 + 12);
-      *(uint32_t *)(a3 + 8) = *(uint32_t *)(*(uint32_t *)(*a1 + 36) + 80 * a2 + 16);
-      *(uint8_t *)(a3 + 16) = *(uint8_t *)(*(uint32_t *)(*a1 + 36) + 80 * a2 + 20);
-      return 1;
-    }
-  }
-  return result;
+    const size_t groupCount = static_cast<size_t>(data->groupsEnd - data->groupsBegin);
+    if (groupUid >= groupCount)
+        return 0;
+
+    const GroupXMLDefLayout &group = data->groupsBegin[groupUid];
+    auto *out = reinterpret_cast<GroupInfoOutLayout *>(static_cast<uintptr_t>(static_cast<uint32_t>(outInfoAddr)));
+    out->name = group.name.data;
+    out->field04 = group.field0C;
+    out->field08 = group.field10;
+    out->enabled = group.flag14;
+    return 1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::GetGroupInfo  (binary VA: 0x1019ee0)
 // Original: vox::VoxSoundPackXML::GetGroupInfo
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::GetGroupInfo(vox::VoxSoundPackXML::Self *a1, char *a2, int a3)
+int vox::VoxSoundPackXML::GetGroupInfo(vox::VoxSoundPackXML::Self *self, char *groupName, int outInfoAddr)
 {
-  int result;
-  unsigned int GroupUid;
+    if (*reinterpret_cast<void **>(self) == nullptr)
+        return 0;
 
-  result = 0;
-  if ( *(uint32_t *)a1 != 0 )
-  {
-    GroupUid = vox::VoxSoundPackXML::GetGroupUid(a1, a2);
-    return vox::VoxSoundPackXML::GetGroupInfo((int *)a1, GroupUid, a3);
-  }
-  return result;
+    const unsigned int groupUid = static_cast<unsigned int>(vox::VoxSoundPackXML::GetGroupUid(self, groupName));
+    return vox::VoxSoundPackXML::GetGroupInfo(reinterpret_cast<int *>(self), groupUid, outInfoAddr);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::GetSoundUid  (binary VA: 0x1019f40)
 // Original: vox::VoxSoundPackXML::GetSoundUid
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::GetSoundUid(vox::VoxSoundPackXMLInternalData::Self **self, char *a2)
+int vox::VoxSoundPackXML::GetSoundUid(vox::VoxSoundPackXMLInternalData::Self **self, char *soundName)
 {
-  if ( *self != nullptr )
-    return vox::VoxSoundPackXMLInternalData::GetUid(*self, a2, 1);
-  else
-    return -1;
+    if (*self == nullptr)
+        return -1;
+    return vox::VoxSoundPackXMLInternalData::GetUid(*self, soundName, 1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::GetSoundLabel  (binary VA: 0x1019f80)
 // Original: vox::VoxSoundPackXML::GetSoundLabel
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::GetSoundLabel(vox::VoxSoundPackXML::Self *self, int a2, const char **a3)
+int vox::VoxSoundPackXML::GetSoundLabel(vox::VoxSoundPackXML::Self *self, int soundUid, const char **outLabel)
 {
-  int v3;
-  int result;
-  int v5;
+    auto *data = *reinterpret_cast<VoxSoundPackXMLInternalDataLayout **>(self);
+    if (data == nullptr || soundUid < 0)
+        return 0;
 
-  v3 = *(uint32_t *)self;
-  result = 0;
-  if ( *(uint32_t *)self != 0 && a2 >= 0 )
-  {
-    v5 = *(uint32_t *)(v3 + 24);
-    if ( a2 < (int32_t)(-1431655765 * (((int32_t)(*(uint32_t *)(v3 + 28) - v5)) >> 5)) )
-    {
-      *a3 = *(const char **)(v5 + 96 * a2 + 4);
-      return 1;
-    }
-  }
-  return result;
+    const int soundCount = static_cast<int>(data->soundsEnd - data->soundsBegin);
+    if (soundUid >= soundCount)
+        return 0;
+
+    *outLabel = data->soundsBegin[soundUid].label;
+    return 1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::GetDataSourceInfo  (binary VA: 0x1019fd0)
 // Original: vox::VoxSoundPackXML::GetDataSourceInfo
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::GetDataSourceInfo(vox::VoxSoundPackXML::Self *self, int a2, vox::data_source::CreationSettings::Self *a3)
+int vox::VoxSoundPackXML::GetDataSourceInfo(
+    vox::VoxSoundPackXML::Self *self,
+    int soundUid,
+    vox::data_source::CreationSettings::Self *outSettings)
 {
-  int result;
-  int v4;
-  int v5;
+    auto *data = *reinterpret_cast<VoxSoundPackXMLInternalDataLayout **>(self);
+    if (data == nullptr || soundUid < 0)
+        return 0;
 
-  result = 0;
-  if ( *(uint32_t *)self != 0
-    && a2 >= 0
-    && a2 < (int32_t)(-1431655765 * (((int32_t)(*(uint32_t *)(*(uint32_t *)self + 28) - *(uint32_t *)(*(uint32_t *)self + 24))) >> 5)) )
-  {
-    *(uint32_t *)a3 = 1;
-    *((uint32_t *)a3 + 1) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 8);
-    v4 = *(char *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 16);
-    *((uint32_t *)a3 + 3) = 0;
-    *((uint32_t *)a3 + 2) = v4;
-    v5 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 12);
-    *((uint32_t *)a3 + 5) = a2;
-    *((uint32_t *)a3 + 4) = v5;
-    *((uint32_t *)a3 + 6) = *(char *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 18);
-    *((uint32_t *)a3 + 7) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 88);
-    *((uint32_t *)a3 + 8) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 92);
+    const int soundCount = static_cast<int>(data->soundsEnd - data->soundsBegin);
+    if (soundUid >= soundCount)
+        return 0;
+
+    const SoundXMLDefLayout &sound = data->soundsBegin[soundUid];
+    auto *out = reinterpret_cast<DataSourceSettingsLayout *>(outSettings);
+
+    out->field00 = 1;
+    out->filePath = sound.filePath;
+    // Preserve -fsigned-char sign-extension (x86 movsx) of dataSourceType and groupIndex.
+    out->dataSourceType = static_cast<int32_t>(sound.dataSourceType);
+    out->field0C = 0;
+    out->field10 = sound.field0C;
+    out->soundUid = soundUid;
+    out->groupIndex = static_cast<int32_t>(sound.groupIndex);
+    out->customParamCount = sound.customParamCount;
+    out->customParams = sound.customParams;
     return 1;
-  }
-  return result;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::GetDataSourceInfo  (binary VA: 0x101a0a0)
 // Original: vox::VoxSoundPackXML::GetDataSourceInfo
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::GetDataSourceInfo(vox::VoxSoundPackXMLInternalData::Self **self, char *a2, vox::data_source::CreationSettings::Self *a3)
+int vox::VoxSoundPackXML::GetDataSourceInfo(
+    vox::VoxSoundPackXMLInternalData::Self **self,
+    char *soundName,
+    vox::data_source::CreationSettings::Self *outSettings)
 {
-  int result;
-  int SoundUid;
+    if (*self == nullptr)
+        return 0;
 
-  result = 0;
-  if ( *self != nullptr )
-  {
-    SoundUid = vox::VoxSoundPackXML::GetSoundUid(self, a2);
-    return vox::VoxSoundPackXML::GetDataSourceInfo((vox::VoxSoundPackXML::Self *)self, SoundUid, a3);
-  }
-  return result;
+    const int soundUid = vox::VoxSoundPackXML::GetSoundUid(self, soundName);
+    return vox::VoxSoundPackXML::GetDataSourceInfo(
+        reinterpret_cast<vox::VoxSoundPackXML::Self *>(self),
+        soundUid,
+        outSettings);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::GetEmitterInfo  (binary VA: 0x101a100)
 // Original: vox::VoxSoundPackXML::GetEmitterInfo
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::GetEmitterInfo(vox::VoxSoundPackXML::Self *self, int a2, vox::emitter::CreationSettings::Self *a3)
+int vox::VoxSoundPackXML::GetEmitterInfo(
+    vox::VoxSoundPackXML::Self *self,
+    int soundUid,
+    vox::emitter::CreationSettings::Self *outSettings)
 {
-  int v3;
-  int v4;
-  int v5;
-  int v7;
-  int v8;
-  bool v9;
-  vox::VoxEngine::Self *VoxEngine;
-  int v11;
+    auto *data = *reinterpret_cast<VoxSoundPackXMLInternalDataLayout **>(self);
+    if (data == nullptr || soundUid < 0)
+        return 0;
 
-  v3 = 0;
-  v4 = *(uint32_t *)self;
-  if ( *(uint32_t *)self != 0 && a2 >= 0 )
-  {
-    v5 = *(uint32_t *)(v4 + 24);
-    if ( a2 < (int32_t)(-1431655765 * (((int32_t)(*(uint32_t *)(v4 + 28) - v5)) >> 5)) )
-    {
-      v7 = v5 + 96 * a2;
-      v8 = *(uint32_t *)(v7 + 20);
-      *(uint32_t *)a3 = *(uint32_t *)(v7 + 40);
-      v11 = v8;
-      *((uint32_t *)a3 + 2) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 48);
-      *((uint32_t *)a3 + 1) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 44);
-      *((uint8_t *)a3 + 12) = *(uint8_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 52);
-      *((uint32_t *)a3 + 4) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 56);
-      *((uint32_t *)a3 + 6) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 64);
-      *((uint32_t *)a3 + 5) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 60);
-      *((uint8_t *)a3 + 28) = *(uint8_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 68);
-      *((uint8_t *)a3 + 29) = *(uint8_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 19);
-      VoxEngine = vox::VoxEngine::GetVoxEngine();
-      *((uint32_t *)a3 + 9) = vox::VoxEngine::GetGroupId(
-                              VoxEngine,
-                              *(char **)(*(uint32_t *)(*(uint32_t *)self + 36)
-                                       + 80 * *(char *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 18)
-                                       + 4));
-      *((uint32_t *)a3 + 10) = vox::VoxEngine::GetPriorityBankIdFromName(
-                               VoxEngine,
-                               *(char **)(*(uint32_t *)(*(uint32_t *)self + 48)
-                                        + 28 * *(char *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 17)));
-      *((uint32_t *)a3 + 11) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2);
-      *((uint8_t *)a3 + 48) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 24) != 0;
-      *((uint32_t *)a3 + 15) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 28);
-      *((uint32_t *)a3 + 14) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 32);
-      *((uint32_t *)a3 + 16) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 36);
-      v9 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 24) == 1;
-      *((uint32_t *)a3 + 29) = v11;
-      *((uint32_t *)a3 + 13) = !v9;
-      *((uint8_t *)a3 + 120) = *(uint8_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 69);
-      *((uint32_t *)a3 + 31) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 72);
-      *((uint32_t *)a3 + 32) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 76);
-      *((uint8_t *)a3 + 30) = *(uint8_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 80);
-      *((uint32_t *)a3 + 8) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 84);
-      *((uint32_t *)a3 + 34) = a2;
-      *((uint32_t *)a3 + 35) = 0;
-      *((uint32_t *)a3 + 36) = 0;
-      *((uint32_t *)a3 + 37) = 0;
-      *((uint32_t *)a3 + 38) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 88);
-      v3 = 1;
-      *((uint32_t *)a3 + 39) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 24) + 96 * a2 + 92);
-    }
-  }
-  return v3;
+    const int soundCount = static_cast<int>(data->soundsEnd - data->soundsBegin);
+    if (soundUid >= soundCount)
+        return 0;
+
+    const SoundXMLDefLayout &sound = data->soundsBegin[soundUid];
+    auto *out = reinterpret_cast<EmitterSettingsLayout *>(outSettings);
+
+    out->field00 = sound.field28;
+    out->field08 = sound.field30;
+    out->field04 = sound.field2C;
+    out->flag0C = sound.flag34;
+    out->field10 = sound.field38;
+    out->field18 = sound.field40;
+    out->field14 = sound.field3C;
+    out->flag1C = sound.flag44;
+    out->flag1D = sound.flag13;
+
+    vox::VoxEngine::Self *engine = vox::VoxEngine::GetVoxEngine();
+    // Preserve -fsigned-char sign-extension (x86 movsx) on groupIndex and bankIndex.
+    const int groupIdx = static_cast<int>(sound.groupIndex);
+    const int bankIdx = static_cast<int>(sound.bankIndex);
+    out->groupId = static_cast<uint32_t>(vox::VoxEngine::GetGroupId(engine, data->groupsBegin[groupIdx].name.data));
+    out->priorityBankId = static_cast<uint32_t>(
+        vox::VoxEngine::GetPriorityBankIdFromName(engine, data->banksBegin[bankIdx].name.data));
+
+    out->field2C = sound.field00;
+    out->is3D = (sound.is3DMode != 0) ? 1 : 0;
+    out->field3C = sound.field1C;
+    out->field38 = sound.field20;
+    out->field40 = sound.field24;
+    out->userData = sound.userData;
+    out->mode3DFlag = (sound.is3DMode != 1) ? 1u : 0u;
+    out->flag78 = sound.flag45;
+    out->field7C = sound.field48;
+    out->field80 = sound.field4C;
+    out->flag1E = sound.flag50;
+    out->field20 = sound.field54;
+    out->soundUid = soundUid;
+    out->field8C = 0;
+    out->field90 = 0;
+    out->field94 = 0;
+    out->customParamCount = sound.customParamCount;
+    out->customParams = sound.customParams;
+    return 1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::GetEmitterInfo  (binary VA: 0x101a330)
 // Original: vox::VoxSoundPackXML::GetEmitterInfo
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::GetEmitterInfo(vox::VoxSoundPackXMLInternalData::Self **self, char *a2, vox::emitter::CreationSettings::Self *a3)
+int vox::VoxSoundPackXML::GetEmitterInfo(
+    vox::VoxSoundPackXMLInternalData::Self **self,
+    char *soundName,
+    vox::emitter::CreationSettings::Self *outSettings)
 {
-  int result;
-  int SoundUid;
+    if (*self == nullptr)
+        return 0;
 
-  result = 0;
-  if ( *self != nullptr )
-  {
-    SoundUid = vox::VoxSoundPackXML::GetSoundUid(self, a2);
-    return vox::VoxSoundPackXML::GetEmitterInfo((vox::VoxSoundPackXML::Self *)self, SoundUid, a3);
-  }
-  return result;
+    const int soundUid = vox::VoxSoundPackXML::GetSoundUid(self, soundName);
+    return vox::VoxSoundPackXML::GetEmitterInfo(
+        reinterpret_cast<vox::VoxSoundPackXML::Self *>(self),
+        soundUid,
+        outSettings);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::GetSoundCustomParam  (binary VA: 0x101a390)
 // Original: vox::VoxSoundPackXML::GetSoundCustomParam
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::GetSoundCustomParam(vox::VoxSoundPackXML::Self *self, int a2, int a3, const char **a4)
+int vox::VoxSoundPackXML::GetSoundCustomParam(vox::VoxSoundPackXML::Self *self, int soundUid, int paramIndex, const char **outValue)
 {
-  int v4;
-  int result;
-  int v6;
-  int v7;
+    auto *data = *reinterpret_cast<VoxSoundPackXMLInternalDataLayout **>(self);
+    if (data == nullptr || soundUid < 0)
+        return 0;
 
-  v4 = *(uint32_t *)self;
-  result = 0;
-  if ( *(uint32_t *)self != 0 && a2 >= 0 )
-  {
-    v6 = *(uint32_t *)(v4 + 24);
-    if ( a2 < (int32_t)(-1431655765 * (((int32_t)(*(uint32_t *)(v4 + 28) - v6)) >> 5)) )
+    const int soundCount = static_cast<int>(data->soundsEnd - data->soundsBegin);
+    if (soundUid >= soundCount)
+        return 0;
+
+    const SoundXMLDefLayout &sound = data->soundsBegin[soundUid];
+    if (sound.customParamCount > paramIndex)
     {
-      v7 = v6 + 96 * a2;
-      if ( (int32_t)*(uint32_t *)(v7 + 88) > a3 )
-      {
-        *a4 = *(const char **)(*(uint32_t *)(v7 + 92) + 4 * a3);
+        *outValue = sound.customParams[paramIndex];
         return 1;
-      }
-      else
-      {
-        *a4 = nullptr;
-      }
     }
-  }
-  return result;
+
+    *outValue = nullptr;
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::GetSoundCustomParam  (binary VA: 0x101a420)
 // Original: vox::VoxSoundPackXML::GetSoundCustomParam
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::GetSoundCustomParam(vox::VoxSoundPackXMLInternalData::Self **self, char *a2, int a3, char **a4)
+int vox::VoxSoundPackXML::GetSoundCustomParam(
+    vox::VoxSoundPackXMLInternalData::Self **self,
+    char *soundName,
+    int paramIndex,
+    char **outValue)
 {
-  int result;
-  int SoundUid;
+    if (*self == nullptr)
+        return 0;
 
-  result = 0;
-  if ( *self != nullptr )
-  {
-    SoundUid = vox::VoxSoundPackXML::GetSoundUid(self, a2);
-    return vox::VoxSoundPackXML::GetSoundCustomParam((vox::VoxSoundPackXML::Self *)self, SoundUid, a3, (const char **)a4);
-  }
-  return result;
+    const int soundUid = vox::VoxSoundPackXML::GetSoundUid(self, soundName);
+    return vox::VoxSoundPackXML::GetSoundCustomParam(
+        reinterpret_cast<vox::VoxSoundPackXML::Self *>(self),
+        soundUid,
+        paramIndex,
+        const_cast<const char **>(outValue));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::GetEventUid  (binary VA: 0x101a480)
 // Original: vox::VoxSoundPackXML::GetEventUid
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::GetEventUid(vox::VoxSoundPackXMLInternalData::Self **self, char *a2)
+int vox::VoxSoundPackXML::GetEventUid(vox::VoxSoundPackXMLInternalData::Self **self, char *eventName)
 {
-  if ( *self != nullptr )
-    return vox::VoxSoundPackXMLInternalData::GetUid(*self, a2, 0);
-  else
-    return -1;
+    if (*self == nullptr)
+        return -1;
+    return vox::VoxSoundPackXMLInternalData::GetUid(*self, eventName, 0);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::GetEventInfo  (binary VA: 0x101a4c0)
 // Original: vox::VoxSoundPackXML::GetEventInfo
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::GetEventInfo(int a1, int a2, int a3)
+int vox::VoxSoundPackXML::GetEventInfo(int selfAddr, int eventUid, int outInfoAddr)
 {
-  int result;
-  int v4;
-  int v5;
-  int v6;
+    auto *data = *reinterpret_cast<VoxSoundPackXMLInternalDataLayout **>(static_cast<uintptr_t>(static_cast<uint32_t>(selfAddr)));
+    if (data == nullptr || eventUid < 0)
+        return 0;
 
-  result = 0;
-  if ( *(uint32_t *)a1 != 0
-    && a2 >= 0
-    && a2 < (int32_t)(-1227133513 * (((int32_t)(*(uint32_t *)(*(uint32_t *)a1 + 64) - *(uint32_t *)(*(uint32_t *)a1 + 60))) >> 3)) )
-  {
-    v4 = 56 * a2;
-    *(uint32_t *)a3 = a2;
-    *(uint32_t *)(a3 + 4) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)a1 + 60) + 56 * a2);
-    v5 = *(uint32_t *)(*(uint32_t *)a1 + 60) + 56 * a2;
-    v6 = ((int32_t)(*(uint32_t *)(v5 + 16) - *(uint32_t *)(v5 + 12))) >> 2;
-    *(uint32_t *)(a3 + 8) = 0;
-    *(uint32_t *)(a3 + 12) = v6;
-    if ( v6 != 0 )
-      *(uint32_t *)(a3 + 8) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)a1 + 60) + v4 + 12);
-    *(uint32_t *)(a3 + 16) = *(int16_t *)(*(uint32_t *)(*(uint32_t *)a1 + 60) + v4 + 24);
-    *(uint16_t *)(a3 + 20) = *(uint16_t *)(*(uint32_t *)(*(uint32_t *)a1 + 60) + v4 + 26);
-    *(uint16_t *)(a3 + 22) = *(uint16_t *)(*(uint32_t *)(*(uint32_t *)a1 + 60) + v4 + 28);
-    *(uint32_t *)(a3 + 24) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)a1 + 60) + v4 + 32);
-    *(uint32_t *)(a3 + 28) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)a1 + 60) + v4 + 36);
-    *(uint32_t *)(a3 + 32) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)a1 + 60) + v4 + 48);
-    *(uint32_t *)(a3 + 36) = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)a1 + 60) + v4 + 52);
+    const int eventCount = static_cast<int>(data->eventsEnd - data->eventsBegin);
+    if (eventUid >= eventCount)
+        return 0;
+
+    const EventXMLDefLayout &ev = data->eventsBegin[eventUid];
+    auto *out = reinterpret_cast<EventInfoOutLayout *>(static_cast<uintptr_t>(static_cast<uint32_t>(outInfoAddr)));
+    const int32_t soundCount = static_cast<int32_t>(ev.soundUids.end - ev.soundUids.begin);
+
+    out->eventUid = eventUid;
+    out->name = ev.name;
+    out->soundUids = (soundCount != 0) ? ev.soundUids.begin : nullptr;
+    out->soundUidCount = soundCount;
+    out->playMode = static_cast<int32_t>(static_cast<int16_t>(ev.playMode));
+    out->noRepeatCount = static_cast<uint16_t>(ev.noRepeatCount);
+    out->probability = static_cast<uint16_t>(ev.probability);
+    out->cooldownSec = ev.cooldownSec;
+    out->limitMode = ev.limitMode;
+    out->customParamCount = ev.customParamCount;
+    out->customParams = ev.customParams;
     return 1;
-  }
-  return result;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::GetEventInfo  (binary VA: 0x101a5c0)
 // Original: vox::VoxSoundPackXML::GetEventInfo
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::GetEventInfo(vox::VoxSoundPackXMLInternalData::Self **a1, char *a2, int a3)
+int vox::VoxSoundPackXML::GetEventInfo(vox::VoxSoundPackXMLInternalData::Self **self, char *eventName, int outInfoAddr)
 {
-  int result;
-  int EventUid;
+    if (*self == nullptr)
+        return 0;
 
-  result = 0;
-  if ( *a1 != nullptr )
-  {
-    EventUid = vox::VoxSoundPackXML::GetEventUid(a1, a2);
-    return vox::VoxSoundPackXML::GetEventInfo((int)(uintptr_t)(a1), EventUid, a3);
-  }
-  return result;
+    const int eventUid = vox::VoxSoundPackXML::GetEventUid(self, eventName);
+    return vox::VoxSoundPackXML::GetEventInfo(static_cast<int>(reinterpret_cast<uintptr_t>(self)), eventUid, outInfoAddr);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::GetEventSoundUid  (binary VA: 0x101a620)
 // Original: vox::VoxSoundPackXML::GetEventSoundUid
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::GetEventSoundUid(vox::VoxSoundPackXML::Self *self, int a2, int *a3)
+int vox::VoxSoundPackXML::GetEventSoundUid(vox::VoxSoundPackXML::Self *self, int eventUid, int *outSoundUid)
 {
-  int result;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  long double Time; // fst7
-  int v10;
-  float v11; // xmm0_4
-  double v12; // xmm0_8
-  int v13;
-  double v14; // xmm2_8
-  double v15; // xmm0_8
-  int v16;
-  uint16_t v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  uint32_t *v25;
-  bool v26; // cc
-  uint32_t *v27;
-  int v28;
-  void *v29;
-  int v30;
-  int16_t v31;
-  int v32;
-  unsigned int v33;
-  unsigned int v34;
-  char *v35;
-  uint32_t *v36;
-  char *v37;
-  uint32_t *v38;
-  int v39;
-  char *v40;
-  int v41;
-  int v42;
-  char *v43;
-  uint32_t *v44;
-  int v45;
-  int v46;
-  int v47;
-  int v48;
-  uint32_t *v49;
-  char *v50;
-  size_t v51;
+    auto *data = *reinterpret_cast<VoxSoundPackXMLInternalDataLayout **>(self);
+    if (data == nullptr || eventUid < 0)
+        return 0;
 
-  result = 0;
-  v4 = *(uint32_t *)self;
-  if ( *(uint32_t *)self == 0 )
-    return result;
-  if ( a2 < 0 )
-    return result;
-  v5 = *(uint32_t *)(v4 + 60);
-  if ( a2 >= (int32_t)(-1227133513 * (((int32_t)(*(uint32_t *)(v4 + 64) - v5)) >> 3)) )
-    return result;
-  v6 = 56 * a2;
-  v7 = v5 + 56 * a2;
-  v8 = ((int32_t)(*(uint32_t *)(v7 + 16) - *(uint32_t *)(v7 + 12))) >> 2;
-  if ( v8 <= 0 )
-    return result;
-  if ( *(uint32_t *)(v7 + 36) == 1 )
-  {
-    v12 = *(double *)(v7 + 40);
-    if ( v12 < 0.0 )
+    const int eventCount = static_cast<int>(data->eventsEnd - data->eventsBegin);
+    if (eventUid >= eventCount)
+        return 0;
+
+    EventXMLDefLayout &ev = data->eventsBegin[eventUid];
+    const int soundCount = static_cast<int>(ev.soundUids.end - ev.soundUids.begin);
+    if (soundCount <= 0)
+        return 0;
+
+    if (ev.limitMode == 1)
     {
-      *(uint64_t *)(v7 + 40) = 0;
-      v7 = *(uint32_t *)(*(uint32_t *)self + 60) + v6;
-      v12 = *(double *)(v7 + 40);
-    }
-    *(double *)(v7 + 40) = v12 - 1.0;
-    v13 = *(uint32_t *)(*(uint32_t *)self + 60) + v6;
-    v14 = *(float *)(v13 + 32);
-    v15 = *(double *)(v13 + 40);
-    if ( v15 > v14 )
-    {
-      *(double *)(v13 + 40) = v14;
-      v13 = *(uint32_t *)(*(uint32_t *)self + 60) + v6;
-      v15 = *(double *)(v13 + 40);
-    }
-    if ( v15 >= 0.0 )
-    {
-      *a3 = -1;
-      return 1;
-    }
-    *(double *)(v13 + 40) = *(float *)(v13 + 32) + v15;
-  }
-  else
-  {
-    Time = GetTime();
-    v10 = *(uint32_t *)(*(uint32_t *)self + 60) + v6;
-    v11 = (double)Time - *(double *)(v10 + 40);
-    if ( v11 < 0.0 )
-    {
-      *(double *)(v10 + 40) = Time;
-      v11 = 0.0;
-      v10 = v6 + *(uint32_t *)(*(uint32_t *)self + 60);
-    }
-    if ( v11 < *(float *)(v10 + 32) )
-      goto LABEL_31;
-    *(double *)(v10 + 40) = Time;
-  }
-  v16 = lrand48();
-  v45 = v6 + *(uint32_t *)(*(uint32_t *)self + 60);
-  if ( v16 % 100 >= *(int16_t *)(v45 + 28) )
-  {
-LABEL_31:
-    *a3 = -1;
-    return 1;
-  }
-  v17 = *(uint16_t *)(v45 + 24);
-  if ( v17 != 0 )
-  {
-    if ( v17 <= 2u )
-    {
-      v30 = v6 + *(uint32_t *)(*(uint32_t *)self + 60);
-      v31 = *(uint16_t *)(v45 + 30);
-      v32 = v31;
-      if ( v31 >= v8 )
-      {
-        *(uint16_t *)(v45 + 30) = 0;
-        v31 = *(uint16_t *)(*(uint32_t *)(*(uint32_t *)self + 60) + v6 + 30);
-        v30 = *(uint32_t *)(*(uint32_t *)self + 60) + v6;
-        v32 = v31;
-      }
-      *(uint16_t *)(v30 + 30) = v31 + 1;
-      *a3 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 60) + v6 + 12) + 4 * v32);
-      return 1;
+        double counter = ReadEventLastTrigger(ev);
+        if (counter < 0.0)
+            counter = 0.0;
+        counter -= 1.0;
+
+        const double maxInterval = static_cast<double>(ev.cooldownSec);
+        if (counter > maxInterval)
+            counter = maxInterval;
+
+        WriteEventLastTrigger(ev, counter);
+        if (counter >= 0.0)
+        {
+            *outSoundUid = -1;
+            return 1;
+        }
+        WriteEventLastTrigger(ev, static_cast<double>(ev.cooldownSec) + counter);
     }
     else
     {
-      return 1;
+        const double now = static_cast<double>(GetTime());
+        float elapsed = static_cast<float>(now - ReadEventLastTrigger(ev));
+        if (elapsed < 0.0f)
+        {
+            WriteEventLastTrigger(ev, now);
+            elapsed = 0.0f;
+        }
+        if (elapsed < ev.cooldownSec)
+        {
+            *outSoundUid = -1;
+            return 1;
+        }
+        WriteEventLastTrigger(ev, now);
     }
-  }
-  else
-  {
-    v18 = *(uint32_t *)(v45 + 16) - *(uint32_t *)(v45 + 12);
-    v19 = lrand48();
-    v20 = v18 >> 2;
-    *a3 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 60) + v6 + 12) + 4 * (v19 % v20));
-    v39 = v19 % v20;
-    v47 = v6 + *(uint32_t *)(*(uint32_t *)self + 60) + 4;
-    v21 = VoxAllocInternal(0xCu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-    if ( v21 != -8 )
-      *(uint32_t *)(v21 + 8) = *a3;
-    sub_1901920(v21, v47);
-    v22 = *(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 60) + v6 + 12);
-    *(uint32_t *)(v22 + 4 * v39) = *(uint32_t *)(v22 + 4 * v20 - 4);
-    *(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 60) + v6 + 16) -= 4;
-    v23 = *(uint32_t *)(*(uint32_t *)self + 60) + v6;
-    v42 = *(uint32_t *)(v23 + 4);
-    v24 = 0;
-    if ( v23 + 4 != v42 )
+
+    if ((static_cast<int>(lrand48()) % 100) >= ev.probability)
     {
-      v25 = *(uint32_t **)(v23 + 4);
-      do
-      {
-        v25 = (uint32_t *)*v25;
-        ++v24;
-      }
-      while ( (uint32_t *)(v23 + 4) != v25 );
+        *outSoundUid = -1;
+        return 1;
     }
-    v26 = *(int16_t *)(v23 + 26) < v24;
-    v27 = *(uint32_t **)(v23 + 16);
-    if ( v26 || (result = 1, ((unsigned int)(uintptr_t)(v27) - *(uint32_t *)(v23 + 12)) >> 2 == 0) )
+
+    if (ev.playMode == 0)
     {
-      if ( *(uint32_t **)(v23 + 20) == v27 )
-      {
-        v33 = ((int32_t)((int)(uintptr_t)(v27) - *(uint32_t *)(v23 + 12))) >> 2;
-        v34 = 1;
-        if ( v33 == 0 || (v34 = 2 * v33, v48 = 0x3FFFFFFF, v33 <= 2 * v33) && v34 <= 0x3FFFFFFF )
-          v48 = v34;
-        v40 = *(char **)(v23 + 16);
-        v41 = ((int32_t)((int)(uintptr_t)(v27) - *(uint32_t *)(v23 + 12))) >> 2;
-        v51 = 4 * v48;
-        v46 = VoxAllocInternal(4 * v48, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-        v49 = (uint32_t *)(v46 + 4 * v41);
-        if ( v49 != nullptr )
-          *v49 = *(uint32_t *)(v42 + 8);
-        v35 = *(char **)(v23 + 12);
-        v36 = (uint32_t *)v46;
-        v43 = v35;
-        if ( v40 != v35 )
+        // Random selection without immediate repeats: move picked UID into historyList.
+        const int availableCount = static_cast<int>(ev.soundUids.end - ev.soundUids.begin);
+        const int pickIdx = static_cast<int>(lrand48()) % availableCount;
+        const int32_t pickedUid = ev.soundUids.begin[pickIdx];
+        *outSoundUid = pickedUid;
+
+        auto *histNode = reinterpret_cast<Int32ListNode *>(VoxInternalNew(sizeof(Int32ListNode)));
+        if (histNode != nullptr)
+            histNode->value = pickedUid;
+        sub_1901920(static_cast<int>(reinterpret_cast<uintptr_t>(histNode)), &ev.historyList);
+
+        ev.soundUids.begin[pickIdx] = ev.soundUids.begin[availableCount - 1];
+        --ev.soundUids.end;
+
+        int historyCount = 0;
+        for (ListNodeHeader *node = ev.historyList.next; node != &ev.historyList; node = node->next)
+            ++historyCount;
+
+        if (ev.noRepeatCount < historyCount || ev.soundUids.begin == ev.soundUids.end)
         {
-          do
-          {
-            if ( v36 != nullptr )
-              *v36 = *(uint32_t *)v35;
-            v35 += 4;
-            ++v36;
-          }
-          while ( v40 != v35 );
-          v36 = (uint32_t *)(v46 + 4 * ((unsigned int)(v40 - (v43 + 4)) >> 2) + 4);
+            auto *oldestNode = reinterpret_cast<Int32ListNode *>(ev.historyList.next);
+            AppendInt32ToVector(ev.soundUids, oldestNode->value);
+            sub_1901940(oldestNode);
+            VoxFreeInternal(oldestNode);
         }
-        v44 = v36 + 1;
-        v50 = *(char **)(v23 + 16);
-        if ( v40 != v50 )
-        {
-          v37 = v40;
-          v38 = v36 + 1;
-          do
-          {
-            if ( v38 != nullptr )
-              *v38 = *(uint32_t *)v37;
-            v37 += 4;
-            ++v38;
-          }
-          while ( v50 != v37 );
-          v44 += ((unsigned int)(v50 - (v40 + 4)) >> 2) + 1;
-        }
-        if ( *(uint32_t *)(v23 + 12) != 0 )
-          VoxFreeInternal(*(void **)(v23 + 12));
-        *(uint32_t *)(v23 + 12) = v46;
-        *(uint32_t *)(v23 + 16) = (uint32_t)(uintptr_t)(v44);
-        *(uint32_t *)(v23 + 20) = v51 + v46;
-      }
-      else
-      {
-        v28 = 0;
-        if ( v27 != nullptr )
-        {
-          *v27 = *(uint32_t *)(v42 + 8);
-          v28 = *(uint32_t *)(v23 + 16);
-        }
-        *(uint32_t *)(v23 + 16) = v28 + 4;
-      }
-      v29 = *(void **)(*(uint32_t *)(*(uint32_t *)self + 60) + v6 + 4);
-      sub_1901940(v29);
-      VoxFreeInternal(v29);
-      return 1;
+        return 1;
     }
-  }
-  return result;
+
+    if (ev.playMode <= 2u)
+    {
+        if (static_cast<int>(static_cast<int16_t>(ev.sequentialCursor)) >= soundCount)
+            ev.sequentialCursor = 0;
+        const int index = static_cast<int>(static_cast<int16_t>(ev.sequentialCursor));
+        ev.sequentialCursor = static_cast<uint16_t>(index + 1);
+        *outSoundUid = ev.soundUids.begin[index];
+        return 1;
+    }
+
+    return 1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::GetEventSoundUid  (binary VA: 0x101aaf0)
 // Original: vox::VoxSoundPackXML::GetEventSoundUid
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::GetEventSoundUid(vox::VoxSoundPackXMLInternalData::Self **self, char *a2, int *a3)
+int vox::VoxSoundPackXML::GetEventSoundUid(vox::VoxSoundPackXMLInternalData::Self **self, char *eventName, int *outSoundUid)
 {
-  int result;
-  int EventUid;
+    if (*self == nullptr)
+        return 0;
 
-  result = 0;
-  if ( *self != nullptr )
-  {
-    EventUid = vox::VoxSoundPackXML::GetEventUid(self, a2);
-    return vox::VoxSoundPackXML::GetEventSoundUid((vox::VoxSoundPackXML::Self *)self, EventUid, a3);
-  }
-  return result;
+    const int eventUid = vox::VoxSoundPackXML::GetEventUid(self, eventName);
+    return vox::VoxSoundPackXML::GetEventSoundUid(
+        reinterpret_cast<vox::VoxSoundPackXML::Self *>(self),
+        eventUid,
+        outSoundUid);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::GetEmitterInfoFromSoundOrEvent  (binary VA: 0x101ab50)
 // Original: vox::VoxSoundPackXML::GetEmitterInfoFromSoundOrEvent
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::GetEmitterInfoFromSoundOrEvent(vox::VoxSoundPackXMLInternalData::Self **self, char *a2, vox::emitter::CreationSettings::Self *a3)
+int vox::VoxSoundPackXML::GetEmitterInfoFromSoundOrEvent(
+    vox::VoxSoundPackXMLInternalData::Self **self,
+    char *name,
+    vox::emitter::CreationSettings::Self *outSettings)
 {
-  int v3;
-  char EmitterInfo;
-  char EventSoundUid;
-  int v7[4];
+    if (*self == nullptr)
+        return 0;
 
-  v3 = 0;
-  if ( *self != nullptr )
-  {
-    EmitterInfo = vox::VoxSoundPackXML::GetEmitterInfo(self, a2, a3);
-    v3 = 1;
-    if ( EmitterInfo == 0 )
+    if (static_cast<uint8_t>(vox::VoxSoundPackXML::GetEmitterInfo(self, name, outSettings)) != 0)
+        return 1;
+
+    int eventSoundUid = 0;
+    if (static_cast<uint8_t>(vox::VoxSoundPackXML::GetEventSoundUid(self, name, &eventSoundUid)) != 0)
     {
-      EventSoundUid = vox::VoxSoundPackXML::GetEventSoundUid(self, a2, v7);
-      v3 = 0;
-      if ( EventSoundUid != 0 )
-        return vox::VoxSoundPackXML::GetEmitterInfo((vox::VoxSoundPackXML::Self *)self, v7[0], a3);
+        return vox::VoxSoundPackXML::GetEmitterInfo(
+            reinterpret_cast<vox::VoxSoundPackXML::Self *>(self),
+            eventSoundUid,
+            outSettings);
     }
-  }
-  return v3;
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::ResetEvent  (binary VA: 0x101abf0)
 // Original: vox::VoxSoundPackXML::ResetEvent
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::ResetEvent(vox::VoxSoundPackXML::Self *self, int a2)
+int vox::VoxSoundPackXML::ResetEvent(vox::VoxSoundPackXML::Self *self, int eventUid)
 {
-  int result;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  uint32_t *v9;
-  int v10;
-  void *v11;
-  int v12;
-  unsigned int v13;
-  uint32_t *v14;
-  char *v15;
-  uint32_t *v16;
-  char *v17;
-  char *v18;
-  uint32_t *v19;
-  void *v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  unsigned int v25;
-  char *v26;
-  char *v27;
-  int v28;
-  unsigned int v29;
-  int v30;
-  char *v31;
+    auto *data = *reinterpret_cast<VoxSoundPackXMLInternalDataLayout **>(self);
+    if (data == nullptr || eventUid < 0)
+        return 0;
 
-  result = 0;
-  v3 = *(uint32_t *)self;
-  if ( *(uint32_t *)self != 0 && a2 >= 0 )
-  {
-    v4 = *(uint32_t *)(v3 + 60);
-    if ( a2 < (int32_t)(-1227133513 * (((int32_t)(*(uint32_t *)(v3 + 64) - v4)) >> 3)) )
+    const int eventCount = static_cast<int>(data->eventsEnd - data->eventsBegin);
+    if (eventUid >= eventCount)
+        return 0;
+
+    EventXMLDefLayout &ev = data->eventsBegin[eventUid];
+    const int soundCount = static_cast<int>(ev.soundUids.end - ev.soundUids.begin);
+    if (ev.playMode == 2)
+        ev.sequentialCursor = static_cast<uint16_t>(static_cast<int>(lrand48()) % soundCount);
+    else
+        ev.sequentialCursor = static_cast<uint16_t>(soundCount);
+
+    while (ev.historyList.next != &ev.historyList)
     {
-      v5 = 56 * a2;
-      v6 = v4 + 56 * a2;
-      if ( *(uint16_t *)(v6 + 24) == 2 )
-      {
-        v21 = lrand48();
-        v5 = 56 * a2;
-        *(uint16_t *)(v6 + 30) = v21
-                            % ((int32_t)(*(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 60) + 56 * a2 + 16)
-                              - *(uint32_t *)(*(uint32_t *)(*(uint32_t *)self + 60) + 56 * a2 + 12)) >> 2);
-      }
-      else
-      {
-        *(uint16_t *)(v6 + 30) = ((int32_t)(*(uint32_t *)(v6 + 16) - *(uint32_t *)(v6 + 12))) >> 2;
-      }
-      while ( 1 )
-      {
-        v7 = *(uint32_t *)(*(uint32_t *)self + 60) + v5;
-        v8 = *(uint32_t *)(v7 + 4);
-        if ( v7 + 4 == v8 )
-          break;
-        v9 = *(uint32_t **)(v7 + 4);
-        do
-          v9 = (uint32_t *)*v9;
-        while ( (uint32_t *)(v7 + 4) != v9 );
-        v31 = *(char **)(v7 + 16);
-        if ( v31 == *(char **)(v7 + 20) )
-        {
-          v12 = (int)(uintptr_t)(&v31[-*(uint32_t *)(v7 + 12)]) >> 2;
-          v28 = 4;
-          v25 = v12;
-          if ( v12 != 0 )
-          {
-            v13 = 2 * v12;
-            if ( v25 > v13 || v13 > 0x3FFFFFFF )
-              v28 = -4;
-            else
-              v28 = 8 * v25;
-          }
-          v24 = *(uint32_t *)(v7 + 4);
-          v23 = v5;
-          v30 = VoxAllocInternal(v28, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-          v29 = v30 + 4;
-          v5 = v23;
-          v14 = (uint32_t *)(v30 + 4 * v25);
-          if ( v14 != nullptr )
-            *v14 = *(uint32_t *)(v24 + 8);
-          v26 = *(char **)(v7 + 12);
-          if ( v31 != v26 )
-          {
-            v15 = *(char **)(v7 + 12);
-            v16 = (uint32_t *)v30;
-            do
-            {
-              if ( v16 != nullptr )
-                *v16 = *(uint32_t *)v15;
-              v15 += 4;
-              ++v16;
-            }
-            while ( v31 != v15 );
-            v29 = v30 + 4 * ((unsigned int)(v31 - (v26 + 4)) >> 2) + 8;
-          }
-          v27 = *(char **)(v7 + 16);
-          if ( v31 != v27 )
-          {
-            v17 = *(char **)(v7 + 16);
-            v18 = v31;
-            v19 = (uint32_t *)v29;
-            do
-            {
-              if ( v19 != nullptr )
-                *v19 = *(uint32_t *)v18;
-              v18 += 4;
-              ++v19;
-            }
-            while ( v17 != v18 );
-            v29 += 4 * ((unsigned int)(v27 - (v31 + 4)) >> 2) + 4;
-          }
-          v20 = *(void **)(v7 + 12);
-          if ( v20 != nullptr )
-          {
-            VoxFreeInternal(v20);
-            v5 = v23;
-          }
-          *(uint32_t *)(v7 + 12) = v30;
-          *(uint32_t *)(v7 + 16) = v29;
-          *(uint32_t *)(v7 + 20) = v28 + v30;
-        }
-        else
-        {
-          v10 = 0;
-          if ( v31 != nullptr )
-          {
-            *(uint32_t *)v31 = *(uint32_t *)(v8 + 8);
-            v10 = *(uint32_t *)(v7 + 16);
-          }
-          *(uint32_t *)(v7 + 16) = v10 + 4;
-        }
-        v11 = *(void **)(*(uint32_t *)(*(uint32_t *)self + 60) + v5 + 4);
-        v22 = v5;
-        sub_1901940(v11);
-        VoxFreeInternal(v11);
-        v5 = v22;
-      }
-      result = 1;
-      *(uint64_t *)(v7 + 40) = 0xC12E847E00000000LL;
+        auto *frontNode = reinterpret_cast<Int32ListNode *>(ev.historyList.next);
+        AppendInt32ToVector(ev.soundUids, frontNode->value);
+        sub_1901940(frontNode);
+        VoxFreeInternal(frontNode);
     }
-  }
-  return result;
+
+    WriteEventLastTrigger(ev, kResetEventTimestamp);
+    return 1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::ResetEvent  (binary VA: 0x101aeb0)
 // Original: vox::VoxSoundPackXML::ResetEvent
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::ResetEvent(vox::VoxSoundPackXMLInternalData::Self **self, char *a2)
+int vox::VoxSoundPackXML::ResetEvent(vox::VoxSoundPackXMLInternalData::Self **self, char *eventName)
 {
-  int result;
-  int EventUid;
+    if (*self == nullptr)
+        return 0;
 
-  result = 0;
-  if ( *self != nullptr )
-  {
-    EventUid = vox::VoxSoundPackXML::GetEventUid(self, a2);
-    return vox::VoxSoundPackXML::ResetEvent((vox::VoxSoundPackXML::Self *)self, EventUid);
-  }
-  return result;
+    const int eventUid = vox::VoxSoundPackXML::GetEventUid(self, eventName);
+    return vox::VoxSoundPackXML::ResetEvent(reinterpret_cast<vox::VoxSoundPackXML::Self *>(self), eventUid);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::GetEventSize  (binary VA: 0x101af00)
 // Original: vox::VoxSoundPackXML::GetEventSize
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::GetEventSize(vox::VoxSoundPackXML::Self *self, int a2)
+int vox::VoxSoundPackXML::GetEventSize(vox::VoxSoundPackXML::Self *self, int eventUid)
 {
-  int v2;
-  int result;
-  int v4;
+    auto *data = *reinterpret_cast<VoxSoundPackXMLInternalDataLayout **>(self);
+    if (data == nullptr || eventUid < 0)
+        return -1;
 
-  v2 = *(uint32_t *)self;
-  result = -1;
-  if ( *(uint32_t *)self != 0 && a2 >= 0 )
-  {
-    v4 = *(uint32_t *)(v2 + 60);
-    if ( a2 < (int32_t)(-1227133513 * (((int32_t)(*(uint32_t *)(v2 + 64) - v4)) >> 3)) )
-      return ((int32_t)(*(uint32_t *)(v4 + 56 * a2 + 16) - *(uint32_t *)(v4 + 56 * a2 + 12))) >> 2;
-  }
-  return result;
+    const int eventCount = static_cast<int>(data->eventsEnd - data->eventsBegin);
+    if (eventUid >= eventCount)
+        return -1;
+
+    const EventXMLDefLayout &ev = data->eventsBegin[eventUid];
+    return static_cast<int>(ev.soundUids.end - ev.soundUids.begin);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::GetEventSize  (binary VA: 0x101af40)
 // Original: vox::VoxSoundPackXML::GetEventSize
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::GetEventSize(vox::VoxSoundPackXMLInternalData::Self **self, char *a2)
+int vox::VoxSoundPackXML::GetEventSize(vox::VoxSoundPackXMLInternalData::Self **self, char *eventName)
 {
-  int EventUid;
+    if (*self == nullptr)
+        return -1;
 
-  if ( *self == nullptr )
-    return -1;
-  EventUid = vox::VoxSoundPackXML::GetEventUid(self, a2);
-  return vox::VoxSoundPackXML::GetEventSize((vox::VoxSoundPackXML::Self *)self, EventUid);
+    const int eventUid = vox::VoxSoundPackXML::GetEventUid(self, eventName);
+    return vox::VoxSoundPackXML::GetEventSize(reinterpret_cast<vox::VoxSoundPackXML::Self *>(self), eventUid);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::GetEventCustomParam  (binary VA: 0x101afa0)
 // Original: vox::VoxSoundPackXML::GetEventCustomParam
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::GetEventCustomParam(vox::VoxSoundPackXML::Self *self, int a2, int a3, const char **a4)
+int vox::VoxSoundPackXML::GetEventCustomParam(vox::VoxSoundPackXML::Self *self, int eventUid, int paramIndex, const char **outValue)
 {
-  int v4;
-  int result;
-  int v6;
-  int v7;
+    auto *data = *reinterpret_cast<VoxSoundPackXMLInternalDataLayout **>(self);
+    if (data == nullptr || eventUid < 0)
+        return 0;
 
-  v4 = *(uint32_t *)self;
-  result = 0;
-  if ( *(uint32_t *)self != 0 && a2 >= 0 )
-  {
-    v6 = *(uint32_t *)(v4 + 60);
-    if ( a2 < (int32_t)(-1227133513 * (((int32_t)(*(uint32_t *)(v4 + 64) - v6)) >> 3)) )
+    const int eventCount = static_cast<int>(data->eventsEnd - data->eventsBegin);
+    if (eventUid >= eventCount)
+        return 0;
+
+    const EventXMLDefLayout &ev = data->eventsBegin[eventUid];
+    if (ev.customParamCount > paramIndex)
     {
-      v7 = v6 + 56 * a2;
-      if ( (int32_t)*(uint32_t *)(v7 + 48) > a3 )
-      {
-        *a4 = *(const char **)(*(uint32_t *)(v7 + 52) + 4 * a3);
+        *outValue = ev.customParams[paramIndex];
         return 1;
-      }
-      else
-      {
-        *a4 = nullptr;
-      }
     }
-  }
-  return result;
+
+    *outValue = nullptr;
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::GetEventCustomParam  (binary VA: 0x101b030)
 // Original: vox::VoxSoundPackXML::GetEventCustomParam
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::GetEventCustomParam(vox::VoxSoundPackXMLInternalData::Self **self, char *a2, int a3, char **a4)
+int vox::VoxSoundPackXML::GetEventCustomParam(
+    vox::VoxSoundPackXMLInternalData::Self **self,
+    char *eventName,
+    int paramIndex,
+    char **outValue)
 {
-  int result;
-  int EventUid;
+    if (*self == nullptr)
+        return 0;
 
-  result = 0;
-  if ( *self != nullptr )
-  {
-    EventUid = vox::VoxSoundPackXML::GetEventUid(self, a2);
-    return vox::VoxSoundPackXML::GetEventCustomParam((vox::VoxSoundPackXML::Self *)self, EventUid, a3, (const char **)a4);
-  }
-  return result;
+    const int eventUid = vox::VoxSoundPackXML::GetEventUid(self, eventName);
+    return vox::VoxSoundPackXML::GetEventCustomParam(
+        reinterpret_cast<vox::VoxSoundPackXML::Self *>(self),
+        eventUid,
+        paramIndex,
+        const_cast<const char **>(outValue));
 }
 
 // ----------------------------------------------------------------------------
@@ -1059,46 +1055,42 @@ int vox::VoxSoundPackXML::GetEventCustomParam(vox::VoxSoundPackXMLInternalData::
 // ----------------------------------------------------------------------------
 int vox::VoxSoundPackXML::AutoSetupGroups(vox::VoxSoundPackXML::Self *self)
 {
-  int result;
-  unsigned int v2;
-  vox::VoxEngine::Self *VoxEngine;
-  struct {
-    uint32_t fields[4];
-    char enable;
-  } groupSettings;
+    auto *data = *reinterpret_cast<VoxSoundPackXMLInternalDataLayout **>(self);
+    if (data == nullptr)
+        return 0;
 
-  result = 0;
-  if ( *(uint32_t *)self != 0 )
-  {
-    VoxEngine = vox::VoxEngine::GetVoxEngine();
-    result = 1;
-    if ( -858993459 * (((int32_t)(*(uint32_t *)(*(uint32_t *)self + 40) - *(uint32_t *)(*(uint32_t *)self + 36))) >> 4) != 0 )
+    vox::VoxEngine::Self *engine = vox::VoxEngine::GetVoxEngine();
+    const size_t groupCount = static_cast<size_t>(data->groupsEnd - data->groupsBegin);
+    for (size_t i = 0; i < groupCount; ++i)
     {
-      v2 = 0;
-      do
-      {
-        groupSettings.fields[0] = 0;
-        groupSettings.fields[1] = 0;
-        groupSettings.fields[2] = 1065353216;
-        groupSettings.fields[3] = 1065353216;
-        groupSettings.enable = 1;
-        vox::VoxSoundPackXML::GetGroupInfo((int *)self, v2, (int)(uintptr_t)(&groupSettings));
-        if ( v2 != 0 )
+        struct {
+            uint32_t name;
+            uint32_t field04;
+            float    volume;
+            float    pitch;
+            uint8_t  enabled;
+        } groupSettings{0, 0, 1.0f, 1.0f, 1};
+
+        vox::VoxSoundPackXML::GetGroupInfo(
+            reinterpret_cast<int *>(self),
+            static_cast<unsigned int>(i),
+            static_cast<int>(reinterpret_cast<uintptr_t>(&groupSettings)));
+
+        if (i == 0)
         {
-          if ( vox::VoxEngine::AddGroup((int)(uintptr_t)(VoxEngine), (int)(uintptr_t)(&groupSettings)) == -1 )
+            vox::VoxEngine::ReconfigureGroup(
+                static_cast<int>(reinterpret_cast<uintptr_t>(engine)),
+                0,
+                static_cast<int>(reinterpret_cast<uintptr_t>(&groupSettings)));
+        }
+        else if (vox::VoxEngine::AddGroup(
+                     static_cast<int>(reinterpret_cast<uintptr_t>(engine)),
+                     static_cast<int>(reinterpret_cast<uintptr_t>(&groupSettings))) == -1)
+        {
             return 0;
         }
-        else
-        {
-          vox::VoxEngine::ReconfigureGroup((int)(uintptr_t)(VoxEngine), 0, (int)(uintptr_t)(&groupSettings));
-        }
-        ++v2;
-      }
-      while ( v2 < -858993459 * (((int32_t)(*(uint32_t *)(*(uint32_t *)self + 40) - *(uint32_t *)(*(uint32_t *)self + 36))) >> 4) );
-      return 1;
     }
-  }
-  return result;
+    return 1;
 }
 
 // ----------------------------------------------------------------------------
@@ -1107,54 +1099,44 @@ int vox::VoxSoundPackXML::AutoSetupGroups(vox::VoxSoundPackXML::Self *self)
 // ----------------------------------------------------------------------------
 int vox::VoxSoundPackXML::AutoSetupBanks(vox::VoxSoundPackXML::Self *self)
 {
-  int result;
-  unsigned int v2;
-  vox::VoxEngine::Self *VoxEngine;
-  union {
-    alignas(16) uint8_t _g4_raw[48];
-    uint32_t _m0[10];
-    struct { uint8_t _p[40]; char _m; } _s1;
-    struct { uint8_t _p[44]; int _m; } _s2;
-  } _g4_u0;
-  uint32_t (&v4)[10] = _g4_u0._m0;
-  char &v5 = _g4_u0._s1._m;
-  int &v6 = _g4_u0._s2._m;
+    auto *data = *reinterpret_cast<VoxSoundPackXMLInternalDataLayout **>(self);
+    if (data == nullptr)
+        return 0;
 
-  result = 0;
-  if ( *(uint32_t *)self != 0 )
-  {
-    VoxEngine = vox::VoxEngine::GetVoxEngine();
-    result = 1;
-    if ( -1227133513 * (((int32_t)(*(uint32_t *)(*(uint32_t *)self + 52) - *(uint32_t *)(*(uint32_t *)self + 48))) >> 2) != 0 )
+    vox::VoxEngine::Self *engine = vox::VoxEngine::GetVoxEngine();
+    const size_t bankCount = static_cast<size_t>(data->banksEnd - data->banksBegin);
+    for (size_t i = 0; i < bankCount; ++i)
     {
-      v2 = 0;
-      do
-      {
-        v4[0] = 0;
-        v4[1] = -2147483647;
-        v4[2] = 4;
-        v4[8] = 4;
-        v4[9] = 0;
-        v5 = 0;
-        v6 = 0;
-        memset(&v4[3], 255, 20);
-        vox::VoxSoundPackXML::GetBankInfo((int *)self, v2, (int)(uintptr_t)(v4));
-        if ( v2 != 0 )
+        alignas(4) uint32_t bankSettings[12]{};
+        bankSettings[0] = 0;
+        bankSettings[1] = 0x80000001u; // -2147483647
+        bankSettings[2] = 4;
+        std::memset(&bankSettings[3], 0xFF, 20);
+        bankSettings[8] = 4;
+        bankSettings[9] = 0;
+        bankSettings[10] = 0;
+        bankSettings[11] = 0;
+
+        vox::VoxSoundPackXML::GetBankInfo(
+            reinterpret_cast<int *>(self),
+            static_cast<unsigned int>(i),
+            static_cast<int>(reinterpret_cast<uintptr_t>(bankSettings)));
+
+        if (i == 0)
         {
-          if ( vox::VoxEngine::AddPriorityBank((int)(uintptr_t)(VoxEngine), (int)(uintptr_t)(v4)) == -1 )
+            vox::VoxEngine::ReconfigurePriorityBank(
+                static_cast<int>(reinterpret_cast<uintptr_t>(engine)),
+                0,
+                static_cast<int>(reinterpret_cast<uintptr_t>(bankSettings)));
+        }
+        else if (vox::VoxEngine::AddPriorityBank(
+                     static_cast<int>(reinterpret_cast<uintptr_t>(engine)),
+                     static_cast<int>(reinterpret_cast<uintptr_t>(bankSettings))) == -1)
+        {
             return 0;
         }
-        else
-        {
-          vox::VoxEngine::ReconfigurePriorityBank((int)(uintptr_t)(VoxEngine), 0, (int)(uintptr_t)(v4));
-        }
-        ++v2;
-      }
-      while ( v2 < -1227133513 * (((int32_t)(*(uint32_t *)(*(uint32_t *)self + 52) - *(uint32_t *)(*(uint32_t *)self + 48))) >> 2) );
-      return 1;
     }
-  }
-  return result;
+    return 1;
 }
 
 // ----------------------------------------------------------------------------
@@ -1163,12 +1145,10 @@ int vox::VoxSoundPackXML::AutoSetupBanks(vox::VoxSoundPackXML::Self *self)
 // ----------------------------------------------------------------------------
 int vox::VoxSoundPackXML::GetSoundCount(vox::VoxSoundPackXML::Self *self)
 {
-  int result;
-
-  result = 0;
-  if ( *(uint32_t *)self != 0 )
-    return -1431655765 * (((int32_t)(*(uint32_t *)(*(uint32_t *)self + 28) - *(uint32_t *)(*(uint32_t *)self + 24))) >> 5);
-  return result;
+    auto *data = *reinterpret_cast<VoxSoundPackXMLInternalDataLayout **>(self);
+    if (data == nullptr)
+        return 0;
+    return static_cast<int>(data->soundsEnd - data->soundsBegin);
 }
 
 // ----------------------------------------------------------------------------
@@ -1177,12 +1157,10 @@ int vox::VoxSoundPackXML::GetSoundCount(vox::VoxSoundPackXML::Self *self)
 // ----------------------------------------------------------------------------
 int vox::VoxSoundPackXML::GetBankCount(vox::VoxSoundPackXML::Self *self)
 {
-  int result;
-
-  result = 0;
-  if ( *(uint32_t *)self != 0 )
-    return -1227133513 * (((int32_t)(*(uint32_t *)(*(uint32_t *)self + 52) - *(uint32_t *)(*(uint32_t *)self + 48))) >> 2);
-  return result;
+    auto *data = *reinterpret_cast<VoxSoundPackXMLInternalDataLayout **>(self);
+    if (data == nullptr)
+        return 0;
+    return static_cast<int>(data->banksEnd - data->banksBegin);
 }
 
 // ----------------------------------------------------------------------------
@@ -1191,12 +1169,10 @@ int vox::VoxSoundPackXML::GetBankCount(vox::VoxSoundPackXML::Self *self)
 // ----------------------------------------------------------------------------
 int vox::VoxSoundPackXML::GetGroupCount(vox::VoxSoundPackXML::Self *self)
 {
-  int result;
-
-  result = 0;
-  if ( *(uint32_t *)self != 0 )
-    return -858993459 * (((int32_t)(*(uint32_t *)(*(uint32_t *)self + 40) - *(uint32_t *)(*(uint32_t *)self + 36))) >> 4);
-  return result;
+    auto *data = *reinterpret_cast<VoxSoundPackXMLInternalDataLayout **>(self);
+    if (data == nullptr)
+        return 0;
+    return static_cast<int>(data->groupsEnd - data->groupsBegin);
 }
 
 // ----------------------------------------------------------------------------
@@ -1205,243 +1181,74 @@ int vox::VoxSoundPackXML::GetGroupCount(vox::VoxSoundPackXML::Self *self)
 // ----------------------------------------------------------------------------
 int vox::VoxSoundPackXML::GetEventCount(vox::VoxSoundPackXML::Self *self)
 {
-  int result;
-
-  result = 0;
-  if ( *(uint32_t *)self != 0 )
-    return -1227133513 * (((int32_t)(*(uint32_t *)(*(uint32_t *)self + 64) - *(uint32_t *)(*(uint32_t *)self + 60))) >> 3);
-  return result;
+    auto *data = *reinterpret_cast<VoxSoundPackXMLInternalDataLayout **>(self);
+    if (data == nullptr)
+        return 0;
+    return static_cast<int>(data->eventsEnd - data->eventsBegin);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::LoadXML  (binary VA: 0x1020650)
 // Original: vox::VoxSoundPackXML::LoadXML
 // ----------------------------------------------------------------------------
-int vox::VoxSoundPackXML::LoadXML(vox::VoxSoundPackXMLInternalData::Self **self, const char *a2)
+int vox::VoxSoundPackXML::LoadXML(vox::VoxSoundPackXMLInternalData::Self **self, const char *xmlPath)
 {
-  int XML_Tiny;
-  vox::VoxSoundPackXMLInternalData::Self *v3;
-  void *v4;
-  void *v5;
-  vox::VoxSoundPackXMLInternalData::Self *v6;
-  vox::VoxSoundPackXMLInternalData::Self *v7;
-  int v8;
-  void **v9;
-  vox::VoxSoundPackXMLInternalData::Self *v10;
-  vox::VoxSoundPackXMLInternalData::Self *v11;
-  int v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  uint32_t *v15;
-  uint32_t *v16;
-  vox::VoxSoundPackXMLInternalData::Self *v17;
-  int v18;
-  void **v19;
-  uint32_t *v20;
-  uint32_t *v21;
-  vox::FileSystemStdio::Self *Instance;
-  vox::FileSystemStdio::Self *v23;
-  int v24;
-  int v25;
-  int v26;
-  vox::Self *v27;
-  vox::Self *v29;
-  vox::VoxSoundPackXMLInternalData::Self *v30;
-  vox::VoxSoundPackXMLInternalData::Self *v31;
-  vox::VoxSoundPackXMLInternalData::Self *v32;
-  vox::VoxSoundPackXMLInternalData::Self *v33;
-  vox::VoxSoundPackXMLInternalData::Self *v34;
-  vox::VoxSoundPackXMLInternalData::Self *v35;
-  uint32_t *v36;
-  vox::VoxSoundPackXMLInternalData::Self *v37;
-  vox::VoxSoundPackXMLInternalData::Self *v38;
-  char *v39;
-  vox::VoxSoundPackXMLInternalData::Self *v40;
+    auto *data = reinterpret_cast<VoxSoundPackXMLInternalDataLayout *>(*self);
+    if (data == nullptr)
+        return 0;
 
-  XML_Tiny = 0;
-  v3 = *self;
-  if ( *self != nullptr )
-  {
-    VoxFreeInternal(*((void **)v3 + 3));
-    v4 = *((void **)v3 + 4);
-    *((uint32_t *)v3 + 3) = 0;
-    VoxFreeInternal(v4);
-    v5 = *((void **)v3 + 5);
-    *((uint32_t *)v3 + 4) = 0;
-    VoxFreeInternal(v5);
-    *((uint32_t *)v3 + 5) = 0;
-    v6 = *self;
-    v7 = *((vox::VoxSoundPackXMLInternalData::Self **)*self + 7);
-    v30 = *((vox::VoxSoundPackXMLInternalData::Self **)*self + 6);
-    if ( v30 != v7 )
+    ClearInternalDataContents(data);
+
+    auto *fs = reinterpret_cast<void *>(vox::FileSystemInterface::GetInstance());
+    if (fs == nullptr)
+        return 0;
+
+    void *file = G4_VCALL<void *>(fs, kVtableFsOpenFile, xmlPath, kFileModeReadBinary);
+    if (file == nullptr)
+        return 0;
+
+    G4_VCALL<void>(file, kVtableFileSeek, 0, kSeekEnd);
+    const int fileSize = G4_VCALL<int>(file, kVtableFileTell);
+    G4_VCALL<void>(file, kVtableFileSeek, 0, kSeekSet);
+
+    auto *buffer = reinterpret_cast<char *>(VoxAllocInternal(
+        static_cast<size_t>(fileSize) + 1u,
+        0,
+        static_cast<int>(reinterpret_cast<uintptr_t>("F:/G4/G4_UP8Shop/lib/vox/src/vox_soundpack_xml.cpp")),
+        static_cast<int>(reinterpret_cast<uintptr_t>("LoadXML")),
+        483));
+    if (buffer == nullptr)
     {
-      v8 = *((uint32_t *)*self + 6);
-      do
-      {
-        if ( *(uint32_t *)(v8 + 4) != 0 )
-          VoxFreeInternal(*(void **)(v8 + 4));
-        if ( *(uint32_t *)(v8 + 8) != 0 )
-          VoxFreeInternal(*(void **)(v8 + 8));
-        if ( *(uint32_t *)(v8 + 20) != 0 )
-          VoxFreeInternal(*(void **)(v8 + 20));
-        v9 = *(void ***)(v8 + 92);
-        if ( v9 != nullptr )
-        {
-          if ( *v9 != nullptr )
-          {
-            VoxFreeInternal(*v9);
-            v9 = *(void ***)(v8 + 92);
-          }
-          VoxFreeInternal(v9);
-        }
-        v8 += 96;
-      }
-      while ( v7 != (vox::VoxSoundPackXMLInternalData::Self *)v8 );
+        G4_VCALL<void>(fs, kVtableFsCloseFile, file);
+        return 0;
     }
-    *((uint32_t *)v6 + 7) = (uint32_t)(uintptr_t)(v30);
-    v38 = *self;
-    v10 = *((vox::VoxSoundPackXMLInternalData::Self **)*self + 9);
-    v31 = *((vox::VoxSoundPackXMLInternalData::Self **)*self + 10);
-    if ( v10 != v31 )
-    {
-      v11 = *((vox::VoxSoundPackXMLInternalData::Self **)*self + 9);
-      do
-      {
-        v12 = *((uint32_t *)v11 + 1);
-        if ( (uint32_t *)(v12 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v12 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy((void *)(v12 - 12));
-        }
-        v13 = (uint32_t *)(*(uint32_t *)v11 - 12);
-        if ( v13 != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(*(uint32_t *)v11 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v13);
-        }
-        v11 = (vox::VoxSoundPackXMLInternalData::Self *)((char *)v11 + 80);
-      }
-      while ( v31 != v11 );
-    }
-    *((uint32_t *)v38 + 10) = (uint32_t)(uintptr_t)(v10);
-    v32 = *self;
-    v14 = *((uint32_t **)*self + 13);
-    v36 = *((uint32_t **)*self + 12);
-    if ( v36 != v14 )
-    {
-      v15 = *((uint32_t **)*self + 12);
-      do
-      {
-        v16 = (uint32_t *)(*v15 - 12);
-        if ( v16 != dword_213B808 && __sync_fetch_and_add((volatile int32_t *)(*v15 - 4), 0xFFFFFFFF) <= 0 )
-          g4_std::string::Rep::M_destroy(v16);
-        v15 += 7;
-      }
-      while ( v14 != v15 );
-    }
-    *((uint32_t *)v32 + 13) = (uint32_t)(uintptr_t)(v36);
-    v40 = *self;
-    v17 = *((vox::VoxSoundPackXMLInternalData::Self **)*self + 15);
-    v33 = v17;
-    v37 = *((vox::VoxSoundPackXMLInternalData::Self **)*self + 16);
-    if ( v17 != v37 )
-    {
-      v18 = *((uint32_t *)*self + 15);
-      v39 = (char *)v17 + 4;
-      do
-      {
-        if ( *(uint32_t *)v18 != 0 )
-          VoxFreeInternal(*(void **)v18);
-        v19 = *(void ***)(v18 + 52);
-        if ( v19 != nullptr )
-        {
-          if ( *v19 != nullptr )
-          {
-            VoxFreeInternal(*v19);
-            v19 = *(void ***)(v18 + 52);
-          }
-          VoxFreeInternal(v19);
-        }
-        if ( *(uint32_t *)(v18 + 12) != 0 )
-          VoxFreeInternal(*(void **)(v18 + 12));
-        v20 = *(uint32_t **)&v39[v18 - (uint32_t)(uintptr_t)(v33)];
-        if ( v20 != (uint32_t *)(v18 + 4) )
-        {
-          while ( 1 )
-          {
-            v21 = (uint32_t *)*v20;
-            VoxFreeInternal(v20);
-            if ( v21 == (uint32_t *)(v18 + 4) )
-              break;
-            v20 = v21;
-          }
-        }
-        v18 += 56;
-      }
-      while ( v37 != (vox::VoxSoundPackXMLInternalData::Self *)v18 );
-    }
-    XML_Tiny = 0;
-    *((uint32_t *)v40 + 16) = (uint32_t)(uintptr_t)(v33);
-    *((uint32_t *)*self + 19) = *((uint32_t *)*self + 18);
-    *((uint32_t *)*self + 22) = *((uint32_t *)*self + 21);
-    Instance = reinterpret_cast<vox::FileSystemStdio::Self *>(vox::FileSystemInterface::GetInstance());
-    v23 = Instance;
-    if ( Instance != nullptr )
-    {
-      v24 = G4_VCALL<int>(Instance, 8, a2, 6);
-      v25 = v24;
-      if ( v24 != 0 )
-      {
-        G4_VCALL<void>(v24, 12, 0, 2);
-        v34 = (vox::VoxSoundPackXMLInternalData::Self *)G4_VCALL<int>(v25, 16);
-        G4_VCALL<void>(v25, 12, 0, 0);
-        v26 = VoxAllocInternal(
-                (size_t)v34 + 1,
-                0,
-                (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_soundpack_xml.cpp"),
-                (int)(uintptr_t)("LoadXML"),
-                483);
-        if ( v26 != 0 )
-        {
-          *((uint8_t *)v34 + v26) = 0;
-          v29 = (vox::Self *)v26;
-          v35 = (vox::VoxSoundPackXMLInternalData::Self *)G4_VCALL<int>(v25, 8, v26, v34, 1);
-          G4_VCALL<void>(v23, 12, v25);
-          v27 = v29;
-          if ( v35 == (vox::VoxSoundPackXMLInternalData::Self *)((char *)&dword_0 + 1) )
-          {
-            XML_Tiny = vox::LoadXML_Tiny(v29, *self);
-            v27 = v29;
-          }
-          VoxFreeInternal(v27);
-        }
-        else
-        {
-          G4_VCALL<void>(v23, 12, v25);
-        }
-      }
-    }
-  }
-  return XML_Tiny;
+
+    buffer[fileSize] = '\0';
+    const int readCount = G4_VCALL<int>(file, kVtableFileRead, buffer, fileSize, 1);
+    G4_VCALL<void>(fs, kVtableFsCloseFile, file);
+
+    int loaded = 0;
+    if (readCount == 1)
+        loaded = vox::LoadXML_Tiny(reinterpret_cast<vox::Self *>(buffer), *self);
+
+    VoxFreeInternal(buffer);
+    return loaded;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxSoundPackXML::Construct  (binary VA: 0x1020a20)
 // Original: vox::VoxSoundPackXML::VoxSoundPackXML
 // ----------------------------------------------------------------------------
-vox::VoxSoundPackXML::Self * vox::VoxSoundPackXML::Construct(vox::VoxSoundPackXMLInternalData::Self **self, char *a2)
+vox::VoxSoundPackXML::Self *vox::VoxSoundPackXML::Construct(vox::VoxSoundPackXMLInternalData::Self **self, char *xmlPath)
 {
-  vox::VoxSoundPackXMLInternalData::Self *v2;
-
-  v2 = (vox::VoxSoundPackXMLInternalData::Self *)VoxAllocInternal(
-                                             0x68u,
-                                             0,
-                                             (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_soundpack_xml.cpp"),
-                                             (int)(uintptr_t)("VoxSoundPackXML"),
-                                             445);
-  vox::VoxSoundPackXMLInternalData::Construct(v2);
-  *self = v2;
-  return (vox::VoxSoundPackXML::Self *)vox::VoxSoundPackXML::LoadXML(self, a2);
+    auto *internalData = reinterpret_cast<vox::VoxSoundPackXMLInternalData::Self *>(VoxAllocInternal(
+        sizeof(VoxSoundPackXMLInternalDataLayout),
+        0,
+        static_cast<int>(reinterpret_cast<uintptr_t>("F:/G4/G4_UP8Shop/lib/vox/src/vox_soundpack_xml.cpp")),
+        static_cast<int>(reinterpret_cast<uintptr_t>("VoxSoundPackXML")),
+        445));
+    vox::VoxSoundPackXMLInternalData::Construct(internalData);
+    *self = internalData;
+    return reinterpret_cast<vox::VoxSoundPackXML::Self *>(
+        static_cast<uintptr_t>(vox::VoxSoundPackXML::LoadXML(self, xmlPath)));
 }
-
-

@@ -1,40 +1,43 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_Ambience.h"
 
+namespace {
+
+constexpr const char *kAmbienceSourcePath = "F:/G4/G4_UP8Shop/lib/vox/Plugins/ambiences/vox_ambiences.cpp";
+
+} // namespace
+
 // ----------------------------------------------------------------------------
 // Function: vox::Ambience::Construct  (binary VA: 0xfd1ad0)
 // Original: vox::Ambience::Ambience
 // ----------------------------------------------------------------------------
-int * vox::Ambience::Construct(int *a1, int a2)
+int * vox::Ambience::Construct(int *self, int params)
 {
-  int v2;
-
-  v2 = VoxAllocInternal(
-         0x54u,
-         0,
-         (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/Plugins/ambiences/vox_ambiences.cpp"),
-         (int)(uintptr_t)("Ambience"),
-         1024);
-  vox::AmbienceInternal::Construct(v2, a2);
-  *a1 = v2;
-  return a1;
+  const int internalObj = VoxAllocInternal(
+      0x54u,
+      0,
+      static_cast<int>(reinterpret_cast<uintptr_t>(kAmbienceSourcePath)),
+      static_cast<int>(reinterpret_cast<uintptr_t>("Ambience")),
+      1024);
+  vox::AmbienceInternal::Construct(internalObj, params);
+  *self = internalObj;
+  return self;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::Ambience::GetLastPositionOffset  (binary VA: 0xfd1b40)
 // Original: vox::Ambience::GetLastPositionOffset
 // ----------------------------------------------------------------------------
-float * vox::Ambience::GetLastPositionOffset(float **self, float *a2, float *a3, float *a4)
+float * vox::Ambience::GetLastPositionOffset(float **self, float *outX, float *outY, float *outZ)
 {
-  float *result;
+  if (*self != nullptr)
+    return vox::AmbienceInternal::GetLastPositionOffset(
+        reinterpret_cast<vox::AmbienceInternal::Self *>(*self), outX, outY, outZ);
 
-  result = *self;
-  if ( *self != nullptr )
-    return vox::AmbienceInternal::GetLastPositionOffset((vox::AmbienceInternal::Self *)result, a2, a3, a4);
-  *a2 = 0.0;
-  *a3 = 0.0;
-  *a4 = 0.0;
-  return result;
+  *outX = 0.0f;
+  *outY = 0.0f;
+  *outZ = 0.0f;
+  return nullptr;
 }
 
 // ----------------------------------------------------------------------------
@@ -43,26 +46,21 @@ float * vox::Ambience::GetLastPositionOffset(float **self, float *a2, float *a3,
 // ----------------------------------------------------------------------------
 int vox::Ambience::IsValid(vox::AmbienceInternal::Self **self)
 {
-  int result;
-
-  result = 0;
-  if ( *self != nullptr )
-    return vox::AmbienceInternal::IsValid(*self);
-  return result;
+  if (*self == nullptr)
+    return 0;
+  return vox::AmbienceInternal::IsValid(*self);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::Ambience::Pause  (binary VA: 0xfd1be0)
 // Original: vox::Ambience::Pause
 // ----------------------------------------------------------------------------
-vox::AmbienceInternal::Self * vox::Ambience::Pause(long double a1, vox::AmbienceInternal::Self **self)
+vox::AmbienceInternal::Self * vox::Ambience::Pause(long double unusedFp, vox::AmbienceInternal::Self **self)
 {
-  vox::AmbienceInternal::Self *result;
-
-  result = *self;
-  if ( *self != nullptr )
-    return (vox::AmbienceInternal::Self *)vox::AmbienceInternal::Pause(a1, *self);
-  return result;
+  if (*self == nullptr)
+    return nullptr;
+  return reinterpret_cast<vox::AmbienceInternal::Self *>(
+      static_cast<uintptr_t>(vox::AmbienceInternal::Pause(unusedFp, *self)));
 }
 
 // ----------------------------------------------------------------------------
@@ -71,26 +69,22 @@ vox::AmbienceInternal::Self * vox::Ambience::Pause(long double a1, vox::Ambience
 // ----------------------------------------------------------------------------
 vox::AmbienceInternal::Self * vox::Ambience::Play(vox::AmbienceInternal::Self **self)
 {
-  vox::AmbienceInternal::Self *result;
-
-  result = *self;
-  if ( *self != nullptr )
-    return (vox::AmbienceInternal::Self *)vox::AmbienceInternal::Play(0.0L, *self);
-  return result;
+  if (*self == nullptr)
+    return nullptr;
+  return reinterpret_cast<vox::AmbienceInternal::Self *>(
+      static_cast<uintptr_t>(vox::AmbienceInternal::Play(0.0L, *self)));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::Ambience::Play  (binary VA: 0xfd1c40)
 // Original: vox::Ambience::Play
 // ----------------------------------------------------------------------------
-vox::AmbienceInternal::Self * vox::Ambience::Play(vox::AmbienceInternal::Self **a2, uint8_t *a3)
+vox::AmbienceInternal::Self * vox::Ambience::Play(vox::AmbienceInternal::Self **self, uint8_t *playImmediately)
 {
-  vox::AmbienceInternal::Self *result;
-
-  result = *a2;
-  if ( *a2 != nullptr )
-    return (vox::AmbienceInternal::Self *)vox::AmbienceInternal::Play(0.0L, *a2, a3);
-  return result;
+  if (*self == nullptr)
+    return nullptr;
+  return reinterpret_cast<vox::AmbienceInternal::Self *>(
+      static_cast<uintptr_t>(vox::AmbienceInternal::Play(0.0L, *self, playImmediately)));
 }
 
 // ----------------------------------------------------------------------------
@@ -99,40 +93,34 @@ vox::AmbienceInternal::Self * vox::Ambience::Play(vox::AmbienceInternal::Self **
 // ----------------------------------------------------------------------------
 vox::AmbienceInternal::Self * vox::Ambience::Stop(vox::AmbienceInternal::Self **self)
 {
-  vox::AmbienceInternal::Self *result;
-
-  result = *self;
-  if ( *self != nullptr )
-    return (vox::AmbienceInternal::Self *)vox::AmbienceInternal::Stop(*self);
-  return result;
+  if (*self == nullptr)
+    return nullptr;
+  return reinterpret_cast<vox::AmbienceInternal::Self *>(
+      static_cast<uintptr_t>(vox::AmbienceInternal::Stop(*self)));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::Ambience::Resume  (binary VA: 0xfd1ca0)
 // Original: vox::Ambience::Resume
 // ----------------------------------------------------------------------------
-vox::AmbienceInternal::Self * vox::Ambience::Resume(long double a1, vox::AmbienceInternal::Self **self)
+vox::AmbienceInternal::Self * vox::Ambience::Resume(long double unusedFp, vox::AmbienceInternal::Self **self)
 {
-  vox::AmbienceInternal::Self *result;
-
-  result = *self;
-  if ( *self != nullptr )
-    return (vox::AmbienceInternal::Self *)vox::AmbienceInternal::Resume(a1, *self);
-  return result;
+  if (*self == nullptr)
+    return nullptr;
+  return reinterpret_cast<vox::AmbienceInternal::Self *>(
+      static_cast<uintptr_t>(vox::AmbienceInternal::Resume(unusedFp, *self)));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::Ambience::Update  (binary VA: 0xfd1cd0)
 // Original: vox::Ambience::Update
 // ----------------------------------------------------------------------------
-vox::AmbienceInternal::Self * vox::Ambience::Update(long double a1, vox::AmbienceInternal::Self **self)
+vox::AmbienceInternal::Self * vox::Ambience::Update(long double unusedFp, vox::AmbienceInternal::Self **self)
 {
-  vox::AmbienceInternal::Self *result;
-
-  result = *self;
-  if ( *self != nullptr )
-    return (vox::AmbienceInternal::Self *)vox::AmbienceInternal::Update(a1, *self);
-  return result;
+  if (*self == nullptr)
+    return nullptr;
+  return reinterpret_cast<vox::AmbienceInternal::Self *>(
+      static_cast<uintptr_t>(vox::AmbienceInternal::Update(unusedFp, *self)));
 }
 
 // ----------------------------------------------------------------------------
@@ -141,7 +129,7 @@ vox::AmbienceInternal::Self * vox::Ambience::Update(long double a1, vox::Ambienc
 // ----------------------------------------------------------------------------
 void vox::Ambience::Destroy(vox::AmbienceInternal::Self **self)
 {
-  if ( *self != nullptr )
+  if (*self != nullptr)
   {
     vox::AmbienceInternal::Destroy(*self);
     VoxFreeInternal(*self);
@@ -162,18 +150,16 @@ int vox::Ambience::UnloadAmbiences()
 // Function: vox::Ambience::LoadAmbiences  (binary VA: 0xfd30f0)
 // Original: vox::Ambience::LoadAmbiences
 // ----------------------------------------------------------------------------
-int vox::Ambience::LoadAmbiences(vox::Ambience::Self *self)
+int vox::Ambience::LoadAmbiences(vox::Ambience::Self *filePath)
 {
-  return vox::AmbienceInternal::LoadAmbiences(self);
+  return vox::AmbienceInternal::LoadAmbiences(reinterpret_cast<vox::AmbienceInternal::Self *>(filePath));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::Ambience::AddAmbiences  (binary VA: 0xfd31b0)
 // Original: vox::Ambience::AddAmbiences
 // ----------------------------------------------------------------------------
-int vox::Ambience::AddAmbiences(vox::Ambience::Self *self)
+int vox::Ambience::AddAmbiences(vox::Ambience::Self *filePath)
 {
-  return vox::AmbienceInternal::AddAmbiences(self);
+  return vox::AmbienceInternal::AddAmbiences(reinterpret_cast<vox::AmbienceInternal::Self *>(filePath));
 }
-
-

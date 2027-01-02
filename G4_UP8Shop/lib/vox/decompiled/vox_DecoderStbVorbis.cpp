@@ -1,7 +1,26 @@
 #include "Core/Utils/DecompTypes.h"
 #include "VoxLegacyDecls.h"
 #include "vox_DecoderStbVorbis.h"
-extern "C" void g4r_fe9390(void);
+
+#include <cstddef>
+#include <cstdint>
+
+namespace {
+
+// Verified layout of vox::DecoderStbVorbis (sizeof = 12).
+struct DecoderStbVorbisLayout {
+    uint32_t vtable;   // +0x00
+    int     *vorbis;   // +0x04
+    uint32_t field08;  // +0x08
+};
+static_assert(offsetof(DecoderStbVorbisLayout, vorbis) == 0x04, "DecoderStbVorbisLayout::vorbis offset");
+static_assert(sizeof(DecoderStbVorbisLayout) == 12, "DecoderStbVorbisLayout size");
+
+constexpr int32_t  kVtableOffsetDestroy       = 0;
+constexpr uint32_t kDecoderStbVorbisCursorSize = 0x2cu;
+constexpr int      kDecoderTypeVorbis          = 2;
+
+} // namespace
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderStbVorbis::Destroy  (binary VA: 0xfe9300)
@@ -9,10 +28,11 @@ extern "C" void g4r_fe9390(void);
 // ----------------------------------------------------------------------------
 void vox::DecoderStbVorbis::Destroy(vox::DecoderStbVorbis::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208CF88);
-  if ( *((uint32_t *)self + 1) != 0 )
-    stb_vorbis_close(*((uint32_t *)self + 1));
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&off_206AF28);
+    auto *decoder = reinterpret_cast<DecoderStbVorbisLayout *>(self);
+    decoder->vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208CF88));
+    if (decoder->vorbis != nullptr)
+        stb_vorbis_close(decoder->vorbis);
+    decoder->vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_206AF28));
 }
 
 // ----------------------------------------------------------------------------
@@ -21,35 +41,40 @@ void vox::DecoderStbVorbis::Destroy(vox::DecoderStbVorbis::Self *self)
 // ----------------------------------------------------------------------------
 void vox::DecoderStbVorbis::Destroy_eafe9350(vox::DecoderStbVorbis::Self *self)
 {
-  vox::DecoderStbVorbis::Destroy(self);
-  opDelete(self);
+    vox::DecoderStbVorbis::Destroy(self);
+    opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderStbVorbis::DestroyCursor  (binary VA: 0xfe9390)
 // Original: vox::DecoderStbVorbis::DestroyCursor
 // ----------------------------------------------------------------------------
-int vox::DecoderStbVorbis::DestroyCursor(vox::DecoderStbVorbis::Self *self, vox::DecoderCursorInterface::Self *a2)
+int vox::DecoderStbVorbis::DestroyCursor(vox::DecoderStbVorbis::Self *self, vox::DecoderCursorInterface::Self *cursor)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fe9390)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
+    (void)self;
+    if (cursor == nullptr)
+        return 0;
+
+    G4_VCALL<void>(cursor, kVtableOffsetDestroy);
+    return VoxFreeInternal(cursor);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderStbVorbis::CreateNewCursor  (binary VA: 0xfea1c0)
 // Original: vox::DecoderStbVorbis::CreateNewCursor
 // ----------------------------------------------------------------------------
-int vox::DecoderStbVorbis::CreateNewCursor(vox::DecoderStbVorbis::Self *self, vox::StreamCursorInterface::Self *a2)
+int vox::DecoderStbVorbis::CreateNewCursor(
+    vox::DecoderStbVorbis::Self *self, vox::StreamCursorInterface::Self *streamCursor)
 {
-  int v2;
-
-  v2 = VoxAllocInternal(
-         0x2Cu,
-         0,
-         (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_stbvorbis.cpp"),
-         (int)(uintptr_t)("CreateNewCursor"),
-         85);
-  vox::DecoderStbVorbisCursor::Construct(v2, (int)(uintptr_t)(self), a2);
-  return v2;
+    const int cursorMem = VoxAllocInternal(
+        kDecoderStbVorbisCursorSize,
+        0,
+        static_cast<int>(reinterpret_cast<uintptr_t>("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_stbvorbis.cpp")),
+        static_cast<int>(reinterpret_cast<uintptr_t>("CreateNewCursor")),
+        85);
+    vox::DecoderStbVorbisCursor::Construct(
+        cursorMem, static_cast<int>(reinterpret_cast<uintptr_t>(self)), streamCursor);
+    return cursorMem;
 }
 
 // ----------------------------------------------------------------------------
@@ -58,7 +83,7 @@ int vox::DecoderStbVorbis::CreateNewCursor(vox::DecoderStbVorbis::Self *self, vo
 // ----------------------------------------------------------------------------
 int vox::DecoderStbVorbis::GetType()
 {
-  return 2;
+    return kDecoderTypeVorbis;
 }
 
 // ----------------------------------------------------------------------------
@@ -67,7 +92,5 @@ int vox::DecoderStbVorbis::GetType()
 // ----------------------------------------------------------------------------
 int vox::DecoderStbVorbis::GetParam()
 {
-  return 0;
+    return 0;
 }
-
-

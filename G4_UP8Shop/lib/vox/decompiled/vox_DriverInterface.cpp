@@ -2,13 +2,15 @@
 #include "VoxLegacyDecls.h"
 #include "vox_DriverInterface.h"
 
+#include <cstdint>
+
 // ----------------------------------------------------------------------------
 // Function: vox::DriverInterface::Destroy  (binary VA: 0x10084b0)
 // Original: vox::DriverInterface::~DriverInterface
 // ----------------------------------------------------------------------------
 void vox::DriverInterface::Destroy(vox::DriverInterface::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D5C8);
+    *reinterpret_cast<uint32_t *>(self) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208D5C8));
 }
 
 // ----------------------------------------------------------------------------
@@ -17,7 +19,6 @@ void vox::DriverInterface::Destroy(vox::DriverInterface::Self *self)
 // ----------------------------------------------------------------------------
 void vox::DriverInterface::Reset()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
@@ -26,7 +27,6 @@ void vox::DriverInterface::Reset()
 // ----------------------------------------------------------------------------
 void vox::DriverInterface::RampOut()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
@@ -35,7 +35,6 @@ void vox::DriverInterface::RampOut()
 // ----------------------------------------------------------------------------
 void vox::DriverInterface::RampIn()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
@@ -44,7 +43,6 @@ void vox::DriverInterface::RampIn()
 // ----------------------------------------------------------------------------
 void vox::DriverInterface::Update()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
@@ -53,7 +51,6 @@ void vox::DriverInterface::Update()
 // ----------------------------------------------------------------------------
 void vox::DriverInterface::SetDSPParameter()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
@@ -62,7 +59,7 @@ void vox::DriverInterface::SetDSPParameter()
 // ----------------------------------------------------------------------------
 int vox::DriverInterface::SetOutputMode()
 {
-  return 0;
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -71,7 +68,7 @@ int vox::DriverInterface::SetOutputMode()
 // ----------------------------------------------------------------------------
 int vox::DriverInterface::GetOutputMode()
 {
-  return 1;
+    return 1;
 }
 
 // ----------------------------------------------------------------------------
@@ -80,7 +77,7 @@ int vox::DriverInterface::GetOutputMode()
 // ----------------------------------------------------------------------------
 int vox::DriverInterface::SetMicrophoneCallback()
 {
-  return 0;
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -89,7 +86,6 @@ int vox::DriverInterface::SetMicrophoneCallback()
 // ----------------------------------------------------------------------------
 void vox::DriverInterface::RemoveMicrophoneCallback()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
@@ -98,7 +94,7 @@ void vox::DriverInterface::RemoveMicrophoneCallback()
 // ----------------------------------------------------------------------------
 int vox::DriverInterface::Serialize()
 {
-  return -1;
+    return -1;
 }
 
 // ----------------------------------------------------------------------------
@@ -107,8 +103,6 @@ int vox::DriverInterface::Serialize()
 // ----------------------------------------------------------------------------
 void vox::DriverInterface::Destroy_ea10085f0(vox::DriverInterface::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D5C8);
-  opDelete(self);
+    *reinterpret_cast<uint32_t *>(self) = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208D5C8));
+    opDelete(self);
 }
-
-

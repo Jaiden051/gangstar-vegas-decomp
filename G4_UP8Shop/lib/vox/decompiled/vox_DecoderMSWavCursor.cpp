@@ -1,26 +1,240 @@
 #include "Core/Utils/DecompTypes.h"
 #include "VoxLegacyDecls.h"
 #include "vox_DecoderMSWavCursor.h"
-extern "C" void g4r_fe59d0(void);
-extern "C" void g4r_fe5a50(void);
-extern "C" void g4r_fe5ad0(void);
-extern "C" void g4r_fe5b50(void);
-extern "C" void g4r_fe5be0(void);
-extern "C" void g4r_fe67d0(void);
-extern "C" void g4r_fe6da0(void);
+
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+
+namespace {
+
+struct WaveDataNode {
+    uint32_t      fileOffset;  // +0x00
+    uint32_t      dataSize;    // +0x04
+    WaveDataNode *next;        // +0x08
+};
+static_assert(sizeof(WaveDataNode) == 12, "WaveDataNode size");
+
+// Verified layout of vox::WaveChunk (embedded at DecoderMSWav + 0x04, sizeof = 64).
+struct WaveChunkLayout {
+    char          riffId[4];         // +0x00 ("RIFF")
+    uint32_t      riffSize;          // +0x04
+    char          waveId[4];         // +0x08 ("WAVE")
+    char          fmtId[4];          // +0x0c ("fmt ")
+    uint32_t      fmtSize;           // +0x10
+    uint16_t      formatTag;         // +0x14 (1=PCM, 2=MSADPCM, 17=IMAADPCM)
+    uint16_t      channels;          // +0x16
+    uint32_t      sampleRate;        // +0x18
+    uint32_t      avgBytesPerSec;    // +0x1c
+    uint16_t      blockAlign;        // +0x20
+    uint16_t      bitsPerSample;     // +0x22
+    char          dataId[4];         // +0x24 ("data")
+    uint32_t      dataSize;          // +0x28
+    char          factId[4];         // +0x2c ("fact")
+    uint32_t      factSize;          // +0x30
+    uint32_t      factSampleLength;  // +0x34
+    void         *overrideDataInfo;  // +0x38
+    WaveDataNode *dataChunkList;     // +0x3c
+};
+static_assert(offsetof(WaveChunkLayout, fmtId) == 0x0c, "fmtId offset");
+static_assert(offsetof(WaveChunkLayout, formatTag) == 0x14, "formatTag offset");
+static_assert(offsetof(WaveChunkLayout, dataId) == 0x24, "dataId offset");
+static_assert(offsetof(WaveChunkLayout, factId) == 0x2c, "factId offset");
+static_assert(offsetof(WaveChunkLayout, dataChunkList) == 0x3c, "dataChunkList offset");
+static_assert(sizeof(WaveChunkLayout) == 64, "WaveChunkLayout size");
+
+struct DecoderMSWavOwnerLayout {
+    uint32_t        vtable;      // +0x00
+    WaveChunkLayout waveChunk;   // +0x04..+0x43
+    bool            needsParse;  // +0x44
+};
+static_assert(offsetof(DecoderMSWavOwnerLayout, needsParse) == 0x44, "needsParse offset");
+
+struct SubDecoderHeaderLayout {
+    uint32_t vtable;         // +0x00
+    void    *streamCursor;   // +0x04
+    void    *waveChunk;      // +0x08
+    void    *currentNode;    // +0x0c
+    uint32_t channels;       // +0x10
+    uint32_t sampleRate;     // +0x14
+    int32_t  bitsPerSample;  // +0x18
+    uint32_t sampleCount;    // +0x1c
+    uint32_t chunkBytesRead; // +0x20
+    uint32_t currentSample;  // +0x24
+    bool     loop;           // +0x28
+    bool     eof;            // +0x29
+};
+static_assert(offsetof(SubDecoderHeaderLayout, channels) == 0x10, "channels offset");
+static_assert(offsetof(SubDecoderHeaderLayout, sampleCount) == 0x1c, "sampleCount offset");
+static_assert(offsetof(SubDecoderHeaderLayout, loop) == 0x28, "loop offset");
+
+// Verified layout of vox::DecoderMSWavCursor (sizeof = 40).
+struct DecoderMSWavCursorLayout {
+    uint32_t                vtable;         // +0x00
+    uint32_t                channels;       // +0x04
+    uint32_t                sampleRate;     // +0x08
+    int32_t                 bitsPerSample;  // +0x0c
+    uint32_t                sampleCount;    // +0x10
+    DecoderMSWavOwnerLayout *decoder;       // +0x14
+    void                   *streamCursor;   // +0x18
+    bool                    loop;           // +0x1c
+    uint8_t                 pad1d[3];       // +0x1d..+0x1f
+    WaveChunkLayout        *waveChunk;      // +0x20
+    SubDecoderHeaderLayout *subDecoder;     // +0x24
+};
+static_assert(offsetof(DecoderMSWavCursorLayout, decoder) == 0x14, "decoder offset");
+static_assert(offsetof(DecoderMSWavCursorLayout, streamCursor) == 0x18, "streamCursor offset");
+static_assert(offsetof(DecoderMSWavCursorLayout, waveChunk) == 0x20, "waveChunk offset");
+static_assert(offsetof(DecoderMSWavCursorLayout, subDecoder) == 0x24, "subDecoder offset");
+static_assert(sizeof(DecoderMSWavCursorLayout) == 40, "DecoderMSWavCursorLayout size");
+
+// StreamCursorInterface vtable byte offsets.
+constexpr int32_t kStreamVtableSeek        = 16;
+constexpr int32_t kStreamVtableIsSeekable  = 20;
+constexpr int32_t kStreamVtableTell        = 24;
+constexpr int32_t kStreamVtableRead        = 28;
+constexpr int32_t kStreamVtableEndOfStream = 36;
+constexpr int32_t kStreamVtableSize        = 44;
+
+// VoxMSWavSubDecoder vtable byte offsets.
+constexpr int32_t kSubDecVtableDestroy = 0;
+constexpr int32_t kSubDecVtableDecode  = 8;
+constexpr int32_t kSubDecVtableSeek    = 12;
+constexpr int32_t kSubDecVtableHasData = 16;
+
+constexpr uint16_t kWavFormatPCM      = 1;
+constexpr uint16_t kWavFormatMSADPCM  = 2;
+constexpr uint16_t kWavFormatIMAADPCM = 17;
+
+constexpr uint32_t kSubDecoderPCMSize      = 0x3cu;
+constexpr uint32_t kSubDecoderIMAADPCMSize = 0x8cu;
+constexpr uint32_t kSubDecoderMSADPCMSize  = 0x454u;
+
+// VoxJsonLinearSerializer internal list-stack layout helpers (offsets +0x0c, +0xc0, +0xc8).
+struct JsonBoolListNode {
+    JsonBoolListNode *next;  // +0x00
+    JsonBoolListNode *prev;  // +0x04
+    uint8_t           flag;  // +0x08
+};
+static_assert(offsetof(JsonBoolListNode, flag) == 0x08, "JsonBoolListNode::flag offset");
+
+inline uintptr_t JsonOstreamAddr(void *serializer)
+{
+    return reinterpret_cast<uintptr_t>(serializer) + 0x0cu;
+}
+
+inline JsonBoolListNode *JsonFirstStackSentinel(void *serializer)
+{
+    return reinterpret_cast<JsonBoolListNode *>(reinterpret_cast<uint8_t *>(serializer) + 0xc0);
+}
+
+inline JsonBoolListNode *JsonArrayStackSentinel(void *serializer)
+{
+    return reinterpret_cast<JsonBoolListNode *>(reinterpret_cast<uint8_t *>(serializer) + 0xc8);
+}
+
+inline void JsonWriteBytes(void *serializer, const char *str, size_t len)
+{
+    g4_std_compat::ostream_write(static_cast<int>(JsonOstreamAddr(serializer)), str, static_cast<int>(len));
+}
+
+inline bool JsonWriteSeparatorIfActive(void *serializer)
+{
+    JsonBoolListNode *sentinel = JsonFirstStackSentinel(serializer);
+    JsonBoolListNode *head = sentinel->next;
+    if (head == sentinel)
+        return false;
+    if (head->flag != 0)
+        head->flag = 0;
+    else
+        JsonWriteBytes(serializer, ",", 1);
+    return true;
+}
+
+inline void JsonPushFlag(JsonBoolListNode *sentinel, uint8_t value)
+{
+    void *nodeMem = reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(0x0cu)));
+    if (reinterpret_cast<uintptr_t>(nodeMem) != static_cast<uintptr_t>(-8))
+        reinterpret_cast<JsonBoolListNode *>(nodeMem)->flag = value;
+    sub_1901920(nodeMem, sentinel->next);
+}
+
+inline void JsonWriteKeyPrefix(void *serializer, const char *key, size_t keyLen, const char *delim, size_t delimLen)
+{
+    JsonWriteBytes(serializer, "\"", 1);
+    JsonWriteBytes(serializer, key, keyLen);
+    JsonWriteBytes(serializer, delim, delimLen);
+}
+
+inline void JsonWriteStringField(void *serializer, const char *key, const char *value)
+{
+    if (!JsonWriteSeparatorIfActive(serializer))
+        return;
+    JsonWriteKeyPrefix(serializer, key, std::strlen(key), "\":\"", 3);
+    JsonWriteBytes(serializer, value, std::strlen(value));
+    JsonWriteBytes(serializer, "\"", 1);
+}
+
+inline void JsonWriteIntField(void *serializer, const char *key, int32_t value)
+{
+    if (!JsonWriteSeparatorIfActive(serializer))
+        return;
+    JsonWriteKeyPrefix(serializer, key, std::strlen(key), "\":", 2);
+    g4_std::ostream::op_shl_int(static_cast<int>(JsonOstreamAddr(serializer)), value);
+}
+
+inline void JsonWriteUIntField(void *serializer, const char *key, uint32_t value)
+{
+    if (!JsonWriteSeparatorIfActive(serializer))
+        return;
+    JsonWriteKeyPrefix(serializer, key, std::strlen(key), "\":", 2);
+    sub_192D8B0(static_cast<int>(JsonOstreamAddr(serializer)), static_cast<int>(value));
+}
+
+inline void JsonBeginTypedObject(void *serializer, const char *typeName)
+{
+    JsonBoolListNode *arraySentinel = JsonArrayStackSentinel(serializer);
+    JsonBoolListNode *arrayHead = arraySentinel->next;
+    if (arrayHead != arraySentinel && arrayHead->flag != 0)
+    {
+        if (!JsonWriteSeparatorIfActive(serializer))
+            return;
+    }
+
+    JsonPushFlag(JsonFirstStackSentinel(serializer), 1);
+    JsonPushFlag(arraySentinel, 0);
+    JsonWriteBytes(serializer, "{", 1);
+    JsonWriteStringField(serializer, "type", typeName);
+}
+
+inline void JsonEndObject(void *serializer)
+{
+    JsonBoolListNode *firstSentinel = JsonFirstStackSentinel(serializer);
+    JsonBoolListNode *arraySentinel = JsonArrayStackSentinel(serializer);
+    JsonBoolListNode *firstHead = firstSentinel->next;
+    if (firstHead == firstSentinel || arraySentinel->next == arraySentinel)
+        return;
+
+    sub_1901940(firstHead);
+    opDelete(firstHead);
+    JsonBoolListNode *arrayHead = arraySentinel->next;
+    sub_1901940(arrayHead);
+    opDelete(arrayHead);
+    JsonWriteBytes(serializer, "}", 1);
+}
+
+} // namespace
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderMSWavCursor::SetLoop  (binary VA: 0xfe5970)
 // Original: vox::DecoderMSWavCursor::SetLoop
 // ----------------------------------------------------------------------------
-int vox::DecoderMSWavCursor::SetLoop(vox::DecoderMSWavCursor::Self *self, bool a2)
+int vox::DecoderMSWavCursor::SetLoop(vox::DecoderMSWavCursor::Self *self, bool loop)
 {
-  int result;
-
-  result = *((uint32_t *)self + 9);
-  if ( result != 0 )
-    *(uint8_t *)(result + 40) = a2;
-  return result;
+    auto *cursor = reinterpret_cast<DecoderMSWavCursorLayout *>(self);
+    if (cursor->subDecoder != nullptr)
+        cursor->subDecoder->loop = loop;
+    return static_cast<int>(reinterpret_cast<uintptr_t>(cursor->subDecoder)); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -29,16 +243,24 @@ int vox::DecoderMSWavCursor::SetLoop(vox::DecoderMSWavCursor::Self *self, bool a
 // ----------------------------------------------------------------------------
 int vox::DecoderMSWavCursor::HasData(vox::DecoderMSWavCursor::Self *self)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fe59d0)((uint32_t)(uintptr_t)self);
+    const auto *cursor = reinterpret_cast<const DecoderMSWavCursorLayout *>(self);
+    if (cursor->subDecoder == nullptr)
+        return 0;
+
+    return G4_VCALL<int>(cursor->subDecoder, kSubDecVtableHasData);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderMSWavCursor::Seek  (binary VA: 0xfe5a50)
 // Original: vox::DecoderMSWavCursor::Seek
 // ----------------------------------------------------------------------------
-int vox::DecoderMSWavCursor::Seek(vox::DecoderMSWavCursor::Self *self, unsigned int a2)
+int vox::DecoderMSWavCursor::Seek(vox::DecoderMSWavCursor::Self *self, unsigned int samplePos)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fe5a50)((uint32_t)(uintptr_t)self, (uint32_t)a2);
+    const auto *cursor = reinterpret_cast<const DecoderMSWavCursorLayout *>(self);
+    if (cursor->subDecoder == nullptr)
+        return -1;
+
+    return G4_VCALL<int>(cursor->subDecoder, kSubDecVtableSeek, samplePos);
 }
 
 // ----------------------------------------------------------------------------
@@ -47,16 +269,24 @@ int vox::DecoderMSWavCursor::Seek(vox::DecoderMSWavCursor::Self *self, unsigned 
 // ----------------------------------------------------------------------------
 int vox::DecoderMSWavCursor::IsSeekable(vox::DecoderMSWavCursor::Self *self)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fe5ad0)((uint32_t)(uintptr_t)self);
+    const auto *cursor = reinterpret_cast<const DecoderMSWavCursorLayout *>(self);
+    if (cursor->streamCursor == nullptr || cursor->sampleCount == 0)
+        return 0;
+
+    return static_cast<uint8_t>(G4_VCALL<int>(cursor->streamCursor, kStreamVtableIsSeekable));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderMSWavCursor::Decode  (binary VA: 0xfe5b50)
 // Original: vox::DecoderMSWavCursor::Decode
 // ----------------------------------------------------------------------------
-int vox::DecoderMSWavCursor::Decode(vox::DecoderMSWavCursor::Self *self, void *a2, int a3)
+int vox::DecoderMSWavCursor::Decode(vox::DecoderMSWavCursor::Self *self, void *outBuffer, int byteCount)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fe5b50)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
+    const auto *cursor = reinterpret_cast<const DecoderMSWavCursorLayout *>(self);
+    if (cursor->subDecoder == nullptr)
+        return 0;
+
+    return G4_VCALL<int>(cursor->subDecoder, kSubDecVtableDecode, outBuffer, byteCount);
 }
 
 // ----------------------------------------------------------------------------
@@ -65,7 +295,16 @@ int vox::DecoderMSWavCursor::Decode(vox::DecoderMSWavCursor::Self *self, void *a
 // ----------------------------------------------------------------------------
 void vox::DecoderMSWavCursor::Destroy(vox::DecoderMSWavCursor::Self *self)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_fe5be0)((uint32_t)(uintptr_t)self);
+    auto *cursor = reinterpret_cast<DecoderMSWavCursorLayout *>(self);
+    cursor->vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208CE68));
+
+    if (cursor->subDecoder != nullptr)
+    {
+        G4_VCALL<void>(cursor->subDecoder, kSubDecVtableDestroy);
+        VoxFreeInternal(cursor->subDecoder);
+    }
+
+    cursor->vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208CD28));
 }
 
 // ----------------------------------------------------------------------------
@@ -74,225 +313,62 @@ void vox::DecoderMSWavCursor::Destroy(vox::DecoderMSWavCursor::Self *self)
 // ----------------------------------------------------------------------------
 void vox::DecoderMSWavCursor::Destroy_eafe5c70(vox::DecoderMSWavCursor::Self *self)
 {
-  vox::DecoderMSWavCursor::Destroy(self);
-  opDelete(self);
+    vox::DecoderMSWavCursor::Destroy(self);
+    opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderMSWavCursor::Serialize  (binary VA: 0xfe60b0)
 // Original: vox::DecoderMSWavCursor::Serialize
 // ----------------------------------------------------------------------------
-int vox::DecoderMSWavCursor::Serialize(uint32_t *a1, void *a2_ptr, int a3, char a4)
+int vox::DecoderMSWavCursor::Serialize(uint32_t *selfRaw, void *serializer, int flagsLow, char flagsHigh)
 {
-  int a2 = (int)(uintptr_t)a2_ptr;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  uint8_t *v8;
-  int16_t v9;
-  const char *v10;
-  int v11;
-  size_t v12;
-  void *v13;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  char *v20;
-  char *v21;
-  char *s;
-  char *v23;
-  char *v24;
-  char *v25;
-  char *v26;
-  void *v27;
-  uint8_t *v28;
+    (void)flagsLow;
+    const auto *cursor = reinterpret_cast<const DecoderMSWavCursorLayout *>(selfRaw);
 
-  v4 = *(uint32_t *)(a2 + 200);
-  if ( v4 == a2 + 200 )
-  {
-    v5 = a2 + 12;
-    v28 = (uint8_t *)(a2 + 192);
-  }
-  else
-  {
-    v5 = a2 + 12;
-    v28 = (uint8_t *)(a2 + 192);
-    if ( *(uint8_t *)(v4 + 8) != 0 )
+    JsonBeginTypedObject(serializer, "WAV");
+
+    if ((flagsHigh & 0x02) != 0)
     {
-      v8 = *(uint8_t **)(a2 + 192);
-      if ( v8 == (uint8_t *)(a2 + 192) )
-        goto LABEL_11;
-      if ( v8[8] != 0 )
-        v8[8] = 0;
-      else
-        g4_std_compat::ostream_write(a2 + 12, ",", 1);
+        const uint16_t formatTag = cursor->waveChunk->formatTag;
+        const char *codecName = "Unsupported";
+        if (formatTag == kWavFormatMSADPCM)
+            codecName = "MSADPCM";
+        else if (formatTag == kWavFormatIMAADPCM)
+            codecName = "IMAADPCM";
+        else if (formatTag == kWavFormatPCM)
+            codecName = "PCM";
+        JsonWriteStringField(serializer, "compression", codecName);
     }
-  }
-  v20 = *(char **)(a2 + 192);
-  v6 = opNew(0xCu);
-  if ( v6 != -8 )
-    *(uint8_t *)(v6 + 8) = 1;
-  sub_1901920(v6, v20);
-  v21 = *(char **)(a2 + 200);
-  v7 = opNew(0xCu);
-  if ( v7 != -8 )
-    *(uint8_t *)(v7 + 8) = 0;
-  sub_1901920(v7, v21);
-  g4_std_compat::ostream_write(v5, "{", 1);
-  v8 = *(uint8_t **)(a2 + 192);
-  if ( v8 != v28 )
-  {
-    if ( v8[8] != 0 )
-      v8[8] = 0;
-    else
-      g4_std_compat::ostream_write(v5, ",", 1);
-    g4_std_compat::ostream_write(v5, "\"", 1);
-    g4_std_compat::ostream_write(v5, "type", 4);
-    g4_std_compat::ostream_write(v5, "\":\"", 3);
-    g4_std_compat::ostream_write(v5, "WAV", 3);
-    g4_std_compat::ostream_write(v5, "\"", 1);
-    v8 = *(uint8_t **)(a2 + 192);
-  }
-LABEL_11:
-  if ( (a4 & 2) != 0 )
-  {
-    v9 = *(uint16_t *)(a1[8] + 20);
-    v10 = "MSADPCM";
-    if ( v9 != 2 )
-    {
-      v10 = "IMAADPCM";
-      if ( v9 != 17 )
-      {
-        v10 = "Unsupported";
-        if ( v9 == 1 )
-          v10 = "PCM";
-      }
-    }
-    if ( v28 != v8 )
-    {
-      if ( v8[8] != 0 )
-      {
-        v8[8] = 0;
-        v11 = a2 + 12;
-      }
-      else
-      {
-        v26 = (char *)v10;
-        v11 = a2 + 12;
-        g4_std_compat::ostream_write(a2 + 12, ",", 1);
-        v10 = v26;
-      }
-      s = (char *)v10;
-      g4_std_compat::ostream_write(v11, "\"", 1);
-      g4_std_compat::ostream_write(v11, "compression", 11);
-      g4_std_compat::ostream_write(v11, "\":\"", 3);
-      v12 = strlen(s);
-      g4_std_compat::ostream_write(v11, s, v12);
-      g4_std_compat::ostream_write(v11, "\"", 1);
-      v8 = *(uint8_t **)(a2 + 192);
-    }
-  }
-  if ( (a4 & 4) != 0 && v28 != v8 )
-  {
-    if ( v8[8] != 0 )
-    {
-      v8[8] = 0;
-      v19 = a2 + 12;
-    }
-    else
-    {
-      v19 = a2 + 12;
-      g4_std_compat::ostream_write(a2 + 12, ",", 1);
-    }
-    v25 = (char *)a1[1];
-    g4_std_compat::ostream_write(v19, "\"", 1);
-    g4_std_compat::ostream_write(v19, "channel", 7);
-    g4_std_compat::ostream_write(v19, "\":", 2);
-    g4_std::ostream::op_shl_int(v19, v25);
-    v8 = *(uint8_t **)(a2 + 192);
-  }
-  if ( (a4 & 8) != 0 && v28 != v8 )
-  {
-    if ( v8[8] != 0 )
-    {
-      v8[8] = 0;
-      v18 = a2 + 12;
-    }
-    else
-    {
-      v18 = a2 + 12;
-      g4_std_compat::ostream_write(a2 + 12, ",", 1);
-    }
-    v24 = (char *)a1[2];
-    g4_std_compat::ostream_write(v18, "\"", 1);
-    g4_std_compat::ostream_write(v18, "sample_rate", 11);
-    g4_std_compat::ostream_write(v18, "\":", 2);
-    g4_std::ostream::op_shl_int(v18, v24);
-    v8 = *(uint8_t **)(a2 + 192);
-  }
-  if ( (a4 & 0x10) != 0 && v28 != v8 )
-  {
-    if ( v8[8] != 0 )
-    {
-      v8[8] = 0;
-      v17 = a2 + 12;
-    }
-    else
-    {
-      v17 = a2 + 12;
-      g4_std_compat::ostream_write(a2 + 12, ",", 1);
-    }
-    v23 = (char *)a1[4];
-    g4_std_compat::ostream_write(v17, "\"", 1);
-    g4_std_compat::ostream_write(v17, "sample_count", 12);
-    g4_std_compat::ostream_write(v17, "\":", 2);
-    sub_192D8B0(v17, v23);
-    v8 = *(uint8_t **)(a2 + 192);
-  }
-  if ( (a4 & 0x20) != 0 )
-  {
-    if ( v28 == v8 )
-      return 0;
-    if ( v8[8] != 0 )
-    {
-      v8[8] = 0;
-      v15 = a2 + 12;
-    }
-    else
-    {
-      v15 = a2 + 12;
-      g4_std_compat::ostream_write(a2 + 12, ",", 1);
-    }
-    v16 = a1[3];
-    g4_std_compat::ostream_write(v15, "\"", 1);
-    g4_std_compat::ostream_write(v15, "bit_per_sample", 14);
-    g4_std_compat::ostream_write(v15, "\":", 2);
-    g4_std::ostream::op_shl_int(v15, v16);
-    v8 = *(uint8_t **)(a2 + 192);
-  }
-  if ( v28 != v8 && a2 + 200 != *(uint32_t *)(a2 + 200) )
-  {
-    v27 = v8;
-    sub_1901940(v8);
-    opDelete(v27);
-    v13 = *(void **)(a2 + 200);
-    sub_1901940(v13);
-    opDelete(v13);
-    g4_std_compat::ostream_write(a2 + 12, "}", 1);
-  }
-  return 0;
+    if ((flagsHigh & 0x04) != 0)
+        JsonWriteIntField(serializer, "channel", static_cast<int32_t>(cursor->channels));
+    if ((flagsHigh & 0x08) != 0)
+        JsonWriteIntField(serializer, "sample_rate", static_cast<int32_t>(cursor->sampleRate));
+    if ((flagsHigh & 0x10) != 0)
+        JsonWriteUIntField(serializer, "sample_count", cursor->sampleCount);
+    if ((flagsHigh & 0x20) != 0)
+        JsonWriteIntField(serializer, "bit_per_sample", cursor->bitsPerSample);
+
+    JsonEndObject(serializer);
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderMSWavCursor::ValidateTrackParams  (binary VA: 0xfe67d0)
 // Original: vox::DecoderMSWavCursor::ValidateTrackParams
 // ----------------------------------------------------------------------------
-bool vox::DecoderMSWavCursor::ValidateTrackParams(int a1, uint32_t *a2)
+bool vox::DecoderMSWavCursor::ValidateTrackParams(int selfRaw, uint32_t *trackParams)
 {
-  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fe67d0)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
+    (void)selfRaw;
+    const uint32_t channels      = trackParams[0];
+    const int32_t  sampleRate    = static_cast<int32_t>(trackParams[1]);
+    const uint32_t bitsPerSample = trackParams[2];
+    const uint32_t sampleCount   = trackParams[3];
+
+    return bitsPerSample == 16
+        && sampleCount != 0
+        && (channels == 1 || channels == 2)
+        && sampleRate > 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -301,226 +377,234 @@ bool vox::DecoderMSWavCursor::ValidateTrackParams(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int vox::DecoderMSWavCursor::ParseFile(vox::DecoderMSWavCursor::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-  vox::DecoderMSWavCursor::Self *v4;
-  char v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int **i;
-  int *v19;
-  vox::DecoderMSWavCursor::Self *v20;
-  int v21;
-  int v22;
-  uint32_t *v23;
-  int v24;
-  vox::VoxThread::Self *v25;
-  vox::DecoderMSWavCursor::Self *v26;
-  vox::DecoderMSWavCursor::Self *v27;
-  vox::DecoderMSWavCursor::Self *v28;
-  int v29;
-  int v30;
-  int CurThreadId;
-  char v32;
-  int v33;
-  uint32_t src[2];
+    auto *cursor = reinterpret_cast<DecoderMSWavCursorLayout *>(self);
+    void *stream = cursor->streamCursor;
+    if (stream == nullptr)
+        return 0;
 
-  v1 = 0;
-  CurThreadId = vox::VoxThread::GetCurThreadId(v25);
-  sub_BA06A0("DecoderMSWavCursor::ParseFile", CurThreadId);
-  v2 = *((uint32_t *)self + 6);
-  if ( v2 != 0 )
-  {
-    v30 = (*(int (**)(uint32_t))(*(uint32_t *)v2 + 24))(*((uint32_t *)self + 6));
-    v3 = (*(int (**)(uint32_t, uint32_t, uint32_t))(**((uint32_t **)self + 6) + 16))(*((uint32_t *)self + 6), 0, 0);
-    v4 = self;
-    if ( v3 >= 0 )
+    const int savedPos = G4_VCALL<int>(stream, kStreamVtableTell);
+    if (G4_VCALL<int>(stream, kStreamVtableSeek, 0, 0) < 0)
+        return 0;
+
+    WaveChunkLayout *wave = cursor->waveChunk;
+    bool hasRiff = false;
+    int32_t riffEndPos = 12;
+
+    while (G4_VCALL<uint8_t>(stream, kStreamVtableEndOfStream) == 0)
     {
-      v32 = 0;
-      v33 = 12;
-      while ( 1 )
-      {
-        v26 = v4;
-        v5 = (*(int (**)(uint32_t))(**((uint32_t **)v4 + 6) + 36))(*((uint32_t *)v4 + 6));
-        v4 = v26;
-        if ( v5 != 0 )
-          break;
-        v6 = (*(int (**)(uint32_t))(**((uint32_t **)v26 + 6) + 24))(*((uint32_t *)v26 + 6));
-        v7 = v6;
-        v4 = v26;
-        if ( v6 < 0 )
-          goto LABEL_26;
-        if ( (v6 & 1) != 0 )
+        int32_t pos = G4_VCALL<int>(stream, kStreamVtableTell);
+        if (pos < 0)
+            return 0;
+
+        // RIFF chunks are word-aligned; skip padding byte if at an odd offset.
+        if ((pos & 1) != 0)
         {
-          v11 = (*(int (**)(uint32_t, int, int))(**((uint32_t **)v26 + 6) + 16))(*((uint32_t *)v26 + 6), 1, 1);
-          v4 = v26;
-          if ( v11 < 0 )
-            goto LABEL_26;
-          ++v7;
+            if (G4_VCALL<int>(stream, kStreamVtableSeek, 1, 1) < 0)
+                return 0;
+            ++pos;
         }
-        if ( v33 <= v7 )
-          break;
-        v27 = v4;
-        v8 = (*(int (**)(uint32_t, uint32_t *, int))(**((uint32_t **)v4 + 6) + 28))(*((uint32_t *)v4 + 6), src, 8);
-        v4 = v27;
-        if ( v8 != 8 )
-          break;
-        if ( memcmp(src, "RIFF", 4u) == 0 )
+
+        if (pos >= riffEndPos)
+            break;
+
+        struct ChunkHeader {
+            char     id[4];
+            uint32_t size;
+        } chunkHdr = {};
+
+        if (G4_VCALL<int>(stream, kStreamVtableRead, &chunkHdr, 8) != 8)
+            break;
+
+        if (std::memcmp(chunkHdr.id, "RIFF", 4) == 0)
         {
-          strncpy(*((char **)v27 + 8), (const char *)src, 4u);
-          *(uint32_t *)(*((uint32_t *)v27 + 8) + 4) = src[1];
-          (*(void (**)(uint32_t, int, int))(**((uint32_t **)v27 + 6) + 28))(
-            *((uint32_t *)v27 + 6),
-            *((uint32_t *)v27 + 8) + 8,
-            4);
-          v33 = src[1] + 8;
-          if ( v33 > (*(int (**)(uint32_t))(**((uint32_t **)v27 + 6) + 44))(*((uint32_t *)v27 + 6)) )
-            goto LABEL_26;
-          (*(void (**)(uint32_t))(**((uint32_t **)v27 + 6) + 44))(*((uint32_t *)v27 + 6));
-          v32 = 1;
-          v4 = v27;
+            std::strncpy(wave->riffId, chunkHdr.id, 4);
+            wave->riffSize = chunkHdr.size;
+            G4_VCALL<void>(stream, kStreamVtableRead, wave->waveId, 4);
+            riffEndPos = static_cast<int32_t>(chunkHdr.size) + 8;
+            if (riffEndPos > G4_VCALL<int>(stream, kStreamVtableSize))
+                return 0;
+            G4_VCALL<void>(stream, kStreamVtableSize);
+            hasRiff = true;
+            continue;
         }
-        else
+
+        if (std::memcmp(chunkHdr.id, "fmt ", 4) == 0)
         {
-          if ( memcmp(src, "fmt ", 4u) == 0 )
-          {
-            strncpy((char *)(*((uint32_t *)v27 + 8) + 12), (const char *)src, 4u);
-            *(uint32_t *)(*((uint32_t *)v27 + 8) + 16) = src[1];
-            (*(void (**)(uint32_t, int, int))(**((uint32_t **)v27 + 6) + 28))(
-              *((uint32_t *)v27 + 6),
-              *((uint32_t *)v27 + 8) + 20,
-              16);
-            v4 = v27;
-            if ( (int32_t)src[1] < 0
-              || (unsigned int)((v12 = *(uint32_t *)(*((uint32_t *)v27 + 8) + 16)) + 8) > 0x18
-              && (v13 = (*(int (**)(uint32_t, int, int))(**((uint32_t **)v27 + 6) + 16))(
-                          *((uint32_t *)v27 + 6),
-                          v12 - 16,
-                          1),
-                  v4 = v27,
-                  v13 < 0) )
+            std::strncpy(wave->fmtId, chunkHdr.id, 4);
+            wave->fmtSize = chunkHdr.size;
+            G4_VCALL<void>(stream, kStreamVtableRead, &wave->formatTag, 16);
+            if (static_cast<int32_t>(chunkHdr.size) < 0)
+                return 0;
+            if (wave->fmtSize + 8u > 0x18u
+                && G4_VCALL<int>(stream, kStreamVtableSeek, static_cast<int32_t>(wave->fmtSize) - 16, 1) < 0)
             {
-LABEL_26:
-              v1 = 0;
-              goto LABEL_18;
+                return 0;
             }
-          }
-          else if ( memcmp(src, "fact", 4u) == 0 )
-          {
-            strncpy((char *)(*((uint32_t *)v27 + 8) + 44), (const char *)src, 4u);
-            *(uint32_t *)(*((uint32_t *)v27 + 8) + 48) = src[1];
-            (*(void (**)(uint32_t, int, int))(**((uint32_t **)v27 + 6) + 28))(
-              *((uint32_t *)v27 + 6),
-              *((uint32_t *)v27 + 8) + 52,
-              4);
-            v4 = v27;
-          }
-          else if ( memcmp(src, "data", 4u) == 0 )
-          {
-            strncpy((char *)(*((uint32_t *)v27 + 8) + 36), (const char *)src, 4u);
-            *(uint32_t *)(*((uint32_t *)v27 + 8) + 40) = src[1];
-            v14 = *((uint32_t *)v27 + 8);
-            if ( *(uint32_t *)(v14 + 60) != 0 )
+        }
+        else if (std::memcmp(chunkHdr.id, "fact", 4) == 0)
+        {
+            std::strncpy(wave->factId, chunkHdr.id, 4);
+            wave->factSize = chunkHdr.size;
+            G4_VCALL<void>(stream, kStreamVtableRead, &wave->factSampleLength, 4);
+        }
+        else if (std::memcmp(chunkHdr.id, "data", 4) == 0)
+        {
+            std::strncpy(wave->dataId, chunkHdr.id, 4);
+            wave->dataSize = chunkHdr.size;
+
+            const uint32_t chunkFileOffset = static_cast<uint32_t>(G4_VCALL<int>(stream, kStreamVtableTell) - 8);
+            if (wave->dataChunkList != nullptr)
             {
-              v15 = *(uint32_t *)(v14 + 40);
-              v29 = (*(int (**)(uint32_t))(**((uint32_t **)v27 + 6) + 24))(*((uint32_t *)v27 + 6)) - 8;
-              v16 = *(uint32_t *)(*((uint32_t *)v27 + 8) + 60);
-              v17 = *(uint32_t *)(v16 + 8);
-              for ( i = (int **)(v16 + 8); v17 != 0; v17 = *(uint32_t *)(v17 + 8) )
-                i = (int **)(v17 + 8);
-              v19 = (int *)VoxAllocInternal(
-                             0xCu,
-                             0,
-                             (int)(uintptr_t)("../../../../../lib/vox/include/MSHeaders.h"),
-                             (int)(uintptr_t)("AddNode"),
-                             153);
-              v19[1] = v15;
-              *v19 = v29;
-              v19[2] = 0;
-              *i = v19;
-              v20 = v27;
+                WaveDataNode **tailNext = &wave->dataChunkList->next;
+                while (*tailNext != nullptr)
+                    tailNext = &(*tailNext)->next;
+
+                auto *node = reinterpret_cast<WaveDataNode *>(static_cast<uintptr_t>(VoxAllocInternal(
+                    sizeof(WaveDataNode),
+                    0,
+                    static_cast<int>(reinterpret_cast<uintptr_t>("../../../../../lib/vox/include/MSHeaders.h")),
+                    static_cast<int>(reinterpret_cast<uintptr_t>("AddNode")),
+                    153)));
+                node->fileOffset = chunkFileOffset;
+                node->dataSize   = wave->dataSize;
+                node->next       = nullptr;
+                *tailNext        = node;
             }
             else
             {
-              v22 = (*(int (**)(uint32_t))(**((uint32_t **)v27 + 6) + 24))(*((uint32_t *)v27 + 6));
-              v23 = (uint32_t *)VoxAllocInternal(
-                                0xCu,
-                                0,
-                                (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_mswav.cpp"),
-                                (int)(uintptr_t)("ParseFile"),
-                                387);
-              v20 = v27;
-              v24 = *(uint32_t *)(*((uint32_t *)v27 + 8) + 40);
-              *v23 = v22 - 8;
-              v23[1] = v24;
-              v23[2] = 0;
-              *(uint32_t *)(*((uint32_t *)v27 + 8) + 60) = (uint32_t)(uintptr_t)(v23);
-              if ( *(uint32_t *)(*((uint32_t *)v27 + 8) + 60) == 0 )
-              {
-                v1 = 0;
-                goto LABEL_18;
-              }
+                auto *node = reinterpret_cast<WaveDataNode *>(static_cast<uintptr_t>(VoxAllocInternal(
+                    sizeof(WaveDataNode),
+                    0,
+                    static_cast<int>(reinterpret_cast<uintptr_t>("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_mswav.cpp")),
+                    static_cast<int>(reinterpret_cast<uintptr_t>("ParseFile")),
+                    387)));
+                node->fileOffset    = chunkFileOffset;
+                node->dataSize      = wave->dataSize;
+                node->next          = nullptr;
+                wave->dataChunkList = node;
+                if (wave->dataChunkList == nullptr)
+                    return 0;
             }
-            if ( (int32_t)src[1] < 0 )
-              goto LABEL_26;
-            v28 = v20;
-            v21 = (*(int (**)(uint32_t, uint32_t, int))(**((uint32_t **)v20 + 6) + 16))(
-                    *((uint32_t *)v20 + 6),
-                    *(uint32_t *)(*((uint32_t *)v20 + 8) + 40),
-                    1);
-            v4 = v28;
-            if ( v21 < 0 )
-            {
-              v1 = 0;
-              goto LABEL_18;
-            }
-          }
-          else
-          {
-            if ( (int32_t)src[1] < 0 )
-              goto LABEL_26;
-            v9 = (*(int (**)(uint32_t, uint32_t, int))(**((uint32_t **)v27 + 6) + 16))(
-                   *((uint32_t *)v27 + 6),
-                   src[1],
-                   1);
-            v4 = v27;
-            if ( v9 < 0 )
-              goto LABEL_26;
-          }
-          if ( v32 == 0 )
-            break;
+
+            if (static_cast<int32_t>(chunkHdr.size) < 0)
+                return 0;
+            if (G4_VCALL<int>(stream, kStreamVtableSeek, static_cast<int32_t>(wave->dataSize), 1) < 0)
+                return 0;
         }
-      }
-      v1 = 0;
-      if ( *(uint32_t *)(*((uint32_t *)v4 + 8) + 60) != 0 )
-      {
-        v1 = 1;
-        (*(void (**)(uint32_t, int, uint32_t))(**((uint32_t **)v4 + 6) + 16))(*((uint32_t *)v4 + 6), v30, 0);
-      }
+        else
+        {
+            if (static_cast<int32_t>(chunkHdr.size) < 0)
+                return 0;
+            if (G4_VCALL<int>(stream, kStreamVtableSeek, static_cast<int32_t>(chunkHdr.size), 1) < 0)
+                return 0;
+        }
+
+        if (!hasRiff)
+            break;
     }
-  }
-LABEL_18:
-  sub_BA06B0("DecoderMSWavCursor::ParseFile", CurThreadId);
-  return v1;
+
+    if (wave->dataChunkList == nullptr)
+        return 0;
+
+    G4_VCALL<void>(stream, kStreamVtableSeek, savedPos, 0);
+    return 1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderMSWavCursor::Construct  (binary VA: 0xfe6da0)
 // Original: vox::DecoderMSWavCursor::DecoderMSWavCursor
 // ----------------------------------------------------------------------------
-void vox::DecoderMSWavCursor::Construct(vox::DecoderMSWavCursor::Self *a1, int a2, int a3)
+void vox::DecoderMSWavCursor::Construct(vox::DecoderMSWavCursor::Self *self, int decoderRaw, int streamCursorRaw)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fe6da0)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3);
+    auto *cursor = reinterpret_cast<DecoderMSWavCursorLayout *>(self);
+    auto *owner  = reinterpret_cast<DecoderMSWavOwnerLayout *>(static_cast<uintptr_t>(decoderRaw));
+
+    cursor->vtable        = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208CE68));
+    cursor->channels      = 0;
+    cursor->sampleRate    = 0;
+    cursor->bitsPerSample = 0;
+    cursor->sampleCount   = 0;
+    cursor->decoder       = owner;
+    cursor->streamCursor  = reinterpret_cast<void *>(static_cast<uintptr_t>(streamCursorRaw));
+    cursor->loop          = false;
+    cursor->waveChunk     = &owner->waveChunk;
+    cursor->subDecoder    = nullptr;
+
+    if (owner->needsParse)
+    {
+        if (static_cast<uint8_t>(vox::DecoderMSWavCursor::ParseFile(self)) == 0)
+        {
+            cursor->channels      = 0;
+            cursor->sampleRate    = 0;
+            cursor->bitsPerSample = 0;
+            cursor->sampleCount   = 0;
+            return;
+        }
+        owner->needsParse = false;
+    }
+
+    WaveChunkLayout *wave = cursor->waveChunk;
+    const bool validRiffWave =
+        (std::memcmp(wave->riffId, "RIFF", 4) == 0) && (std::memcmp(wave->waveId, "WAVE", 4) == 0);
+
+    if (validRiffWave)
+    {
+        const int waveAddr = static_cast<int>(reinterpret_cast<uintptr_t>(wave));
+        if (wave->formatTag == kWavFormatPCM)
+        {
+            auto *sub = reinterpret_cast<vox::VoxMSWavSubDecoderPCM::Self *>(static_cast<uintptr_t>(VoxAllocInternal(
+                kSubDecoderPCMSize,
+                0,
+                static_cast<int>(reinterpret_cast<uintptr_t>("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_mswav.cpp")),
+                static_cast<int>(reinterpret_cast<uintptr_t>("DecoderMSWavCursor")),
+                93)));
+            vox::VoxMSWavSubDecoderPCM::Construct(sub, streamCursorRaw, waveAddr);
+            cursor->subDecoder = reinterpret_cast<SubDecoderHeaderLayout *>(sub);
+        }
+        else if (wave->formatTag == kWavFormatIMAADPCM)
+        {
+            auto *sub = reinterpret_cast<vox::VoxMSWavSubDecoder::Self *>(static_cast<uintptr_t>(VoxAllocInternal(
+                kSubDecoderIMAADPCMSize,
+                0,
+                static_cast<int>(reinterpret_cast<uintptr_t>("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_mswav.cpp")),
+                static_cast<int>(reinterpret_cast<uintptr_t>("DecoderMSWavCursor")),
+                97)));
+            vox::VoxMSWavSubDecoderIMAADPCM::Construct(sub, streamCursorRaw, waveAddr);
+            cursor->subDecoder = reinterpret_cast<SubDecoderHeaderLayout *>(sub);
+        }
+        else if (wave->formatTag == kWavFormatMSADPCM)
+        {
+            auto *sub = reinterpret_cast<vox::VoxMSWavSubDecoder::Self *>(static_cast<uintptr_t>(VoxAllocInternal(
+                kSubDecoderMSADPCMSize,
+                0,
+                static_cast<int>(reinterpret_cast<uintptr_t>("F:/G4/G4_UP8Shop/lib/vox/src/vox_decoder_mswav.cpp")),
+                static_cast<int>(reinterpret_cast<uintptr_t>("DecoderMSWavCursor")),
+                102)));
+            vox::VoxMSWavSubDecoderMSADPCM::Construct(sub, streamCursorRaw, waveAddr);
+            cursor->subDecoder = reinterpret_cast<SubDecoderHeaderLayout *>(sub);
+        }
+    }
+
+    if (cursor->subDecoder == nullptr)
+    {
+        cursor->channels      = 0;
+        cursor->sampleRate    = 0;
+        cursor->bitsPerSample = 0;
+        cursor->sampleCount   = 0;
+        return;
+    }
+
+    cursor->channels      = cursor->subDecoder->channels;
+    cursor->sampleRate    = cursor->subDecoder->sampleRate;
+    cursor->bitsPerSample = cursor->subDecoder->bitsPerSample;
+    cursor->sampleCount   = cursor->subDecoder->sampleCount;
+
+    if (!vox::DecoderMSWavCursor::ValidateTrackParams(
+            static_cast<int>(reinterpret_cast<uintptr_t>(cursor)), &cursor->channels))
+    {
+        cursor->channels      = 0;
+        cursor->sampleRate    = 0;
+        cursor->bitsPerSample = 0;
+        cursor->sampleCount   = 0;
+    }
 }
-
-

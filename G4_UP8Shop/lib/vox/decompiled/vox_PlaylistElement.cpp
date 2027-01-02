@@ -1,54 +1,63 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_PlaylistElement.h"
 
-// ============================================================================
-// G4_UP8Shop/lib/vox/decompiled/vox_PlaylistElement.cpp
-// Library: vox | Module: vox_PlaylistElement
-// Binary Address Span: 0xff1f30 .. 0xff1f90 (3 functions)
-// Decompiled via IDA Pro 9.5 MCP (Hex-Rays)
-// ============================================================================
+#include <cstddef>
+#include <cstdint>
 
-// ============================================================================
-// Address:   0xff1f30 (size: 39 bytes)
-// Symbol:    _ZN3vox15PlaylistElementC2Ev
-// Demangled: vox::PlaylistElement::PlaylistElement(void)
-// ============================================================================
-// Alternative name is '_ZN3vox15PlaylistElementC1Ev'
+namespace {
+
+struct PlaylistElementLayout {
+    int32_t  segmentId;     // +0x00 (-1 when unset)
+    uint32_t field04;       // +0x04
+    uint32_t field08;       // +0x08
+    uint32_t field0C;       // +0x0c
+    uint32_t loopCount;     // +0x10 (default 1)
+};
+static_assert(sizeof(PlaylistElementLayout) == 20, "PlaylistElementLayout size mismatch");
+static_assert(offsetof(PlaylistElementLayout, loopCount) == 0x10, "loopCount offset mismatch");
+
+} // namespace
+
+// ----------------------------------------------------------------------------
+// Function: vox::PlaylistElement::Construct  (binary VA: 0xff1f30)
+// Original: vox::PlaylistElement::PlaylistElement(void)
+// ----------------------------------------------------------------------------
 struct vox::PlaylistElement::Self *vox::PlaylistElement::Construct(vox::PlaylistElement::Self *self)
 {
-  *(uint32_t *)self = -1;
-  *((uint32_t *)self + 1) = 0;
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 4) = 1;
-  return self;
+    auto *elem = reinterpret_cast<PlaylistElementLayout *>(self);
+    elem->segmentId = -1;
+    elem->field04 = 0;
+    elem->field08 = 0;
+    elem->field0C = 0;
+    elem->loopCount = 1;
+    return self;
 }
+
 // ----------------------------------------------------------------------------
 // Function: vox::PlaylistElement::Construct  (binary VA: 0xff1f60)
-// Original: vox::PlaylistElement::PlaylistElement
+// Original: vox::PlaylistElement::PlaylistElement(vox::PlaylistElement const&)
 // ----------------------------------------------------------------------------
-vox::PlaylistElement::Self * vox::PlaylistElement::Construct(vox::PlaylistElement::Self *self, vox::PlaylistElement::Self *a2)
+vox::PlaylistElement::Self *vox::PlaylistElement::Construct(
+    vox::PlaylistElement::Self *self,
+    vox::PlaylistElement::Self *other)
 {
-  *(uint32_t *)self = *(uint32_t *)a2;
-  *((uint32_t *)self + 1) = *((uint32_t *)a2 + 1);
-  *((uint32_t *)self + 2) = *((uint32_t *)a2 + 2);
-  *((uint32_t *)self + 3) = *((uint32_t *)a2 + 3);
-  *((uint32_t *)self + 4) = *((uint32_t *)a2 + 4);
-  return self;
+    const auto *src = reinterpret_cast<const PlaylistElementLayout *>(other);
+    auto *dst = reinterpret_cast<PlaylistElementLayout *>(self);
+    *dst = *src;
+    return self;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::PlaylistElement::Reset  (binary VA: 0xff1f90)
 // Original: vox::PlaylistElement::Reset
 // ----------------------------------------------------------------------------
-vox::PlaylistElement::Self * vox::PlaylistElement::Reset(vox::PlaylistElement::Self *self)
+vox::PlaylistElement::Self *vox::PlaylistElement::Reset(vox::PlaylistElement::Self *self)
 {
-  *(uint32_t *)self = -1;
-  *((uint32_t *)self + 1) = 0;
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 4) = 1;
-  return self;
+    auto *elem = reinterpret_cast<PlaylistElementLayout *>(self);
+    elem->segmentId = -1;
+    elem->field04 = 0;
+    elem->field08 = 0;
+    elem->field0C = 0;
+    elem->loopCount = 1;
+    return self;
 }
-
-

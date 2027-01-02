@@ -1,53 +1,222 @@
 #include "Core/Utils/DecompTypes.h"
 #include "VoxLegacyDecls.h"
 #include "vox_NativePlaylist.h"
-extern "C" void g4r_ff33d0(void);
-extern "C" void g4r_ff39f0(void);
-extern "C" void g4r_ff3f90(void);
-extern "C" void g4r_ff40f0(void);
-extern "C" void g4r_ff42c0(void);
-extern "C" void g4r_ff4510(void);
 
+#include <cstddef>
+#include <cstdint>
 
+namespace {
 
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_ff38f0(void);
-extern "C" void g4r_ff4180(void);
+struct PtrVector {
+    void **begin;
+    void **end;
+    void **cap;
+};
+static_assert(sizeof(PtrVector) == 12, "PtrVector size mismatch");
+
+struct NativePlaylistLayout {
+    uint8_t   isValid;               // +0x00
+    uint8_t   pad01[3];              // +0x01..+0x03
+    uint32_t  playMode;              // +0x04 (1 = step group each pick)
+    uint32_t  initialLoops;          // +0x08
+    int32_t   currentGroupIndex;     // +0x0c
+    int32_t   currentPosition;       // +0x10
+    uint32_t  remainingLoops;        // +0x14
+    int32_t   prevGroupIndex;        // +0x18
+    int32_t   prevPosition;          // +0x1c
+    uint32_t  prevRemainingLoops;    // +0x20
+    PtrVector groups;                // +0x24..+0x2f (SegmentGroup *)
+    PtrVector elements;              // +0x30..+0x3b (PlaylistElement *)
+};
+static_assert(sizeof(NativePlaylistLayout) == 0x3C, "NativePlaylistLayout size mismatch");
+static_assert(offsetof(NativePlaylistLayout, currentGroupIndex) == 0x0C, "currentGroupIndex offset mismatch");
+static_assert(offsetof(NativePlaylistLayout, groups) == 0x24, "groups offset mismatch");
+static_assert(offsetof(NativePlaylistLayout, elements) == 0x30, "elements offset mismatch");
+
+struct NativePlaylistStateLayout {
+    int32_t    currentGroupIndex;    // +0x00
+    int32_t    currentPosition;      // +0x04
+    uint32_t   remainingLoops;       // +0x08
+    int32_t    prevGroupIndex;       // +0x0c
+    int32_t    prevPosition;         // +0x10
+    uint32_t   prevRemainingLoops;   // +0x14
+    PtrVector *groupsPtr;            // +0x18
+};
+static_assert(sizeof(NativePlaylistStateLayout) == 0x1C, "NativePlaylistStateLayout size mismatch");
+
+void PushBackPtr(PtrVector &vec, void *value)
+{
+    if (vec.end != vec.cap)
+    {
+        if (vec.end != nullptr)
+        {
+            *vec.end = value;
+        }
+        ++vec.end;
+        return;
+    }
+
+    const uint32_t oldCount = static_cast<uint32_t>(vec.end - vec.begin);
+    uint32_t newBytes = 4u;
+    if (oldCount != 0u)
+    {
+        const uint32_t doubled = oldCount * 2u;
+        if (oldCount > doubled || doubled > 0x3FFFFFFFu)
+            newBytes = 0xFFFFFFFCu;
+        else
+            newBytes = doubled * 4u;
+    }
+
+    auto **newBuf = reinterpret_cast<void **>(static_cast<uintptr_t>(VoxAllocInternal(
+        newBytes,
+        0,
+        static_cast<int>(reinterpret_cast<uintptr_t>("../../../../../lib/vox/include/vox_memory.h")),
+        static_cast<int>(reinterpret_cast<uintptr_t>("internal_new")),
+        181)));
+
+    for (uint32_t i = 0; i < oldCount; ++i)
+    {
+        newBuf[i] = vec.begin[i];
+    }
+    newBuf[oldCount] = value;
+
+    if (vec.begin != nullptr)
+    {
+        VoxFreeInternal(vec.begin);
+    }
+
+    vec.begin = newBuf;
+    vec.end = newBuf + oldCount + 1;
+    vec.cap = reinterpret_cast<void **>(reinterpret_cast<uint8_t *>(newBuf) + newBytes);
+}
+
+void *AllocNativePlaylistObj(size_t bytes, const char *funcName, int line)
+{
+    return reinterpret_cast<void *>(static_cast<uintptr_t>(VoxAllocInternal(
+        bytes,
+        0,
+        static_cast<int>(reinterpret_cast<uintptr_t>("F:/G4/G4_UP8Shop/lib/vox/src/vox_native_playlists.cpp")),
+        static_cast<int>(reinterpret_cast<uintptr_t>(funcName)),
+        line)));
+}
+
+void EnterProfileScope(const char *scopeName, pthread_t threadId)
+{
+    sub_BA06A0(scopeName, threadId);
+}
+
+void LeaveProfileScope(const char *scopeName, pthread_t threadId)
+{
+    sub_BA06B0(scopeName, threadId);
+}
+
+void ThrowVectorRangeCheck()
+{
+    sub_1900210("vector::_M_range_check");
+}
+
+} // namespace
 
 // ----------------------------------------------------------------------------
 // Function: vox::NativePlaylist::Construct  (binary VA: 0xff3360)
-// Original: vox::NativePlaylist::NativePlaylist
+// Original: vox::NativePlaylist::NativePlaylist(vox::PlaylistInfos *)
 // ----------------------------------------------------------------------------
-int vox::NativePlaylist::Construct(int a1, uint32_t *a2)
+int vox::NativePlaylist::Construct(int selfRaw, uint32_t *playlistInfosRaw)
 {
-  int v3;
-
-  *(uint8_t *)a1 = 1;
-  *(uint32_t *)(a1 + 4) = *a2;
-  v3 = a2[1];
-  *(uint32_t *)(a1 + 8) = v3;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 36) = 0;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 20) = v3;
-  *(uint32_t *)(a1 + 32) = v3;
-  return a1;
+    auto *playlist = reinterpret_cast<NativePlaylistLayout *>(static_cast<uintptr_t>(selfRaw));
+    playlist->isValid = 1;
+    playlist->playMode = playlistInfosRaw[0];
+    const uint32_t loops = playlistInfosRaw[1];
+    playlist->initialLoops = loops;
+    playlist->currentGroupIndex = 0;
+    playlist->currentPosition = 0;
+    playlist->remainingLoops = loops;
+    playlist->prevGroupIndex = 0;
+    playlist->prevPosition = 0;
+    playlist->prevRemainingLoops = loops;
+    playlist->groups = { nullptr, nullptr, nullptr };
+    playlist->elements = { nullptr, nullptr, nullptr };
+    return selfRaw;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::NativePlaylist::Construct  (binary VA: 0xff33d0)
-// Original: vox::NativePlaylist::NativePlaylist
+// Original: vox::NativePlaylist::NativePlaylist(vox::NativePlaylist&)
 // ----------------------------------------------------------------------------
-vox::NativePlaylist::Self * vox::NativePlaylist::Construct(vox::NativePlaylist::Self *self, vox::NativePlaylist::Self *a2)
+vox::NativePlaylist::Self *vox::NativePlaylist::Construct(
+    vox::NativePlaylist::Self *self,
+    vox::NativePlaylist::Self *other)
 {
-  return (vox::NativePlaylist::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_ff33d0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
+    auto *dst = reinterpret_cast<NativePlaylistLayout *>(self);
+    const auto *src = reinterpret_cast<const NativePlaylistLayout *>(other);
+
+    dst->groups = { nullptr, nullptr, nullptr };
+    dst->elements = { nullptr, nullptr, nullptr };
+
+    const pthread_t threadId = vox::VoxThread::GetCurThreadId();
+    EnterProfileScope("NativePlaylist::NativePlaylist", threadId);
+
+    dst->isValid = 1;
+    dst->playMode = src->playMode;
+    dst->initialLoops = src->initialLoops;
+    dst->currentGroupIndex = src->currentGroupIndex;
+    dst->currentPosition = src->currentPosition;
+    dst->remainingLoops = src->remainingLoops;
+    dst->prevGroupIndex = src->prevGroupIndex;
+    dst->prevPosition = src->prevPosition;
+    dst->prevRemainingLoops = src->prevRemainingLoops;
+
+    bool failed = false;
+    for (void **it = src->groups.begin; it != src->groups.end; ++it)
+    {
+        void *clonedGroup = nullptr;
+        if (vox::SegmentGroup::GetSelectMode(reinterpret_cast<vox::SegmentGroup::Self *>(*it)) != 0)
+        {
+            clonedGroup = AllocNativePlaylistObj(0x6Cu, "NativePlaylist", 705);
+            vox::RandomGroup::Construct(
+                reinterpret_cast<char **>(clonedGroup),
+                reinterpret_cast<vox::RandomGroup::Self *>(*it));
+        }
+        else
+        {
+            clonedGroup = AllocNativePlaylistObj(0x34u, "NativePlaylist", 701);
+            vox::SequentialGroup::Construct(
+                reinterpret_cast<void **>(clonedGroup),
+                reinterpret_cast<vox::SequentialGroup::Self *>(*it));
+        }
+
+        if (clonedGroup == nullptr)
+        {
+            failed = true;
+            break;
+        }
+        PushBackPtr(dst->groups, clonedGroup);
+    }
+
+    if (!failed)
+    {
+        for (void **it = src->elements.begin; it != src->elements.end; ++it)
+        {
+            void *clonedElem = AllocNativePlaylistObj(0x14u, "NativePlaylist", 722);
+            vox::PlaylistElement::Construct(
+                reinterpret_cast<vox::PlaylistElement::Self *>(clonedElem),
+                reinterpret_cast<vox::PlaylistElement::Self *>(*it));
+            if (clonedElem == nullptr)
+            {
+                failed = true;
+                break;
+            }
+            PushBackPtr(dst->elements, clonedElem);
+        }
+    }
+
+    if (failed)
+    {
+        dst->isValid = 0;
+    }
+
+    LeaveProfileScope("NativePlaylist::NativePlaylist", threadId);
+    return self;
 }
 
 // ----------------------------------------------------------------------------
@@ -56,150 +225,130 @@ vox::NativePlaylist::Self * vox::NativePlaylist::Construct(vox::NativePlaylist::
 // ----------------------------------------------------------------------------
 void vox::NativePlaylist::Destroy(vox::NativePlaylist::Self *self)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_ff38f0)((uint32_t)(uintptr_t)self);
+    auto *playlist = reinterpret_cast<NativePlaylistLayout *>(self);
+
+    const pthread_t threadId = vox::VoxThread::GetCurThreadId();
+    EnterProfileScope("NativePlaylist::~NativePlaylist", threadId);
+
+    const int32_t groupCount = static_cast<int32_t>(playlist->groups.end - playlist->groups.begin);
+    for (int32_t i = 0; i < groupCount; ++i)
+    {
+        void *group = playlist->groups.begin[i];
+        vox::SegmentGroup::GetSelectMode(reinterpret_cast<vox::SegmentGroup::Self *>(group));
+        group = playlist->groups.begin[i];
+        if (group != nullptr)
+        {
+            G4_VCALL<void>(group, 0x00);
+            VoxFreeInternal(playlist->groups.begin[i]);
+        }
+    }
+
+    const int32_t elemCount = static_cast<int32_t>(playlist->elements.end - playlist->elements.begin);
+    for (int32_t i = 0; i < elemCount; ++i)
+    {
+        void *elem = playlist->elements.begin[i];
+        if (elem != nullptr)
+        {
+            VoxFreeInternal(elem);
+        }
+    }
+
+    LeaveProfileScope("NativePlaylist::~NativePlaylist", threadId);
+
+    if (playlist->elements.begin != nullptr)
+    {
+        VoxFreeInternal(playlist->elements.begin);
+    }
+    if (playlist->groups.begin != nullptr)
+    {
+        VoxFreeInternal(playlist->groups.begin);
+    }
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::NativePlaylist::AddGroup  (binary VA: 0xff39f0)
-// Original: vox::NativePlaylist::AddGroup
+// Original: vox::NativePlaylist::AddGroup(vox::GroupInfos *)
 // ----------------------------------------------------------------------------
-int vox::NativePlaylist::AddGroup(int a1, int a2)
+int vox::NativePlaylist::AddGroup(int selfRaw, int groupInfosRaw)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_ff39f0)((uint32_t)a1, (uint32_t)a2);
+    auto *playlist = reinterpret_cast<NativePlaylistLayout *>(static_cast<uintptr_t>(selfRaw));
+    auto *groupInfos = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(groupInfosRaw));
+
+    const pthread_t threadId = vox::VoxThread::GetCurThreadId();
+    EnterProfileScope("NativePlaylist::AddGroup", threadId);
+
+    void *group = nullptr;
+    if (groupInfos[2] == 0)
+    {
+        group = AllocNativePlaylistObj(0x34u, "AddGroup", 771);
+        vox::SequentialGroup::Construct(reinterpret_cast<uint32_t *>(group), groupInfos);
+    }
+    else
+    {
+        group = AllocNativePlaylistObj(0x6Cu, "AddGroup", 775);
+        vox::RandomGroup::Construct(reinterpret_cast<uint32_t *>(group), groupInfos);
+    }
+
+    if (group != nullptr)
+    {
+        PushBackPtr(playlist->groups, group);
+    }
+    else
+    {
+        playlist->isValid = 0;
+    }
+
+    LeaveProfileScope("NativePlaylist::AddGroup", threadId);
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::NativePlaylist::AddPlaylistElement  (binary VA: 0xff3c40)
-// Original: vox::NativePlaylist::AddPlaylistElement
+// Original: vox::NativePlaylist::AddPlaylistElement(vox::PlaylistElementInfos *)
 // ----------------------------------------------------------------------------
-void vox::NativePlaylist::AddPlaylistElement(int a1, int *a2)
+void vox::NativePlaylist::AddPlaylistElement(int selfRaw, int *elemInfos)
 {
-  vox::PlaylistElement::Self *v2;
-  vox::PlaylistElement::Self **v3;
-  int v4;
-  unsigned int v5;
-  unsigned int v6;
-  vox::PlaylistElement::Self **v7;
-  char *v8;
-  uint32_t *v9;
-  char *v10;
-  uint32_t *v11;
-  char *v12;
-  int v13;
-  vox::VoxThread::Self *v14;
-  int v15;
-  char *v16;
-  size_t v17;
-  union { char *v18; unsigned int v19; };
-  uint32_t *v20;
-  char *v21;
-  alignas(8) uint32_t v22[5];
+    auto *playlist = reinterpret_cast<NativePlaylistLayout *>(static_cast<uintptr_t>(selfRaw));
 
-  vox::VoxThread::GetCurThreadId(v14);
-  sub_BA06A0();
-  v2 = (vox::PlaylistElement::Self *)VoxAllocInternal(
-                                 0x14u,
-                                 0,
-                                 (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_native_playlists.cpp"),
-                                 (int)(uintptr_t)("AddPlaylistElement"),
-                                 793);
-  vox::PlaylistElement::Construct(v2);
-  if ( v2 != nullptr )
-  {
-    *(uint32_t *)v2 = a2[3];
-    *((uint32_t *)v2 + 2) = a2[4];
-    *((uint32_t *)v2 + 3) = a2[5];
-    *((uint32_t *)v2 + 4) = a2[6];
-    v3 = *(vox::PlaylistElement::Self ***)(a1 + 52);
-    if ( v3 == *(vox::PlaylistElement::Self ***)(a1 + 56) )
+    const pthread_t threadId = vox::VoxThread::GetCurThreadId();
+    EnterProfileScope("NativePlaylist::AddPlaylistElement", threadId);
+
+    auto *elem = reinterpret_cast<vox::PlaylistElement::Self *>(
+        AllocNativePlaylistObj(0x14u, "AddPlaylistElement", 793));
+    vox::PlaylistElement::Construct(elem);
+
+    if (elem != nullptr)
     {
-      v17 = 4;
-      v5 = ((int32_t)((int)(uintptr_t)(v3) - *(uint32_t *)(a1 + 48))) >> 2;
-      if ( v5 != 0 )
-      {
-        if ( v5 <= 2 * v5 )
+        auto *elemWords = reinterpret_cast<uint32_t *>(elem);
+        elemWords[0] = static_cast<uint32_t>(elemInfos[3]);
+        elemWords[2] = static_cast<uint32_t>(elemInfos[4]);
+        elemWords[3] = static_cast<uint32_t>(elemInfos[5]);
+        elemWords[4] = static_cast<uint32_t>(elemInfos[6]);
+
+        PushBackPtr(playlist->elements, elem);
+
+        void *group = playlist->groups.begin[elemInfos[2]];
+        if (vox::SegmentGroup::GetSelectMode(reinterpret_cast<vox::SegmentGroup::Self *>(group)) != 0)
         {
-          v13 = -4;
-          if ( 2 * v5 <= 0x3FFFFFFF )
-            v13 = 8 * v5;
-          v17 = v13;
+            uint32_t weightedElem[2] = {
+                static_cast<uint32_t>(elemInfos[1]),
+                static_cast<uint32_t>(elemInfos[7])
+            };
+            vox::RandomGroup::AddElement(static_cast<int>(reinterpret_cast<uintptr_t>(group)), weightedElem);
         }
         else
         {
-          v17 = 0xFFFFFFFC;
+            vox::SequentialGroup::AddElement(
+                reinterpret_cast<vox::SequentialGroup::Self *>(group),
+                elemInfos[1]);
         }
-      }
-      v16 = *(char **)(a1 + 52);
-      v15 = ((int32_t)((int)(uintptr_t)(v3) - *(uint32_t *)(a1 + 48))) >> 2;
-      v6 = VoxAllocInternal(v17, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-      v20 = (uint32_t *)v6;
-      v7 = (vox::PlaylistElement::Self **)(v6 + 4 * v15);
-      if ( v7 != nullptr )
-        *v7 = v2;
-      v18 = *(char **)(a1 + 48);
-      if ( v16 != v18 )
-      {
-        v8 = *(char **)(a1 + 48);
-        v9 = v20;
-        do
-        {
-          if ( v9 != nullptr )
-            *v9 = *(uint32_t *)v8;
-          v8 += 4;
-          ++v9;
-        }
-        while ( v16 != v8 );
-        v6 = (unsigned int)(uintptr_t)(&v20[((unsigned int)(v16 - (v18 + 4)) >> 2) + 1]);
-      }
-      v19 = v6 + 4;
-      v21 = *(char **)(a1 + 52);
-      if ( v16 != v21 )
-      {
-        v10 = *(char **)(a1 + 52);
-        v11 = (uint32_t *)(v6 + 4);
-        v12 = v16;
-        do
-        {
-          if ( v11 != nullptr )
-            *v11 = *(uint32_t *)v12;
-          v12 += 4;
-          ++v11;
-        }
-        while ( v10 != v12 );
-        v19 += 4 * ((unsigned int)(v21 - (v16 + 4)) >> 2) + 4;
-      }
-      if ( *(uint32_t *)(a1 + 48) != 0 )
-        VoxFreeInternal(*(void **)(a1 + 48));
-      *(uint32_t *)(a1 + 48) = (uint32_t)(uintptr_t)(v20);
-      *(uint32_t *)(a1 + 52) = v19;
-      *(uint32_t *)(a1 + 56) = (uint32_t)(uintptr_t)((char *)v20 + v17);
     }
     else
     {
-      v4 = 0;
-      if ( v3 != nullptr )
-      {
-        *v3 = v2;
-        v4 = *(uint32_t *)(a1 + 52);
-      }
-      *(uint32_t *)(a1 + 52) = v4 + 4;
+        playlist->isValid = 0;
     }
-    if ( vox::SegmentGroup::GetSelectMode(*(vox::SegmentGroup::Self **)(*(uint32_t *)(a1 + 36) + 4 * a2[2])) != 0 )
-    {
-      v22[0] = a2[1];
-      v22[1] = a2[7];
-      vox::RandomGroup::AddElement(*(uint32_t *)(*(uint32_t *)(a1 + 36) + 4 * a2[2]), v22);
-    }
-    else
-    {
-      vox::SequentialGroup::AddElement(*(vox::SequentialGroup::Self **)(*(uint32_t *)(a1 + 36) + 4 * a2[2]), a2[1]);
-    }
-  }
-  else
-  {
-    *(uint8_t *)a1 = 0;
-  }
-  sub_BA06B0();
+
+    LeaveProfileScope("NativePlaylist::AddPlaylistElement", threadId);
 }
 
 // ----------------------------------------------------------------------------
@@ -208,7 +357,8 @@ void vox::NativePlaylist::AddPlaylistElement(int a1, int *a2)
 // ----------------------------------------------------------------------------
 int vox::NativePlaylist::GetCurrentElement(vox::NativePlaylist::Self *self)
 {
-  return *(uint32_t *)(*((uint32_t *)self + 12) + 4 * *((uint32_t *)self + 4));
+    const auto *playlist = reinterpret_cast<const NativePlaylistLayout *>(self);
+    return static_cast<int>(reinterpret_cast<uintptr_t>(playlist->elements.begin[playlist->currentPosition]));
 }
 
 // ----------------------------------------------------------------------------
@@ -217,42 +367,43 @@ int vox::NativePlaylist::GetCurrentElement(vox::NativePlaylist::Self *self)
 // ----------------------------------------------------------------------------
 int vox::NativePlaylist::GetCurrentPosition(vox::NativePlaylist::Self *self)
 {
-  return *((uint32_t *)self + 4);
+    const auto *playlist = reinterpret_cast<const NativePlaylistLayout *>(self);
+    return playlist->currentPosition;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::NativePlaylist::GetState  (binary VA: 0xff3f10)
 // Original: vox::NativePlaylist::GetState
 // ----------------------------------------------------------------------------
-uint32_t * vox::NativePlaylist::GetState(uint32_t *a1, uint32_t *a2)
+uint32_t *vox::NativePlaylist::GetState(uint32_t *selfRaw, uint32_t *outStateRaw)
 {
-  *a2 = a1[3];
-  a2[1] = a1[4];
-  a2[2] = a1[5];
-  a2[3] = a1[6];
-  a2[4] = a1[7];
-  a2[5] = a1[8];
-  a2[6] = (uint32_t)(uintptr_t)(a1 + 9);
-  return a2;
+    auto *playlist = reinterpret_cast<NativePlaylistLayout *>(selfRaw);
+    auto *outState = reinterpret_cast<NativePlaylistStateLayout *>(outStateRaw);
+    outState->currentGroupIndex = playlist->currentGroupIndex;
+    outState->currentPosition = playlist->currentPosition;
+    outState->remainingLoops = playlist->remainingLoops;
+    outState->prevGroupIndex = playlist->prevGroupIndex;
+    outState->prevPosition = playlist->prevPosition;
+    outState->prevRemainingLoops = playlist->prevRemainingLoops;
+    outState->groupsPtr = &playlist->groups;
+    return outStateRaw;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::NativePlaylist::GetPlaylistElement  (binary VA: 0xff3f50)
-// Original: vox::NativePlaylist::GetPlaylistElement
+// Original: vox::NativePlaylist::GetPlaylistElement(int)
 // ----------------------------------------------------------------------------
-int vox::NativePlaylist::GetPlaylistElement(vox::NativePlaylist::Self *self, int a2)
+int vox::NativePlaylist::GetPlaylistElement(vox::NativePlaylist::Self *self, int position)
 {
-  int result;
-  int v3;
+    const auto *playlist = reinterpret_cast<const NativePlaylistLayout *>(self);
+    if (playlist->remainingLoops == 0 || position < 0)
+        return 0;
 
-  result = 0;
-  if ( *((uint32_t *)self + 5) != 0 && a2 >= 0 )
-  {
-    v3 = *((uint32_t *)self + 12);
-    if ( a2 < (int32_t)((*((uint32_t *)self + 13) - v3) >> 2) )
-      return *(uint32_t *)(v3 + 4 * a2);
-  }
-  return result;
+    const int32_t count = static_cast<int32_t>(playlist->elements.end - playlist->elements.begin);
+    if (position < count)
+        return static_cast<int>(reinterpret_cast<uintptr_t>(playlist->elements.begin[position]));
+
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -261,7 +412,8 @@ int vox::NativePlaylist::GetPlaylistElement(vox::NativePlaylist::Self *self, int
 // ----------------------------------------------------------------------------
 int vox::NativePlaylist::IsValid(vox::NativePlaylist::Self *self)
 {
-  return *(uint8_t *)self;
+    const auto *playlist = reinterpret_cast<const NativePlaylistLayout *>(self);
+    return playlist->isValid;
 }
 
 // ----------------------------------------------------------------------------
@@ -270,39 +422,66 @@ int vox::NativePlaylist::IsValid(vox::NativePlaylist::Self *self)
 // ----------------------------------------------------------------------------
 int vox::NativePlaylist::PeekAtNextElement(vox::NativePlaylist::Self *self)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_ff3f90)((uint32_t)(uintptr_t)self);
+    auto *playlist = reinterpret_cast<NativePlaylistLayout *>(self);
+
+    const pthread_t threadId = vox::VoxThread::GetCurThreadId();
+    EnterProfileScope("NativePlaylist::PeekAtNextElement", threadId);
+
+    int32_t resultElem = 0;
+    const int32_t groupCount = static_cast<int32_t>(playlist->groups.end - playlist->groups.begin);
+    int32_t groupIndex = playlist->currentGroupIndex;
+    int32_t elemPos = -1;
+
+    if (playlist->remainingLoops != 0)
+    {
+        for (int32_t tried = 0; tried < groupCount && elemPos == -1; ++tried)
+        {
+            elemPos = G4_VCALL<int32_t>(playlist->groups.begin[groupIndex], 0x0C, 0);
+            if (elemPos == -1)
+            {
+                ++groupIndex;
+                if (groupIndex >= groupCount)
+                    groupIndex = 0;
+            }
+        }
+
+        if (elemPos == -1)
+        {
+            if (playlist->remainingLoops == 1)
+            {
+                LeaveProfileScope("NativePlaylist::PeekAtNextElement", threadId);
+                return 0;
+            }
+            elemPos = G4_VCALL<int32_t>(playlist->groups.begin[0], 0x0C, 1);
+        }
+
+        if (elemPos >= 0)
+        {
+            resultElem = static_cast<int32_t>(reinterpret_cast<uintptr_t>(playlist->elements.begin[elemPos]));
+        }
+    }
+
+    LeaveProfileScope("NativePlaylist::PeekAtNextElement", threadId);
+    return resultElem;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::NativePlaylist::ResetGroups  (binary VA: 0xff4090)
-// Original: vox::NativePlaylist::ResetGroups
+// Original: vox::NativePlaylist::ResetGroups(vox::GroupResetType)
 // ----------------------------------------------------------------------------
-int vox::NativePlaylist::ResetGroups(uint32_t *a1, int a2)
+int vox::NativePlaylist::ResetGroups(uint32_t *selfRaw, int resetType)
 {
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int result;
-
-  v2 = a1[9];
-  v3 = ((int32_t)(a1[10] - v2)) >> 2;
-  if ( v3 > 0 )
-  {
-    v4 = 0;
-    while ( 1 )
+    auto *playlist = reinterpret_cast<NativePlaylistLayout *>(selfRaw);
+    const int32_t groupCount = static_cast<int32_t>(playlist->groups.end - playlist->groups.begin);
+    for (int32_t i = 0; i < groupCount; ++i)
     {
-      v5 = *(uint32_t *)(v2 + 4 * v4++);
-      G4_VCALL<void>(v5, 16, a2);
-      if ( v4 == v3 )
-        break;
-      v2 = a1[9];
+        G4_VCALL<void>(playlist->groups.begin[i], 0x10, resetType);
     }
-  }
-  result = a1[3];
-  a1[3] = 0;
-  a1[6] = result;
-  return result;
+
+    const int32_t prevGroup = playlist->currentGroupIndex;
+    playlist->currentGroupIndex = 0;
+    playlist->prevGroupIndex = prevGroup;
+    return prevGroup;
 }
 
 // ----------------------------------------------------------------------------
@@ -311,93 +490,167 @@ int vox::NativePlaylist::ResetGroups(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 void vox::NativePlaylist::Reset(vox::NativePlaylist::Self *self)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_ff40f0)((uint32_t)(uintptr_t)self);
+    auto *playlist = reinterpret_cast<NativePlaylistLayout *>(self);
+
+    const pthread_t threadId = vox::VoxThread::GetCurThreadId();
+    EnterProfileScope("NativePlaylist::Reset", threadId);
+
+    playlist->prevPosition = playlist->currentPosition;
+    playlist->currentPosition = 0;
+    playlist->remainingLoops = playlist->initialLoops;
+    playlist->prevRemainingLoops = playlist->initialLoops;
+    vox::NativePlaylist::ResetGroups(reinterpret_cast<uint32_t *>(self), 0);
+
+    LeaveProfileScope("NativePlaylist::Reset", threadId);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::NativePlaylist::GetPlaylistElement  (binary VA: 0xff4180)
-// Original: vox::NativePlaylist::GetPlaylistElement
+// Original: vox::NativePlaylist::GetPlaylistElement()
 // ----------------------------------------------------------------------------
 int vox::NativePlaylist::GetPlaylistElement(vox::NativePlaylist::Self *self)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_ff4180)((uint32_t)(uintptr_t)self);
+    auto *playlist = reinterpret_cast<NativePlaylistLayout *>(self);
+
+    const pthread_t threadId = vox::VoxThread::GetCurThreadId();
+    EnterProfileScope("NativePlaylist::GetPlaylistElement", threadId);
+
+    int32_t resultElem = 0;
+    int32_t groupIndex = playlist->currentGroupIndex;
+    int32_t elemPos = -1;
+    const int32_t groupCount = static_cast<int32_t>(playlist->groups.end - playlist->groups.begin);
+
+    if (playlist->remainingLoops != 0)
+    {
+        for (int32_t tried = 0; tried < groupCount && elemPos == -1; ++tried)
+        {
+            elemPos = G4_VCALL<int32_t>(playlist->groups.begin[groupIndex], 0x08);
+            if (elemPos == -1)
+            {
+                ++groupIndex;
+                if (groupIndex >= groupCount)
+                    groupIndex = 0;
+            }
+        }
+
+        if (elemPos == -1)
+        {
+            const uint32_t prevLoops = playlist->remainingLoops;
+            playlist->prevRemainingLoops = prevLoops;
+            playlist->remainingLoops = prevLoops - 1;
+            vox::NativePlaylist::ResetGroups(reinterpret_cast<uint32_t *>(self), 1);
+
+            if (playlist->remainingLoops == 0)
+            {
+                LeaveProfileScope("NativePlaylist::GetPlaylistElement", threadId);
+                return 0;
+            }
+
+            groupIndex = playlist->currentGroupIndex;
+            elemPos = G4_VCALL<int32_t>(playlist->groups.begin[groupIndex], 0x08);
+        }
+
+        if (elemPos >= 0)
+        {
+            playlist->prevGroupIndex = groupIndex;
+            if (playlist->playMode == 1)
+            {
+                playlist->currentGroupIndex = (groupIndex + 1 < groupCount) ? (groupIndex + 1) : 0;
+            }
+            else if (playlist->currentGroupIndex != groupIndex)
+            {
+                playlist->currentGroupIndex = groupIndex;
+            }
+
+            playlist->prevPosition = playlist->currentPosition;
+            playlist->currentPosition = elemPos;
+            resultElem = static_cast<int32_t>(reinterpret_cast<uintptr_t>(playlist->elements.begin[elemPos]));
+        }
+    }
+
+    LeaveProfileScope("NativePlaylist::GetPlaylistElement", threadId);
+    return resultElem;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::NativePlaylist::SetState  (binary VA: 0xff42c0)
-// Original: vox::NativePlaylist::SetState
+// Original: vox::NativePlaylist::SetState(vox::NativePlaylist&)
 // ----------------------------------------------------------------------------
-void vox::NativePlaylist::SetState(vox::NativePlaylist::Self *self, vox::NativePlaylist::Self *a2)
+void vox::NativePlaylist::SetState(vox::NativePlaylist::Self *self, vox::NativePlaylist::Self *other)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_ff42c0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
+    auto *dst = reinterpret_cast<NativePlaylistLayout *>(self);
+    const auto *src = reinterpret_cast<const NativePlaylistLayout *>(other);
+
+    const pthread_t threadId = vox::VoxThread::GetCurThreadId();
+    EnterProfileScope("NativePlaylist::SetState::NativePlaylist", threadId);
+
+    dst->isValid = src->isValid;
+    dst->playMode = src->playMode;
+    dst->initialLoops = src->initialLoops;
+    dst->currentGroupIndex = src->currentGroupIndex;
+    dst->currentPosition = src->currentPosition;
+    dst->remainingLoops = src->remainingLoops;
+    dst->prevGroupIndex = src->prevGroupIndex;
+    dst->prevPosition = src->prevPosition;
+    dst->prevRemainingLoops = src->prevRemainingLoops;
+
+    const int32_t groupCount = static_cast<int32_t>(dst->groups.end - dst->groups.begin);
+    for (int32_t i = 0; i < groupCount; ++i)
+    {
+        vox::SegmentGroup::GetSelectMode(reinterpret_cast<vox::SegmentGroup::Self *>(dst->groups.begin[i]));
+        G4_VCALL<void>(dst->groups.begin[i], 0x20, src->groups.begin[i]);
+    }
+
+    LeaveProfileScope("NativePlaylist::SetState::NativePlaylist", threadId);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::NativePlaylist::SetState  (binary VA: 0xff43a0)
-// Original: vox::NativePlaylist::SetState
+// Original: vox::NativePlaylist::SetState(vox::NativePlaylistState&)
 // ----------------------------------------------------------------------------
-void vox::NativePlaylist::SetState(uint32_t *a1, uint32_t *a2)
+void vox::NativePlaylist::SetState(uint32_t *selfRaw, uint32_t *inStateRaw)
 {
-  int *v2;
-  int v3;
-  unsigned int v4;
-  unsigned int v5;
-  int *v6;
-  vox::SegmentGroup::Self *v7;
-  bool v8;
-  int v9;
-  vox::SegmentGroup::Self *v10;
-  int v11;
-  alignas(4) uint8_t v12[24];
-  alignas(4) uint8_t v13[56];
+    auto *playlist = reinterpret_cast<NativePlaylistLayout *>(selfRaw);
+    const auto *inState = reinterpret_cast<const NativePlaylistStateLayout *>(inStateRaw);
 
-  vox::VoxThread::GetCurThreadId(v10);
-  sub_BA06A0();
-  a1[3] = *a2;
-  a1[4] = a2[1];
-  a1[5] = a2[2];
-  a1[6] = a2[3];
-  a1[7] = a2[4];
-  a1[8] = a2[5];
-  v11 = ((int32_t)(a1[10] - a1[9])) >> 2;
-  if ( v11 > 0 )
-  {
-    v2 = (int *)a2[6];
-    v3 = *v2;
-    if ( (unsigned int)(v2[1] - *v2) >> 2 == 0 )
-LABEL_9:
-      sub_1900210("vector::_M_range_check");
-    v4 = 0;
-    v5 = 0;
-    while ( 1 )
+    const pthread_t threadId = vox::VoxThread::GetCurThreadId();
+    EnterProfileScope("NativePlaylist::SetState::NativePlaylistState", threadId);
+
+    playlist->currentGroupIndex = inState->currentGroupIndex;
+    playlist->currentPosition = inState->currentPosition;
+    playlist->remainingLoops = inState->remainingLoops;
+    playlist->prevGroupIndex = inState->prevGroupIndex;
+    playlist->prevPosition = inState->prevPosition;
+    playlist->prevRemainingLoops = inState->prevRemainingLoops;
+
+    const int32_t groupCount = static_cast<int32_t>(playlist->groups.end - playlist->groups.begin);
+    alignas(4) uint8_t seqStateBuf[24];
+    alignas(4) uint8_t randStateBuf[56];
+
+    for (int32_t i = 0; i < groupCount; ++i)
     {
-      v7 = *(vox::SegmentGroup::Self **)(v3 + 4 * v4);
-      v8 = vox::SegmentGroup::GetSelectMode(v7) == 0;
-      v9 = *(uint32_t *)v7;
-      if ( v8 )
-      {
-        (*(void (**)(vox::SegmentGroup::Self *, uint8_t *))(v9 + 28))(v7, v12);
-        ++v5;
-        (*(void (**)(uint32_t, uint8_t *))(**(uint32_t **)(a1[9] + 4 * v4) + 36))(*(uint32_t *)(a1[9] + 4 * v4), v12);
-        if ( v5 == v11 )
-          break;
-      }
-      else
-      {
-        ++v5;
-        (*(void (**)(vox::SegmentGroup::Self *, uint8_t *))(v9 + 28))(v7, v13);
-        (*(void (**)(uint32_t, uint8_t *))(**(uint32_t **)(a1[9] + 4 * v4) + 36))(*(uint32_t *)(a1[9] + 4 * v4), v13);
-        if ( v5 == v11 )
-          break;
-      }
-      v4 = v5;
-      v6 = (int *)a2[6];
-      v3 = *v6;
-      if ( v5 >= (v6[1] - *v6) >> 2 )
-        goto LABEL_9;
+        const PtrVector *srcGroups = inState->groupsPtr;
+        const int32_t srcCount = static_cast<int32_t>(srcGroups->end - srcGroups->begin);
+        if (i >= srcCount)
+        {
+            ThrowVectorRangeCheck();
+        }
+
+        void *srcGroup = srcGroups->begin[i];
+        void *dstGroup = playlist->groups.begin[i];
+        if (vox::SegmentGroup::GetSelectMode(reinterpret_cast<vox::SegmentGroup::Self *>(srcGroup)) == 0)
+        {
+            G4_VCALL<void>(srcGroup, 0x1C, seqStateBuf);
+            G4_VCALL<void>(dstGroup, 0x24, seqStateBuf);
+        }
+        else
+        {
+            G4_VCALL<void>(srcGroup, 0x1C, randStateBuf);
+            G4_VCALL<void>(dstGroup, 0x24, randStateBuf);
+        }
     }
-  }
-  sub_BA06B0();
+
+    LeaveProfileScope("NativePlaylist::SetState::NativePlaylistState", threadId);
 }
 
 // ----------------------------------------------------------------------------
@@ -406,7 +659,15 @@ LABEL_9:
 // ----------------------------------------------------------------------------
 void vox::NativePlaylist::SetToPreviousState(vox::NativePlaylist::Self *self)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_ff4510)((uint32_t)(uintptr_t)self);
+    auto *playlist = reinterpret_cast<NativePlaylistLayout *>(self);
+
+    const pthread_t threadId = vox::VoxThread::GetCurThreadId();
+    EnterProfileScope("NativePlaylist::SetToPreviousState", threadId);
+
+    G4_VCALL<void>(playlist->groups.begin[playlist->prevGroupIndex], 0x18);
+    playlist->currentGroupIndex = playlist->prevGroupIndex;
+    playlist->currentPosition = playlist->prevPosition;
+    playlist->remainingLoops = playlist->prevRemainingLoops;
+
+    LeaveProfileScope("NativePlaylist::SetToPreviousState", threadId);
 }
-
-

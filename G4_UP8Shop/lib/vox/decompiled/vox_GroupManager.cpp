@@ -2,210 +2,213 @@
 #include "VoxLegacyDecls.h"
 #include "vox_GroupManager.h"
 
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+
+namespace {
+
+constexpr int32_t      kInvalidGroupId    = -1;
+constexpr uint32_t     kMasterGroupId     = 0;
+constexpr uint32_t     kMaxGroupId        = 500;
+constexpr size_t       kMaxGroupNameChars = 31;
+constexpr float        kMaxEffectiveParam = 2.0f;
+constexpr size_t       kSnapshotsMgrSize  = 0x20;
+constexpr const char  *kVoxMemoryHeader   = "../../../../../lib/vox/include/vox_memory.h";
+constexpr const char  *kInternalNewFunc   = "internal_new";
+constexpr int          kInternalNewLine   = 181;
+constexpr const char  *kVoxGroupSrcFile   = "F:/G4/G4_UP8Shop/lib/vox/src/vox_group.cpp";
+constexpr const char  *kGroupMgrCtorFunc  = "GroupManager";
+constexpr int          kGroupMgrAllocLine = 214;
+
+// Binary layout of vox::Group (104 bytes), matching vox_Group.cpp and VoxTypes.h.
+struct GroupStorage {
+    void    *vptr;            // +0x00
+    uint8_t  payload[92];     // +0x04..+0x5f
+    float    effectiveVolume; // +0x60
+    float    effectivePitch;  // +0x64
+
+    vox::Group::Self *AsSelf() { return reinterpret_cast<vox::Group::Self *>(this); }
+};
+
+static_assert(offsetof(GroupStorage, effectiveVolume) == 0x60, "effectiveVolume offset");
+static_assert(offsetof(GroupStorage, effectivePitch) == 0x64, "effectivePitch offset");
+static_assert(sizeof(GroupStorage) == sizeof(vox::Group), "GroupStorage size mismatch");
+
+// Binary layout of vox::GroupManager (16 bytes).
+struct GroupManagerLayout {
+    GroupStorage                          *groupsBegin;      // +0x00 (std::vector<vox::Group, SAllocator>)
+    GroupStorage                          *groupsEnd;        // +0x04
+    GroupStorage                          *groupsCapEnd;     // +0x08
+    vox::VoxGroupsSnapshotsManager::Self  *snapshotsManager; // +0x0c
+
+    uint32_t GroupCount() const { return static_cast<uint32_t>(groupsEnd - groupsBegin); }
+};
+
+static_assert(offsetof(GroupManagerLayout, groupsBegin) == 0x00, "groupsBegin offset");
+static_assert(offsetof(GroupManagerLayout, groupsEnd) == 0x04, "groupsEnd offset");
+static_assert(offsetof(GroupManagerLayout, groupsCapEnd) == 0x08, "groupsCapEnd offset");
+static_assert(offsetof(GroupManagerLayout, snapshotsManager) == 0x0c, "snapshotsManager offset");
+static_assert(sizeof(GroupManagerLayout) == 16, "GroupManagerLayout size");
+
+// Configuration parameters passed to AddGroup / ReconfigureGroup.
+struct GroupConfigParams {
+    char    *name;     // +0x00
+    uint32_t parentId; // +0x04
+    float    volume;   // +0x08
+    float    pitch;    // +0x0c
+    bool     enabled;  // +0x10
+};
+
+static_assert(offsetof(GroupConfigParams, name) == 0x00, "name offset");
+static_assert(offsetof(GroupConfigParams, parentId) == 0x04, "parentId offset");
+static_assert(offsetof(GroupConfigParams, volume) == 0x08, "volume offset");
+static_assert(offsetof(GroupConfigParams, pitch) == 0x0c, "pitch offset");
+static_assert(offsetof(GroupConfigParams, enabled) == 0x10, "enabled offset");
+
+// Minimal layout of vox::VoxJsonLinearSerializer for array serialization.
+struct BoolListNode {
+    BoolListNode *next;
+    BoolListNode *prev;
+    uint8_t       value;
+    uint8_t       pad09[3];
+};
+static_assert(sizeof(BoolListNode) == 12, "BoolListNode size");
+
+struct BoolListHead {
+    BoolListNode *next;
+    BoolListNode *prev;
+
+    bool Empty() const { return next == reinterpret_cast<const BoolListNode *>(this); }
+};
+
+struct JsonSerializerLayout {
+    uint8_t      pad00[12];
+    uint8_t      ostreamStorage[180];
+    BoolListHead firstElementStack; // +0xc0
+    BoolListHead isArrayStack;      // +0xc8
+
+    void *Stream() { return ostreamStorage; }
+};
+
+static_assert(offsetof(JsonSerializerLayout, firstElementStack) == 192, "firstElementStack offset");
+static_assert(offsetof(JsonSerializerLayout, isArrayStack) == 200, "isArrayStack offset");
+
+inline void ListHookNode(BoolListNode *node, BoolListNode *position)
+{
+    sub_1901920(node, position);
+}
+
+inline void ListUnhookNode(BoolListNode *node)
+{
+    sub_1901940(node);
+}
+
+inline void PushBoolFront(BoolListHead *list, bool value)
+{
+    auto *node = reinterpret_cast<BoolListNode *>(static_cast<uintptr_t>(opNew(sizeof(BoolListNode))));
+    if (node != nullptr)
+        node->value = value ? 1 : 0;
+    ListHookNode(node, list->next);
+}
+
+inline void PopBoolFront(BoolListHead *list)
+{
+    BoolListNode *front = list->next;
+    ListUnhookNode(front);
+    opDelete(front);
+}
+
+inline void BeginJsonArray(JsonSerializerLayout *serializer)
+{
+    if (!serializer->isArrayStack.Empty() && serializer->isArrayStack.next->value != 0)
+    {
+        if (serializer->firstElementStack.Empty())
+            return;
+        if (serializer->firstElementStack.next->value != 0)
+            serializer->firstElementStack.next->value = 0;
+        else
+            g4_std_compat::ostream_write(serializer->Stream(), ",", 1);
+    }
+
+    PushBoolFront(&serializer->firstElementStack, true);
+    PushBoolFront(&serializer->isArrayStack, true);
+    g4_std_compat::ostream_write(serializer->Stream(), "[", 1);
+}
+
+inline void EndJsonArray(JsonSerializerLayout *serializer)
+{
+    if (!serializer->firstElementStack.Empty() && !serializer->isArrayStack.Empty())
+    {
+        PopBoolFront(&serializer->firstElementStack);
+        PopBoolFront(&serializer->isArrayStack);
+        g4_std_compat::ostream_write(serializer->Stream(), "]", 1);
+    }
+}
+
+// Copies all non-vptr fields of vox::Group (matching compiler-generated Group::operator=).
+inline void AssignGroupFields(GroupStorage *dst, const GroupStorage *src)
+{
+    std::memcpy(dst->payload, src->payload, sizeof(GroupStorage) - offsetof(GroupStorage, payload));
+}
+
+inline void DestroyGroupVirtual(GroupStorage *group)
+{
+    G4_VCALL<void>(group, 0); // vox::Group::~Group() (D1)
+}
+
+} // namespace
+
 // ----------------------------------------------------------------------------
 // Function: vox::GroupManager::Construct  (binary VA: 0x10588c0)
 // Original: vox::GroupManager::GroupManager
 // ----------------------------------------------------------------------------
 void vox::GroupManager::Construct(vox::GroupManager::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
-  vox::VoxGroupsSnapshotsManager::Self *v4;
-  union {
-    alignas(16) uint8_t _g4_raw[104];
-    uint8_t _m0[4];
-    struct { uint8_t _p[4]; int _m; } _s1;
-    struct { uint8_t _p[8]; int _m; } _s2;
-    struct { uint8_t _p[12]; int _m; } _s3;
-    struct { uint8_t _p[16]; int _m; } _s4;
-    struct { uint8_t _p[20]; int _m; } _s5;
-    struct { uint8_t _p[24]; int _m; } _s6;
-    struct { uint8_t _p[28]; int _m; } _s7;
-    struct { uint8_t _p[32]; int _m; } _s8;
-    struct { uint8_t _p[36]; int _m; } _s9;
-    struct { uint8_t _p[40]; int _m; } _s10;
-    struct { uint8_t _p[44]; int _m; } _s11;
-    struct { uint8_t _p[48]; char _m; } _s12;
-    struct { uint8_t _p[49]; char _m; } _s13;
-    struct { uint8_t _p[52]; int _m; } _s14;
-    struct { uint8_t _p[56]; int _m; } _s15;
-    struct { uint8_t _p[60]; int _m; } _s16;
-    struct { uint8_t _p[64]; int _m; } _s17;
-    struct { uint8_t _p[68]; int _m; } _s18;
-    struct { uint8_t _p[72]; int _m; } _s19;
-    struct { uint8_t _p[76]; int _m; } _s20;
-    struct { uint8_t _p[80]; int _m; } _s21;
-    struct { uint8_t _p[84]; int _m; } _s22;
-    struct { uint8_t _p[88]; int _m; } _s23;
-    struct { uint8_t _p[92]; int _m; } _s24;
-    struct { uint8_t _p[96]; int _m; } _s25;
-    struct { uint8_t _p[100]; int _m; } _s26;
-  } _g4_u0;
-  uint8_t (&v5)[4] = _g4_u0._m0;
-  int &v6 = _g4_u0._s1._m;
-  int &v7 = _g4_u0._s2._m;
-  int &v8 = _g4_u0._s3._m;
-  int &v9 = _g4_u0._s4._m;
-  int &v10 = _g4_u0._s5._m;
-  int &v11 = _g4_u0._s6._m;
-  int &v12 = _g4_u0._s7._m;
-  int &v13 = _g4_u0._s8._m;
-  int &v14 = _g4_u0._s9._m;
-  int &v15 = _g4_u0._s10._m;
-  int &v16 = _g4_u0._s11._m;
-  char &v17 = _g4_u0._s12._m;
-  char &v18 = _g4_u0._s13._m;
-  int &v19 = _g4_u0._s14._m;
-  int &v20 = _g4_u0._s15._m;
-  int &v21 = _g4_u0._s16._m;
-  int &v22 = _g4_u0._s17._m;
-  int &v23 = _g4_u0._s18._m;
-  int &v24 = _g4_u0._s19._m;
-  int &v25 = _g4_u0._s20._m;
-  int &v26 = _g4_u0._s21._m;
-  int &v27 = _g4_u0._s22._m;
-  int &v28 = _g4_u0._s23._m;
-  int &v29 = _g4_u0._s24._m;
-  int &v30 = _g4_u0._s25._m;
-  int &v31 = _g4_u0._s26._m;
-  union {
-    alignas(8) uint8_t _g4_raw[104];
-    uint8_t _m0[4];
-    struct { uint8_t _p[4]; int _m; } _s1;
-    struct { uint8_t _p[8]; int _m; } _s2;
-    struct { uint8_t _p[12]; int _m; } _s3;
-    struct { uint8_t _p[16]; int _m; } _s4;
-    struct { uint8_t _p[20]; int _m; } _s5;
-    struct { uint8_t _p[24]; int _m; } _s6;
-    struct { uint8_t _p[28]; int _m; } _s7;
-    struct { uint8_t _p[32]; int _m; } _s8;
-    struct { uint8_t _p[36]; int _m; } _s9;
-    struct { uint8_t _p[40]; int _m; } _s10;
-    struct { uint8_t _p[44]; int _m; } _s11;
-    struct { uint8_t _p[48]; char _m; } _s12;
-    struct { uint8_t _p[49]; char _m; } _s13;
-    struct { uint8_t _p[52]; int _m; } _s14;
-    struct { uint8_t _p[56]; int _m; } _s15;
-    struct { uint8_t _p[60]; int _m; } _s16;
-    struct { uint8_t _p[64]; int _m; } _s17;
-    struct { uint8_t _p[68]; char _m; } _s18;
-    struct { uint8_t _p[72]; int _m; } _s19;
-    struct { uint8_t _p[76]; int _m; } _s20;
-    struct { uint8_t _p[80]; int _m; } _s21;
-    struct { uint8_t _p[84]; int _m; } _s22;
-    struct { uint8_t _p[88]; int _m; } _s23;
-    struct { uint8_t _p[92]; char _m; } _s24;
-    struct { uint8_t _p[96]; int _m; } _s25;
-    struct { uint8_t _p[100]; int _m; } _s26;
-  } _g4_u1;
-  uint8_t (&v32)[4] = _g4_u1._m0;
-  int &v33 = _g4_u1._s1._m;
-  int &v34 = _g4_u1._s2._m;
-  int &v35 = _g4_u1._s3._m;
-  int &v36 = _g4_u1._s4._m;
-  int &v37 = _g4_u1._s5._m;
-  int &v38 = _g4_u1._s6._m;
-  int &v39 = _g4_u1._s7._m;
-  int &v40 = _g4_u1._s8._m;
-  int &v41 = _g4_u1._s9._m;
-  int &v42 = _g4_u1._s10._m;
-  int &v43 = _g4_u1._s11._m;
-  char &v44 = _g4_u1._s12._m;
-  char &v45 = _g4_u1._s13._m;
-  int &v46 = _g4_u1._s14._m;
-  int &v47 = _g4_u1._s15._m;
-  int &v48 = _g4_u1._s16._m;
-  int &v49 = _g4_u1._s17._m;
-  char &v50 = _g4_u1._s18._m;
-  int &v51 = _g4_u1._s19._m;
-  int &v52 = _g4_u1._s20._m;
-  int &v53 = _g4_u1._s21._m;
-  int &v54 = _g4_u1._s22._m;
-  int &v55 = _g4_u1._s23._m;
-  char &v56 = _g4_u1._s24._m;
-  int &v57 = _g4_u1._s25._m;
-  int &v58 = _g4_u1._s26._m;
+    auto *mgr = reinterpret_cast<GroupManagerLayout *>(self);
 
-  vox::Group::Construct((vox::Group::Self *)v5);
-  *(uint32_t *)self = 0;
-  *((uint32_t *)self + 1) = 0;
-  *((uint32_t *)self + 2) = 0;
-  v1 = VoxAllocInternal(0x68u, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-  v2 = v1 + 104;
-  *(uint32_t *)self = v1;
-  *((uint32_t *)self + 1) = v1;
-  *((uint32_t *)self + 2) = v1 + 104;
-  if ( v1 != 0 )
-  {
-    *(uint32_t *)v1 = ((uint32_t)(uintptr_t)&off_208DC40);
-    *(uint32_t *)(v1 + 4) = v6;
-    *(uint32_t *)(v1 + 8) = v7;
-    *(uint32_t *)(v1 + 12) = v8;
-    *(uint32_t *)(v1 + 16) = v9;
-    *(uint32_t *)(v1 + 20) = v10;
-    *(uint32_t *)(v1 + 24) = v11;
-    *(uint32_t *)(v1 + 28) = v12;
-    *(uint32_t *)(v1 + 32) = v13;
-    *(uint32_t *)(v1 + 36) = v14;
-    *(uint32_t *)(v1 + 40) = v15;
-    *(uint32_t *)(v1 + 44) = v16;
-    *(uint8_t *)(v1 + 48) = v17;
-    *(uint8_t *)(v1 + 49) = v18;
-    *(uint32_t *)(v1 + 52) = v19;
-    *(uint32_t *)(v1 + 56) = v20;
-    *(uint32_t *)(v1 + 60) = v21;
-    *(uint32_t *)(v1 + 64) = v22;
-    *(uint32_t *)(v1 + 68) = v23;
-    *(uint32_t *)(v1 + 72) = v24;
-    *(uint32_t *)(v1 + 76) = v25;
-    *(uint32_t *)(v1 + 80) = v26;
-    *(uint32_t *)(v1 + 84) = v27;
-    *(uint32_t *)(v1 + 88) = v28;
-    *(uint32_t *)(v1 + 92) = v29;
-    *(uint32_t *)(v1 + 96) = v30;
-    *(uint32_t *)(v1 + 100) = v31;
-    v2 = *((uint32_t *)self + 2);
-  }
-  *((uint32_t *)self + 1) = v2;
-  vox::Group::Destroy((vox::Group::Self *)v5);
-  vox::Group::Construct((vox::Group::Self *)v32, 0, "master", 0xFFFFFFFF);
-  v3 = *(uint32_t *)self;
-  *(uint32_t *)(v3 + 4) = v33;
-  *(uint32_t *)(v3 + 8) = v34;
-  *(uint32_t *)(v3 + 12) = v35;
-  *(uint32_t *)(v3 + 16) = v36;
-  *(uint32_t *)(v3 + 20) = v37;
-  *(uint32_t *)(v3 + 24) = v38;
-  *(uint32_t *)(v3 + 28) = v39;
-  *(uint32_t *)(v3 + 32) = v40;
-  *(uint32_t *)(v3 + 36) = v41;
-  *(uint32_t *)(v3 + 40) = v42;
-  *(uint32_t *)(v3 + 44) = v43;
-  *(uint8_t *)(v3 + 48) = v44;
-  *(uint8_t *)(v3 + 49) = v45;
-  *(uint32_t *)(v3 + 52) = v46;
-  *(uint32_t *)(v3 + 56) = v47;
-  *(uint32_t *)(v3 + 60) = v48;
-  *(uint32_t *)(v3 + 64) = v49;
-  *(uint8_t *)(v3 + 68) = v50;
-  *(uint32_t *)(v3 + 72) = v51;
-  *(uint32_t *)(v3 + 76) = v52;
-  *(uint32_t *)(v3 + 80) = v53;
-  *(uint32_t *)(v3 + 84) = v54;
-  *(uint32_t *)(v3 + 88) = v55;
-  *(uint8_t *)(v3 + 92) = v56;
-  *(uint32_t *)(v3 + 96) = v57;
-  *(uint32_t *)(v3 + 100) = v58;
-  v4 = (vox::VoxGroupsSnapshotsManager::Self *)VoxAllocInternal(
-                                           0x20u,
-                                           0,
-                                           (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_group.cpp"),
-                                           (int)(uintptr_t)("GroupManager"),
-                                           214);
-  vox::VoxGroupsSnapshotsManager::VoxGroupsSnapshotsManager(v4);
-  *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)(v4);
-  vox::Group::Destroy((vox::Group::Self *)v32);
+    GroupStorage defaultGroup;
+    vox::Group::Construct(defaultGroup.AsSelf());
+
+    mgr->groupsBegin  = nullptr;
+    mgr->groupsEnd    = nullptr;
+    mgr->groupsCapEnd = nullptr;
+
+    auto *storage = reinterpret_cast<GroupStorage *>(static_cast<uintptr_t>(VoxAllocInternal(
+        sizeof(GroupStorage),
+        0,
+        static_cast<int>(reinterpret_cast<uintptr_t>(kVoxMemoryHeader)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(kInternalNewFunc)),
+        kInternalNewLine)));
+
+    mgr->groupsBegin  = storage;
+    mgr->groupsEnd    = storage;
+    mgr->groupsCapEnd = storage + 1;
+    if (storage != nullptr)
+    {
+        storage->vptr = &off_208DC40;
+        AssignGroupFields(storage, &defaultGroup);
+    }
+    mgr->groupsEnd = mgr->groupsCapEnd;
+    vox::Group::Destroy(defaultGroup.AsSelf());
+
+    GroupStorage masterGroup;
+    vox::Group::Construct(masterGroup.AsSelf(), kMasterGroupId, const_cast<char *>("master"),
+                          static_cast<unsigned int>(kInvalidGroupId));
+    AssignGroupFields(&mgr->groupsBegin[kMasterGroupId], &masterGroup);
+
+    auto *snapshotsMgr = reinterpret_cast<vox::VoxGroupsSnapshotsManager::Self *>(static_cast<uintptr_t>(
+        VoxAllocInternal(
+            kSnapshotsMgrSize,
+            0,
+            static_cast<int>(reinterpret_cast<uintptr_t>(kVoxGroupSrcFile)),
+            static_cast<int>(reinterpret_cast<uintptr_t>(kGroupMgrCtorFunc)),
+            kGroupMgrAllocLine)));
+    vox::VoxGroupsSnapshotsManager::VoxGroupsSnapshotsManager(snapshotsMgr);
+    mgr->snapshotsManager = snapshotsMgr;
+
+    vox::Group::Destroy(masterGroup.AsSelf());
 }
 
 // ----------------------------------------------------------------------------
@@ -214,557 +217,396 @@ void vox::GroupManager::Construct(vox::GroupManager::Self *self)
 // ----------------------------------------------------------------------------
 void vox::GroupManager::Destroy(vox::VoxGroupsSnapshotsManager::Self **self)
 {
-  vox::VoxGroupsSnapshotsManager::Self *v1;
-  vox::VoxGroupsSnapshotsManager::Self *v2;
-  bool v3;
-  void (**v4)(vox::VoxGroupsSnapshotsManager::Self *);
-  vox::VoxGroupsSnapshotsManager::Self *v5;
-
-  if ( *(self + 3) != nullptr )
-  {
-    vox::VoxGroupsSnapshotsManager::Destroy(*(self + 3));
-    VoxFreeInternal(*(self + 3));
-  }
-  v1 = *(self + 1);
-  v2 = *self;
-  v3 = v1 == *self;
-  *(self + 3) = nullptr;
-  if ( !v3 )
-  {
-    do
+    auto *mgr = reinterpret_cast<GroupManagerLayout *>(self);
+    if (mgr->snapshotsManager != nullptr)
     {
-      v4 = *(void (***)(vox::VoxGroupsSnapshotsManager::Self *))v2;
-      v5 = v2;
-      v2 = (vox::VoxGroupsSnapshotsManager::Self *)((char *)v2 + 104);
-      (*v4)(v5);
+        vox::VoxGroupsSnapshotsManager::Destroy(mgr->snapshotsManager);
+        VoxFreeInternal(mgr->snapshotsManager);
     }
-    while ( v1 != v2 );
-    v2 = *self;
-  }
-  if ( v2 != nullptr )
-    VoxFreeInternal(v2);
+    mgr->snapshotsManager = nullptr;
+
+    for (GroupStorage *it = mgr->groupsBegin; it != mgr->groupsEnd; ++it)
+        DestroyGroupVirtual(it);
+
+    if (mgr->groupsBegin != nullptr)
+        VoxFreeInternal(mgr->groupsBegin);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::GroupManager::GetGroupId  (binary VA: 0x1058c10)
 // Original: vox::GroupManager::GetGroupId
 // ----------------------------------------------------------------------------
-int vox::GroupManager::GetGroupId(vox::GroupManager::Self *self, char *s1)
+int vox::GroupManager::GetGroupId(vox::GroupManager::Self *self, char *groupName)
 {
-  int v2;
-  int v3;
-  char *s2;
+    if (groupName == nullptr)
+        return kInvalidGroupId;
 
-  v2 = -1;
-  if ( s1 != nullptr )
-  {
-    v3 = *(uint32_t *)self;
-    if ( -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) != 0 )
+    auto *mgr = reinterpret_cast<GroupManagerLayout *>(self);
+    const uint32_t count = mgr->GroupCount();
+    for (uint32_t index = 0; index < count; ++index)
     {
-      v2 = 0;
-      while ( 1 )
-      {
-        if ( vox::Group::GetId((vox::Group::Self *)(104 * v2 + v3)) != -1 )
+        GroupStorage *group = &mgr->groupsBegin[index];
+        if (vox::Group::GetId(group->AsSelf()) != kInvalidGroupId)
         {
-          s2 = vox::Group::GetName((vox::Group::Self *)(*(uint32_t *)self + 104 * v2));
-          if ( strncasecmp(s1, s2, 0x1Fu) == 0 )
-            break;
+            const char *candidateName = vox::Group::GetName(group->AsSelf());
+            if (strncasecmp(groupName, candidateName, kMaxGroupNameChars) == 0)
+                return static_cast<int>(index);
         }
-        v3 = *(uint32_t *)self;
-        if ( ++v2 >= (unsigned int)(-991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3)) )
-          return -1;
-      }
     }
-  }
-  return v2;
+    return kInvalidGroupId;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::GroupManager::GetGroupName  (binary VA: 0x1058cc0)
 // Original: vox::GroupManager::GetGroupName
 // ----------------------------------------------------------------------------
-int vox::GroupManager::GetGroupName(vox::GroupManager::Self *self, unsigned int a2, char *dest, size_t n)
+int vox::GroupManager::GetGroupName(vox::GroupManager::Self *self, unsigned int groupId, char *outName, size_t maxLen)
 {
-  int v4;
-  char *s;
-  char *src;
-  unsigned int v8;
+    auto *mgr = reinterpret_cast<GroupManagerLayout *>(self);
+    if (groupId >= mgr->GroupCount())
+        return 0;
 
-  v4 = 0;
-  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) )
-  {
-    v8 = 104 * a2;
-    if ( vox::Group::GetId((vox::Group::Self *)(104 * a2 + *(uint32_t *)self)) != -1 )
-    {
-      s = vox::Group::GetName((vox::Group::Self *)(*(uint32_t *)self + v8));
-      if ( strlen(s) + 1 <= n )
-      {
-        v4 = 1;
-        src = vox::Group::GetName((vox::Group::Self *)(*(uint32_t *)self + v8));
-        strncpy(dest, src, n);
-      }
-    }
-  }
-  return v4;
+    GroupStorage *group = &mgr->groupsBegin[groupId];
+    if (vox::Group::GetId(group->AsSelf()) == kInvalidGroupId)
+        return 0;
+
+    const char *name = vox::Group::GetName(group->AsSelf());
+    if (std::strlen(name) + 1 > maxLen)
+        return 0;
+
+    std::strncpy(outName, name, maxLen);
+    return 1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::GroupManager::IsChild  (binary VA: 0x1058d80)
 // Original: vox::GroupManager::IsChild
 // ----------------------------------------------------------------------------
-int vox::GroupManager::IsChild(vox::GroupManager::Self *self, unsigned int a2, unsigned int a3)
+int vox::GroupManager::IsChild(vox::GroupManager::Self *self, unsigned int groupId, unsigned int ancestorId)
 {
-  int v3;
-  int Parent;
+    auto *mgr = reinterpret_cast<GroupManagerLayout *>(self);
+    if (groupId >= mgr->GroupCount())
+        return 0;
+    if (groupId == ancestorId)
+        return 1;
 
-  v3 = 0;
-  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) )
-  {
-    v3 = 1;
-    if ( a2 != a3 )
+    int32_t parentId = vox::Group::GetParent(mgr->groupsBegin[groupId].AsSelf());
+    while (parentId != kInvalidGroupId)
     {
-      Parent = vox::Group::GetParent((vox::Group::Self *)(104 * a2 + *(uint32_t *)self));
-      v3 = 0;
-      if ( Parent != -1 )
-      {
-        v3 = 1;
-        if ( a3 != Parent )
-        {
-          do
-          {
-            Parent = vox::Group::GetParent((vox::Group::Self *)(*(uint32_t *)self + 104 * Parent));
-            if ( Parent == -1 )
-              return 0;
-          }
-          while ( a3 != Parent );
-          return 1;
-        }
-      }
+        if (static_cast<unsigned int>(parentId) == ancestorId)
+            return 1;
+        parentId = vox::Group::GetParent(mgr->groupsBegin[parentId].AsSelf());
     }
-  }
-  return v3;
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::GroupManager::IsGroupValid  (binary VA: 0x1058e30)
 // Original: vox::GroupManager::IsGroupValid
 // ----------------------------------------------------------------------------
-bool vox::GroupManager::IsGroupValid(vox::GroupManager::Self *self, unsigned int a2)
+bool vox::GroupManager::IsGroupValid(vox::GroupManager::Self *self, unsigned int groupId)
 {
-  bool result;
-
-  result = false;
-  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) )
-    return vox::Group::GetId((vox::Group::Self *)(104 * a2 + *(uint32_t *)self)) != -1;
-  return result;
+    auto *mgr = reinterpret_cast<GroupManagerLayout *>(self);
+    if (groupId >= mgr->GroupCount())
+        return false;
+    return vox::Group::GetId(mgr->groupsBegin[groupId].AsSelf()) != kInvalidGroupId;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::GroupManager::ReconfigureGroup  (binary VA: 0x1058e90)
 // Original: vox::GroupManager::ReconfigureGroup
 // ----------------------------------------------------------------------------
-int vox::GroupManager::ReconfigureGroup(vox::GroupManager::Self *a1, unsigned int a2, int a3)
+int vox::GroupManager::ReconfigureGroup(vox::GroupManager::Self *self, unsigned int groupId, int configRaw)
 {
-  int v3;
-  unsigned int v5;
-  int v6;
-  int v7;
+    auto *mgr = reinterpret_cast<GroupManagerLayout *>(self);
+    const auto *config = reinterpret_cast<const GroupConfigParams *>(static_cast<uintptr_t>(configRaw));
+    if (groupId >= mgr->GroupCount())
+        return 0;
 
-  v3 = 0;
-  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)a1 + 1) - *(uint32_t *)a1)) >> 3) )
-  {
-    v6 = 104 * a2;
-    if ( vox::Group::GetId((vox::Group::Self *)(104 * a2 + *(uint32_t *)a1)) != -1 && *(uint32_t *)a3 != 0 )
+    GroupStorage *group = &mgr->groupsBegin[groupId];
+    if (vox::Group::GetId(group->AsSelf()) == kInvalidGroupId || config->name == nullptr)
+        return 0;
+
+    vox::Group::SetEnable(group->AsSelf(), config->enabled, 0.0f);
+    vox::Group::SetVolume(group->AsSelf(), config->volume, 0.0f);
+    vox::Group::SetName(group->AsSelf(), config->name);
+    vox::Group::SetPitch(group->AsSelf(), config->pitch, 0.0f);
+
+    const uint32_t newParentId = config->parentId;
+    if (newParentId != static_cast<uint32_t>(vox::Group::GetParent(group->AsSelf())))
     {
-      v3 = 1;
-      vox::Group::SetEnable((vox::Group::Self *)(*(uint32_t *)a1 + v6), *(uint8_t *)(a3 + 16), 0.0);
-      vox::Group::SetVolume((vox::Group::Self *)(*(uint32_t *)a1 + v6), *(float *)(a3 + 8), 0.0);
-      vox::Group::SetName((vox::Group::Self *)(*(uint32_t *)a1 + v6), *(char **)a3);
-      vox::Group::SetPitch((vox::Group::Self *)(*(uint32_t *)a1 + v6), *(float *)(a3 + 12), 0.0);
-      v7 = *(uint32_t *)(a3 + 4);
-      if ( v7 != vox::Group::GetParent((vox::Group::Self *)(*(uint32_t *)a1 + v6)) )
-      {
-        v5 = *(uint32_t *)(a3 + 4);
-        if ( __PAIR64__(v5, a2) != 0 )
+        if (groupId == kMasterGroupId)
         {
-          v3 = 0;
-          if ( v5 < -991146299 * (((int32_t)(*((uint32_t *)a1 + 1) - *(uint32_t *)a1)) >> 3) && (a2 == 0 || a2 != v5) )
-          {
-            if ( a2 != 0 || (v3 = 0, v5 == 0) )
-            {
-              v3 = 0;
-              if ( (uint8_t)vox::GroupManager::IsChild(a1, v5, a2) == 0 )
-              {
-                v3 = 1;
-                vox::Group::SetParent((vox::Group::Self *)(*(uint32_t *)a1 + v6), *(uint32_t *)(a3 + 4));
-              }
-            }
-          }
+            // Original v1.8.2f behavior: master group rejects non-zero parent; parent 0 succeeds as no-op.
+            if (newParentId != kMasterGroupId)
+                return 0;
         }
-      }
+        else
+        {
+            if (newParentId >= mgr->GroupCount() || newParentId == groupId)
+                return 0;
+            if (static_cast<uint8_t>(vox::GroupManager::IsChild(self, newParentId, groupId)) != 0)
+                return 0;
+            vox::Group::SetParent(group->AsSelf(), newParentId);
+        }
     }
-  }
-  return v3;
+    return 1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::GroupManager::GetEnable  (binary VA: 0x1059020)
 // Original: vox::GroupManager::GetEnable
 // ----------------------------------------------------------------------------
-int vox::GroupManager::GetEnable(vox::GroupManager::Self *self, unsigned int a2)
+int vox::GroupManager::GetEnable(vox::GroupManager::Self *self, unsigned int groupId)
 {
-  int v2;
+    auto *mgr = reinterpret_cast<GroupManagerLayout *>(self);
+    if (groupId >= mgr->GroupCount())
+        return 0;
 
-  v2 = 0;
-  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3)
-    && vox::Group::GetId((vox::Group::Self *)(104 * a2 + *(uint32_t *)self)) != -1 )
-  {
-    return vox::Group::GetEnable((vox::Group::Self *)(*(uint32_t *)self + 104 * a2));
-  }
-  return v2;
+    GroupStorage *group = &mgr->groupsBegin[groupId];
+    if (vox::Group::GetId(group->AsSelf()) == kInvalidGroupId)
+        return 0;
+    return vox::Group::GetEnable(group->AsSelf());
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::GroupManager::SetEnable  (binary VA: 0x10590a0)
 // Original: vox::GroupManager::SetEnable
 // ----------------------------------------------------------------------------
-int vox::GroupManager::SetEnable(vox::GroupManager::Self *self, unsigned int a2, bool a3, float a4)
+int vox::GroupManager::SetEnable(vox::GroupManager::Self *self, unsigned int groupId, bool enable, float fadeDurationSec)
 {
-  int v4;
+    auto *mgr = reinterpret_cast<GroupManagerLayout *>(self);
+    if (groupId >= mgr->GroupCount())
+        return 0;
 
-  v4 = 0;
-  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3)
-    && vox::Group::GetId((vox::Group::Self *)(104 * a2 + *(uint32_t *)self)) != -1 )
-  {
-    v4 = 1;
-    vox::Group::SetEnable((vox::Group::Self *)(*(uint32_t *)self + 104 * a2), a3, a4);
-  }
-  return v4;
+    GroupStorage *group = &mgr->groupsBegin[groupId];
+    if (vox::Group::GetId(group->AsSelf()) == kInvalidGroupId)
+        return 0;
+
+    vox::Group::SetEnable(group->AsSelf(), enable, fadeDurationSec);
+    return 1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::GroupManager::GetVolume  (binary VA: 0x1059140)
 // Original: vox::GroupManager::GetVolume
 // ----------------------------------------------------------------------------
-long double vox::GroupManager::GetVolume(vox::GroupManager::Self *self, unsigned int a2)
+long double vox::GroupManager::GetVolume(vox::GroupManager::Self *self, unsigned int groupId)
 {
-  long double result; // fst7
+    auto *mgr = reinterpret_cast<GroupManagerLayout *>(self);
+    if (groupId >= mgr->GroupCount())
+        return 0.0;
 
-  result = 0.0;
-  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) )
-  {
-    result = (float)0.0;
-    if ( vox::Group::GetId((vox::Group::Self *)(104 * a2 + *(uint32_t *)self)) != -1 )
-      return vox::Group::GetVolume((vox::Group::Self *)(*(uint32_t *)self + 104 * a2));
-  }
-  return result;
+    GroupStorage *group = &mgr->groupsBegin[groupId];
+    if (vox::Group::GetId(group->AsSelf()) == kInvalidGroupId)
+        return 0.0;
+    return vox::Group::GetVolume(group->AsSelf());
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::GroupManager::SetVolume  (binary VA: 0x10591c0)
 // Original: vox::GroupManager::SetVolume
 // ----------------------------------------------------------------------------
-int vox::GroupManager::SetVolume(vox::GroupManager::Self *self, unsigned int a2, float a3, float a4)
+int vox::GroupManager::SetVolume(vox::GroupManager::Self *self, unsigned int groupId, float volume, float fadeDurationSec)
 {
-  int v4;
-  unsigned int v6;
+    auto *mgr = reinterpret_cast<GroupManagerLayout *>(self);
+    if (groupId >= mgr->GroupCount())
+        return 0;
 
-  v4 = 0;
-  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) )
-  {
-    v6 = 104 * a2;
-    if ( vox::Group::GetId((vox::Group::Self *)(104 * a2 + *(uint32_t *)self)) != -1
-      && (uint8_t)vox::Group::IsSnapshotControlled((vox::Group::Self *)(v6 + *(uint32_t *)self)) == 0 )
-    {
-      v4 = 1;
-      vox::Group::SetVolume((vox::Group::Self *)(*(uint32_t *)self + v6), a3, a4);
-    }
-  }
-  return v4;
+    GroupStorage *group = &mgr->groupsBegin[groupId];
+    if (vox::Group::GetId(group->AsSelf()) == kInvalidGroupId)
+        return 0;
+    if (static_cast<uint8_t>(vox::Group::IsSnapshotControlled(group->AsSelf())) != 0)
+        return 0;
+
+    vox::Group::SetVolume(group->AsSelf(), volume, fadeDurationSec);
+    return 1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::GroupManager::GetPitch  (binary VA: 0x1059260)
 // Original: vox::GroupManager::GetPitch
 // ----------------------------------------------------------------------------
-long double vox::GroupManager::GetPitch(vox::GroupManager::Self *self, unsigned int a2)
+long double vox::GroupManager::GetPitch(vox::GroupManager::Self *self, unsigned int groupId)
 {
-  long double result; // fst7
+    auto *mgr = reinterpret_cast<GroupManagerLayout *>(self);
+    if (groupId >= mgr->GroupCount())
+        return 0.0;
 
-  result = 0.0;
-  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) )
-  {
-    result = (float)0.0;
-    if ( vox::Group::GetId((vox::Group::Self *)(104 * a2 + *(uint32_t *)self)) != -1 )
-      return vox::Group::GetPitch((vox::Group::Self *)(*(uint32_t *)self + 104 * a2));
-  }
-  return result;
+    GroupStorage *group = &mgr->groupsBegin[groupId];
+    if (vox::Group::GetId(group->AsSelf()) == kInvalidGroupId)
+        return 0.0;
+    return vox::Group::GetPitch(group->AsSelf());
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::GroupManager::SetPitch  (binary VA: 0x10592e0)
 // Original: vox::GroupManager::SetPitch
 // ----------------------------------------------------------------------------
-int vox::GroupManager::SetPitch(vox::GroupManager::Self *self, unsigned int a2, float a3, float a4)
+int vox::GroupManager::SetPitch(vox::GroupManager::Self *self, unsigned int groupId, float pitch, float fadeDurationSec)
 {
-  int v4;
+    auto *mgr = reinterpret_cast<GroupManagerLayout *>(self);
+    if (groupId >= mgr->GroupCount())
+        return 0;
 
-  v4 = 0;
-  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3)
-    && vox::Group::GetId((vox::Group::Self *)(104 * a2 + *(uint32_t *)self)) != -1 )
-  {
-    v4 = 1;
-    vox::Group::SetPitch((vox::Group::Self *)(*(uint32_t *)self + 104 * a2), a3, a4);
-  }
-  return v4;
+    GroupStorage *group = &mgr->groupsBegin[groupId];
+    if (vox::Group::GetId(group->AsSelf()) == kInvalidGroupId)
+        return 0;
+
+    vox::Group::SetPitch(group->AsSelf(), pitch, fadeDurationSec);
+    return 1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::GroupManager::GetEffectiveVolume  (binary VA: 0x1059370)
 // Original: vox::GroupManager::GetEffectiveVolume
 // ----------------------------------------------------------------------------
-long double vox::GroupManager::GetEffectiveVolume(vox::GroupManager::Self *self, unsigned int a2)
+long double vox::GroupManager::GetEffectiveVolume(vox::GroupManager::Self *self, unsigned int groupId)
 {
-  float v2; // xmm0_4
-  long double FaderVolume; // fst7
-  int v5;
-  int v6;
-  float v7;
-  int Parent;
-  float i;
+    auto *mgr = reinterpret_cast<GroupManagerLayout *>(self);
+    if (groupId >= mgr->GroupCount())
+        return 1.0f;
 
-  v2 = 1.0;
-  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) )
-  {
-    Parent = vox::Group::GetParent((vox::Group::Self *)(104 * a2 + *(uint32_t *)self));
-    FaderVolume = vox::Group::GetFaderVolume((vox::Group::Self *)(*(uint32_t *)self + 104 * a2));
-    v5 = Parent;
-    for ( i = FaderVolume; v5 != -1; v5 = vox::Group::GetParent((vox::Group::Self *)(*(uint32_t *)self + v6)) )
+    int32_t parentId = vox::Group::GetParent(mgr->groupsBegin[groupId].AsSelf());
+    float effectiveVolume = static_cast<float>(vox::Group::GetFaderVolume(mgr->groupsBegin[groupId].AsSelf()));
+    while (parentId != kInvalidGroupId)
     {
-      v6 = 104 * v5;
-      v7 = vox::Group::GetFaderVolume((vox::Group::Self *)(104 * v5 + *(uint32_t *)self));
-      i = v7 * i;
+        GroupStorage *parent = &mgr->groupsBegin[parentId];
+        effectiveVolume *= static_cast<float>(vox::Group::GetFaderVolume(parent->AsSelf()));
+        parentId = vox::Group::GetParent(parent->AsSelf());
     }
-    return fminf(i, 2.0);
-  }
-  return v2;
+    return fminf(effectiveVolume, kMaxEffectiveParam);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::GroupManager::GetEffectivePitch  (binary VA: 0x1059430)
 // Original: vox::GroupManager::GetEffectivePitch
 // ----------------------------------------------------------------------------
-long double vox::GroupManager::GetEffectivePitch(vox::GroupManager::Self *self, unsigned int a2)
+long double vox::GroupManager::GetEffectivePitch(vox::GroupManager::Self *self, unsigned int groupId)
 {
-  float v2; // xmm0_4
-  long double FaderPitch; // fst7
-  int v5;
-  int v6;
-  float v7;
-  int Parent;
-  float i;
+    auto *mgr = reinterpret_cast<GroupManagerLayout *>(self);
+    if (groupId >= mgr->GroupCount())
+        return 1.0f;
 
-  v2 = 1.0;
-  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) )
-  {
-    Parent = vox::Group::GetParent((vox::Group::Self *)(104 * a2 + *(uint32_t *)self));
-    FaderPitch = vox::Group::GetFaderPitch((vox::Group::Self *)(*(uint32_t *)self + 104 * a2));
-    v5 = Parent;
-    for ( i = FaderPitch; v5 != -1; v5 = vox::Group::GetParent((vox::Group::Self *)(*(uint32_t *)self + v6)) )
+    int32_t parentId = vox::Group::GetParent(mgr->groupsBegin[groupId].AsSelf());
+    float effectivePitch = static_cast<float>(vox::Group::GetFaderPitch(mgr->groupsBegin[groupId].AsSelf()));
+    while (parentId != kInvalidGroupId)
     {
-      v6 = 104 * v5;
-      v7 = vox::Group::GetFaderPitch((vox::Group::Self *)(104 * v5 + *(uint32_t *)self));
-      i = v7 * i;
+        GroupStorage *parent = &mgr->groupsBegin[parentId];
+        effectivePitch *= static_cast<float>(vox::Group::GetFaderPitch(parent->AsSelf()));
+        parentId = vox::Group::GetParent(parent->AsSelf());
     }
-    return fminf(i, 2.0);
-  }
-  return v2;
+    return fminf(effectivePitch, kMaxEffectiveParam);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::GroupManager::Update  (binary VA: 0x10594f0)
 // Original: vox::GroupManager::Update
 // ----------------------------------------------------------------------------
-int vox::GroupManager::Update(vox::GroupManager::Self *self, float a2)
+int vox::GroupManager::Update(vox::GroupManager::Self *self, float deltaSec)
 {
-  vox::VoxGroupsSnapshotsManager::Self *v2;
-  int result;
-  unsigned int v4;
-  unsigned int v5;
-  unsigned int v6;
-  int v7;
-  int v8;
-  int v9;
+    auto *mgr = reinterpret_cast<GroupManagerLayout *>(self);
+    if (mgr->snapshotsManager != nullptr)
+        vox::VoxGroupsSnapshotsManager::Update(mgr->snapshotsManager, deltaSec, self);
 
-  v2 = *((vox::VoxGroupsSnapshotsManager::Self **)self + 3);
-  if ( v2 != nullptr )
-    vox::VoxGroupsSnapshotsManager::Update(v2, a2, self);
-  result = *(uint32_t *)self;
-  if ( -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) != 0 )
-  {
-    v4 = 0;
-    do
+    for (uint32_t index = 0; index < mgr->GroupCount(); ++index)
     {
-      if ( vox::Group::GetId((vox::Group::Self *)(104 * v4 + result)) != -1 )
-        vox::Group::Update((vox::Group::Self *)(*(uint32_t *)self + 104 * v4), a2);
-      result = *(uint32_t *)self;
-      ++v4;
-      v5 = -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3);
+        GroupStorage *group = &mgr->groupsBegin[index];
+        if (vox::Group::GetId(group->AsSelf()) != kInvalidGroupId)
+            vox::Group::Update(group->AsSelf(), deltaSec);
     }
-    while ( v4 < v5 );
-    if ( v5 != 0 )
+
+    for (uint32_t index = 0; index < mgr->GroupCount(); ++index)
     {
-      v6 = 0;
-      do
-      {
-        v7 = 104 * v6;
-        if ( vox::Group::GetId((vox::Group::Self *)(104 * v6 + result)) != -1 )
+        GroupStorage *group = &mgr->groupsBegin[index];
+        if (vox::Group::GetId(group->AsSelf()) != kInvalidGroupId)
         {
-          v9 = v7 + *(uint32_t *)self;
-          *(float *)(v9 + 96) = vox::GroupManager::GetEffectiveVolume(self, v6);
-          v8 = *(uint32_t *)self + v7;
-          *(float *)(v8 + 100) = vox::GroupManager::GetEffectivePitch(self, v6);
+            group->effectiveVolume = static_cast<float>(vox::GroupManager::GetEffectiveVolume(self, index));
+            group->effectivePitch  = static_cast<float>(vox::GroupManager::GetEffectivePitch(self, index));
         }
-        result = *(uint32_t *)self;
-        ++v6;
-      }
-      while ( v6 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) );
     }
-  }
-  return result;
+
+    return static_cast<int>(reinterpret_cast<uintptr_t>(mgr->groupsBegin));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::GroupManager::Serialize  (binary VA: 0x10595f0)
 // Original: vox::GroupManager::Serialize
 // ----------------------------------------------------------------------------
-int vox::GroupManager::Serialize(int *a1, int a2, uint64_t a3)
+int vox::GroupManager::Serialize(int *selfRaw, int serializerRaw, uint64_t fieldMask)
 {
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  void *v11;
-  void *v12;
-  int v14;
-  int v15;
-  int v16;
+    auto *mgr = reinterpret_cast<GroupManagerLayout *>(selfRaw);
+    auto *serializer = reinterpret_cast<JsonSerializerLayout *>(static_cast<uintptr_t>(serializerRaw));
 
-  v3 = *(uint32_t *)(a2 + 200);
-  v15 = a2 + 12;
-  if ( v3 != a2 + 200 && *(uint8_t *)(v3 + 8) != 0 )
-  {
-    v14 = *(uint32_t *)(a2 + 192);
-    if ( v14 == a2 + 192 )
-      goto LABEL_8;
-    if ( *(uint8_t *)(v14 + 8) != 0 )
-      *(uint8_t *)(v14 + 8) = 0;
-    else
-      g4_std_compat::ostream_write(v15, ",", 1);
-  }
-  v4 = *(uint32_t *)(a2 + 192);
-  v5 = opNew(0xCu);
-  if ( v5 != -8 )
-    *(uint8_t *)(v5 + 8) = 1;
-  sub_1901920(v5, v4);
-  v6 = *(uint32_t *)(a2 + 200);
-  v7 = opNew(0xCu);
-  if ( v7 != -8 )
-    *(uint8_t *)(v7 + 8) = 1;
-  sub_1901920(v7, v6);
-  g4_std_compat::ostream_write(v15, "[", 1);
-LABEL_8:
-  v8 = *a1;
-  v16 = -991146299 * ((a1[1] - *a1) >> 3);
-  if ( v16 != 0 )
-  {
-    v9 = 0;
-    while ( 1 )
+    BeginJsonArray(serializer);
+    const uint32_t count = mgr->GroupCount();
+    for (uint32_t index = 0; index < count; ++index)
     {
-      v10 = v8 + 104 * v9++;
-      vox::Group::Serialize(v10, a2, a3);
-      if ( v9 == v16 )
-        break;
-      v8 = *a1;
+        vox::Group::Serialize(
+            static_cast<int>(reinterpret_cast<uintptr_t>(&mgr->groupsBegin[index])),
+            serializerRaw,
+            fieldMask);
     }
-  }
-  v11 = *(void **)(a2 + 192);
-  if ( v11 != (void *)(a2 + 192) && a2 + 200 != *(uint32_t *)(a2 + 200) )
-  {
-    sub_1901940(*(uint32_t *)(a2 + 192));
-    opDelete(v11);
-    v12 = *(void **)(a2 + 200);
-    sub_1901940(v12);
-    opDelete(v12);
-    g4_std_compat::ostream_write(a2 + 12, "]", 1);
-  }
-  return 0;
+    EndJsonArray(serializer);
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::GroupManager::GetGroupName  (binary VA: 0x10597c0)
 // Original: vox::GroupManager::GetGroupName
 // ----------------------------------------------------------------------------
-char * vox::GroupManager::GetGroupName(vox::GroupManager::Self *self, unsigned int a2)
+char * vox::GroupManager::GetGroupName(vox::GroupManager::Self *self, unsigned int groupId)
 {
-  char *result;
-
-  result = nullptr;
-  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) )
-    return vox::Group::GetName((vox::Group::Self *)(104 * a2 + *(uint32_t *)self));
-  return result;
+    auto *mgr = reinterpret_cast<GroupManagerLayout *>(self);
+    if (groupId >= mgr->GroupCount())
+        return nullptr;
+    return vox::Group::GetName(mgr->groupsBegin[groupId].AsSelf());
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::GroupManager::LoadSnapshotConfiguration  (binary VA: 0x1059810)
 // Original: vox::GroupManager::LoadSnapshotConfiguration
 // ----------------------------------------------------------------------------
-int vox::GroupManager::LoadSnapshotConfiguration(vox::GroupManager::Self *self, const char *a2)
+int vox::GroupManager::LoadSnapshotConfiguration(vox::GroupManager::Self *self, const char *configPath)
 {
-  int result;
-  vox::VoxGroupsSnapshotsManager::Self *v3;
-
-  result = 0;
-  v3 = *((vox::VoxGroupsSnapshotsManager::Self **)self + 3);
-  if ( v3 != nullptr )
-    return vox::VoxGroupsSnapshotsManager::LoadSnapshotConfiguration(v3, a2, self);
-  return result;
+    auto *mgr = reinterpret_cast<GroupManagerLayout *>(self);
+    if (mgr->snapshotsManager != nullptr)
+        return vox::VoxGroupsSnapshotsManager::LoadSnapshotConfiguration(mgr->snapshotsManager, configPath, self);
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::GroupManager::PushGroupSnapshot  (binary VA: 0x1059850)
 // Original: vox::GroupManager::PushGroupSnapshot
 // ----------------------------------------------------------------------------
-int vox::GroupManager::PushGroupSnapshot(vox::GroupManager::Self *self, char *a2)
+int vox::GroupManager::PushGroupSnapshot(vox::GroupManager::Self *self, char *snapshotName)
 {
-  int result;
-  int v3;
-
-  result = 0;
-  v3 = *((uint32_t *)self + 3);
-  if ( v3 != 0 )
-    return vox::VoxGroupsSnapshotsManager::PushGroupSnapshot(v3, a2, (int)(uintptr_t)(self));
-  return result;
+    auto *mgr = reinterpret_cast<GroupManagerLayout *>(self);
+    if (mgr->snapshotsManager != nullptr)
+    {
+        return vox::VoxGroupsSnapshotsManager::PushGroupSnapshot(
+            reinterpret_cast<uint32_t *>(mgr->snapshotsManager),
+            snapshotName,
+            reinterpret_cast<std::vector<vox::Group::Self, vox::SAllocator<vox::Group::Self, (vox::VoxMemHint)0>> *>(self));
+    }
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::GroupManager::PopGroupSnapshot  (binary VA: 0x1059890)
 // Original: vox::GroupManager::PopGroupSnapshot
 // ----------------------------------------------------------------------------
-int vox::GroupManager::PopGroupSnapshot(vox::GroupManager::Self *self, char *a2)
+int vox::GroupManager::PopGroupSnapshot(vox::GroupManager::Self *self, char *snapshotName)
 {
-  int result;
-  int v3;
-
-  result = 0;
-  v3 = *((uint32_t *)self + 3);
-  if ( v3 != 0 )
-    return vox::VoxGroupsSnapshotsManager::PopGroupSnapshot(v3, a2, (int)(uintptr_t)(self));
-  return result;
+    auto *mgr = reinterpret_cast<GroupManagerLayout *>(self);
+    if (mgr->snapshotsManager != nullptr)
+    {
+        return vox::VoxGroupsSnapshotsManager::PopGroupSnapshot(
+            reinterpret_cast<uint32_t *>(mgr->snapshotsManager),
+            snapshotName,
+            reinterpret_cast<std::vector<vox::Group::Self, vox::SAllocator<vox::Group::Self, (vox::VoxMemHint)0>> *>(self));
+    }
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -773,40 +615,41 @@ int vox::GroupManager::PopGroupSnapshot(vox::GroupManager::Self *self, char *a2)
 // ----------------------------------------------------------------------------
 vox::VoxGroupsSnapshotsManager::Self * vox::GroupManager::ResetGroupSnapshot(vox::GroupManager::Self *self)
 {
-  vox::VoxGroupsSnapshotsManager::Self *result;
-
-  result = *((vox::VoxGroupsSnapshotsManager::Self **)self + 3);
-  if ( result != nullptr )
-    return (vox::VoxGroupsSnapshotsManager::Self *)vox::VoxGroupsSnapshotsManager::Reset(result, self);
-  return result;
+    auto *mgr = reinterpret_cast<GroupManagerLayout *>(self);
+    if (mgr->snapshotsManager != nullptr)
+    {
+        return reinterpret_cast<vox::VoxGroupsSnapshotsManager::Self *>(
+            vox::VoxGroupsSnapshotsManager::Reset(
+                mgr->snapshotsManager,
+                reinterpret_cast<std::vector<vox::Group::Self, vox::SAllocator<vox::Group::Self, (vox::VoxMemHint)0>> *>(self)));
+    }
+    return nullptr;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::GroupManager::SetSnapshotControlled  (binary VA: 0x1059900)
 // Original: vox::GroupManager::SetSnapshotControlled
 // ----------------------------------------------------------------------------
-unsigned int vox::GroupManager::SetSnapshotControlled(vox::GroupManager::Self *self, unsigned int a2, bool a3)
+unsigned int vox::GroupManager::SetSnapshotControlled(vox::GroupManager::Self *self, unsigned int groupId, bool controlled)
 {
-  unsigned int result;
-
-  result = -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3);
-  if ( a2 < result )
-    return (unsigned int)(uintptr_t)(vox::Group::SetSnapshotControlled((vox::Group::Self *)(104 * a2 + *(uint32_t *)self), a3));
-  return result;
+    auto *mgr = reinterpret_cast<GroupManagerLayout *>(self);
+    const uint32_t count = mgr->GroupCount();
+    if (groupId < count)
+        return static_cast<unsigned int>(reinterpret_cast<uintptr_t>(
+            vox::Group::SetSnapshotControlled(mgr->groupsBegin[groupId].AsSelf(), controlled)));
+    return count;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::GroupManager::IsSnapshotControlled  (binary VA: 0x1059960)
 // Original: vox::GroupManager::IsSnapshotControlled
 // ----------------------------------------------------------------------------
-int vox::GroupManager::IsSnapshotControlled(vox::GroupManager::Self *self, unsigned int a2)
+int vox::GroupManager::IsSnapshotControlled(vox::GroupManager::Self *self, unsigned int groupId)
 {
-  int result;
-
-  result = 0;
-  if ( a2 < -991146299 * (((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 3) )
-    return vox::Group::IsSnapshotControlled((vox::Group::Self *)(104 * a2 + *(uint32_t *)self));
-  return result;
+    auto *mgr = reinterpret_cast<GroupManagerLayout *>(self);
+    if (groupId >= mgr->GroupCount())
+        return 0;
+    return vox::Group::IsSnapshotControlled(mgr->groupsBegin[groupId].AsSelf());
 }
 
 // ----------------------------------------------------------------------------
@@ -815,173 +658,78 @@ int vox::GroupManager::IsSnapshotControlled(vox::GroupManager::Self *self, unsig
 // ----------------------------------------------------------------------------
 vox::GroupManager::Self * vox::GroupManager::GetGroupArray(vox::GroupManager::Self *self)
 {
-  return self;
+    return self;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::GroupManager::AddGroup  (binary VA: 0x10599c0)
 // Original: vox::GroupManager::AddGroup
 // ----------------------------------------------------------------------------
-int vox::GroupManager::AddGroup(uint32_t *a1, uint32_t *a2)
+int vox::GroupManager::AddGroup(uint32_t *selfRaw, uint32_t *configRaw)
 {
-  uint32_t *v2;
-  uint32_t *v3;
-  unsigned int v4;
-  unsigned int v5;
-  int v7;
-  int v8;
-  unsigned int v9;
-  int v10;
-  unsigned int v11;
-  int v12;
-  vox::Group::Self *v13;
-  void (**v14)(vox::Group::Self *);
-  vox::VoxGroupsSnapshotsManager::Self *v15;
-  vox::Group::Self *v16;
-  int v17;
-  int v18;
-  int v19;
-  vox::Group::Self *v20;
-  int v21;
-  int v22;
-  alignas(4) uint8_t v23[104];
-  struct {
-    uint32_t vptr;
-    int f4;
-    int f8;
-    int f12;
-    int f16;
-    int f20;
-    int f24;
-    int f28;
-    int f32;
-    int f36;
-    int f40;
-    int f44;
-    char f48;
-    char f49;
-    int f52;
-    int f56;
-    int f60;
-    int f64;
-    char f68;
-    int f72;
-    int f76;
-    int f80;
-    int f84;
-    int f88;
-    char f92;
-    int f96;
-    int f100;
-  } newGroup;
+    auto *mgr = reinterpret_cast<GroupManagerLayout *>(selfRaw);
+    const auto *config = reinterpret_cast<const GroupConfigParams *>(configRaw);
 
-  v2 = a2;
-  v3 = a1;
-  v4 = 0xFFFFFFFF;
-  if ( *a2 != 0 )
-  {
-    v5 = a2[1];
-    if ( v5 < -991146299 * ((a1[1] - *a1) >> 3) && vox::Group::GetId((vox::Group::Self *)(104 * v5 + *a1)) != -1 )
+    if (config->name == nullptr)
+        return kInvalidGroupId;
+
+    const uint32_t parentId = config->parentId;
+    if (parentId >= mgr->GroupCount() || vox::Group::GetId(mgr->groupsBegin[parentId].AsSelf()) == kInvalidGroupId)
+        return kInvalidGroupId;
+
+    // Find first free group slot (marked by id == -1), or append at the end.
+    uint32_t slotIndex = 0;
+    while (slotIndex < mgr->GroupCount() &&
+           vox::Group::GetId(mgr->groupsBegin[slotIndex].AsSelf()) != kInvalidGroupId)
     {
-      v7 = *a1;
-      v8 = 0;
-      v4 = 0;
-      if ( -991146299 * (((int32_t)(a1[1] - *a1)) >> 3) == 0 )
-        goto LABEL_6;
-      do
-      {
-        if ( vox::Group::GetId((vox::Group::Self *)(104 * v4 + v7)) == -1 )
-          break;
-        v7 = *a1;
-        ++v4;
-      }
-      while ( v4 < -991146299 * (((int32_t)(a1[1] - *a1)) >> 3) );
-      if ( v4 > 0x1F4 )
-        return -1;
-      v8 = 104 * v4;
-      if ( -991146299 * (((int32_t)(a1[1] - *a1)) >> 3) <= v4 )
-      {
-LABEL_6:
-        v17 = v8;
-        vox::Group::Construct((vox::Group::Self *)v23);
-        v9 = v4 + 1;
-        v20 = (vox::Group::Self *)a1[1];
-        v10 = v17;
-        v11 = -991146299 * (((int32_t)((int)(uintptr_t)(v20) - *a1)) >> 3);
-        if ( v4 + 1 > v11 )
-        {
-          g4_std::vector_vox_Group_vox_SAllocator_af16e1::M_fill_insert(
-            a1,
-            v20,
-            v9 - -991146299 * (((int)(uintptr_t)(v20) - *a1) >> 3),
-            v23);
-          v10 = v17;
-        }
-        else if ( v4 + 1 < v11 )
-        {
-          v21 = *a1 + 104 * v9;
-          v12 = v21;
-          if ( v20 != (vox::Group::Self *)v21 )
-          {
-            v13 = (vox::Group::Self *)(*a1 + 104 * v9);
-            do
-            {
-              v14 = *(void (***)(vox::Group::Self *))v13;
-              v16 = v13;
-              v13 = (vox::Group::Self *)((char *)v13 + 104);
-              (*v14)(v16);
-            }
-            while ( v20 != v13 );
-            v10 = v17;
-            v3 = a1;
-            v2 = a2;
-            v12 = v21;
-          }
-          v3[1] = v12;
-        }
-        v18 = v10;
-        vox::Group::Destroy((vox::Group::Self *)v23);
-        v8 = v18;
-      }
-      v19 = v8;
-      vox::Group::Construct((vox::Group::Self *)&newGroup, v4, (char *)*v2, v2[1]);
-      v22 = v19 + *v3;
-      *(uint32_t *)(v22 + 4) = newGroup.f4;
-      *(uint32_t *)(v22 + 8) = newGroup.f8;
-      *(uint32_t *)(v22 + 12) = newGroup.f12;
-      *(uint32_t *)(v22 + 16) = newGroup.f16;
-      *(uint32_t *)(v22 + 20) = newGroup.f20;
-      *(uint32_t *)(v22 + 24) = newGroup.f24;
-      *(uint32_t *)(v22 + 28) = newGroup.f28;
-      *(uint32_t *)(v22 + 32) = newGroup.f32;
-      *(uint32_t *)(v22 + 36) = newGroup.f36;
-      *(uint32_t *)(v22 + 40) = newGroup.f40;
-      *(uint32_t *)(v22 + 44) = newGroup.f44;
-      *(uint8_t *)(v22 + 48) = newGroup.f48;
-      *(uint8_t *)(v22 + 49) = newGroup.f49;
-      *(uint32_t *)(v22 + 52) = newGroup.f52;
-      *(uint32_t *)(v22 + 56) = newGroup.f56;
-      *(uint32_t *)(v22 + 60) = newGroup.f60;
-      *(uint32_t *)(v22 + 64) = newGroup.f64;
-      *(uint8_t *)(v22 + 68) = newGroup.f68;
-      *(uint32_t *)(v22 + 72) = newGroup.f72;
-      *(uint32_t *)(v22 + 76) = newGroup.f76;
-      *(uint32_t *)(v22 + 80) = newGroup.f80;
-      *(uint32_t *)(v22 + 84) = newGroup.f84;
-      *(uint32_t *)(v22 + 88) = newGroup.f88;
-      *(uint8_t *)(v22 + 92) = newGroup.f92;
-      *(uint32_t *)(v22 + 96) = newGroup.f96;
-      *(uint32_t *)(v22 + 100) = newGroup.f100;
-      vox::Group::Destroy((vox::Group::Self *)&newGroup);
-      vox::Group::SetVolume((vox::Group::Self *)(v19 + *v3), *((float *)v2 + 2), 0.0);
-      vox::Group::SetEnable((vox::Group::Self *)(v19 + *v3), *((uint8_t *)v2 + 16), 0.0);
-      vox::Group::SetPitch((vox::Group::Self *)(v19 + *v3), *((float *)v2 + 3), 0.0);
-      v15 = (vox::VoxGroupsSnapshotsManager::Self *)v3[3];
-      if ( v15 != nullptr )
-        vox::VoxGroupsSnapshotsManager::AddGroup(v15, (vox::Group::Self *)(*v3 + v19), (vox::Group::Self *)(*v3 + 104 * v2[1]));
+        ++slotIndex;
     }
-  }
-  return v4;
+
+    if (slotIndex > kMaxGroupId)
+        return kInvalidGroupId;
+
+    if (slotIndex >= mgr->GroupCount())
+    {
+        GroupStorage defaultGroup;
+        vox::Group::Construct(defaultGroup.AsSelf());
+
+        const uint32_t targetSize = slotIndex + 1;
+        const uint32_t currentSize = mgr->GroupCount();
+        if (targetSize > currentSize)
+        {
+            g4_std::vector_vox_Group_vox_SAllocator_af16e1::M_fill_insert(
+                selfRaw,
+                mgr->groupsEnd,
+                targetSize - currentSize,
+                &defaultGroup);
+        }
+        else if (targetSize < currentSize)
+        {
+            GroupStorage *newEnd = mgr->groupsBegin + targetSize;
+            for (GroupStorage *it = newEnd; it != mgr->groupsEnd; ++it)
+                DestroyGroupVirtual(it);
+            mgr->groupsEnd = newEnd;
+        }
+        vox::Group::Destroy(defaultGroup.AsSelf());
+    }
+
+    GroupStorage newGroup;
+    vox::Group::Construct(newGroup.AsSelf(), slotIndex, config->name, parentId);
+    GroupStorage *targetSlot = &mgr->groupsBegin[slotIndex];
+    AssignGroupFields(targetSlot, &newGroup);
+    vox::Group::Destroy(newGroup.AsSelf());
+
+    vox::Group::SetVolume(targetSlot->AsSelf(), config->volume, 0.0f);
+    vox::Group::SetEnable(targetSlot->AsSelf(), config->enabled, 0.0f);
+    vox::Group::SetPitch(targetSlot->AsSelf(), config->pitch, 0.0f);
+
+    if (mgr->snapshotsManager != nullptr)
+    {
+        vox::VoxGroupsSnapshotsManager::AddGroup(
+            mgr->snapshotsManager,
+            targetSlot->AsSelf(),
+            mgr->groupsBegin[parentId].AsSelf());
+    }
+
+    return static_cast<int>(slotIndex);
 }
-
-

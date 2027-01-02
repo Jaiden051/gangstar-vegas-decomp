@@ -2,13 +2,35 @@
 #include "VoxLegacyDecls.h"
 #include "vox_DecoderCursorInterface.h"
 
+#include <cstddef>
+#include <cstdint>
+
+namespace {
+
+// Verified layout of vox::DecoderCursorInterface (sizeof = 32, dsize = 29).
+struct DecoderCursorLayout {
+    uint32_t vtable;              // +0x00
+    uint32_t trackParams[4];      // +0x04..+0x13
+    void    *decoder;             // +0x14
+    void    *streamCursor;        // +0x18
+    bool     loop;                // +0x1c
+};
+static_assert(offsetof(DecoderCursorLayout, streamCursor) == 0x18, "DecoderCursorLayout::streamCursor offset");
+static_assert(offsetof(DecoderCursorLayout, loop) == 0x1c, "DecoderCursorLayout::loop offset");
+
+constexpr int32_t kVtableOffsetDecode = 16;
+constexpr int32_t kVtableOffsetSeek   = 44;
+
+} // namespace
+
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderCursorInterface::Destroy  (binary VA: 0xfdf710)
 // Original: vox::DecoderCursorInterface::~DecoderCursorInterface
 // ----------------------------------------------------------------------------
 void vox::DecoderCursorInterface::Destroy(vox::DecoderCursorInterface::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208CD28);
+    auto *cursor = reinterpret_cast<DecoderCursorLayout *>(self);
+    cursor->vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208CD28));
 }
 
 // ----------------------------------------------------------------------------
@@ -17,7 +39,6 @@ void vox::DecoderCursorInterface::Destroy(vox::DecoderCursorInterface::Self *sel
 // ----------------------------------------------------------------------------
 void vox::DecoderCursorInterface::Init()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
@@ -26,16 +47,15 @@ void vox::DecoderCursorInterface::Init()
 // ----------------------------------------------------------------------------
 void vox::DecoderCursorInterface::Shutdown()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderCursorInterface::DecodeRef  (binary VA: 0xfdf750)
 // Original: vox::DecoderCursorInterface::DecodeRef
 // ----------------------------------------------------------------------------
-int vox::DecoderCursorInterface::DecodeRef(vox::DecoderCursorInterface::Self *self, void **a2, int a3)
+int vox::DecoderCursorInterface::DecodeRef(vox::DecoderCursorInterface::Self *self, void **outBuffer, int byteCount)
 {
-  return G4_VCALL<int>(self, 16, *a2, a3);
+    return G4_VCALL<int>(self, kVtableOffsetDecode, *outBuffer, byteCount);
 }
 
 // ----------------------------------------------------------------------------
@@ -44,7 +64,7 @@ int vox::DecoderCursorInterface::DecodeRef(vox::DecoderCursorInterface::Self *se
 // ----------------------------------------------------------------------------
 int vox::DecoderCursorInterface::IsSeekable()
 {
-  return 0;
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -53,7 +73,7 @@ int vox::DecoderCursorInterface::IsSeekable()
 // ----------------------------------------------------------------------------
 int vox::DecoderCursorInterface::Reset(vox::DecoderCursorInterface::Self *self)
 {
-  return G4_VCALL<int>(self, 44, 0);
+    return G4_VCALL<int>(self, kVtableOffsetSeek, 0);
 }
 
 // ----------------------------------------------------------------------------
@@ -62,7 +82,7 @@ int vox::DecoderCursorInterface::Reset(vox::DecoderCursorInterface::Self *self)
 // ----------------------------------------------------------------------------
 int vox::DecoderCursorInterface::GetRewindLimit()
 {
-  return 0;
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -71,17 +91,18 @@ int vox::DecoderCursorInterface::GetRewindLimit()
 // ----------------------------------------------------------------------------
 void vox::DecoderCursorInterface::Rewind()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DecoderCursorInterface::SetLoop  (binary VA: 0xfdf7d0)
 // Original: vox::DecoderCursorInterface::SetLoop
 // ----------------------------------------------------------------------------
-vox::DecoderCursorInterface::Self * vox::DecoderCursorInterface::SetLoop(vox::DecoderCursorInterface::Self *self, bool a2)
+vox::DecoderCursorInterface::Self *vox::DecoderCursorInterface::SetLoop(
+    vox::DecoderCursorInterface::Self *self, bool loop)
 {
-  *((uint8_t *)self + 28) = a2;
-  return self;
+    auto *cursor = reinterpret_cast<DecoderCursorLayout *>(self);
+    cursor->loop = loop;
+    return self;
 }
 
 // ----------------------------------------------------------------------------
@@ -90,7 +111,8 @@ vox::DecoderCursorInterface::Self * vox::DecoderCursorInterface::SetLoop(vox::De
 // ----------------------------------------------------------------------------
 int vox::DecoderCursorInterface::GetStreamCursor(vox::DecoderCursorInterface::Self *self)
 {
-  return *((uint32_t *)self + 6);
+    const auto *cursor = reinterpret_cast<const DecoderCursorLayout *>(self);
+    return static_cast<int>(reinterpret_cast<uintptr_t>(cursor->streamCursor)); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------
@@ -99,7 +121,7 @@ int vox::DecoderCursorInterface::GetStreamCursor(vox::DecoderCursorInterface::Se
 // ----------------------------------------------------------------------------
 int vox::DecoderCursorInterface::AllowBufferReference()
 {
-  return 0;
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -108,7 +130,7 @@ int vox::DecoderCursorInterface::AllowBufferReference()
 // ----------------------------------------------------------------------------
 int vox::DecoderCursorInterface::Serialize()
 {
-  return -1;
+    return -1;
 }
 
 // ----------------------------------------------------------------------------
@@ -117,8 +139,7 @@ int vox::DecoderCursorInterface::Serialize()
 // ----------------------------------------------------------------------------
 void vox::DecoderCursorInterface::Destroy_eafdf8f0(vox::DecoderCursorInterface::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208CD28);
-  opDelete(self);
+    auto *cursor = reinterpret_cast<DecoderCursorLayout *>(self);
+    cursor->vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208CD28));
+    opDelete(self);
 }
-
-

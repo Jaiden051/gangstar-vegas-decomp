@@ -1,131 +1,294 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_VoxDebugStream.h"
-extern "C" void g4r_103ed40(void);
+
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+
+namespace {
+
+constexpr uint32_t kJsonTypeObject = 1;
+constexpr uint32_t kJsonTypeInt = 4;
+constexpr unsigned int kJsonBlockAllocatorSize = 1024u;
+
+struct StdCowString {
+    char *data;
+};
+
+struct ListNodeHeader {
+    ListNodeHeader *next;
+    ListNodeHeader *prev;
+};
+
+struct CommandListNode {
+    ListNodeHeader link;
+    StdCowString   commandText;
+};
+
+struct ComponentFilterNode {
+    uint32_t             color;    // +0x00
+    ComponentFilterNode *parent;   // +0x04
+    ComponentFilterNode *left;     // +0x08
+    ComponentFilterNode *right;    // +0x0C
+    StdCowString         name;     // +0x10
+    uint32_t             maskLo;   // +0x14 (split 64-bit mask for ARM32 4-byte alignment)
+    uint32_t             maskHi;   // +0x18
+};
+
+struct ComponentFilterTree {
+    uint32_t             comparatorPad;  // +0x00
+    uint32_t             headerColor;    // +0x04
+    ComponentFilterNode *root;           // +0x08
+    ComponentFilterNode *leftmost;       // +0x0C
+    ComponentFilterNode *rightmost;      // +0x10
+    uint32_t             nodeCount;      // +0x14
+};
+
+struct VoxDebugStreamLayout {
+    ListNodeHeader      commandQueueSentinel;   // +0x00..+0x07
+    ListNodeHeader      messageQueueSentinel;   // +0x08..+0x0F
+    ComponentFilterTree componentFilters;       // +0x10..+0x27
+    int32_t             updateRate;             // +0x28
+    int32_t             frameCounter;           // +0x2C
+    int32_t             messageLimit;           // +0x30
+    uint8_t             isActive;               // +0x34
+    uint8_t             markedForDestroy;       // +0x35
+    uint8_t             pad36[2];               // +0x36..+0x37
+    int32_t             streamId;               // +0x38
+};
+
+struct JsonValueLayout {
+    void       *parent;       // +0x00
+    void       *nextSibling;  // +0x04
+    void       *firstChild;   // +0x08
+    void       *lastChild;    // +0x0C
+    const char *name;         // +0x10
+    union {
+        const char *stringVal;
+        int32_t     intVal;
+    };                        // +0x14
+    uint32_t    type;         // +0x18
+};
+
+struct ComponentFilterEntry {
+    StdCowString name;
+    uint32_t     maskLo;
+    uint32_t     maskHi;
+};
+
+struct TreeInsertResult {
+    ComponentFilterNode *node;
+    uint8_t              inserted;
+    uint8_t              pad[3];
+};
+
+static_assert(sizeof(ComponentFilterNode) == 28, "ComponentFilterNode size mismatch");
+static_assert(offsetof(ComponentFilterNode, name) == 0x10, "ComponentFilterNode::name offset mismatch");
+static_assert(offsetof(ComponentFilterNode, maskLo) == 0x14, "ComponentFilterNode::maskLo offset mismatch");
+static_assert(offsetof(ComponentFilterNode, maskHi) == 0x18, "ComponentFilterNode::maskHi offset mismatch");
+static_assert(offsetof(VoxDebugStreamLayout, componentFilters) == 0x10, "componentFilters offset mismatch");
+static_assert(offsetof(VoxDebugStreamLayout, updateRate) == 0x28, "updateRate offset mismatch");
+static_assert(offsetof(VoxDebugStreamLayout, frameCounter) == 0x2C, "frameCounter offset mismatch");
+static_assert(offsetof(VoxDebugStreamLayout, messageLimit) == 0x30, "messageLimit offset mismatch");
+static_assert(offsetof(VoxDebugStreamLayout, isActive) == 0x34, "isActive offset mismatch");
+static_assert(offsetof(VoxDebugStreamLayout, streamId) == 0x38, "streamId offset mismatch");
+static_assert(offsetof(JsonValueLayout, stringVal) == 0x14, "JsonValueLayout::stringVal offset mismatch");
+static_assert(offsetof(JsonValueLayout, type) == 0x18, "JsonValueLayout::type offset mismatch");
+
+void CopyCowString(StdCowString *dst, const StdCowString *src)
+{
+    sub_1937C90(dst, src);
+}
+
+void DetachCowString(StdCowString *str)
+{
+    if (*reinterpret_cast<int32_t *>(str->data - 4) >= 0)
+        sub_19397C0(str);
+}
+
+ComponentFilterNode *InsertOrFindFilterNode(ComponentFilterTree *tree, const ComponentFilterEntry *entry)
+{
+    TreeInsertResult insertResult{};
+    sub_103E600(
+        static_cast<int>(reinterpret_cast<uintptr_t>(&insertResult)),
+        reinterpret_cast<uint32_t *>(tree),
+        static_cast<int>(reinterpret_cast<uintptr_t>(entry)));
+    return insertResult.node;
+}
+
+} // namespace
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxDebugStream::UpdateComponents  (binary VA: 0x103ed40)
 // Original: vox::VoxDebugStream::UpdateComponents
 // ----------------------------------------------------------------------------
-vox::JsonArray::Self * vox::VoxDebugStream::UpdateComponents(void **self, vox::JsonArray::Self *a2)
+vox::JsonArray::Self *vox::VoxDebugStream::UpdateComponents(void **self, vox::JsonArray::Self *components)
 {
-  return (vox::JsonArray::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_103ed40)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
+    if (components == nullptr)
+        return nullptr;
+
+    auto *stream = reinterpret_cast<VoxDebugStreamLayout *>(self);
+    ComponentFilterTree *tree = &stream->componentFilters;
+
+    g4_std::Rb_tree_string_pair_string_const_73770e::M_erase(
+        static_cast<int>(reinterpret_cast<uintptr_t>(tree)),
+        reinterpret_cast<uint32_t *>(tree->root));
+
+    auto *headerNode = reinterpret_cast<ComponentFilterNode *>(&tree->headerColor);
+    tree->leftmost = headerNode;
+    tree->rightmost = headerNode;
+    tree->root = nullptr;
+    tree->nodeCount = 0;
+
+    const unsigned int componentCount =
+        static_cast<unsigned int>(vox::MultiJsonValue::Size(reinterpret_cast<vox::MultiJsonValue::Self *>(components)));
+
+    for (unsigned int i = 0; i < componentCount; ++i)
+    {
+        auto *componentObj = reinterpret_cast<vox::JsonObject::Self *>(
+            static_cast<uintptr_t>(vox::JsonArray::opIndex(components, i)));
+        if (componentObj == nullptr)
+            continue;
+
+        auto *nameField = reinterpret_cast<JsonValueLayout *>(
+            static_cast<uintptr_t>(vox::JsonObject::opIndex(componentObj, "name")));
+        if (nameField == nullptr || nameField->stringVal == nullptr)
+            continue;
+
+        uint64_t filterMask = ~0ULL;
+        auto *filterArray = reinterpret_cast<vox::JsonArray::Self *>(
+            static_cast<uintptr_t>(vox::JsonObject::opIndex(componentObj, "filter")));
+        if (filterArray != nullptr)
+        {
+            filterMask = 0ULL;
+            const unsigned int filterCount = static_cast<unsigned int>(
+                vox::MultiJsonValue::Size(reinterpret_cast<vox::MultiJsonValue::Self *>(filterArray)));
+            for (unsigned int j = 0; j < filterCount; ++j)
+            {
+                auto *filterItem = reinterpret_cast<JsonValueLayout *>(
+                    static_cast<uintptr_t>(vox::JsonArray::opIndex(filterArray, j)));
+                if (filterItem != nullptr && filterItem->stringVal != nullptr)
+                {
+                    filterMask |= vox::DebugFilterToMask(
+                        reinterpret_cast<vox::Self *>(const_cast<char *>(nameField->stringVal)),
+                        reinterpret_cast<vox::Self *>(const_cast<char *>(filterItem->stringVal)));
+                }
+            }
+        }
+
+        ComponentFilterEntry entry{};
+        g4_std::string::construct_from_cstr(&entry.name, const_cast<char *>(nameField->stringVal));
+        entry.maskLo = 0;
+        entry.maskHi = 0;
+
+        ComponentFilterNode *node = InsertOrFindFilterNode(tree, &entry);
+        node->maskLo = static_cast<uint32_t>(filterMask & 0xFFFFFFFFu);
+        node->maskHi = static_cast<uint32_t>(filterMask >> 32);
+
+        g4_std::string::Destroy(&entry.name);
+    }
+
+    return reinterpret_cast<vox::JsonArray::Self *>(static_cast<uintptr_t>(componentCount));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxDebugStream::ProcessCommand  (binary VA: 0x103f6a0)
 // Original: vox::VoxDebugStream::ProcessCommand
 // ----------------------------------------------------------------------------
-vox::VoxDebugStream::Self * vox::VoxDebugStream::ProcessCommand(vox::VoxDebugStream::Self *self)
+vox::VoxDebugStream::Self *vox::VoxDebugStream::ProcessCommand(vox::VoxDebugStream::Self *self)
 {
-  vox::VoxDebugStream::Self *result;
-  vox::VoxDebugStream::Self *v2;
-  int v3;
-  int v4;
-  vox::Self *v5;
-  vox::JsonObject::Self *v6;
-  int v7;
-  vox::JsonObject::Self *v8;
-  vox::JsonArray::Self *v9;
-  vox::JsonObject::Self *v10;
-  vox::JsonArray::Self *v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  vox::block_allocator::Self *v16;
-  vox::JsonObject::Self *v17;
-  uint32_t v18[1];
-  int v19;
-  char *v20;
-  char *v21;
-  alignas(4) uint8_t v22[8];
+    auto *stream = reinterpret_cast<VoxDebugStreamLayout *>(self);
+    ListNodeHeader *sentinel = &stream->commandQueueSentinel;
 
-  while ( 1 )
-  {
-    result = *(vox::VoxDebugStream::Self **)self;
-    if ( *(vox::VoxDebugStream::Self **)self == self )
-      break;
-    v18[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-    sub_1937C90(v18, (char *)result + 8);
-    v2 = *(vox::VoxDebugStream::Self **)self;
-    sub_1901940(*(uint32_t *)self);
-    v3 = *((uint32_t *)v2 + 2);
-    if ( (uint32_t *)(v3 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v3 - 4), 0xFFFFFFFF) <= 0 )
+    while (sentinel->next != sentinel)
     {
-      g4_std::string::Rep::M_destroy((void *)(v3 - 12));
-    }
-    VoxFreeInternal(v2);
-    v4 = v18[0];
-    if ( *(uint32_t *)(v18[0] - 12) != 0 )
-    {
-      v19 = 0;
-      v20 = nullptr;
-      v21 = nullptr;
-      vox::block_allocator::block_allocator((vox::block_allocator::Self *)v22, 0x400u);
-      v5 = (vox::Self *)v18[0];
-      if ( *(int *)(v18[0] - 4) >= 0 )
-      {
-        sub_19397C0(v18);
-        v5 = (vox::Self *)v18[0];
-      }
-      v6 = (vox::JsonObject::Self *)vox::json_parse(v5, (char *)&v19, &v20, &v21, (vox::Self *)v22);
-      if ( v6 != nullptr && *((uint32_t *)v6 + 6) == 1 )
-      {
-        v17 = v6;
-        v7 = vox::JsonObject::opIndex(v6, "name");
-        if ( v7 != 0 )
+        auto *frontNode = reinterpret_cast<CommandListNode *>(sentinel->next);
+
+        StdCowString commandStr{reinterpret_cast<char *>(&dword_213B814)};
+        CopyCowString(&commandStr, &frontNode->commandText);
+
+        sub_1901940(frontNode);
+        g4_std::string::Destroy(&frontNode->commandText);
+        VoxFreeInternal(frontNode);
+
+        if (*reinterpret_cast<uint32_t *>(commandStr.data - 12) != 0)
         {
-          if ( strcmp(*(const char **)(v7 + 20), "start") == 0 )
-          {
-            v10 = (vox::JsonObject::Self *)vox::JsonObject::opIndex(v17, "params");
-            if ( v10 != nullptr )
+            char *errorPos = nullptr;
+            char *errorDesc = nullptr;
+            int errorLine = 0;
+            alignas(4) uint8_t jsonAllocStorage[8]{};
+            auto *jsonAlloc = reinterpret_cast<vox::block_allocator::Self *>(jsonAllocStorage);
+            vox::block_allocator::block_allocator(jsonAlloc, kJsonBlockAllocatorSize);
+
+            DetachCowString(&commandStr);
+            auto *rootObj = reinterpret_cast<JsonValueLayout *>(vox::json_parse(
+                reinterpret_cast<vox::Self *>(commandStr.data),
+                reinterpret_cast<char *>(&errorLine),
+                &errorPos,
+                &errorDesc,
+                reinterpret_cast<vox::Self *>(jsonAlloc)));
+
+            if (rootObj != nullptr && rootObj->type == kJsonTypeObject)
             {
-              v11 = (vox::JsonArray::Self *)vox::JsonObject::opIndex(v10, "components");
-              if ( v11 != nullptr )
-              {
-                vox::VoxDebugStream::UpdateComponents((void **)self, v11);
-                *((uint32_t *)self + 11) = 0;
-                *((uint8_t *)self + 52) = 1;
-              }
-              v12 = vox::JsonObject::opIndex(v10, "update_rate");
-              if ( v12 != 0 && *(uint32_t *)(v12 + 24) == 4 && (v14 = *(uint32_t *)(v12 + 20)) > 0 )
-                *((uint32_t *)self + 10) = v14;
-              else
-                *((uint32_t *)self + 10) = 1;
-              v13 = vox::JsonObject::opIndex(v10, "message_limit");
-              if ( v13 != 0 && *(uint32_t *)(v13 + 24) == 4 && (v15 = *(uint32_t *)(v13 + 20)) > 0 )
-                *((uint32_t *)self + 12) = v15;
-              else
-                *((uint32_t *)self + 12) = -1;
+                auto *rootJsonObj = reinterpret_cast<vox::JsonObject::Self *>(rootObj);
+                auto *nameField = reinterpret_cast<JsonValueLayout *>(
+                    static_cast<uintptr_t>(vox::JsonObject::opIndex(rootJsonObj, "name")));
+                if (nameField != nullptr)
+                {
+                    if (std::strcmp(nameField->stringVal, "start") == 0)
+                    {
+                        auto *paramsObj = reinterpret_cast<vox::JsonObject::Self *>(
+                            static_cast<uintptr_t>(vox::JsonObject::opIndex(rootJsonObj, "params")));
+                        if (paramsObj != nullptr)
+                        {
+                            auto *components = reinterpret_cast<vox::JsonArray::Self *>(
+                                static_cast<uintptr_t>(vox::JsonObject::opIndex(paramsObj, "components")));
+                            if (components != nullptr)
+                            {
+                                vox::VoxDebugStream::UpdateComponents(reinterpret_cast<void **>(self), components);
+                                stream->frameCounter = 0;
+                                stream->isActive = 1;
+                            }
+
+                            auto *rateField = reinterpret_cast<JsonValueLayout *>(
+                                static_cast<uintptr_t>(vox::JsonObject::opIndex(paramsObj, "update_rate")));
+                            if (rateField != nullptr && rateField->type == kJsonTypeInt && rateField->intVal > 0)
+                                stream->updateRate = rateField->intVal;
+                            else
+                                stream->updateRate = 1;
+
+                            auto *limitField = reinterpret_cast<JsonValueLayout *>(
+                                static_cast<uintptr_t>(vox::JsonObject::opIndex(paramsObj, "message_limit")));
+                            if (limitField != nullptr && limitField->type == kJsonTypeInt && limitField->intVal > 0)
+                                stream->messageLimit = limitField->intVal;
+                            else
+                                stream->messageLimit = -1;
+                        }
+                    }
+                    else if (std::strcmp(nameField->stringVal, "update") == 0)
+                    {
+                        auto *paramsObj = reinterpret_cast<vox::JsonObject::Self *>(
+                            static_cast<uintptr_t>(vox::JsonObject::opIndex(rootJsonObj, "params")));
+                        if (paramsObj != nullptr)
+                        {
+                            auto *components = reinterpret_cast<vox::JsonArray::Self *>(
+                                static_cast<uintptr_t>(vox::JsonObject::opIndex(paramsObj, "components")));
+                            if (components != nullptr)
+                                vox::VoxDebugStream::UpdateComponents(reinterpret_cast<void **>(self), components);
+                        }
+                    }
+                    else if (std::strcmp(nameField->stringVal, "stop") == 0)
+                    {
+                        stream->isActive = 0;
+                    }
+                }
             }
-          }
-          else if ( strcmp(*(const char **)(v7 + 20), "update") == 0 )
-          {
-            v8 = (vox::JsonObject::Self *)vox::JsonObject::opIndex(v17, "params");
-            if ( v8 != nullptr )
-            {
-              v9 = (vox::JsonArray::Self *)vox::JsonObject::opIndex(v8, "components");
-              if ( v9 != nullptr )
-                vox::VoxDebugStream::UpdateComponents((void **)self, v9);
-            }
-          }
-          else if ( strcmp(*(const char **)(v7 + 20), "stop") == 0 )
-          {
-            *((uint8_t *)self + 52) = 0;
-          }
+
+            vox::block_allocator::Destroy(jsonAlloc);
         }
-      }
-      vox::block_allocator::Destroy((vox::block_allocator::Self *)v22);
-      v4 = v18[0];
+
+        g4_std::string::Destroy(&commandStr);
     }
-    if ( (uint32_t *)(v4 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v4 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy((void *)(v4 - 12));
-    }
-  }
-  return result;
+
+    return reinterpret_cast<vox::VoxDebugStream::Self *>(sentinel);
 }
-
-

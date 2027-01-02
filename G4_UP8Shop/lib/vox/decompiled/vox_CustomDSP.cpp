@@ -2,13 +2,25 @@
 #include "VoxLegacyDecls.h"
 #include "vox_CustomDSP.h"
 
+namespace {
+
+struct CustomDSPState {
+  void *vtable;
+  float sampleRate;
+};
+
+static_assert(offsetof(CustomDSPState, vtable) == 0x00, "CustomDSP::vtable offset mismatch");
+static_assert(offsetof(CustomDSPState, sampleRate) == 0x04, "CustomDSP::sampleRate offset mismatch");
+static_assert(sizeof(CustomDSPState) == 0x08, "CustomDSP size mismatch");
+
+} // namespace
+
 // ----------------------------------------------------------------------------
 // Function: vox::CustomDSP::DisconnectFromBus  (binary VA: 0xfcce70)
 // Original: vox::CustomDSP::DisconnectFromBus
 // ----------------------------------------------------------------------------
 void vox::CustomDSP::DisconnectFromBus()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
@@ -26,8 +38,9 @@ int vox::CustomDSP::Serialize()
 // ----------------------------------------------------------------------------
 vox::CustomDSP::Self * vox::CustomDSP::Construct(vox::CustomDSP::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208CBE8);
-  *((uint32_t *)self + 1) = -1082130432;
+  auto *state = reinterpret_cast<CustomDSPState *>(self);
+  state->vtable = &off_208CBE8;
+  state->sampleRate = -1.0f;
   return self;
 }
 
@@ -37,7 +50,8 @@ vox::CustomDSP::Self * vox::CustomDSP::Construct(vox::CustomDSP::Self *self)
 // ----------------------------------------------------------------------------
 void vox::CustomDSP::Destroy(vox::CustomDSP::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208CBE8);
+  auto *state = reinterpret_cast<CustomDSPState *>(self);
+  state->vtable = &off_208CBE8;
 }
 
 // ----------------------------------------------------------------------------
@@ -54,15 +68,11 @@ void vox::CustomDSP::Destroy_eafdaf10(vox::CustomDSP::Self *self)
 // Function: vox::CustomDSP::ConnectToBus  (binary VA: 0xfdaf50)
 // Original: vox::CustomDSP::ConnectToBus
 // ----------------------------------------------------------------------------
-bool vox::CustomDSP::ConnectToBus(vox::CustomDSP::Self *self, float a2, int a3, int a4)
+bool vox::CustomDSP::ConnectToBus(vox::CustomDSP::Self *self, float sampleRate, int channelCount, int format)
 {
-  bool result;
-
-  *((float *)self + 1) = a2;
-  result = false;
-  if ( a3 == 2 )
-    return a4 == 0;
-  return result;
+  auto *state = reinterpret_cast<CustomDSPState *>(self);
+  state->sampleRate = sampleRate;
+  return channelCount == 2 && format == 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -73,5 +83,3 @@ int vox::CustomDSP::WillOutput()
 {
   return 1;
 }
-
-

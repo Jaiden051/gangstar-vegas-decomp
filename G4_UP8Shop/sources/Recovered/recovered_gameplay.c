@@ -5025,12 +5025,11 @@ extern char g4rx_f4d9f0[] __asm__("g4r_f4d9f0");
 #define G4C_f5eff0 ((int32_t (*)(int32_t, uint32_t *, int32_t, char, char, char))((void *)g4sym_f5eff0))
 #define G4C_f60c20 ((int32_t * (*)(int32_t *, int32_t *))((void *)g4sym_f60c20))
 #define G4C_fd3d50 ((double (*)(void))((void *)g4sym_fd3d50))
-extern char g4rx_fd4680[] __asm__("g4r_fd4680");
+extern char g4rx_fd4680[] __asm__("_ZN3vox9VoxEngine12ResumeEngineEv");
 #define G4C_fd4680 ((int32_t (*)(int32_t))((void *)g4rx_fd4680))
-extern char g4rx_fd46f0[] __asm__("g4r_fd46f0");
+extern char g4rx_fd46f0[] __asm__("_ZN3vox9VoxEngine17IsEngineSuspendedEv");
 #define G4C_fd46f0 ((int32_t (*)(int32_t))((void *)g4rx_fd46f0))
-extern char g4rx_fdab00[] __asm__("g4r_fdab00");
-#define G4C_fdab00 ((int32_t * (*)(int32_t *))((void *)g4rx_fdab00))
+extern char g4rx_fdab00[] __asm__("_ZN3vox22Vox3DEmitterParameters9ConstructEPNS0_4SelfE");
 #define G4C_fdf510 ((uint32_t * (*)(uint32_t *, uint32_t *))((void *)g4sym_fdf510))
 #define G4C_fe0500 ((uint32_t * (*)(uint32_t *, uint32_t *))((void *)g4sym_fe0500))
 #define G4C_fe6730 ((int32_t * (*)(int32_t *))((void *)g4sym_fe6730))

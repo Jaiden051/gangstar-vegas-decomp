@@ -2,19 +2,33 @@
 #include "VoxLegacyDecls.h"
 #include "vox_Handlable.h"
 
+#include <cstddef>
+#include <cstdint>
+
+namespace {
+
+static_assert(offsetof(vox::Handlable, m_refCount) == 0x0c, "vox::Handlable::m_refCount offset");
+static_assert(offsetof(vox::Handlable, m_mutex) == 0x14, "vox::Handlable::m_mutex offset");
+
+inline pthread_mutex_t **GetMutexSlot(vox::Handlable *obj)
+{
+    return reinterpret_cast<pthread_mutex_t **>(&obj->m_mutex);
+}
+
+} // namespace
+
 // ----------------------------------------------------------------------------
 // Function: vox::Handlable::Release  (binary VA: 0x1021130)
 // Original: vox::Handlable::Release
 // ----------------------------------------------------------------------------
 pthread_mutex_t * vox::Handlable::Release(pthread_mutex_t **self)
 {
-  int v1;
-
-  vox::Mutex::Lock(self + 5);
-  v1 = (int)(uintptr_t)(*(self + 3));
-  if ( v1 > 0 )
-    *(self + 3) = (pthread_mutex_t *)(v1 - 1);
-  return vox::Mutex::Unlock(self + 5);
+    auto *obj = reinterpret_cast<vox::Handlable *>(self);
+    pthread_mutex_t **mutexSlot = GetMutexSlot(obj);
+    vox::Mutex::Lock(mutexSlot);
+    if (obj->m_refCount > 0)
+        --obj->m_refCount;
+    return vox::Mutex::Unlock(mutexSlot);
 }
 
 // ----------------------------------------------------------------------------
@@ -23,9 +37,11 @@ pthread_mutex_t * vox::Handlable::Release(pthread_mutex_t **self)
 // ----------------------------------------------------------------------------
 pthread_mutex_t * vox::Handlable::Retain(pthread_mutex_t **self)
 {
-  vox::Mutex::Lock(self + 5);
-  *(self + 3) = (pthread_mutex_t *)((char *)*(self + 3) + 1);
-  return vox::Mutex::Unlock(self + 5);
+    auto *obj = reinterpret_cast<vox::Handlable *>(self);
+    pthread_mutex_t **mutexSlot = GetMutexSlot(obj);
+    vox::Mutex::Lock(mutexSlot);
+    ++obj->m_refCount;
+    return vox::Mutex::Unlock(mutexSlot);
 }
 
 // ----------------------------------------------------------------------------
@@ -34,8 +50,9 @@ pthread_mutex_t * vox::Handlable::Retain(pthread_mutex_t **self)
 // ----------------------------------------------------------------------------
 void vox::Handlable::Destroy(pthread_mutex_t **self)
 {
-  *self = (pthread_mutex_t *)((uint32_t)(uintptr_t)&off_208D8C8);
-  vox::Mutex::Destroy(self + 5);
+    auto *obj = reinterpret_cast<vox::Handlable *>(self);
+    *reinterpret_cast<void **>(obj) = &off_208D8C8;
+    vox::Mutex::Destroy(GetMutexSlot(obj));
 }
 
 // ----------------------------------------------------------------------------
@@ -44,9 +61,8 @@ void vox::Handlable::Destroy(pthread_mutex_t **self)
 // ----------------------------------------------------------------------------
 void vox::Handlable::Destroy_ea1038000(pthread_mutex_t **self)
 {
-  *self = (pthread_mutex_t *)((uint32_t)(uintptr_t)&off_208D8C8);
-  vox::Mutex::Destroy(self + 5);
-  opDelete(self);
+    auto *obj = reinterpret_cast<vox::Handlable *>(self);
+    *reinterpret_cast<void **>(obj) = &off_208D8C8;
+    vox::Mutex::Destroy(GetMutexSlot(obj));
+    opDelete(self);
 }
-
-

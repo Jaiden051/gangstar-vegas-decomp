@@ -1,13 +1,15 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_AmbiencesVersions.h"
 
+#include <cstring>
+
 // ----------------------------------------------------------------------------
 // Function: vox::AmbiencesVersions::CompareVersions  (binary VA: 0xfd0370)
 // Original: vox::AmbiencesVersions::CompareVersions
 // ----------------------------------------------------------------------------
-int vox::AmbiencesVersions::CompareVersions(vox::AmbiencesVersions::Self *self, char *s2)
+int vox::AmbiencesVersions::CompareVersions(vox::AmbiencesVersions::Self *versionA, char *versionB)
 {
-  return strcmp((const char *)self, s2);
+  return std::strcmp(reinterpret_cast<const char *>(versionA), versionB);
 }
 
 // ----------------------------------------------------------------------------
@@ -16,7 +18,7 @@ int vox::AmbiencesVersions::CompareVersions(vox::AmbiencesVersions::Self *self, 
 // ----------------------------------------------------------------------------
 char * vox::AmbiencesVersions::GetLatestVersionLabel()
 {
-  return (char *)(uintptr_t)(off_20C2854);
+  return reinterpret_cast<char *>(static_cast<uintptr_t>(off_20C2854));
 }
 
 // ----------------------------------------------------------------------------
@@ -25,7 +27,7 @@ char * vox::AmbiencesVersions::GetLatestVersionLabel()
 // ----------------------------------------------------------------------------
 char * vox::AmbiencesVersions::GetVersion200Label()
 {
-  return (char *)(uintptr_t)(vox::AmbiencesVersions::k_validVersions[0]);
+  return reinterpret_cast<char *>(vox::AmbiencesVersions::k_validVersions[0]);
 }
 
 // ----------------------------------------------------------------------------
@@ -34,7 +36,7 @@ char * vox::AmbiencesVersions::GetVersion200Label()
 // ----------------------------------------------------------------------------
 char * vox::AmbiencesVersions::GetVersion300Label()
 {
-  return (char *)(uintptr_t)(off_20C2854);
+  return reinterpret_cast<char *>(static_cast<uintptr_t>(off_20C2854));
 }
 
 // ----------------------------------------------------------------------------
@@ -50,16 +52,10 @@ int vox::AmbiencesVersions::GetVersionStringSize()
 // Function: vox::AmbiencesVersions::IsVersionValid  (binary VA: 0xfd0410)
 // Original: vox::AmbiencesVersions::IsVersionValid
 // ----------------------------------------------------------------------------
-int vox::AmbiencesVersions::IsVersionValid(vox::AmbiencesVersions::Self *self)
+int vox::AmbiencesVersions::IsVersionValid(vox::AmbiencesVersions::Self *versionStr)
 {
-  int v1;
-  int v2;
-
-  v1 = strcmp((const char *)self, vox::AmbiencesVersions::k_validVersions[0]);
-  v2 = 1;
-  if ( v1 != 0 )
-    LOBYTE(v2) = strcmp((const char *)self, off_20C2854) == 0;
-  return v2;
+  const char *label = reinterpret_cast<const char *>(versionStr);
+  if (std::strcmp(label, reinterpret_cast<const char *>(vox::AmbiencesVersions::k_validVersions[0])) == 0)
+    return 1;
+  return std::strcmp(label, reinterpret_cast<const char *>(static_cast<uintptr_t>(off_20C2854))) == 0 ? 1 : 0;
 }
-
-

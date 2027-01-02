@@ -5,10 +5,8 @@
 // Function: vox::VoxRunnable::Run  (binary VA: 0x1016ef0)
 // Original: vox::VoxRunnable::Run
 // ----------------------------------------------------------------------------
-int vox::VoxRunnable::Run(vox::VoxRunnable::Self *self)
+int vox::VoxRunnable::Run(vox::VoxRunnable::Self *threadArg)
 {
-  vox::VoxThread::Update(self);
-  return 0;
+    vox::VoxThread::Update(reinterpret_cast<vox::VoxThread::Self *>(threadArg));
+    return 0;
 }
-
-

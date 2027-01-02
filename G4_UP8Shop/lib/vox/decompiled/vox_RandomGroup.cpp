@@ -1,88 +1,235 @@
 #include "Core/Utils/DecompTypes.h"
 #include "VoxLegacyDecls.h"
 #include "vox_RandomGroup.h"
-extern "C" void g4r_ff1580(void);
-extern "C" void g4r_ff1690(void);
-extern "C" void g4r_ff19b0(void);
-extern "C" void g4r_ff1ca0(void);
-extern "C" void g4r_ff2460(void);
-extern "C" void g4r_ff2500(void);
-extern "C" void g4r_ff2780(void);
-extern "C" void g4r_ff2c20(void);
+
+#include <cstddef>
+#include <cstdint>
+#include <stdlib.h>
+
+namespace {
+
+struct WeightedElement {
+    int32_t elementPos;
+    int32_t weight;
+};
+static_assert(sizeof(WeightedElement) == 8, "WeightedElement size mismatch");
+
+struct ListNodeBase {
+    ListNodeBase *next;
+    ListNodeBase *prev;
+};
+static_assert(sizeof(ListNodeBase) == 8, "ListNodeBase size mismatch");
+
+struct WeightedElementNode {
+    ListNodeBase    links;
+    WeightedElement value;
+};
+static_assert(sizeof(WeightedElementNode) == 16, "WeightedElementNode size mismatch");
+static_assert(offsetof(WeightedElementNode, value) == 8, "WeightedElementNode value offset mismatch");
+
+struct WeightedVector {
+    WeightedElement *begin;
+    WeightedElement *end;
+    WeightedElement *cap;
+};
+static_assert(sizeof(WeightedVector) == 12, "WeightedVector size mismatch");
+
+struct RandomGroupLayout {
+    void           *vtable;                   // +0x00
+    int32_t         selectMode;               // +0x04
+    uint32_t        initialRepeats;           // +0x08
+    uint32_t        initialPlays;             // +0x0c
+    uint32_t        remainingRepeats;         // +0x10
+    uint32_t        remainingPlays;           // +0x14
+    uint32_t        prevRemainingRepeats;     // +0x18
+    uint32_t        prevRemainingPlays;       // +0x1c
+    WeightedVector  activeElements;           // +0x20..+0x2b
+    ListNodeBase    historyHead;              // +0x2c..+0x33
+    WeightedVector  allElements;              // +0x34..+0x3f
+    int32_t         elementCount;             // +0x40
+    int32_t         effectiveAvoidRepeat;     // +0x44
+    int32_t         configuredAvoidRepeat;    // +0x48
+    int32_t         activeElementIndex;       // +0x4c
+    int32_t         activeTotalWeight;        // +0x50
+    int32_t         initialTotalWeight;       // +0x54
+    uint32_t        remainingInCycle;         // +0x58
+    int32_t         prevActiveElementIndex;   // +0x5c
+    uint32_t        prevRemainingInCycle;     // +0x60
+    int32_t         nextRandomValue;          // +0x64
+    uint32_t        poppedFromHistory;        // +0x68
+};
+static_assert(sizeof(RandomGroupLayout) == 0x6C, "RandomGroupLayout size mismatch");
+static_assert(offsetof(RandomGroupLayout, activeElements) == 0x20, "activeElements offset mismatch");
+static_assert(offsetof(RandomGroupLayout, historyHead) == 0x2C, "historyHead offset mismatch");
+static_assert(offsetof(RandomGroupLayout, allElements) == 0x34, "allElements offset mismatch");
+static_assert(offsetof(RandomGroupLayout, activeElementIndex) == 0x4C, "activeElementIndex offset mismatch");
+static_assert(offsetof(RandomGroupLayout, nextRandomValue) == 0x64, "nextRandomValue offset mismatch");
+static_assert(offsetof(RandomGroupLayout, poppedFromHistory) == 0x68, "poppedFromHistory offset mismatch");
+
+struct RandomGroupStateLayout {
+    uint32_t        remainingRepeats;         // +0x00
+    uint32_t        remainingPlays;           // +0x04
+    int32_t         activeElementIndex;       // +0x08
+    int32_t         activeTotalWeight;        // +0x0c
+    uint32_t        remainingInCycle;         // +0x10
+    uint32_t        prevRemainingRepeats;     // +0x14
+    uint32_t        prevRemainingPlays;       // +0x18
+    int32_t         prevActiveElementIndex;   // +0x1c
+    uint32_t        prevRemainingInCycle;     // +0x20
+    WeightedVector *activeElementsPtr;        // +0x24
+    ListNodeBase   *historyHeadPtr;           // +0x28
+};
+static_assert(sizeof(RandomGroupStateLayout) == 0x2C, "RandomGroupStateLayout size mismatch");
+
+void PushBackWeighted(WeightedVector &vec, const WeightedElement &elem)
+{
+    if (vec.end != vec.cap)
+    {
+        if (vec.end != nullptr)
+        {
+            *vec.end = elem;
+        }
+        ++vec.end;
+        return;
+    }
+
+    const uint32_t oldCount = static_cast<uint32_t>(vec.end - vec.begin);
+    uint32_t newBytes = 8u;
+    if (oldCount != 0u)
+    {
+        const uint32_t doubled = oldCount * 2u;
+        if (oldCount > doubled || doubled > 0x1FFFFFFFu)
+            newBytes = 0xFFFFFFF8u;
+        else
+            newBytes = doubled * 8u;
+    }
+
+    auto *newBuf = reinterpret_cast<WeightedElement *>(static_cast<uintptr_t>(VoxAllocInternal(
+        newBytes,
+        0,
+        static_cast<int>(reinterpret_cast<uintptr_t>("../../../../../lib/vox/include/vox_memory.h")),
+        static_cast<int>(reinterpret_cast<uintptr_t>("internal_new")),
+        181)));
+
+    for (uint32_t i = 0; i < oldCount; ++i)
+    {
+        newBuf[i] = vec.begin[i];
+    }
+    newBuf[oldCount] = elem;
+
+    if (vec.begin != nullptr)
+    {
+        VoxFreeInternal(vec.begin);
+    }
+
+    vec.begin = newBuf;
+    vec.end = newBuf + oldCount + 1;
+    vec.cap = reinterpret_cast<WeightedElement *>(reinterpret_cast<uint8_t *>(newBuf) + newBytes);
+}
+
+void ClearHistoryList(ListNodeBase &head)
+{
+    ListNodeBase *node = head.next;
+    while (node != &head)
+    {
+        ListNodeBase *next = node->next;
+        VoxFreeInternal(node);
+        node = next;
+    }
+    head.next = &head;
+    head.prev = &head;
+}
+
+void PushBackHistoryNode(ListNodeBase &head, const WeightedElement &elem)
+{
+    auto *node = reinterpret_cast<WeightedElementNode *>(static_cast<uintptr_t>(VoxAllocInternal(
+        sizeof(WeightedElementNode),
+        0,
+        static_cast<int>(reinterpret_cast<uintptr_t>("../../../../../lib/vox/include/vox_memory.h")),
+        static_cast<int>(reinterpret_cast<uintptr_t>("internal_new")),
+        181)));
+    node->value = elem;
+
+    // Hook before head sentinel (std::list::push_back).
+    node->links.next = &head;
+    node->links.prev = head.prev;
+    head.prev->next = &node->links;
+    head.prev = &node->links;
+}
+
+void UnlinkAndFreeHistoryNode(ListNodeBase *node)
+{
+    node->prev->next = node->next;
+    node->next->prev = node->prev;
+    VoxFreeInternal(node);
+}
+
+void EnterProfileScope(const char *scopeName, pthread_t threadId)
+{
+    sub_BA06A0(scopeName, threadId);
+}
+
+void LeaveProfileScope(const char *scopeName, pthread_t threadId)
+{
+    sub_BA06B0(scopeName, threadId);
+}
+
+} // namespace
 
 // ----------------------------------------------------------------------------
 // Function: vox::RandomGroup::GetState  (binary VA: 0xff11e0)
 // Original: vox::RandomGroup::GetState
 // ----------------------------------------------------------------------------
-uint32_t * vox::RandomGroup::GetState(uint32_t *a1, uint32_t *a2)
+uint32_t *vox::RandomGroup::GetState(uint32_t *selfRaw, uint32_t *outStateRaw)
 {
-  *a2 = a1[4];
-  a2[1] = a1[5];
-  a2[2] = a1[19];
-  a2[3] = a1[20];
-  a2[4] = a1[22];
-  a2[9] = (uint32_t)(uintptr_t)(a1 + 8);
-  a2[10] = (uint32_t)(uintptr_t)(a1 + 11);
-  a2[5] = a1[6];
-  a2[6] = a1[7];
-  a2[7] = a1[23];
-  a2[8] = a1[24];
-  return a2;
+    auto *group = reinterpret_cast<RandomGroupLayout *>(selfRaw);
+    auto *outState = reinterpret_cast<RandomGroupStateLayout *>(outStateRaw);
+    outState->remainingRepeats = group->remainingRepeats;
+    outState->remainingPlays = group->remainingPlays;
+    outState->activeElementIndex = group->activeElementIndex;
+    outState->activeTotalWeight = group->activeTotalWeight;
+    outState->remainingInCycle = group->remainingInCycle;
+    outState->activeElementsPtr = &group->activeElements;
+    outState->historyHeadPtr = &group->historyHead;
+    outState->prevRemainingRepeats = group->prevRemainingRepeats;
+    outState->prevRemainingPlays = group->prevRemainingPlays;
+    outState->prevActiveElementIndex = group->prevActiveElementIndex;
+    outState->prevRemainingInCycle = group->prevRemainingInCycle;
+    return outStateRaw;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::RandomGroup::PeekAtNextGroupElement  (binary VA: 0xff14c0)
 // Original: vox::RandomGroup::PeekAtNextGroupElement
 // ----------------------------------------------------------------------------
-int vox::RandomGroup::PeekAtNextGroupElement(uint32_t *a1, int a2)
+int vox::RandomGroup::PeekAtNextGroupElement(uint32_t *selfRaw, int isLoopRestart)
 {
-  int result;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  uint32_t *v9;
+    const auto *group = reinterpret_cast<const RandomGroupLayout *>(selfRaw);
+    if (group->remainingPlays == 0)
+        return -1;
 
-  result = -1;
-  if ( a1[5] != 0 )
-  {
-    if ( a2 == 1 )
+    if (isLoopRestart == 1)
     {
-      v4 = a1[13];
-      v5 = ((int32_t)(a1[14] - v4)) >> 3;
-      if ( v5 > 0 )
-      {
-        v6 = (int32_t)a1[25] % (int32_t)a1[21];
-        v7 = *(uint32_t *)(v4 + 4);
-        v8 = 0;
-        if ( v6 >= v7 )
+        const int32_t count = static_cast<int32_t>(group->allElements.end - group->allElements.begin);
+        if (count <= 0)
+            return -1;
+
+        const int32_t targetWeight = group->nextRandomValue % group->initialTotalWeight;
+        int32_t cumulativeWeight = 0;
+        for (int32_t i = 0; i < count; ++i)
         {
-          while ( ++v8 != v5 )
-          {
-            v9 = (uint32_t *)(v4 + 8 * v8);
-            v7 += v9[1];
-            if ( v6 < v7 )
-              return *v9;
-          }
-          return -1;
+            cumulativeWeight += group->allElements.begin[i].weight;
+            if (targetWeight < cumulativeWeight)
+                return group->allElements.begin[i].elementPos;
         }
-        else
-        {
-          v9 = (uint32_t *)a1[13];
-          return *v9;
-        }
-      }
+        return -1;
     }
-    else if ( a1[4] != 0 )
+
+    if (group->remainingRepeats != 0 && group->activeElementIndex >= 0)
     {
-      v3 = a1[19];
-      if ( v3 >= 0 )
-        return *(uint32_t *)(a1[8] + 8 * v3);
+        return group->activeElements.begin[group->activeElementIndex].elementPos;
     }
-  }
-  return result;
+    return -1;
 }
 
 // ----------------------------------------------------------------------------
@@ -91,7 +238,27 @@ int vox::RandomGroup::PeekAtNextGroupElement(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 void vox::RandomGroup::Destroy(vox::RandomGroup::Self *self)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_ff1580)((uint32_t)(uintptr_t)self);
+    auto *group = reinterpret_cast<RandomGroupLayout *>(self);
+    group->vtable = &off_208D128;
+
+    const pthread_t threadId = vox::VoxThread::GetCurThreadId();
+    EnterProfileScope("RandomGroup::~RandomGroup", threadId);
+
+    group->activeElements.end = group->activeElements.begin;
+    ClearHistoryList(group->historyHead);
+
+    LeaveProfileScope("RandomGroup::~RandomGroup", threadId);
+
+    if (group->allElements.begin != nullptr)
+    {
+        VoxFreeInternal(group->allElements.begin);
+    }
+    ClearHistoryList(group->historyHead);
+    if (group->activeElements.begin != nullptr)
+    {
+        VoxFreeInternal(group->activeElements.begin);
+    }
+    vox::SegmentGroup::Destroy(reinterpret_cast<vox::SegmentGroup::Self *>(self));
 }
 
 // ----------------------------------------------------------------------------
@@ -100,26 +267,90 @@ void vox::RandomGroup::Destroy(vox::RandomGroup::Self *self)
 // ----------------------------------------------------------------------------
 void vox::RandomGroup::Destroy_eaff1650(vox::RandomGroup::Self *self)
 {
-  vox::RandomGroup::Destroy(self);
-  opDelete(self);
+    vox::RandomGroup::Destroy(self);
+    opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::RandomGroup::SetState  (binary VA: 0xff1690)
-// Original: vox::RandomGroup::SetState
+// Original: vox::RandomGroup::SetState(vox::RandomGroup&)
 // ----------------------------------------------------------------------------
-void vox::RandomGroup::SetState(void **self, vox::RandomGroup::Self *a2)
+void vox::RandomGroup::SetState(void **self, vox::RandomGroup::Self *other)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_ff1690)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
+    auto *dst = reinterpret_cast<RandomGroupLayout *>(self);
+    const auto *src = reinterpret_cast<const RandomGroupLayout *>(other);
+
+    const pthread_t threadId = vox::VoxThread::GetCurThreadId();
+    EnterProfileScope("RandomGroup::SetState::RandomGroup", threadId);
+
+    vox::SegmentGroup::SetState(
+        reinterpret_cast<vox::SegmentGroup::Self *>(self),
+        reinterpret_cast<vox::SegmentGroup::Self *>(other));
+
+    dst->activeElements.end = dst->activeElements.begin;
+    ClearHistoryList(dst->historyHead);
+
+    for (const WeightedElement *it = src->activeElements.begin; it != src->activeElements.end; ++it)
+    {
+        PushBackWeighted(dst->activeElements, *it);
+    }
+
+    for (const ListNodeBase *node = src->historyHead.next; node != &src->historyHead; node = node->next)
+    {
+        const auto *elemNode = reinterpret_cast<const WeightedElementNode *>(node);
+        PushBackHistoryNode(dst->historyHead, elemNode->value);
+    }
+
+    dst->configuredAvoidRepeat = src->configuredAvoidRepeat;
+    dst->effectiveAvoidRepeat = src->effectiveAvoidRepeat;
+    dst->activeTotalWeight = src->activeTotalWeight;
+    dst->remainingInCycle = src->remainingInCycle;
+    dst->prevRemainingInCycle = src->prevRemainingInCycle;
+    dst->activeElementIndex = src->activeElementIndex;
+    dst->prevActiveElementIndex = src->prevActiveElementIndex;
+    dst->poppedFromHistory = src->poppedFromHistory;
+
+    LeaveProfileScope("RandomGroup::SetState::RandomGroup", threadId);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::RandomGroup::SetState  (binary VA: 0xff19b0)
-// Original: vox::RandomGroup::SetState
+// Original: vox::RandomGroup::SetState(vox::RandomGroupState&)
 // ----------------------------------------------------------------------------
-void vox::RandomGroup::SetState(uint32_t *a1, uint32_t *a2)
+void vox::RandomGroup::SetState(uint32_t *selfRaw, uint32_t *inStateRaw)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_ff19b0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
+    auto *group = reinterpret_cast<RandomGroupLayout *>(selfRaw);
+    const auto *inState = reinterpret_cast<const RandomGroupStateLayout *>(inStateRaw);
+
+    const pthread_t threadId = vox::VoxThread::GetCurThreadId();
+    EnterProfileScope("RandomGroup::SetState::RandomGroupState", threadId);
+
+    group->remainingRepeats = inState->remainingRepeats;
+    group->remainingPlays = inState->remainingPlays;
+    group->activeElementIndex = inState->activeElementIndex;
+    group->activeTotalWeight = inState->activeTotalWeight;
+    group->remainingInCycle = inState->remainingInCycle;
+    group->prevRemainingRepeats = inState->prevRemainingRepeats;
+    group->prevRemainingPlays = inState->prevRemainingPlays;
+    group->prevActiveElementIndex = inState->prevActiveElementIndex;
+    group->prevRemainingInCycle = inState->prevRemainingInCycle;
+
+    group->activeElements.end = group->activeElements.begin;
+    const WeightedVector *srcActive = inState->activeElementsPtr;
+    for (const WeightedElement *it = srcActive->begin; it != srcActive->end; ++it)
+    {
+        PushBackWeighted(group->activeElements, *it);
+    }
+
+    ClearHistoryList(group->historyHead);
+    const ListNodeBase *srcHead = inState->historyHeadPtr;
+    for (const ListNodeBase *node = srcHead->next; node != srcHead; node = node->next)
+    {
+        const auto *elemNode = reinterpret_cast<const WeightedElementNode *>(node);
+        PushBackHistoryNode(group->historyHead, elemNode->value);
+    }
+
+    LeaveProfileScope("RandomGroup::SetState::RandomGroupState", threadId);
 }
 
 // ----------------------------------------------------------------------------
@@ -128,253 +359,102 @@ void vox::RandomGroup::SetState(uint32_t *a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 void vox::RandomGroup::SetToPreviousState(vox::RandomGroup::Self *self)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_ff1ca0)((uint32_t)(uintptr_t)self);
+    auto *group = reinterpret_cast<RandomGroupLayout *>(self);
+
+    const pthread_t threadId = vox::VoxThread::GetCurThreadId();
+    EnterProfileScope("RandomGroup::SetToPreviousState", threadId);
+
+    group->remainingRepeats = group->prevRemainingRepeats;
+    group->remainingPlays = group->prevRemainingPlays;
+    group->activeElementIndex = group->prevActiveElementIndex;
+    group->remainingInCycle = group->prevRemainingInCycle;
+
+    if (group->effectiveAvoidRepeat > 0)
+    {
+        WeightedElement savedRecycled = {};
+        if (group->poppedFromHistory != 0)
+        {
+            --group->activeElements.end;
+            savedRecycled = *group->activeElements.end;
+            group->activeTotalWeight -= savedRecycled.weight;
+        }
+
+        auto *lastPlayedNode = reinterpret_cast<WeightedElementNode *>(group->historyHead.prev);
+        const WeightedElement restoredElem = lastPlayedNode->value;
+        PushBackWeighted(group->activeElements, restoredElem);
+
+        // Reload tail node after PushBackWeighted (preserved from original order).
+        lastPlayedNode = reinterpret_cast<WeightedElementNode *>(group->historyHead.prev);
+        group->activeTotalWeight += lastPlayedNode->value.weight;
+        UnlinkAndFreeHistoryNode(&lastPlayedNode->links);
+
+        if (group->poppedFromHistory != 0)
+        {
+            // Original v1.8.2f behavior: hooks restored element at back of history list.
+            PushBackHistoryNode(group->historyHead, savedRecycled);
+        }
+    }
+
+    LeaveProfileScope("RandomGroup::SetToPreviousState", threadId);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::RandomGroup::Construct  (binary VA: 0xff2060)
-// Original: vox::RandomGroup::RandomGroup
+// Original: vox::RandomGroup::RandomGroup(vox::GroupInfos *)
 // ----------------------------------------------------------------------------
-int vox::RandomGroup::Construct(uint32_t *a1, uint32_t *a2)
+int vox::RandomGroup::Construct(uint32_t *selfRaw, uint32_t *groupInfosRaw)
 {
-  int result;
+    vox::SegmentGroup::Construct(selfRaw, groupInfosRaw);
+    auto *group = reinterpret_cast<RandomGroupLayout *>(selfRaw);
+    group->vtable = &off_208D128;
+    group->activeElements = { nullptr, nullptr, nullptr };
+    group->allElements = { nullptr, nullptr, nullptr };
+    group->elementCount = 0;
+    group->historyHead.next = &group->historyHead;
+    group->historyHead.prev = &group->historyHead;
 
-  vox::SegmentGroup::Construct(a1, a2);
-  a1[8] = 0;
-  a1[9] = 0;
-  *a1 = ((uint32_t)(uintptr_t)&off_208D128);
-  a1[10] = 0;
-  a1[13] = 0;
-  a1[14] = 0;
-  a1[15] = 0;
-  a1[16] = 0;
-  a1[11] = (uint32_t)(uintptr_t)(a1 + 11);
-  a1[12] = (uint32_t)(uintptr_t)(a1 + 11);
-  result = a2[3];
-  a1[18] = result;
-  a1[17] = result;
-  a1[20] = 0;
-  a1[21] = 0;
-  a1[26] = 0;
-  return result;
+    const int32_t avoidRepeat = static_cast<int32_t>(groupInfosRaw[3]);
+    group->configuredAvoidRepeat = avoidRepeat;
+    group->effectiveAvoidRepeat = avoidRepeat;
+    group->activeTotalWeight = 0;
+    group->initialTotalWeight = 0;
+    group->poppedFromHistory = 0;
+    return avoidRepeat;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::RandomGroup::AddElement  (binary VA: 0xff2110)
 // Original: vox::RandomGroup::AddElement
 // ----------------------------------------------------------------------------
-int vox::RandomGroup::AddElement(int a1, uint32_t *a2)
+int vox::RandomGroup::AddElement(int selfRaw, uint32_t *elementRaw)
 {
-  char *v2;
-  int v3;
-  char *v4;
-  int v5;
-  bool v6;
-  int v7;
-  int result;
-  int v9;
-  unsigned int v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  char *v13;
-  char *v14;
-  uint32_t *v15;
-  unsigned int v16;
-  uint32_t *v17;
-  char *v18;
-  uint32_t *v19;
-  char *v20;
-  char *v21;
-  uint32_t *v22;
-  char *v23;
-  int v24;
-  int v25;
-  int v26;
-  int v27;
-  size_t v28;
-  size_t v29;
-  char *v30;
-  uint32_t *v31;
-  uint32_t *v32;
-  int v33;
-  int v34;
-  char *v35;
+    auto *group = reinterpret_cast<RandomGroupLayout *>(static_cast<uintptr_t>(selfRaw));
+    const WeightedElement elem = {
+        static_cast<int32_t>(elementRaw[0]),
+        static_cast<int32_t>(elementRaw[1])
+    };
 
-  v2 = *(char **)(a1 + 36);
-  if ( v2 == *(char **)(a1 + 40) )
-  {
-    v10 = (int)(uintptr_t)(&v2[-*(uint32_t *)(a1 + 32)]) >> 3;
-    v28 = 8;
-    if ( v10 != 0 )
+    PushBackWeighted(group->activeElements, elem);
+    ++group->elementCount;
+    const int32_t newTotalWeight = group->activeTotalWeight + elem.weight;
+    group->activeTotalWeight = newTotalWeight;
+    group->initialTotalWeight = newTotalWeight;
+    PushBackWeighted(group->allElements, elem);
+
+    const int32_t configured = group->configuredAvoidRepeat;
+    if (configured == -1)
     {
-      v28 = 0xFFFFFFF8;
-      if ( v10 <= 2 * v10 )
-      {
-        v24 = 16 * v10;
-        if ( 2 * v10 > 0x1FFFFFFF )
-          v24 = -8;
-        v28 = v24;
-      }
+        ++group->effectiveAvoidRepeat;
     }
-    v26 = (int)(uintptr_t)(&v2[-*(uint32_t *)(a1 + 32)]) >> 3;
-    v33 = VoxAllocInternal(v28, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-    v11 = (uint32_t *)(v33 + 8 * v26);
-    if ( v11 != nullptr )
+    else if (configured >= group->elementCount)
     {
-      *v11 = *a2;
-      v11[1] = a2[1];
+        group->effectiveAvoidRepeat = group->elementCount - 1;
     }
-    v30 = *(char **)(a1 + 32);
-    v12 = (uint32_t *)v33;
-    if ( v2 != v30 )
-    {
-      v13 = *(char **)(a1 + 32);
-      do
-      {
-        if ( v12 != nullptr )
-        {
-          *v12 = *(uint32_t *)v13;
-          v12[1] = *((uint32_t *)v13 + 1);
-        }
-        v13 += 8;
-        v12 += 2;
-      }
-      while ( v2 != v13 );
-      v12 = (uint32_t *)(v33 + 8 * ((unsigned int)(v2 - (v30 + 8)) >> 3) + 8);
-    }
-    v31 = v12 + 2;
-    v35 = *(char **)(a1 + 36);
-    if ( v2 != v35 )
-    {
-      v14 = v2;
-      v15 = v12 + 2;
-      do
-      {
-        if ( v15 != nullptr )
-        {
-          *v15 = *(uint32_t *)v14;
-          v15[1] = *((uint32_t *)v14 + 1);
-        }
-        v14 += 8;
-        v15 += 2;
-      }
-      while ( v35 != v14 );
-      v31 += 2 * ((unsigned int)(v35 - (v2 + 8)) >> 3) + 2;
-    }
-    if ( *(uint32_t *)(a1 + 32) != 0 )
-      VoxFreeInternal(*(void **)(a1 + 32));
-    *(uint32_t *)(a1 + 32) = v33;
-    *(uint32_t *)(a1 + 36) = (uint32_t)(uintptr_t)(v31);
-    *(uint32_t *)(a1 + 40) = v28 + v33;
-  }
-  else
-  {
-    v3 = 0;
-    if ( v2 != nullptr )
-    {
-      *(uint32_t *)v2 = *a2;
-      *((uint32_t *)v2 + 1) = a2[1];
-      v3 = *(uint32_t *)(a1 + 36);
-    }
-    *(uint32_t *)(a1 + 36) = v3 + 8;
-  }
-  v4 = *(char **)(a1 + 56);
-  v5 = a2[1] + *(uint32_t *)(a1 + 80);
-  ++*(uint32_t *)(a1 + 64);
-  v6 = v4 == *(char **)(a1 + 60);
-  *(uint32_t *)(a1 + 80) = v5;
-  *(uint32_t *)(a1 + 84) = v5;
-  if ( v6 )
-  {
-    v16 = (int)(uintptr_t)(&v4[-*(uint32_t *)(a1 + 52)]) >> 3;
-    v29 = 8;
-    if ( v16 != 0 )
-    {
-      v29 = 0xFFFFFFF8;
-      if ( v16 <= 2 * v16 )
-      {
-        v25 = 16 * v16;
-        if ( 2 * v16 > 0x1FFFFFFF )
-          v25 = -8;
-        v29 = v25;
-      }
-    }
-    v27 = (int)(uintptr_t)(&v4[-*(uint32_t *)(a1 + 52)]) >> 3;
-    v34 = VoxAllocInternal(v29, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-    v17 = (uint32_t *)(v34 + 8 * v27);
-    if ( v17 != nullptr )
-    {
-      *v17 = *a2;
-      v17[1] = a2[1];
-    }
-    v18 = *(char **)(a1 + 52);
-    v19 = (uint32_t *)v34;
-    if ( v4 != v18 )
-    {
-      v20 = *(char **)(a1 + 52);
-      do
-      {
-        if ( v19 != nullptr )
-        {
-          *v19 = *(uint32_t *)v20;
-          v19[1] = *((uint32_t *)v20 + 1);
-        }
-        v20 += 8;
-        v19 += 2;
-      }
-      while ( v4 != v20 );
-      v19 = (uint32_t *)(v34 + 8 * ((unsigned int)(v4 - (v18 + 8)) >> 3) + 8);
-    }
-    v21 = *(char **)(a1 + 56);
-    v22 = v19 + 2;
-    v32 = v22;
-    if ( v4 != v21 )
-    {
-      v23 = v4;
-      do
-      {
-        if ( v22 != nullptr )
-        {
-          *v22 = *(uint32_t *)v23;
-          v22[1] = *((uint32_t *)v23 + 1);
-        }
-        v23 += 8;
-        v22 += 2;
-      }
-      while ( v21 != v23 );
-      v32 += 2 * ((unsigned int)(v21 - (v4 + 8)) >> 3) + 2;
-    }
-    if ( *(uint32_t *)(a1 + 52) != 0 )
-      VoxFreeInternal(*(void **)(a1 + 52));
-    *(uint32_t *)(a1 + 52) = v34;
-    *(uint32_t *)(a1 + 56) = (uint32_t)(uintptr_t)(v32);
-    *(uint32_t *)(a1 + 60) = v29 + v34;
-  }
-  else
-  {
-    v7 = 0;
-    if ( v4 != nullptr )
-    {
-      *(uint32_t *)v4 = *a2;
-      *((uint32_t *)v4 + 1) = a2[1];
-      v7 = *(uint32_t *)(a1 + 56);
-    }
-    *(uint32_t *)(a1 + 56) = v7 + 8;
-  }
-  result = *(uint32_t *)(a1 + 72);
-  if ( result == -1 )
-  {
-    ++*(uint32_t *)(a1 + 68);
-  }
-  else
-  {
-    v9 = *(uint32_t *)(a1 + 64);
-    if ( result >= v9 )
-      *(uint32_t *)(a1 + 68) = v9 - 1;
     else
-      *(uint32_t *)(a1 + 68) = result;
-  }
-  return result;
+    {
+        group->effectiveAvoidRepeat = configured;
+    }
+    return configured;
 }
 
 // ----------------------------------------------------------------------------
@@ -383,25 +463,115 @@ int vox::RandomGroup::AddElement(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 int vox::RandomGroup::GetActiveElementIndex(vox::RandomGroup::Self *self)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_ff2460)((uint32_t)(uintptr_t)self);
+    auto *group = reinterpret_cast<RandomGroupLayout *>(self);
+
+    const pthread_t threadId = vox::VoxThread::GetCurThreadId();
+    EnterProfileScope("RandomGroup::GetActiveElementIndex", threadId);
+
+    const int32_t count = static_cast<int32_t>(group->activeElements.end - group->activeElements.begin);
+    int32_t chosenIndex = -1;
+    if (count > 0)
+    {
+        chosenIndex = 0;
+        int32_t cumulativeWeight = 0;
+        const int32_t target = group->nextRandomValue % group->activeTotalWeight;
+        do
+        {
+            cumulativeWeight += group->activeElements.begin[chosenIndex].weight;
+            if (target < cumulativeWeight)
+                break;
+            ++chosenIndex;
+        }
+        while (chosenIndex != count);
+
+        group->nextRandomValue = static_cast<int32_t>(lrand48());
+    }
+
+    LeaveProfileScope("RandomGroup::GetActiveElementIndex", threadId);
+    return chosenIndex;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::RandomGroup::Reset  (binary VA: 0xff2500)
 // Original: vox::RandomGroup::Reset
 // ----------------------------------------------------------------------------
-void vox::RandomGroup::Reset(vox::RandomGroup::Self *self, int a2)
+void vox::RandomGroup::Reset(vox::RandomGroup::Self *self, int resetType)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_ff2500)((uint32_t)(uintptr_t)self, (uint32_t)a2);
+    auto *group = reinterpret_cast<RandomGroupLayout *>(self);
+
+    const pthread_t threadId = vox::VoxThread::GetCurThreadId();
+    EnterProfileScope("RandomGroup::Reset", threadId);
+
+    ClearHistoryList(group->historyHead);
+    group->activeElements.end = group->activeElements.begin;
+    for (const WeightedElement *it = group->allElements.begin; it != group->allElements.end; ++it)
+    {
+        PushBackWeighted(group->activeElements, *it);
+    }
+
+    group->activeTotalWeight = group->initialTotalWeight;
+    group->prevRemainingRepeats = group->remainingRepeats;
+    group->remainingRepeats = group->initialRepeats;
+    group->prevRemainingInCycle = group->remainingInCycle;
+    group->remainingInCycle = static_cast<uint32_t>(group->elementCount);
+    group->prevActiveElementIndex = group->activeElementIndex;
+    group->activeElementIndex = vox::RandomGroup::GetActiveElementIndex(self);
+
+    if (resetType == 0)
+    {
+        group->prevRemainingPlays = group->remainingPlays;
+        group->remainingPlays = group->initialPlays;
+    }
+
+    LeaveProfileScope("RandomGroup::Reset", threadId);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::RandomGroup::Construct  (binary VA: 0xff2780)
-// Original: vox::RandomGroup::RandomGroup
+// Original: vox::RandomGroup::RandomGroup(vox::RandomGroup&)
 // ----------------------------------------------------------------------------
-void vox::RandomGroup::Construct(char **self, vox::RandomGroup::Self *a2)
+void vox::RandomGroup::Construct(char **self, vox::RandomGroup::Self *other)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_ff2780)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
+    vox::SegmentGroup::Construct(
+        reinterpret_cast<vox::SegmentGroup::Self *>(self),
+        reinterpret_cast<vox::SegmentGroup::Self *>(other));
+
+    auto *dst = reinterpret_cast<RandomGroupLayout *>(self);
+    const auto *src = reinterpret_cast<const RandomGroupLayout *>(other);
+
+    dst->vtable = &off_208D128;
+    dst->activeElements = { nullptr, nullptr, nullptr };
+    dst->historyHead.next = &dst->historyHead;
+    dst->historyHead.prev = &dst->historyHead;
+    dst->allElements = { nullptr, nullptr, nullptr };
+    dst->elementCount = 0;
+
+    const pthread_t threadId = vox::VoxThread::GetCurThreadId();
+    EnterProfileScope("RandomGroup::RandomGroup", threadId);
+
+    for (const WeightedElement *it = src->activeElements.begin; it != src->activeElements.end; ++it)
+    {
+        PushBackWeighted(dst->activeElements, *it);
+        ++dst->elementCount;
+    }
+
+    for (const WeightedElement *it = src->allElements.begin; it != src->allElements.end; ++it)
+    {
+        PushBackWeighted(dst->allElements, *it);
+    }
+
+    dst->configuredAvoidRepeat = src->configuredAvoidRepeat;
+    dst->effectiveAvoidRepeat = src->effectiveAvoidRepeat;
+    dst->activeTotalWeight = src->activeTotalWeight;
+    dst->initialTotalWeight = src->initialTotalWeight;
+    dst->remainingInCycle = static_cast<uint32_t>(dst->elementCount);
+    dst->prevRemainingInCycle = static_cast<uint32_t>(dst->elementCount);
+    dst->activeElementIndex = vox::RandomGroup::GetActiveElementIndex(
+        reinterpret_cast<vox::RandomGroup::Self *>(self));
+    dst->prevActiveElementIndex = -1;
+    dst->poppedFromHistory = src->poppedFromHistory;
+
+    LeaveProfileScope("RandomGroup::RandomGroup", threadId);
 }
 
 // ----------------------------------------------------------------------------
@@ -410,7 +580,70 @@ void vox::RandomGroup::Construct(char **self, vox::RandomGroup::Self *a2)
 // ----------------------------------------------------------------------------
 int vox::RandomGroup::GetGroupElementPosition(vox::RandomGroup::Self *self)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_ff2c20)((uint32_t)(uintptr_t)self);
+    auto *group = reinterpret_cast<RandomGroupLayout *>(self);
+
+    const pthread_t threadId = vox::VoxThread::GetCurThreadId();
+    EnterProfileScope("RandomGroup::GetGroupElementPosition", threadId);
+
+    int32_t selectedElementPos = -1;
+    if (group->remainingPlays != 0 && group->remainingRepeats != 0 && group->activeElementIndex >= 0)
+    {
+        const int32_t idx = group->activeElementIndex;
+        WeightedElement &chosen = group->activeElements.begin[idx];
+        selectedElementPos = chosen.elementPos;
+
+        if (group->effectiveAvoidRepeat > 0)
+        {
+            const WeightedElement movedElem = chosen;
+            group->activeTotalWeight -= movedElem.weight;
+
+            // Swap-remove chosen element from active pool.
+            --group->activeElements.end;
+            chosen = *group->activeElements.end;
+
+            PushBackHistoryNode(group->historyHead, movedElem);
+
+            int32_t historyCount = 0;
+            for (const ListNodeBase *node = group->historyHead.next; node != &group->historyHead; node = node->next)
+            {
+                ++historyCount;
+            }
+
+            if (historyCount > group->effectiveAvoidRepeat)
+            {
+                auto *oldestNode = reinterpret_cast<WeightedElementNode *>(group->historyHead.next);
+                const WeightedElement recycled = oldestNode->value;
+                UnlinkAndFreeHistoryNode(&oldestNode->links);
+
+                group->activeTotalWeight += recycled.weight;
+                PushBackWeighted(group->activeElements, recycled);
+                group->poppedFromHistory = 1;
+            }
+            else
+            {
+                group->poppedFromHistory = 0;
+            }
+        }
+
+        group->prevRemainingPlays = group->remainingPlays;
+        --group->remainingPlays;
+
+        group->prevRemainingInCycle = group->remainingInCycle;
+        --group->remainingInCycle;
+        if (group->remainingInCycle == 0)
+        {
+            group->prevRemainingRepeats = group->remainingRepeats;
+            --group->remainingRepeats;
+            if (group->remainingRepeats != 0)
+            {
+                group->remainingInCycle = static_cast<uint32_t>(group->elementCount);
+            }
+        }
+
+        group->prevActiveElementIndex = group->activeElementIndex;
+        group->activeElementIndex = vox::RandomGroup::GetActiveElementIndex(self);
+    }
+
+    LeaveProfileScope("RandomGroup::GetGroupElementPosition", threadId);
+    return selectedElementPos;
 }
-
-

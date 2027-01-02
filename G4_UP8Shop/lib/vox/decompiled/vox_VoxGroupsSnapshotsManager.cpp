@@ -2,97 +2,493 @@
 #include "VoxLegacyDecls.h"
 #include "vox_VoxGroupsSnapshotsManager.h"
 
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
 
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_105cfc0(void);
+namespace {
 
+constexpr size_t      kGroupSizeBytes          = sizeof(vox::Group);
+constexpr size_t      kSnapshotSizeBytes       = 44;
+constexpr size_t      kJsonAllocatorBlockSize  = 0x400;
+constexpr uint32_t    kMaxVoxStringLength      = 0x3FFFFFFCu;
+constexpr uint32_t    kCowPageThresholdBytes   = 0x1000u;
+constexpr uint32_t    kCowHeaderOverheadBytes  = 29u; // 12B rep + 1B NUL + 16B malloc header
+constexpr int         kFileOpenModeReadBinary  = 6;
+constexpr int         kFileSeekSet             = 0;
+constexpr int         kFileSeekEnd             = 2;
+constexpr const char *kVoxMemoryHeader         = "../../../../../lib/vox/include/vox_memory.h";
+constexpr const char *kInternalNewFunc         = "internal_new";
+constexpr int         kInternalNewLine         = 181;
 
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_105e960(void);
+enum JsonValueType : uint32_t {
+    kJsonObject = 1,
+    kJsonArray  = 2,
+    kJsonString = 3,
+    kJsonInt    = 4,
+    kJsonFloat  = 5,
+    kJsonBool   = 6,
+};
 
-// ============================================================================
-// G4_UP8Shop/lib/vox/decompiled/vox_VoxGroupsSnapshotsManager.cpp
-// Library: vox | Module: vox_VoxGroupsSnapshotsManager
-// Binary Address Span: 0x105ca70 .. 0x105ea50 (29 functions)
-// Decompiled via IDA Pro 9.5 MCP (Hex-Rays)
-// ============================================================================
+struct JsonValueLayout {
+    JsonValueLayout *parent;      // +0x00
+    JsonValueLayout *nextSibling; // +0x04
+    JsonValueLayout *firstChild;  // +0x08
+    JsonValueLayout *lastChild;   // +0x0c
+    const char      *name;        // +0x10
+    union {
+        char    *stringValue;
+        int32_t  intValue;
+        float    floatValue;
+        uint32_t boolValue;
+    };                            // +0x14
+    uint32_t         type;        // +0x18
+};
 
-// ============================================================================
-// Address:   0x105ca70 (size: 57 bytes)
-// Symbol:    _ZN3vox25VoxGroupsSnapshotsManagerC1Ev
-// Demangled: vox::VoxGroupsSnapshotsManager::VoxGroupsSnapshotsManager(void)
-// ============================================================================
-// Alternative name is '_ZN3vox25VoxGroupsSnapshotsManagerC2Ev'
-struct vox::VoxGroupsSnapshotsManager::Self *vox::VoxGroupsSnapshotsManager::VoxGroupsSnapshotsManager(
-        vox::VoxGroupsSnapshotsManager::Self *self)
+static_assert(offsetof(JsonValueLayout, nextSibling) == 0x04, "nextSibling offset");
+static_assert(offsetof(JsonValueLayout, firstChild) == 0x08, "firstChild offset");
+static_assert(offsetof(JsonValueLayout, intValue) == 0x14, "value offset");
+static_assert(offsetof(JsonValueLayout, type) == 0x18, "type offset");
+
+struct CowStringRep {
+    uint32_t length;
+    uint32_t capacity;
+    int32_t  refCount;
+};
+static_assert(sizeof(CowStringRep) == 12, "CowStringRep size");
+
+struct GroupInfoNode {
+    GroupInfoNode *next;              // +0x00
+    GroupInfoNode *prev;              // +0x04
+    char          *label;             // +0x08 (std::string COW)
+    int32_t        groupId;           // +0x0c
+    float          volume;            // +0x10
+    float          transitionTimeSec; // +0x14
+};
+static_assert(sizeof(GroupInfoNode) == 24, "GroupInfoNode size");
+
+struct VoxGroupsSnapshotStorage {
+    char          *label;               // +0x00 (vox::string COW)
+    uint32_t       transitionType;      // +0x04
+    bool           freezeGameplayTimer; // +0x08
+    uint8_t        pad09[3];            // +0x09..+0x0b
+    float          cooldownSec;         // +0x0c
+    float          durationSec;         // +0x10
+    uint32_t       timerType;           // +0x14
+    float          lastTriggerTimeSec;  // +0x18
+    float          currentTimeSec;      // +0x1c
+    int32_t        activeRefCount;      // +0x20
+    GroupInfoNode *groupsNext;          // +0x24
+    GroupInfoNode *groupsPrev;          // +0x28
+
+    vox::VoxGroupsSnapshot::Self *AsSelf()
+    {
+        return reinterpret_cast<vox::VoxGroupsSnapshot::Self *>(this);
+    }
+};
+static_assert(sizeof(VoxGroupsSnapshotStorage) == kSnapshotSizeBytes, "VoxGroupsSnapshotStorage size");
+
+struct SnapshotListNode {
+    SnapshotListNode        *next;     // +0x00
+    SnapshotListNode        *prev;     // +0x04
+    VoxGroupsSnapshotStorage snapshot; // +0x08..+0x33
+};
+static_assert(offsetof(SnapshotListNode, snapshot) == 0x08, "SnapshotListNode::snapshot offset");
+static_assert(sizeof(SnapshotListNode) == 52, "SnapshotListNode size");
+
+struct GroupConfigLayout {
+    char   *label;    // +0x00 (std::string COW)
+    char   *parent;   // +0x04 (std::string COW)
+    bool    enabled;  // +0x08
+    uint8_t pad09[3]; // +0x09..+0x0b
+    float   volume;   // +0x0c
+};
+static_assert(offsetof(GroupConfigLayout, label) == 0x00, "GroupConfigLayout::label offset");
+static_assert(offsetof(GroupConfigLayout, parent) == 0x04, "GroupConfigLayout::parent offset");
+static_assert(offsetof(GroupConfigLayout, enabled) == 0x08, "GroupConfigLayout::enabled offset");
+static_assert(offsetof(GroupConfigLayout, volume) == 0x0c, "GroupConfigLayout::volume offset");
+static_assert(sizeof(GroupConfigLayout) == 16, "GroupConfigLayout size");
+
+struct GroupConfigNode {
+    GroupConfigNode  *next;   // +0x00
+    GroupConfigNode  *prev;   // +0x04
+    GroupConfigLayout config; // +0x08..+0x17
+};
+static_assert(offsetof(GroupConfigNode, config) == 0x08, "GroupConfigNode::config offset");
+static_assert(sizeof(GroupConfigNode) == 24, "GroupConfigNode size");
+
+struct SnapshotListHead {
+    SnapshotListNode *next;
+    SnapshotListNode *prev;
+
+    SnapshotListNode *Sentinel() { return reinterpret_cast<SnapshotListNode *>(this); }
+    const SnapshotListNode *Sentinel() const { return reinterpret_cast<const SnapshotListNode *>(this); }
+    bool Empty() const { return next == Sentinel(); }
+};
+
+struct GroupConfigListHead {
+    GroupConfigNode *next;
+    GroupConfigNode *prev;
+
+    GroupConfigNode *Sentinel() { return reinterpret_cast<GroupConfigNode *>(this); }
+    const GroupConfigNode *Sentinel() const { return reinterpret_cast<const GroupConfigNode *>(this); }
+};
+
+// Binary layout of vox::VoxGroupsSnapshotsManager (32 bytes).
+struct SnapshotsManagerLayout {
+    SnapshotListHead    snapshots;                // +0x00..+0x07
+    GroupConfigListHead groupConfigs;             // +0x08..+0x0f
+    int32_t             freezeGameplayTimerCount; // +0x10
+    float               globalTimeSec;            // +0x14
+    float               gameplayTimeSec;          // +0x18
+    char               *forcedSnapshotName;       // +0x1c (vox::string COW)
+};
+
+static_assert(offsetof(SnapshotsManagerLayout, snapshots) == 0x00, "snapshots offset");
+static_assert(offsetof(SnapshotsManagerLayout, groupConfigs) == 0x08, "groupConfigs offset");
+static_assert(offsetof(SnapshotsManagerLayout, freezeGameplayTimerCount) == 0x10, "freezeGameplayTimerCount offset");
+static_assert(offsetof(SnapshotsManagerLayout, globalTimeSec) == 0x14, "globalTimeSec offset");
+static_assert(offsetof(SnapshotsManagerLayout, gameplayTimeSec) == 0x18, "gameplayTimeSec offset");
+static_assert(offsetof(SnapshotsManagerLayout, forcedSnapshotName) == 0x1c, "forcedSnapshotName offset");
+static_assert(sizeof(SnapshotsManagerLayout) == 32, "SnapshotsManagerLayout size");
+
+// Minimal layout of vox::VoxJsonLinearSerializer for JSON serialization.
+struct BoolListNode {
+    BoolListNode *next;
+    BoolListNode *prev;
+    uint8_t       value;
+    uint8_t       pad09[3];
+};
+static_assert(sizeof(BoolListNode) == 12, "BoolListNode size");
+
+struct BoolListHead {
+    BoolListNode *next;
+    BoolListNode *prev;
+
+    bool Empty() const { return next == reinterpret_cast<const BoolListNode *>(this); }
+};
+
+struct JsonSerializerLayout {
+    uint8_t      pad00[12];
+    uint8_t      ostreamStorage[180];
+    BoolListHead firstElementStack; // +0xc0
+    BoolListHead isArrayStack;      // +0xc8
+
+    void *Stream() { return ostreamStorage; }
+};
+
+static_assert(offsetof(JsonSerializerLayout, firstElementStack) == 192, "firstElementStack offset");
+static_assert(offsetof(JsonSerializerLayout, isArrayStack) == 200, "isArrayStack offset");
+
+using GroupVectorPtr = std::vector<vox::Group::Self, vox::SAllocator<vox::Group::Self, (vox::VoxMemHint)0>> *;
+
+inline CowStringRep *GetCowRep(char *dataPtr)
 {
-  *((uint32_t *)self + 2) = (uint32_t)(uintptr_t)((char *)self + 8);
-  *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)((char *)self + 8);
-  *((uint32_t *)self + 5) = 0;
-  *((uint32_t *)self + 6) = 0;
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(self);
-  *((uint32_t *)self + 1) = (uint32_t)(uintptr_t)(self);
-  *((uint32_t *)self + 4) = 0;
-  *((uint32_t *)self + 7) = (uint32_t)(uintptr_t)(byte_20E1FB4);
-  return self;
+    return reinterpret_cast<CowStringRep *>(dataPtr - sizeof(CowStringRep));
 }
+
+inline void ReleaseStdCowString(char *dataPtr)
+{
+    CowStringRep *rep = GetCowRep(dataPtr);
+    if (reinterpret_cast<uint32_t *>(rep) != dword_213B808 &&
+        __sync_fetch_and_add(&rep->refCount, -1) <= 0)
+    {
+        g4_std::string::Rep::M_destroy(rep);
+    }
+}
+
+inline void ReleaseVoxCowString(char *dataPtr)
+{
+    CowStringRep *rep = GetCowRep(dataPtr);
+    if (reinterpret_cast<uint8_t *>(rep) != g4_empty_rep_vox &&
+        __sync_fetch_and_add(&rep->refCount, -1) <= 0)
+    {
+        VoxFreeInternal(rep);
+    }
+}
+
+inline void *VoxAllocNode(size_t bytes)
+{
+    return reinterpret_cast<void *>(static_cast<uintptr_t>(VoxAllocInternal(
+        bytes,
+        0,
+        static_cast<int>(reinterpret_cast<uintptr_t>(kVoxMemoryHeader)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(kInternalNewFunc)),
+        kInternalNewLine)));
+}
+
+inline void ListHookNode(void *node, void *position)
+{
+    sub_1901920(node, position);
+}
+
+inline void ListUnhookNode(void *node)
+{
+    sub_1901940(node);
+}
+
+inline void ThrowStdLengthError(const char *msg)
+{
+    sub_1900180(const_cast<char *>(msg));
+}
+
+inline void ResizeStdString(char **str, size_t size, char fill)
+{
+    sub_1939D80(str, size, fill);
+}
+
+inline char *EnsureUniqueStdStringBuffer(char **str)
+{
+    if (GetCowRep(*str)->refCount >= 0)
+        sub_19397C0(str);
+    return *str;
+}
+
+inline const JsonValueLayout *LookupJsonFieldConst(const vox::JsonObject::Self *obj, const char *key)
+{
+    return reinterpret_cast<const JsonValueLayout *>(static_cast<uintptr_t>(
+        vox::JsonObject::opIndex_ea1040ea0(
+            const_cast<vox::JsonObject::Self *>(obj), const_cast<char *>(key))));
+}
+
+inline char *CloneOrRetainVoxString(char *srcData)
+{
+    CowStringRep *srcRep = GetCowRep(srcData);
+    if (srcRep->refCount >= 0)
+    {
+        if (reinterpret_cast<uint8_t *>(srcRep) != g4_empty_rep_vox)
+            __sync_add_and_fetch(&srcRep->refCount, 1);
+        return srcData;
+    }
+
+    uint32_t capacity = srcRep->length;
+    const uint32_t oldCap = srcRep->capacity;
+    if (capacity > kMaxVoxStringLength)
+        ThrowStdLengthError("basic_string::_S_create");
+    if (capacity > oldCap && capacity < 2u * oldCap)
+        capacity = 2u * oldCap;
+    if (capacity + kCowHeaderOverheadBytes > kCowPageThresholdBytes && oldCap < capacity)
+    {
+        const uint32_t rounded = capacity + kCowPageThresholdBytes - ((capacity + kCowHeaderOverheadBytes) & 0xFFFu);
+        capacity = (rounded <= kMaxVoxStringLength) ? rounded : kMaxVoxStringLength;
+    }
+
+    auto *newRep = reinterpret_cast<CowStringRep *>(VoxAllocNode(capacity + sizeof(CowStringRep) + 1));
+    newRep->capacity = capacity;
+    newRep->refCount = 0;
+
+    char *dstData = reinterpret_cast<char *>(newRep + 1);
+    const size_t len = srcRep->length;
+    if (len == 1)
+        dstData[0] = srcData[0];
+    else if (len > 1)
+        std::memcpy(dstData, srcData, len);
+
+    if (reinterpret_cast<uint8_t *>(newRep) != g4_empty_rep_vox)
+    {
+        newRep->refCount = 0;
+        newRep->length   = static_cast<uint32_t>(len);
+        dstData[len]     = '\0';
+    }
+    return dstData;
+}
+
+inline void ClearSnapshotsList(SnapshotsManagerLayout *mgr)
+{
+    SnapshotListNode *sentinel = mgr->snapshots.Sentinel();
+    SnapshotListNode *node = mgr->snapshots.next;
+    while (node != sentinel)
+    {
+        SnapshotListNode *nextNode = node->next;
+        vox::VoxGroupsSnapshot::Destroy(node->snapshot.AsSelf());
+        VoxFreeInternal(node);
+        node = nextNode;
+    }
+    mgr->snapshots.next = sentinel;
+    mgr->snapshots.prev = sentinel;
+}
+
+inline void ClearGroupConfigsList(SnapshotsManagerLayout *mgr)
+{
+    GroupConfigNode *sentinel = mgr->groupConfigs.Sentinel();
+    GroupConfigNode *node = mgr->groupConfigs.next;
+    while (node != sentinel)
+    {
+        GroupConfigNode *nextNode = node->next;
+        ReleaseStdCowString(node->config.parent);
+        ReleaseStdCowString(node->config.label);
+        VoxFreeInternal(node);
+        node = nextNode;
+    }
+    mgr->groupConfigs.next = sentinel;
+    mgr->groupConfigs.prev = sentinel;
+}
+
+inline void AppendGroupConfigNode(SnapshotsManagerLayout *mgr, const GroupConfigLayout &config)
+{
+    auto *node = reinterpret_cast<GroupConfigNode *>(VoxAllocNode(sizeof(GroupConfigNode)));
+    if (node != nullptr)
+    {
+        g4_std::string::construct_copy(&node->config.label, const_cast<char **>(&config.label));
+        g4_std::string::construct_copy(&node->config.parent, const_cast<char **>(&config.parent));
+        node->config.enabled = config.enabled;
+        node->config.volume  = config.volume;
+    }
+    ListHookNode(node, mgr->groupConfigs.Sentinel());
+}
+
+inline void WriteStreamBytes(JsonSerializerLayout *serializer, const char *text, size_t len)
+{
+    g4_std_compat::ostream_write(serializer->Stream(), text, len);
+}
+
+inline void WriteStreamFloat(JsonSerializerLayout *serializer, float value)
+{
+    g4_std::ostream::op_shl_double(serializer->Stream(), COERCE__INT64(value));
+}
+
+inline void PushBoolFront(BoolListHead *list, bool value)
+{
+    auto *node = reinterpret_cast<BoolListNode *>(static_cast<uintptr_t>(opNew(sizeof(BoolListNode))));
+    if (node != nullptr)
+        node->value = value ? 1 : 0;
+    ListHookNode(node, list->next);
+}
+
+inline void PopBoolFront(BoolListHead *list)
+{
+    BoolListNode *front = list->next;
+    ListUnhookNode(front);
+    opDelete(front);
+}
+
+inline bool ConsumeCommaPrefix(JsonSerializerLayout *serializer)
+{
+    if (serializer->firstElementStack.Empty())
+        return false;
+
+    if (serializer->firstElementStack.next->value != 0)
+        serializer->firstElementStack.next->value = 0;
+    else
+        WriteStreamBytes(serializer, ",", 1);
+    return true;
+}
+
+inline bool BeginJsonContainer(JsonSerializerLayout *serializer, bool isArray)
+{
+    if (!serializer->isArrayStack.Empty() && serializer->isArrayStack.next->value != 0)
+    {
+        if (!ConsumeCommaPrefix(serializer))
+            return false;
+    }
+
+    PushBoolFront(&serializer->firstElementStack, true);
+    PushBoolFront(&serializer->isArrayStack, isArray);
+    WriteStreamBytes(serializer, isArray ? "[" : "{", 1);
+    return true;
+}
+
+inline void EndJsonContainer(JsonSerializerLayout *serializer, bool isArray)
+{
+    if (!serializer->firstElementStack.Empty() && !serializer->isArrayStack.Empty())
+    {
+        PopBoolFront(&serializer->firstElementStack);
+        PopBoolFront(&serializer->isArrayStack);
+        WriteStreamBytes(serializer, isArray ? "]" : "}", 1);
+    }
+}
+
+inline void WriteJsonCowStringField(JsonSerializerLayout *serializer, const char *key, size_t keyLen, char *cowStr)
+{
+    if (!ConsumeCommaPrefix(serializer))
+        return;
+
+    WriteStreamBytes(serializer, "\"", 1);
+    WriteStreamBytes(serializer, key, keyLen);
+    WriteStreamBytes(serializer, "\":\"", 3);
+    WriteStreamBytes(serializer, cowStr, GetCowRep(cowStr)->length);
+    WriteStreamBytes(serializer, "\"", 1);
+}
+
+inline void WriteJsonBoolField(JsonSerializerLayout *serializer, const char *key, size_t keyLen, bool value)
+{
+    if (!ConsumeCommaPrefix(serializer))
+        return;
+
+    const char *text = value ? "true" : "false";
+    WriteStreamBytes(serializer, "\"", 1);
+    WriteStreamBytes(serializer, key, keyLen);
+    WriteStreamBytes(serializer, "\":", 2);
+    WriteStreamBytes(serializer, text, std::strlen(text));
+}
+
+inline void WriteJsonFloatField(JsonSerializerLayout *serializer, const char *key, size_t keyLen, float value)
+{
+    if (!ConsumeCommaPrefix(serializer))
+        return;
+
+    WriteStreamBytes(serializer, "\"", 1);
+    WriteStreamBytes(serializer, key, keyLen);
+    WriteStreamBytes(serializer, "\":", 2);
+    WriteStreamFloat(serializer, value);
+}
+
+inline void WriteJsonKeyOnly(JsonSerializerLayout *serializer, const char *key, size_t keyLen)
+{
+    if (!ConsumeCommaPrefix(serializer))
+        return;
+
+    WriteStreamBytes(serializer, "\"", 1);
+    WriteStreamBytes(serializer, key, keyLen);
+    WriteStreamBytes(serializer, "\":", 2);
+}
+
+// Applies the first active snapshot starting from `startNode`, or falls back to the last (default) snapshot.
+inline int ApplyFirstActiveOrDefaultSnapshot(
+    SnapshotsManagerLayout *mgr,
+    SnapshotListNode *startNode,
+    GroupVectorPtr groupArray)
+{
+    SnapshotListNode *sentinel = mgr->snapshots.Sentinel();
+    for (SnapshotListNode *node = startNode; node != sentinel; node = node->next)
+    {
+        if (vox::VoxGroupsSnapshot::IsActive(node->snapshot.AsSelf()))
+            return vox::VoxGroupsSnapshot::ApplySnapshot(node->snapshot.AsSelf(), groupArray, false);
+    }
+    return vox::VoxGroupsSnapshot::ApplySnapshot(mgr->snapshots.prev->snapshot.AsSelf(), groupArray, false);
+}
+
+} // namespace
+
+// ----------------------------------------------------------------------------
+// Function: vox::VoxGroupsSnapshotsManager::VoxGroupsSnapshotsManager  (binary VA: 0x105ca70)
+// Original: vox::VoxGroupsSnapshotsManager::VoxGroupsSnapshotsManager
+// ----------------------------------------------------------------------------
+struct vox::VoxGroupsSnapshotsManager::Self *vox::VoxGroupsSnapshotsManager::VoxGroupsSnapshotsManager(
+    vox::VoxGroupsSnapshotsManager::Self *self)
+{
+    auto *mgr = reinterpret_cast<SnapshotsManagerLayout *>(self);
+    mgr->snapshots.next           = mgr->snapshots.Sentinel();
+    mgr->snapshots.prev           = mgr->snapshots.Sentinel();
+    mgr->groupConfigs.next        = mgr->groupConfigs.Sentinel();
+    mgr->groupConfigs.prev        = mgr->groupConfigs.Sentinel();
+    mgr->freezeGameplayTimerCount = 0;
+    mgr->globalTimeSec            = 0.0f;
+    mgr->gameplayTimeSec          = 0.0f;
+    mgr->forcedSnapshotName       = reinterpret_cast<char *>(byte_20E1FB4);
+    return self;
+}
+
 // ----------------------------------------------------------------------------
 // Function: vox::VoxGroupsSnapshotsManager::Destroy  (binary VA: 0x105cab0)
 // Original: vox::VoxGroupsSnapshotsManager::~VoxGroupsSnapshotsManager
 // ----------------------------------------------------------------------------
 void vox::VoxGroupsSnapshotsManager::Destroy(vox::VoxGroupsSnapshotsManager::Self *self)
 {
-  int v1;
-  vox::VoxGroupsSnapshotsManager::Self **v2;
-  vox::VoxGroupsSnapshotsManager::Self *v3;
-  vox::VoxGroupsSnapshotsManager::Self *v4;
-  vox::VoxGroupsSnapshotsManager::Self *v5;
-  vox::VoxGroupsSnapshotsManager::Self *v6;
-  vox::VoxGroupsSnapshotsManager::Self *v7;
-
-  v1 = *((uint32_t *)self + 7);
-  if ( (uint32_t *)(v1 - 12) != (uint32_t *)(g4_empty_rep_vox)
-    && __sync_fetch_and_add((volatile int32_t *)(v1 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    VoxFreeInternal((void *)(v1 - 12));
-  }
-  v2 = *((vox::VoxGroupsSnapshotsManager::Self ***)self + 2);
-  if ( v2 != (vox::VoxGroupsSnapshotsManager::Self **)((char *)self + 8) )
-  {
-    while ( 1 )
-    {
-      v3 = v2[3];
-      v4 = *v2;
-      if ( (uint32_t *)((char *)v3 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)v3 - 1, 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy((char *)v3 - 12);
-      }
-      v5 = v2[2];
-      if ( (uint32_t *)((char *)v5 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)v5 - 1, 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy((char *)v5 - 12);
-      }
-      VoxFreeInternal(v2);
-      if ( v4 == (vox::VoxGroupsSnapshotsManager::Self *)((char *)self + 8) )
-        break;
-      v2 = (vox::VoxGroupsSnapshotsManager::Self **)v4;
-    }
-  }
-  v6 = *(vox::VoxGroupsSnapshotsManager::Self **)self;
-  if ( *(vox::VoxGroupsSnapshotsManager::Self **)self != self )
-  {
-    while ( 1 )
-    {
-      v7 = *(vox::VoxGroupsSnapshotsManager::Self **)v6;
-      vox::VoxGroupsSnapshot::Destroy((vox::VoxGroupsSnapshotsManager::Self *)((char *)v6 + 8));
-      VoxFreeInternal(v6);
-      if ( v7 == self )
-        break;
-      v6 = v7;
-    }
-  }
+    auto *mgr = reinterpret_cast<SnapshotsManagerLayout *>(self);
+    ReleaseVoxCowString(mgr->forcedSnapshotName);
+    ClearGroupConfigsList(mgr);
+    ClearSnapshotsList(mgr);
 }
 
 // ----------------------------------------------------------------------------
@@ -101,172 +497,93 @@ void vox::VoxGroupsSnapshotsManager::Destroy(vox::VoxGroupsSnapshotsManager::Sel
 // ----------------------------------------------------------------------------
 char * vox::VoxGroupsSnapshotsManager::Clear(vox::VoxGroupsSnapshotsManager::Self *self)
 {
-  vox::VoxGroupsSnapshotsManager::Self *v1;
-  vox::VoxGroupsSnapshotsManager::Self **v2;
-  vox::VoxGroupsSnapshotsManager::Self *v3;
-  char *result;
-  vox::VoxGroupsSnapshotsManager::Self **v5;
-  vox::VoxGroupsSnapshotsManager::Self *v6;
-  vox::VoxGroupsSnapshotsManager::Self *v7;
-  vox::VoxGroupsSnapshotsManager::Self *v8;
-
-  v1 = self;
-  v2 = *(vox::VoxGroupsSnapshotsManager::Self ***)self;
-  *((uint32_t *)self + 4) = 0;
-  if ( v2 != (vox::VoxGroupsSnapshotsManager::Self **)self )
-  {
-    while ( 1 )
-    {
-      v3 = *v2;
-      vox::VoxGroupsSnapshot::Destroy((vox::VoxGroupsSnapshot::Self *)(v2 + 2));
-      VoxFreeInternal(v2);
-      if ( v3 == self )
-        break;
-      v2 = (vox::VoxGroupsSnapshotsManager::Self **)v3;
-    }
-  }
-  result = (char *)self + 8;
-  v5 = *((vox::VoxGroupsSnapshotsManager::Self ***)self + 2);
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(self);
-  *((uint32_t *)self + 1) = (uint32_t)(uintptr_t)(self);
-  if ( v5 != (vox::VoxGroupsSnapshotsManager::Self **)((char *)self + 8) )
-  {
-    while ( 1 )
-    {
-      v6 = v5[3];
-      v7 = *v5;
-      if ( (uint32_t *)((char *)v6 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)v6 - 1, 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy((char *)v6 - 12);
-      }
-      v8 = v5[2];
-      if ( (uint32_t *)((char *)v8 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)v8 - 1, 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy((char *)v8 - 12);
-      }
-      VoxFreeInternal(v5);
-      if ( v7 == (vox::VoxGroupsSnapshotsManager::Self *)((char *)self + 8) )
-        break;
-      v5 = (vox::VoxGroupsSnapshotsManager::Self **)v7;
-    }
-    v1 = self;
-    result = (char *)self + 8;
-  }
-  *((uint32_t *)v1 + 2) = (uint32_t)(uintptr_t)(result);
-  *((uint32_t *)v1 + 3) = (uint32_t)(uintptr_t)(result);
-  return result;
+    auto *mgr = reinterpret_cast<SnapshotsManagerLayout *>(self);
+    mgr->freezeGameplayTimerCount = 0;
+    ClearSnapshotsList(mgr);
+    ClearGroupConfigsList(mgr);
+    return reinterpret_cast<char *>(mgr->groupConfigs.Sentinel());
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxGroupsSnapshotsManager::PushGroupSnapshot  (binary VA: 0x105ccb0)
 // Original: vox::VoxGroupsSnapshotsManager::PushGroupSnapshot
 // ----------------------------------------------------------------------------
-int vox::VoxGroupsSnapshotsManager::PushGroupSnapshot(uint32_t *a1, char *a2, std::vector<vox::Group::Self, vox::SAllocator<vox::Group::Self, (vox::VoxMemHint)0>> *a3)
+int vox::VoxGroupsSnapshotsManager::PushGroupSnapshot(
+    uint32_t *selfRaw,
+    char *snapshotName,
+    std::vector<vox::Group::Self, vox::SAllocator<vox::Group::Self, (vox::VoxMemHint)0>> *groupArray)
 {
-  int result;
-  uint32_t *v4;
-  char v5; // bp
-  char v6;
+    if (snapshotName == nullptr)
+        return 0;
 
-  result = 0;
-  if ( a2 != nullptr )
-  {
-    v4 = (uint32_t *)*a1;
-    if ( (uint32_t *)*a1 != a1 )
+    auto *mgr = reinterpret_cast<SnapshotsManagerLayout *>(selfRaw);
+    SnapshotListNode *sentinel = mgr->snapshots.Sentinel();
+    bool hasHigherPriorityActive = false;
+
+    for (SnapshotListNode *node = mgr->snapshots.next; node != sentinel; node = node->next)
     {
-      v5 = 1;
-      while ( 1 )
-      {
-        if ( vox::VoxGroupsSnapshot::IsActive((vox::VoxGroupsSnapshot::Self *)(v4 + 2)) )
-          v5 = 0;
-        if ( vox::VoxGroupsSnapshot::IsName((vox::VoxGroupsSnapshot::Self *)(v4 + 2), a2) )
-          break;
-        v4 = (uint32_t *)*v4;
-        if ( a1 == v4 )
-          return 0;
-      }
-      v6 = vox::VoxGroupsSnapshot::Trigger((vox::VoxGroupsSnapshot::Self *)(v4 + 2), true);
-      result = 0;
-      if ( v6 != 0 )
-      {
-        if ( (uint8_t)vox::VoxGroupsSnapshot::IsFreezeGameplayTimer((vox::VoxGroupsSnapshot::Self *)(v4 + 2)) != 0 )
-          ++a1[4];
-        result = 1;
-        if ( v5 != 0 && *(uint32_t *)(a1[7] - 12) == 0 )
-          return vox::VoxGroupsSnapshot::ApplySnapshot((vox::VoxGroupsSnapshot::Self *)(v4 + 2), a3, false);
-      }
+        if (vox::VoxGroupsSnapshot::IsActive(node->snapshot.AsSelf()))
+            hasHigherPriorityActive = true;
+
+        if (!vox::VoxGroupsSnapshot::IsName(node->snapshot.AsSelf(), snapshotName))
+            continue;
+
+        if (static_cast<uint8_t>(vox::VoxGroupsSnapshot::Trigger(node->snapshot.AsSelf(), true)) == 0)
+            return 0;
+
+        if (static_cast<uint8_t>(vox::VoxGroupsSnapshot::IsFreezeGameplayTimer(node->snapshot.AsSelf())) != 0)
+            ++mgr->freezeGameplayTimerCount;
+
+        if (!hasHigherPriorityActive && GetCowRep(mgr->forcedSnapshotName)->length == 0)
+            return vox::VoxGroupsSnapshot::ApplySnapshot(node->snapshot.AsSelf(), groupArray, false);
+        return 1;
     }
-  }
-  return result;
+
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxGroupsSnapshotsManager::PopGroupSnapshot  (binary VA: 0x105cd90)
 // Original: vox::VoxGroupsSnapshotsManager::PopGroupSnapshot
 // ----------------------------------------------------------------------------
-int vox::VoxGroupsSnapshotsManager::PopGroupSnapshot(uint32_t *a1, char *a2, std::vector<vox::Group::Self, vox::SAllocator<vox::Group::Self, (vox::VoxMemHint)0>> *a3)
+int vox::VoxGroupsSnapshotsManager::PopGroupSnapshot(
+    uint32_t *selfRaw,
+    char *snapshotName,
+    std::vector<vox::Group::Self, vox::SAllocator<vox::Group::Self, (vox::VoxMemHint)0>> *groupArray)
 {
-  int v3;
-  uint32_t *v4;
-  char v5; // bp
-  bool IsActive;
-  char v7;
-  bool v9;
-  uint32_t *v10;
+    if (snapshotName == nullptr)
+        return 0;
 
-  v3 = 0;
-  if ( a2 != nullptr )
-  {
-    v4 = (uint32_t *)*a1;
-    if ( (uint32_t *)*a1 != a1 )
+    auto *mgr = reinterpret_cast<SnapshotsManagerLayout *>(selfRaw);
+    SnapshotListNode *sentinel = mgr->snapshots.Sentinel();
+    bool hasHigherPriorityActive = false;
+
+    for (SnapshotListNode *node = mgr->snapshots.next; node != sentinel; node = node->next)
     {
-      v5 = 1;
-      while ( !vox::VoxGroupsSnapshot::IsName((vox::VoxGroupsSnapshot::Self *)(v4 + 2), a2)
-           || !vox::VoxGroupsSnapshot::IsActive((vox::VoxGroupsSnapshot::Self *)(v4 + 2)) )
-      {
-        IsActive = vox::VoxGroupsSnapshot::IsActive((vox::VoxGroupsSnapshot::Self *)(v4 + 2));
-        v4 = (uint32_t *)*v4;
-        if ( IsActive )
-          v5 = 0;
-        if ( a1 == v4 )
-          return 0;
-      }
-      v7 = vox::VoxGroupsSnapshot::Trigger((vox::VoxGroupsSnapshot::Self *)(v4 + 2), false);
-      v3 = 0;
-      if ( v7 != 0 )
-      {
-        if ( (uint8_t)vox::VoxGroupsSnapshot::IsFreezeGameplayTimer((vox::VoxGroupsSnapshot::Self *)(v4 + 2)) != 0 )
-          --a1[4];
-        v3 = 1;
-        if ( *(uint32_t *)(a1[7] - 12) == 0 && v5 != 0 )
+        const bool isActive = vox::VoxGroupsSnapshot::IsActive(node->snapshot.AsSelf());
+        if (!vox::VoxGroupsSnapshot::IsName(node->snapshot.AsSelf(), snapshotName) || !isActive)
         {
-          v9 = vox::VoxGroupsSnapshot::IsActive((vox::VoxGroupsSnapshot::Self *)(v4 + 2));
-          v3 = 1;
-          if ( !v9 )
-          {
-            v10 = (uint32_t *)*v4;
-            if ( a1 == v10 )
-            {
-              return vox::VoxGroupsSnapshot::ApplySnapshot((vox::VoxGroupsSnapshot::Self *)(a1[1] + 8), a3, false);
-            }
-            else
-            {
-              while ( !vox::VoxGroupsSnapshot::IsActive((vox::VoxGroupsSnapshot::Self *)(v10 + 2)) )
-              {
-                v10 = (uint32_t *)*v10;
-                if ( a1 == v10 )
-                  return vox::VoxGroupsSnapshot::ApplySnapshot((vox::VoxGroupsSnapshot::Self *)(a1[1] + 8), a3, false);
-              }
-              return vox::VoxGroupsSnapshot::ApplySnapshot((vox::VoxGroupsSnapshot::Self *)(v10 + 2), a3, false);
-            }
-          }
+            if (isActive)
+                hasHigherPriorityActive = true;
+            continue;
         }
-      }
+
+        if (static_cast<uint8_t>(vox::VoxGroupsSnapshot::Trigger(node->snapshot.AsSelf(), false)) == 0)
+            return 0;
+
+        if (static_cast<uint8_t>(vox::VoxGroupsSnapshot::IsFreezeGameplayTimer(node->snapshot.AsSelf())) != 0)
+            --mgr->freezeGameplayTimerCount;
+
+        if (GetCowRep(mgr->forcedSnapshotName)->length == 0 &&
+            !hasHigherPriorityActive &&
+            !vox::VoxGroupsSnapshot::IsActive(node->snapshot.AsSelf()))
+        {
+            return ApplyFirstActiveOrDefaultSnapshot(mgr, node->next, groupArray);
+        }
+        return 1;
     }
-  }
-  return v3;
+
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -275,7 +592,7 @@ int vox::VoxGroupsSnapshotsManager::PopGroupSnapshot(uint32_t *a1, char *a2, std
 // ----------------------------------------------------------------------------
 void vox::VoxGroupsSnapshotsManager::ForceSnapshot()
 {
-  ;
+    // Debug-only snapshot override stripped in release build.
 }
 
 // ----------------------------------------------------------------------------
@@ -284,7 +601,7 @@ void vox::VoxGroupsSnapshotsManager::ForceSnapshot()
 // ----------------------------------------------------------------------------
 void vox::VoxGroupsSnapshotsManager::UpdateGroupSettings()
 {
-  ;
+    // Debug-only live tuning handler stripped in release build.
 }
 
 // ----------------------------------------------------------------------------
@@ -293,7 +610,7 @@ void vox::VoxGroupsSnapshotsManager::UpdateGroupSettings()
 // ----------------------------------------------------------------------------
 void vox::VoxGroupsSnapshotsManager::UpdateSnapshot()
 {
-  ;
+    // Debug-only live tuning handler stripped in release build.
 }
 
 // ----------------------------------------------------------------------------
@@ -302,7 +619,7 @@ void vox::VoxGroupsSnapshotsManager::UpdateSnapshot()
 // ----------------------------------------------------------------------------
 void vox::VoxGroupsSnapshotsManager::AddSnapshot()
 {
-  ;
+    // Debug-only live tuning handler stripped in release build.
 }
 
 // ----------------------------------------------------------------------------
@@ -311,7 +628,7 @@ void vox::VoxGroupsSnapshotsManager::AddSnapshot()
 // ----------------------------------------------------------------------------
 void vox::VoxGroupsSnapshotsManager::RemoveSnapshot()
 {
-  ;
+    // Debug-only live tuning handler stripped in release build.
 }
 
 // ----------------------------------------------------------------------------
@@ -320,35 +637,26 @@ void vox::VoxGroupsSnapshotsManager::RemoveSnapshot()
 // ----------------------------------------------------------------------------
 void vox::VoxGroupsSnapshotsManager::ReorderSnapshot()
 {
-  ;
+    // Debug-only live tuning handler stripped in release build.
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxGroupsSnapshotsManager::GetSnapshot  (binary VA: 0x105cf40)
 // Original: vox::VoxGroupsSnapshotsManager::GetSnapshot
 // ----------------------------------------------------------------------------
-char * vox::VoxGroupsSnapshotsManager::GetSnapshot(vox::VoxGroupsSnapshotsManager::Self *self, char *a2)
+char * vox::VoxGroupsSnapshotsManager::GetSnapshot(vox::VoxGroupsSnapshotsManager::Self *self, char *snapshotName)
 {
-  vox::VoxGroupsSnapshotsManager::Self *v2;
-  char *v3;
-
-  if ( a2 == nullptr )
-    return nullptr;
-  v2 = *(vox::VoxGroupsSnapshotsManager::Self **)self;
-  v3 = nullptr;
-  if ( *(vox::VoxGroupsSnapshotsManager::Self **)self != self )
-  {
-    while ( 1 )
-    {
-      v3 = (char *)v2 + 8;
-      if ( vox::VoxGroupsSnapshot::IsName((vox::VoxGroupsSnapshotsManager::Self *)((char *)v2 + 8), a2) )
-        break;
-      v2 = *(vox::VoxGroupsSnapshotsManager::Self **)v2;
-      if ( self == v2 )
+    if (snapshotName == nullptr)
         return nullptr;
+
+    auto *mgr = reinterpret_cast<SnapshotsManagerLayout *>(self);
+    SnapshotListNode *sentinel = mgr->snapshots.Sentinel();
+    for (SnapshotListNode *node = mgr->snapshots.next; node != sentinel; node = node->next)
+    {
+        if (vox::VoxGroupsSnapshot::IsName(node->snapshot.AsSelf(), snapshotName))
+            return reinterpret_cast<char *>(&node->snapshot);
     }
-  }
-  return v3;
+    return nullptr;
 }
 
 // ----------------------------------------------------------------------------
@@ -357,16 +665,50 @@ char * vox::VoxGroupsSnapshotsManager::GetSnapshot(vox::VoxGroupsSnapshotsManage
 // ----------------------------------------------------------------------------
 void vox::VoxGroupsSnapshotsManager::UpdateDebuggerModule()
 {
-  ;
+    // Debug-only hook stripped in release build.
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxGroupsSnapshotsManager::Update  (binary VA: 0x105cfc0)
 // Original: vox::VoxGroupsSnapshotsManager::Update
 // ----------------------------------------------------------------------------
-int vox::VoxGroupsSnapshotsManager::Update(vox::VoxGroupsSnapshotsManager::Self *self, float a2, vox::GroupManager::Self *a3)
+int vox::VoxGroupsSnapshotsManager::Update(
+    vox::VoxGroupsSnapshotsManager::Self *self,
+    float deltaSec,
+    vox::GroupManager::Self *groupManager)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_105cfc0)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2), (uint32_t)(uintptr_t)a3);
+    auto *mgr = reinterpret_cast<SnapshotsManagerLayout *>(self);
+    vox::VoxGroupsSnapshotsManager::UpdateDebuggerModule();
+
+    auto *groupArray = reinterpret_cast<GroupVectorPtr>(vox::GroupManager::GetGroupArray(groupManager));
+
+    mgr->globalTimeSec += deltaSec;
+    if (mgr->freezeGameplayTimerCount == 0)
+        mgr->gameplayTimeSec += deltaSec;
+
+    bool isFirstActive = true;
+    bool highestActiveExpired = false;
+    SnapshotListNode *sentinel = mgr->snapshots.Sentinel();
+
+    for (SnapshotListNode *node = mgr->snapshots.next; node != sentinel; node = node->next)
+    {
+        const bool wasActive = vox::VoxGroupsSnapshot::IsActive(node->snapshot.AsSelf());
+        const bool isStillActive = vox::VoxGroupsSnapshot::Update(
+            node->snapshot.AsSelf(), mgr->globalTimeSec, mgr->gameplayTimeSec);
+
+        if (wasActive)
+        {
+            if (!isStillActive && isFirstActive)
+                highestActiveExpired = true;
+            isFirstActive = false;
+        }
+    }
+
+    const uint32_t forcedNameLen = GetCowRep(mgr->forcedSnapshotName)->length;
+    if (forcedNameLen == 0 && highestActiveExpired && !mgr->snapshots.Empty())
+        return ApplyFirstActiveOrDefaultSnapshot(mgr, mgr->snapshots.next, groupArray);
+
+    return static_cast<int>(forcedNameLen);
 }
 
 // ----------------------------------------------------------------------------
@@ -375,7 +717,7 @@ int vox::VoxGroupsSnapshotsManager::Update(vox::VoxGroupsSnapshotsManager::Self 
 // ----------------------------------------------------------------------------
 void vox::VoxGroupsSnapshotsManager::SendSnapshotList()
 {
-  ;
+    // Debug-only hook stripped in release build.
 }
 
 // ----------------------------------------------------------------------------
@@ -384,7 +726,7 @@ void vox::VoxGroupsSnapshotsManager::SendSnapshotList()
 // ----------------------------------------------------------------------------
 void vox::VoxGroupsSnapshotsManager::ProcessRequest()
 {
-  ;
+    // Debug-only hook stripped in release build.
 }
 
 // ----------------------------------------------------------------------------
@@ -393,947 +735,477 @@ void vox::VoxGroupsSnapshotsManager::ProcessRequest()
 // ----------------------------------------------------------------------------
 int vox::VoxGroupsSnapshotsManager::GetCurrentSnapshot(vox::VoxGroupsSnapshotsManager::Self *self)
 {
-  vox::VoxGroupsSnapshotsManager::Self *v1;
-  char *v2;
-  int *v4;
+    auto *mgr = reinterpret_cast<SnapshotsManagerLayout *>(self);
+    if (mgr->snapshots.Empty())
+        return 0;
 
-  v1 = *(vox::VoxGroupsSnapshotsManager::Self **)self;
-  if ( *(vox::VoxGroupsSnapshotsManager::Self **)self == self )
-  {
-    return 0;
-  }
-  else
-  {
-    do
+    SnapshotListNode *sentinel = mgr->snapshots.Sentinel();
+    for (SnapshotListNode *node = mgr->snapshots.next; node != sentinel; node = node->next)
     {
-      v2 = *((char **)self + 7);
-      v4 = (int *)((char *)v1 + 8);
-      if ( *((uint32_t *)v2 - 3) != 0 )
-      {
-        if ( vox::VoxGroupsSnapshot::IsName((vox::VoxGroupsSnapshotsManager::Self *)((char *)v1 + 8), v2) )
-          return (int)(uintptr_t)(v4);
-      }
-      else if ( vox::VoxGroupsSnapshot::IsActive((vox::VoxGroupsSnapshotsManager::Self *)((char *)v1 + 8)) )
-      {
-        return (int)(uintptr_t)(v4);
-      }
-      v1 = *(vox::VoxGroupsSnapshotsManager::Self **)v1;
+        if (GetCowRep(mgr->forcedSnapshotName)->length != 0)
+        {
+            if (vox::VoxGroupsSnapshot::IsName(node->snapshot.AsSelf(), mgr->forcedSnapshotName))
+                return static_cast<int>(reinterpret_cast<uintptr_t>(&node->snapshot));
+        }
+        else if (vox::VoxGroupsSnapshot::IsActive(node->snapshot.AsSelf()))
+        {
+            return static_cast<int>(reinterpret_cast<uintptr_t>(&node->snapshot));
+        }
     }
-    while ( self != v1 );
-    return *((uint32_t *)self + 1) + 8;
-  }
+
+    return static_cast<int>(reinterpret_cast<uintptr_t>(&mgr->snapshots.prev->snapshot));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxGroupsSnapshotsManager::Reset  (binary VA: 0x105d1b0)
 // Original: vox::VoxGroupsSnapshotsManager::Reset
 // ----------------------------------------------------------------------------
-vox::VoxGroupsSnapshot::Self * vox::VoxGroupsSnapshotsManager::Reset(vox::VoxGroupsSnapshotsManager::Self *self, std::vector<vox::Group::Self, vox::SAllocator<vox::Group::Self, (vox::VoxMemHint)0>> *a2)
+vox::VoxGroupsSnapshot::Self * vox::VoxGroupsSnapshotsManager::Reset(
+    vox::VoxGroupsSnapshotsManager::Self *self,
+    std::vector<vox::Group::Self, vox::SAllocator<vox::Group::Self, (vox::VoxMemHint)0>> *groupArray)
 {
-  vox::VoxGroupsSnapshotsManager::Self *v2;
-  vox::VoxGroupsSnapshot::Self *result;
+    auto *mgr = reinterpret_cast<SnapshotsManagerLayout *>(self);
+    vox::VoxGroupsSnapshot::Self *result = nullptr;
 
-  v2 = *(vox::VoxGroupsSnapshotsManager::Self **)self;
-  if ( *(vox::VoxGroupsSnapshotsManager::Self **)self != self )
-  {
-    do
+    if (!mgr->snapshots.Empty())
     {
-      result = vox::VoxGroupsSnapshot::Reset((vox::VoxGroupsSnapshotsManager::Self *)((char *)v2 + 8));
-      v2 = *(vox::VoxGroupsSnapshotsManager::Self **)v2;
+        SnapshotListNode *sentinel = mgr->snapshots.Sentinel();
+        for (SnapshotListNode *node = mgr->snapshots.next; node != sentinel; node = node->next)
+            result = vox::VoxGroupsSnapshot::Reset(node->snapshot.AsSelf());
+
+        if (!mgr->snapshots.Empty() && GetCowRep(mgr->forcedSnapshotName)->length == 0)
+        {
+            result = reinterpret_cast<vox::VoxGroupsSnapshot::Self *>(static_cast<intptr_t>(
+                vox::VoxGroupsSnapshot::ApplySnapshot(mgr->snapshots.prev->snapshot.AsSelf(), groupArray, false)));
+        }
     }
-    while ( self != v2 );
-    if ( *(vox::VoxGroupsSnapshotsManager::Self **)self != self )
-    {
-      result = *((vox::VoxGroupsSnapshot::Self **)self + 7);
-      if ( *((uint32_t *)result - 3) == 0 )
-        result = (vox::VoxGroupsSnapshot::Self *)vox::VoxGroupsSnapshot::ApplySnapshot(
-                                             (vox::VoxGroupsSnapshot::Self *)(*((uint32_t *)self + 1) + 8),
-                                             a2,
-                                             false);
-    }
-  }
-  *((uint32_t *)self + 4) = 0;
-  return result;
+
+    mgr->freezeGameplayTimerCount = 0;
+    return result;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxGroupsSnapshotsManager::ExportPresetsConfiguration  (binary VA: 0x105d220)
 // Original: vox::VoxGroupsSnapshotsManager::ExportPresetsConfiguration
 // ----------------------------------------------------------------------------
-int vox::VoxGroupsSnapshotsManager::ExportPresetsConfiguration(uint32_t **a1, int a2)
+int vox::VoxGroupsSnapshotsManager::ExportPresetsConfiguration(uint32_t **selfRaw, int serializerRaw)
 {
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  uint32_t *v7;
-  uint8_t *v8;
-  void *v9;
-  uint8_t *v11;
-  int v12;
-  int v13;
-  int v14;
-  uint8_t *v15;
+    auto *mgr        = reinterpret_cast<SnapshotsManagerLayout *>(selfRaw);
+    auto *serializer = reinterpret_cast<JsonSerializerLayout *>(static_cast<uintptr_t>(serializerRaw));
 
-  v2 = a2;
-  v3 = *(uint32_t *)(a2 + 200);
-  v4 = a2 + 200;
-  v15 = (uint8_t *)(a2 + 192);
-  v14 = a2 + 12;
-  if ( v3 != a2 + 200 && *(uint8_t *)(v3 + 8) != 0 )
-  {
-    v11 = *(uint8_t **)(a2 + 192);
-    if ( v11 == v15 )
-      goto LABEL_8;
-    if ( v11[8] != 0 )
-      v11[8] = 0;
-    else
-      g4_std_compat::ostream_write(v14, ",", 1);
-  }
-  v12 = *(uint32_t *)(a2 + 192);
-  v5 = opNew(0xCu);
-  if ( v5 != -8 )
-    *(uint8_t *)(v5 + 8) = 1;
-  sub_1901920(v5, v12);
-  v13 = *(uint32_t *)(a2 + 200);
-  v6 = opNew(0xCu);
-  if ( v6 != -8 )
-    *(uint8_t *)(v6 + 8) = 1;
-  sub_1901920(v6, v13);
-  g4_std_compat::ostream_write(v14, "[", 1);
-LABEL_8:
-  if ( *a1 != (uint32_t *)(a1) )
-  {
-    v7 = *a1;
-    do
-    {
-      vox::VoxGroupsSnapshot::Serialize((int)(uintptr_t)(v7 + 2), a2);
-      v7 = (uint32_t *)*v7;
-    }
-    while ( a1 != (uint32_t **)(v7) );
-    v2 = a2;
-    v4 = a2 + 200;
-  }
-  v8 = *(uint8_t **)(v2 + 192);
-  if ( v8 != v15 && v4 != *(uint32_t *)(v2 + 200) )
-  {
-    sub_1901940(*(uint32_t *)(v2 + 192));
-    opDelete(v8);
-    v9 = *(void **)(v2 + 200);
-    sub_1901940(v9);
-    opDelete(v9);
-    g4_std_compat::ostream_write(v2 + 12, "]", 1);
-  }
-  return 0;
+    BeginJsonContainer(serializer, true);
+    SnapshotListNode *sentinel = mgr->snapshots.Sentinel();
+    for (SnapshotListNode *node = mgr->snapshots.next; node != sentinel; node = node->next)
+        vox::VoxGroupsSnapshot::Serialize(static_cast<int>(reinterpret_cast<uintptr_t>(&node->snapshot)), serializerRaw);
+
+    EndJsonContainer(serializer, true);
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxGroupsSnapshotsManager::GroupConfig::Construct  (binary VA: 0x105d3c0)
 // Original: vox::VoxGroupsSnapshotsManager::GroupConfig::GroupConfig
 // ----------------------------------------------------------------------------
-int vox::VoxGroupsSnapshotsManager::GroupConfig::Construct(vox::VoxGroupsSnapshotsManager::GroupConfig::Self *self, char *s, char *a3, bool a4, struct vox::VoxGroupsSnapshotsManager::GroupConfig::Self *a5)
+int vox::VoxGroupsSnapshotsManager::GroupConfig::Construct(
+    vox::VoxGroupsSnapshotsManager::GroupConfig::Self *self,
+    char *label,
+    char *parentName,
+    bool enabled,
+    struct vox::VoxGroupsSnapshotsManager::GroupConfig::Self *volumeBitsAsPtr)
 {
-  int result;
-  size_t v6;
-  size_t v7;
+    auto *config = reinterpret_cast<GroupConfigLayout *>(self);
+    config->label   = reinterpret_cast<char *>(&dword_213B814);
+    config->parent  = reinterpret_cast<char *>(&dword_213B814);
+    config->enabled = enabled;
 
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)self + 1) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint8_t *)self + 8) = a4;
-  result = (int)(uintptr_t)(a5);
-  *((float *)self + 3) = *(float *)&a5;
-  if ( s != nullptr )
-  {
-    v6 = strlen(s);
-    result = (int)(uintptr_t)(g4_std_compat::string_assign((int)(uintptr_t)(self), s, v6));
-  }
-  if ( a3 != nullptr )
-  {
-    v7 = strlen(a3);
-    return (int)(uintptr_t)(g4_std_compat::string_assign((int)(uintptr_t)(self) + 4, a3, v7));
-  }
-  return result;
+    // Header ABI passes the float volume parameter packed into a pointer-sized slot.
+    const uint32_t volumeBits = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(volumeBitsAsPtr));
+    std::memcpy(&config->volume, &volumeBits, sizeof(config->volume));
+
+    int result = static_cast<int>(volumeBits);
+    if (label != nullptr)
+        result = g4_std_compat::string_assign(&config->label, label, std::strlen(label));
+    if (parentName != nullptr)
+        result = g4_std_compat::string_assign(&config->parent, parentName, std::strlen(parentName));
+    return result;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxGroupsSnapshotsManager::AddGroup  (binary VA: 0x105d460)
 // Original: vox::VoxGroupsSnapshotsManager::AddGroup
 // ----------------------------------------------------------------------------
-vox::VoxGroupsSnapshotsManager::Self * vox::VoxGroupsSnapshotsManager::AddGroup(char **self, char *a2, char *s, char a4)
+vox::VoxGroupsSnapshotsManager::Self * vox::VoxGroupsSnapshotsManager::AddGroup(
+    char **selfRaw,
+    char *label,
+    char *parentName,
+    char enabled)
 {
-  vox::VoxGroupsSnapshotsManager::Self *result;
-  char *v5;
-  size_t v6;
-  char *v7;
-  int v8;
-  void *v9;
-  char *v10;
-  char *v11;
-  union {
-    alignas(16) uint8_t _g4_raw[28];
-    vox::VoxGroupsSnapshotsManager::Self *_m0;
-    struct { uint8_t _p[4]; uint32_t _m[6]; } _s1;
-  } _g4_u0;
-  vox::VoxGroupsSnapshotsManager::Self *&v12 = _g4_u0._m0;
-  uint32_t (&v13)[6] = _g4_u0._s1._m;
+    auto *self = reinterpret_cast<vox::VoxGroupsSnapshotsManager::Self *>(selfRaw);
+    if (label == nullptr)
+        return self;
 
-  result = (vox::VoxGroupsSnapshotsManager::Self *)self;
-  if ( a2 != nullptr )
-  {
-    v5 = *(self + 2);
-    v11 = (char *)(self + 2);
-    if ( v5 == (char *)(self + 2) )
+    auto *mgr = reinterpret_cast<SnapshotsManagerLayout *>(selfRaw);
+    GroupConfigNode *sentinel = mgr->groupConfigs.Sentinel();
+
+    for (GroupConfigNode *node = mgr->groupConfigs.next; node != sentinel; node = node->next)
     {
-LABEL_10:
-      vox::VoxGroupsSnapshotsManager::GroupConfig::Construct(
-        (vox::VoxGroupsSnapshotsManager::GroupConfig::Self *)&v12,
-        a2,
-        s,
-        a4,
+        if (g4_std::string::compare(&node->config.label, label) == 0)
+        {
+            node->config.enabled = (enabled != 0);
+            const char *srcParent = (parentName != nullptr) ? parentName : reinterpret_cast<const char *>(&unk_1B15112);
+            const size_t parentLen = (parentName != nullptr) ? std::strlen(parentName) : 0;
+            return reinterpret_cast<vox::VoxGroupsSnapshotsManager::Self *>(static_cast<intptr_t>(
+                g4_std_compat::string_assign(&node->config.parent, srcParent, parentLen)));
+        }
+    }
+
+    GroupConfigLayout newConfig;
+    vox::VoxGroupsSnapshotsManager::GroupConfig::Construct(
+        reinterpret_cast<vox::VoxGroupsSnapshotsManager::GroupConfig::Self *>(&newConfig),
+        label,
+        parentName,
+        enabled != 0,
         nullptr);
-      v8 = VoxAllocInternal(0x18u, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-      if ( v8 != -8 )
-      {
-        g4_std::string::construct_copy(v8 + 8, &v12);
-        g4_std::string::construct_copy(v8 + 12, v13);
-        *(uint8_t *)(v8 + 16) = v13[1];
-        *(uint32_t *)(v8 + 20) = v13[2];
-      }
-      sub_1901920(v8, v11);
-      v9 = (void *)(v13[0] - 12);
-      if ( (uint32_t *)(v13[0] - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v13[0] - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v9);
-      }
-      result = v12;
-      v10 = (char *)v12 - 12;
-      if ( (uint32_t *)((char *)v12 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)v12 - 1, 0xFFFFFFFF) <= 0 )
-      {
-        return (g4_std::string::Rep::M_destroy(v10), (vox::VoxGroupsSnapshotsManager::Self *)0);
-      }
-    }
-    else
-    {
-      while ( g4_std::string::compare((int)(uintptr_t)(v5 + 8), a2) != 0 )
-      {
-        v5 = *(char **)v5;
-        if ( v11 == v5 )
-          goto LABEL_10;
-      }
-      v5[16] = a4;
-      if ( s != nullptr )
-      {
-        v6 = strlen(s);
-        v7 = s;
-      }
-      else
-      {
-        v7 = (char *)&unk_1B15112;
-        v6 = 0;
-      }
-      return (vox::VoxGroupsSnapshotsManager::Self *)g4_std_compat::string_assign((int)(uintptr_t)(v5 + 12), v7, v6);
-    }
-  }
-  return result;
+    AppendGroupConfigNode(mgr, newConfig);
+    ReleaseStdCowString(newConfig.parent);
+    ReleaseStdCowString(newConfig.label);
+    return reinterpret_cast<vox::VoxGroupsSnapshotsManager::Self *>(newConfig.label);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxGroupsSnapshotsManager::LoadGroupsConfiguration  (binary VA: 0x105d610)
 // Original: vox::VoxGroupsSnapshotsManager::LoadGroupsConfiguration
 // ----------------------------------------------------------------------------
-int vox::VoxGroupsSnapshotsManager::LoadGroupsConfiguration(char **self, const vox::JsonArray::Self *a2, vox::GroupManager::Self *a3)
+int vox::VoxGroupsSnapshotsManager::LoadGroupsConfiguration(
+    char **selfRaw,
+    const vox::JsonArray::Self *groupsJson,
+    vox::GroupManager::Self *groupManager)
 {
-  vox::GroupManager::Self *GroupArray;
-  int v4;
-  vox::GroupManager::Self *v5;
-  unsigned int v6;
-  vox::Group::Self *v7;
-  vox::JsonObject::Self *i;
-  int v9;
-  int v10;
-  int v11;
-  bool IsGroupValid;
-  int Parent;
-  unsigned int v14;
-  char v15; // bp
-  char *s;
-  vox::GroupManager::Self *v18;
-  int GroupId;
-  unsigned int v20;
+    // Clear snapshot control on all existing groups before applying JSON configuration.
+    auto **groupRange = reinterpret_cast<uint8_t **>(vox::GroupManager::GetGroupArray(groupManager));
+    const size_t groupCount = static_cast<size_t>(groupRange[1] - groupRange[0]) / kGroupSizeBytes;
+    for (size_t i = 0; i < groupCount; ++i)
+    {
+        auto *group = reinterpret_cast<vox::Group::Self *>(groupRange[0] + kGroupSizeBytes * i);
+        vox::Group::SetSnapshotControlled(group, false);
+    }
 
-  GroupArray = vox::GroupManager::GetGroupArray(a3);
-  v4 = *(uint32_t *)GroupArray;
-  v5 = GroupArray;
-  if ( -991146299 * (((int32_t)(*((uint32_t *)GroupArray + 1) - *(uint32_t *)GroupArray)) >> 3) != 0 )
-  {
-    v6 = 0;
-    do
+    const auto *arrayNode = reinterpret_cast<const JsonValueLayout *>(groupsJson);
+    for (const JsonValueLayout *entry = arrayNode->firstChild; entry != nullptr; entry = entry->nextSibling)
     {
-      v7 = (vox::Group::Self *)(104 * v6++ + v4);
-      vox::Group::SetSnapshotControlled(v7, false);
-      v4 = *(uint32_t *)v5;
-    }
-    while ( v6 < -991146299 * (((int32_t)(*((uint32_t *)v5 + 1) - *(uint32_t *)v5)) >> 3) );
-  }
-  for ( i = *((vox::JsonObject::Self **)a2 + 2); i != nullptr; i = *((vox::JsonObject::Self **)i + 1) )
-  {
-    if ( *((uint32_t *)i + 6) == 1 )
-    {
-      v9 = vox::JsonObject::opIndex_ea1040ea0(i, "label");
-      v10 = vox::JsonObject::opIndex_ea1040ea0(i, "enabled");
-      v11 = v10;
-      if ( v9 != 0 && v10 != 0 && *(uint32_t *)(v9 + 24) == 3 && *(uint32_t *)(v10 + 24) == 6 )
-      {
-        GroupId = vox::GroupManager::GetGroupId(a3, *(char **)(v9 + 20));
-        IsGroupValid = vox::GroupManager::IsGroupValid(a3, GroupId);
-        Parent = -1;
-        v14 = GroupId;
-        if ( IsGroupValid )
+        if (entry->type != kJsonObject)
+            continue;
+
+        const auto *entryObj = reinterpret_cast<const vox::JsonObject::Self *>(entry);
+        const JsonValueLayout *labelNode   = LookupJsonFieldConst(entryObj, "label");
+        const JsonValueLayout *enabledNode = LookupJsonFieldConst(entryObj, "enabled");
+        if (labelNode == nullptr || enabledNode == nullptr ||
+            labelNode->type != kJsonString || enabledNode->type != kJsonBool)
         {
-          v18 = vox::GroupManager::GetGroupArray(a3);
-          Parent = vox::Group::GetParent((vox::Group::Self *)(*(uint32_t *)v18 + 104 * GroupId));
-          v14 = GroupId;
+            continue;
         }
-        v20 = Parent;
-        vox::GroupManager::SetSnapshotControlled(a3, v14, *(uint32_t *)(v11 + 20) != 0);
-        v15 = *(uint32_t *)(v11 + 20) != 0;
-        s = vox::GroupManager::GetGroupName(a3, v20);
-        vox::VoxGroupsSnapshotsManager::AddGroup(self, *(char **)(v9 + 20), s, v15);
-      }
+
+        const int groupId = vox::GroupManager::GetGroupId(groupManager, labelNode->stringValue);
+        int parentId = -1;
+        if (vox::GroupManager::IsGroupValid(groupManager, static_cast<unsigned int>(groupId)))
+        {
+            auto *groupsBegin = *reinterpret_cast<uint8_t **>(vox::GroupManager::GetGroupArray(groupManager));
+            auto *group = reinterpret_cast<vox::Group::Self *>(
+                groupsBegin + kGroupSizeBytes * static_cast<size_t>(groupId));
+            parentId = vox::Group::GetParent(group);
+        }
+
+        const bool isEnabled = (enabledNode->boolValue != 0);
+        vox::GroupManager::SetSnapshotControlled(groupManager, static_cast<unsigned int>(groupId), isEnabled);
+        char *parentName = vox::GroupManager::GetGroupName(groupManager, static_cast<unsigned int>(parentId));
+        vox::VoxGroupsSnapshotsManager::AddGroup(selfRaw, labelNode->stringValue, parentName, isEnabled ? 1 : 0);
     }
-  }
-  return 1;
+
+    return 1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxGroupsSnapshotsManager::AddGroup  (binary VA: 0x105d7b0)
 // Original: vox::VoxGroupsSnapshotsManager::AddGroup
 // ----------------------------------------------------------------------------
-vox::Group::Self * vox::VoxGroupsSnapshotsManager::AddGroup(vox::VoxGroupsSnapshotsManager::Self *self, vox::Group::Self *a2, vox::Group::Self *a3)
+vox::Group::Self * vox::VoxGroupsSnapshotsManager::AddGroup(
+    vox::VoxGroupsSnapshotsManager::Self *self,
+    vox::Group::Self *group,
+    vox::Group::Self *parentGroup)
 {
-  char *v3;
-  char *v4;
-  vox::VoxGroupsSnapshot::Self *CurrentSnapshot;
-  vox::Group::Self *result;
-  char *Name;
-  char *v8;
-  int v9;
-  void *v10;
-  char *v11;
-  float Volume;
-  char *v13;
-  union {
-    alignas(16) uint8_t _g4_raw[28];
-    vox::Group::Self *_m0;
-    struct { uint8_t _p[4]; uint32_t _m[6]; } _s1;
-  } _g4_u0;
-  vox::Group::Self *&v14 = _g4_u0._m0;
-  uint32_t (&v15)[6] = _g4_u0._s1._m;
+    auto *mgr = reinterpret_cast<SnapshotsManagerLayout *>(self);
+    GroupConfigNode *sentinel = mgr->groupConfigs.Sentinel();
 
-  v3 = *((char **)self + 2);
-  v13 = (char *)self + 8;
-  if ( v3 == (char *)self + 8 )
-  {
-LABEL_8:
-    Volume = vox::Group::GetVolume(a2);
-    Name = vox::Group::GetName(a3);
-    v8 = vox::Group::GetName(a2);
+    for (GroupConfigNode *node = mgr->groupConfigs.next; node != sentinel; node = node->next)
+    {
+        if (g4_std::string::compare(&node->config.label, vox::Group::GetName(group)) == 0)
+        {
+            auto *currentSnapshot = reinterpret_cast<vox::VoxGroupsSnapshot::Self *>(
+                static_cast<uintptr_t>(vox::VoxGroupsSnapshotsManager::GetCurrentSnapshot(self)));
+            if (currentSnapshot != nullptr)
+                vox::VoxGroupsSnapshot::ApplySnapshot(currentSnapshot, group);
+
+            node->config.volume = static_cast<float>(vox::Group::GetVolume(group));
+            return vox::Group::SetSnapshotControlled(group, node->config.enabled);
+        }
+    }
+
+    const float volume = static_cast<float>(vox::Group::GetVolume(group));
+    const uint32_t volumeBits = G4_BITCAST<uint32_t>(volume);
+    GroupConfigLayout newConfig;
     vox::VoxGroupsSnapshotsManager::GroupConfig::Construct(
-      (vox::VoxGroupsSnapshotsManager::GroupConfig::Self *)&v14,
-      v8,
-      Name,
-      false,
-      (struct vox::VoxGroupsSnapshotsManager::GroupConfig::Self *)LODWORD(Volume));
-    v9 = VoxAllocInternal(0x18u, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-    if ( v9 != -8 )
-    {
-      g4_std::string::construct_copy(v9 + 8, &v14);
-      g4_std::string::construct_copy(v9 + 12, v15);
-      *(uint8_t *)(v9 + 16) = v15[1];
-      *(uint32_t *)(v9 + 20) = v15[2];
-    }
-    sub_1901920(v9, v13);
-    v10 = (void *)(v15[0] - 12);
-    if ( (uint32_t *)(v15[0] - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v15[0] - 4), 0xFFFFFFFF) <= 0 )
-    {
-      g4_std::string::Rep::M_destroy(v10);
-    }
-    result = v14;
-    v11 = (char *)v14 - 12;
-    if ( (uint32_t *)((char *)v14 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)v14 - 1, 0xFFFFFFFF) <= 0 )
-    {
-      return (g4_std::string::Rep::M_destroy(v11), (vox::Group::Self *)0);
-    }
-  }
-  else
-  {
-    while ( 1 )
-    {
-      v4 = vox::Group::GetName(a2);
-      if ( g4_std::string::compare((int)(uintptr_t)(v3 + 8), v4) == 0 )
-        break;
-      v3 = *(char **)v3;
-      if ( v13 == v3 )
-        goto LABEL_8;
-    }
-    CurrentSnapshot = (vox::VoxGroupsSnapshot::Self *)vox::VoxGroupsSnapshotsManager::GetCurrentSnapshot(self);
-    if ( CurrentSnapshot != nullptr )
-      vox::VoxGroupsSnapshot::ApplySnapshot(CurrentSnapshot, a2);
-    *((float *)v3 + 5) = vox::Group::GetVolume(a2);
-    return vox::Group::SetSnapshotControlled(a2, v3[16]);
-  }
-  return result;
+        reinterpret_cast<vox::VoxGroupsSnapshotsManager::GroupConfig::Self *>(&newConfig),
+        vox::Group::GetName(group),
+        vox::Group::GetName(parentGroup),
+        false,
+        reinterpret_cast<vox::VoxGroupsSnapshotsManager::GroupConfig::Self *>(static_cast<uintptr_t>(volumeBits)));
+
+    AppendGroupConfigNode(mgr, newConfig);
+    ReleaseStdCowString(newConfig.parent);
+    ReleaseStdCowString(newConfig.label);
+    return reinterpret_cast<vox::Group::Self *>(newConfig.label);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxGroupsSnapshotsManager::GroupConfig::Serialize  (binary VA: 0x105d970)
 // Original: vox::VoxGroupsSnapshotsManager::GroupConfig::Serialize
 // ----------------------------------------------------------------------------
-int vox::VoxGroupsSnapshotsManager::GroupConfig::Serialize(int a1, int a2)
+int vox::VoxGroupsSnapshotsManager::GroupConfig::Serialize(int selfRaw, int serializerRaw)
 {
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  uint8_t *v8;
-  int v9;
-  uint8_t *v10;
-  int v11;
-  uint8_t *v12;
-  char v13;
-  const char *v14;
-  size_t v15;
-  uint8_t *v16;
-  uint8_t *v17;
-  void *v18;
-  int v20;
-  char *s;
-  char v22;
-  float v23;
-  uint8_t *v24;
+    const auto *config = reinterpret_cast<const GroupConfigLayout *>(static_cast<uintptr_t>(selfRaw));
+    auto *serializer   = reinterpret_cast<JsonSerializerLayout *>(static_cast<uintptr_t>(serializerRaw));
 
-  v2 = *(uint32_t *)(a2 + 200);
-  v3 = a2 + 12;
-  v24 = (uint8_t *)(a2 + 192);
-  if ( v2 != a2 + 200 && *(uint8_t *)(v2 + 8) != 0 )
-  {
-    v20 = *(uint32_t *)(a2 + 192);
-    if ( v20 == a2 + 192 )
-      return 0;
-    if ( *(uint8_t *)(v20 + 8) != 0 )
-      *(uint8_t *)(v20 + 8) = 0;
-    else
-      g4_std_compat::ostream_write(a2 + 12, ",", 1);
-  }
-  v4 = *(uint32_t *)(a2 + 192);
-  v5 = opNew(0xCu);
-  if ( v5 != -8 )
-    *(uint8_t *)(v5 + 8) = 1;
-  sub_1901920(v5, v4);
-  v6 = *(uint32_t *)(a2 + 200);
-  v7 = opNew(0xCu);
-  if ( v7 != -8 )
-    *(uint8_t *)(v7 + 8) = 0;
-  sub_1901920(v7, v6);
-  g4_std_compat::ostream_write(v3, "{", 1);
-  v8 = *(uint8_t **)(a2 + 192);
-  if ( v8 != v24 )
-  {
-    if ( v8[8] != 0 )
-      v8[8] = 0;
-    else
-      g4_std_compat::ostream_write(v3, ",", 1);
-    g4_std_compat::ostream_write(v3, "\"", 1);
-    g4_std_compat::ostream_write(v3, "label", 5);
-    g4_std_compat::ostream_write(v3, "\":\"", 3);
-    v9 = (int)(uintptr_t)(g4_std_compat::ostream_write(v3, *(uint32_t *)a1, *(uint32_t *)(*(uint32_t *)a1 - 12)));
-    g4_std_compat::ostream_write(v9, "\"", 1);
-    v10 = *(uint8_t **)(a2 + 192);
-    if ( v24 != v10 )
-    {
-      if ( v10[8] != 0 )
-        v10[8] = 0;
-      else
-        g4_std_compat::ostream_write(v3, ",", 1);
-      g4_std_compat::ostream_write(v3, "\"", 1);
-      g4_std_compat::ostream_write(v3, "parent", 6);
-      g4_std_compat::ostream_write(v3, "\":\"", 3);
-      v11 = (int)(uintptr_t)(g4_std_compat::ostream_write(v3, *(uint32_t *)(a1 + 4), *(uint32_t *)(*(uint32_t *)(a1 + 4) - 12)));
-      g4_std_compat::ostream_write(v11, "\"", 1);
-      v12 = *(uint8_t **)(a2 + 192);
-      v13 = *(uint8_t *)(a1 + 8);
-      if ( v24 != v12 )
-      {
-        if ( v12[8] != 0 )
-        {
-          v12[8] = 0;
-        }
-        else
-        {
-          v22 = *(uint8_t *)(a1 + 8);
-          g4_std_compat::ostream_write(v3, ",", 1);
-          v13 = v22;
-        }
-        v14 = "true";
-        if ( v13 == 0 )
-          v14 = "false";
-        s = (char *)v14;
-        g4_std_compat::ostream_write(v3, "\"", 1);
-        g4_std_compat::ostream_write(v3, "enabled", 7);
-        g4_std_compat::ostream_write(v3, "\":", 2);
-        v15 = strlen(s);
-        g4_std_compat::ostream_write(v3, s, v15);
-        v16 = *(uint8_t **)(a2 + 192);
-        if ( v24 != v16 )
-        {
-          if ( v16[8] != 0 )
-            v16[8] = 0;
-          else
-            g4_std_compat::ostream_write(v3, ",", 1);
-          v23 = *(float *)(a1 + 12);
-          g4_std_compat::ostream_write(v3, "\"", 1);
-          g4_std_compat::ostream_write(v3, "volume", 6);
-          g4_std_compat::ostream_write(v3, "\":", 2);
-          g4_std::ostream::op_shl_double(v3, COERCE__INT64(v23));
-          v17 = *(uint8_t **)(a2 + 192);
-          if ( v24 != v17 && a2 + 200 != *(uint32_t *)(a2 + 200) )
-          {
-            sub_1901940(*(uint32_t *)(a2 + 192));
-            opDelete(v17);
-            v18 = *(void **)(a2 + 200);
-            sub_1901940(v18);
-            opDelete(v18);
-            g4_std_compat::ostream_write(v3, "}", 1);
-          }
-        }
-      }
-    }
-  }
-  return 0;
+    if (!BeginJsonContainer(serializer, false))
+        return 0;
+
+    WriteJsonCowStringField(serializer, "label", 5, config->label);
+    WriteJsonCowStringField(serializer, "parent", 6, config->parent);
+    WriteJsonBoolField(serializer, "enabled", 7, config->enabled);
+    WriteJsonFloatField(serializer, "volume", 6, config->volume);
+    EndJsonContainer(serializer, false);
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxGroupsSnapshotsManager::ExportGroupsConfiguration  (binary VA: 0x105ddb0)
 // Original: vox::VoxGroupsSnapshotsManager::ExportGroupsConfiguration
 // ----------------------------------------------------------------------------
-int vox::VoxGroupsSnapshotsManager::ExportGroupsConfiguration(int a1, int a2)
+int vox::VoxGroupsSnapshotsManager::ExportGroupsConfiguration(int selfRaw, int serializerRaw)
 {
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  uint32_t *i;
-  void *v8;
-  void *v9;
-  int v11;
+    auto *mgr        = reinterpret_cast<SnapshotsManagerLayout *>(static_cast<uintptr_t>(selfRaw));
+    auto *serializer = reinterpret_cast<JsonSerializerLayout *>(static_cast<uintptr_t>(serializerRaw));
 
-  v2 = *(uint32_t *)(a2 + 200);
-  if ( v2 != a2 + 200 && *(uint8_t *)(v2 + 8) != 0 )
-  {
-    v11 = *(uint32_t *)(a2 + 192);
-    if ( v11 == a2 + 192 )
-      goto LABEL_8;
-    if ( *(uint8_t *)(v11 + 8) != 0 )
-      *(uint8_t *)(v11 + 8) = 0;
-    else
-      g4_std_compat::ostream_write(a2 + 12, ",", 1);
-  }
-  v3 = *(uint32_t *)(a2 + 192);
-  v4 = opNew(0xCu);
-  if ( v4 != -8 )
-    *(uint8_t *)(v4 + 8) = 1;
-  sub_1901920(v4, v3);
-  v5 = *(uint32_t *)(a2 + 200);
-  v6 = opNew(0xCu);
-  if ( v6 != -8 )
-    *(uint8_t *)(v6 + 8) = 1;
-  sub_1901920(v6, v5);
-  g4_std_compat::ostream_write(a2 + 12, "[", 1);
-LABEL_8:
-  for ( i = *(uint32_t **)(a1 + 8); (uint32_t *)(a1 + 8) != i; i = (uint32_t *)*i )
-    vox::VoxGroupsSnapshotsManager::GroupConfig::Serialize((int)(uintptr_t)(i + 2), a2);
-  v8 = *(void **)(a2 + 192);
-  if ( v8 != (void *)(a2 + 192) && a2 + 200 != *(uint32_t *)(a2 + 200) )
-  {
-    sub_1901940(*(uint32_t *)(a2 + 192));
-    opDelete(v8);
-    v9 = *(void **)(a2 + 200);
-    sub_1901940(v9);
-    opDelete(v9);
-    g4_std_compat::ostream_write(a2 + 12, "]", 1);
-  }
-  return 0;
+    BeginJsonContainer(serializer, true);
+    GroupConfigNode *sentinel = mgr->groupConfigs.Sentinel();
+    for (GroupConfigNode *node = mgr->groupConfigs.next; node != sentinel; node = node->next)
+        vox::VoxGroupsSnapshotsManager::GroupConfig::Serialize(
+            static_cast<int>(reinterpret_cast<uintptr_t>(&node->config)), serializerRaw);
+
+    EndJsonContainer(serializer, true);
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxGroupsSnapshotsManager::Serialize  (binary VA: 0x105df30)
 // Original: vox::VoxGroupsSnapshotsManager::Serialize
 // ----------------------------------------------------------------------------
-int vox::VoxGroupsSnapshotsManager::Serialize(uint32_t **a1, int a2)
+int vox::VoxGroupsSnapshotsManager::Serialize(uint32_t **selfRaw, int serializerRaw)
 {
-  int v2;
-  uint8_t *v3;
-  int v4;
-  int v5;
-  int v6;
-  uint8_t *v7;
-  uint8_t *v8;
-  int v9;
-  uint8_t *v10;
-  void *v11;
-  uint8_t *v13;
-  int v14;
-  int v15;
+    auto *serializer = reinterpret_cast<JsonSerializerLayout *>(static_cast<uintptr_t>(serializerRaw));
 
-  v2 = *(uint32_t *)(a2 + 200);
-  v3 = (uint8_t *)(a2 + 192);
-  v4 = a2 + 12;
-  if ( v2 != a2 + 200 && *(uint8_t *)(v2 + 8) != 0 )
-  {
-    v13 = *(uint8_t **)(a2 + 192);
-    if ( v13 == v3 )
-      goto LABEL_11;
-    if ( v13[8] != 0 )
-      v13[8] = 0;
-    else
-      g4_std_compat::ostream_write(a2 + 12, ",", 1);
-  }
-  v14 = *(uint32_t *)(a2 + 192);
-  v5 = opNew(0xCu);
-  if ( v5 != -8 )
-    *(uint8_t *)(v5 + 8) = 1;
-  sub_1901920(v5, v14);
-  v15 = *(uint32_t *)(a2 + 200);
-  v6 = opNew(0xCu);
-  if ( v6 != -8 )
-    *(uint8_t *)(v6 + 8) = 0;
-  sub_1901920(v6, v15);
-  g4_std_compat::ostream_write(v4, "{", 1);
-  v7 = *(uint8_t **)(a2 + 192);
-  if ( v7 != v3 )
-  {
-    if ( v7[8] != 0 )
-      v7[8] = 0;
-    else
-      g4_std_compat::ostream_write(v4, ",", 1);
-    g4_std_compat::ostream_write(v4, "\"", 1);
-    g4_std_compat::ostream_write(v4, "presets", 7);
-    g4_std_compat::ostream_write(v4, "\":", 2);
-  }
-LABEL_11:
-  vox::VoxGroupsSnapshotsManager::ExportPresetsConfiguration(a1, a2);
-  v8 = *(uint8_t **)(a2 + 192);
-  if ( v3 != v8 )
-  {
-    if ( v8[8] != 0 )
-    {
-      v8[8] = 0;
-      v9 = a2 + 12;
-    }
-    else
-    {
-      v9 = a2 + 12;
-      g4_std_compat::ostream_write(a2 + 12, ",", 1);
-    }
-    g4_std_compat::ostream_write(v9, "\"", 1);
-    g4_std_compat::ostream_write(v9, "groups", 6);
-    g4_std_compat::ostream_write(v9, "\":", 2);
-  }
-  vox::VoxGroupsSnapshotsManager::ExportGroupsConfiguration((int)(uintptr_t)(a1), a2);
-  v10 = *(uint8_t **)(a2 + 192);
-  if ( v3 != v10 && a2 + 200 != *(uint32_t *)(a2 + 200) )
-  {
-    sub_1901940(*(uint32_t *)(a2 + 192));
-    opDelete(v10);
-    v11 = *(void **)(a2 + 200);
-    sub_1901940(v11);
-    opDelete(v11);
-    g4_std_compat::ostream_write(a2 + 12, "}", 1);
-  }
-  return 0;
+    if (BeginJsonContainer(serializer, false))
+        WriteJsonKeyOnly(serializer, "presets", 7);
+
+    vox::VoxGroupsSnapshotsManager::ExportPresetsConfiguration(selfRaw, serializerRaw);
+    WriteJsonKeyOnly(serializer, "groups", 6);
+    vox::VoxGroupsSnapshotsManager::ExportGroupsConfiguration(
+        static_cast<int>(reinterpret_cast<uintptr_t>(selfRaw)), serializerRaw);
+
+    EndJsonContainer(serializer, false);
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxGroupsSnapshotsManager::LoadPresetsConfiguration  (binary VA: 0x105e620)
 // Original: vox::VoxGroupsSnapshotsManager::LoadPresetsConfiguration
 // ----------------------------------------------------------------------------
-int vox::VoxGroupsSnapshotsManager::LoadPresetsConfiguration(vox::VoxGroupsSnapshotsManager::Self *self, const vox::JsonArray::Self *a2, vox::GroupManager::Self *a3)
+int vox::VoxGroupsSnapshotsManager::LoadPresetsConfiguration(
+    vox::VoxGroupsSnapshotsManager::Self *self,
+    const vox::JsonArray::Self *presetsJson,
+    vox::GroupManager::Self *groupManager)
 {
-  vox::VoxGroupsSnapshotsManager::Self *v3;
-  vox::VoxGroupsSnapshotsManager::Self *v4;
-  const vox::JsonObject::Self *i;
-  int v7;
-  uint8_t *src;
-  uint32_t *v9;
-  int v10;
-  unsigned int v11;
-  unsigned int v12;
-  unsigned int v13;
-  int v14;
-  size_t n;
-  int *v16;
-  uint32_t *v17;
-  unsigned int v18;
-  int *v19;
-  int v20;
-  void *dest;
-  int v22;
-  struct {
-    void *f0[2];
-    char f8;
-    int f12;
-    int f16;
-    int f20;
-    int f24;
-    int f28;
-    int f32;
-    uint32_t list[2];
-  } snapshot;
+    auto *mgr = reinterpret_cast<SnapshotsManagerLayout *>(self);
+    ClearSnapshotsList(mgr);
 
-  v3 = *(vox::VoxGroupsSnapshotsManager::Self **)self;
-  if ( *(vox::VoxGroupsSnapshotsManager::Self **)self != self )
-  {
-    while ( 1 )
+    const auto *arrayNode = reinterpret_cast<const JsonValueLayout *>(presetsJson);
+    for (const JsonValueLayout *entry = arrayNode->firstChild; entry != nullptr; entry = entry->nextSibling)
     {
-      v4 = *(vox::VoxGroupsSnapshotsManager::Self **)v3;
-      vox::VoxGroupsSnapshot::Destroy((vox::VoxGroupsSnapshotsManager::Self *)((char *)v3 + 8));
-      VoxFreeInternal(v3);
-      if ( v4 == self )
-        break;
-      v3 = v4;
-    }
-  }
-  *(uint32_t *)self = (uint32_t)(uintptr_t)(self);
-  *((uint32_t *)self + 1) = (uint32_t)(uintptr_t)(self);
-  for ( i = *((const vox::JsonObject::Self **)a2 + 2); i != nullptr; i = *((const vox::JsonObject::Self **)i + 1) )
-  {
-    while ( *((uint32_t *)i + 6) != 1 )
-    {
-      i = *((const vox::JsonObject::Self **)i + 1);
-      if ( i == nullptr )
-        return 1;
-    }
-    vox::VoxGroupsSnapshot::VoxGroupsSnapshot((vox::VoxGroupsSnapshot::Self *)&snapshot);
-    if ( (uint8_t)vox::VoxGroupsSnapshot::SetSnapshotData((char **)&snapshot, i, a3) != 0 )
-    {
-      v7 = VoxAllocInternal(0x34u, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-      v20 = v7;
-      if ( v7 != -8 )
-      {
-        src = (uint8_t *)(snapshot.f0[0]);
-        if ( *((int *)snapshot.f0[0] - 1) < 0 )
+        if (entry->type != kJsonObject)
+            continue;
+
+        VoxGroupsSnapshotStorage tempSnapshot;
+        vox::VoxGroupsSnapshot::VoxGroupsSnapshot(tempSnapshot.AsSelf());
+
+        if (static_cast<uint8_t>(vox::VoxGroupsSnapshot::SetSnapshotData(
+                reinterpret_cast<char **>(&tempSnapshot),
+                reinterpret_cast<const vox::JsonObject::Self *>(entry),
+                groupManager)) != 0)
         {
-          v11 = *((uint32_t *)snapshot.f0[0] - 3);
-          v12 = *((uint32_t *)snapshot.f0[0] - 2);
-          if ( v11 > 0x3FFFFFFC )
-            sub_1900180("basic_string::_S_create");
-          if ( v11 > v12 && v11 < 2 * v12 )
-            v11 = 2 * v12;
-          if ( v11 + 29 > 0x1000 && v12 < v11 )
-          {
-            v13 = v11 + 4096 - (((uint16_t)v11 + 29) & 0xFFF);
-            v11 = 1073741820;
-            if ( v13 <= 0x3FFFFFFC )
-              v11 = v13;
-          }
-          v18 = v11;
-          v14 = VoxAllocInternal(
-                  v11 + 13,
-                  0,
-                  (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"),
-                  (int)(uintptr_t)("internal_new"),
-                  181);
-          *(uint32_t *)(v14 + 8) = 0;
-          *(uint32_t *)(v14 + 4) = v18;
-          n = *((uint32_t *)src - 3);
-          v16 = (int *)v14;
-          v22 = 0;
-          dest = (void *)(v14 + 12);
-          if ( n != 0 )
-          {
-            if ( n == 1 )
+            auto *node = reinterpret_cast<SnapshotListNode *>(VoxAllocNode(sizeof(SnapshotListNode)));
+            if (node != nullptr)
             {
-              *(uint8_t *)(v14 + 12) = *src;
+                node->snapshot.label               = CloneOrRetainVoxString(tempSnapshot.label);
+                node->snapshot.transitionType      = tempSnapshot.transitionType;
+                node->snapshot.freezeGameplayTimer = tempSnapshot.freezeGameplayTimer;
+                node->snapshot.cooldownSec         = tempSnapshot.cooldownSec;
+                node->snapshot.durationSec         = tempSnapshot.durationSec;
+                node->snapshot.timerType           = tempSnapshot.timerType;
+                node->snapshot.lastTriggerTimeSec  = tempSnapshot.lastTriggerTimeSec;
+                node->snapshot.currentTimeSec      = tempSnapshot.currentTimeSec;
+                node->snapshot.activeRefCount      = tempSnapshot.activeRefCount;
+
+                auto *dstListHead = reinterpret_cast<GroupInfoNode *>(&node->snapshot.groupsNext);
+                node->snapshot.groupsNext = dstListHead;
+                node->snapshot.groupsPrev = dstListHead;
+
+                auto *srcSentinel = reinterpret_cast<GroupInfoNode *>(&tempSnapshot.groupsNext);
+                for (GroupInfoNode *srcNode = tempSnapshot.groupsNext; srcNode != srcSentinel; srcNode = srcNode->next)
+                {
+                    auto *copiedInfo = reinterpret_cast<GroupInfoNode *>(VoxAllocNode(sizeof(GroupInfoNode)));
+                    if (copiedInfo != nullptr)
+                    {
+                        g4_std::string::construct_copy(&copiedInfo->label, &srcNode->label);
+                        copiedInfo->groupId           = srcNode->groupId;
+                        copiedInfo->volume            = srcNode->volume;
+                        copiedInfo->transitionTimeSec = srcNode->transitionTimeSec;
+                    }
+                    ListHookNode(copiedInfo, dstListHead);
+                }
             }
-            else
-            {
-              v19 = (int *)v14;
-              memcpy(dest, src, n);
-              v16 = v19;
-            }
-            v22 = *((uint32_t *)src - 3);
-          }
-          if ( v16 != (int *)(uintptr_t)(g4_empty_rep_vox) )
-          {
-            v16[2] = 0;
-            *v16 = v22;
-            *((uint8_t *)v16 + v22 + 12) = 0;
-          }
-          src = (uint8_t *)(dest);
+            ListHookNode(node, mgr->snapshots.Sentinel());
         }
-        else if ( (char *)snapshot.f0[0] - 12 != (char *)g4_empty_rep_vox )
-        {
-          __sync_add_and_fetch((volatile int32_t *)snapshot.f0[0] - 1, 1u);
-        }
-        *(uint32_t *)(v20 + 8) = (uint32_t)(uintptr_t)(src);
-        *(void **)(v20 + 12) = snapshot.f0[1];
-        *(uint8_t *)(v20 + 16) = snapshot.f8;
-        *(uint32_t *)(v20 + 20) = snapshot.f12;
-        *(uint32_t *)(v20 + 24) = snapshot.f16;
-        *(uint32_t *)(v20 + 28) = snapshot.f20;
-        *(uint32_t *)(v20 + 32) = snapshot.f24;
-        *(uint32_t *)(v20 + 36) = snapshot.f28;
-        *(uint32_t *)(v20 + 40) = snapshot.f32;
-        v7 = v20;
-        v9 = (uint32_t *)snapshot.list[0];
-        *(uint32_t *)(v20 + 44) = v20 + 44;
-        *(uint32_t *)(v20 + 48) = v20 + 44;
-        if ( v9 != snapshot.list )
-        {
-          do
-          {
-            v10 = VoxAllocInternal(
-                    0x18u,
-                    0,
-                    (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"),
-                    (int)(uintptr_t)("internal_new"),
-                    181);
-            if ( v10 != -8 )
-            {
-              v17 = (uint32_t *)v10;
-              g4_std::string::construct_copy(v10 + 8, v9 + 2);
-              v10 = (int)(uintptr_t)(v17);
-              v17[3] = v9[3];
-              v17[4] = v9[4];
-              v17[5] = v9[5];
-            }
-            sub_1901920(v10, v20 + 44);
-            v9 = (uint32_t *)*v9;
-          }
-          while ( v9 != snapshot.list );
-          v7 = v20;
-        }
-      }
-      sub_1901920(v7, self);
+
+        vox::VoxGroupsSnapshot::Destroy(tempSnapshot.AsSelf());
     }
-    vox::VoxGroupsSnapshot::Destroy((vox::VoxGroupsSnapshot::Self *)&snapshot);
-  }
-  return 1;
+
+    return 1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxGroupsSnapshotsManager::LoadSnapshotConfiguration  (binary VA: 0x105e960)
 // Original: vox::VoxGroupsSnapshotsManager::LoadSnapshotConfiguration
 // ----------------------------------------------------------------------------
-int vox::VoxGroupsSnapshotsManager::LoadSnapshotConfiguration(vox::VoxGroupsSnapshotsManager::Self *self, const vox::JsonObject::Self *a2, vox::GroupManager::Self *a3)
+int vox::VoxGroupsSnapshotsManager::LoadSnapshotConfiguration(
+    vox::VoxGroupsSnapshotsManager::Self *self,
+    const vox::JsonObject::Self *rootJson,
+    vox::GroupManager::Self *groupManager)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_105e960)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
+    const JsonValueLayout *groupsNode = LookupJsonFieldConst(rootJson, "groups");
+    if (groupsNode == nullptr || groupsNode->type != kJsonArray)
+        return 0;
+
+    if (static_cast<uint8_t>(vox::VoxGroupsSnapshotsManager::LoadGroupsConfiguration(
+            reinterpret_cast<char **>(self),
+            reinterpret_cast<const vox::JsonArray::Self *>(groupsNode),
+            groupManager)) == 0)
+    {
+        return 0;
+    }
+
+    const JsonValueLayout *presetsNode = LookupJsonFieldConst(rootJson, "presets");
+    if (presetsNode == nullptr || presetsNode->type != kJsonArray)
+        return 0;
+
+    if (static_cast<uint8_t>(vox::VoxGroupsSnapshotsManager::LoadPresetsConfiguration(
+            self,
+            reinterpret_cast<const vox::JsonArray::Self *>(presetsNode),
+            groupManager)) == 0)
+    {
+        return 0;
+    }
+
+    auto *currentSnapshot = reinterpret_cast<vox::VoxGroupsSnapshot::Self *>(
+        static_cast<uintptr_t>(vox::VoxGroupsSnapshotsManager::GetCurrentSnapshot(self)));
+    if (currentSnapshot != nullptr)
+    {
+        auto *groupArray = reinterpret_cast<GroupVectorPtr>(vox::GroupManager::GetGroupArray(groupManager));
+        vox::VoxGroupsSnapshot::ApplySnapshot(currentSnapshot, groupArray, false);
+    }
+
+    vox::VoxGroupsSnapshotsManager::SendSnapshotList();
+    return 1;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxGroupsSnapshotsManager::LoadSnapshotConfiguration  (binary VA: 0x105ea50)
 // Original: vox::VoxGroupsSnapshotsManager::LoadSnapshotConfiguration
 // ----------------------------------------------------------------------------
-int vox::VoxGroupsSnapshotsManager::LoadSnapshotConfiguration(vox::VoxGroupsSnapshotsManager::Self *self, const char *a2, vox::GroupManager::Self *a3)
+int vox::VoxGroupsSnapshotsManager::LoadSnapshotConfiguration(
+    vox::VoxGroupsSnapshotsManager::Self *self,
+    const char *configPath,
+    vox::GroupManager::Self *groupManager)
 {
-  vox::FileSystemStdio::Self *Instance;
-  vox::FileSystemStdio::Self *v4;
-  int v5;
-  int v6;
-  int (*v7)(int, int, int, int);
-  int v8;
-  int v9;
-  void *v10;
-  vox::Self *v12;
-  const vox::JsonObject::Self *v13;
-  int (*v14)(int, int, int, int);
-  int v15;
-  int v16;
-  uint8_t v17;
-  int v18[1];
-  int v19;
-  char *v20;
-  char *v21;
-  alignas(4) uint8_t v22[8];
+    if (configPath == nullptr || groupManager == nullptr)
+        return 0;
 
-  v17 = 0;
-  if ( a2 != nullptr && a3 != nullptr )
-  {
-    Instance = reinterpret_cast<vox::FileSystemStdio::Self *>(vox::FileSystemInterface::GetInstance());
-    v4 = Instance;
-    if ( Instance != nullptr )
+    auto *fileSystem = reinterpret_cast<vox::FileSystemStdio::Self *>(vox::FileSystemInterface::GetInstance());
+    if (fileSystem == nullptr)
+        return 0;
+
+    void *fileHandle = reinterpret_cast<void *>(static_cast<uintptr_t>(
+        G4_VCALL<int>(fileSystem, 8, configPath, kFileOpenModeReadBinary))); // FileSystemInterface::OpenFile
+    if (fileHandle == nullptr)
+        return 0;
+
+    G4_VCALL<void>(fileHandle, 12, 0, kFileSeekEnd); // FileInterface::Seek
+    const int fileSize = G4_VCALL<int>(fileHandle, 16); // FileInterface::Tell
+
+    char *jsonBuffer = reinterpret_cast<char *>(&dword_213B814);
+    ResizeStdString(&jsonBuffer, static_cast<size_t>(fileSize + 1), '\0');
+
+    G4_VCALL<void>(fileHandle, 12, 0, kFileSeekSet); // FileInterface::Seek
+    char *writableBuf = EnsureUniqueStdStringBuffer(&jsonBuffer);
+    const int bytesRead = G4_VCALL<int>(fileHandle, 8, writableBuf, 1, fileSize); // FileInterface::Read
+    G4_VCALL<void>(fileSystem, 12, fileHandle); // FileSystemInterface::CloseFile
+
+    writableBuf = EnsureUniqueStdStringBuffer(&jsonBuffer);
+    writableBuf[fileSize] = '\0';
+
+    uint8_t succeeded = 0;
+    if (bytesRead == fileSize)
     {
-      v5 = G4_VCALL<int>(Instance, 8, a2, 6);
-      v6 = v5;
-      if ( v5 != 0 )
-      {
-        G4_VCALL<void>(v5, 12, 0, 2);
-        v16 = G4_VCALL<int>(v6, 16);
-        v18[0] = (int)(uintptr_t)(&dword_213B814);
-        sub_1939D80((int)(uintptr_t)(v18), v16 + 1, 0);
-        G4_VCALL<void>(v6, 12, 0, 0);
-        v7 = *(int (**)(int, int, int, int))(*(uint32_t *)v6 + 8);
-        v8 = v18[0];
-        if ( *(int *)(v18[0] - 4) >= 0 )
+        int errorLine = 0;
+        char *errorPos = nullptr;
+        char *errorDesc = nullptr;
+        alignas(4) uint8_t jsonAllocator[8];
+        vox::block_allocator::block_allocator(
+            reinterpret_cast<vox::block_allocator::Self *>(jsonAllocator), kJsonAllocatorBlockSize);
+
+        char *parseBuf = EnsureUniqueStdStringBuffer(&jsonBuffer);
+        const auto *parsedRoot = reinterpret_cast<const JsonValueLayout *>(
+            vox::json_parse(
+                reinterpret_cast<vox::Self *>(parseBuf),
+                reinterpret_cast<char *>(&errorLine),
+                &errorPos,
+                &errorDesc,
+                reinterpret_cast<vox::Self *>(jsonAllocator)));
+
+        if (parsedRoot != nullptr && parsedRoot->type == kJsonObject)
         {
-          v14 = *(int (**)(int, int, int, int))(*(uint32_t *)v6 + 8);
-          sub_19397C0(v18);
-          v8 = v18[0];
-          v7 = v14;
-        }
-        v15 = v7(v6, v8, 1, v16);
-        G4_VCALL<void>(v4, 12, v6);
-        v9 = v18[0];
-        if ( *(int *)(v18[0] - 4) >= 0 )
-        {
-          sub_19397C0(v18);
-          v9 = v18[0];
-        }
-        v17 = 0;
-        *(uint8_t *)(v9 + v16) = 0;
-        if ( v15 == v16 )
-        {
-          v19 = 0;
-          v20 = nullptr;
-          v21 = nullptr;
-          vox::block_allocator::block_allocator((vox::block_allocator::Self *)v22, 0x400u);
-          v12 = (vox::Self *)v18[0];
-          if ( *(int *)(v18[0] - 4) >= 0 )
-          {
-            sub_19397C0(v18);
-            v12 = (vox::Self *)v18[0];
-          }
-          v13 = (const vox::JsonObject::Self *)vox::json_parse(v12, (char *)&v19, &v20, &v21, (vox::Self *)v22);
-          v17 = 0;
-          if ( v13 != nullptr && *((uint32_t *)v13 + 6) == 1 )
-          {
-            v17 = 1;
-            if ( (uint8_t)vox::VoxGroupsSnapshotsManager::LoadSnapshotConfiguration(self, v13, a3) == 0 )
+            succeeded = 1;
+            if (static_cast<uint8_t>(vox::VoxGroupsSnapshotsManager::LoadSnapshotConfiguration(
+                    self,
+                    reinterpret_cast<const vox::JsonObject::Self *>(parsedRoot),
+                    groupManager)) == 0)
             {
-              vox::VoxGroupsSnapshotsManager::Clear(self);
-              v17 = 0;
+                vox::VoxGroupsSnapshotsManager::Clear(self);
+                succeeded = 0;
             }
-          }
-          vox::block_allocator::Destroy((vox::block_allocator::Self *)v22);
         }
-        v10 = (void *)(v18[0] - 12);
-        if ( (uint32_t *)(v18[0] - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v18[0] - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v10);
-        }
-      }
+
+        vox::block_allocator::Destroy(reinterpret_cast<vox::block_allocator::Self *>(jsonAllocator));
     }
-  }
-  return v17;
+
+    ReleaseStdCowString(jsonBuffer);
+    return succeeded;
 }
-
-

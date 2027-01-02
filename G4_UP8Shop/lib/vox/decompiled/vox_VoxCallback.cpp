@@ -2,13 +2,23 @@
 #include "VoxLegacyDecls.h"
 #include "vox_VoxCallback.h"
 
+namespace {
+
+struct VoxCallbackLayout {
+    void *vptr; // +0x00
+};
+static_assert(sizeof(VoxCallbackLayout) == 4, "vox::VoxCallback size mismatch");
+
+} // namespace
+
 // ----------------------------------------------------------------------------
 // Function: vox::VoxCallback::Destroy  (binary VA: 0x1037f20)
 // Original: vox::VoxCallback::~VoxCallback
 // ----------------------------------------------------------------------------
 void vox::VoxCallback::Destroy(vox::VoxCallback::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D900);
+    auto *callback = reinterpret_cast<VoxCallbackLayout *>(self);
+    callback->vptr = &off_208D900;
 }
 
 // ----------------------------------------------------------------------------
@@ -17,8 +27,7 @@ void vox::VoxCallback::Destroy(vox::VoxCallback::Self *self)
 // ----------------------------------------------------------------------------
 void vox::VoxCallback::Destroy_ea1037fa0(vox::VoxCallback::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D900);
-  opDelete(self);
+    auto *callback = reinterpret_cast<VoxCallbackLayout *>(self);
+    callback->vptr = &off_208D900;
+    opDelete(self);
 }
-
-

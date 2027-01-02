@@ -1,14 +1,49 @@
 #include "Core/Utils/DecompTypes.h"
 #include "VoxLegacyDecls.h"
 #include "vox_ZipTableSerializer.h"
-extern "C" void g4r_100bf80(void);
-extern "C" void g4r_100c100(void);
-extern "C" void g4r_100c1c0(void);
-extern "C" void g4r_100c260(void);
-extern "C" void g4r_100c310(void);
-extern "C" void g4r_100c3c0(void);
-extern "C" void g4r_100c470(void);
-extern "C" void g4r_100c4e0(void);
+
+#include <cstddef>
+#include <cstdint>
+
+namespace {
+
+constexpr int kSeekEnd = 2;
+constexpr int kVtableFileRead = 8;
+constexpr int kVtableFileSeek = 12;
+constexpr int kVtableFileGetPath = 24;
+
+constexpr int32_t kExtensionFooterSize = 8;
+constexpr int32_t kStatusUninitialized = -1;
+constexpr int32_t kStatusOk = 0;
+constexpr int32_t kStatusInvalidMagic = 1;
+
+struct ZipTableSerializerLayout {
+    vox::FileInterface::Self *file;       // +0x00
+    int32_t                   tableSize;  // +0x04
+    uint32_t                  bytesRead;  // +0x08
+    int32_t                   status;     // +0x0C
+    uint32_t                  field10;    // +0x10
+};
+
+static_assert(sizeof(ZipTableSerializerLayout) == 20, "ZipTableSerializerLayout size mismatch");
+static_assert(offsetof(ZipTableSerializerLayout, file) == 0x00, "file offset mismatch");
+static_assert(offsetof(ZipTableSerializerLayout, tableSize) == 0x04, "tableSize offset mismatch");
+static_assert(offsetof(ZipTableSerializerLayout, bytesRead) == 0x08, "bytesRead offset mismatch");
+static_assert(offsetof(ZipTableSerializerLayout, status) == 0x0C, "status offset mismatch");
+static_assert(offsetof(ZipTableSerializerLayout, field10) == 0x10, "field10 offset mismatch");
+
+void TraceScopeEnter()
+{
+    vox::VoxThread::GetCurThreadId();
+    sub_BA06A0();
+}
+
+void TraceScopeExit()
+{
+    sub_BA06B0();
+}
+
+} // namespace
 
 // ----------------------------------------------------------------------------
 // Function: vox::ZipTableSerializer::Destroy  (binary VA: 0x100bf80)
@@ -16,7 +51,8 @@ extern "C" void g4r_100c4e0(void);
 // ----------------------------------------------------------------------------
 void vox::ZipTableSerializer::Destroy()
 {
-  reinterpret_cast<void (*)()>(&g4r_100bf80)();
+    TraceScopeEnter();
+    TraceScopeExit();
 }
 
 // ----------------------------------------------------------------------------
@@ -25,86 +61,158 @@ void vox::ZipTableSerializer::Destroy()
 // ----------------------------------------------------------------------------
 int vox::ZipTableSerializer::ParseExtensionHeader(vox::ZipTableSerializer::Self *self)
 {
-  int v1;
-  bool v3; // cc
-  vox::VoxThread::Self *v4;
-  uint8_t v5;
-  alignas(16) void *v6;
-  int v7;
+    auto *serializer = reinterpret_cast<ZipTableSerializerLayout *>(self);
+    TraceScopeEnter();
 
-  vox::VoxThread::GetCurThreadId(v4);
-  sub_BA06A0();
-  v1 = *(uint32_t *)self;
-  v5 = 0;
-  if ( *(uint32_t *)self != 0 )
-  {
-    v6 = ((uint8_t *)(uintptr_t)0x787878u);
-    G4_VCALL<void>(v1, 12, -8, 2);
-    (*(void (**)(uint32_t, void **, int, int))(**(uint32_t **)self + 8))(*(uint32_t *)self, &v6, 1, 4);
-    if ( (uint8_t)(uintptr_t)v6 == 90 && BYTE1(v6) == 69 && BYTE2(v6) == 84 && HIBYTE(v6) == 95 )
+    uint8_t isValid = 0;
+    if (serializer->file != nullptr)
     {
-      (*(void (**)(uint32_t, int *, int, int))(**(uint32_t **)self + 8))(*(uint32_t *)self, &v7, 4, 1);
-      v3 = v7 - 8 <= 0;
-      *((uint32_t *)self + 1) = v7 - 8;
-      if ( !v3 )
-      {
-        *((uint32_t *)self + 3) = 0;
-        v5 = 1;
-      }
+        char magic[4] = {'x', 'x', 'x', '\0'};
+        G4_VCALL<int>(serializer->file, kVtableFileSeek, -kExtensionFooterSize, kSeekEnd);
+        G4_VCALL<int>(serializer->file, kVtableFileRead, magic, 1, 4);
+
+        if (magic[0] == 'Z' && magic[1] == 'E' && magic[2] == 'T' && magic[3] == '_')
+        {
+            int32_t totalSize = 0;
+            G4_VCALL<int>(serializer->file, kVtableFileRead, &totalSize, 4, 1);
+            serializer->tableSize = totalSize - kExtensionFooterSize;
+            if (serializer->tableSize > 0)
+            {
+                serializer->status = kStatusOk;
+                isValid = 1;
+            }
+        }
+        else
+        {
+            serializer->status = kStatusInvalidMagic;
+            isValid = 0;
+        }
     }
-    else
-    {
-      *((uint32_t *)self + 3) = 1;
-      v5 = 0;
-    }
-  }
-  sub_BA06B0();
-  return v5;
+
+    TraceScopeExit();
+    return isValid;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::ZipTableSerializer::Construct  (binary VA: 0x100c100)
 // Original: vox::ZipTableSerializer::ZipTableSerializer
 // ----------------------------------------------------------------------------
-void vox::ZipTableSerializer::Construct(vox::ZipTableSerializer::Self *self, vox::FileInterface::Self *a2)
+void vox::ZipTableSerializer::Construct(vox::ZipTableSerializer::Self *self, vox::FileInterface::Self *file)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_100c100)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
+    auto *serializer = reinterpret_cast<ZipTableSerializerLayout *>(self);
+    serializer->file = nullptr;
+    serializer->tableSize = 0;
+    serializer->bytesRead = 0;
+    serializer->status = kStatusUninitialized;
+    serializer->field10 = 0;
+
+    TraceScopeEnter();
+    vox::FileSystemInterface::GetInstance();
+
+    serializer->file = file;
+    if (static_cast<uint8_t>(vox::ZipTableSerializer::ParseExtensionHeader(self)) != 0)
+    {
+        G4_VCALL<int>(
+            serializer->file,
+            kVtableFileSeek,
+            -kExtensionFooterSize - serializer->tableSize,
+            kSeekEnd);
+    }
+
+    TraceScopeExit();
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::ZipTableSerializer::Read  (binary VA: 0x100c1c0)
 // Original: vox::ZipTableSerializer::Read
 // ----------------------------------------------------------------------------
-unsigned int vox::ZipTableSerializer::Read(vox::ZipTableSerializer::Self *self, void *a2, unsigned int a3)
+unsigned int vox::ZipTableSerializer::Read(vox::ZipTableSerializer::Self *self, void *buffer, unsigned int byteCount)
 {
-  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_100c1c0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
+    auto *serializer = reinterpret_cast<ZipTableSerializerLayout *>(self);
+    TraceScopeEnter();
+
+    unsigned int bytesRead = byteCount;
+    if (serializer->status != kStatusOk ||
+        static_cast<unsigned int>(G4_VCALL<int>(serializer->file, kVtableFileRead, buffer, 1, static_cast<int>(byteCount))) != byteCount)
+    {
+        bytesRead = 0;
+    }
+    else
+    {
+        serializer->bytesRead += byteCount;
+    }
+
+    TraceScopeExit();
+    return bytesRead;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::ZipTableSerializer::ReadByte  (binary VA: 0x100c260)
 // Original: vox::ZipTableSerializer::ReadByte
 // ----------------------------------------------------------------------------
-int vox::ZipTableSerializer::ReadByte(vox::ZipTableSerializer::Self *self, uint8_t *a2)
+int vox::ZipTableSerializer::ReadByte(vox::ZipTableSerializer::Self *self, uint8_t *outValue)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_100c260)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
+    auto *serializer = reinterpret_cast<ZipTableSerializerLayout *>(self);
+    TraceScopeEnter();
+
+    int success = 0;
+    if (serializer->status == kStatusOk)
+    {
+        if (G4_VCALL<int>(serializer->file, kVtableFileRead, outValue, 1, 1) == 1)
+        {
+            serializer->bytesRead += 1;
+            success = 1;
+        }
+    }
+
+    TraceScopeExit();
+    return success;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::ZipTableSerializer::ReadInt  (binary VA: 0x100c310)
 // Original: vox::ZipTableSerializer::ReadInt
 // ----------------------------------------------------------------------------
-int vox::ZipTableSerializer::ReadInt(vox::ZipTableSerializer::Self *self, int *a2)
+int vox::ZipTableSerializer::ReadInt(vox::ZipTableSerializer::Self *self, int *outValue)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_100c310)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
+    auto *serializer = reinterpret_cast<ZipTableSerializerLayout *>(self);
+    TraceScopeEnter();
+
+    int success = 0;
+    if (serializer->status == kStatusOk)
+    {
+        if (G4_VCALL<int>(serializer->file, kVtableFileRead, outValue, 4, 1) == 1)
+        {
+            serializer->bytesRead += 4;
+            success = 1;
+        }
+    }
+
+    TraceScopeExit();
+    return success;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::ZipTableSerializer::ReadShort  (binary VA: 0x100c3c0)
 // Original: vox::ZipTableSerializer::ReadShort
 // ----------------------------------------------------------------------------
-int vox::ZipTableSerializer::ReadShort(vox::ZipTableSerializer::Self *self, int16_t *a2)
+int vox::ZipTableSerializer::ReadShort(vox::ZipTableSerializer::Self *self, int16_t *outValue)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_100c3c0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
+    auto *serializer = reinterpret_cast<ZipTableSerializerLayout *>(self);
+    TraceScopeEnter();
+
+    int success = 0;
+    if (serializer->status == kStatusOk)
+    {
+        if (G4_VCALL<int>(serializer->file, kVtableFileRead, outValue, 2, 1) == 1)
+        {
+            serializer->bytesRead += 2;
+            success = 1;
+        }
+    }
+
+    TraceScopeExit();
+    return success;
 }
 
 // ----------------------------------------------------------------------------
@@ -113,7 +221,11 @@ int vox::ZipTableSerializer::ReadShort(vox::ZipTableSerializer::Self *self, int1
 // ----------------------------------------------------------------------------
 int vox::ZipTableSerializer::GetStatus(vox::ZipTableSerializer::Self *self)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_100c470)((uint32_t)(uintptr_t)self);
+    auto *serializer = reinterpret_cast<ZipTableSerializerLayout *>(self);
+    TraceScopeEnter();
+    const int status = serializer->status;
+    TraceScopeExit();
+    return status;
 }
 
 // ----------------------------------------------------------------------------
@@ -122,7 +234,13 @@ int vox::ZipTableSerializer::GetStatus(vox::ZipTableSerializer::Self *self)
 // ----------------------------------------------------------------------------
 int vox::ZipTableSerializer::GetFilePath(vox::ZipTableSerializer::Self *self)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_100c4e0)((uint32_t)(uintptr_t)self);
+    auto *serializer = reinterpret_cast<ZipTableSerializerLayout *>(self);
+    TraceScopeEnter();
+
+    int filePath = 0;
+    if (serializer->file != nullptr)
+        filePath = G4_VCALL<int>(serializer->file, kVtableFileGetPath);
+
+    TraceScopeExit();
+    return filePath;
 }
-
-

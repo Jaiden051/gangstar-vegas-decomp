@@ -1,7 +1,99 @@
 #include "Core/Utils/DecompTypes.h"
 #include "VoxLegacyDecls.h"
 #include "vox_DriverAndroid.h"
-extern "C" void g4r_1055c40(void);
+
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+
+namespace {
+
+// OpenSL ES vtable byte offsets and constants (Android NDK <SLES/OpenSLES.h>).
+constexpr int32_t  kSlObjVtableRealize      = 0;
+constexpr int32_t  kSlObjVtableGetState     = 8;
+constexpr int32_t  kSlObjVtableGetInterface = 12;
+constexpr int32_t  kSlObjVtableDestroy      = 24;
+
+constexpr int32_t  kSlEngVtableCreateAudioPlayer = 8;
+constexpr int32_t  kSlEngVtableCreateOutputMix   = 28;
+
+constexpr int32_t  kSlPlayVtableSetPlayState = 0;
+constexpr uint32_t kSlPlayStateStopped       = 1;
+constexpr uint32_t kSlPlayStatePaused        = 2;
+constexpr uint32_t kSlPlayStatePlaying       = 3;
+
+constexpr int32_t  kSlBufQVtableEnqueue          = 0;
+constexpr int32_t  kSlBufQVtableGetState         = 8;
+constexpr int32_t  kSlBufQVtableRegisterCallback = 12;
+
+constexpr uint32_t kSlDataLocatorBufferQueue = 6;
+constexpr uint32_t kSlDataLocatorOutputMix   = 4;
+constexpr uint32_t kSlDataFormatPCM          = 2;
+constexpr uint32_t kSlSpeakerFrontLeftRight  = 3;
+constexpr uint32_t kSlByteOrderLittleEndian  = 2;
+
+constexpr int32_t  kBackendNone       = 0;
+constexpr int32_t  kBackendAudioTrack = 1;
+constexpr int32_t  kBackendOpenSL     = 2;
+
+constexpr int32_t  kResampleFixedOne        = 0x4000; // 1 << 14
+constexpr int32_t  kResampleInitialPhase    = 147456; // 9 << 14
+constexpr int32_t  kDefaultSampleRate       = 44100;
+constexpr int32_t  kDefaultBufferBytes      = 4096;
+constexpr double   kInternalRateTimesFixed  = 722534400.0; // 44100.0 * 16384.0
+constexpr uintptr_t kDefaultCallbackPeriodBits = 0x3CBE37DFu; // ~0.02322s (1024 / 44100)
+
+// Verified layout of vox::DriverAndroid (sizeof = 232).
+struct DriverAndroidLayout {
+    uint32_t         vtable;              // +0x00
+    pthread_mutex_t *mutex;               // +0x04 (vox::Mutex)
+    bool             active;              // +0x08
+    uint8_t          baseFields[0xab];    // +0x09..+0xb3 (DriverCallbackInterface)
+    int32_t          backendType;         // +0xb4
+    bool             needsReset;          // +0xb8
+    bool             suspended;           // +0xb9
+    uint8_t          padba[2];            // +0xba..+0xbb
+    int32_t          resampleStepFixed;   // +0xbc
+    int32_t          resamplePhaseFixed;  // +0xc0
+    int16_t         *resampleBuffer;      // +0xc4
+    void            *oslEngineObj;        // +0xc8 (SLObjectItf)
+    void            *oslEngineItf;        // +0xcc (SLEngineItf)
+    void            *oslOutputMixObj;     // +0xd0 (SLObjectItf)
+    void            *oslPlayerObj;        // +0xd4 (SLObjectItf)
+    void            *oslPlayItf;          // +0xd8 (SLPlayItf)
+    void            *oslBufferQueueItf;   // +0xdc (SLBufferQueueItf)
+    uint8_t         *oslPcmBuffer;        // +0xe0 (2-slot ping-pong PCM buffer)
+    int32_t          oslBufferBytes;      // +0xe4
+};
+static_assert(offsetof(DriverAndroidLayout, mutex) == 0x04, "mutex offset");
+static_assert(offsetof(DriverAndroidLayout, active) == 0x08, "active offset");
+static_assert(offsetof(DriverAndroidLayout, backendType) == 0xb4, "backendType offset");
+static_assert(offsetof(DriverAndroidLayout, needsReset) == 0xb8, "needsReset offset");
+static_assert(offsetof(DriverAndroidLayout, suspended) == 0xb9, "suspended offset");
+static_assert(offsetof(DriverAndroidLayout, resampleStepFixed) == 0xbc, "resampleStepFixed offset");
+static_assert(offsetof(DriverAndroidLayout, resamplePhaseFixed) == 0xc0, "resamplePhaseFixed offset");
+static_assert(offsetof(DriverAndroidLayout, resampleBuffer) == 0xc4, "resampleBuffer offset");
+static_assert(offsetof(DriverAndroidLayout, oslEngineObj) == 0xc8, "oslEngineObj offset");
+static_assert(offsetof(DriverAndroidLayout, oslPlayerObj) == 0xd4, "oslPlayerObj offset");
+static_assert(offsetof(DriverAndroidLayout, oslPlayItf) == 0xd8, "oslPlayItf offset");
+static_assert(offsetof(DriverAndroidLayout, oslBufferQueueItf) == 0xdc, "oslBufferQueueItf offset");
+static_assert(offsetof(DriverAndroidLayout, oslPcmBuffer) == 0xe0, "oslPcmBuffer offset");
+static_assert(offsetof(DriverAndroidLayout, oslBufferBytes) == 0xe4, "oslBufferBytes offset");
+static_assert(sizeof(DriverAndroidLayout) == 232, "DriverAndroidLayout size");
+
+inline int16_t ClampInt16(int32_t sample)
+{
+    if (sample < -32768)
+        return -32768;
+    if (sample > 32767)
+        return 32767;
+    return static_cast<int16_t>(sample);
+}
+
+// Double-buffering ping-pong slot index for OpenSL ES buffer queue callbacks.
+uint32_t g4_osl_buf_slot = 0;
+
+} // namespace
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverAndroid::PrintDebug  (binary VA: 0x10554d0)
@@ -9,7 +101,6 @@ extern "C" void g4r_1055c40(void);
 // ----------------------------------------------------------------------------
 void vox::DriverAndroid::PrintDebug()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
@@ -18,7 +109,7 @@ void vox::DriverAndroid::PrintDebug()
 // ----------------------------------------------------------------------------
 int vox::DriverAndroid::SetMicrophoneCallback()
 {
-  return 0;
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -27,7 +118,6 @@ int vox::DriverAndroid::SetMicrophoneCallback()
 // ----------------------------------------------------------------------------
 void vox::DriverAndroid::RemoveMicrophoneCallback()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
@@ -36,12 +126,10 @@ void vox::DriverAndroid::RemoveMicrophoneCallback()
 // ----------------------------------------------------------------------------
 void vox::DriverAndroid::Reset(pthread_mutex_t **self)
 {
-  vox::VoxThread::GetCurThreadId();
-  sub_BA06A0();
-  vox::Mutex::Lock(self + 1);
-  *((uint8_t *)self + 184) = 1;
-  vox::Mutex::Unlock(self + 1);
-  sub_BA06B0();
+    auto *driver = reinterpret_cast<DriverAndroidLayout *>(self);
+    vox::Mutex::Lock(&driver->mutex);
+    driver->needsReset = true;
+    vox::Mutex::Unlock(&driver->mutex);
 }
 
 // ----------------------------------------------------------------------------
@@ -50,7 +138,6 @@ void vox::DriverAndroid::Reset(pthread_mutex_t **self)
 // ----------------------------------------------------------------------------
 void vox::DriverAndroid::InitAT()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
@@ -59,7 +146,6 @@ void vox::DriverAndroid::InitAT()
 // ----------------------------------------------------------------------------
 void vox::DriverAndroid::ShutdownAT()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
@@ -68,41 +154,39 @@ void vox::DriverAndroid::ShutdownAT()
 // ----------------------------------------------------------------------------
 int vox::DriverAndroid::ShutdownOSL(vox::DriverAndroid::Self *self)
 {
-  void (***v1)(uint32_t, int);
-  int v2;
-  int v3;
-  int result;
+    auto *driver = reinterpret_cast<DriverAndroidLayout *>(self);
+    driver->active = false;
 
-  v1 = *((void (****)(uint32_t, int))self + 54);
-  *((uint8_t *)self + 8) = 0;
-  (**v1)((uint32_t)(uintptr_t)(v1), 1);
-  if ( *((uint32_t *)self + 49) != 0 )
-  {
-    VoxFreeInternal(*((void **)self + 49));
-    *((uint32_t *)self + 49) = 0;
-  }
-  v2 = *((uint32_t *)self + 53);
-  if ( v2 != 0 )
-  {
-    (*(void (**)(uint32_t))(*(uint32_t *)v2 + 24))(*((uint32_t *)self + 53));
-    *((uint32_t *)self + 53) = 0;
-    *((uint32_t *)self + 54) = 0;
-    *((uint32_t *)self + 55) = 0;
-  }
-  v3 = *((uint32_t *)self + 52);
-  if ( v3 != 0 )
-  {
-    (*(void (**)(uint32_t))(*(uint32_t *)v3 + 24))(*((uint32_t *)self + 52));
-    *((uint32_t *)self + 52) = 0;
-  }
-  result = *((uint32_t *)self + 50);
-  if ( result != 0 )
-  {
-    result = (*(int (**)(uint32_t))(*(uint32_t *)result + 24))(*((uint32_t *)self + 50));
-    *((uint32_t *)self + 50) = 0;
-    *((uint32_t *)self + 51) = 0;
-  }
-  return result;
+    G4_VCALL<void>(driver->oslPlayItf, kSlPlayVtableSetPlayState, kSlPlayStateStopped);
+
+    if (driver->resampleBuffer != nullptr)
+    {
+        VoxFreeInternal(driver->resampleBuffer);
+        driver->resampleBuffer = nullptr;
+    }
+
+    if (driver->oslPlayerObj != nullptr)
+    {
+        G4_VCALL<void>(driver->oslPlayerObj, kSlObjVtableDestroy);
+        driver->oslPlayerObj      = nullptr;
+        driver->oslPlayItf        = nullptr;
+        driver->oslBufferQueueItf = nullptr;
+    }
+
+    if (driver->oslOutputMixObj != nullptr)
+    {
+        G4_VCALL<void>(driver->oslOutputMixObj, kSlObjVtableDestroy);
+        driver->oslOutputMixObj = nullptr;
+    }
+
+    int result = 0;
+    if (driver->oslEngineObj != nullptr)
+    {
+        result = G4_VCALL<int>(driver->oslEngineObj, kSlObjVtableDestroy);
+        driver->oslEngineObj = nullptr;
+        driver->oslEngineItf = nullptr;
+    }
+    return result;
 }
 
 // ----------------------------------------------------------------------------
@@ -111,20 +195,11 @@ int vox::DriverAndroid::ShutdownOSL(vox::DriverAndroid::Self *self)
 // ----------------------------------------------------------------------------
 void vox::DriverAndroid::Shutdown(vox::DriverAndroid::Self *self)
 {
-  int v1;
-
-  vox::VoxThread::GetCurThreadId();
-  sub_BA06A0();
-  v1 = *((uint32_t *)self + 45);
-  if ( v1 == 1 )
-  {
-    vox::DriverAndroid::ShutdownAT();
-  }
-  else if ( v1 == 2 )
-  {
-    vox::DriverAndroid::ShutdownOSL(self);
-  }
-  sub_BA06B0();
+    const auto *driver = reinterpret_cast<const DriverAndroidLayout *>(self);
+    if (driver->backendType == kBackendAudioTrack)
+        vox::DriverAndroid::ShutdownAT();
+    else if (driver->backendType == kBackendOpenSL)
+        vox::DriverAndroid::ShutdownOSL(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -133,9 +208,10 @@ void vox::DriverAndroid::Shutdown(vox::DriverAndroid::Self *self)
 // ----------------------------------------------------------------------------
 void vox::DriverAndroid::Destroy(vox::DriverAndroid::Self *self)
 {
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208DB88);
-  vox::DriverAndroid::Shutdown(self);
-  vox::DriverCallbackInterface::Destroy(self);
+    auto *driver = reinterpret_cast<DriverAndroidLayout *>(self);
+    driver->vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208DB88));
+    vox::DriverAndroid::Shutdown(self);
+    vox::DriverCallbackInterface::Destroy(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -144,8 +220,8 @@ void vox::DriverAndroid::Destroy(vox::DriverAndroid::Self *self)
 // ----------------------------------------------------------------------------
 void vox::DriverAndroid::Destroy_ea1055780(vox::DriverAndroid::Self *self)
 {
-  vox::DriverAndroid::Destroy(self);
-  opDelete(self);
+    vox::DriverAndroid::Destroy(self);
+    opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -154,22 +230,22 @@ void vox::DriverAndroid::Destroy_ea1055780(vox::DriverAndroid::Self *self)
 // ----------------------------------------------------------------------------
 void vox::DriverAndroid::SuspendAT()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverAndroid::SuspendOSL  (binary VA: 0x10557d0)
 // Original: vox::DriverAndroid::_SuspendOSL
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::DriverAndroid::SuspendOSL(pthread_mutex_t **self)
+pthread_mutex_t *vox::DriverAndroid::SuspendOSL(pthread_mutex_t **self)
 {
-  vox::Mutex::Lock(self + 1);
-  if ( *((uint8_t *)self + 8) != 0 )
-  {
-    G4_MEM_CALL((uintptr_t)((*(uintptr_t *)(G4_MUTEX_LOCK((void (**)(uint32_t, int))(*(self + 54)))))), (uint32_t)(uintptr_t)(*(self + 54)), 2);
-    *((uint8_t *)self + 185) = 1;
-  }
-  return vox::Mutex::Unlock(self + 1);
+    auto *driver = reinterpret_cast<DriverAndroidLayout *>(self);
+    vox::Mutex::Lock(&driver->mutex);
+    if (driver->active)
+    {
+        G4_VCALL<void>(driver->oslPlayItf, kSlPlayVtableSetPlayState, kSlPlayStatePaused);
+        driver->suspended = true;
+    }
+    return vox::Mutex::Unlock(&driver->mutex);
 }
 
 // ----------------------------------------------------------------------------
@@ -178,20 +254,11 @@ pthread_mutex_t * vox::DriverAndroid::SuspendOSL(pthread_mutex_t **self)
 // ----------------------------------------------------------------------------
 void vox::DriverAndroid::Suspend(vox::DriverAndroid::Self *self)
 {
-  int v1;
-
-  vox::VoxThread::GetCurThreadId();
-  sub_BA06A0();
-  v1 = *((uint32_t *)self + 45);
-  if ( v1 == 1 )
-  {
-    vox::DriverAndroid::SuspendAT();
-  }
-  else if ( v1 == 2 )
-  {
-    vox::DriverAndroid::SuspendOSL((pthread_mutex_t **)self);
-  }
-  sub_BA06B0();
+    const auto *driver = reinterpret_cast<const DriverAndroidLayout *>(self);
+    if (driver->backendType == kBackendAudioTrack)
+        vox::DriverAndroid::SuspendAT();
+    else if (driver->backendType == kBackendOpenSL)
+        vox::DriverAndroid::SuspendOSL(reinterpret_cast<pthread_mutex_t **>(self));
 }
 
 // ----------------------------------------------------------------------------
@@ -200,22 +267,22 @@ void vox::DriverAndroid::Suspend(vox::DriverAndroid::Self *self)
 // ----------------------------------------------------------------------------
 void vox::DriverAndroid::ResumeAT()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverAndroid::ResumeOSL  (binary VA: 0x10558e0)
 // Original: vox::DriverAndroid::_ResumeOSL
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::DriverAndroid::ResumeOSL(pthread_mutex_t **self)
+pthread_mutex_t *vox::DriverAndroid::ResumeOSL(pthread_mutex_t **self)
 {
-  vox::Mutex::Lock(self + 1);
-  if ( *((uint8_t *)self + 8) != 0 )
-  {
-    G4_MEM_CALL((uintptr_t)((*(uintptr_t *)(G4_MUTEX_LOCK((void (**)(uint32_t, int))(*(self + 54)))))), (uint32_t)(uintptr_t)(*(self + 54)), 3);
-    *((uint8_t *)self + 185) = 0;
-  }
-  return vox::Mutex::Unlock(self + 1);
+    auto *driver = reinterpret_cast<DriverAndroidLayout *>(self);
+    vox::Mutex::Lock(&driver->mutex);
+    if (driver->active)
+    {
+        G4_VCALL<void>(driver->oslPlayItf, kSlPlayVtableSetPlayState, kSlPlayStatePlaying);
+        driver->suspended = false;
+    }
+    return vox::Mutex::Unlock(&driver->mutex);
 }
 
 // ----------------------------------------------------------------------------
@@ -224,20 +291,11 @@ pthread_mutex_t * vox::DriverAndroid::ResumeOSL(pthread_mutex_t **self)
 // ----------------------------------------------------------------------------
 void vox::DriverAndroid::Resume(vox::DriverAndroid::Self *self)
 {
-  int v1;
-
-  vox::VoxThread::GetCurThreadId();
-  sub_BA06A0();
-  v1 = *((uint32_t *)self + 45);
-  if ( v1 == 1 )
-  {
-    vox::DriverAndroid::ResumeAT();
-  }
-  else if ( v1 == 2 )
-  {
-    vox::DriverAndroid::ResumeOSL((pthread_mutex_t **)self);
-  }
-  sub_BA06B0();
+    const auto *driver = reinterpret_cast<const DriverAndroidLayout *>(self);
+    if (driver->backendType == kBackendAudioTrack)
+        vox::DriverAndroid::ResumeAT();
+    else if (driver->backendType == kBackendOpenSL)
+        vox::DriverAndroid::ResumeOSL(reinterpret_cast<pthread_mutex_t **>(self));
 }
 
 // ----------------------------------------------------------------------------
@@ -246,134 +304,103 @@ void vox::DriverAndroid::Resume(vox::DriverAndroid::Self *self)
 // ----------------------------------------------------------------------------
 void vox::DriverAndroid::ResetAT()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverAndroid::DoCallbackOSL  (binary VA: 0x10559f0)
 // Original: vox::DriverAndroid::DoCallbackOSL
 // ----------------------------------------------------------------------------
-static uint32_t g4_osl_buf_slot = 0;
-
 size_t vox::DriverAndroid::DoCallbackOSL(vox::DriverAndroid::Self *self)
 {
-  size_t result;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  unsigned int v7;
-  unsigned int v8;
-  int v9;
-  uint16_t *v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  unsigned int v15;
-  int v16;
-  int v17;
-  int v18;
-  int i;
-  int v20;
-  unsigned int v21;
-  int v22;
-  int v23;
-  int v24[2];
+    auto *driver = reinterpret_cast<DriverAndroidLayout *>(self);
 
-  if ( *((uint32_t *)self + 56) != 0
-    || (int)(result = *((uint32_t *)self + 57)) > 0
-    && (result = VoxAllocInternal(
-                   2 * result,
-                   0,
-                   (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_driver_android.cpp"),
-                   (int)(uintptr_t)("DoCallbackOSL"),
-                   1069),
-        *((uint32_t *)self + 56) = result,
-        g4_osl_buf_slot = 0,
-        result != 0) )
-  {
-    (*(void (**)(uint32_t, int *))(**((uint32_t **)self + 55) + 8))(*((uint32_t *)self + 55), v24);
-    result = v24[0];
-    v23 = v24[0];
-    if ( v24[0] <= 1 )
+    if (driver->oslPcmBuffer == nullptr)
     {
-      do
-      {
-        uint32_t slotBuf = *((uint32_t *)self + 56) + g4_osl_buf_slot * *((uint32_t *)self + 57);
+        if (driver->oslBufferBytes <= 0)
+            return static_cast<size_t>(driver->oslBufferBytes);
+
+        driver->oslPcmBuffer = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(VoxAllocInternal(
+            static_cast<size_t>(2 * driver->oslBufferBytes),
+            0,
+            static_cast<int>(reinterpret_cast<uintptr_t>("F:/G4/G4_UP8Shop/lib/vox/src/vox_driver_android.cpp")),
+            static_cast<int>(reinterpret_cast<uintptr_t>("DoCallbackOSL")),
+            1069)));
+        g4_osl_buf_slot = 0;
+        if (driver->oslPcmBuffer == nullptr)
+            return 0;
+    }
+
+    int32_t queueState[2] = {};
+    G4_VCALL<void>(driver->oslBufferQueueItf, kSlBufQVtableGetState, queueState);
+    size_t result = static_cast<size_t>(queueState[0]);
+
+    for (int32_t queuedCount = queueState[0]; queuedCount < 2; ++queuedCount)
+    {
+        auto *slotBuf = reinterpret_cast<int16_t *>(
+            driver->oslPcmBuffer + g4_osl_buf_slot * static_cast<uint32_t>(driver->oslBufferBytes));
         g4_osl_buf_slot ^= 1u;
-        v2 = *((uint32_t *)self + 57);
-        v3 = v2 + 3;
-        if ( v2 >= 0 )
-          v3 = *((uint32_t *)self + 57);
-        v4 = *((uint32_t *)self + 47);
-        v5 = v3 >> 2;
-        if ( v4 == 0x4000 )
+
+        const int32_t stereoFrames = driver->oslBufferBytes / 4;
+        if (driver->resampleStepFixed == kResampleFixedOne)
         {
-          vox::DriverCallbackInterface::FillBuffer(self, (int16_t *)(uintptr_t)slotBuf, v5);
+            vox::DriverCallbackInterface::FillBuffer(self, slotBuf, stereoFrames);
         }
         else
         {
-          v6 = (((int32_t)(*((uint32_t *)self + 48) + v5 * v4)) >> 14) - 7;
-          v22 = v6;
-          if ( v6 > 0 )
-            vox::DriverCallbackInterface::FillBuffer(self, (int16_t *)(*((uint32_t *)self + 49) + 32), v6);
-          v7 = slotBuf;
-          v21 = v7 + 4 * v5;
-          if ( v7 < v21 )
-          {
-            v8 = v7 + 4;
-            v9 = *((uint32_t *)self + 48);
-            v10 = (uint16_t *)(v7 + 2);
-            do
+            const int32_t srcFramesNeeded =
+                ((driver->resamplePhaseFixed + stereoFrames * driver->resampleStepFixed) >> 14) - 7;
+            if (srcFramesNeeded > 0)
+                vox::DriverCallbackInterface::FillBuffer(self, driver->resampleBuffer + 16, srcFramesNeeded);
+
+            int16_t *outStereo = slotBuf;
+            for (int32_t frame = 0; frame < stereoFrames; ++frame)
             {
-              v20 = v9 & 0x3FFF;
-              v16 = 2 * (v9 >> 14);
-              v17 = *((uint32_t *)self + 49);
-              v18 = *(int16_t *)(v17 + 2 * v16 - 8);
-              v11 = v18 + ((v20 * (*(int16_t *)(v17 + 2 * v16 - 4) - v18)) >> 14);
-              if ( (unsigned int)(v11 + 0x8000) > 0xFFFF )
-                LOWORD(v11) = ((v11 >> 31) & 1) + 0x7FFF;
-              *(uint16_t *)(v8 - 4) = v11;
-              v12 = *((uint32_t *)self + 49);
-              v13 = *(int16_t *)(v12 + 2 * v16 - 6);
-              v14 = ((v20 * (*(int16_t *)(v12 + 2 * v16 - 2) - v13)) >> 14) + v13;
-              if ( (unsigned int)(v14 + 0x8000) <= 0xFFFF )
-                *v10 = v14;
-              else
-                *v10 = ((v14 >> 31) & 1) + 0x7FFF;
-              v15 = v8;
-              v8 += 4;
-              v9 = *((uint32_t *)self + 47) + *((uint32_t *)self + 48);
-              v10 += 2;
-              *((uint32_t *)self + 48) = v9;
+                const int32_t phase      = driver->resamplePhaseFixed;
+                const int32_t frac       = phase & 0x3fff;
+                const int32_t baseSample = 2 * (phase >> 14);
+
+                const int32_t left0  = driver->resampleBuffer[baseSample - 4];
+                const int32_t left1  = driver->resampleBuffer[baseSample - 2];
+                const int32_t right0 = driver->resampleBuffer[baseSample - 3];
+                const int32_t right1 = driver->resampleBuffer[baseSample - 1];
+
+                outStereo[0] = ClampInt16(left0 + ((frac * (left1 - left0)) >> 14));
+                outStereo[1] = ClampInt16(right0 + ((frac * (right1 - right0)) >> 14));
+                outStereo += 2;
+
+                driver->resamplePhaseFixed = phase + driver->resampleStepFixed;
             }
-            while ( v15 < v21 );
-          }
-          for ( i = 0; i != 32; i += 2 )
-            *(uint16_t *)(*((uint32_t *)self + 49) + i) = *(uint16_t *)(*((uint32_t *)self + 49) + 4 * v22 + i);
-          *((uint32_t *)self + 48) -= v22 << 14;
+
+            // Preserve the 8 trailing stereo frames (16 int16 samples) as overlap for the next callback.
+            for (int32_t i = 0; i < 16; ++i)
+                driver->resampleBuffer[i] = driver->resampleBuffer[2 * srcFramesNeeded + i];
+            driver->resamplePhaseFixed -= srcFramesNeeded << 14;
         }
-        result = (***((int (****)(uint32_t, uint32_t, uint32_t))self + 55))(
-                   *((uint32_t *)self + 55),
-                   slotBuf,
-                   *((uint32_t *)self + 57));
-        ++v23;
-      }
-      while ( v23 != 2 );
+
+        result = static_cast<size_t>(G4_VCALL<int>(
+            driver->oslBufferQueueItf,
+            kSlBufQVtableEnqueue,
+            slotBuf,
+            static_cast<uint32_t>(driver->oslBufferBytes)));
     }
-  }
-  return result;
+
+    return result;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverAndroid::CallbackOSL  (binary VA: 0x1055c40)
 // Original: vox::DriverAndroid::CallbackOSL
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::DriverAndroid::CallbackOSL(int a1, pthread_mutex_t **a2)
+pthread_mutex_t *vox::DriverAndroid::CallbackOSL(int bufferQueueItf, pthread_mutex_t **context)
 {
-  return (pthread_mutex_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1055c40)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
+    (void)bufferQueueItf;
+    if (context == nullptr)
+        return nullptr;
+
+    auto *driver = reinterpret_cast<DriverAndroidLayout *>(context);
+    vox::Mutex::Lock(&driver->mutex);
+    vox::DriverAndroid::DoCallbackOSL(reinterpret_cast<vox::DriverAndroid::Self *>(driver));
+    return vox::Mutex::Unlock(&driver->mutex);
 }
 
 // ----------------------------------------------------------------------------
@@ -382,107 +409,114 @@ pthread_mutex_t * vox::DriverAndroid::CallbackOSL(int a1, pthread_mutex_t **a2)
 // ----------------------------------------------------------------------------
 int vox::DriverAndroid::InitOSL(vox::DriverAndroid::Self *self)
 {
-  int result;
-  double v2; // xmm0_8
-  size_t n;
-  void *s;
-  int v5;
-  int v6;
-  int v7;
-  int c;
-  float ca;
-  alignas(4) uint8_t v10[4];
-  uint32_t v11[2];
-  uint32_t v12[2];
-  uint32_t v13[2];
-  uint32_t v14[2];
-  uint32_t v15[3];
-  uint32_t v16[3];
-  uint32_t v17[7];
+    auto *driver = reinterpret_cast<DriverAndroidLayout *>(self);
 
-  vox::DriverCallbackSourceInterface::SetDriverSampleRate((vox::DriverCallbackSourceInterface::Self *)&stru_AC44);
-  vox::DriverCallbackSourceInterface::SetDriverCallbackPeriod((vox::DriverCallbackSourceInterface::Self *)0x3CBE37DF);
-  *((uint32_t *)self + 56) = 0;
-  g4_osl_buf_slot = 0;
-  *((uint32_t *)self + 57) = 4096;
-  vox::DriverAndroid::m_externalSampleRate[0] = 44100;
-  slCreateEngine((SLObjectItf *)((char *)self + 200), 0, 0, 0, 0, 0);
-  result = *((uint32_t *)self + 50);
-  if ( result != 0 )
-  {
-    (**(void (***)(int, uint32_t))result)(result, 0);
-    (*(void (**)(uint32_t, uint32_t, char *))(**((uint32_t **)self + 50) + 12))(
-      *((uint32_t *)self + 50),
-      (uint32_t)(uintptr_t)(SL_IID_ENGINE),
-      (char *)self + 204);
-    (*(void (**)(uint32_t, uint8_t *))(**((uint32_t **)self + 50) + 8))(*((uint32_t *)self + 50), v10);
-    result = *((uint32_t *)self + 51);
-    if ( result != 0 )
-    {
-      G4_VCALL<void>(result, 28, (char *)self + 208, 0, 0, 0);
-      result = *((uint32_t *)self + 52);
-      if ( result != 0 )
-      {
-        (**(void (***)(int, uint32_t))result)(result, 0);
-        (*(void (**)(uint32_t, uint8_t *))(**((uint32_t **)self + 52) + 8))(*((uint32_t *)self + 52), v10);
-        v2 = 722534400.0 / (double)vox::DriverAndroid::m_externalSampleRate[0] + 0.5;
-        *((uint32_t *)self + 47) = (int)v2;
-        n = 4 * (((int32_t)(*((uint32_t *)self + 57) * (int)v2 - 1)) >> 14) + 40;
-        s = (void *)VoxAllocInternal(
-                      n,
-                      0,
-                      (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_driver_android.cpp"),
-                      (int)(uintptr_t)("_InitOSL"),
-                      354);
-        *((uint32_t *)self + 49) = (uint32_t)(uintptr_t)(s);
-        memset(s, 0, n);
-        v5 = 1000 * vox::DriverAndroid::m_externalSampleRate[0];
-        *((uint32_t *)self + 48) = 147456;
-        v17[2] = v5;
-        v12[0] = (uint32_t)(uintptr_t)(v11);
-        v12[1] = (uint32_t)(uintptr_t)(v17);
-        v13[1] = *((uint32_t *)self + 52);
-        v14[0] = (uint32_t)(uintptr_t)(v13);
-        v11[0] = 6;
-        v11[1] = 2;
-        v17[0] = 2;
-        v17[1] = 2;
-        v17[3] = 16;
-        v17[4] = 16;
-        v6 = (int)(uintptr_t)(SL_IID_BUFFERQUEUE);
-        v7 = *((uint32_t *)self + 51);
-        v17[5] = 3;
-        v17[6] = 2;
-        v13[0] = 4;
-        v14[1] = 0;
-        v15[1] = 0;
-        v15[2] = 0;
-        v15[0] = (uint32_t)(uintptr_t)(SL_IID_BUFFERQUEUE);
-        v16[1] = 0;
-        v16[2] = 0;
-        v16[0] = 1;
-        G4_VCALL<void>(v7, 8, (char *)self + 212, v12, v14, 1, v15, v16);
-        (***((void (****)(uint32_t, uint32_t))self + 53))(*((uint32_t *)self + 53), 0);
-        (*(void (**)(uint32_t, uint32_t, char *))(**((uint32_t **)self + 53) + 12))(
-          *((uint32_t *)self + 53),
-          (uint32_t)(uintptr_t)(SL_IID_PLAY),
-          (char *)self + 216);
-        (*(void (**)(uint32_t, int, char *))(**((uint32_t **)self + 53) + 12))(
-          *((uint32_t *)self + 53),
-          v6,
-          (char *)self + 220);
-        (*(void (**)(uint32_t, int (*)(int, vox::DriverAndroid::Self *), vox::DriverAndroid::Self *))(**((uint32_t **)self + 55) + 12))(
-          *((uint32_t *)self + 55),
-          (int (*)(int, vox::DriverAndroid::Self *))(uintptr_t)(vox::DriverAndroid::CallbackOSL),
-          self);
-        vox::DriverAndroid::DoCallbackOSL(self);
-        result = (***((int (****)(uint32_t, int))self + 54))(*((uint32_t *)self + 54), 3);
-        *((uint32_t *)self + 45) = 2;
-        *((uint8_t *)self + 8) = 1;
-      }
-    }
-  }
-  return result;
+    vox::DriverCallbackSourceInterface::SetDriverSampleRate(
+        reinterpret_cast<vox::DriverCallbackSourceInterface::Self *>(static_cast<uintptr_t>(kDefaultSampleRate)));
+    vox::DriverCallbackSourceInterface::SetDriverCallbackPeriod(
+        reinterpret_cast<vox::DriverCallbackSourceInterface::Self *>(kDefaultCallbackPeriodBits));
+
+    driver->oslPcmBuffer   = nullptr;
+    g4_osl_buf_slot        = 0;
+    driver->oslBufferBytes = kDefaultBufferBytes;
+    vox::DriverAndroid::m_externalSampleRate[0] = kDefaultSampleRate;
+
+    slCreateEngine(reinterpret_cast<SLObjectItf *>(static_cast<void *>(&driver->oslEngineObj)), 0, nullptr, 0, nullptr, nullptr);
+    if (driver->oslEngineObj == nullptr)
+        return 0;
+
+    uint32_t slObjState = 0;
+    G4_VCALL<void>(driver->oslEngineObj, kSlObjVtableRealize, 0u);
+    G4_VCALL<void>(
+        driver->oslEngineObj,
+        kSlObjVtableGetInterface,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(SL_IID_ENGINE)),
+        &driver->oslEngineItf);
+    G4_VCALL<void>(driver->oslEngineObj, kSlObjVtableGetState, &slObjState);
+    if (driver->oslEngineItf == nullptr)
+        return 0;
+
+    G4_VCALL<void>(driver->oslEngineItf, kSlEngVtableCreateOutputMix, &driver->oslOutputMixObj, 0, nullptr, nullptr);
+    if (driver->oslOutputMixObj == nullptr)
+        return 0;
+
+    G4_VCALL<void>(driver->oslOutputMixObj, kSlObjVtableRealize, 0u);
+    G4_VCALL<void>(driver->oslOutputMixObj, kSlObjVtableGetState, &slObjState);
+
+    const int32_t stepFixed = static_cast<int32_t>(
+        kInternalRateTimesFixed / static_cast<double>(vox::DriverAndroid::m_externalSampleRate[0]) + 0.5);
+    driver->resampleStepFixed = stepFixed;
+
+    const size_t resampleBytes =
+        static_cast<size_t>(4 * ((driver->oslBufferBytes * stepFixed - 1) >> 14) + 40);
+    driver->resampleBuffer = reinterpret_cast<int16_t *>(static_cast<uintptr_t>(VoxAllocInternal(
+        resampleBytes,
+        0,
+        static_cast<int>(reinterpret_cast<uintptr_t>("F:/G4/G4_UP8Shop/lib/vox/src/vox_driver_android.cpp")),
+        static_cast<int>(reinterpret_cast<uintptr_t>("_InitOSL")),
+        354)));
+    std::memset(driver->resampleBuffer, 0, resampleBytes);
+    driver->resamplePhaseFixed = kResampleInitialPhase;
+
+    // Configure OpenSL ES audio source (buffer queue + stereo 16-bit PCM) and sink (output mix).
+    struct { uint32_t locatorType; uint32_t numBuffers; } locBufQ = { kSlDataLocatorBufferQueue, 2 };
+    struct {
+        uint32_t formatType;
+        uint32_t numChannels;
+        uint32_t samplesPerSecMilliHz;
+        uint32_t bitsPerSample;
+        uint32_t containerSize;
+        uint32_t channelMask;
+        uint32_t endianness;
+    } formatPcm = {
+        kSlDataFormatPCM,
+        2,
+        static_cast<uint32_t>(1000 * vox::DriverAndroid::m_externalSampleRate[0]),
+        16,
+        16,
+        kSlSpeakerFrontLeftRight,
+        kSlByteOrderLittleEndian
+    };
+    struct { void *pLocator; void *pFormat; } audioSrc = { &locBufQ, &formatPcm };
+
+    struct { uint32_t locatorType; void *outputMix; } locOutMix = { kSlDataLocatorOutputMix, driver->oslOutputMixObj };
+    struct { void *pLocator; void *pFormat; } audioSink = { &locOutMix, nullptr };
+
+    uint32_t interfaceIds[3]      = { static_cast<uint32_t>(reinterpret_cast<uintptr_t>(SL_IID_BUFFERQUEUE)), 0, 0 };
+    uint32_t interfaceRequired[3] = { 1, 0, 0 };
+
+    G4_VCALL<void>(
+        driver->oslEngineItf,
+        kSlEngVtableCreateAudioPlayer,
+        &driver->oslPlayerObj,
+        &audioSrc,
+        &audioSink,
+        1,
+        interfaceIds,
+        interfaceRequired);
+
+    G4_VCALL<void>(driver->oslPlayerObj, kSlObjVtableRealize, 0u);
+    G4_VCALL<void>(
+        driver->oslPlayerObj,
+        kSlObjVtableGetInterface,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(SL_IID_PLAY)),
+        &driver->oslPlayItf);
+    G4_VCALL<void>(
+        driver->oslPlayerObj,
+        kSlObjVtableGetInterface,
+        static_cast<uint32_t>(reinterpret_cast<uintptr_t>(SL_IID_BUFFERQUEUE)),
+        &driver->oslBufferQueueItf);
+    G4_VCALL<void>(
+        driver->oslBufferQueueItf,
+        kSlBufQVtableRegisterCallback,
+        &vox::DriverAndroid::CallbackOSL,
+        self);
+
+    vox::DriverAndroid::DoCallbackOSL(self);
+    const int playResult = G4_VCALL<int>(driver->oslPlayItf, kSlPlayVtableSetPlayState, kSlPlayStatePlaying);
+    driver->backendType = kBackendOpenSL;
+    driver->active      = true;
+    return playResult;
 }
 
 // ----------------------------------------------------------------------------
@@ -491,17 +525,17 @@ int vox::DriverAndroid::InitOSL(vox::DriverAndroid::Self *self)
 // ----------------------------------------------------------------------------
 void vox::DriverAndroid::Init(vox::DriverAndroid::Self *self)
 {
-  vox::VoxThread::GetCurThreadId();
-  sub_BA06A0();
-  vox::DriverCallbackInterface::Init();
-  vox::DriverCallbackInterface::SetDefaultParameter(self);
-  *((uint32_t *)self + 51) = 0;
-  if ( vox::DriverAndroid::s_androidAPILevel[0] <= 8 )
-    vox::DriverAndroid::InitAT();
-  else
-    vox::DriverAndroid::InitOSL(self);
-  vox::DriverCallbackInterface::SetDefaultParameter(self);
-  sub_BA06B0();
+    auto *driver = reinterpret_cast<DriverAndroidLayout *>(self);
+    vox::DriverCallbackInterface::Init();
+    vox::DriverCallbackInterface::SetDefaultParameter(self);
+    driver->oslEngineItf = nullptr;
+
+    if (vox::DriverAndroid::s_androidAPILevel[0] <= 8)
+        vox::DriverAndroid::InitAT();
+    else
+        vox::DriverAndroid::InitOSL(self);
+
+    vox::DriverCallbackInterface::SetDefaultParameter(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -510,14 +544,12 @@ void vox::DriverAndroid::Init(vox::DriverAndroid::Self *self)
 // ----------------------------------------------------------------------------
 void vox::DriverAndroid::ResetOSL(vox::DriverAndroid::Self *self)
 {
-  vox::VoxThread::GetCurThreadId();
-  sub_BA06A0();
-  vox::DriverAndroid::ShutdownOSL(self);
-  *((uint32_t *)self + 45) = 0;
-  *((uint8_t *)self + 185) = 0;
-  vox::DriverAndroid::Init(self);
-  *((uint8_t *)self + 184) = 0;
-  sub_BA06B0();
+    auto *driver = reinterpret_cast<DriverAndroidLayout *>(self);
+    vox::DriverAndroid::ShutdownOSL(self);
+    driver->backendType = kBackendNone;
+    driver->suspended   = false;
+    vox::DriverAndroid::Init(self);
+    driver->needsReset  = false;
 }
 
 // ----------------------------------------------------------------------------
@@ -526,23 +558,14 @@ void vox::DriverAndroid::ResetOSL(vox::DriverAndroid::Self *self)
 // ----------------------------------------------------------------------------
 void vox::DriverAndroid::Update(vox::DriverAndroid::Self *self)
 {
-  int v1;
+    const auto *driver = reinterpret_cast<const DriverAndroidLayout *>(self);
+    if (!driver->needsReset || driver->suspended)
+        return;
 
-  vox::VoxThread::GetCurThreadId();
-  sub_BA06A0();
-  if ( *((uint8_t *)self + 184) != 0 && *((uint8_t *)self + 185) == 0 )
-  {
-    v1 = *((uint32_t *)self + 45);
-    if ( v1 == 1 )
-    {
-      vox::DriverAndroid::ResetAT();
-    }
-    else if ( v1 == 2 )
-    {
-      vox::DriverAndroid::ResetOSL(self);
-    }
-  }
-  sub_BA06B0();
+    if (driver->backendType == kBackendAudioTrack)
+        vox::DriverAndroid::ResetAT();
+    else if (driver->backendType == kBackendOpenSL)
+        vox::DriverAndroid::ResetOSL(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -551,12 +574,10 @@ void vox::DriverAndroid::Update(vox::DriverAndroid::Self *self)
 // ----------------------------------------------------------------------------
 void vox::DriverAndroid::Init(pthread_mutex_t **self)
 {
-  vox::VoxThread::GetCurThreadId();
-  sub_BA06A0();
-  vox::Mutex::Lock(self + 1);
-  vox::DriverAndroid::Init((vox::DriverAndroid::Self *)self);
-  vox::Mutex::Unlock(self + 1);
-  sub_BA06B0();
+    auto *driver = reinterpret_cast<DriverAndroidLayout *>(self);
+    vox::Mutex::Lock(&driver->mutex);
+    vox::DriverAndroid::Init(reinterpret_cast<vox::DriverAndroid::Self *>(self));
+    vox::Mutex::Unlock(&driver->mutex);
 }
 
 // ----------------------------------------------------------------------------
@@ -565,12 +586,13 @@ void vox::DriverAndroid::Init(pthread_mutex_t **self)
 // ----------------------------------------------------------------------------
 void vox::DriverAndroid::Construct(vox::DriverAndroid::Self *self)
 {
-  vox::DriverCallbackInterface::Construct(self);
-  *((uint32_t *)self + 45) = 0;
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208DB88);
-  *((uint8_t *)self + 184) = 0;
-  *((uint8_t *)self + 185) = 0;
-  vox::DriverAndroid::Init((pthread_mutex_t **)self);
+    auto *driver = reinterpret_cast<DriverAndroidLayout *>(self);
+    vox::DriverCallbackInterface::Construct(self);
+    driver->vtable      = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208DB88));
+    driver->backendType = kBackendNone;
+    driver->needsReset  = false;
+    driver->suspended   = false;
+    vox::DriverAndroid::Init(reinterpret_cast<pthread_mutex_t **>(self));
 }
 
 // ----------------------------------------------------------------------------
@@ -579,7 +601,6 @@ void vox::DriverAndroid::Construct(vox::DriverAndroid::Self *self)
 // ----------------------------------------------------------------------------
 void vox::DriverAndroid::DoRecordCallbackOSL()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
@@ -588,7 +609,6 @@ void vox::DriverAndroid::DoRecordCallbackOSL()
 // ----------------------------------------------------------------------------
 void vox::DriverAndroid::RecordCallbackOSL()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
@@ -597,7 +617,6 @@ void vox::DriverAndroid::RecordCallbackOSL()
 // ----------------------------------------------------------------------------
 void vox::DriverAndroid::UpdateAT()
 {
-  ;
 }
 
 // ----------------------------------------------------------------------------
@@ -606,7 +625,4 @@ void vox::DriverAndroid::UpdateAT()
 // ----------------------------------------------------------------------------
 void vox::DriverAndroid::UpdateOSL()
 {
-  ;
 }
-
-

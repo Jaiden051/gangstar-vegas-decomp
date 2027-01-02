@@ -1,280 +1,676 @@
 #include "Core/Utils/DecompTypes.h"
 #include "VoxLegacyDecls.h"
 #include "vox_DriverCallbackSourceInterface.h"
-extern "C" void g4r_ffeeb0(void);
-extern "C" void g4r_ffef30(void);
-extern "C" void g4r_fff0b0(void);
-extern "C" void g4r_fff160(void);
-extern "C" void g4r_fff210(void);
-extern "C" void g4r_fff2a0(void);
-extern "C" void g4r_fff340(void);
-extern "C" void g4r_fff410(void);
-extern "C" void g4r_fff650(void);
-extern "C" void g4r_fff6d0(void);
-extern "C" void g4r_fff760(void);
-extern "C" void g4r_fff830(void);
-extern "C" void g4r_fff930(void);
-extern "C" void g4r_fffab0(void);
-extern "C" void g4r_fffd50(void);
-extern "C" void g4r_1000010(void);
-extern "C" void g4r_10016f0(void);
-extern "C" void g4r_1001990(void);
-extern "C" void g4r_1002540(void);
-extern "C" void g4r_1002b70(void);
-extern "C" void g4r_1002de0(void);
-extern "C" void g4r_1002e60(void);
-extern "C" void g4r_1002f10(void);
-extern "C" void g4r_1002fc0(void);
-extern "C" void g4r_1004330(void);
-extern "C" void g4r_1008140(void);
+
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <cstdlib>
+#include <cstring>
+#include <strings.h>
+
+namespace {
+
+constexpr int32_t kFixedOne          = 0x4000;          // 1 << 14
+constexpr float   kFixedOneF         = 16384.0f;
+constexpr float   kInvFixedOneF      = 0.000061035156f; // 1.0f / 16384.0f
+constexpr float   kFloatMax          = 3.402823466e+38f; // 0x7f7fffff (2139095039)
+constexpr int32_t kCenterPanFixed    = 11585;           // round(sqrt(0.5) * 16384)
+constexpr double  kInvPi             = 0.3183098861837907;
+
+constexpr int32_t kStateError   = -1;
+constexpr int32_t kStateInitial = 0;
+constexpr int32_t kStatePlaying = 1;
+constexpr int32_t kStatePaused  = 2;
+constexpr int32_t kStateStopped = 3;
+
+constexpr uint32_t kDistanceModelInverseClamped     = 1;
+constexpr uint32_t kDistanceModelLinearClamped      = 2;
+constexpr uint32_t kDistanceModelExponentialClamped = 3;
+
+// Verified 24-byte streaming buffer descriptor (stored in std::vector at +0x74..+0x7f).
+struct SourceBufferSlot {
+    uint8_t *data;           // +0x00
+    uint32_t byteLength;     // +0x04
+    uint32_t capacityBytes;  // +0x08
+    int32_t  fracPhase;      // +0x0c (14-bit fractional sample cursor)
+    int32_t  frameOffset;    // +0x10 (whole frames consumed)
+    bool     isFree;         // +0x14 (1 = ready for UploadData, 0 = queued)
+    uint8_t  pad15[3];       // +0x15..+0x17
+};
+static_assert(offsetof(SourceBufferSlot, byteLength) == 0x04, "byteLength offset");
+static_assert(offsetof(SourceBufferSlot, fracPhase) == 0x0c, "fracPhase offset");
+static_assert(offsetof(SourceBufferSlot, frameOffset) == 0x10, "frameOffset offset");
+static_assert(offsetof(SourceBufferSlot, isFree) == 0x14, "isFree offset");
+static_assert(sizeof(SourceBufferSlot) == 24, "SourceBufferSlot size");
+
+// Verified 40-byte biquad filter state (matches vox::VoxFilter layout).
+struct VoxFilterState {
+    float    b0;       // +0x00
+    float    b1;       // +0x04
+    float    b2;       // +0x08
+    float    negA1;    // +0x0c
+    float    negA2;    // +0x10
+    float    x1;       // +0x14
+    float    x2;       // +0x18
+    float    y1;       // +0x1c
+    float    y2;       // +0x20
+    uint32_t fracAcc;  // +0x24
+};
+static_assert(sizeof(VoxFilterState) == 40, "VoxFilterState size");
+
+// Verified layout of vox::DriverCallbackSourceInterface (sizeof = 624).
+struct DriverCallbackSourceLayout {
+    uint32_t          vtable;                  // +0x00
+    bool              enhanced3dEnabled;       // +0x04
+    uint8_t           pad05[3];                // +0x05..+0x07
+    uint32_t          dataGenVtable;           // +0x08 (embedded SourceDataGenerator)
+    void             *dataGenParent;           // +0x0c
+    int32_t           updateDtFixed;           // +0x10
+    pthread_mutex_t  *mutex;                   // +0x14 (vox::Mutex)
+    float             sampleRateRatio;         // +0x18
+    uint32_t          channels;                // +0x1c
+    uint32_t          sampleRate;              // +0x20
+    int32_t           bitsPerSample;           // +0x24
+    uint32_t          sampleCount;             // +0x28
+    int32_t           rampSamples;             // +0x2c
+    bool              rampInitialized;         // +0x30
+    bool              forceFadeIn;             // +0x31
+    uint8_t           pad32[2];                // +0x32..+0x33
+    int32_t           targetGainFixed;         // +0x34
+    int32_t           curGainLeftFixed;        // +0x38
+    int32_t           curGainRightFixed;       // +0x3c
+    int32_t           targetPitchFixed;        // +0x40
+    int32_t           curPitchFixed;           // +0x44
+    int32_t           pitchStepFixed;          // +0x48
+    int32_t           effectiveRateStepFixed;  // +0x4c
+    float             maxRateRatio;            // +0x50
+    float             maxUserPitch;            // +0x54
+    int32_t           bufferCount;             // +0x58
+    int32_t           writeBufferIndex;        // +0x5c
+    int32_t           readBufferIndex;         // +0x60
+    int32_t           state;                   // +0x64
+    uint32_t          sourceId;                // +0x68
+    int32_t           byteOffset;              // +0x6c
+    int32_t           bytesPerFrame;           // +0x70
+    SourceBufferSlot *buffersBegin;            // +0x74
+    SourceBufferSlot *buffersEnd;              // +0x78
+    SourceBufferSlot *buffersCap;              // +0x7c
+    float             pos[3];                  // +0x80..+0x8b
+    float             vel[3];                  // +0x8c..+0x97
+    float             dir[3];                  // +0x98..+0xa3
+    uint32_t          isRelative;              // +0xa4
+    float             maxDistance;             // +0xa8
+    float             referenceDistance;       // +0xac
+    float             rolloffFactor;           // +0xb0
+    float             innerConeAngle;          // +0xb4
+    float             outerConeAngle;          // +0xb8
+    float             outerConeGain;           // +0xbc
+    float             reservedMaxC0;           // +0xc0
+    VoxFilterState    notchLeft;               // +0xc4..+0xeb
+    VoxFilterState    notchRight;              // +0xec..+0x113
+    VoxFilterState    distBandpassLeft;        // +0x114..+0x13b
+    VoxFilterState    distBandpassRight;       // +0x13c..+0x163
+    int32_t           delayChannel;            // +0x164 (0 = delay left, 1 = delay right)
+    int16_t           itdDelayLine[128];       // +0x168..+0x267
+    int32_t           itdWritePos;             // +0x268
+    int32_t           itdReadPos;              // +0x26c
+};
+static_assert(offsetof(DriverCallbackSourceLayout, dataGenVtable) == 0x08, "dataGenVtable offset");
+static_assert(offsetof(DriverCallbackSourceLayout, mutex) == 0x14, "mutex offset");
+static_assert(offsetof(DriverCallbackSourceLayout, channels) == 0x1c, "channels offset");
+static_assert(offsetof(DriverCallbackSourceLayout, rampInitialized) == 0x30, "rampInitialized offset");
+static_assert(offsetof(DriverCallbackSourceLayout, targetGainFixed) == 0x34, "targetGainFixed offset");
+static_assert(offsetof(DriverCallbackSourceLayout, targetPitchFixed) == 0x40, "targetPitchFixed offset");
+static_assert(offsetof(DriverCallbackSourceLayout, effectiveRateStepFixed) == 0x4c, "effectiveRateStepFixed offset");
+static_assert(offsetof(DriverCallbackSourceLayout, bufferCount) == 0x58, "bufferCount offset");
+static_assert(offsetof(DriverCallbackSourceLayout, state) == 0x64, "state offset");
+static_assert(offsetof(DriverCallbackSourceLayout, buffersBegin) == 0x74, "buffersBegin offset");
+static_assert(offsetof(DriverCallbackSourceLayout, pos) == 0x80, "pos offset");
+static_assert(offsetof(DriverCallbackSourceLayout, isRelative) == 0xa4, "isRelative offset");
+static_assert(offsetof(DriverCallbackSourceLayout, notchLeft) == 0xc4, "notchLeft offset");
+static_assert(offsetof(DriverCallbackSourceLayout, delayChannel) == 0x164, "delayChannel offset");
+static_assert(offsetof(DriverCallbackSourceLayout, itdDelayLine) == 0x168, "itdDelayLine offset");
+static_assert(offsetof(DriverCallbackSourceLayout, itdWritePos) == 0x268, "itdWritePos offset");
+static_assert(offsetof(DriverCallbackSourceLayout, itdReadPos) == 0x26c, "itdReadPos offset");
+static_assert(sizeof(DriverCallbackSourceLayout) == 624, "DriverCallbackSourceLayout size");
+
+// Verified 48-byte global ListenerParameters backing s_listenerParameters (0x20e2020).
+struct ListenerParametersLayout {
+    float pos[3];     // +0x00..+0x0b
+    float vel[3];     // +0x0c..+0x17
+    float lookAt[3];  // +0x18..+0x23
+    float up[3];      // +0x24..+0x2f
+};
+static_assert(offsetof(ListenerParametersLayout, vel) == 0x0c, "vel offset");
+static_assert(offsetof(ListenerParametersLayout, lookAt) == 0x18, "lookAt offset");
+static_assert(offsetof(ListenerParametersLayout, up) == 0x24, "up offset");
+static_assert(sizeof(ListenerParametersLayout) == 48, "ListenerParametersLayout size");
+
+// Verified 72-byte global Enhanced 3D tweak table backing s_tweakParameters (0x20c2860).
+struct TweakParametersLayout {
+    float stereoPanningPower;    // +0x00 (0x20c2860)
+    float stereoMaxDelayFront;   // +0x04 (0x20c2864)
+    float stereoMaxDelayBack;    // +0x08 (0x20c2868)
+    float notchDepth;            // +0x0c (0x20c286c)
+    float notchDepthSide;        // +0x10 (0x20c2870)
+    float notchDepthBack;        // +0x14 (0x20c2874)
+    float notchDepthDistance;    // +0x18 (0x20c2878)
+    float notchWidth;            // +0x1c (0x20c287c)
+    float notchWidthSide;        // +0x20 (0x20c2880)
+    float notchWidthBack;        // +0x24 (0x20c2884)
+    float notchWidthDistance;    // +0x28 (0x20c2888)
+    float distanceWidthMin;      // +0x2c (0x20c288c)
+    float distanceWidthMax;      // +0x30 (0x20c2890)
+    float distanceWidthCurve;    // +0x34 (0x20c2894)
+    float distanceWidthSide;     // +0x38 (0x20c2898)
+    float distanceWidthBack;     // +0x3c (0x20c289c)
+    float distanceFrequency;     // +0x40 (0x20c28a0)
+    float rolloffFactor;         // +0x44 (0x20c28a4)
+};
+static_assert(offsetof(TweakParametersLayout, notchDepth) == 0x0c, "notchDepth offset");
+static_assert(offsetof(TweakParametersLayout, distanceWidthMin) == 0x2c, "distanceWidthMin offset");
+static_assert(offsetof(TweakParametersLayout, rolloffFactor) == 0x44, "rolloffFactor offset");
+static_assert(sizeof(TweakParametersLayout) == 72, "TweakParametersLayout size");
+
+inline ListenerParametersLayout &ListenerParams()
+{
+    return *reinterpret_cast<ListenerParametersLayout *>(
+        &vox::DriverCallbackSourceInterface::s_listenerParameters);
+}
+
+inline TweakParametersLayout &TweakParams()
+{
+    return *reinterpret_cast<TweakParametersLayout *>(
+        &vox::DriverCallbackSourceInterface::s_tweakParameters);
+}
+
+inline float BitsToFloat(int32_t bits)
+{
+    float value = 0.0f;
+    std::memcpy(&value, &bits, sizeof(value));
+    return value;
+}
+
+inline int32_t NegAbsDiv(int32_t value, int32_t divisor)
+{
+    const int32_t q = value / divisor;
+    return (q >= 0) ? -q : q;
+}
+
+inline void PushBufferSlot(DriverCallbackSourceLayout *src, const SourceBufferSlot &slot)
+{
+    if (src->buffersEnd == src->buffersCap)
+    {
+        sub_FFE9C0(
+            static_cast<int>(reinterpret_cast<uintptr_t>(&src->buffersBegin)),
+            reinterpret_cast<char *>(src->buffersEnd),
+            reinterpret_cast<uint32_t *>(const_cast<SourceBufferSlot *>(&slot)));
+    }
+    else
+    {
+        if (src->buffersEnd != nullptr)
+            *src->buffersEnd = slot;
+        ++src->buffersEnd;
+    }
+}
+
+// VoxJsonLinearSerializer internal list-stack layout helpers (offsets +0x0c, +0xc0, +0xc8).
+struct JsonBoolListNode {
+    JsonBoolListNode *next;  // +0x00
+    JsonBoolListNode *prev;  // +0x04
+    uint8_t           flag;  // +0x08
+};
+static_assert(offsetof(JsonBoolListNode, flag) == 0x08, "JsonBoolListNode::flag offset");
+
+inline uintptr_t JsonOstreamAddr(void *serializer)
+{
+    return reinterpret_cast<uintptr_t>(serializer) + 0x0cu;
+}
+
+inline JsonBoolListNode *JsonFirstStackSentinel(void *serializer)
+{
+    return reinterpret_cast<JsonBoolListNode *>(reinterpret_cast<uint8_t *>(serializer) + 0xc0);
+}
+
+inline JsonBoolListNode *JsonArrayStackSentinel(void *serializer)
+{
+    return reinterpret_cast<JsonBoolListNode *>(reinterpret_cast<uint8_t *>(serializer) + 0xc8);
+}
+
+inline void JsonWriteBytes(void *serializer, const char *str, size_t len)
+{
+    g4_std_compat::ostream_write(static_cast<int>(JsonOstreamAddr(serializer)), str, static_cast<int>(len));
+}
+
+inline bool JsonWriteSeparatorIfActive(void *serializer)
+{
+    JsonBoolListNode *sentinel = JsonFirstStackSentinel(serializer);
+    JsonBoolListNode *head     = sentinel->next;
+    if (head == sentinel)
+        return false;
+    if (head->flag != 0)
+        head->flag = 0;
+    else
+        JsonWriteBytes(serializer, ",", 1);
+    return true;
+}
+
+inline void JsonPushFlag(JsonBoolListNode *sentinel, uint8_t value)
+{
+    void *nodeMem = reinterpret_cast<void *>(static_cast<uintptr_t>(opNew(0x0cu)));
+    if (reinterpret_cast<uintptr_t>(nodeMem) != static_cast<uintptr_t>(-8))
+        reinterpret_cast<JsonBoolListNode *>(nodeMem)->flag = value;
+    sub_1901920(nodeMem, sentinel->next);
+}
+
+inline bool JsonBeginObject(void *serializer)
+{
+    JsonBoolListNode *arraySentinel = JsonArrayStackSentinel(serializer);
+    JsonBoolListNode *arrayHead     = arraySentinel->next;
+    if (arrayHead != arraySentinel && arrayHead->flag != 0)
+    {
+        if (!JsonWriteSeparatorIfActive(serializer))
+            return false;
+    }
+
+    JsonPushFlag(JsonFirstStackSentinel(serializer), 1);
+    JsonPushFlag(arraySentinel, 0);
+    JsonWriteBytes(serializer, "{", 1);
+    return true;
+}
+
+inline void JsonEndObject(void *serializer)
+{
+    JsonBoolListNode *firstSentinel = JsonFirstStackSentinel(serializer);
+    JsonBoolListNode *arraySentinel = JsonArrayStackSentinel(serializer);
+    JsonBoolListNode *firstHead     = firstSentinel->next;
+    if (firstHead == firstSentinel || arraySentinel->next == arraySentinel)
+        return;
+
+    sub_1901940(firstHead);
+    opDelete(firstHead);
+    JsonBoolListNode *arrayHead = arraySentinel->next;
+    sub_1901940(arrayHead);
+    opDelete(arrayHead);
+    JsonWriteBytes(serializer, "}", 1);
+}
+
+inline void JsonWriteKey(void *serializer, const char *key)
+{
+    if (!JsonWriteSeparatorIfActive(serializer))
+        return;
+    JsonWriteBytes(serializer, "\"", 1);
+    JsonWriteBytes(serializer, key, std::strlen(key));
+    JsonWriteBytes(serializer, "\":", 2);
+}
+
+inline bool JsonWriteFloatField(void *serializer, const char *key, float value)
+{
+    if (!JsonWriteSeparatorIfActive(serializer))
+        return false;
+    JsonWriteBytes(serializer, "\"", 1);
+    JsonWriteBytes(serializer, key, std::strlen(key));
+    JsonWriteBytes(serializer, "\":", 2);
+    const double asDouble = static_cast<double>(value);
+    int64_t bits = 0;
+    std::memcpy(&bits, &asDouble, sizeof(bits));
+    g4_std::ostream::op_shl_double(static_cast<int>(JsonOstreamAddr(serializer)), bits);
+    return true;
+}
+
+inline bool JsonWriteIntField(void *serializer, const char *key, int32_t value)
+{
+    if (!JsonWriteSeparatorIfActive(serializer))
+        return false;
+    JsonWriteBytes(serializer, "\"", 1);
+    JsonWriteBytes(serializer, key, std::strlen(key));
+    JsonWriteBytes(serializer, "\":", 2);
+    g4_std::ostream::op_shl_int(static_cast<int>(JsonOstreamAddr(serializer)), value);
+    return true;
+}
+
+inline bool JsonWriteBoolField(void *serializer, const char *key, bool value)
+{
+    if (!JsonWriteSeparatorIfActive(serializer))
+        return false;
+    const char *text = value ? "true" : "false";
+    JsonWriteBytes(serializer, "\"", 1);
+    JsonWriteBytes(serializer, key, std::strlen(key));
+    JsonWriteBytes(serializer, "\":", 2);
+    JsonWriteBytes(serializer, text, std::strlen(text));
+    return true;
+}
+
+inline void JsonWriteVec3Field(void *serializer, const char *key, const float *vec)
+{
+    if (!JsonWriteSeparatorIfActive(serializer))
+        return;
+    JsonWriteBytes(serializer, "\"", 1);
+    JsonWriteBytes(serializer, key, std::strlen(key));
+    JsonWriteBytes(serializer, "\":[", 3);
+
+    int64_t b0 = 0, b1 = 0, b2 = 0;
+    const double d0 = static_cast<double>(vec[0]);
+    const double d1 = static_cast<double>(vec[1]);
+    const double d2 = static_cast<double>(vec[2]);
+    std::memcpy(&b0, &d0, sizeof(b0));
+    std::memcpy(&b1, &d1, sizeof(b1));
+    std::memcpy(&b2, &d2, sizeof(b2));
+
+    uint32_t *s1 = g4_std::ostream::op_shl_double(static_cast<int>(JsonOstreamAddr(serializer)), b0);
+    g4_std_compat::ostream_write(s1, ",", 1);
+    uint32_t *s2 = g4_std::ostream::op_shl_double(s1, b1);
+    g4_std_compat::ostream_write(s2, ",", 1);
+    uint32_t *s3 = g4_std::ostream::op_shl_double(s2, b2);
+    g4_std_compat::ostream_write(s3, "]", 1);
+}
+
+inline void ComputeMonoGainRamps(
+    DriverCallbackSourceLayout *src,
+    int32_t targetLeft,
+    int32_t targetRight,
+    int32_t &rampLen,
+    int32_t &curLeft,
+    int32_t &curRight,
+    int32_t &stepLeft,
+    int32_t &stepRight)
+{
+    const bool forceFade = src->forceFadeIn;
+    if (forceFade)
+    {
+        src->curGainLeftFixed  = 0;
+        src->curGainRightFixed = 0;
+        curLeft  = 0;
+        curRight = 0;
+    }
+    else
+    {
+        curLeft  = src->curGainLeftFixed;
+        curRight = src->curGainRightFixed;
+    }
+
+    if (!src->rampInitialized && !forceFade)
+    {
+        src->rampInitialized = true;
+        curLeft   = targetLeft;
+        curRight  = targetRight;
+        stepLeft  = 0;
+        stepRight = 0;
+        return;
+    }
+
+    src->forceFadeIn = false;
+    stepLeft  = 0;
+    stepRight = 0;
+    if (rampLen <= 0)
+        return;
+
+    stepLeft  = (targetLeft - curLeft) / rampLen;
+    stepRight = (targetRight - curRight) / rampLen;
+
+    if (stepLeft == 0)
+    {
+        if (targetLeft > curLeft)
+        {
+            stepLeft = 1;
+            rampLen  = targetLeft - curLeft;
+        }
+        else if (targetLeft < curLeft)
+        {
+            stepLeft = -1;
+            rampLen  = curLeft - targetLeft;
+        }
+    }
+
+    if (stepRight == 0)
+    {
+        if (targetRight > curRight)
+        {
+            stepRight = 1;
+            rampLen   = targetRight - curRight;
+        }
+        else if (targetRight < curRight)
+        {
+            stepRight = -1;
+            rampLen   = curRight - targetRight;
+        }
+    }
+}
+
+inline void ComputeStereoGainRamp(
+    DriverCallbackSourceLayout *src,
+    int32_t &rampLen,
+    int32_t &curGain,
+    int32_t &stepGain)
+{
+    const bool forceFade = src->forceFadeIn;
+    if (forceFade)
+    {
+        src->curGainLeftFixed = 0;
+        curGain = 0;
+    }
+    else
+    {
+        curGain = src->curGainLeftFixed;
+    }
+
+    if (!src->rampInitialized && !forceFade)
+    {
+        src->rampInitialized = true;
+        curGain  = src->targetGainFixed;
+        stepGain = 0;
+        return;
+    }
+
+    src->forceFadeIn = false;
+    stepGain = 0;
+    if (rampLen <= 0)
+        return;
+
+    const int32_t target = src->targetGainFixed;
+    stepGain = (target - curGain) / rampLen;
+    if (stepGain == 0)
+    {
+        if (target > curGain)
+        {
+            stepGain = 1;
+            rampLen  = target - curGain;
+        }
+        else if (target < curGain)
+        {
+            stepGain = -1;
+            rampLen  = curGain - target;
+        }
+    }
+}
+
+} // namespace
+
+// ----------------------------------------------------------------------------
+// Function: DriverCallbackSourceInterface_GetGain  (binary VA: 0xfff510)
+// Original: vox::DriverCallbackSourceInterface::GetGain
+// ----------------------------------------------------------------------------
+extern "C" double DriverCallbackSourceInterface_GetGain(void *selfRaw)
+{
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(selfRaw);
+    vox::Mutex::Lock(&src->mutex);
+    const float gain = static_cast<float>(src->targetGainFixed) * kInvFixedOneF;
+    vox::Mutex::Unlock(&src->mutex);
+    return static_cast<double>(gain);
+}
+
+// ----------------------------------------------------------------------------
+// Function: DriverCallbackSourceInterface_GetPitch  (binary VA: 0xfff5b0)
+// Original: vox::DriverCallbackSourceInterface::GetPitch
+// ----------------------------------------------------------------------------
+extern "C" double DriverCallbackSourceInterface_GetPitch(void *selfRaw)
+{
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(selfRaw);
+    vox::Mutex::Lock(&src->mutex);
+    const float pitch = static_cast<float>(src->targetPitchFixed) * kInvFixedOneF;
+    vox::Mutex::Unlock(&src->mutex);
+    return static_cast<double>(pitch);
+}
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackSourceInterface::FreeDisposableData  (binary VA: 0xffe730)
 // Original: vox::DriverCallbackSourceInterface::FreeDisposableData
 // ----------------------------------------------------------------------------
-int vox::DriverCallbackSourceInterface::FreeDisposableData(vox::DriverCallbackSourceInterface::Self *self, int a2, int *a3, int *a4)
+int vox::DriverCallbackSourceInterface::FreeDisposableData(
+    vox::DriverCallbackSourceInterface::Self *self, int bytesToFree, int *outFreedBuffers, int *outFreedBytes)
 {
-  vox::DriverCallbackSourceInterface::Self *v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  int i;
-  int v12;
-  int v13;
-  bool v14;
-  int v15;
-  int v16;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    vox::Mutex::Lock(&src->mutex);
+    *outFreedBuffers = 0;
+    *outFreedBytes   = 0;
 
-  v4 = self;
-  vox::Mutex::Lock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  *a3 = 0;
-  *a4 = 0;
-  if ( a2 > 0 )
-  {
-    v23 = *((uint32_t *)self + 28);
-    v25 = *((uint32_t *)self + 24);
-    v5 = *((uint32_t *)self + 22);
-    v26 = 0;
-    v22 = -1;
-    v21 = 2
-        * v23
-        * ((int)(float)((float)((float)*((int *)self + 19) * 0.000061035156f)
-                      * (float)(((vox::DriverCallbackSourceInterface::s_driverSampleRate
-                                * (vox::DriverCallbackSourceInterface::s_driverCallbackPeriod + 1)) >> 14)
-                              + 1))
-         + 1);
-    if ( v5 > 0 )
+    if (bytesToFree > 0)
     {
-      v6 = *((uint32_t *)self + 24);
-      v18 = 0;
-      v7 = 0;
-      while ( 1 )
-      {
-        v8 = *((uint32_t *)self + 29) + 24 * v6;
-        if ( *(uint8_t *)(v8 + 20) == 0 )
+        const int32_t bytesPerFrame = src->bytesPerFrame;
+        const int32_t readIdx       = src->readBufferIndex;
+        const int32_t bufCount      = src->bufferCount;
+
+        // Keep at least two callback periods of buffered audio ahead of the read cursor.
+        const int32_t framesPerPeriod =
+            static_cast<int32_t>((vox::DriverCallbackSourceInterface::s_driverSampleRate
+                                  * (vox::DriverCallbackSourceInterface::s_driverCallbackPeriod + 1)) >> 14) + 1;
+        const int32_t protectedBytes = 2 * bytesPerFrame
+            * (static_cast<int32_t>(static_cast<float>(src->effectiveRateStepFixed) * kInvFixedOneF
+                                    * static_cast<float>(framesPerPeriod)) + 1);
+
+        int32_t splitIdx     = -1;
+        int32_t splitBytePos = 0;
+        if (bufCount > 0)
         {
-          v9 = *(uint32_t *)(v8 + 16) * v23;
-          if ( v21 < (int32_t)(*(uint32_t *)(v8 + 4) + v18 - v9) )
-          {
-            v4 = self;
-            v22 = v6;
-            v26 = v21 + v9 - v18;
-            break;
-          }
-          v18 = *(uint32_t *)(v8 + 4) + v18 - v9;
+            int32_t idx = readIdx;
+            int32_t accumulated = 0;
+            for (int32_t step = 0; step < bufCount; ++step)
+            {
+                SourceBufferSlot &slot = src->buffersBegin[idx];
+                if (!slot.isFree)
+                {
+                    const int32_t consumedBytes = slot.frameOffset * bytesPerFrame;
+                    const int32_t available     = static_cast<int32_t>(slot.byteLength) - consumedBytes;
+                    if (protectedBytes < accumulated + available)
+                    {
+                        splitIdx     = idx;
+                        splitBytePos = protectedBytes + consumedBytes - accumulated;
+                        break;
+                    }
+                    accumulated += available;
+                }
+                idx = (idx + 1) % bufCount;
+            }
         }
-        ++v7;
-        v6 = (v6 + 1) % v5;
-        if ( v7 == v5 )
+
+        // Walk backward from the most recently queued buffer, discarding disposable tail bytes.
+        int32_t idx = (readIdx != 0) ? (readIdx - 1) : (bufCount - 1);
+        int32_t freedTotal = 0;
+        for (int32_t i = 0; i < bufCount; ++i)
         {
-          v4 = self;
-          v26 = 0;
-          v22 = -1;
-          break;
+            SourceBufferSlot &slot = src->buffersBegin[idx];
+            if (!slot.isFree)
+            {
+                const int32_t oldLength     = static_cast<int32_t>(slot.byteLength);
+                const int32_t consumedBytes = slot.frameOffset * src->bytesPerFrame;
+                freedTotal += oldLength - consumedBytes;
+
+                if (idx == splitIdx)
+                {
+                    const int32_t targetLen = freedTotal + consumedBytes - bytesToFree;
+                    if (splitBytePos <= targetLen)
+                    {
+                        slot.byteLength       = static_cast<uint32_t>(targetLen);
+                        src->writeBufferIndex = (idx + 1) % src->bufferCount;
+                    }
+                    else
+                    {
+                        slot.byteLength = static_cast<uint32_t>(splitBytePos);
+                        if (splitBytePos != 0)
+                        {
+                            src->writeBufferIndex = (idx + 1) % src->bufferCount;
+                        }
+                        else
+                        {
+                            slot.isFree           = true;
+                            ++(*outFreedBuffers);
+                            src->writeBufferIndex = idx;
+                        }
+                    }
+                    *outFreedBytes += oldLength - static_cast<int32_t>(slot.byteLength);
+                    return static_cast<int>(reinterpret_cast<uintptr_t>(vox::Mutex::Unlock(&src->mutex)));
+                }
+
+                if (bytesToFree <= freedTotal)
+                {
+                    slot.byteLength       = static_cast<uint32_t>(freedTotal + consumedBytes - bytesToFree);
+                    *outFreedBytes       += oldLength - static_cast<int32_t>(slot.byteLength);
+                    src->writeBufferIndex = (idx + 1) % src->bufferCount;
+                    return static_cast<int>(reinterpret_cast<uintptr_t>(vox::Mutex::Unlock(&src->mutex)));
+                }
+
+                slot.isFree     = true;
+                ++(*outFreedBuffers);
+                *outFreedBytes += oldLength;
+            }
+
+            idx = (idx == 0) ? (src->bufferCount - 1) : (idx - 1);
         }
-      }
     }
-    v10 = v5 - 1;
-    v19 = 0;
-    if ( v25 != 0 )
-      v10 = v25 - 1;
-    for ( i = 0; i < v5; ++i )
-    {
-      v24 = 24 * v10;
-      v12 = *((uint32_t *)v4 + 29) + 24 * v10;
-      if ( *(uint8_t *)(v12 + 20) == 0 )
-      {
-        v20 = *(uint32_t *)(v12 + 4);
-        v13 = *(uint32_t *)(v12 + 16) * *((uint32_t *)v4 + 28);
-        v19 += v20 - v13;
-        if ( v10 == v22 )
-        {
-          v16 = v19 + v13 - a2;
-          if ( v26 <= v16 )
-          {
-            *(uint32_t *)(v12 + 4) = v16;
-            goto LABEL_23;
-          }
-          *(uint32_t *)(v12 + 4) = v26;
-          if ( v26 != 0 )
-          {
-LABEL_23:
-            *((uint32_t *)v4 + 23) = (v10 + 1) % (int32_t)(*((uint32_t *)v4 + 22));
-          }
-          else
-          {
-            *(uint8_t *)(*((uint32_t *)v4 + 29) + v24 + 20) = 1;
-            ++*a3;
-            *((uint32_t *)v4 + 23) = v10;
-          }
-          *a4 += v20 - *(uint32_t *)(*((uint32_t *)v4 + 29) + v24 + 4);
-          return (int)(uintptr_t)(vox::Mutex::Unlock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20)));
-        }
-        if ( a2 <= v19 )
-        {
-          *(uint32_t *)(v12 + 4) = v19 + v13 - a2;
-          *a4 += v20 - *(uint32_t *)(*((uint32_t *)v4 + 29) + v24 + 4);
-          *((uint32_t *)v4 + 23) = (v10 + 1) % (int32_t)(*((uint32_t *)v4 + 22));
-          return (int)(uintptr_t)(vox::Mutex::Unlock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20)));
-        }
-        *(uint8_t *)(v12 + 20) = 1;
-        ++*a3;
-        *a4 += v20;
-        v5 = *((uint32_t *)v4 + 22);
-      }
-      v14 = v10 == 0;
-      v15 = v10 - 1;
-      v10 = v5 - 1;
-      if ( !v14 )
-        v10 = v15;
-    }
-  }
-  return (int)(uintptr_t)(vox::Mutex::Unlock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20)));
+
+    return static_cast<int>(reinterpret_cast<uintptr_t>(vox::Mutex::Unlock(&src->mutex)));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackSourceInterface::Init  (binary VA: 0xffecb0)
 // Original: vox::DriverCallbackSourceInterface::Init
 // ----------------------------------------------------------------------------
-void vox::DriverCallbackSourceInterface::Init(vox::DriverCallbackSourceInterface::Self *self, uint32_t *a2, const vox::DriverSourceParam::Self *a3)
+void vox::DriverCallbackSourceInterface::Init(
+    vox::DriverCallbackSourceInterface::Self *self, uint32_t *trackParams, const vox::DriverSourceParam::Self *paramRaw)
 {
-  int v3;
-  float v4; // xmm0_4
-  float v5; // xmm1_4
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  bool v10;
-  int v11;
-  int v12;
-  int v13;
-  vox::Mutex::Self *v14;
-  union {
-    alignas(8) uint8_t _g4_raw[24];
-    int _m0;
-    struct { uint8_t _p[4]; int _m; } _s1;
-    struct { uint8_t _p[8]; int _m; } _s2;
-    struct { uint8_t _p[12]; int _m; } _s3;
-    struct { uint8_t _p[16]; int _m; } _s4;
-    struct { uint8_t _p[20]; int _m; } _s5;
-  } _g4_u0;
-  int &v15 = _g4_u0._m0;
-  int &v16 = _g4_u0._s1._m;
-  int &v17 = _g4_u0._s2._m;
-  int &v18 = _g4_u0._s3._m;
-  int &v19 = _g4_u0._s4._m;
-  int &v20 = _g4_u0._s5._m;
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    vox::Mutex::Lock(&src->mutex);
 
-  vox::VoxThread::GetCurThreadId(v14);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  *((uint32_t *)self + 7) = *a2;
-  *((uint32_t *)self + 8) = a2[1];
-  v3 = a2[2];
-  *((uint32_t *)self + 9) = v3;
-  *((uint32_t *)self + 10) = a2[3];
-  *((uint32_t *)self + 28) = *((uint32_t *)self + 7) * (v3 / 8);
-  v4 = (float)*((int *)self + 8) / (float)vox::DriverCallbackSourceInterface::s_driverSampleRate;
-  *((float *)self + 6) = v4;
-  if ( v4 != 0.0 )
-  {
-    v5 = (float)(0.25 / (float)((float)vox::DriverCallbackSourceInterface::s_driverCallbackPeriod * 0.00006225586f))
-       * v4;
-    *((float *)self + 20) = v5;
-    *((float *)self + 21) = (float)(v5 / v4) * 0.34482756f;
-  }
-  v6 = *((uint32_t *)a3 + 1);
-  *((uint32_t *)self + 22) = v6;
-  if ( v6 <= 0 )
-  {
-    *((uint32_t *)self + 22) = 1;
-    v6 = 1;
-  }
-  if ( *((uint32_t *)self + 26) != 0 )
-  {
-    v7 = *((uint32_t *)self + 30);
-    v8 = *((uint32_t *)self + 29);
-    if ( v6 != 1 )
+    src->channels      = trackParams[0];
+    src->sampleRate    = trackParams[1];
+    src->bitsPerSample = static_cast<int32_t>(trackParams[2]);
+    src->sampleCount   = trackParams[3];
+    src->bytesPerFrame = static_cast<int32_t>(src->channels) * (src->bitsPerSample / 8);
+
+    const float ratio = static_cast<float>(static_cast<int32_t>(src->sampleRate))
+                      / static_cast<float>(vox::DriverCallbackSourceInterface::s_driverSampleRate);
+    src->sampleRateRatio = ratio;
+    if (ratio != 0.0f)
     {
-      v9 = 0;
-      do
-      {
-        LOBYTE(v20) = 1;
-        v18 = 0;
-        v19 = 0;
-        v10 = *((uint32_t *)self + 31) == v7;
-        v11 = *(uint32_t *)(v8 + 8);
-        v16 = 0;
-        v17 = v11;
-        if ( v10 )
-        {
-          sub_FFE9C0((int)(uintptr_t)(self) + 116, (char *)v7, &v15);
-          v7 = *((uint32_t *)self + 30);
-          v6 = *((uint32_t *)self + 22);
-          v8 = *((uint32_t *)self + 29);
-        }
-        else
-        {
-          v12 = 0;
-          if ( v7 != 0 )
-          {
-            *(uint32_t *)v7 = v15;
-            *(uint32_t *)(v7 + 4) = v16;
-            *(uint32_t *)(v7 + 8) = v17;
-            *(uint32_t *)(v7 + 12) = v18;
-            *(uint32_t *)(v7 + 16) = v19;
-            *(uint32_t *)(v7 + 20) = v20;
-            v12 = *((uint32_t *)self + 30);
-            v6 = *((uint32_t *)self + 22);
-            v8 = *((uint32_t *)self + 29);
-          }
-          v7 = v12 + 24;
-          *((uint32_t *)self + 30) = v12 + 24;
-        }
-        ++v9;
-      }
-      while ( v6 - 1 > v9 );
+        const float maxRatio =
+            (0.25f / (static_cast<float>(vox::DriverCallbackSourceInterface::s_driverCallbackPeriod) * 0.00006225586f))
+            * ratio;
+        src->maxRateRatio = maxRatio;
+        src->maxUserPitch = (maxRatio / ratio) * 0.34482756f;
     }
-    v13 = -1431655765 * ((v7 - v8) >> 3);
-    *((uint32_t *)self + 22) = v13;
-    if ( v13 <= 0 )
-      *((uint32_t *)self + 25) = -1;
-  }
-  vox::Mutex::Unlock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  sub_BA06B0();
+
+    int32_t requestedBufs = *reinterpret_cast<const int32_t *>(reinterpret_cast<const uint8_t *>(paramRaw) + 4);
+    if (requestedBufs <= 0)
+        requestedBufs = 1;
+    src->bufferCount = requestedBufs;
+
+    if (src->sourceId != 0)
+    {
+        for (int32_t i = 0; i < src->bufferCount - 1; ++i)
+        {
+            SourceBufferSlot slot = {};
+            slot.capacityBytes = src->buffersBegin[0].capacityBytes;
+            slot.isFree        = true;
+            PushBufferSlot(src, slot);
+        }
+
+        src->bufferCount = static_cast<int32_t>(src->buffersEnd - src->buffersBegin);
+        if (src->bufferCount <= 0)
+            src->state = kStateError;
+    }
+
+    vox::Mutex::Unlock(&src->mutex);
 }
 
 // ----------------------------------------------------------------------------
@@ -283,7 +679,10 @@ void vox::DriverCallbackSourceInterface::Init(vox::DriverCallbackSourceInterface
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::Cleanup(vox::DriverCallbackSourceInterface::Self *self)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_ffeeb0)((uint32_t)(uintptr_t)self);
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    vox::Mutex::Lock(&src->mutex);
+    src->buffersEnd = src->buffersBegin;
+    vox::Mutex::Unlock(&src->mutex);
 }
 
 // ----------------------------------------------------------------------------
@@ -292,7 +691,17 @@ void vox::DriverCallbackSourceInterface::Cleanup(vox::DriverCallbackSourceInterf
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::Destroy(void **self)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_ffef30)((uint32_t)(uintptr_t)self);
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    src->vtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208D448));
+
+    vox::DriverCallbackSourceInterface::Cleanup(reinterpret_cast<vox::DriverCallbackSourceInterface::Self *>(self));
+
+    if (src->buffersBegin != nullptr)
+        VoxFreeInternal(src->buffersBegin);
+
+    vox::Mutex::Destroy(&src->mutex);
+    src->dataGenVtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_206AF10));
+    src->vtable        = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208D528));
 }
 
 // ----------------------------------------------------------------------------
@@ -301,8 +710,8 @@ void vox::DriverCallbackSourceInterface::Destroy(void **self)
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::Destroy_eaffefe0(void **self)
 {
-  vox::DriverCallbackSourceInterface::Destroy(self);
-  opDelete(self);
+    vox::DriverCallbackSourceInterface::Destroy(self);
+    opDelete(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -311,7 +720,15 @@ void vox::DriverCallbackSourceInterface::Destroy_eaffefe0(void **self)
 // ----------------------------------------------------------------------------
 int vox::DriverCallbackSourceInterface::NeedData(vox::DriverCallbackSourceInterface::Self *self)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fff0b0)((uint32_t)(uintptr_t)self);
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    vox::Mutex::Lock(&src->mutex);
+
+    uint8_t needsData = 0;
+    if (src->state != kStateError && src->buffersEnd != src->buffersBegin)
+        needsData = src->buffersBegin[src->writeBufferIndex].isFree ? 1u : 0u;
+
+    vox::Mutex::Unlock(&src->mutex);
+    return needsData;
 }
 
 // ----------------------------------------------------------------------------
@@ -320,7 +737,15 @@ int vox::DriverCallbackSourceInterface::NeedData(vox::DriverCallbackSourceInterf
 // ----------------------------------------------------------------------------
 int vox::DriverCallbackSourceInterface::GetState(vox::DriverCallbackSourceInterface::Self *self)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fff160)((uint32_t)(uintptr_t)self);
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    vox::Mutex::Lock(&src->mutex);
+
+    int32_t state = src->state;
+    if (state == kStatePlaying && src->buffersBegin[src->readBufferIndex].isFree)
+        state = kStateStopped;
+
+    vox::Mutex::Unlock(&src->mutex);
+    return state;
 }
 
 // ----------------------------------------------------------------------------
@@ -329,7 +754,11 @@ int vox::DriverCallbackSourceInterface::GetState(vox::DriverCallbackSourceInterf
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::Play(vox::DriverCallbackSourceInterface::Self *self)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_fff210)((uint32_t)(uintptr_t)self);
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    vox::Mutex::Lock(&src->mutex);
+    if (src->state != kStateError)
+        src->state = kStatePlaying;
+    vox::Mutex::Unlock(&src->mutex);
 }
 
 // ----------------------------------------------------------------------------
@@ -338,25 +767,66 @@ void vox::DriverCallbackSourceInterface::Play(vox::DriverCallbackSourceInterface
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::Pause(vox::DriverCallbackSourceInterface::Self *self)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_fff2a0)((uint32_t)(uintptr_t)self);
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    vox::Mutex::Lock(&src->mutex);
+    if (src->state == kStatePlaying)
+    {
+        src->state             = kStatePaused;
+        src->curGainRightFixed = 0;
+        src->curGainLeftFixed  = 0;
+    }
+    vox::Mutex::Unlock(&src->mutex);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackSourceInterface::SetGain  (binary VA: 0xfff340)
 // Original: vox::DriverCallbackSourceInterface::SetGain
 // ----------------------------------------------------------------------------
-void vox::DriverCallbackSourceInterface::SetGain(vox::DriverCallbackSourceInterface::Self *self, float a2)
+void vox::DriverCallbackSourceInterface::SetGain(vox::DriverCallbackSourceInterface::Self *self, float gain)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fff340)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    vox::Mutex::Lock(&src->mutex);
+    if (gain > 1.0f)
+        src->targetGainFixed = kFixedOne;
+    else if (gain < 0.0f)
+        src->targetGainFixed = 0;
+    else
+        src->targetGainFixed = static_cast<int32_t>(gain * kFixedOneF);
+    vox::Mutex::Unlock(&src->mutex);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackSourceInterface::SetPitch  (binary VA: 0xfff410)
 // Original: vox::DriverCallbackSourceInterface::SetPitch
 // ----------------------------------------------------------------------------
-void vox::DriverCallbackSourceInterface::SetPitch(vox::DriverCallbackSourceInterface::Self *self, float a2)
+void vox::DriverCallbackSourceInterface::SetPitch(vox::DriverCallbackSourceInterface::Self *self, float pitch)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fff410)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    vox::Mutex::Lock(&src->mutex);
+
+    int32_t clampedPitchFixed;
+    if (pitch > src->maxUserPitch)
+        clampedPitchFixed = static_cast<int32_t>(src->maxUserPitch * kFixedOneF);
+    else if (pitch <= 0.0f)
+        clampedPitchFixed = 1;
+    else
+        clampedPitchFixed = static_cast<int32_t>(pitch * kFixedOneF);
+
+    src->targetPitchFixed = clampedPitchFixed;
+    if (src->state == kStatePlaying)
+    {
+        float delta = static_cast<float>(clampedPitchFixed - src->curPitchFixed) * kInvFixedOneF;
+        const int32_t period = static_cast<int32_t>(vox::DriverCallbackSourceInterface::s_driverCallbackPeriod);
+        if (src->updateDtFixed > period)
+            delta *= static_cast<float>(period) / static_cast<float>(src->updateDtFixed);
+        src->pitchStepFixed = static_cast<int32_t>(delta * kFixedOneF);
+    }
+    else
+    {
+        src->curPitchFixed = clampedPitchFixed;
+    }
+
+    vox::Mutex::Unlock(&src->mutex);
 }
 
 // ----------------------------------------------------------------------------
@@ -365,16 +835,7 @@ void vox::DriverCallbackSourceInterface::SetPitch(vox::DriverCallbackSourceInter
 // ----------------------------------------------------------------------------
 long double vox::DriverCallbackSourceInterface::GetGain(vox::DriverCallbackSourceInterface::Self *self)
 {
-  vox::Mutex::Self *v2;
-  float v3;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  v3 = (float)*((int *)self + 13) * 0.000061035156f;
-  vox::Mutex::Unlock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  sub_BA06B0();
-  return v3;
+    return DriverCallbackSourceInterface_GetGain(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -383,16 +844,7 @@ long double vox::DriverCallbackSourceInterface::GetGain(vox::DriverCallbackSourc
 // ----------------------------------------------------------------------------
 long double vox::DriverCallbackSourceInterface::GetPitch(vox::DriverCallbackSourceInterface::Self *self)
 {
-  vox::Mutex::Self *v2;
-  float v3;
-
-  vox::VoxThread::GetCurThreadId(v2);
-  sub_BA06A0();
-  vox::Mutex::Lock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  v3 = (float)*((int *)self + 16) * 0.000061035156f;
-  vox::Mutex::Unlock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  sub_BA06B0();
-  return v3;
+    return DriverCallbackSourceInterface_GetPitch(self);
 }
 
 // ----------------------------------------------------------------------------
@@ -401,52 +853,120 @@ long double vox::DriverCallbackSourceInterface::GetPitch(vox::DriverCallbackSour
 // ----------------------------------------------------------------------------
 int vox::DriverCallbackSourceInterface::GetByteOffset(vox::DriverCallbackSourceInterface::Self *self)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fff650)((uint32_t)(uintptr_t)self);
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    vox::Mutex::Lock(&src->mutex);
+    const int offset = src->byteOffset;
+    vox::Mutex::Unlock(&src->mutex);
+    return offset;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackSourceInterface::SetByteOffset  (binary VA: 0xfff6d0)
 // Original: vox::DriverCallbackSourceInterface::SetByteOffset
 // ----------------------------------------------------------------------------
-void vox::DriverCallbackSourceInterface::SetByteOffset(vox::DriverCallbackSourceInterface::Self *self, int a2)
+void vox::DriverCallbackSourceInterface::SetByteOffset(vox::DriverCallbackSourceInterface::Self *self, int offset)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fff6d0)((uint32_t)(uintptr_t)self, (uint32_t)a2);
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    vox::Mutex::Lock(&src->mutex);
+    src->byteOffset = offset;
+    if (offset > 0)
+        src->forceFadeIn = true;
+    vox::Mutex::Unlock(&src->mutex);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackSourceInterface::SetDSPParameter  (binary VA: 0xfff760)
 // Original: vox::DriverCallbackSourceInterface::SetDSPParameter
 // ----------------------------------------------------------------------------
-void vox::DriverCallbackSourceInterface::SetDSPParameter(vox::DriverCallbackSourceInterface::Self *self, int a2, char *a3)
+void vox::DriverCallbackSourceInterface::SetDSPParameter(
+    vox::DriverCallbackSourceInterface::Self *self, int paramId, char *busName)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fff760)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    if (static_cast<int32_t>(src->sourceId) < 0 || paramId != 0)
+        return;
+
+    int32_t busId = 0;
+    if (strcasecmp(busName, "AUX1") != 0)
+        busId = (strcasecmp(busName, "AUX2") == 0) ? 1 : 2;
+
+    vox::MiniBusManager::Self *busMgr = vox::MiniBusManager::GetInstance();
+    if (busMgr != nullptr)
+    {
+        vox::MiniBusManager::AttachDataGeneratorToBus(
+            static_cast<int>(reinterpret_cast<uintptr_t>(busMgr)),
+            busId,
+            static_cast<int>(reinterpret_cast<uintptr_t>(&src->dataGenVtable)));
+    }
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackSourceInterface::Update  (binary VA: 0xfff830)
 // Original: vox::DriverCallbackSourceInterface::Update
 // ----------------------------------------------------------------------------
-void vox::DriverCallbackSourceInterface::Update(vox::DriverCallbackSourceInterface::Self *self, float a2)
+void vox::DriverCallbackSourceInterface::Update(vox::DriverCallbackSourceInterface::Self *self, float dt)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_fff830)((uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(a2));
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    const int32_t dtFixed = static_cast<int32_t>(dt * kFixedOneF);
+    src->updateDtFixed += (dtFixed - src->updateDtFixed) >> 3;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackSourceInterface::Set3DParameter  (binary VA: 0xfff930)
 // Original: vox::DriverCallbackSourceInterface::Set3DParameter
 // ----------------------------------------------------------------------------
-void vox::DriverCallbackSourceInterface::Set3DParameter(vox::DriverCallbackSourceInterface::Self *self, int a2, uint32_t *a3)
+void vox::DriverCallbackSourceInterface::Set3DParameter(
+    vox::DriverCallbackSourceInterface::Self *self, int paramId, uint32_t *value)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fff930)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    vox::Mutex::Lock(&src->mutex);
+
+    if (src->sourceId != 0)
+    {
+        switch (paramId)
+        {
+            case 0: src->isRelative        = value[0]; break;
+            case 1: std::memcpy(&src->maxDistance,       value, sizeof(float)); break;
+            case 2: std::memcpy(&src->referenceDistance, value, sizeof(float)); break;
+            case 3: std::memcpy(&src->rolloffFactor,     value, sizeof(float)); break;
+            case 4: std::memcpy(&src->innerConeAngle,    value, sizeof(float)); break;
+            case 5: std::memcpy(&src->outerConeAngle,    value, sizeof(float)); break;
+            case 6: std::memcpy(&src->outerConeGain,     value, sizeof(float)); break;
+            case 7: std::memcpy(src->pos, value, sizeof(src->pos)); break;
+            case 8: std::memcpy(src->vel, value, sizeof(src->vel)); break;
+            case 9: std::memcpy(src->dir, value, sizeof(src->dir)); break;
+            default: break;
+        }
+    }
+
+    vox::Mutex::Unlock(&src->mutex);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackSourceInterface::UploadData  (binary VA: 0xfffab0)
 // Original: vox::DriverCallbackSourceInterface::UploadData
 // ----------------------------------------------------------------------------
-void vox::DriverCallbackSourceInterface::UploadData(vox::DriverCallbackSourceInterface::Self *self, void *a2, int a3)
+void vox::DriverCallbackSourceInterface::UploadData(
+    vox::DriverCallbackSourceInterface::Self *self, void *data, int byteCount)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_fffab0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    vox::Mutex::Lock(&src->mutex);
+
+    if (byteCount > 0 && src->state != kStateError)
+    {
+        SourceBufferSlot &slot = src->buffersBegin[src->writeBufferIndex];
+        if (slot.isFree)
+        {
+            slot.data          = static_cast<uint8_t *>(data);
+            slot.byteLength    = static_cast<uint32_t>(byteCount);
+            slot.capacityBytes = static_cast<uint32_t>(byteCount);
+            slot.isFree        = false;
+            slot.fracPhase     = 0;
+            slot.frameOffset   = 0;
+            src->writeBufferIndex = (src->writeBufferIndex + 1) % src->bufferCount;
+        }
+    }
+
+    vox::Mutex::Unlock(&src->mutex);
 }
 
 // ----------------------------------------------------------------------------
@@ -455,7 +975,54 @@ void vox::DriverCallbackSourceInterface::UploadData(vox::DriverCallbackSourceInt
 // ----------------------------------------------------------------------------
 int vox::DriverCallbackSourceInterface::GetDirectionalGain(vox::DriverCallbackSourceInterface::Self *self)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_fffd50)((uint32_t)(uintptr_t)self);
+    const auto *src = reinterpret_cast<const DriverCallbackSourceLayout *>(self);
+    const float innerAngle = src->innerConeAngle;
+    if (innerAngle >= 360.0f)
+        return kFixedOne;
+
+    const float dirX = src->dir[0];
+    const float dirY = src->dir[1];
+    const float dirZ = src->dir[2];
+    if (dirX == 0.0f && dirY == 0.0f && dirZ == 0.0f)
+        return kFixedOne;
+
+    float toListenerX, toListenerY, toListenerZ;
+    if (src->isRelative != 0)
+    {
+        toListenerX = -src->pos[0];
+        toListenerY = -src->pos[1];
+        toListenerZ = -src->pos[2];
+    }
+    else
+    {
+        const ListenerParametersLayout &listener = ListenerParams();
+        toListenerX = listener.pos[0] - src->pos[0];
+        toListenerY = listener.pos[1] - src->pos[1];
+        toListenerZ = listener.pos[2] - src->pos[2];
+    }
+
+    const float dot       = toListenerY * dirY + toListenerX * dirX + dirZ * toListenerZ;
+    const float distSq    = toListenerY * toListenerY + toListenerX * toListenerX + toListenerZ * toListenerZ;
+    const float dirLenSq  = dirY * dirY + dirZ * dirZ + dirX * dirX;
+    const float angleRad  = static_cast<float>(std::acos(std::sqrt((dot * dot) / (distSq * dirLenSq))));
+    float angleDeg        = static_cast<float>((angleRad * 180.0f) * kInvPi);
+    if (dot < 0.0f)
+        angleDeg = 180.0f - angleDeg;
+
+    const float halfInner = innerAngle * 0.5f;
+    if (angleDeg <= halfInner)
+        return kFixedOne;
+
+    const float halfOuter = 0.5f * src->outerConeAngle;
+    if (halfOuter <= angleDeg)
+        return static_cast<int32_t>(kFixedOneF * src->outerConeGain);
+
+    const float span = halfOuter - halfInner;
+    if (span <= 0.0f)
+        return kFixedOne;
+
+    const float gain = ((halfOuter - angleDeg) + (angleDeg - halfInner) * src->outerConeGain) / span;
+    return static_cast<int32_t>(gain * kFixedOneF);
 }
 
 // ----------------------------------------------------------------------------
@@ -464,7 +1031,63 @@ int vox::DriverCallbackSourceInterface::GetDirectionalGain(vox::DriverCallbackSo
 // ----------------------------------------------------------------------------
 int vox::DriverCallbackSourceInterface::GetDistanceGain(vox::DriverCallbackSourceInterface::Self *self)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1000010)((uint32_t)(uintptr_t)self);
+    const auto *src = reinterpret_cast<const DriverCallbackSourceLayout *>(self);
+    float rolloff = src->rolloffFactor;
+    float dx = src->pos[0];
+    float dy = src->pos[1];
+    float dz = src->pos[2];
+
+    const bool isRelativeOriginMono =
+        (src->channels == 1 && src->isRelative != 0 && dx == 0.0f && dy == 0.0f && dz == 0.0f);
+    if (src->channels == 1 && !isRelativeOriginMono)
+        rolloff *= TweakParams().rolloffFactor;
+
+    if (src->isRelative == 0)
+    {
+        const ListenerParametersLayout &listener = ListenerParams();
+        dx -= listener.pos[0];
+        dy -= listener.pos[1];
+        dz -= listener.pos[2];
+    }
+
+    const float dist = static_cast<float>(std::sqrt(dy * dy + dx * dx + dz * dz));
+    const uint32_t model = static_cast<uint32_t>(vox::DriverCallbackSourceInterface::s_distanceModel);
+
+    if (model == kDistanceModelInverseClamped)
+    {
+        const float refDist = src->referenceDistance;
+        const float denom = (refDist > dist)
+            ? refDist
+            : ((fminf(dist, src->maxDistance) - refDist) * rolloff + refDist);
+        if (denom <= 0.0f)
+            return kFixedOne;
+        return static_cast<int32_t>((refDist / denom) * kFixedOneF);
+    }
+
+    if (model == kDistanceModelLinearClamped)
+    {
+        const float refDist = src->referenceDistance;
+        const float maxDist = src->maxDistance;
+        const float clamped = (refDist > dist) ? refDist : fminf(dist, maxDist);
+        const float range   = maxDist - refDist;
+        if (range <= 0.0f)
+            return kFixedOne;
+        const float gain = fmaxf(1.0f - ((clamped - refDist) * rolloff) / range, 0.0f);
+        return static_cast<int32_t>(gain * kFixedOneF);
+    }
+
+    if (model == kDistanceModelExponentialClamped && rolloff > 0.0f)
+    {
+        const float refDist = src->referenceDistance;
+        if (refDist > 0.0f)
+        {
+            const float clamped = (refDist <= dist) ? fminf(src->maxDistance, dist) : refDist;
+            const float gain = static_cast<float>(std::pow(static_cast<double>(clamped / refDist), static_cast<double>(-rolloff)));
+            return static_cast<int32_t>(gain * kFixedOneF);
+        }
+    }
+
+    return kFixedOne;
 }
 
 // ----------------------------------------------------------------------------
@@ -473,974 +1096,593 @@ int vox::DriverCallbackSourceInterface::GetDistanceGain(vox::DriverCallbackSourc
 // ----------------------------------------------------------------------------
 long double vox::DriverCallbackSourceInterface::GetDopplerPitch(vox::DriverCallbackSourceInterface::Self *self)
 {
-  float v1; // xmm2_4
-  float v2; // xmm0_4
-  float v3; // xmm1_4
-  float v4; // xmm5_4
-  float v5; // xmm3_4
-  float v6; // xmm0_4
-  float v7; // xmm3_4
-  float v8; // xmm3_4
-  float v9; // xmm0_4
-  vox::VoxThread::Self *v11;
+    const auto *src = reinterpret_cast<const DriverCallbackSourceLayout *>(self);
+    if (vox::DriverCallbackSourceInterface::s_dopplerFactor <= 0.0f)
+        return 1.0f;
 
-  vox::VoxThread::GetCurThreadId(v11);
-  sub_BA06A0();
-  if ( vox::DriverCallbackSourceInterface::s_dopplerFactor <= 0.0 )
-    goto LABEL_8;
-  if ( *((uint32_t *)self + 41) != 0 )
-  {
-    v1 = -*((float *)self + 32);
-    v2 = -*((float *)self + 33);
-    v3 = -*((float *)self + 34);
-    v4 = 0.0;
-  }
-  else
-  {
-    v1 = vox::DriverCallbackSourceInterface::s_listenerParameters - *((float *)self + 32);
-    v2 = (*(const float *)&unk_20E2024) - *((float *)self + 33);
-    v3 = (*(const float *)&unk_20E2028) - *((float *)self + 34);
-    v4 = (float)((float)((*(const float *)&unk_20E2030) * v2) + (float)((*(const float *)&unk_20E202C) * v1)) + (float)((*(const float *)&unk_20E2034) * v3);
-  }
-  v5 = (float)(v2 * v2) + (float)(v1 * v1);
-  v6 = (float)((float)(v2 * *((float *)self + 36)) + (float)(v1 * *((float *)self + 35)))
-     + (float)(v3 * *((float *)self + 37));
-  v7 = sqrt((float)(v5 + (float)(v3 * v3)));
-  v8 = v7 * vox::DriverCallbackSourceInterface::s_alteredSpeedOfSound;
-  if ( (float)(v8 - v6) <= 0.0 )
-LABEL_8:
-    v9 = 1.0;
-  else
-    v9 = fminf(fmaxf((float)((float)(v6 - fminf(v8, v4)) / (float)(v8 - v6)) + 1.0, 0.001f), 2.9f);
-  sub_BA06B0();
-  return v9;
+    float toListenerX, toListenerY, toListenerZ;
+    float listenerVelProj;
+    if (src->isRelative != 0)
+    {
+        toListenerX     = -src->pos[0];
+        toListenerY     = -src->pos[1];
+        toListenerZ     = -src->pos[2];
+        listenerVelProj = 0.0f;
+    }
+    else
+    {
+        const ListenerParametersLayout &listener = ListenerParams();
+        toListenerX     = listener.pos[0] - src->pos[0];
+        toListenerY     = listener.pos[1] - src->pos[1];
+        toListenerZ     = listener.pos[2] - src->pos[2];
+        listenerVelProj = listener.vel[1] * toListenerY
+                        + listener.vel[0] * toListenerX
+                        + listener.vel[2] * toListenerZ;
+    }
+
+    const float srcVelProj = toListenerY * src->vel[1]
+                           + toListenerX * src->vel[0]
+                           + toListenerZ * src->vel[2];
+    const float dist = static_cast<float>(
+        std::sqrt((toListenerY * toListenerY + toListenerX * toListenerX) + toListenerZ * toListenerZ));
+    const float scaledSpeed = dist * vox::DriverCallbackSourceInterface::s_alteredSpeedOfSound;
+
+    if (scaledSpeed - srcVelProj <= 0.0f)
+        return 1.0f;
+
+    const float doppler =
+        fminf(fmaxf(((srcVelProj - fminf(scaledSpeed, listenerVelProj)) / (scaledSpeed - srcVelProj)) + 1.0f, 0.001f), 2.9f);
+    return doppler;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackSourceInterface::Serialize  (binary VA: 0x1000450)
 // Original: vox::DriverCallbackSourceInterface::Serialize
 // ----------------------------------------------------------------------------
-int vox::DriverCallbackSourceInterface::Serialize(vox::DriverCallbackSourceInterface::Self *a1, void *a2_ptr, int a3)
+int vox::DriverCallbackSourceInterface::Serialize(
+    vox::DriverCallbackSourceInterface::Self *self, void *serializer, int flags)
 {
-  int a2 = (int)(uintptr_t)a2_ptr;
-  int v3;
-  int v4;
-  int v5;
-  char *v6;
-  void *v7;
-  int v9;
-  char *v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  char *v16;
-  void *v17;
-  char *v18;
-  int v19;
-  char *v20;
-  int v21;
-  int v22;
-  char *v23;
-  char *v24;
-  float v25; // xmm0_4
-  long double DopplerPitch; // fst7
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  int v33;
-  int v34;
-  int v35;
-  int v36;
-  char *v37;
-  char *v38;
-  int v39;
-  char v40;
-  const char *v41;
-  size_t v42;
-  int v43;
-  int v44;
-  int v45;
-  int v46;
-  float v47;
-  char *v48;
-  char *v49;
-  char *v50;
-  char *v51;
-  char *v52;
-  char *v53;
-  char *v54;
-  char *v55;
-  char *s;
-  char v57;
-  float v58;
-  char *v59;
-  int v60;
-  int v61;
-  int v62;
-  float v63;
-  float v64;
-  float v65;
-  float v66;
-  float v67;
-  double v68;
-  float v69;
-  float v70;
-  float v71;
-  float v72;
-  float v73;
-  float v74;
-  float v75;
-  float v76;
-  float v77;
-  float v78;
-  float v79;
-  int v80;
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    vox::Mutex::Lock(&src->mutex);
 
-  vox::Mutex::Lock((vox::DriverCallbackSourceInterface::Self *)((char *)a1 + 20));
-  v3 = *(uint32_t *)(a2 + 200);
-  v60 = a2 + 200;
-  v59 = (char *)(a2 + 192);
-  if ( v3 != a2 + 200 && *(uint8_t *)(v3 + 8) != 0 )
-  {
-    v9 = *(uint32_t *)(a2 + 192);
-    if ( v9 == a2 + 192 )
-      goto LABEL_8;
-    if ( *(uint8_t *)(v9 + 8) != 0 )
-      *(uint8_t *)(v9 + 8) = 0;
-    else
-      g4_std_compat::ostream_write(a2 + 12, ",", 1);
-  }
-  v48 = *(char **)(a2 + 192);
-  v4 = opNew(0xCu);
-  if ( v4 != -8 )
-    *(uint8_t *)(v4 + 8) = 1;
-  sub_1901920(v4, v48);
-  v49 = *(char **)(a2 + 200);
-  v5 = opNew(0xCu);
-  if ( v5 != -8 )
-    *(uint8_t *)(v5 + 8) = 0;
-  sub_1901920(v5, v49);
-  g4_std_compat::ostream_write(a2 + 12, "{", 1);
-LABEL_8:
-  if ( (a3 & 0x400000) != 0 )
-  {
-    v18 = *(char **)(a2 + 192);
-    v62 = *((uint32_t *)a1 + 13);
-    if ( v18 != v59 )
+    JsonBeginObject(serializer);
+
+    if ((flags & 0x400000) != 0)
+        JsonWriteFloatField(serializer, "gain", static_cast<float>(src->targetGainFixed) * kInvFixedOneF);
+
+    if ((flags & 0x800000) != 0)
+        JsonWriteFloatField(serializer, "pitch_user", static_cast<float>(src->curPitchFixed) * kInvFixedOneF);
+
+    if (src->channels != 1)
     {
-      if ( v18[8] != 0 )
-      {
-        v18[8] = 0;
-        v19 = a2 + 12;
-      }
-      else
-      {
-        v19 = a2 + 12;
-        g4_std_compat::ostream_write(a2 + 12, ",", 1);
-      }
-      g4_std_compat::ostream_write(v19, "\"", 1);
-      g4_std_compat::ostream_write(v19, "gain", 4);
-      g4_std_compat::ostream_write(v19, "\":", 2);
-      g4_std::ostream::op_shl_double(v19, COERCE__INT64((float)((float)v62 * 0.000061035156f)));
+        JsonEndObject(serializer);
+        vox::Mutex::Unlock(&src->mutex);
+        return 0;
     }
-  }
-  if ( (a3 & 0x800000) == 0 || (v10 = *(char **)(a2 + 192), v61 = *((uint32_t *)a1 + 17), v10 == v59) )
-  {
-    if ( *((uint32_t *)a1 + 7) == 1 )
-      goto LABEL_23;
-LABEL_11:
-    v6 = *(char **)(a2 + 192);
-LABEL_12:
-    if ( v6 != v59 && v60 != *(uint32_t *)(a2 + 200) )
+
+    if ((flags & 0x1000000) != 0)
     {
-      v50 = v6;
-      sub_1901940(v6);
-      opDelete(v50);
-      v7 = *(void **)(a2 + 200);
-      sub_1901940(v7);
-      opDelete(v7);
-      g4_std_compat::ostream_write(a2 + 12, "}", 1);
-    }
-    goto LABEL_15;
-  }
-  if ( v10[8] != 0 )
-  {
-    v10[8] = 0;
-    v11 = a2 + 12;
-  }
-  else
-  {
-    v11 = a2 + 12;
-    g4_std_compat::ostream_write(a2 + 12, ",", 1);
-  }
-  g4_std_compat::ostream_write(v11, "\"", 1);
-  g4_std_compat::ostream_write(v11, "pitch_user", 10);
-  g4_std_compat::ostream_write(v11, "\":", 2);
-  g4_std::ostream::op_shl_double(v11, COERCE__INT64((float)((float)v61 * 0.000061035156f)));
-  if ( *((uint32_t *)a1 + 7) != 1 )
-    goto LABEL_11;
-LABEL_23:
-  if ( (a3 & 0x1000000) != 0 )
-  {
-    v20 = *(char **)(a2 + 192);
-    v21 = *((uint32_t *)a1 + 14);
-    v80 = *((uint32_t *)a1 + 15);
-    if ( v20 != v59 )
-    {
-      if ( v20[8] != 0 )
-      {
-        v20[8] = 0;
-        v22 = a2 + 12;
-      }
-      else
-      {
-        v54 = *((char **)a1 + 14);
-        v22 = a2 + 12;
-        g4_std_compat::ostream_write(a2 + 12, ",", 1);
-        v21 = (int)(uintptr_t)(v54);
-      }
-      v67 = 0.000061035156f * (float)v21;
-      g4_std_compat::ostream_write(v22, "\"", 1);
-      g4_std_compat::ostream_write(v22, "gain_left", 9);
-      g4_std_compat::ostream_write(v22, "\":", 2);
-      g4_std::ostream::op_shl_double(v22, COERCE__INT64(v67));
-      v23 = *(char **)(a2 + 192);
-      if ( v59 != v23 )
-      {
-        if ( v23[8] != 0 )
-          v23[8] = 0;
-        else
-          g4_std_compat::ostream_write(v22, ",", 1);
-        v47 = (float)v80 * 0.000061035156f;
-        g4_std_compat::ostream_write(v22, "\"", 1);
-        g4_std_compat::ostream_write(v22, "gain_rigth", 10);
-        g4_std_compat::ostream_write(v22, "\":", 2);
-        g4_std::ostream::op_shl_double(v22, COERCE__INT64(v47));
-        v24 = *(char **)(a2 + 192);
-        v68 = sqrt((float)((float)(v47 * v47) + (float)(v67 * v67)));
-        if ( v59 != v24 )
+        const float gainLeft  = static_cast<float>(src->curGainLeftFixed) * kInvFixedOneF;
+        const float gainRight = static_cast<float>(src->curGainRightFixed) * kInvFixedOneF;
+        if (JsonWriteFloatField(serializer, "gain_left", gainLeft))
         {
-          if ( v24[8] != 0 )
-            v24[8] = 0;
-          else
-            g4_std_compat::ostream_write(v22, ",", 1);
-          g4_std_compat::ostream_write(v22, "\"", 1);
-          g4_std_compat::ostream_write(v22, "gain_effective", 14);
-          g4_std_compat::ostream_write(v22, "\":", 2);
-          v25 = v68;
-          g4_std::ostream::op_shl_double(v22, COERCE__INT64(v25));
-        }
-      }
-    }
-  }
-  if ( (a3 & 0x2000000) == 0 )
-    goto LABEL_25;
-  DopplerPitch = vox::DriverCallbackSourceInterface::GetDopplerPitch(a1);
-  v6 = *(char **)(a2 + 192);
-  if ( v6 != v59 )
-  {
-    if ( v6[8] != 0 )
-    {
-      v6[8] = 0;
-      v27 = a2 + 12;
-    }
-    else
-    {
-      v27 = a2 + 12;
-      g4_std_compat::ostream_write(a2 + 12, ",", 1);
-    }
-    g4_std_compat::ostream_write(v27, "\"", 1);
-    g4_std_compat::ostream_write(v27, "pitch_doppler", 13);
-    g4_std_compat::ostream_write(v27, "\":", 2);
-    v63 = DopplerPitch;
-    g4_std::ostream::op_shl_double(v27, COERCE__INT64(v63));
-LABEL_25:
-    v6 = *(char **)(a2 + 192);
-  }
-  if ( (a3 & 0x4000000) == 0 )
-    goto LABEL_12;
-  if ( v6 != v59 )
-  {
-    if ( v6[8] != 0 )
-    {
-      v6[8] = 0;
-      v12 = a2 + 12;
-    }
-    else
-    {
-      v12 = a2 + 12;
-      g4_std_compat::ostream_write(a2 + 12, ",", 1);
-    }
-    g4_std_compat::ostream_write(v12, "\"", 1);
-    g4_std_compat::ostream_write(v12, "I3DL1", 5);
-    g4_std_compat::ostream_write(v12, "\":", 2);
-  }
-  v13 = *(uint32_t *)(a2 + 200);
-  if ( v60 != v13 && *(uint8_t *)(v13 + 8) != 0 )
-  {
-    v16 = *(char **)(a2 + 192);
-    if ( v59 == v16 )
-      goto LABEL_38;
-    if ( v16[8] != 0 )
-      v16[8] = 0;
-    else
-      g4_std_compat::ostream_write(a2 + 12, ",", 1);
-  }
-  v51 = *(char **)(a2 + 192);
-  v14 = opNew(0xCu);
-  if ( v14 != -8 )
-    *(uint8_t *)(v14 + 8) = 1;
-  sub_1901920(v14, v51);
-  v52 = *(char **)(a2 + 200);
-  v15 = opNew(0xCu);
-  if ( v15 != -8 )
-    *(uint8_t *)(v15 + 8) = 0;
-  sub_1901920(v15, v52);
-  g4_std_compat::ostream_write(a2 + 12, "{", 1);
-  v16 = *(char **)(a2 + 192);
-LABEL_38:
-  if ( (a3 & 0x8000000) != 0 && v59 != v16 )
-  {
-    if ( v16[8] != 0 )
-    {
-      v16[8] = 0;
-      v32 = a2 + 12;
-    }
-    else
-    {
-      v32 = a2 + 12;
-      g4_std_compat::ostream_write(a2 + 12, ",", 1);
-    }
-    v65 = *((float *)a1 + 34);
-    v70 = *((float *)a1 + 32);
-    v78 = *((float *)a1 + 33);
-    g4_std_compat::ostream_write(v32, "\"", 1);
-    g4_std_compat::ostream_write(v32, "position", 8);
-    g4_std_compat::ostream_write(v32, &off_1B6645C, 3);
-    v33 = (int)(uintptr_t)(g4_std::ostream::op_shl_double(v32, COERCE__INT64(v70)));
-    g4_std_compat::ostream_write(v33, ",", 1);
-    v34 = (int)(uintptr_t)(g4_std::ostream::op_shl_double(v33, COERCE__INT64(v78)));
-    g4_std_compat::ostream_write(v34, ",", 1);
-    v35 = (int)(uintptr_t)(g4_std::ostream::op_shl_double(v34, COERCE__INT64(v65)));
-    g4_std_compat::ostream_write(v35, "]", 1);
-    v16 = *(char **)(a2 + 192);
-  }
-  if ( (a3 & 0x10000000) != 0 && v59 != v16 )
-  {
-    if ( v16[8] != 0 )
-    {
-      v16[8] = 0;
-      v28 = a2 + 12;
-    }
-    else
-    {
-      v28 = a2 + 12;
-      g4_std_compat::ostream_write(a2 + 12, ",", 1);
-    }
-    v64 = *((float *)a1 + 37);
-    v69 = *((float *)a1 + 35);
-    v77 = *((float *)a1 + 36);
-    g4_std_compat::ostream_write(v28, "\"", 1);
-    g4_std_compat::ostream_write(v28, "velocity", 8);
-    g4_std_compat::ostream_write(v28, &off_1B6645C, 3);
-    v29 = (int)(uintptr_t)(g4_std::ostream::op_shl_double(v28, COERCE__INT64(v69)));
-    g4_std_compat::ostream_write(v29, ",", 1);
-    v30 = (int)(uintptr_t)(g4_std::ostream::op_shl_double(v29, COERCE__INT64(v77)));
-    g4_std_compat::ostream_write(v30, ",", 1);
-    v31 = (int)(uintptr_t)(g4_std::ostream::op_shl_double(v30, COERCE__INT64(v64)));
-    g4_std_compat::ostream_write(v31, "]", 1);
-    v16 = *(char **)(a2 + 192);
-  }
-  if ( (a3 & 0x20000000) != 0 && v59 != v16 )
-  {
-    if ( v16[8] != 0 )
-    {
-      v16[8] = 0;
-      v43 = a2 + 12;
-    }
-    else
-    {
-      v43 = a2 + 12;
-      g4_std_compat::ostream_write(a2 + 12, ",", 1);
-    }
-    v66 = *((float *)a1 + 40);
-    v76 = *((float *)a1 + 38);
-    v79 = *((float *)a1 + 39);
-    g4_std_compat::ostream_write(v43, "\"", 1);
-    g4_std_compat::ostream_write(v43, "direction", 9);
-    g4_std_compat::ostream_write(v43, &off_1B6645C, 3);
-    v44 = (int)(uintptr_t)(g4_std::ostream::op_shl_double(v43, COERCE__INT64(v76)));
-    g4_std_compat::ostream_write(v44, ",", 1);
-    v45 = (int)(uintptr_t)(g4_std::ostream::op_shl_double(v44, COERCE__INT64(v79)));
-    g4_std_compat::ostream_write(v45, ",", 1);
-    v46 = (int)(uintptr_t)(g4_std::ostream::op_shl_double(v45, COERCE__INT64(v66)));
-    g4_std_compat::ostream_write(v46, "]", 1);
-    v16 = *(char **)(a2 + 192);
-  }
-  if ( (a3 & 0x40000000) != 0 && v59 != v16 )
-  {
-    if ( v16[8] != 0 )
-    {
-      v16[8] = 0;
-      v39 = a2 + 12;
-    }
-    else
-    {
-      v39 = a2 + 12;
-      g4_std_compat::ostream_write(a2 + 12, ",", 1);
-    }
-    v55 = *((char **)a1 + 41);
-    g4_std_compat::ostream_write(v39, "\"", 1);
-    g4_std_compat::ostream_write(v39, "relative", 8);
-    g4_std_compat::ostream_write(v39, "\":", 2);
-    g4_std::ostream::op_shl_int(v39, v55);
-    v16 = *(char **)(a2 + 192);
-    if ( v59 != v16 )
-    {
-      if ( v16[8] != 0 )
-        v16[8] = 0;
-      else
-        g4_std_compat::ostream_write(v39, ",", 1);
-      v73 = *((float *)a1 + 42);
-      g4_std_compat::ostream_write(v39, "\"", 1);
-      g4_std_compat::ostream_write(v39, "max_distance", 12);
-      g4_std_compat::ostream_write(v39, "\":", 2);
-      g4_std::ostream::op_shl_double(v39, COERCE__INT64(v73));
-      v16 = *(char **)(a2 + 192);
-      if ( v59 != v16 )
-      {
-        if ( v16[8] != 0 )
-          v16[8] = 0;
-        else
-          g4_std_compat::ostream_write(v39, ",", 1);
-        v74 = *((float *)a1 + 43);
-        g4_std_compat::ostream_write(v39, "\"", 1);
-        g4_std_compat::ostream_write(v39, "reference_distance", 18);
-        g4_std_compat::ostream_write(v39, "\":", 2);
-        g4_std::ostream::op_shl_double(v39, COERCE__INT64(v74));
-        v16 = *(char **)(a2 + 192);
-        if ( v59 != v16 )
-        {
-          if ( v16[8] != 0 )
-            v16[8] = 0;
-          else
-            g4_std_compat::ostream_write(v39, ",", 1);
-          v75 = *((float *)a1 + 44);
-          g4_std_compat::ostream_write(v39, "\"", 1);
-          g4_std_compat::ostream_write(v39, "rolloff_factor", 14);
-          g4_std_compat::ostream_write(v39, "\":", 2);
-          g4_std::ostream::op_shl_double(v39, COERCE__INT64(v75));
-          v16 = *(char **)(a2 + 192);
-          v40 = *((uint8_t *)a1 + 4);
-          if ( v59 != v16 )
-          {
-            if ( v16[8] != 0 )
+            // Original v1.8.2f behavior: preserves "gain_rigth" JSON key spelling.
+            if (JsonWriteFloatField(serializer, "gain_rigth", gainRight))
             {
-              v16[8] = 0;
+                const float gainEffective = static_cast<float>(std::sqrt(gainRight * gainRight + gainLeft * gainLeft));
+                JsonWriteFloatField(serializer, "gain_effective", gainEffective);
             }
-            else
-            {
-              v57 = *((uint8_t *)a1 + 4);
-              g4_std_compat::ostream_write(v39, ",", 1);
-              v40 = v57;
-            }
-            v41 = "true";
-            if ( v40 == 0 )
-              v41 = "false";
-            s = (char *)v41;
-            g4_std_compat::ostream_write(v39, "\"", 1);
-            g4_std_compat::ostream_write(v39, "enhanced", 8);
-            g4_std_compat::ostream_write(v39, "\":", 2);
-            v42 = strlen(s);
-            g4_std_compat::ostream_write(v39, s, v42);
-            v16 = *(char **)(a2 + 192);
-          }
         }
-      }
     }
-  }
-  if ( a3 >= 0 )
-    goto LABEL_43;
-  if ( v59 != v16 )
-  {
-    if ( v16[8] != 0 )
+
+    if ((flags & 0x2000000) != 0)
     {
-      v16[8] = 0;
-      v36 = a2 + 12;
+        const float dopplerPitch = static_cast<float>(vox::DriverCallbackSourceInterface::GetDopplerPitch(self));
+        JsonWriteFloatField(serializer, "pitch_doppler", dopplerPitch);
     }
-    else
+
+    if ((flags & 0x4000000) == 0)
     {
-      v36 = a2 + 12;
-      g4_std_compat::ostream_write(a2 + 12, ",", 1);
+        JsonEndObject(serializer);
+        vox::Mutex::Unlock(&src->mutex);
+        return 0;
     }
-    v71 = *((float *)a1 + 45);
-    g4_std_compat::ostream_write(v36, "\"", 1);
-    g4_std_compat::ostream_write(v36, "inner_cone_angle", 16);
-    g4_std_compat::ostream_write(v36, "\":", 2);
-    g4_std::ostream::op_shl_double(v36, COERCE__INT64(v71));
-    v37 = *(char **)(a2 + 192);
-    if ( v59 != v37 )
+
+    JsonWriteKey(serializer, "I3DL1");
+    JsonBeginObject(serializer);
+
+    if ((flags & 0x8000000) != 0)
+        JsonWriteVec3Field(serializer, "position", src->pos);
+    if ((flags & 0x10000000) != 0)
+        JsonWriteVec3Field(serializer, "velocity", src->vel);
+    if ((flags & 0x20000000) != 0)
+        JsonWriteVec3Field(serializer, "direction", src->dir);
+
+    if ((flags & 0x40000000) != 0)
     {
-      if ( v37[8] != 0 )
-        v37[8] = 0;
-      else
-        g4_std_compat::ostream_write(v36, ",", 1);
-      v72 = *((float *)a1 + 46);
-      g4_std_compat::ostream_write(v36, "\"", 1);
-      g4_std_compat::ostream_write(v36, "outer_cone_angle", 16);
-      g4_std_compat::ostream_write(v36, "\":", 2);
-      g4_std::ostream::op_shl_double(v36, COERCE__INT64(v72));
-      v38 = *(char **)(a2 + 192);
-      if ( v59 != v38 )
-      {
-        if ( v38[8] != 0 )
-          v38[8] = 0;
-        else
-          g4_std_compat::ostream_write(v36, ",", 1);
-        v58 = *((float *)a1 + 47);
-        g4_std_compat::ostream_write(v36, "\"", 1);
-        g4_std_compat::ostream_write(v36, "outer_cone_gain", 15);
-        g4_std_compat::ostream_write(v36, "\":", 2);
-        g4_std::ostream::op_shl_double(v36, COERCE__INT64(v58));
-        v16 = *(char **)(a2 + 192);
-LABEL_43:
-        if ( v59 == v16 || v60 == *(uint32_t *)(a2 + 200) )
-          goto LABEL_15;
-        v53 = v16;
-        sub_1901940(v16);
-        opDelete(v53);
-        v17 = *(void **)(a2 + 200);
-        sub_1901940(v17);
-        opDelete(v17);
-        g4_std_compat::ostream_write(a2 + 12, "}", 1);
-        goto LABEL_11;
-      }
+        if (JsonWriteIntField(serializer, "relative", static_cast<int32_t>(src->isRelative)))
+            if (JsonWriteFloatField(serializer, "max_distance", src->maxDistance))
+                if (JsonWriteFloatField(serializer, "reference_distance", src->referenceDistance))
+                    if (JsonWriteFloatField(serializer, "rolloff_factor", src->rolloffFactor))
+                        JsonWriteBoolField(serializer, "enhanced", src->enhanced3dEnabled);
     }
-  }
-LABEL_15:
-  vox::Mutex::Unlock((vox::DriverCallbackSourceInterface::Self *)((char *)a1 + 20));
-  return 0;
+
+    bool closeObjects = true;
+    if ((static_cast<uint32_t>(flags) & 0x80000000u) != 0)
+    {
+        closeObjects = false;
+        if (JsonWriteFloatField(serializer, "inner_cone_angle", src->innerConeAngle))
+            if (JsonWriteFloatField(serializer, "outer_cone_angle", src->outerConeAngle))
+                if (JsonWriteFloatField(serializer, "outer_cone_gain", src->outerConeGain))
+                    closeObjects = true;
+    }
+
+    if (closeObjects)
+    {
+        JsonEndObject(serializer);
+        JsonEndObject(serializer);
+    }
+
+    vox::Mutex::Unlock(&src->mutex);
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackSourceInterface::GetStereoPanning  (binary VA: 0x10016f0)
 // Original: vox::DriverCallbackSourceInterface::GetStereoPanning
 // ----------------------------------------------------------------------------
-void vox::DriverCallbackSourceInterface::GetStereoPanning(vox::DriverCallbackSourceInterface::Self *self, int *a2, int *a3)
+void vox::DriverCallbackSourceInterface::GetStereoPanning(
+    vox::DriverCallbackSourceInterface::Self *self, int *outLeftGain, int *outRightGain)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_10016f0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
+    const auto *src = reinterpret_cast<const DriverCallbackSourceLayout *>(self);
+    int32_t leftGain  = kCenterPanFixed;
+    int32_t rightGain = kCenterPanFixed;
+
+    if (src->isRelative != 0)
+    {
+        const float px   = src->pos[0];
+        const float py   = src->pos[1];
+        const float pz   = src->pos[2];
+        const float dist = static_cast<float>(std::sqrt(py * py + px * px + pz * pz));
+        if (dist > 0.0f)
+        {
+            const float rightNorm = static_cast<float>(std::sqrt(((px / dist) + 1.0f) * 0.5f));
+            const float leftNorm  = static_cast<float>(std::sqrt(1.0f - rightNorm * rightNorm));
+            rightGain = static_cast<int32_t>(rightNorm * kFixedOneF);
+            leftGain  = static_cast<int32_t>(leftNorm * kFixedOneF);
+        }
+    }
+    else
+    {
+        const ListenerParametersLayout &listener = ListenerParams();
+        const float dx   = src->pos[0] - listener.pos[0];
+        const float dy   = src->pos[1] - listener.pos[1];
+        const float dz   = src->pos[2] - listener.pos[2];
+        const float dist = static_cast<float>(std::sqrt(dy * dy + dx * dx + dz * dz));
+
+        // Right vector = lookAt x up.
+        const float rightX   = listener.lookAt[1] * listener.up[2] - listener.up[1] * listener.lookAt[2];
+        const float rightY   = listener.lookAt[2] * listener.up[0] - listener.up[2] * listener.lookAt[0];
+        const float rightZ   = listener.up[1] * listener.lookAt[0] - listener.up[0] * listener.lookAt[1];
+        const float rightLen = static_cast<float>(std::sqrt(rightY * rightY + rightX * rightX + rightZ * rightZ));
+
+        if (dist > 0.0f && rightLen > 0.0f)
+        {
+            const float pan = ((dy * rightY + dx * rightX + rightZ * dz) / rightLen) / dist;
+            const float rightNorm = static_cast<float>(std::sqrt((pan + 1.0f) * 0.5f));
+            const float leftNorm  = static_cast<float>(std::sqrt(1.0f - rightNorm * rightNorm));
+            rightGain = static_cast<int32_t>(rightNorm * kFixedOneF);
+            leftGain  = static_cast<int32_t>(leftNorm * kFixedOneF);
+        }
+    }
+
+    *outLeftGain  = leftGain;
+    *outRightGain = rightGain;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackSourceInterface::GetNormalizedPosition  (binary VA: 0x1001990)
 // Original: vox::DriverCallbackSourceInterface::GetNormalizedPosition
 // ----------------------------------------------------------------------------
-void vox::DriverCallbackSourceInterface::GetNormalizedPosition(vox::DriverCallbackSourceInterface::Self *self, float *a2, float *a3, float *a4)
+void vox::DriverCallbackSourceInterface::GetNormalizedPosition(
+    vox::DriverCallbackSourceInterface::Self *self, float *outX, float *outY, float *outZ)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1001990)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
+    const auto *src = reinterpret_cast<const DriverCallbackSourceLayout *>(self);
+    if (src->isRelative != 0)
+    {
+        const float px   = src->pos[0];
+        const float py   = src->pos[1];
+        const float pz   = src->pos[2];
+        const float dist = static_cast<float>(std::sqrt(py * py + px * px + pz * pz));
+        if (dist <= 0.0f)
+        {
+            *outX = 0.0f;
+            *outY = 0.0f;
+            *outZ = 0.0f;
+        }
+        else
+        {
+            const float invDist = 1.0f / dist;
+            *outX = px * invDist;
+            *outY = py * invDist;
+            *outZ = invDist * pz;
+        }
+        return;
+    }
+
+    const ListenerParametersLayout &listener = ListenerParams();
+    const float dx   = src->pos[0] - listener.pos[0];
+    const float dy   = src->pos[1] - listener.pos[1];
+    const float dz   = src->pos[2] - listener.pos[2];
+    const float dist = static_cast<float>(std::sqrt(dy * dy + dx * dx + dz * dz));
+
+    // Listener orthonormal basis: right = lookAt x up, orthoUp = right x lookAt.
+    const float rightX = listener.up[2] * listener.lookAt[1] - listener.up[1] * listener.lookAt[2];
+    const float rightY = listener.up[0] * listener.lookAt[2] - listener.up[2] * listener.lookAt[0];
+    const float rightZ = listener.up[1] * listener.lookAt[0] - listener.up[0] * listener.lookAt[1];
+
+    const float orthoUpX = rightY * listener.lookAt[2] - rightZ * listener.lookAt[1];
+    const float orthoUpY = rightZ * listener.lookAt[0] - rightX * listener.lookAt[2];
+    const float orthoUpZ = rightX * listener.lookAt[1] - rightY * listener.lookAt[0];
+
+    const float lookLen    = static_cast<float>(std::sqrt(
+        listener.lookAt[1] * listener.lookAt[1] + listener.lookAt[0] * listener.lookAt[0] + listener.lookAt[2] * listener.lookAt[2]));
+    const float rightLen   = static_cast<float>(std::sqrt(rightY * rightY + rightX * rightX + rightZ * rightZ));
+    const float orthoUpLen = static_cast<float>(std::sqrt(orthoUpY * orthoUpY + orthoUpX * orthoUpX + orthoUpZ * orthoUpZ));
+
+    if (dist <= 0.0f || lookLen <= 0.0f || orthoUpLen <= 0.0f || rightLen <= 0.0f)
+    {
+        *outX = 0.0f;
+        *outY = 0.0f;
+        *outZ = 0.0f;
+        return;
+    }
+
+    const float invDist = 1.0f / dist;
+    const float nx = dx * invDist;
+    const float ny = dy * invDist;
+    const float nz = invDist * dz;
+
+    *outX = (rightY * ny + rightX * nx + rightZ * nz) / rightLen;
+    *outY = (orthoUpY * ny + orthoUpX * nx + orthoUpZ * nz) / orthoUpLen;
+    *outZ = (ny * listener.lookAt[1] + nx * listener.lookAt[0] + nz * listener.lookAt[2]) / lookLen;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackSourceInterface::GetNbAvailableSamples  (binary VA: 0x1001d30)
 // Original: vox::DriverCallbackSourceInterface::GetNbAvailableSamples
 // ----------------------------------------------------------------------------
-int vox::DriverCallbackSourceInterface::GetNbAvailableSamples(vox::DriverCallbackSourceInterface::Self *self, int a2)
+int vox::DriverCallbackSourceInterface::GetNbAvailableSamples(
+    vox::DriverCallbackSourceInterface::Self *self, int requestedFrames)
 {
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v9;
-  int v10;
-  int v11;
+    const auto *src = reinterpret_cast<const DriverCallbackSourceLayout *>(self);
+    const int32_t bufCount = src->bufferCount;
+    if (bufCount <= 0)
+        return -1;
 
-  v2 = *((uint32_t *)self + 24);
-  v9 = *((uint32_t *)self + 22);
-  v3 = -1;
-  if ( v9 <= 0 )
-    return v3;
-  v11 = *((uint32_t *)self + 29);
-  v4 = v11 + 24 * v2;
-  v3 = 0;
-  if ( *(uint8_t *)(v4 + 20) != 0 )
-    return v3;
-  v10 = *((uint32_t *)self + 28);
-  v5 = 0;
-  v3 = (int32_t)*(uint32_t *)(v4 + 4) / v10 - *(uint32_t *)(v4 + 16);
-  if ( a2 > v3 )
-  {
-    while ( ++v5 != v9 )
+    int32_t idx = src->readBufferIndex;
+    const SourceBufferSlot *slots = src->buffersBegin;
+    if (slots[idx].isFree)
+        return 0;
+
+    const int32_t bytesPerFrame = src->bytesPerFrame;
+    int32_t available = static_cast<int32_t>(slots[idx].byteLength) / bytesPerFrame - slots[idx].frameOffset;
+    if (available >= requestedFrames)
+        return requestedFrames;
+
+    for (int32_t step = 1; step < bufCount; ++step)
     {
-      v6 = 3 * ((v2 + 1) % v9);
-      v2 = (v2 + 1) % v9;
-      v7 = v11 + 8 * v6;
-      if ( *(uint8_t *)(v7 + 20) != 0 )
-        return v3;
-      v3 += (int32_t)*(uint32_t *)(v7 + 4) / v10 - *(uint32_t *)(v7 + 16);
-      if ( v3 >= a2 )
-        return a2;
+        idx = (idx + 1) % bufCount;
+        if (slots[idx].isFree)
+            return available;
+
+        available += static_cast<int32_t>(slots[idx].byteLength) / bytesPerFrame - slots[idx].frameOffset;
+        if (available >= requestedFrames)
+            return requestedFrames;
     }
+
     return -1;
-  }
-  return a2;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackSourceInterface::FillBufferMono16NoInter  (binary VA: 0x1001df0)
 // Original: vox::DriverCallbackSourceInterface::FillBufferMono16NoInter
 // ----------------------------------------------------------------------------
-void vox::DriverCallbackSourceInterface::FillBufferMono16NoInter(vox::DriverCallbackSourceInterface::Self *self, int *a2, int a3)
+void vox::DriverCallbackSourceInterface::FillBufferMono16NoInter(
+    vox::DriverCallbackSourceInterface::Self *self, int *outMixBuf, int frameCount)
 {
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int NbAvailableSamples;
-  vox::DriverCallbackSourceInterface::Self *v9;
-  int v10;
-  char v11;
-  __m128i v12;
-  int v13;
-  uint32_t *v14;
-  int v15;
-  int v16;
-  int16_t *v17;
-  int *v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  unsigned int v23;
-  unsigned int v24;
-  __m128i v25;
-  __m128i v26;
-  __m128i v27;
-  __m128i v28;
-  __m128i v29;
-  __m128i v30;
-  __m128i v31;
-  __m128i v32;
-  __m128i v33;
-  int v34;
-  int v35;
-  int v36;
-  int v37;
-  vox::VoxThread::Self *v38;
-  int v39;
-  int *v40;
-  int v41;
-  int v42;
-  int v43;
-  int64_t v44;
-  alignas(16) __m128i v45;
-  int *v46;
-  int v47;
-  int v48;
-  int v49;
-  int v50;
-  union { alignas(16) int v51; __m128i v52; };
-  union { alignas(16) int v53; __m128i v54; };
-  union { alignas(16) int v55; __m128i v56; };
-  alignas(8) int v57;
-  int v58[4];
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    if (src->state != kStatePlaying || src->buffersBegin[src->readBufferIndex].isFree)
+        return;
 
-  vox::VoxThread::GetCurThreadId(v38);
-  sub_BA06A0();
-  if ( *((uint32_t *)self + 25) == 1 )
-  {
-    v4 = *((uint32_t *)self + 29) + 24 * *((uint32_t *)self + 24);
-    if ( *(uint8_t *)(v4 + 20) == 0 )
+    SourceBufferSlot &firstSlot = src->buffersBegin[src->readBufferIndex];
+    if (firstSlot.fracPhase != 0)
     {
-      v5 = *((uint32_t *)self + 13);
-      if ( *(uint32_t *)(v4 + 12) != 0 )
-      {
-        ++*(uint32_t *)(v4 + 16);
-        *(uint32_t *)(*((uint32_t *)self + 29) + 24 * *((uint32_t *)self + 24) + 12) = 0;
-      }
-      v6 = (vox::DriverCallbackSourceInterface::GetDistanceGain(self) * v5) >> 14;
-      v7 = (vox::DriverCallbackSourceInterface::GetDirectionalGain(self) * v6) >> 14;
-      vox::DriverCallbackSourceInterface::GetStereoPanning(self, &v57, v58);
-      HIDWORD(v44) = (v7 * v58[0]) >> 14;
-      LODWORD(v44) = (v57 * v7) >> 14;
-      NbAvailableSamples = vox::DriverCallbackSourceInterface::GetNbAvailableSamples(self, a3);
-      if ( a3 > NbAvailableSamples )
-      {
-        v10 = *((uint32_t *)self + 11);
-        v49 = NbAvailableSamples - v10;
-        if ( NbAvailableSamples - v10 < 0 )
+        ++firstSlot.frameOffset;
+        firstSlot.fracPhase = 0;
+    }
+
+    const int32_t distGain = (vox::DriverCallbackSourceInterface::GetDistanceGain(self) * src->targetGainFixed) >> 14;
+    const int32_t dirGain  = (vox::DriverCallbackSourceInterface::GetDirectionalGain(self) * distGain) >> 14;
+
+    int panLeft = 0, panRight = 0;
+    vox::DriverCallbackSourceInterface::GetStereoPanning(self, &panLeft, &panRight);
+    const int32_t targetLeft  = (panLeft * dirGain) >> 14;
+    const int32_t targetRight = (dirGain * panRight) >> 14;
+
+    const int32_t available = vox::DriverCallbackSourceInterface::GetNbAvailableSamples(self, frameCount);
+    const int32_t rampLimit = src->rampSamples;
+    int32_t fadeOutStart = frameCount + 1;
+    int32_t fadeOutLen   = 0;
+    if (available < frameCount)
+    {
+        if (available - rampLimit < 0)
         {
-          v39 = NbAvailableSamples;
-          v49 = 0;
+            fadeOutStart = 0;
+            fadeOutLen   = available;
         }
         else
         {
-          v39 = *((uint32_t *)self + 11);
+            fadeOutStart = available - rampLimit;
+            fadeOutLen   = rampLimit;
         }
-        v9 = self;
-      }
-      else
-      {
-        v39 = 0;
-        v49 = a3 + 1;
-        v9 = self;
-        v10 = *((uint32_t *)self + 11);
-      }
-      v11 = *((uint8_t *)v9 + 49);
-      if ( v11 != 0 )
-      {
-        *((uint32_t *)v9 + 14) = 0;
-        *((uint32_t *)v9 + 15) = 0;
-        v51 = 0;
-        v53 = 0;
-      }
-      else
-      {
-        v53 = *((uint32_t *)v9 + 14);
-        v51 = *((uint32_t *)v9 + 15);
-      }
-      v43 = v49;
-      if ( v49 >= v10 )
-      {
-        if ( v10 > a3 )
-          v10 = a3;
-        v43 = v10;
-      }
-      if ( *((uint8_t *)self + 48) != 0 || v11 != 0 )
-      {
-        *((uint8_t *)self + 49) = 0;
-        v42 = 0;
-        v47 = 0;
-        if ( v43 > 0 )
-        {
-          v47 = ((int)v44 - v53) / v43;
-          v37 = (int32_t)((HIDWORD(v44) - v51)) / v43;
-          v42 = v37;
-          if ( v47 == 0 )
-          {
-            if ( (int)v44 > v53 )
-            {
-              v43 = v44 - v53;
-              v47 = 1;
-            }
-            else if ( (int)v44 < v53 )
-            {
-              v47 = -1;
-              v43 = v53 - v44;
-            }
-          }
-          if ( v37 == 0 )
-          {
-            if ( SHIDWORD(v44) > v51 )
-            {
-              v43 = HIDWORD(v44) - v51;
-              v42 = 1;
-            }
-            else if ( SHIDWORD(v44) < v51 )
-            {
-              v42 = -1;
-              v43 = v51 - HIDWORD(v44);
-            }
-          }
-        }
-      }
-      else
-      {
-        *((uint8_t *)self + 48) = 1;
-        v51 = HIDWORD(v44);
-        v53 = v44;
-        v42 = 0;
-        v47 = 0;
-      }
-      if ( a3 > 0 )
-      {
-        v41 = 0;
-        v12 = _mm_shuffle_epi32(_mm_cvtsi32_si128(v44), 0);
-        v45 = _mm_shuffle_epi32(_mm_cvtsi32_si128(HIDWORD(v44)), 0);
-        do
-        {
-          v13 = *((uint32_t *)self + 24);
-          v14 = (uint32_t *)(*((uint32_t *)self + 29) + 24 * v13);
-          v15 = v14[4];
-          v16 = ((int)v14[1] >> 1) - v15;
-          v48 = v16;
-          if ( a3 <= v16 )
-            v16 = a3;
-          v50 = v16;
-          v17 = (int16_t *)(*v14 + 2 * v15);
-          if ( (v42 | v47) != 0 || v39 > 0 )
-          {
-            if ( v16 > 0 )
-            {
-              v18 = a2;
-              v46 = a2;
-              v55 = 0;
-              v19 = v42;
-              v20 = v41;
-              do
-              {
-                if ( v20 == v49 )
-                {
-                  v47 = ((v53 / v39) >> 31) - (((v53 / v39) >> 31) ^ (v53 / v39));
-                  v19 = ((v51 / v39) >> 31) - (((v51 / v39) >> 31) ^ (v51 / v39));
-                }
-                if ( v20 >= v49 || v20 < v43 )
-                {
-                  v51 += v19;
-                  v53 += v47;
-                }
-                ++v20;
-                ++v55;
-                *v18 += (v53 * *v17) >> 14;
-                v21 = *v17++;
-                v18[1] += (v51 * v21) >> 14;
-                v18 += 2;
-              }
-              while ( v55 != v50 );
-              v42 = v19;
-              v41 += v50;
-              a2 = &v46[2 * v50];
-              v13 = *((uint32_t *)self + 24);
-            }
-          }
-          else
-          {
-            v51 = 0;
-            v53 = 0;
-            if ( v44 != 0 )
-            {
-              v51 = HIDWORD(v44);
-              v53 = v44;
-              if ( v16 > 0 )
-              {
-                v40 = &a2[2 * v16];
-                if ( 8 * ((unsigned int)v16 >> 3) != 0
-                  && (v17 > (int16_t *)v40 || a2 > (int *)&v17[v16])
-                  && (unsigned int)v16 > 7 )
-                {
-                  v23 = 0;
-                  v24 = 0;
-                  do
-                  {
-                    v25 = *(__m128i *)&v17[v23 / 2];
-                    v54 = *(__m128i *)&a2[v23 + 8];
-                    v26 = _mm_cmpgt_epi16(g4_m128_from<__m128i>(0LL), v25);
-                    ++v24;
-                    v27 = _mm_unpacklo_epi16(v25, v26);
-                    v28 = _mm_unpackhi_epi16(v25, v26);
-                    v52 = *(__m128i *)&a2[v23 + 12];
-                    v29 = *(__m128i *)&a2[v23];
-                    v56 = *(__m128i *)&a2[v23 + 4];
-                    v30 = _mm_add_epi32(
-                            g4_m128_from<__m128i>(_mm_shuffle_ps(g4_m128_raw(G4_BITCAST<__m128>(v29)),g4_m128_raw(G4_BITCAST<__m128>(v56)), 136)),
-                            _mm_srai_epi32(
-                              _mm_unpacklo_epi32(
-                                _mm_shuffle_epi32(_mm_mul_epu32(v12, v27), 8),
-                                _mm_shuffle_epi32(_mm_mul_epu32(_mm_srli_si128(v27, 4), _mm_srli_si128(v12, 4)), 8)),
-                              0xEu));
-                    v31 = _mm_add_epi32(
-                            g4_m128_from<__m128i>(_mm_shuffle_ps(g4_m128_raw(G4_BITCAST<__m128>(v54)),g4_m128_raw(G4_BITCAST<__m128>(v52)), 136)),
-                            _mm_srai_epi32(
-                              _mm_unpacklo_epi32(
-                                _mm_shuffle_epi32(_mm_mul_epu32(v12, v28), 8),
-                                _mm_shuffle_epi32(_mm_mul_epu32(_mm_srli_si128(v28, 4), _mm_srli_si128(v12, 4)), 8)),
-                              0xEu));
-                    v32 = _mm_add_epi32(
-                            g4_m128_from<__m128i>(_mm_shuffle_ps(g4_m128_raw(G4_BITCAST<__m128>(v29)),g4_m128_raw(G4_BITCAST<__m128>(v56)), 221)),
-                            _mm_srai_epi32(
-                              _mm_unpacklo_epi32(
-                                _mm_shuffle_epi32(_mm_mul_epu32(v45, v27), 8),
-                                _mm_shuffle_epi32(_mm_mul_epu32(_mm_srli_si128(v27, 4), _mm_srli_si128(v45, 4)), 8)),
-                              0xEu));
-                    v33 = _mm_add_epi32(
-                            g4_m128_from<__m128i>(_mm_shuffle_ps(g4_m128_raw(G4_BITCAST<__m128>(v54)),g4_m128_raw(G4_BITCAST<__m128>(v52)), 221)),
-                            _mm_srai_epi32(
-                              _mm_unpacklo_epi32(
-                                _mm_shuffle_epi32(_mm_mul_epu32(v45, v28), 8),
-                                _mm_shuffle_epi32(_mm_mul_epu32(_mm_srli_si128(v28, 4), _mm_srli_si128(v45, 4)), 8)),
-                              0xEu));
-                    *(__m128i *)&a2[v23 + 4] = _mm_unpackhi_epi32(v30, v32);
-                    *(__m128i *)&a2[v23] = _mm_unpacklo_epi32(v30, v32);
-                    *(__m128i *)&a2[v23 + 8] = _mm_unpacklo_epi32(v31, v33);
-                    *(__m128i *)&a2[v23 + 12] = _mm_unpackhi_epi32(v31, v33);
-                    v23 += 16;
-                  }
-                  while ( v24 < (unsigned int)v16 >> 3 );
-                  v34 = 8 * ((unsigned int)v16 >> 3);
-                  a2 += 16 * ((unsigned int)v16 >> 3);
-                  v17 += 8 * ((unsigned int)v16 >> 3);
-                  if ( v16 != v34 )
-                  {
-                    do
-                    {
-LABEL_43:
-                      ++v34;
-                      *a2 += ((int)v44 * *v17) >> 14;
-                      v35 = *v17++;
-                      a2[1] += ((int32_t)(HIDWORD(v44) * v35)) >> 14;
-                      a2 += 2;
-                    }
-                    while ( v16 > v34 );
-                  }
-                  v51 = HIDWORD(v44);
-                  v53 = v44;
-                  a2 = v40;
-                  v13 = *((uint32_t *)self + 24);
-                  goto LABEL_32;
-                }
-                v34 = 0;
-                goto LABEL_43;
-              }
-            }
-          }
-LABEL_32:
-          *((uint32_t *)self + 27) += 2 * v50;
-          v22 = *((uint32_t *)self + 29) + 24 * v13;
-          if ( v48 == v50 )
-          {
-            *(uint8_t *)(v22 + 20) = 1;
-            v36 = ((int32_t)(*((uint32_t *)self + 24) + 1)) % (int32_t)(*((uint32_t *)self + 22));
-            *((uint32_t *)self + 24) = v36;
-            if ( *(uint8_t *)(*((uint32_t *)self + 29) + 24 * v36 + 20) != 0 )
-              break;
-          }
-          else
-          {
-            *(uint32_t *)(v22 + 16) += v50;
-          }
-          a3 -= v50;
-        }
-        while ( a3 > 0 );
-      }
-      *((uint32_t *)self + 14) = v53;
-      *((uint32_t *)self + 15) = v51;
     }
-  }
-  sub_BA06B0();
+
+    int32_t rampLen = fadeOutStart;
+    if (rampLen >= rampLimit)
+        rampLen = (rampLimit > frameCount) ? frameCount : rampLimit;
+
+    int32_t curLeft = 0, curRight = 0, stepLeft = 0, stepRight = 0;
+    ComputeMonoGainRamps(src, targetLeft, targetRight, rampLen, curLeft, curRight, stepLeft, stepRight);
+
+    int32_t sampleIdx = 0;
+    int32_t remaining = frameCount;
+    while (remaining > 0)
+    {
+        SourceBufferSlot &slot = src->buffersBegin[src->readBufferIndex];
+        const int32_t slotFrames = (static_cast<int32_t>(slot.byteLength) >> 1) - slot.frameOffset;
+        const int32_t chunkFrames = (remaining <= slotFrames) ? remaining : slotFrames;
+        const auto *pcm = reinterpret_cast<const int16_t *>(slot.data) + slot.frameOffset;
+
+        if ((stepLeft | stepRight) != 0 || fadeOutLen > 0)
+        {
+            for (int32_t i = 0; i < chunkFrames; ++i)
+            {
+                if (sampleIdx == fadeOutStart)
+                {
+                    stepLeft  = NegAbsDiv(curLeft, fadeOutLen);
+                    stepRight = NegAbsDiv(curRight, fadeOutLen);
+                }
+                if (sampleIdx >= fadeOutStart || sampleIdx < rampLen)
+                {
+                    curLeft  += stepLeft;
+                    curRight += stepRight;
+                }
+                ++sampleIdx;
+                const int32_t s = pcm[i];
+                outMixBuf[0] += (curLeft * s) >> 14;
+                outMixBuf[1] += (curRight * s) >> 14;
+                outMixBuf += 2;
+            }
+        }
+        else
+        {
+            curLeft  = 0;
+            curRight = 0;
+            if ((targetLeft | targetRight) != 0)
+            {
+                curLeft  = targetLeft;
+                curRight = targetRight;
+                for (int32_t i = 0; i < chunkFrames; ++i)
+                {
+                    const int32_t s = pcm[i];
+                    outMixBuf[0] += (targetLeft * s) >> 14;
+                    outMixBuf[1] += (targetRight * s) >> 14;
+                    outMixBuf += 2;
+                }
+            }
+        }
+
+        src->byteOffset += 2 * chunkFrames;
+        if (slotFrames == chunkFrames)
+        {
+            slot.isFree = true;
+            src->readBufferIndex = (src->readBufferIndex + 1) % src->bufferCount;
+            if (src->buffersBegin[src->readBufferIndex].isFree)
+                break;
+        }
+        else
+        {
+            slot.frameOffset += chunkFrames;
+        }
+        remaining -= chunkFrames;
+    }
+
+    src->curGainLeftFixed  = curLeft;
+    src->curGainRightFixed = curRight;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackSourceInterface::FillBufferStereo16NoInter  (binary VA: 0x1002540)
 // Original: vox::DriverCallbackSourceInterface::FillBufferStereo16NoInter
 // ----------------------------------------------------------------------------
-void vox::DriverCallbackSourceInterface::FillBufferStereo16NoInter(vox::DriverCallbackSourceInterface::Self *self, int *a2, int a3)
+void vox::DriverCallbackSourceInterface::FillBufferStereo16NoInter(
+    vox::DriverCallbackSourceInterface::Self *self, int *outMixBuf, int frameCount)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1002540)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    if (src->state != kStatePlaying || src->buffersBegin[src->readBufferIndex].isFree)
+        return;
+
+    SourceBufferSlot &firstSlot = src->buffersBegin[src->readBufferIndex];
+    if (firstSlot.fracPhase != 0)
+    {
+        ++firstSlot.frameOffset;
+        firstSlot.fracPhase = 0;
+    }
+
+    const int32_t available = vox::DriverCallbackSourceInterface::GetNbAvailableSamples(self, frameCount);
+    const int32_t rampLimit = src->rampSamples;
+    int32_t fadeOutStart = frameCount + 1;
+    int32_t fadeOutLen   = 0;
+    if (available < frameCount)
+    {
+        if (available - rampLimit < 0)
+        {
+            fadeOutStart = 0;
+            fadeOutLen   = available;
+        }
+        else
+        {
+            fadeOutStart = available - rampLimit;
+            fadeOutLen   = rampLimit;
+        }
+    }
+
+    int32_t rampLen = fadeOutStart;
+    if (rampLen >= rampLimit)
+        rampLen = (rampLimit > frameCount) ? frameCount : rampLimit;
+
+    int32_t curGain = 0, stepGain = 0;
+    ComputeStereoGainRamp(src, rampLen, curGain, stepGain);
+
+    int32_t sampleIdx = 0;
+    int32_t remaining = frameCount;
+    while (remaining > 0)
+    {
+        SourceBufferSlot &slot = src->buffersBegin[src->readBufferIndex];
+        const int32_t slotFrames  = (static_cast<int32_t>(slot.byteLength) >> 2) - slot.frameOffset;
+        const int32_t chunkFrames = (remaining <= slotFrames) ? remaining : slotFrames;
+        const auto *pcm = reinterpret_cast<const int16_t *>(slot.data) + 2 * slot.frameOffset;
+
+        if (stepGain != 0 || fadeOutLen > 0)
+        {
+            for (int32_t i = 0; i < chunkFrames; ++i)
+            {
+                if (sampleIdx == fadeOutStart)
+                    stepGain = NegAbsDiv(curGain, fadeOutLen);
+                if (sampleIdx >= fadeOutStart || sampleIdx < rampLen)
+                    curGain += stepGain;
+                ++sampleIdx;
+                outMixBuf[0] += (curGain * pcm[2 * i]) >> 14;
+                outMixBuf[1] += (curGain * pcm[2 * i + 1]) >> 14;
+                outMixBuf += 2;
+            }
+        }
+        else
+        {
+            curGain = src->targetGainFixed;
+            if (curGain != 0)
+            {
+                for (int32_t i = 0; i < chunkFrames; ++i)
+                {
+                    outMixBuf[0] += (curGain * pcm[2 * i]) >> 14;
+                    outMixBuf[1] += (curGain * pcm[2 * i + 1]) >> 14;
+                    outMixBuf += 2;
+                }
+            }
+        }
+
+        src->byteOffset += 4 * chunkFrames;
+        if (slotFrames == chunkFrames)
+        {
+            slot.isFree = true;
+            src->readBufferIndex = (src->readBufferIndex + 1) % src->bufferCount;
+            if (src->buffersBegin[src->readBufferIndex].isFree)
+                break;
+        }
+        else
+        {
+            slot.frameOffset += chunkFrames;
+        }
+        remaining -= chunkFrames;
+    }
+
+    src->curGainLeftFixed = curGain;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackSourceInterface::GetWorkData  (binary VA: 0x1002b70)
 // Original: vox::DriverCallbackSourceInterface::GetWorkData
 // ----------------------------------------------------------------------------
-int vox::DriverCallbackSourceInterface::GetWorkData(vox::DriverCallbackSourceInterface::Self *self, uint8_t *a2, int a3, int a4)
+int vox::DriverCallbackSourceInterface::GetWorkData(
+    vox::DriverCallbackSourceInterface::Self *self, uint8_t *outWorkBuf, int requestedBytes, int phaseAdvanceFixed)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1002b70)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    if (src->buffersBegin[src->readBufferIndex].isFree)
+        return 0;
+
+    int32_t bytesCopied = 0;
+    if (requestedBytes > 0)
+    {
+        int32_t remainingBytes = requestedBytes;
+        int32_t advanceFixed   = phaseAdvanceFixed;
+
+        while (true)
+        {
+            SourceBufferSlot &slot = src->buffersBegin[src->readBufferIndex];
+            const uint32_t consumedBytes  = static_cast<uint32_t>(slot.frameOffset * src->bytesPerFrame);
+            const int32_t  availableBytes = static_cast<int32_t>(slot.byteLength - consumedBytes);
+            const uint8_t *srcPtr         = slot.data + consumedBytes;
+
+            if (availableBytes > remainingBytes)
+            {
+                std::memcpy(outWorkBuf + (requestedBytes - remainingBytes), srcPtr, static_cast<size_t>(remainingBytes));
+                slot.fracPhase   += advanceFixed;
+                slot.frameOffset += slot.fracPhase >> 14;
+                slot.fracPhase   &= 0x3fff;
+                bytesCopied = requestedBytes;
+                break;
+            }
+
+            const int32_t writePos = requestedBytes - remainingBytes;
+            std::memcpy(outWorkBuf + writePos, srcPtr, static_cast<size_t>(availableBytes));
+            remainingBytes -= availableBytes;
+
+            slot.fracPhase   += advanceFixed;
+            slot.frameOffset += slot.fracPhase >> 14;
+            slot.fracPhase   &= 0x3fff;
+
+            const int32_t slotTotalFrames = static_cast<int32_t>(slot.byteLength) / src->bytesPerFrame;
+            advanceFixed = slot.fracPhase + ((slot.frameOffset - slotTotalFrames) << 14);
+
+            if (slot.frameOffset < slotTotalFrames)
+            {
+                const int32_t nextIdx = (src->readBufferIndex + 1) % src->bufferCount;
+                SourceBufferSlot &nextSlot = src->buffersBegin[nextIdx];
+                if (nextSlot.isFree)
+                {
+                    slot.isFree          = true;
+                    src->readBufferIndex = nextIdx;
+                    bytesCopied          = requestedBytes - remainingBytes;
+                }
+                else if (remainingBytes <= 0)
+                {
+                    bytesCopied = requestedBytes - remainingBytes;
+                }
+                else
+                {
+                    // Copy one overlap frame from the next buffer for linear interpolation.
+                    std::memcpy(
+                        outWorkBuf + writePos + availableBytes,
+                        nextSlot.data,
+                        static_cast<size_t>(src->bytesPerFrame));
+                    bytesCopied = requestedBytes - (remainingBytes - src->bytesPerFrame);
+                }
+                break;
+            }
+
+            slot.isFree          = true;
+            src->readBufferIndex = (src->readBufferIndex + 1) % src->bufferCount;
+            if (src->buffersBegin[src->readBufferIndex].isFree || remainingBytes <= 0)
+            {
+                bytesCopied = requestedBytes - remainingBytes;
+                break;
+            }
+        }
+    }
+
+    src->byteOffset += bytesCopied;
+    return bytesCopied;
 }
 
 // ----------------------------------------------------------------------------
@@ -1449,7 +1691,13 @@ int vox::DriverCallbackSourceInterface::GetWorkData(vox::DriverCallbackSourceInt
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::FreeAllBuffer(vox::DriverCallbackSourceInterface::Self *self)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_1002de0)((uint32_t)(uintptr_t)self);
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    for (int32_t i = 0; i < src->bufferCount; ++i)
+    {
+        src->buffersBegin[i].isFree = true;
+        src->readBufferIndex        = 0;
+        src->writeBufferIndex       = 0;
+    }
 }
 
 // ----------------------------------------------------------------------------
@@ -1458,7 +1706,17 @@ void vox::DriverCallbackSourceInterface::FreeAllBuffer(vox::DriverCallbackSource
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::Stop(vox::DriverCallbackSourceInterface::Self *self)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_1002e60)((uint32_t)(uintptr_t)self);
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    vox::Mutex::Lock(&src->mutex);
+    if (src->state != kStateError)
+    {
+        src->state = kStateStopped;
+        vox::DriverCallbackSourceInterface::FreeAllBuffer(self);
+        src->byteOffset        = 0;
+        src->curGainRightFixed = 0;
+        src->curGainLeftFixed  = 0;
+    }
+    vox::Mutex::Unlock(&src->mutex);
 }
 
 // ----------------------------------------------------------------------------
@@ -1467,1054 +1725,852 @@ void vox::DriverCallbackSourceInterface::Stop(vox::DriverCallbackSourceInterface
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::Reset(vox::DriverCallbackSourceInterface::Self *self)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_1002f10)((uint32_t)(uintptr_t)self);
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    vox::Mutex::Lock(&src->mutex);
+    if (src->buffersEnd != src->buffersBegin)
+    {
+        src->state = kStateInitial;
+        vox::DriverCallbackSourceInterface::FreeAllBuffer(self);
+        src->byteOffset = 0;
+    }
+    vox::Mutex::Unlock(&src->mutex);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackSourceInterface::Set3DParameters  (binary VA: 0x1002fc0)
 // Original: vox::DriverCallbackSourceInterface::Set3DParameters
 // ----------------------------------------------------------------------------
-void vox::DriverCallbackSourceInterface::Set3DParameters(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, float a13, float a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, int a36, int a37, int a38, int a39)
+void vox::DriverCallbackSourceInterface::Set3DParameters(
+    int posX, int posY, int posZ,
+    int velX, int velY, int velZ,
+    int lookX, int lookY, int lookZ,
+    int upX, int upY, int upZ,
+    float dopplerFactor, float speedOfSound,
+    int distanceModel, int enableEnhanced3d,
+    int unused17, int unused18, int unused19, int unused20, int unused21,
+    int stereoPanPower, int stereoMaxDelayFront, int stereoMaxDelayBack,
+    int notchDepth, int notchDepthSide, int notchDepthBack, int notchDepthDist,
+    int notchWidth, int notchWidthSide, int notchWidthBack, int notchWidthDist,
+    int distWidthMin, int distWidthMax, int distWidthCurve, int distWidthSide, int distWidthBack,
+    int distFreq, int rolloffFactor)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1002fc0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7, (uint32_t)a8, (uint32_t)a9, (uint32_t)a10, (uint32_t)a11, (uint32_t)a12, COERCE_UNSIGNED_INT(a13), COERCE_UNSIGNED_INT(a14), (uint32_t)a15, (uint32_t)a16, (uint32_t)a17, (uint32_t)a18, (uint32_t)a19, (uint32_t)a20, (uint32_t)a21, (uint32_t)a22, (uint32_t)a23, (uint32_t)a24, (uint32_t)a25, (uint32_t)a26, (uint32_t)a27, (uint32_t)a28, (uint32_t)a29, (uint32_t)a30, (uint32_t)a31, (uint32_t)a32, (uint32_t)a33, (uint32_t)a34, (uint32_t)a35, (uint32_t)a36, (uint32_t)a37, (uint32_t)a38, (uint32_t)a39);
+    (void)unused17; (void)unused18; (void)unused19; (void)unused20; (void)unused21;
+
+    ListenerParametersLayout &listener = ListenerParams();
+    listener.pos[0]    = BitsToFloat(posX);
+    listener.pos[1]    = BitsToFloat(posY);
+    listener.pos[2]    = BitsToFloat(posZ);
+    listener.vel[0]    = BitsToFloat(velX);
+    listener.vel[1]    = BitsToFloat(velY);
+    listener.vel[2]    = BitsToFloat(velZ);
+    listener.lookAt[0] = BitsToFloat(lookX);
+    listener.lookAt[1] = BitsToFloat(lookY);
+    listener.lookAt[2] = BitsToFloat(lookZ);
+    listener.up[0]     = BitsToFloat(upX);
+    listener.up[1]     = BitsToFloat(upY);
+    listener.up[2]     = BitsToFloat(upZ);
+
+    vox::DriverCallbackSourceInterface::s_distanceModel      = static_cast<uintptr_t>(distanceModel);
+    vox::DriverCallbackSourceInterface::s_dopplerFactor      = dopplerFactor;
+    vox::DriverCallbackSourceInterface::s_enable3dSimulation = static_cast<uintptr_t>(enableEnhanced3d);
+
+    TweakParametersLayout &tweak = TweakParams();
+    tweak.stereoPanningPower  = BitsToFloat(stereoPanPower);
+    tweak.stereoMaxDelayFront = BitsToFloat(stereoMaxDelayFront);
+    tweak.stereoMaxDelayBack  = BitsToFloat(stereoMaxDelayBack);
+    tweak.notchDepth          = BitsToFloat(notchDepth);
+    tweak.notchDepthSide      = BitsToFloat(notchDepthSide);
+    tweak.notchDepthBack      = BitsToFloat(notchDepthBack);
+    tweak.notchDepthDistance  = BitsToFloat(notchDepthDist);
+    tweak.notchWidth          = BitsToFloat(notchWidth);
+    tweak.notchWidthSide      = BitsToFloat(notchWidthSide);
+    tweak.notchWidthBack      = BitsToFloat(notchWidthBack);
+    tweak.notchWidthDistance  = BitsToFloat(notchWidthDist);
+    tweak.distanceWidthMin    = BitsToFloat(distWidthMin);
+    tweak.distanceWidthMax    = BitsToFloat(distWidthMax);
+    tweak.distanceWidthCurve  = BitsToFloat(distWidthCurve);
+    tweak.distanceWidthSide   = BitsToFloat(distWidthSide);
+    tweak.distanceWidthBack   = BitsToFloat(distWidthBack);
+    tweak.distanceFrequency   = BitsToFloat(distFreq);
+    tweak.rolloffFactor       = BitsToFloat(rolloffFactor);
+
+    vox::DriverCallbackSourceInterface::s_alteredSpeedOfSound =
+        (dopplerFactor <= 0.0f) ? speedOfSound : (speedOfSound / dopplerFactor);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackSourceInterface::SetDriverCallbackPeriod  (binary VA: 0x1003180)
 // Original: vox::DriverCallbackSourceInterface::SetDriverCallbackPeriod
 // ----------------------------------------------------------------------------
-int vox::DriverCallbackSourceInterface::SetDriverCallbackPeriod(vox::DriverCallbackSourceInterface::Self *self)
+int vox::DriverCallbackSourceInterface::SetDriverCallbackPeriod(vox::DriverCallbackSourceInterface::Self *periodBits)
 {
-  int result;
+    float periodSec = 0.0f;
+    const uint32_t rawBits = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(periodBits));
+    std::memcpy(&periodSec, &rawBits, sizeof(periodSec));
 
-  result = (int)(float)(16384.0 * *(float *)&self);
-  vox::DriverCallbackSourceInterface::s_driverCallbackPeriod = result;
-  vox::MinibusDataGeneratorInterface::s_driverCallbackPeriod = result;
-  return result;
+    const int periodFixed = static_cast<int>(kFixedOneF * periodSec);
+    vox::DriverCallbackSourceInterface::s_driverCallbackPeriod = static_cast<uintptr_t>(periodFixed);
+    vox::MinibusDataGeneratorInterface::s_driverCallbackPeriod = static_cast<uint32_t>(periodFixed);
+    return periodFixed;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackSourceInterface::SetDriverSampleRate  (binary VA: 0x10031b0)
 // Original: vox::DriverCallbackSourceInterface::SetDriverSampleRate
 // ----------------------------------------------------------------------------
-void vox::DriverCallbackSourceInterface::SetDriverSampleRate(vox::DriverCallbackSourceInterface::Self *self)
+void vox::DriverCallbackSourceInterface::SetDriverSampleRate(vox::DriverCallbackSourceInterface::Self *sampleRateArg)
 {
-  vox::MiniBusManager::Self *Instance;
+    const uintptr_t rate = reinterpret_cast<uintptr_t>(sampleRateArg);
+    vox::DriverCallbackSourceInterface::s_driverSampleRate = rate;
+    vox::MinibusDataGeneratorInterface::s_driverSampleRate = static_cast<uint32_t>(rate);
 
-  vox::DriverCallbackSourceInterface::s_driverSampleRate = (uintptr_t)(uintptr_t)(self);
-  vox::MinibusDataGeneratorInterface::s_driverSampleRate = (int)(uintptr_t)(self);
-  Instance = vox::MiniBusManager::GetInstance();
-  if ( Instance != nullptr )
-    vox::MiniBusManager::SetMixingSampleRate(Instance, (int)(uintptr_t)(self));
+    vox::MiniBusManager::Self *busMgr = vox::MiniBusManager::GetInstance();
+    if (busMgr != nullptr)
+        vox::MiniBusManager::SetMixingSampleRate(busMgr, static_cast<int>(rate));
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackSourceInterface::FillBufferMono16  (binary VA: 0x1003dd0)
 // Original: vox::DriverCallbackSourceInterface::FillBufferMono16
 // ----------------------------------------------------------------------------
-void vox::DriverCallbackSourceInterface::FillBufferMono16(vox::DriverCallbackSourceInterface::Self *self, int *a2, int a3)
+void vox::DriverCallbackSourceInterface::FillBufferMono16(
+    vox::DriverCallbackSourceInterface::Self *self, int *outMixBuf, int frameCount)
 {
-  vox::DriverCallbackSourceInterface::Self *v3;
-  int v5;
-  int *WorkBuffer;
-  int WorkData;
-  int v8;
-  int v9;
-  char v10;
-  int v11;
-  int v12;
-  int v13;
-  int v14;
-  bool v15;
-  int v16;
-  int v17;
-  vox::VoxThread::Self *v18;
-  int v19;
-  union { int v20; int v21; };
-  int v22;
-  union { int v23; int v24; };
-  int v25;
-  union { int v26; int v27; };
-  int v28;
-  int v29;
-  union { int v30; int v31; int v32; };
-  int v33;
-  union { int DistanceGain; int v35; };
-  union { int DirectionalGain; int v37; };
-  int v38;
-  bool v39;
-  int v40;
-  int v41;
-  alignas(8) int v42;
-  int v43[8];
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    if (src->state != kStatePlaying || src->buffersBegin[src->readBufferIndex].isFree)
+        return;
 
-  v3 = self;
-  vox::VoxThread::GetCurThreadId(v18);
-  sub_BA06A0();
-  if ( *((uint32_t *)self + 25) == 1 && *(uint8_t *)(*((uint32_t *)self + 29) + 24 * *((uint32_t *)self + 24) + 20) == 0 )
-  {
-    v30 = *((uint32_t *)self + 13);
-    DistanceGain = vox::DriverCallbackSourceInterface::GetDistanceGain(self);
-    DirectionalGain = vox::DriverCallbackSourceInterface::GetDirectionalGain(self);
-    vox::DriverCallbackSourceInterface::GetStereoPanning(self, &v42, v43);
-    v38 = v43[0];
-    v40 = v42;
-    v23 = (((int32_t)(*((uint32_t *)self + 19) * a3)) >> 14) + 3;
-    v5 = *(uint32_t *)(*((uint32_t *)self + 29) + 24 * *((uint32_t *)self + 24) + 12);
-    v20 = *((uint32_t *)self + 19) * a3;
-    WorkBuffer = vox::DriverCallbackInterface::GetWorkBuffer(4 * v23);
-    if ( *WorkBuffer == 0 )
+    const int32_t baseGain = src->targetGainFixed;
+    const int32_t distGain = vox::DriverCallbackSourceInterface::GetDistanceGain(self);
+    const int32_t dirGain  = vox::DriverCallbackSourceInterface::GetDirectionalGain(self);
+
+    int panLeft = 0, panRight = 0;
+    vox::DriverCallbackSourceInterface::GetStereoPanning(self, &panLeft, &panRight);
+
+    const int32_t phaseAdvance = src->effectiveRateStepFixed * frameCount;
+    const int32_t workFrames   = (phaseAdvance >> 14) + 3;
+    int32_t phase = src->buffersBegin[src->readBufferIndex].fracPhase;
+
+    int *workBufInfo = vox::DriverCallbackInterface::GetWorkBuffer(4 * workFrames);
+    if (workBufInfo[0] == 0)
     {
-      *((uint32_t *)self + 25) = -1;
-      goto LABEL_2;
+        src->state = kStateError;
+        return;
     }
-    v19 = v20;
-    v21 = (int)(uintptr_t)(WorkBuffer);
-    WorkData = vox::DriverCallbackSourceInterface::GetWorkData(self, (uint8_t *)WorkBuffer[1], 2 * v23, v19);
-    v24 = *(uint32_t *)(v21 + 4);
-    v8 = ((WorkData / 2) << 14) / (int32_t)(*((uint32_t *)self + 19));
-    if ( a3 > v8 )
+
+    const int32_t workBytes = vox::DriverCallbackSourceInterface::GetWorkData(
+        self, reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(workBufInfo[1])), 2 * workFrames, phaseAdvance);
+    const auto *pcm = reinterpret_cast<const int16_t *>(static_cast<uintptr_t>(workBufInfo[1]));
+
+    const int32_t maxOutFrames = ((workBytes / 2) << 14) / src->effectiveRateStepFixed;
+    const int32_t rampLimit    = src->rampSamples;
+    int32_t outFrames    = frameCount;
+    int32_t fadeOutStart = frameCount + 1;
+    int32_t fadeOutLen   = 0;
+    bool    hasFadeOut   = false;
+    if (maxOutFrames < frameCount)
     {
-      v29 = v8 - 1;
-      v9 = *((uint32_t *)self + 11);
-      v28 = v29 - v9;
-      if ( v29 - v9 >= 0 )
-      {
-        v41 = *((uint32_t *)self + 11);
-        v10 = *((uint8_t *)self + 49);
-        v39 = v9 > 0;
-        if ( v10 == 0 )
-          goto LABEL_8;
-        goto LABEL_38;
-      }
-      v41 = v29;
-      v39 = v29 > 0;
-      v28 = 0;
-    }
-    else
-    {
-      v9 = *((uint32_t *)self + 11);
-      v39 = false;
-      v28 = a3 + 1;
-      v29 = a3;
-      v41 = 0;
-    }
-    v10 = *((uint8_t *)self + 49);
-    if ( v10 == 0 )
-    {
-LABEL_8:
-      v25 = *((uint32_t *)self + 14);
-      v26 = *((uint32_t *)self + 15);
-      goto LABEL_9;
-    }
-LABEL_38:
-    *((uint32_t *)self + 14) = 0;
-    *((uint32_t *)self + 15) = 0;
-    v26 = 0;
-    v25 = 0;
-LABEL_9:
-    v33 = v28;
-    if ( v28 >= v9 )
-    {
-      if ( v9 > a3 )
-        v9 = a3;
-      v33 = v9;
-    }
-    v11 = (DirectionalGain * ((DistanceGain * v30) >> 14)) >> 14;
-    v22 = (v11 * v38) >> 14;
-    v31 = (v40 * v11) >> 14;
-    if ( *((uint8_t *)self + 48) != 0 || v10 != 0 )
-    {
-      *((uint8_t *)self + 49) = 0;
-      if ( v33 <= 0 )
-      {
-        v37 = 0;
-        v35 = 0;
-      }
-      else
-      {
-        v35 = (v31 - v25) / v33;
-        v14 = (v22 - v26) / v33;
-        v37 = v14;
-        if ( v35 == 0 )
+        outFrames = maxOutFrames - 1;
+        if (outFrames - rampLimit < 0)
         {
-          if ( v31 > v25 )
-          {
-            v35 = 1;
-            v33 = v31 - v25;
-          }
-          else if ( v31 < v25 )
-          {
-            v35 = -1;
-            v33 = v25 - v31;
-          }
-        }
-        if ( v14 != 0 )
-        {
-          v15 = (v35 | v14) != 0;
+            fadeOutStart = 0;
+            fadeOutLen   = outFrames;
+            hasFadeOut   = outFrames > 0;
         }
         else
         {
-          if ( v22 > v26 )
-          {
-            v33 = v22 - v26;
-            v37 = 1;
-            goto LABEL_17;
-          }
-          if ( v22 < v26 )
-          {
-            v33 = v26 - v22;
-            v37 = -1;
-            goto LABEL_17;
-          }
-          v15 = v35 != 0;
+            fadeOutStart = outFrames - rampLimit;
+            fadeOutLen   = rampLimit;
+            hasFadeOut   = rampLimit > 0;
         }
-        if ( v15 )
-          goto LABEL_17;
-      }
+    }
+
+    int32_t rampLen = fadeOutStart;
+    if (rampLen >= rampLimit)
+        rampLen = (rampLimit > frameCount) ? frameCount : rampLimit;
+
+    const int32_t combinedGain = (dirGain * ((distGain * baseGain) >> 14)) >> 14;
+    const int32_t targetLeft   = (panLeft * combinedGain) >> 14;
+    const int32_t targetRight  = (combinedGain * panRight) >> 14;
+
+    int32_t curLeft = 0, curRight = 0, stepLeft = 0, stepRight = 0;
+    ComputeMonoGainRamps(src, targetLeft, targetRight, rampLen, curLeft, curRight, stepLeft, stepRight);
+
+    if ((stepLeft | stepRight) == 0 && !hasFadeOut)
+    {
+        curLeft  = 0;
+        curRight = 0;
+        if ((targetLeft | targetRight) != 0)
+        {
+            curLeft  = targetLeft;
+            curRight = targetRight;
+            for (int32_t i = 0; i < outFrames; ++i)
+            {
+                const int32_t idx    = phase >> 14;
+                const int32_t s0     = pcm[idx];
+                const int32_t sample = s0 + (((pcm[idx + 1] - s0) * (phase & 0x3fff)) >> 14);
+                outMixBuf[0] += (sample * targetLeft) >> 14;
+                outMixBuf[1] += (targetRight * sample) >> 14;
+                outMixBuf += 2;
+                phase += src->effectiveRateStepFixed;
+            }
+        }
     }
     else
     {
-      *((uint8_t *)self + 48) = 1;
-      v26 = (v11 * v38) >> 14;
-      v25 = (v40 * v11) >> 14;
-      v37 = 0;
-      v35 = 0;
-    }
-    if ( !v39 )
-    {
-      v26 = 0;
-      v25 = 0;
-      if ( (v22 | v31) != 0 )
-      {
-        v26 = v22;
-        v25 = v31;
-        if ( v29 > 0 )
+        for (int32_t i = 0; i < outFrames; ++i)
         {
-          v27 = 0;
-          do
-          {
-            ++v27;
-            v16 = *(int16_t *)(v24 + 2 * (v5 >> 14));
-            v17 = v16 + (((*(int16_t *)(v24 + 2 * (v5 >> 14) + 2) - v16) * (v5 & 0x3FFF)) >> 14);
-            v3 = self;
-            *a2 += (v17 * v31) >> 14;
-            a2[1] += (v22 * v17) >> 14;
-            a2 += 2;
-            v5 += *((uint32_t *)self + 19);
-          }
-          while ( v27 != v29 );
-          v26 = v22;
-          v25 = v31;
+            if (i == fadeOutStart)
+            {
+                stepLeft  = NegAbsDiv(curLeft, fadeOutLen);
+                stepRight = NegAbsDiv(curRight, fadeOutLen);
+            }
+            if (i >= fadeOutStart || i < rampLen)
+            {
+                curLeft  += stepLeft;
+                curRight += stepRight;
+            }
+            const int32_t idx    = phase >> 14;
+            const int32_t s0     = pcm[idx];
+            const int32_t sample = s0 + (((pcm[idx + 1] - s0) * (phase & 0x3fff)) >> 14);
+            outMixBuf[0] += (sample * curLeft) >> 14;
+            outMixBuf[1] += (curRight * sample) >> 14;
+            outMixBuf += 2;
+            phase += src->effectiveRateStepFixed;
         }
-      }
-      goto LABEL_25;
     }
-LABEL_17:
-    if ( v29 > 0 )
-    {
-      v12 = 0;
-      do
-      {
-        if ( v12 == v28 )
-        {
-          v35 = ((v25 / v41) >> 31) - (((v25 / v41) >> 31) ^ (v25 / v41));
-          v37 = ((v26 / v41) >> 31) - (((v26 / v41) >> 31) ^ (v26 / v41));
-        }
-        if ( v12 >= v28 || v12 < v33 )
-        {
-          v25 += v35;
-          v26 += v37;
-        }
-        ++v12;
-        v32 = *(int16_t *)(v24 + 2 * (v5 >> 14));
-        v13 = v32 + (((*(int16_t *)(v24 + 2 * (v5 >> 14) + 2) - v32) * (v5 & 0x3FFF)) >> 14);
-        v3 = self;
-        *a2 += (v13 * v25) >> 14;
-        a2[1] += (v26 * v13) >> 14;
-        a2 += 2;
-        v5 += *((uint32_t *)self + 19);
-      }
-      while ( v12 != v29 );
-    }
-LABEL_25:
-    *((uint32_t *)v3 + 14) = v25;
-    *((uint32_t *)v3 + 15) = v26;
-  }
-LABEL_2:
-  sub_BA06B0();
+
+    src->curGainLeftFixed  = curLeft;
+    src->curGainRightFixed = curRight;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackSourceInterface::FillBufferStereo16  (binary VA: 0x1004330)
 // Original: vox::DriverCallbackSourceInterface::FillBufferStereo16
 // ----------------------------------------------------------------------------
-void vox::DriverCallbackSourceInterface::FillBufferStereo16(vox::DriverCallbackSourceInterface::Self *self, int *a2, int a3)
+void vox::DriverCallbackSourceInterface::FillBufferStereo16(
+    vox::DriverCallbackSourceInterface::Self *self, int *outMixBuf, int frameCount)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1004330)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    if (src->state != kStatePlaying || src->buffersBegin[src->readBufferIndex].isFree)
+        return;
+
+    int32_t phase = src->buffersBegin[src->readBufferIndex].fracPhase;
+    const int32_t phaseAdvance = src->effectiveRateStepFixed * frameCount;
+    const int32_t reqWorkBytes = 4 * (phaseAdvance >> 14) + 12;
+
+    int *workBufInfo = vox::DriverCallbackInterface::GetWorkBuffer(reqWorkBytes);
+    if (workBufInfo[0] == 0)
+    {
+        src->state = kStateError;
+        return;
+    }
+
+    const int32_t workBytes = vox::DriverCallbackSourceInterface::GetWorkData(
+        self, reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(workBufInfo[1])), reqWorkBytes, phaseAdvance);
+    const auto *pcm = reinterpret_cast<const int16_t *>(static_cast<uintptr_t>(workBufInfo[1]));
+
+    const int32_t maxOutFrames = ((workBytes / 4) << 14) / src->effectiveRateStepFixed;
+    const int32_t rampLimit    = src->rampSamples;
+    int32_t outFrames    = frameCount;
+    int32_t fadeOutStart = frameCount + 1;
+    int32_t fadeOutLen   = 0;
+    bool    hasFadeOut   = false;
+    if (maxOutFrames < frameCount)
+    {
+        outFrames = maxOutFrames - 1;
+        if (outFrames - rampLimit < 0)
+        {
+            fadeOutStart = 0;
+            fadeOutLen   = outFrames;
+            hasFadeOut   = outFrames > 0;
+        }
+        else
+        {
+            fadeOutStart = outFrames - rampLimit;
+            fadeOutLen   = rampLimit;
+            hasFadeOut   = rampLimit > 0;
+        }
+    }
+
+    int32_t rampLen = fadeOutStart;
+    if (rampLen >= rampLimit)
+        rampLen = (rampLimit > frameCount) ? frameCount : rampLimit;
+
+    int32_t curGain = 0, stepGain = 0;
+    ComputeStereoGainRamp(src, rampLen, curGain, stepGain);
+
+    if (stepGain == 0 && !hasFadeOut)
+    {
+        curGain = src->targetGainFixed;
+        if (curGain != 0)
+        {
+            for (int32_t i = 0; i < outFrames; ++i)
+            {
+                const int32_t idx  = phase >> 14;
+                const int32_t frac = phase & 0x3fff;
+                const int32_t l0   = pcm[2 * idx];
+                const int32_t r0   = pcm[2 * idx + 1];
+                const int32_t l    = l0 + ((frac * (pcm[2 * (idx + 1)] - l0)) >> 14);
+                const int32_t r    = r0 + ((frac * (pcm[2 * (idx + 1) + 1] - r0)) >> 14);
+                outMixBuf[0] += (curGain * l) >> 14;
+                outMixBuf[1] += (curGain * r) >> 14;
+                outMixBuf += 2;
+                phase += src->effectiveRateStepFixed;
+            }
+        }
+    }
+    else
+    {
+        for (int32_t i = 0; i < outFrames; ++i)
+        {
+            if (i == fadeOutStart)
+                stepGain = NegAbsDiv(curGain, fadeOutLen);
+            if (i >= fadeOutStart || i < rampLen)
+                curGain += stepGain;
+
+            const int32_t idx  = phase >> 14;
+            const int32_t frac = phase & 0x3fff;
+            const int32_t l0   = pcm[2 * idx];
+            const int32_t r0   = pcm[2 * idx + 1];
+            const int32_t l    = l0 + ((frac * (pcm[2 * (idx + 1)] - l0)) >> 14);
+            const int32_t r    = r0 + ((frac * (pcm[2 * (idx + 1) + 1] - r0)) >> 14);
+            outMixBuf[0] += (curGain * l) >> 14;
+            outMixBuf[1] += (curGain * r) >> 14;
+            outMixBuf += 2;
+            phase += src->effectiveRateStepFixed;
+        }
+    }
+
+    src->curGainLeftFixed = curGain;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackSourceInterface::Construct  (binary VA: 0x1005fb0)
 // Original: vox::DriverCallbackSourceInterface::DriverCallbackSourceInterface
 // ----------------------------------------------------------------------------
-void vox::DriverCallbackSourceInterface::Construct(vox::DriverCallbackSourceInterface::Self *self, unsigned int a2)
+void vox::DriverCallbackSourceInterface::Construct(
+    vox::DriverCallbackSourceInterface::Self *self, unsigned int sourceId)
 {
-  unsigned int v2;
-  unsigned int i;
-  int v4;
-  __m128i *v5;
-  unsigned int v6;
-  int v7;
-  int v8;
-  char *v9;
-  int v10;
-  int v11;
-  int v12;
-  bool v13;
-  int v14;
-  vox::VoxThread::Self *v15;
-  int v16;
-  unsigned int v17;
-  unsigned int v18;
-  union {
-    alignas(16) uint8_t _g4_raw[24];
-    int _m0;
-    struct { uint8_t _p[4]; int _m; } _s1;
-    struct { uint8_t _p[8]; int _m; } _s2;
-    struct { uint8_t _p[12]; int _m; } _s3;
-    struct { uint8_t _p[16]; int _m; } _s4;
-    struct { uint8_t _p[20]; int _m; } _s5;
-  } _g4_u0;
-  int &v19 = _g4_u0._m0;
-  int &v20 = _g4_u0._s1._m;
-  int &v21 = _g4_u0._s2._m;
-  int &v22 = _g4_u0._s3._m;
-  int &v23 = _g4_u0._s4._m;
-  int &v24 = _g4_u0._s5._m;
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
 
-  *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D448);
-  *((uint32_t *)self + 3) = 0;
-  *((uint32_t *)self + 2) = ((uint32_t)(uintptr_t)&off_208D430);
-  vox::Mutex::Construct((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  *((uint32_t *)self + 7) = 0;
-  *((uint32_t *)self + 26) = a2;
-  *((uint32_t *)self + 8) = 0;
-  *((uint32_t *)self + 9) = 0;
-  *((uint32_t *)self + 10) = 0;
-  *((uint8_t *)self + 48) = 0;
-  *((uint8_t *)self + 49) = 0;
-  *((uint32_t *)self + 14) = 0;
-  *((uint32_t *)self + 15) = 0;
-  *((uint32_t *)self + 16) = 0x4000;
-  *((uint32_t *)self + 17) = 0x4000;
-  *((uint32_t *)self + 18) = 0;
-  *((uint32_t *)self + 19) = 0x4000;
-  *((uint32_t *)self + 22) = 1;
-  *((uint32_t *)self + 25) = 0;
-  *((uint32_t *)self + 28) = 2;
-  *((uint32_t *)self + 29) = 0;
-  *((uint32_t *)self + 30) = 0;
-  *((uint32_t *)self + 31) = 0;
-  *((uint32_t *)self + 32) = 0;
-  *((uint32_t *)self + 33) = 0;
-  *((uint32_t *)self + 34) = 0;
-  *((uint32_t *)self + 35) = 0;
-  *((uint32_t *)self + 36) = 0;
-  *((uint32_t *)self + 37) = 0;
-  *((uint32_t *)self + 38) = 0;
-  *((uint32_t *)self + 39) = 0;
-  *((uint32_t *)self + 40) = 0;
-  vox::VoxFilter::VoxFilter((vox::DriverCallbackSourceInterface::Self *)((char *)self + 196));
-  vox::VoxFilter::VoxFilter((vox::DriverCallbackSourceInterface::Self *)((char *)self + 236));
-  vox::VoxFilter::VoxFilter((vox::DriverCallbackSourceInterface::Self *)((char *)self + 276));
-  vox::VoxFilter::VoxFilter((vox::DriverCallbackSourceInterface::Self *)((char *)self + 316));
-  vox::VoxThread::GetCurThreadId(v15);
-  sub_BA06A0();
-  vox::SourceDataGenerator::setParent((vox::DriverCallbackSourceInterface::Self *)((char *)self + 8), self);
-  *((uint32_t *)self + 4) = 540;
-  *((uint32_t *)self + 11) = (int)(float)((float)vox::DriverCallbackSourceInterface::s_driverSampleRate * 0.003f);
-  vox::Mutex::Lock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  *((uint32_t *)self + 13) = 0x4000;
-  *((uint32_t *)self + 16) = 0x4000;
-  v2 = -((uint8_t)(((uint8_t)(uintptr_t)(self) + 104) & 0xF) >> 1) & 7;
-  *((uint32_t *)self + 6) = 1065353216;
-  *((uint32_t *)self + 20) = 0x40000000;
-  *((uint32_t *)self + 21) = 0x40000000;
-  *((uint32_t *)self + 32) = 0;
-  *((uint32_t *)self + 33) = 0;
-  *((uint32_t *)self + 34) = 0;
-  *((uint32_t *)self + 35) = 0;
-  *((uint32_t *)self + 36) = 0;
-  *((uint32_t *)self + 37) = 0;
-  *((uint32_t *)self + 38) = 0;
-  *((uint32_t *)self + 39) = 0;
-  *((uint32_t *)self + 40) = 0;
-  *((uint32_t *)self + 41) = 0;
-  *((uint32_t *)self + 42) = 2139095039;
-  *((uint32_t *)self + 43) = 1065353216;
-  *((uint32_t *)self + 44) = 1065353216;
-  *((uint32_t *)self + 45) = 1135869952;
-  *((uint32_t *)self + 46) = 1135869952;
-  *((uint32_t *)self + 47) = 0;
-  *((uint32_t *)self + 48) = 2139095039;
-  *((uint32_t *)self + 23) = 0;
-  *((uint32_t *)self + 24) = 0;
-  *((uint32_t *)self + 89) = 0;
-  if ( v2 != 0 )
-  {
-    for ( i = 0; i < v2; v4 = 128 - i )
-      *((uint16_t *)self + i++ + 180) = 0;
-  }
-  else
-  {
-    v4 = 128;
-    i = 0;
-  }
-  v18 = 128 - v2;
-  v17 = (128 - v2) >> 3;
-  v16 = 8 * v17;
-  if ( 8 * v17 == 0 )
-    goto LABEL_8;
-  v5 = (__m128i *)((char *)self + 2 * v2 + 360);
-  v6 = 0;
-  do
-  {
-    ++v6;
-    *v5++ = g4_m128_from<__m128i>(0LL);
-  }
-  while ( v6 < v17 );
-  v4 -= v16;
-  i += v16;
-  if ( v18 != v16 )
-  {
-LABEL_8:
-    v7 = 2 * v4;
-    v8 = 0;
-    v9 = (char *)self + 2 * i;
-    do
-    {
-      *(uint16_t *)&v9[v8 + 360] = 0;
-      v8 += 2;
-    }
-    while ( v8 != v7 );
-  }
-  v10 = *((uint32_t *)self + 8);
-  *((uint32_t *)self + 154) = 0;
-  *((uint32_t *)self + 155) = 64;
-  *((uint32_t *)self + 57) = 0;
-  *((uint32_t *)self + 56) = 0;
-  *((uint32_t *)self + 55) = 0;
-  *((uint32_t *)self + 54) = 0;
-  v11 = *((uint32_t *)self + 30);
-  v12 = *((uint32_t *)self + 28) * (v10 / 4);
-  v13 = v11 == *((uint32_t *)self + 31);
-  *((uint32_t *)self + 67) = 0;
-  *((uint32_t *)self + 66) = 0;
-  *((uint32_t *)self + 65) = 0;
-  *((uint32_t *)self + 64) = 0;
-  *((uint32_t *)self + 77) = 0;
-  *((uint32_t *)self + 76) = 0;
-  *((uint32_t *)self + 75) = 0;
-  *((uint32_t *)self + 74) = 0;
-  *((uint32_t *)self + 87) = 0;
-  *((uint32_t *)self + 86) = 0;
-  *((uint32_t *)self + 85) = 0;
-  *((uint32_t *)self + 84) = 0;
-  *((uint8_t *)self + 4) = 1;
-  LOBYTE(v24) = 1;
-  v22 = 0;
-  v23 = 0;
-  v21 = v12;
-  v20 = 0;
-  if ( v13 )
-  {
-    sub_FFE9C0((int)(uintptr_t)(self) + 116, (char *)v11, &v19);
-  }
-  else
-  {
-    v14 = 0;
-    if ( v11 != 0 )
-    {
-      *(uint32_t *)v11 = v19;
-      *(uint32_t *)(v11 + 4) = v20;
-      *(uint32_t *)(v11 + 8) = v21;
-      *(uint32_t *)(v11 + 12) = v22;
-      *(uint32_t *)(v11 + 16) = v23;
-      *(uint32_t *)(v11 + 20) = v24;
-      v14 = *((uint32_t *)self + 30);
-    }
-    *((uint32_t *)self + 30) = v14 + 24;
-  }
-  *((uint32_t *)self + 27) = 0;
-  vox::Mutex::Unlock((vox::DriverCallbackSourceInterface::Self *)((char *)self + 20));
-  sub_BA06B0();
+    src->vtable        = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208D448));
+    src->dataGenVtable = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_208D430));
+    src->dataGenParent = nullptr;
+
+    vox::Mutex::Construct(reinterpret_cast<vox::Mutex::Self *>(&src->mutex));
+
+    src->channels               = 0;
+    src->sourceId               = sourceId;
+    src->sampleRate             = 0;
+    src->bitsPerSample          = 0;
+    src->sampleCount            = 0;
+    src->rampInitialized        = false;
+    src->forceFadeIn            = false;
+    src->curGainLeftFixed       = 0;
+    src->curGainRightFixed      = 0;
+    src->targetPitchFixed       = kFixedOne;
+    src->curPitchFixed          = kFixedOne;
+    src->pitchStepFixed         = 0;
+    src->effectiveRateStepFixed = kFixedOne;
+    src->bufferCount            = 1;
+    src->state                  = kStateInitial;
+    src->bytesPerFrame          = 2;
+    src->buffersBegin           = nullptr;
+    src->buffersEnd             = nullptr;
+    src->buffersCap             = nullptr;
+    std::memset(src->pos, 0, sizeof(src->pos));
+    std::memset(src->vel, 0, sizeof(src->vel));
+    std::memset(src->dir, 0, sizeof(src->dir));
+
+    vox::VoxFilter::VoxFilter(reinterpret_cast<vox::VoxFilter::Self *>(&src->notchLeft));
+    vox::VoxFilter::VoxFilter(reinterpret_cast<vox::VoxFilter::Self *>(&src->notchRight));
+    vox::VoxFilter::VoxFilter(reinterpret_cast<vox::VoxFilter::Self *>(&src->distBandpassLeft));
+    vox::VoxFilter::VoxFilter(reinterpret_cast<vox::VoxFilter::Self *>(&src->distBandpassRight));
+
+    vox::SourceDataGenerator::setParent(
+        reinterpret_cast<vox::SourceDataGenerator::Self *>(&src->dataGenVtable), self);
+
+    src->updateDtFixed = 540;
+    src->rampSamples   = static_cast<int32_t>(
+        static_cast<float>(vox::DriverCallbackSourceInterface::s_driverSampleRate) * 0.003f);
+
+    vox::Mutex::Lock(&src->mutex);
+
+    src->targetGainFixed   = kFixedOne;
+    src->targetPitchFixed  = kFixedOne;
+    src->sampleRateRatio   = 1.0f;
+    src->maxRateRatio      = 2.0f;
+    src->maxUserPitch      = 2.0f;
+    src->isRelative        = 0;
+    src->maxDistance       = kFloatMax;
+    src->referenceDistance = 1.0f;
+    src->rolloffFactor     = 1.0f;
+    src->innerConeAngle    = 360.0f;
+    src->outerConeAngle    = 360.0f;
+    src->outerConeGain     = 0.0f;
+    src->reservedMaxC0     = kFloatMax;
+    src->writeBufferIndex  = 0;
+    src->readBufferIndex   = 0;
+    src->delayChannel      = 0;
+    std::memset(src->itdDelayLine, 0, sizeof(src->itdDelayLine));
+    src->itdWritePos       = 0;
+    src->itdReadPos        = 64;
+
+    src->notchLeft.x1         = 0.0f; src->notchLeft.x2         = 0.0f;
+    src->notchLeft.y1         = 0.0f; src->notchLeft.y2         = 0.0f;
+    src->notchRight.x1        = 0.0f; src->notchRight.x2        = 0.0f;
+    src->notchRight.y1        = 0.0f; src->notchRight.y2        = 0.0f;
+    src->distBandpassLeft.x1  = 0.0f; src->distBandpassLeft.x2  = 0.0f;
+    src->distBandpassLeft.y1  = 0.0f; src->distBandpassLeft.y2  = 0.0f;
+    src->distBandpassRight.x1 = 0.0f; src->distBandpassRight.x2 = 0.0f;
+    src->distBandpassRight.y1 = 0.0f; src->distBandpassRight.y2 = 0.0f;
+
+    src->enhanced3dEnabled = true;
+
+    SourceBufferSlot initialSlot = {};
+    initialSlot.capacityBytes = static_cast<uint32_t>(src->bytesPerFrame * (static_cast<int32_t>(src->sampleRate) / 4));
+    initialSlot.isFree        = true;
+    PushBufferSlot(src, initialSlot);
+
+    src->byteOffset = 0;
+    vox::Mutex::Unlock(&src->mutex);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackSourceInterface::FillBufferMono16Biquad  (binary VA: 0x1006ad0)
 // Original: vox::DriverCallbackSourceInterface::FillBufferMono16Biquad
 // ----------------------------------------------------------------------------
-void vox::DriverCallbackSourceInterface::FillBufferMono16Biquad(vox::DriverCallbackSourceInterface::Self *self, int *a2, int a3)
+void vox::DriverCallbackSourceInterface::FillBufferMono16Biquad(
+    vox::DriverCallbackSourceInterface::Self *self, int *outMixBuf, int frameCount)
 {
-  float v3; // xmm7_4
-  float v4; // xmm2_4
-  float v5; // xmm0_4
-  float v6; // xmm0_4
-  double v7; // xmm0_8
-  int v8;
-  float v9; // xmm6_4
-  float v10; // xmm3_4
-  float v11; // xmm6_4
-  float v12; // xmm5_4
-  float v13; // xmm1_4
-  float v14; // xmm1_4
-  int *WorkBuffer;
-  int WorkData;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  float v21; // xmm1_4
-  float v22; // xmm0_4
-  int v23;
-  float v24; // xmm0_4
-  int *v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  int v33;
-  int v34;
-  int v35;
-  int v36;
-  int v37;
-  int v38;
-  int v39;
-  int v40;
-  int v41;
-  int v42;
-  int v43;
-  int v44;
-  int v45;
-  int v46;
-  float v47; // xmm5_4
-  union { vox::VoxThread::Self *v48; vox::VoxThread::Self *v49; };
-  float v50;
-  float v51;
-  int v52;
-  int v53;
-  int v54;
-  int v55;
-  int v56;
-  int v57;
-  int v58;
-  int v59;
-  int v60;
-  int v61;
-  int v62;
-  int v63;
-  int v64;
-  int v65;
-  int v66;
-  int v67;
-  int v68;
-  int v69;
-  int v70;
-  int v71;
-  int v72;
-  int v73;
-  int v74;
-  int v75;
-  int v76;
-  int v77;
-  int v78;
-  int v79;
-  int v80;
-  int v81;
-  int v82;
-  int v83;
-  int v84;
-  int v85;
-  int v86;
-  int v87;
-  int v88;
-  int v89;
-  int v90;
-  int v91;
-  int v92;
-  union { double v93 __attribute__((aligned(1))); int v94; int v95; };
-  union { double v96 __attribute__((aligned(1))); int v97; };
-  int v98;
-  union { int DirectionalGain; int v100; };
-  union { int v101; int v102; };
-  union { float v103; int v104; };
-  union { float v105; int v106; };
-  union { float v107; int v108; };
-  union { int v109; int v110; };
-  int v111;
-  union { int DistanceGain; int v113; };
-  union { float v114; int v115; };
-  union { int v116; int v117; };
-  union { int v118; int v119; };
-  union { float v120; int v121; int v122; };
-  union { int v123; int v124; };
-  union { char v125; int v126; int v127; };
-  alignas(16) float v128;
-  float v129;
-  alignas(8) float v130[4];
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    if (src->state != kStatePlaying || src->buffersBegin[src->readBufferIndex].isFree)
+        return;
 
-  vox::VoxThread::GetCurThreadId(v48);
-  sub_BA06A0();
-  if ( *((uint32_t *)self + 25) == 1 && *(uint8_t *)(*((uint32_t *)self + 29) + 24 * *((uint32_t *)self + 24) + 20) == 0 )
-  {
-    v101 = *((uint32_t *)self + 13);
-    DistanceGain = vox::DriverCallbackSourceInterface::GetDistanceGain(self);
-    DirectionalGain = vox::DriverCallbackSourceInterface::GetDirectionalGain(self);
-    vox::DriverCallbackSourceInterface::GetNormalizedPosition(self, &v128, &v129, v130);
-    v3 = v128;
-    v4 = v130[0];
-    v96 = sqrt((float)((float)((float)(vox::DriverCallbackSourceInterface::s_tweakParameters + -0.5) * v128) + 0.5));
-    v93 = sqrt((float)((float)((float)(0.5 - vox::DriverCallbackSourceInterface::s_tweakParameters) * v128) + 0.5));
-    if ( v130[0] < 0.0 )
-      v5 = 0.001f * (*(const float *)&unk_20C2864);
-    else
-      v5 = 0.001f * (*(const float *)&unk_20C2868);
-    v6 = fmaxf(fminf((float)(v5 * (float)vox::DriverCallbackSourceInterface::s_driverSampleRate) * v128, 120.0), -120.0);
-    if ( v6 < 0.0 )
+    const int32_t baseGain = src->targetGainFixed;
+    const int32_t distGain = vox::DriverCallbackSourceInterface::GetDistanceGain(self);
+    const int32_t dirGain  = vox::DriverCallbackSourceInterface::GetDirectionalGain(self);
+
+    float normX = 0.0f, normY = 0.0f, normZ = 0.0f;
+    vox::DriverCallbackSourceInterface::GetNormalizedPosition(self, &normX, &normY, &normZ);
+
+    const TweakParametersLayout &tweak = TweakParams();
+    const float sampleRateF = static_cast<float>(vox::DriverCallbackSourceInterface::s_driverSampleRate);
+
+    const double rightPanScale = std::sqrt((tweak.stereoPanningPower - 0.5f) * normX + 0.5f);
+    const double leftPanScale  = std::sqrt((0.5f - tweak.stereoPanningPower) * normX + 0.5f);
+
+    // Interaural time delay (ITD) in samples, clamped to [-120, 120].
+    const float maxDelaySec = (normZ < 0.0f) ? (0.001f * tweak.stereoMaxDelayFront) : (0.001f * tweak.stereoMaxDelayBack);
+    const float itdSamples  = fmaxf(fminf((maxDelaySec * sampleRateF) * normX, 120.0f), -120.0f);
+    int32_t delaySamples;
+    if (itdSamples < 0.0f)
     {
-      v7 = (float)-v6 + 0.5;
-      v8 = *((uint32_t *)self + 154);
-      *((uint32_t *)self + 89) = 0;
+        delaySamples      = static_cast<int32_t>(-itdSamples + 0.5);
+        src->delayChannel = 0;
     }
     else
     {
-      v7 = v6 + 0.5;
-      v8 = *((uint32_t *)self + 154);
-      *((uint32_t *)self + 89) = 1;
+        delaySamples      = static_cast<int32_t>(itdSamples + 0.5);
+        src->delayChannel = 1;
     }
-    *((uint32_t *)self + 155) = ((uint8_t)v8 - (uint8_t)(int)v7) & 0x7F;
-    if ( v4 > 0.4f )
+    src->itdReadPos = (static_cast<uint8_t>(src->itdWritePos) - static_cast<uint8_t>(delaySamples)) & 0x7f;
+
+    // Smooth cubic front/back and left/right pinna/shadowing weights.
+    float backBlend, backPosTerm, backNegTerm;
+    if (normZ > 0.4f)
     {
-      v114 = 0.0;
-      v10 = 0.0;
-      v107 = 0.0;
+        backNegTerm = 0.0f;
+        backBlend   = 0.0f;
+        backPosTerm = 0.0f;
     }
-    else if ( v4 < -0.4f )
+    else if (normZ < -0.4f)
     {
-      v10 = 0.5;
-      v114 = -2.0;
-      v107 = 2.0;
+        backBlend   = 0.5f;
+        backNegTerm = -2.0f;
+        backPosTerm = 2.0f;
     }
     else
     {
-      v9 = (float)(1.5 * (float)(2.5 * v4))
-         - (float)((float)((float)((float)(2.5 * v4) * (float)(2.5 * v4)) * 0.5) * (float)(2.5 * v4));
-      v107 = 1.0 - v9;
-      v10 = (float)(1.0 - v9) * 0.25;
-      v114 = v9 - 1.0;
+        const float t = 2.5f * normZ;
+        const float s = (1.5f * t) - ((t * t * 0.5f) * t);
+        backPosTerm = 1.0f - s;
+        backBlend   = backPosTerm * 0.25f;
+        backNegTerm = s - 1.0f;
     }
-    if ( v3 <= 0.4f )
+
+    float sideWeightL, sideWeightR, sideTermL, sideTermR;
+    if (normX > 0.4f)
     {
-      if ( v3 >= -0.4f )
-      {
-        v47 = (float)(1.5 * (float)(2.5 * v3))
-            - (float)((float)((float)((float)(2.5 * v3) * (float)(2.5 * v3)) * 0.5) * (float)(2.5 * v3));
-        v11 = (float)(1.0 - v47) * v10;
-        v12 = (float)(v47 + 1.0) * v10;
-        v105 = v11 - 1.0;
-        v103 = v12 - 1.0;
-      }
-      else
-      {
-        v11 = v10 + v10;
-        v103 = -1.0;
-        v105 = (float)(v10 + v10) - 1.0;
-        v12 = 0.0;
-      }
+        sideWeightL = 0.0f;
+        sideWeightR = backBlend + backBlend;
+        sideTermR   = sideWeightR - 1.0f;
+        sideTermL   = -1.0f;
+    }
+    else if (normX < -0.4f)
+    {
+        sideWeightL = backBlend + backBlend;
+        sideTermR   = -1.0f;
+        sideTermL   = sideWeightL - 1.0f;
+        sideWeightR = 0.0f;
     }
     else
     {
-      v11 = 0.0;
-      v12 = v10 + v10;
-      v103 = (float)(v10 + v10) - 1.0;
-      v105 = -1.0;
+        const float t = 2.5f * normX;
+        const float s = (1.5f * t) - ((t * t * 0.5f) * t);
+        sideWeightL = (1.0f - s) * backBlend;
+        sideWeightR = (s + 1.0f) * backBlend;
+        sideTermL   = sideWeightL - 1.0f;
+        sideTermR   = sideWeightR - 1.0f;
     }
-    v51 = (float)((float)((float)(0.996f * v129) - (float)(0.087f * v4)) * 3200.0) + 8280.0;
-    v120 = (float)((float)((float)((float)((float)(v4 + 1.0) * 0.5) + 1.0) * (float)((float)(v4 + 1.0) * 0.5)) + 1.0)
-         * (float)(v3 * 1000.0);
-    v50 = fminf((float)vox::DriverCallbackSourceInterface::GetDistanceGain(self) * 0.000061035156f, 1.0);
+
+    const float notchCenterBase = ((0.996f * normY) - (0.087f * normZ)) * 3200.0f + 8280.0f;
+    const float halfZ           = (normZ + 1.0f) * 0.5f;
+    const float notchFreqShift  = (((halfZ + 1.0f) * halfZ) + 1.0f) * (normX * 1000.0f);
+    const float distNorm        = fminf(
+        static_cast<float>(vox::DriverCallbackSourceInterface::GetDistanceGain(self)) * kInvFixedOneF, 1.0f);
+
+    // Update left/right HRTF pinna notch filters.
     vox::VoxFilter::setNotch(
-      (vox::DriverCallbackSourceInterface::Self *)((char *)self + 196),
-      v51 - v120,
-      (float)((float)((float)((float)((float)((*(const float *)&unk_20C2874) * 0.5) * v114) + -1.0) - (float)(v11 * (*(const float *)&unk_20C2870)))
-            + (float)((*(const float *)&unk_20C2878) * v50))
-    * (*(const float *)&unk_20C286C),
-      (float)((float)((float)((float)((float)((*(const float *)&unk_20C2884) * 0.5) * v107) + 1.0) + (float)((*(const float *)&unk_20C2880) * v11))
-            - (float)((*(const float *)&unk_20C2888) * v50))
-    * (*(const float *)&unk_20C287C),
-      (float)vox::DriverCallbackSourceInterface::s_driverSampleRate);
+        reinterpret_cast<vox::VoxFilter::Self *>(&src->notchLeft),
+        notchCenterBase - notchFreqShift,
+        (((tweak.notchDepthBack * 0.5f) * backNegTerm - 1.0f) - (sideWeightL * tweak.notchDepthSide)
+         + (tweak.notchDepthDistance * distNorm)) * tweak.notchDepth,
+        (((tweak.notchWidthBack * 0.5f) * backPosTerm + 1.0f) + (tweak.notchWidthSide * sideWeightL)
+         - (tweak.notchWidthDistance * distNorm)) * tweak.notchWidth,
+        sampleRateF);
+
     vox::VoxFilter::setNotch(
-      (vox::DriverCallbackSourceInterface::Self *)((char *)self + 236),
-      v51 + v120,
-      (float)((float)((float)((float)((float)((*(const float *)&unk_20C2874) * 0.5) * v114) + -1.0) - (float)(v12 * (*(const float *)&unk_20C2870)))
-            + (float)((*(const float *)&unk_20C2878) * v50))
-    * (*(const float *)&unk_20C286C),
-      (float)((float)((float)((float)((float)((*(const float *)&unk_20C2884) * 0.5) * v107) + 1.0) + (float)((*(const float *)&unk_20C2880) * v12))
-            - (float)((*(const float *)&unk_20C2888) * v50))
-    * (*(const float *)&unk_20C287C),
-      (float)vox::DriverCallbackSourceInterface::s_driverSampleRate);
-    v13 = pow(
-            (float)(1.0
-                  - (float)((float)((float)((float)((float)((*(const float *)&unk_20C2898) * 0.5) * v105) + 1.0)
-                                  * (float)((float)((float)((*(const float *)&unk_20C289C) * 0.5) * v114) + 1.0))
-                          * v50)),
-            (*(const float *)unk_20C2894));
+        reinterpret_cast<vox::VoxFilter::Self *>(&src->notchRight),
+        notchCenterBase + notchFreqShift,
+        (((tweak.notchDepthBack * 0.5f) * backNegTerm - 1.0f) - (sideWeightR * tweak.notchDepthSide)
+         + (tweak.notchDepthDistance * distNorm)) * tweak.notchDepth,
+        (((tweak.notchWidthBack * 0.5f) * backPosTerm + 1.0f) + (tweak.notchWidthSide * sideWeightR)
+         - (tweak.notchWidthDistance * distNorm)) * tweak.notchWidth,
+        sampleRateF);
+
+    // Update left/right distance-attenuation bandpass filters.
+    const float bwCurveL = static_cast<float>(std::pow(
+        static_cast<double>(1.0f - ((((tweak.distanceWidthSide * 0.5f) * sideTermL + 1.0f)
+                                     * ((tweak.distanceWidthBack * 0.5f) * backNegTerm + 1.0f)) * distNorm)),
+        static_cast<double>(tweak.distanceWidthCurve)));
     vox::VoxFilter::setDistanceBandpass(
-      (vox::DriverCallbackSourceInterface::Self *)((char *)self + 276),
-      (float)((*(const float *)&unk_20C2890) * (float)(1.0 - v13)) + (float)((*(const float *)&unk_20C288C) * v13),
-      (*(const float *)unk_20C28A0),
-      (float)vox::DriverCallbackSourceInterface::s_driverSampleRate);
-    v14 = pow(
-            (float)(1.0
-                  - (float)((float)((float)((float)((float)((*(const float *)&unk_20C2898) * 0.5) * v103) + 1.0)
-                                  * (float)((float)((float)(0.5 * (*(const float *)&unk_20C289C)) * v114) + 1.0))
-                          * v50)),
-            (*(const float *)unk_20C2894));
+        reinterpret_cast<vox::VoxFilter::Self *>(&src->distBandpassLeft),
+        tweak.distanceWidthMax * (1.0f - bwCurveL) + tweak.distanceWidthMin * bwCurveL,
+        tweak.distanceFrequency,
+        sampleRateF);
+
+    const float bwCurveR = static_cast<float>(std::pow(
+        static_cast<double>(1.0f - ((((tweak.distanceWidthSide * 0.5f) * sideTermR + 1.0f)
+                                     * ((0.5f * tweak.distanceWidthBack) * backNegTerm + 1.0f)) * distNorm)),
+        static_cast<double>(tweak.distanceWidthCurve)));
     vox::VoxFilter::setDistanceBandpass(
-      (vox::DriverCallbackSourceInterface::Self *)((char *)self + 316),
-      (float)((float)(1.0 - v14) * (*(const float *)&unk_20C2890)) + (float)((*(const float *)&unk_20C288C) * v14),
-      (*(const float *)unk_20C28A0),
-      (float)vox::DriverCallbackSourceInterface::s_driverSampleRate);
-    v53 = *((uint32_t *)self + 19) * a3;
-    v115 = *(uint32_t *)(*((uint32_t *)self + 29) + 24 * *((uint32_t *)self + 24) + 12);
-    v52 = (v53 >> 14) + 3;
-    WorkBuffer = vox::DriverCallbackInterface::GetWorkBuffer(4 * v52);
-    if ( *WorkBuffer != 0 )
+        reinterpret_cast<vox::VoxFilter::Self *>(&src->distBandpassRight),
+        (1.0f - bwCurveR) * tweak.distanceWidthMax + tweak.distanceWidthMin * bwCurveR,
+        tweak.distanceFrequency,
+        sampleRateF);
+
+    const int32_t phaseAdvance = src->effectiveRateStepFixed * frameCount;
+    int32_t phase = src->buffersBegin[src->readBufferIndex].fracPhase;
+    const int32_t workFrames = (phaseAdvance >> 14) + 3;
+
+    int *workBufInfo = vox::DriverCallbackInterface::GetWorkBuffer(4 * workFrames);
+    if (workBufInfo[0] == 0)
     {
-      WorkData = vox::DriverCallbackSourceInterface::GetWorkData(self, (uint8_t *)WorkBuffer[1], 2 * v52, v53);
-      v83 = WorkBuffer[1];
-      v17 = ((WorkData / 2) << 14) / (int32_t)(*((uint32_t *)self + 19));
-      if ( a3 > v17 )
-      {
-        v20 = v17 - 1;
-        v18 = *((uint32_t *)self + 11);
-        v19 = v20 - v18;
-        if ( v20 - v18 < 0 )
+        src->state = kStateError;
+        return;
+    }
+
+    const int32_t workBytes = vox::DriverCallbackSourceInterface::GetWorkData(
+        self, reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(workBufInfo[1])), 2 * workFrames, phaseAdvance);
+    const auto *pcm = reinterpret_cast<const int16_t *>(static_cast<uintptr_t>(workBufInfo[1]));
+
+    const int32_t maxOutFrames = ((workBytes / 2) << 14) / src->effectiveRateStepFixed;
+    const int32_t rampLimit    = src->rampSamples;
+    int32_t totalOutFrames = frameCount;
+    int32_t fadeInLen      = frameCount + 1;
+    int32_t fadeOutLen     = 0;
+    if (maxOutFrames < frameCount)
+    {
+        totalOutFrames = maxOutFrames - 1;
+        if (totalOutFrames - rampLimit < 0)
         {
-          v54 = v20;
-          v19 = 0;
+            fadeInLen  = 0;
+            fadeOutLen = totalOutFrames;
         }
         else
         {
-          v54 = *((uint32_t *)self + 11);
+            fadeInLen  = totalOutFrames - rampLimit;
+            fadeOutLen = rampLimit;
         }
-      }
-      else
-      {
-        v18 = *((uint32_t *)self + 11);
-        v19 = a3 + 1;
-        v20 = a3;
-        v54 = 0;
-      }
-      v125 = *((uint8_t *)self + 49);
-      if ( v125 != 0 )
-      {
-        *((uint32_t *)self + 14) = 0;
-        *((uint32_t *)self + 15) = 0;
-        v57 = 0;
-        v58 = 0;
-      }
-      else
-      {
-        v58 = *((uint32_t *)self + 14);
-        v57 = *((uint32_t *)self + 15);
-      }
-      if ( v19 >= v18 )
-      {
-        v19 = a3;
-        if ( v18 <= a3 )
-          v19 = v18;
-      }
-      v21 = (float)((DirectionalGain * ((DistanceGain * v101) >> 14)) >> 14);
-      v22 = v96;
-      v23 = (int)(float)(v22 * v21);
-      v24 = v93;
-      v118 = v23;
-      v121 = (int)(float)(v24 * v21);
-      if ( *((uint8_t *)self + 48) != 0 || v125 != 0 )
-      {
-        *((uint8_t *)self + 49) = 0;
-        v80 = 0;
-        v81 = 0;
-        if ( v19 > 0 )
-        {
-          v110 = v23 - v57;
-          v81 = (v121 - v58) / v19;
-          v46 = (v23 - v57) / v19;
-          v80 = (v118 - v57) / v19;
-          if ( v81 == 0 )
-          {
-            if ( v121 > v58 )
-            {
-              v19 = v121 - v58;
-              v81 = 1;
-            }
-            else if ( v121 < v58 )
-            {
-              v81 = -1;
-              v19 = v58 - v121;
-            }
-          }
-          if ( v46 == 0 )
-          {
-            if ( v118 > v57 )
-            {
-              v19 = v110;
-              v80 = 1;
-            }
-            else if ( v118 < v57 )
-            {
-              v80 = -1;
-              v19 = v57 - v118;
-            }
-          }
-        }
-      }
-      else
-      {
-        *((uint8_t *)self + 48) = 1;
-        v57 = v23;
-        v58 = (int)(float)(v24 * v21);
-        v80 = 0;
-        v81 = 0;
-      }
-      v56 = 0;
-      v55 = v20 - v19;
-      if ( v54 <= v20 - v19 )
-      {
-        v56 = v20 - v19 - v54;
-        v55 = v54;
-      }
-      if ( v20 > 0 )
-      {
-        if ( v19 <= v20 )
-          v20 = v19;
-        v59 = v20;
-        do
-        {
-          while ( 1 )
-          {
-            while ( 1 )
-            {
-              v82 = v59;
-              if ( v59 <= 0 )
-              {
-                v43 = v56;
-                v44 = 0;
-                if ( v56 <= 0 )
-                {
-                  v43 = v55;
-                  v44 = v80;
-                }
-                v45 = 0;
-                if ( v56 <= 0 )
-                  v45 = v81;
-                v82 = v43;
-                v80 = v44;
-                v81 = v45;
-              }
-              vox::VoxThread::GetCurThreadId(v49);
-              sub_BA06A0();
-              v79 = (int)(float)(*((float *)self + 49) * 16384.0);
-              v106 = (int)*((float *)self + 54);
-              v78 = (int)(float)(*((float *)self + 50) * 16384.0);
-              v88 = (int)*((float *)self + 55);
-              v77 = (int)(float)(*((float *)self + 51) * 16384.0);
-              v76 = (int)(float)(*((float *)self + 52) * 65536.0);
-              v92 = *((uint32_t *)self + 58);
-              v75 = (int)(float)(*((float *)self + 53) * 65536.0);
-              v109 = (int)*((float *)self + 64);
-              v108 = (int)(float)(*((float *)self + 56) * 0.25);
-              v126 = (int)(float)(*((float *)self + 57) * 0.25);
-              v74 = (int)(float)(*((float *)self + 59) * 16384.0);
-              v73 = (int)(float)(*((float *)self + 60) * 16384.0);
-              v116 = (int)*((float *)self + 65);
-              v72 = (int)(float)(*((float *)self + 61) * 16384.0);
-              v71 = (int)(float)(*((float *)self + 62) * 65536.0);
-              v91 = *((uint32_t *)self + 68);
-              v70 = (int)(float)(*((float *)self + 63) * 65536.0);
-              v111 = (int)(float)(*((float *)self + 66) * 0.25);
-              v123 = (int)(float)(*((float *)self + 67) * 0.25);
-              v69 = (int)(float)(*((float *)self + 69) * 65536.0);
-              v68 = (int)(float)(*((float *)self + 70) * 65536.0);
-              v67 = (int)(float)(*((float *)self + 71) * 65536.0);
-              v122 = (int)(float)(*((float *)self + 74) * 0.25);
-              v85 = (int)(float)(*((float *)self + 75) * 0.25);
-              v66 = (int)(float)(*((float *)self + 72) * 65536.0);
-              v90 = *((uint32_t *)self + 78);
-              v65 = (int)(float)(*((float *)self + 73) * 65536.0);
-              v102 = (int)(float)(*((float *)self + 76) * 0.25);
-              v84 = (int)(float)(*((float *)self + 77) * 0.25);
-              v64 = (int)(float)(*((float *)self + 79) * 65536.0);
-              v63 = (int)(float)(*((float *)self + 80) * 65536.0);
-              v62 = (int)(float)(*((float *)self + 81) * 65536.0);
-              v119 = (int)(float)(*((float *)self + 84) * 0.25);
-              v86 = (int)(float)(*((float *)self + 85) * 0.25);
-              v61 = (int)(float)(*((float *)self + 82) * 65536.0);
-              v89 = *((uint32_t *)self + 88);
-              v60 = (int)(float)(*((float *)self + 83) * 65536.0);
-              v104 = (int)(float)(*((float *)self + 86) * 0.25);
-              v87 = (int)(float)(*((float *)self + 87) * 0.25);
-              if ( v82 > 0 )
-              {
-                v100 = 0;
-                v97 = v57;
-                v113 = v58;
-                v25 = a2;
-                while ( 1 )
-                {
-                  v113 += v81;
-                  v97 += v80;
-                  v94 = *(int16_t *)(v83 + 2 * (v115 >> 14));
-                  v29 = *((uint32_t *)self + 154);
-                  v30 = v94 + (((*(int16_t *)(v83 + 2 * (v115 >> 14) + 2) - v94) * (v115 & 0x3FFF)) >> 14);
-                  *((uint16_t *)self + v29 + 180) = v30;
-                  *((uint32_t *)self + 154) = ((uint8_t)v29 + 1) & 0x7F;
-                  v31 = *((uint32_t *)self + 155);
-                  v32 = *((int16_t *)self + v31 + 180);
-                  *((uint32_t *)self + 155) = ((uint8_t)v31 + 1) & 0x7F;
-                  v33 = v30;
-                  if ( *((uint32_t *)self + 89) == 0 )
-                  {
-                    v33 = v32;
-                    v32 = v30;
-                  }
-                  v98 = v33;
-                  v95 = v32;
-                  v34 = v92 + v75 * v126 + v32 * v79 + v78 * v106 + v77 * v88 + v76 * v108;
-                  v92 = (uint16_t)v34;
-                  v127 = v34 >> 16;
-                  v35 = v91 + v70 * v123 + v72 * v116 + v71 * v111 + v74 * v98 + v73 * v109;
-                  v91 = (uint16_t)v35;
-                  v124 = v35 >> 16;
-                  v36 = v90 + v84 * v65 + v102 * v66 + v85 * v67 + v69 * (v34 >> 16) + v122 * v68;
-                  v90 = (uint16_t)v36;
-                  v117 = v64 * v124 + v63 * v119;
-                  v37 = v89 + v60 * v87 + v117 + v62 * v86 + v61 * v104;
-                  v89 = (uint16_t)(v89 + v60 * v87 + v117 + v62 * v86 + v61 * v104);
-                  v38 = v36 >> 16;
-                  ++v100;
-                  v39 = v37 >> 16;
-                  *v25 += (v38 * v113) >> 12;
-                  v25[1] += (v39 * v97) >> 12;
-                  v25 += 2;
-                  v115 += *((uint32_t *)self + 19);
-                  if ( v100 == v82 )
-                    break;
-                  v26 = v104;
-                  v104 = v39;
-                  v87 = v26;
-                  v86 = v119;
-                  v27 = v102;
-                  v102 = v38;
-                  v119 = v124;
-                  v84 = v27;
-                  v85 = v122;
-                  v28 = v124;
-                  v122 = v127;
-                  v123 = v111;
-                  v111 = v28;
-                  v116 = v109;
-                  v109 = v98;
-                  v126 = v108;
-                  v108 = v122;
-                  v88 = v106;
-                  v106 = v95;
-                }
-                v58 += v81 + (v82 - 1) * v81;
-                v57 += v80 + (v82 - 1) * v80;
-                v40 = v104;
-                v104 = v39;
-                a2 += 2 * v82;
-                v87 = v40;
-                v86 = v119;
-                v119 = v124;
-                v84 = v102;
-                v41 = v124;
-                v102 = v38;
-                v85 = v122;
-                v122 = v127;
-                v123 = v111;
-                v111 = v41;
-                v116 = v109;
-                v109 = v98;
-                v42 = v127;
-                v126 = v108;
-                v108 = v42;
-                v88 = v106;
-                v106 = v95;
-              }
-              *((float *)self + 54) = (float)v106;
-              *((float *)self + 55) = (float)v88;
-              *((uint32_t *)self + 58) = v92;
-              *((uint32_t *)self + 68) = v91;
-              *((uint32_t *)self + 78) = v90;
-              *((float *)self + 56) = (float)v108 * 4.0;
-              *((float *)self + 57) = (float)v126 * 4.0;
-              *((float *)self + 64) = (float)v109;
-              *((float *)self + 65) = (float)v116;
-              *((float *)self + 66) = (float)v111 * 4.0;
-              *((float *)self + 67) = (float)v123 * 4.0;
-              *((float *)self + 74) = (float)v122 * 4.0;
-              *((float *)self + 75) = (float)v85 * 4.0;
-              *((float *)self + 76) = (float)v102 * 4.0;
-              *((float *)self + 77) = (float)v84 * 4.0;
-              *((float *)self + 84) = (float)v119 * 4.0;
-              *((float *)self + 85) = (float)v86 * 4.0;
-              *((uint32_t *)self + 88) = v89;
-              *((float *)self + 86) = (float)v104 * 4.0;
-              *((float *)self + 87) = (float)v87 * 4.0;
-              v49 = (vox::VoxThread::Self *)"Resampler with integer biquad";
-              sub_BA06B0();
-              if ( v59 <= 0 )
-                break;
-              v59 -= v82;
-            }
-            if ( v56 <= 0 )
-              break;
-            v56 -= v82;
-            if ( v56 == 0 && v54 != 0 )
-            {
-              v81 = ((v58 / v54) >> 31) - (((v58 / v54) >> 31) ^ (v58 / v54));
-              v80 = ((v57 / v54) >> 31) - (((v57 / v54) >> 31) ^ (v57 / v54));
-            }
-          }
-          v55 -= v82;
-        }
-        while ( v55 != 0 );
-      }
-      *((uint32_t *)self + 14) = v58;
-      *((uint32_t *)self + 15) = v57;
     }
-    else
+
+    if (fadeInLen >= rampLimit)
+        fadeInLen = (rampLimit <= frameCount) ? rampLimit : frameCount;
+
+    const float combinedGainF = static_cast<float>((dirGain * ((distGain * baseGain) >> 14)) >> 14);
+    const int32_t targetRight = static_cast<int32_t>(static_cast<float>(rightPanScale) * combinedGainF);
+    const int32_t targetLeft  = static_cast<int32_t>(static_cast<float>(leftPanScale) * combinedGainF);
+
+    int32_t curLeft = 0, curRight = 0, stepLeft = 0, stepRight = 0;
+    ComputeMonoGainRamps(src, targetLeft, targetRight, fadeInLen, curLeft, curRight, stepLeft, stepRight);
+
+    int32_t steadyFrames  = 0;
+    int32_t fadeOutFrames = totalOutFrames - fadeInLen;
+    if (fadeOutLen <= fadeOutFrames)
     {
-      *((uint32_t *)self + 25) = -1;
+        steadyFrames  = fadeOutFrames - fadeOutLen;
+        fadeOutFrames = fadeOutLen;
     }
-  }
-  sub_BA06B0();
+
+    if (totalOutFrames > 0)
+    {
+        int32_t rampInRemaining = (fadeInLen <= totalOutFrames) ? fadeInLen : totalOutFrames;
+        int32_t *outPtr = outMixBuf;
+
+        // Run up to three contiguous segments: ramp-in, steady-state, and ramp-out.
+        while (true)
+        {
+            int32_t segLen;
+            int32_t segStepLeft  = stepLeft;
+            int32_t segStepRight = stepRight;
+            int     stage; // 0 = ramp-in, 1 = steady, 2 = ramp-out
+
+            if (rampInRemaining > 0)
+            {
+                segLen = rampInRemaining;
+                stage  = 0;
+            }
+            else if (steadyFrames > 0)
+            {
+                segLen       = steadyFrames;
+                segStepLeft  = 0;
+                segStepRight = 0;
+                stage        = 1;
+            }
+            else
+            {
+                segLen = fadeOutFrames;
+                stage  = 2;
+            }
+
+            // Load fixed-point biquad coefficients and delay states for all 4 cascaded filters.
+            const int32_t nlB0    = static_cast<int32_t>(src->notchLeft.b0 * 16384.0f);
+            const int32_t nlB1    = static_cast<int32_t>(src->notchLeft.b1 * 16384.0f);
+            const int32_t nlB2    = static_cast<int32_t>(src->notchLeft.b2 * 16384.0f);
+            const int32_t nlNegA1 = static_cast<int32_t>(src->notchLeft.negA1 * 65536.0f);
+            const int32_t nlNegA2 = static_cast<int32_t>(src->notchLeft.negA2 * 65536.0f);
+            int32_t nlX1 = static_cast<int32_t>(src->notchLeft.x1);
+            int32_t nlX2 = static_cast<int32_t>(src->notchLeft.x2);
+            int32_t nlY1 = static_cast<int32_t>(src->notchLeft.y1 * 0.25f);
+            int32_t nlY2 = static_cast<int32_t>(src->notchLeft.y2 * 0.25f);
+            uint32_t nlAcc = src->notchLeft.fracAcc;
+
+            const int32_t nrB0    = static_cast<int32_t>(src->notchRight.b0 * 16384.0f);
+            const int32_t nrB1    = static_cast<int32_t>(src->notchRight.b1 * 16384.0f);
+            const int32_t nrB2    = static_cast<int32_t>(src->notchRight.b2 * 16384.0f);
+            const int32_t nrNegA1 = static_cast<int32_t>(src->notchRight.negA1 * 65536.0f);
+            const int32_t nrNegA2 = static_cast<int32_t>(src->notchRight.negA2 * 65536.0f);
+            int32_t nrX1 = static_cast<int32_t>(src->notchRight.x1);
+            int32_t nrX2 = static_cast<int32_t>(src->notchRight.x2);
+            int32_t nrY1 = static_cast<int32_t>(src->notchRight.y1 * 0.25f);
+            int32_t nrY2 = static_cast<int32_t>(src->notchRight.y2 * 0.25f);
+            uint32_t nrAcc = src->notchRight.fracAcc;
+
+            const int32_t dlB0    = static_cast<int32_t>(src->distBandpassLeft.b0 * 65536.0f);
+            const int32_t dlB1    = static_cast<int32_t>(src->distBandpassLeft.b1 * 65536.0f);
+            const int32_t dlB2    = static_cast<int32_t>(src->distBandpassLeft.b2 * 65536.0f);
+            const int32_t dlNegA1 = static_cast<int32_t>(src->distBandpassLeft.negA1 * 65536.0f);
+            const int32_t dlNegA2 = static_cast<int32_t>(src->distBandpassLeft.negA2 * 65536.0f);
+            int32_t dlX1 = static_cast<int32_t>(src->distBandpassLeft.x1 * 0.25f);
+            int32_t dlX2 = static_cast<int32_t>(src->distBandpassLeft.x2 * 0.25f);
+            int32_t dlY1 = static_cast<int32_t>(src->distBandpassLeft.y1 * 0.25f);
+            int32_t dlY2 = static_cast<int32_t>(src->distBandpassLeft.y2 * 0.25f);
+            uint32_t dlAcc = src->distBandpassLeft.fracAcc;
+
+            const int32_t drB0    = static_cast<int32_t>(src->distBandpassRight.b0 * 65536.0f);
+            const int32_t drB1    = static_cast<int32_t>(src->distBandpassRight.b1 * 65536.0f);
+            const int32_t drB2    = static_cast<int32_t>(src->distBandpassRight.b2 * 65536.0f);
+            const int32_t drNegA1 = static_cast<int32_t>(src->distBandpassRight.negA1 * 65536.0f);
+            const int32_t drNegA2 = static_cast<int32_t>(src->distBandpassRight.negA2 * 65536.0f);
+            int32_t drX1 = static_cast<int32_t>(src->distBandpassRight.x1 * 0.25f);
+            int32_t drX2 = static_cast<int32_t>(src->distBandpassRight.x2 * 0.25f);
+            int32_t drY1 = static_cast<int32_t>(src->distBandpassRight.y1 * 0.25f);
+            int32_t drY2 = static_cast<int32_t>(src->distBandpassRight.y2 * 0.25f);
+            uint32_t drAcc = src->distBandpassRight.fracAcc;
+
+            for (int32_t i = 0; i < segLen; ++i)
+            {
+                curLeft  += segStepLeft;
+                curRight += segStepRight;
+
+                const int32_t idx    = phase >> 14;
+                const int32_t s0     = pcm[idx];
+                const int32_t sample = s0 + (((pcm[idx + 1] - s0) * (phase & 0x3fff)) >> 14);
+
+                const int32_t writePos = src->itdWritePos;
+                src->itdDelayLine[writePos] = static_cast<int16_t>(sample);
+                src->itdWritePos = (static_cast<uint8_t>(writePos) + 1u) & 0x7fu;
+
+                const int32_t readPos = src->itdReadPos;
+                const int32_t delayed = src->itdDelayLine[readPos];
+                src->itdReadPos = (static_cast<uint8_t>(readPos) + 1u) & 0x7fu;
+
+                const int32_t inLeft  = (src->delayChannel == 0) ? sample  : delayed;
+                const int32_t inRight = (src->delayChannel == 0) ? delayed : sample;
+
+                const int32_t nlOutFull = static_cast<int32_t>(nlAcc) + nlNegA2 * nlY2 + inLeft * nlB0
+                                        + nlB1 * nlX1 + nlB2 * nlX2 + nlNegA1 * nlY1;
+                nlAcc = static_cast<uint16_t>(nlOutFull);
+                const int32_t nlOut = nlOutFull >> 16;
+
+                const int32_t nrOutFull = static_cast<int32_t>(nrAcc) + nrNegA2 * nrY2 + nrB2 * nrX2
+                                        + nrNegA1 * nrY1 + nrB0 * inRight + nrB1 * nrX1;
+                nrAcc = static_cast<uint16_t>(nrOutFull);
+                const int32_t nrOut = nrOutFull >> 16;
+
+                const int32_t dlOutFull = static_cast<int32_t>(dlAcc) + dlY2 * dlNegA2 + dlY1 * dlNegA1
+                                        + dlX2 * dlB2 + dlB0 * nlOut + dlX1 * dlB1;
+                dlAcc = static_cast<uint16_t>(dlOutFull);
+                const int32_t dlOut = dlOutFull >> 16;
+
+                const int32_t drOutFull = static_cast<int32_t>(drAcc) + drNegA2 * drY2 + drB0 * nrOut
+                                        + drB1 * drX1 + drB2 * drX2 + drNegA1 * drY1;
+                drAcc = static_cast<uint16_t>(drOutFull);
+                const int32_t drOut = drOutFull >> 16;
+
+                outPtr[0] += (dlOut * curLeft) >> 12;
+                outPtr[1] += (drOut * curRight) >> 12;
+                outPtr += 2;
+                phase += src->effectiveRateStepFixed;
+
+                drY2 = drY1; drY1 = drOut;
+                drX2 = drX1; drX1 = nrOut;
+                dlY2 = dlY1; dlY1 = dlOut;
+                dlX2 = dlX1; dlX1 = nlOut;
+                nrY2 = nrY1; nrY1 = nrOut;
+                nrX2 = nrX1; nrX1 = inRight;
+                nlY2 = nlY1; nlY1 = nlOut;
+                nlX2 = nlX1; nlX1 = inLeft;
+            }
+
+            // Store updated biquad delay states back to the source.
+            src->notchLeft.x1         = static_cast<float>(nlX1);
+            src->notchLeft.x2         = static_cast<float>(nlX2);
+            src->notchLeft.y1         = static_cast<float>(nlY1) * 4.0f;
+            src->notchLeft.y2         = static_cast<float>(nlY2) * 4.0f;
+            src->notchLeft.fracAcc    = nlAcc;
+
+            src->notchRight.x1        = static_cast<float>(nrX1);
+            src->notchRight.x2        = static_cast<float>(nrX2);
+            src->notchRight.y1        = static_cast<float>(nrY1) * 4.0f;
+            src->notchRight.y2        = static_cast<float>(nrY2) * 4.0f;
+            src->notchRight.fracAcc   = nrAcc;
+
+            src->distBandpassLeft.x1  = static_cast<float>(dlX1) * 4.0f;
+            src->distBandpassLeft.x2  = static_cast<float>(dlX2) * 4.0f;
+            src->distBandpassLeft.y1  = static_cast<float>(dlY1) * 4.0f;
+            src->distBandpassLeft.y2  = static_cast<float>(dlY2) * 4.0f;
+            src->distBandpassLeft.fracAcc = dlAcc;
+
+            src->distBandpassRight.x1 = static_cast<float>(drX1) * 4.0f;
+            src->distBandpassRight.x2 = static_cast<float>(drX2) * 4.0f;
+            src->distBandpassRight.y1 = static_cast<float>(drY1) * 4.0f;
+            src->distBandpassRight.y2 = static_cast<float>(drY2) * 4.0f;
+            src->distBandpassRight.fracAcc = drAcc;
+
+            stepLeft  = segStepLeft;
+            stepRight = segStepRight;
+
+            if (stage == 0)
+            {
+                rampInRemaining -= segLen;
+            }
+            else if (stage == 1)
+            {
+                steadyFrames -= segLen;
+                if (steadyFrames == 0 && fadeOutLen != 0)
+                {
+                    stepLeft  = NegAbsDiv(curLeft, fadeOutLen);
+                    stepRight = NegAbsDiv(curRight, fadeOutLen);
+                }
+            }
+            else
+            {
+                fadeOutFrames -= segLen;
+                if (fadeOutFrames == 0)
+                    break;
+            }
+        }
+    }
+
+    src->curGainLeftFixed  = curLeft;
+    src->curGainRightFixed = curRight;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::DriverCallbackSourceInterface::FillBuffer  (binary VA: 0x1008140)
 // Original: vox::DriverCallbackSourceInterface::FillBuffer
 // ----------------------------------------------------------------------------
-void vox::DriverCallbackSourceInterface::FillBuffer(vox::DriverCallbackSourceInterface::Self *self, int *a2, int a3)
+void vox::DriverCallbackSourceInterface::FillBuffer(
+    vox::DriverCallbackSourceInterface::Self *self, int *outMixBuf, int frameCount)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1008140)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
+    auto *src = reinterpret_cast<DriverCallbackSourceLayout *>(self);
+    vox::Mutex::Lock(&src->mutex);
+
+    if (src->state == kStatePlaying && !src->buffersBegin[src->readBufferIndex].isFree)
+    {
+        int32_t pitch = src->targetPitchFixed;
+        if (src->curPitchFixed != pitch)
+        {
+            if (std::abs(pitch - src->curPitchFixed) >= std::abs(src->pitchStepFixed))
+                pitch = src->curPitchFixed + src->pitchStepFixed;
+            src->curPitchFixed = pitch;
+        }
+
+        float dopplerPitch = 1.0f;
+        if (src->channels == 1)
+        {
+            dopplerPitch = static_cast<float>(vox::DriverCallbackSourceInterface::GetDopplerPitch(self));
+            pitch = src->curPitchFixed;
+        }
+
+        const float rateRatio = fminf(
+            (dopplerPitch * src->sampleRateRatio) * kInvFixedOneF * static_cast<float>(pitch),
+            src->maxRateRatio);
+        int32_t rateStep = static_cast<int32_t>(rateRatio * kFixedOneF);
+        if (rateStep == 0)
+            rateStep = 1;
+        src->effectiveRateStepFixed = rateStep;
+
+        if (src->bitsPerSample == 16)
+        {
+            if (src->channels == 1)
+            {
+                const bool bypassEnhanced3d =
+                    (src->isRelative != 0 && src->pos[0] == 0.0f && src->pos[1] == 0.0f && src->pos[2] == 0.0f)
+                    || (vox::DriverCallbackSourceInterface::s_enable3dSimulation == 0)
+                    || (!src->enhanced3dEnabled);
+
+                if (!bypassEnhanced3d)
+                    vox::DriverCallbackSourceInterface::FillBufferMono16Biquad(self, outMixBuf, frameCount);
+                else if (rateStep == kFixedOne)
+                    vox::DriverCallbackSourceInterface::FillBufferMono16NoInter(self, outMixBuf, frameCount);
+                else
+                    vox::DriverCallbackSourceInterface::FillBufferMono16(self, outMixBuf, frameCount);
+            }
+            else if (src->channels == 2)
+            {
+                if (rateStep == kFixedOne)
+                    vox::DriverCallbackSourceInterface::FillBufferStereo16NoInter(self, outMixBuf, frameCount);
+                else
+                    vox::DriverCallbackSourceInterface::FillBufferStereo16(self, outMixBuf, frameCount);
+            }
+        }
+    }
+
+    vox::Mutex::Unlock(&src->mutex);
 }
 
 // ----------------------------------------------------------------------------
@@ -2523,7 +2579,7 @@ void vox::DriverCallbackSourceInterface::FillBuffer(vox::DriverCallbackSourceInt
 // ----------------------------------------------------------------------------
 int vox::DriverCallbackSourceInterface::AllowBufferReference()
 {
-  return 1;
+    return 1;
 }
 
 // ----------------------------------------------------------------------------
@@ -2532,7 +2588,8 @@ int vox::DriverCallbackSourceInterface::AllowBufferReference()
 // ----------------------------------------------------------------------------
 int vox::DriverCallbackSourceInterface::GetBufferCount(vox::DriverCallbackSourceInterface::Self *self)
 {
-  return *((uint32_t *)self + 22);
+    const auto *src = reinterpret_cast<const DriverCallbackSourceLayout *>(self);
+    return src->bufferCount;
 }
 
 // ----------------------------------------------------------------------------
@@ -2541,7 +2598,4 @@ int vox::DriverCallbackSourceInterface::GetBufferCount(vox::DriverCallbackSource
 // ----------------------------------------------------------------------------
 void vox::DriverCallbackSourceInterface::PrintDebug()
 {
-  ;
 }
-
-

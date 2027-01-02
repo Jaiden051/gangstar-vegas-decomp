@@ -728,13 +728,6 @@ void sub_7B76E0(int a1)
   reinterpret_cast<void (*)(uint32_t)>(&g4r_7b76e0)((uint32_t)a1);
 }
 
-// Group C [vox_CheckForEndOfSample] (VA 0xfe07d0)
-extern "C" int32_t g4r_fe07d0(uint32_t *);
-int vox::DecoderMPC8Cursor::CheckForEndOfSample(void *self)
-{
-  return g4r_fe07d0(reinterpret_cast<uint32_t *>(self));
-}
-
 // Group C [gameswf_getCanvas] (VA 0x10e7510)
 extern "C" int32_t g4r_10e7510(uint32_t *);
 int gameswf::SpriteInstance::getCanvas(void *self)

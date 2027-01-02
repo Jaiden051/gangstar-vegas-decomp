@@ -6,9 +6,9 @@
 // Function: vox::Handle::opEq  (binary VA: 0x10246b0)
 // Original: vox::Handle::operator==
 // ----------------------------------------------------------------------------
-bool vox::Handle::opEq(vox::Handle::Self *self, const vox::Handle::Self *a2)
+bool vox::Handle::opEq(vox::Handle::Self *self, const vox::Handle::Self *other)
 {
-  return *(uint64_t *)((char *)a2 + 4) == *(uint64_t *)((char *)self + 4);
+    const auto *lhs = reinterpret_cast<const vox::Handle *>(self);
+    const auto *rhs = reinterpret_cast<const vox::Handle *>(other);
+    return lhs->m_idLo == rhs->m_idLo && lhs->m_idHi == rhs->m_idHi;
 }
-
-

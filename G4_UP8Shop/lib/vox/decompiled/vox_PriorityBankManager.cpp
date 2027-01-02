@@ -2,164 +2,308 @@
 #include "VoxLegacyDecls.h"
 #include "vox_PriorityBankManager.h"
 
+#include <cstddef>
+#include <cstdint>
+#include <cstring>
+
+namespace {
+
+constexpr int32_t     kInvalidBankId               = -1;
+constexpr uint32_t    kInitialBankReserveCount     = 32;
+constexpr uint32_t    kMaxBankPlaybackLimit        = 32;
+constexpr int32_t     kDefaultMinPriorityThreshold = -2147483647;
+constexpr uint32_t    kDefaultPlatformIndex        = 4;
+constexpr int32_t     kBehaviourDoNothing          = 4;
+constexpr uint32_t    kMaxPtrVectorCapacity        = 0x3FFFFFFFu;
+constexpr const char *kVoxMemoryHeader             = "../../../../../lib/vox/include/vox_memory.h";
+constexpr const char *kInternalNewFunc             = "internal_new";
+constexpr int         kInternalNewLine             = 181;
+constexpr const char *kPriorityBankSrcFile         = "F:/G4/G4_UP8Shop/lib/vox/src/vox_priority_bank.cpp";
+constexpr int         kManagerCtorAllocLine        = 661;
+constexpr int         kAddBankAllocLine            = 697;
+constexpr int         kSetBankNameAllocLine        = 762;
+
+struct PriorityBankElement {
+    vox::EmitterObj::Self   *emitter;   // +0x00
+    vox::PriorityBank::Self *childBank; // +0x04
+    int32_t                  priority;  // +0x08
+};
+static_assert(sizeof(PriorityBankElement) == 12, "PriorityBankElement size");
+
+struct PriorityBankLayout {
+    char                *name;                  // +0x00
+    int32_t              threshold;             // +0x04
+    uint32_t             maxPlayback;           // +0x08
+    int32_t              behaviour;             // +0x0c
+    PriorityBankLayout  *parent;                // +0x10
+    bool                 priorityChildOverride; // +0x14
+    uint8_t              pad15[3];              // +0x15..+0x17
+    int32_t              overridePriority;      // +0x18
+    PriorityBankElement *elementsBegin;         // +0x1c
+    PriorityBankElement *elementsEnd;           // +0x20
+    PriorityBankElement *elementsCapEnd;        // +0x24
+
+    uint32_t ElementCount() const { return static_cast<uint32_t>(elementsEnd - elementsBegin); }
+    uint32_t ElementCapacity() const { return static_cast<uint32_t>(elementsCapEnd - elementsBegin); }
+    vox::PriorityBank::Self *AsSelf() { return reinterpret_cast<vox::PriorityBank::Self *>(this); }
+};
+
+static_assert(sizeof(PriorityBankLayout) == 40, "PriorityBankLayout size");
+
+struct PriorityBankConfig {
+    const char *name;                      // +0x00
+    int32_t     threshold;                 // +0x04
+    uint32_t    platformIndex;             // +0x08
+    uint32_t    maxPlaybackPerPlatform[5]; // +0x0c..+0x1f
+    int32_t     behaviour;                 // +0x20
+    uint32_t    parentBankId;              // +0x24
+    bool        priorityChildOverride;     // +0x28
+    uint8_t     pad29[3];                  // +0x29..+0x2b
+    int32_t     overridePriority;          // +0x2c
+};
+static_assert(sizeof(PriorityBankConfig) == 48, "PriorityBankConfig size");
+
+struct PriorityBankManagerLayout {
+    PriorityBankLayout **banksBegin;  // +0x00 (std::vector<PriorityBank *, vox::SAllocator>)
+    PriorityBankLayout **banksEnd;    // +0x04
+    PriorityBankLayout **banksCapEnd; // +0x08
+    pthread_mutex_t     *mutex;       // +0x0c (vox::Mutex)
+
+    uint32_t BankCount() const { return static_cast<uint32_t>(banksEnd - banksBegin); }
+    uint32_t BankCapacity() const { return static_cast<uint32_t>(banksCapEnd - banksBegin); }
+};
+
+static_assert(offsetof(PriorityBankManagerLayout, banksBegin) == 0x00, "banksBegin offset");
+static_assert(offsetof(PriorityBankManagerLayout, banksEnd) == 0x04, "banksEnd offset");
+static_assert(offsetof(PriorityBankManagerLayout, banksCapEnd) == 0x08, "banksCapEnd offset");
+static_assert(offsetof(PriorityBankManagerLayout, mutex) == 0x0c, "mutex offset");
+static_assert(sizeof(PriorityBankManagerLayout) == 16, "PriorityBankManagerLayout size");
+
+struct EmitterObjPriorityView {
+    uint8_t pad00[40];
+    int32_t priority;       // +0x28
+    uint8_t pad2c[4];
+    uint8_t inPriorityBank; // +0x30
+};
+static_assert(offsetof(EmitterObjPriorityView, priority) == 40, "priority offset");
+static_assert(offsetof(EmitterObjPriorityView, inPriorityBank) == 48, "inPriorityBank offset");
+
+// Minimal layout of vox::VoxJsonLinearSerializer for array serialization.
+struct BoolListNode {
+    BoolListNode *next;
+    BoolListNode *prev;
+    uint8_t       value;
+    uint8_t       pad09[3];
+};
+static_assert(sizeof(BoolListNode) == 12, "BoolListNode size");
+
+struct BoolListHead {
+    BoolListNode *next;
+    BoolListNode *prev;
+
+    bool Empty() const { return next == reinterpret_cast<const BoolListNode *>(this); }
+};
+
+struct JsonSerializerLayout {
+    uint8_t      pad00[12];
+    uint8_t      ostreamStorage[180];
+    BoolListHead firstElementStack; // +0xc0
+    BoolListHead isArrayStack;      // +0xc8
+
+    void *Stream() { return ostreamStorage; }
+};
+
+static_assert(offsetof(JsonSerializerLayout, firstElementStack) == 192, "firstElementStack offset");
+static_assert(offsetof(JsonSerializerLayout, isArrayStack) == 200, "isArrayStack offset");
+
+inline void ProfilerEnterScope()
+{
+    sub_BA06A0();
+}
+
+inline void ProfilerExitScope()
+{
+    sub_BA06B0();
+}
+
+inline void ListHookNode(BoolListNode *node, BoolListNode *position)
+{
+    sub_1901920(node, position);
+}
+
+inline void ListUnhookNode(BoolListNode *node)
+{
+    sub_1901940(node);
+}
+
+inline void PushBoolFront(BoolListHead *list, bool value)
+{
+    auto *node = reinterpret_cast<BoolListNode *>(static_cast<uintptr_t>(opNew(sizeof(BoolListNode))));
+    if (node != nullptr)
+        node->value = value ? 1 : 0;
+    ListHookNode(node, list->next);
+}
+
+inline void PopBoolFront(BoolListHead *list)
+{
+    BoolListNode *front = list->next;
+    ListUnhookNode(front);
+    opDelete(front);
+}
+
+inline void BeginJsonArray(JsonSerializerLayout *serializer)
+{
+    if (!serializer->isArrayStack.Empty() && serializer->isArrayStack.next->value != 0)
+    {
+        if (serializer->firstElementStack.Empty())
+            return;
+        if (serializer->firstElementStack.next->value != 0)
+            serializer->firstElementStack.next->value = 0;
+        else
+            g4_std_compat::ostream_write(serializer->Stream(), ",", 1);
+    }
+
+    PushBoolFront(&serializer->firstElementStack, true);
+    PushBoolFront(&serializer->isArrayStack, true);
+    g4_std_compat::ostream_write(serializer->Stream(), "[", 1);
+}
+
+inline void EndJsonArray(JsonSerializerLayout *serializer)
+{
+    if (!serializer->firstElementStack.Empty() && !serializer->isArrayStack.Empty())
+    {
+        PopBoolFront(&serializer->firstElementStack);
+        PopBoolFront(&serializer->isArrayStack);
+        g4_std_compat::ostream_write(serializer->Stream(), "]", 1);
+    }
+}
+
+inline void *VoxAllocInternalTyped(size_t bytes, const char *file, const char *func, int line)
+{
+    return reinterpret_cast<void *>(static_cast<uintptr_t>(VoxAllocInternal(
+        bytes,
+        0,
+        static_cast<int>(reinterpret_cast<uintptr_t>(file)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(func)),
+        line)));
+}
+
+inline void ReserveBankList(PriorityBankManagerLayout *mgr, uint32_t targetCapacity)
+{
+    if (mgr->BankCapacity() >= targetCapacity)
+        return;
+
+    const uint32_t count = mgr->BankCount();
+    auto **newStorage = reinterpret_cast<PriorityBankLayout **>(
+        VoxAllocInternalTyped(sizeof(PriorityBankLayout *) * targetCapacity,
+                              kVoxMemoryHeader, kInternalNewFunc, kInternalNewLine));
+    if (count != 0 && newStorage != nullptr)
+        std::memcpy(newStorage, mgr->banksBegin, sizeof(PriorityBankLayout *) * count);
+    if (mgr->banksBegin != nullptr)
+        VoxFreeInternal(mgr->banksBegin);
+
+    mgr->banksBegin  = newStorage;
+    mgr->banksEnd    = newStorage + count;
+    mgr->banksCapEnd = newStorage + targetCapacity;
+}
+
+inline void PushBackBank(PriorityBankManagerLayout *mgr, PriorityBankLayout *bank)
+{
+    if (mgr->banksEnd != mgr->banksCapEnd)
+    {
+        if (mgr->banksEnd != nullptr)
+            *mgr->banksEnd = bank;
+        ++mgr->banksEnd;
+        return;
+    }
+
+    const uint32_t oldCount = mgr->BankCount();
+    uint32_t newCap = 1;
+    if (oldCount != 0)
+    {
+        if (oldCount > kMaxPtrVectorCapacity / 2)
+            newCap = kMaxPtrVectorCapacity;
+        else
+            newCap = oldCount * 2;
+    }
+
+    auto **newStorage = reinterpret_cast<PriorityBankLayout **>(
+        VoxAllocInternalTyped(sizeof(PriorityBankLayout *) * newCap,
+                              kVoxMemoryHeader, kInternalNewFunc, kInternalNewLine));
+    if (oldCount != 0 && newStorage != nullptr)
+        std::memcpy(newStorage, mgr->banksBegin, sizeof(PriorityBankLayout *) * oldCount);
+    if (newStorage != nullptr)
+        newStorage[oldCount] = bank;
+    if (mgr->banksBegin != nullptr)
+        VoxFreeInternal(mgr->banksBegin);
+
+    mgr->banksBegin  = newStorage;
+    mgr->banksEnd    = newStorage + oldCount + 1;
+    mgr->banksCapEnd = newStorage + newCap;
+}
+
+inline void ReserveBankElements(PriorityBankLayout *bank, uint32_t targetCapacity)
+{
+    if (bank->ElementCapacity() >= targetCapacity)
+        return;
+
+    const uint32_t count = bank->ElementCount();
+    PriorityBankElement *newStorage = nullptr;
+    if (targetCapacity != 0)
+    {
+        newStorage = reinterpret_cast<PriorityBankElement *>(
+            VoxAllocInternalTyped(sizeof(PriorityBankElement) * targetCapacity,
+                                  kVoxMemoryHeader, kInternalNewFunc, kInternalNewLine));
+    }
+
+    if (count != 0 && newStorage != nullptr)
+        std::memcpy(newStorage, bank->elementsBegin, sizeof(PriorityBankElement) * count);
+    if (bank->elementsBegin != nullptr)
+        VoxFreeInternal(bank->elementsBegin);
+
+    bank->elementsBegin  = newStorage;
+    bank->elementsEnd    = newStorage + count;
+    bank->elementsCapEnd = newStorage + targetCapacity;
+}
+
+} // namespace
+
 // ----------------------------------------------------------------------------
 // Function: vox::PriorityBankManager::Construct  (binary VA: 0x103a1f0)
 // Original: vox::PriorityBankManager::PriorityBankManager
 // ----------------------------------------------------------------------------
 vox::PriorityBankManager::Self * vox::PriorityBankManager::Construct(vox::PriorityBankManager::Self *self)
 {
-  uint32_t *v1;
-  int v2;
-  vox::PriorityBankManager::Self *result;
-  int *v4;
-  int v5;
-  uint32_t *v6;
-  int v7;
-  uint32_t *v8;
-  unsigned int v9;
-  int *v10;
-  int v11;
-  int *v12;
-  int *v13;
-  int *v14;
-  int *v15;
-  uint32_t *v16;
-  int v17;
-  union { int v18; int v19; };
-  union { size_t v20; size_t v21; };
-  int v22;
-  unsigned int v23;
-  union {
-    alignas(16) uint8_t _g4_raw[48];
-    uint32_t _m0[10];
-    struct { uint8_t _p[40]; char _m; } _s1;
-    struct { uint8_t _p[44]; int _m; } _s2;
-  } _g4_u0;
-  uint32_t (&v24)[10] = _g4_u0._m0;
-  char &v25 = _g4_u0._s1._m;
-  int &v26 = _g4_u0._s2._m;
+    auto *mgr = reinterpret_cast<PriorityBankManagerLayout *>(self);
+    mgr->banksBegin  = nullptr;
+    mgr->banksEnd    = nullptr;
+    mgr->banksCapEnd = nullptr;
+    vox::Mutex::Construct(reinterpret_cast<vox::Mutex::Self *>(&mgr->mutex));
 
-  *(uint32_t *)self = 0;
-  *((uint32_t *)self + 1) = 0;
-  *((uint32_t *)self + 2) = 0;
-  vox::Mutex::Construct((vox::PriorityBankManager::Self *)((char *)self + 12));
-  v1 = *(uint32_t **)self;
-  if ( (unsigned int)(*((uint32_t *)self + 2) - *(uint32_t *)self) <= 0x7F )
-  {
-    v6 = *((uint32_t **)self + 1);
-    v20 = v6 - v1;
-    v7 = VoxAllocInternal(0x80u, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-    if ( v1 != v6 )
-    {
-      v8 = (uint32_t *)v7;
-      do
-      {
-        if ( v8 != nullptr )
-          *v8 = *v1;
-        ++v1;
-        ++v8;
-      }
-      while ( v6 != v1 );
-    }
-    if ( *(uint32_t *)self != 0 )
-    {
-      v18 = v7;
-      VoxFreeInternal(*(void **)self);
-      v7 = v18;
-    }
-    *(uint32_t *)self = v7;
-    *((uint32_t *)self + 1) = v7 + 4 * v20;
-    *((uint32_t *)self + 2) = v7 + 128;
-  }
-  v24[1] = -2147483647;
-  v24[0] = (uint32_t)(uintptr_t)("default");
-  v24[2] = 4;
-  v24[8] = 4;
-  v24[9] = 0;
-  v25 = 0;
-  v26 = 0;
-  memset(&v24[3], 255, 20);
-  v2 = VoxAllocInternal(
-         0x28u,
-         0,
-         (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_priority_bank.cpp"),
-         (int)(uintptr_t)("PriorityBankManager"),
-         661);
-  result = (vox::PriorityBankManager::Self *)vox::PriorityBank::Construct(v2, (int)(uintptr_t)(v24), 0);
-  if ( v2 != 0 )
-  {
-    v4 = *((int **)self + 1);
-    if ( v4 == *((int **)self + 2) )
-    {
-      v9 = ((int32_t)((int)(uintptr_t)(v4) - *(uint32_t *)self)) >> 2;
-      v21 = 4;
-      if ( v9 != 0 )
-      {
-        v21 = 0xFFFFFFFC;
-        if ( v9 <= 2 * v9 )
-        {
-          v17 = 8 * v9;
-          if ( 2 * v9 > 0x3FFFFFFF )
-            v17 = -4;
-          v21 = v17;
-        }
-      }
-      v19 = ((int32_t)((int)(uintptr_t)(v4) - *(uint32_t *)self)) >> 2;
-      v22 = VoxAllocInternal(v21, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-      v23 = v22 + 4;
-      v10 = (int *)(v22 + 4 * v19);
-      if ( v10 != nullptr )
-        *v10 = v2;
-      v11 = *(uint32_t *)self;
-      if ( v4 != *(int **)self )
-      {
-        v12 = *(int **)self;
-        v13 = (int *)v22;
-        do
-        {
-          if ( v13 != nullptr )
-            *v13 = *v12;
-          ++v12;
-          ++v13;
-        }
-        while ( v4 != v12 );
-        v23 = v22 + 4 * (((unsigned int)(uintptr_t)(v4) - v11 - 4) >> 2) + 8;
-      }
-      v14 = *((int **)self + 1);
-      if ( v4 != v14 )
-      {
-        v15 = v4;
-        v16 = (uint32_t *)v23;
-        do
-        {
-          if ( v16 != nullptr )
-            *v16 = *v15;
-          ++v15;
-          ++v16;
-        }
-        while ( v14 != v15 );
-        v23 += 4 * ((unsigned int)((char *)v14 - (char *)(v4 + 1)) >> 2) + 4;
-      }
-      if ( *(uint32_t *)self != 0 )
-        VoxFreeInternal(*(void **)self);
-      *(uint32_t *)self = v22;
-      *((uint32_t *)self + 1) = v23;
-      *((uint32_t *)self + 2) = v21 + v22;
-      return (vox::PriorityBankManager::Self *)(v21 + v22);
-    }
-    else
-    {
-      v5 = 0;
-      if ( v4 != nullptr )
-      {
-        *v4 = v2;
-        v5 = *((uint32_t *)self + 1);
-      }
-      result = (vox::PriorityBankManager::Self *)(v5 + 4);
-      *((uint32_t *)self + 1) = (uint32_t)(uintptr_t)(result);
-    }
-  }
-  return result;
+    ReserveBankList(mgr, kInitialBankReserveCount);
+
+    PriorityBankConfig defaultConfig = {};
+    defaultConfig.name                  = "default";
+    defaultConfig.threshold             = kDefaultMinPriorityThreshold;
+    defaultConfig.platformIndex         = kDefaultPlatformIndex;
+    defaultConfig.behaviour             = kBehaviourDoNothing;
+    defaultConfig.parentBankId          = 0;
+    defaultConfig.priorityChildOverride = false;
+    defaultConfig.overridePriority      = 0;
+    std::memset(defaultConfig.maxPlaybackPerPlatform, 0xFF, sizeof(defaultConfig.maxPlaybackPerPlatform));
+
+    auto *defaultBank = reinterpret_cast<PriorityBankLayout *>(
+        VoxAllocInternalTyped(sizeof(PriorityBankLayout),
+                              kPriorityBankSrcFile, "PriorityBankManager", kManagerCtorAllocLine));
+    vox::PriorityBank::Construct(
+        static_cast<int>(reinterpret_cast<uintptr_t>(defaultBank)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&defaultConfig)),
+        0);
+
+    if (defaultBank != nullptr)
+        PushBackBank(mgr, defaultBank);
+
+    return reinterpret_cast<vox::PriorityBankManager::Self *>(mgr->banksEnd);
 }
 
 // ----------------------------------------------------------------------------
@@ -168,474 +312,253 @@ vox::PriorityBankManager::Self * vox::PriorityBankManager::Construct(vox::Priori
 // ----------------------------------------------------------------------------
 void vox::PriorityBankManager::Destroy(pthread_mutex_t **self)
 {
-  int v1;
-  pthread_mutex_t *v2;
-  pthread_mutex_t *v3;
-  int v4;
-  int v5;
-  int v6;
-  void *v7;
-  int v8;
-  pthread_mutex_t **v9;
+    auto *mgr = reinterpret_cast<PriorityBankManagerLayout *>(self);
+    vox::Mutex::Lock(&mgr->mutex);
 
-  v9 = self + 3;
-  vox::Mutex::Lock(self + 3);
-  v1 = (int)(uintptr_t)(*(self + 1));
-  v2 = *self;
-  if ( (unsigned int)(v1 - (uint32_t)(uintptr_t)(*self)) >> 2 != 0 )
-  {
-    v3 = *self;
-    v4 = 0;
-    while ( 1 )
+    for (uint32_t i = 0; i < mgr->BankCount(); ++i)
     {
-      v5 = *(&((int32_t *)(v2))[0] + v4);
-      v6 = 4 * v4;
-      if ( v5 != 0 )
-      {
-        if ( *(uint32_t *)v5 != 0 )
-        {
-          VoxFreeInternal(*(void **)v5);
-          v6 = 4 * v4;
-        }
-        v7 = *(void **)(v5 + 28);
-        *(uint32_t *)(v5 + 32) = (uint32_t)(uintptr_t)(v7);
-        if ( v7 != nullptr )
-        {
-          v8 = v6;
-          VoxFreeInternal(v7);
-          v6 = v8;
-        }
-        VoxFreeInternal(*(void **)((char *)&G4_MUTEX_LOCK(*self) + v6));
-        v3 = *self;
-        v1 = (int)(uintptr_t)(*(self + 1));
-      }
-      if ( ++v4 >= (unsigned int)((v1 - (int)(uintptr_t)(v3)) >> 2) )
-        break;
-      v2 = v3;
+        PriorityBankLayout *bank = mgr->banksBegin[i];
+        if (bank == nullptr)
+            continue;
+
+        if (bank->name != nullptr)
+            VoxFreeInternal(bank->name);
+        bank->elementsEnd = bank->elementsBegin;
+        if (bank->elementsBegin != nullptr)
+            VoxFreeInternal(bank->elementsBegin);
+        VoxFreeInternal(bank);
     }
-  }
-  vox::Mutex::Unlock(v9);
-  vox::Mutex::Destroy(v9);
-  if ( *self != nullptr )
-    VoxFreeInternal(*self);
+
+    vox::Mutex::Unlock(&mgr->mutex);
+    vox::Mutex::Destroy(&mgr->mutex);
+    if (mgr->banksBegin != nullptr)
+        VoxFreeInternal(mgr->banksBegin);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::PriorityBankManager::AddPriorityBank  (binary VA: 0x103a5a0)
 // Original: vox::PriorityBankManager::AddPriorityBank
 // ----------------------------------------------------------------------------
-int vox::PriorityBankManager::AddPriorityBank(pthread_mutex_t **a1, uint32_t *a2)
+int vox::PriorityBankManager::AddPriorityBank(pthread_mutex_t **selfRaw, uint32_t *configRaw)
 {
-  int v2;
-  int v3;
-  int *v4;
-  int *v5;
-  pthread_mutex_t *v6;
-  pthread_mutex_t *v7;
-  int *v9;
-  unsigned int v10;
-  int *v11;
-  int *v12;
-  char *v13;
-  pthread_mutex_t *v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int *v19;
-  unsigned int v20;
-  pthread_mutex_t *v21;
-  char *v22;
-  int *v23;
-  size_t v24;
+    auto *mgr = reinterpret_cast<PriorityBankManagerLayout *>(selfRaw);
+    const auto *config = reinterpret_cast<const PriorityBankConfig *>(configRaw);
 
-  v2 = -1;
-  vox::Mutex::Lock(a1 + 3);
-  if ( *a2 != 0 )
-  {
-    v17 = *(&G4_MUTEX_LOCK(*a1) + a2[9]);
-    v3 = VoxAllocInternal(
-           0x28u,
-           0,
-           (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_priority_bank.cpp"),
-           (int)(uintptr_t)("AddPriorityBank"),
-           697);
-    v16 = v17;
-    v18 = v3;
-    vox::PriorityBank::Construct(v3, (int)(uintptr_t)(a2), v16);
-    if ( v18 != 0 )
+    int bankId = kInvalidBankId;
+    vox::Mutex::Lock(&mgr->mutex);
+
+    if (config->name != nullptr)
     {
-      v4 = (int *)a1[1];
-      v5 = (int *)*a1;
-      v20 = ((char *)v4 - (char *)*a1) >> 2;
-      if ( v4 == (int *)a1[2] )
-      {
-        v24 = 4;
-        if ( v20 != 0 )
+        PriorityBankLayout *parentBank = mgr->banksBegin[config->parentBankId];
+        auto *newBank = reinterpret_cast<PriorityBankLayout *>(
+            VoxAllocInternalTyped(sizeof(PriorityBankLayout),
+                                  kPriorityBankSrcFile, "AddPriorityBank", kAddBankAllocLine));
+        vox::PriorityBank::Construct(
+            static_cast<int>(reinterpret_cast<uintptr_t>(newBank)),
+            static_cast<int>(reinterpret_cast<uintptr_t>(config)),
+            static_cast<int>(reinterpret_cast<uintptr_t>(parentBank)));
+
+        if (newBank != nullptr)
         {
-          v24 = 0xFFFFFFFC;
-          if ( v20 <= 2 * v20 )
-          {
-            v15 = 8 * v20;
-            if ( 2 * v20 > 0x3FFFFFFF )
-              v15 = -4;
-            v24 = v15;
-          }
+            const uint32_t expectedIndex = mgr->BankCount();
+            PushBackBank(mgr, newBank);
+            const uint32_t insertedIndex = mgr->BankCount() - 1;
+            bankId = (insertedIndex == expectedIndex) ? static_cast<int>(insertedIndex) : kInvalidBankId;
         }
-        v5 = (int *)VoxAllocInternal(
-                      v24,
-                      0,
-                      (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"),
-                      (int)(uintptr_t)("internal_new"),
-                      181);
-        v23 = v5;
-        v9 = &v5[v20];
-        if ( v9 != nullptr )
-          *v9 = v18;
-        v21 = *a1;
-        v10 = (unsigned int)(uintptr_t)(v5);
-        if ( v4 != (int *)*a1 )
-        {
-          v11 = (int *)*a1;
-          v12 = v5;
-          do
-          {
-            if ( v12 != nullptr )
-              *v12 = *v11;
-            ++v11;
-            ++v12;
-          }
-          while ( v4 != v11 );
-          v10 = (unsigned int)(uintptr_t)(&v5[((unsigned int)((char *)v4 - (char *)(&((int32_t *)(v21))[0] + 1)) >> 2) + 1]);
-        }
-        v7 = (pthread_mutex_t *)(v10 + 4);
-        v22 = (char *)a1[1];
-        if ( v4 != (int *)v22 )
-        {
-          v13 = (char *)v4;
-          v14 = v7;
-          do
-          {
-            if ( v14 != nullptr )
-              ((int32_t *)(v14))[0] = *(uint32_t *)v13;
-            v13 += 4;
-            v14 = (pthread_mutex_t *)((char *)v14 + 4);
-          }
-          while ( v22 != v13 );
-          v7 = (pthread_mutex_t *)((char *)v7 + 4 * ((unsigned int)(v22 - (char *)(v4 + 1)) >> 2) + 4);
-        }
-        if ( *a1 != nullptr )
-        {
-          v19 = v5;
-          VoxFreeInternal(*a1);
-          v5 = v19;
-        }
-        *a1 = (pthread_mutex_t *)v23;
-        a1[1] = v7;
-        a1[2] = (pthread_mutex_t *)((char *)v23 + v24);
-      }
-      else
-      {
-        v6 = nullptr;
-        if ( v4 != nullptr )
-        {
-          *v4 = v18;
-          v6 = a1[1];
-          v5 = (int *)*a1;
-        }
-        v7 = (pthread_mutex_t *)(&((int32_t *)(v6))[0] + 1);
-        a1[1] = v7;
-      }
-      v2 = (((char *)v7 - (char *)v5) >> 2) - 1;
-      if ( v2 != v20 )
-        v2 = -1;
     }
-  }
-  vox::Mutex::Unlock(a1 + 3);
-  return v2;
+
+    vox::Mutex::Unlock(&mgr->mutex);
+    return bankId;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::PriorityBankManager::IsChild  (binary VA: 0x103a800)
 // Original: vox::PriorityBankManager::_IsChild
 // ----------------------------------------------------------------------------
-int vox::PriorityBankManager::IsChild(vox::PriorityBankManager::Self *self, unsigned int a2, unsigned int a3)
+int vox::PriorityBankManager::IsChild(vox::PriorityBankManager::Self *self, unsigned int bankId, unsigned int ancestorId)
 {
-  int v3;
-  int result;
-  unsigned int v5;
+    const auto *mgr = reinterpret_cast<const PriorityBankManagerLayout *>(self);
+    const uint32_t count = mgr->BankCount();
+    if (bankId >= count || ancestorId >= count)
+        return 0;
+    if (bankId == ancestorId)
+        return 1;
 
-  v3 = *(uint32_t *)self;
-  result = 0;
-  v5 = ((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 2;
-  if ( a2 < v5 && a3 < v5 )
-  {
-    result = 1;
-    if ( a2 != a3 )
+    const PriorityBankLayout *ancestor = mgr->banksBegin[ancestorId];
+    for (const PriorityBankLayout *parent = mgr->banksBegin[bankId]->parent;
+         parent != nullptr;
+         parent = parent->parent)
     {
-      result = *(uint32_t *)(v3 + 4 * a2);
-      while ( 1 )
-      {
-        result = *(uint32_t *)(result + 16);
-        if ( result == 0 )
-          break;
-        if ( *(uint32_t *)(v3 + 4 * a3) == result )
-          return 1;
-      }
+        if (parent == ancestor)
+            return 1;
     }
-  }
-  return result;
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::PriorityBankManager::SetPriorityBank  (binary VA: 0x103a850)
 // Original: vox::PriorityBankManager::SetPriorityBank
 // ----------------------------------------------------------------------------
-int vox::PriorityBankManager::SetPriorityBank(pthread_mutex_t **a1, unsigned int a2, int a3)
+int vox::PriorityBankManager::SetPriorityBank(pthread_mutex_t **selfRaw, unsigned int bankId, int configRaw)
 {
-  unsigned int v3;
-  pthread_mutex_t *v4;
-  char v5;
-  int v6;
-  pthread_mutex_t *v7;
-  int v8;
-  unsigned int v9;
-  unsigned int v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  int v14;
-  uint32_t *v15;
-  void *v16;
-  size_t v18;
-  vox::PriorityBank::Self *v19;
-  int v20;
-  int v21;
-  int v22;
-  int v23;
-  uint8_t v24;
-  uint32_t *v25;
-  pthread_mutex_t *v26;
-  char *s1;
-  char *v28;
-  pthread_mutex_t *v29;
-  size_t v30;
-  unsigned int v31;
+    auto *mgr = reinterpret_cast<PriorityBankManagerLayout *>(selfRaw);
+    const auto *config = reinterpret_cast<const PriorityBankConfig *>(static_cast<uintptr_t>(configRaw));
 
-  v3 = a2;
-  sub_BA06A0();
-  vox::Mutex::Lock(a1 + 3);
-  v4 = *a1;
-  v5 = 0;
-  if ( a2 >= ((char *)a1[1] - (char *)*a1) >> 2 || *(uint32_t *)a3 == 0 )
-    goto LABEL_21;
-  v26 = *a1;
-  s1 = **((char ***)&((int32_t *)(v4))[0] + a2);
-  v22 = *(&((int32_t *)(v4))[0] + a2);
-  v6 = strcasecmp(s1, *(const char **)a3);
-  v7 = v26;
-  v8 = v22;
-  if ( v6 != 0 )
-  {
-    VoxFreeInternal(s1);
-    **((uint32_t **)&G4_MUTEX_LOCK(*a1) + a2) = 0;
-    if ( *(uint32_t *)a3 != 0 )
+    ProfilerEnterScope();
+    vox::Mutex::Lock(&mgr->mutex);
+
+    uint8_t succeeded = 0;
+    if (bankId < mgr->BankCount() && config->name != nullptr)
     {
-      v18 = strlen(*(const char **)a3);
-      v25 = (uint32_t *)*(&G4_MUTEX_LOCK(*a1) + a2);
-      *v25 = VoxAllocInternal(
-               v18 + 1,
-               0,
-               (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_priority_bank.cpp"),
-               (int)(uintptr_t)("SetPriorityBank"),
-               762);
-      v7 = *a1;
-      v8 = *(&G4_MUTEX_LOCK(*a1) + a2);
-      if ( *(uint32_t *)v8 == 0 )
-        goto LABEL_4;
-      strcpy(*(char **)v8, *(const char **)a3);
-    }
-    v7 = *a1;
-    v8 = *(&G4_MUTEX_LOCK(*a1) + a2);
-  }
-LABEL_4:
-  v31 = *(uint32_t *)(a3 + 36);
-  if ( *(uint32_t *)(v8 + 16) != *(&((int32_t *)(v7))[0] + v31) && a2 != 0 && v31 < ((char *)a1[1] - (char *)v7) >> 2 && a2 != v31 )
-  {
-    if ( (uint8_t)vox::PriorityBankManager::IsChild((vox::PriorityBankManager::Self *)a1, v31, a2) == 0 )
-    {
-      v29 = *a1;
-      v19 = (vox::PriorityBank::Self *)*(&G4_MUTEX_LOCK(*a1) + a2);
-      v20 = *((uint32_t *)v19 + 7);
-      v21 = -1431655765 * (((int32_t)(*((uint32_t *)v19 + 8) - v20)) >> 2);
-      if ( v21 != 0 )
-      {
-        do
+        PriorityBankLayout *bank = mgr->banksBegin[bankId];
+        if (strcasecmp(bank->name, config->name) != 0)
         {
-          vox::PriorityBank::RemoveEmitter(v19, *(vox::EmitterObj::Self **)(v20 + 4 * (3 * v21 - 3)), true, true, true);
-          v19 = (vox::PriorityBank::Self *)*(&G4_MUTEX_LOCK(*a1) + a2);
-          v20 = *((uint32_t *)v19 + 7);
-          v21 = -1431655765 * (((int32_t)(*((uint32_t *)v19 + 8) - v20)) >> 2);
+            VoxFreeInternal(bank->name);
+            bank->name = nullptr;
+
+            const size_t nameLen = std::strlen(config->name);
+            auto *nameCopy = reinterpret_cast<char *>(
+                VoxAllocInternalTyped(nameLen + 1, kPriorityBankSrcFile, "SetPriorityBank", kSetBankNameAllocLine));
+            bank->name = nameCopy;
+            if (nameCopy != nullptr)
+                std::strcpy(nameCopy, config->name);
         }
-        while ( v21 != 0 );
-        v29 = *a1;
-        v3 = a2;
-      }
-      *((uint32_t *)v19 + 4) = *(&((int32_t *)(v29))[0] + *(uint32_t *)(a3 + 36));
-    }
-    v8 = *(&G4_MUTEX_LOCK(*a1) + v3);
-  }
-  v9 = *(uint32_t *)(a3 + 4 * *(uint32_t *)(a3 + 8) + 12);
-  *(uint32_t *)(v8 + 4) = *(uint32_t *)(a3 + 4);
-  *(uint32_t *)(*(&G4_MUTEX_LOCK(*a1) + v3) + 8) = v9;
-  *(uint32_t *)(*(&G4_MUTEX_LOCK(*a1) + v3) + 12) = *(uint32_t *)(a3 + 32);
-  *(uint32_t *)(*(&G4_MUTEX_LOCK(*a1) + v3) + 24) = *(uint32_t *)(a3 + 44);
-  *(uint8_t *)(*(&G4_MUTEX_LOCK(*a1) + v3) + 20) = *(uint8_t *)(a3 + 40);
-  v10 = 32;
-  if ( v9 <= 0x20 )
-    v10 = v9;
-  v5 = 1;
-  v11 = (uint32_t *)*(&G4_MUTEX_LOCK(*a1) + v3);
-  v12 = (uint32_t *)v11[7];
-  if ( v10 > -1431655765 * (((int32_t)(v11[9] - (int)(uintptr_t)(v12))) >> 2) )
-  {
-    v13 = (uint32_t *)v11[8];
-    v14 = 0;
-    v30 = 0;
-    v28 = (char *)(-1431655765 * (v13 - v12));
-    if ( v10 != 0 )
-    {
-      v30 = 12 * v10;
-      v14 = VoxAllocInternal(12 * v10, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-    }
-    if ( v12 != v13 )
-    {
-      v15 = (uint32_t *)v14;
-      do
-      {
-        if ( v15 != nullptr )
+
+        const uint32_t newParentId = config->parentBankId;
+        if (bankId != 0 &&
+            newParentId < mgr->BankCount() &&
+            newParentId != bankId &&
+            bank->parent != mgr->banksBegin[newParentId])
         {
-          *v15 = *v12;
-          v15[1] = v12[1];
-          v15[2] = v12[2];
+            if (static_cast<uint8_t>(vox::PriorityBankManager::IsChild(
+                    reinterpret_cast<vox::PriorityBankManager::Self *>(mgr), newParentId, bankId)) == 0)
+            {
+                // Flush active emitters before re-parenting the bank.
+                while (bank->ElementCount() != 0)
+                {
+                    vox::EmitterObj::Self *lastEmitter = bank->elementsBegin[bank->ElementCount() - 1].emitter;
+                    vox::PriorityBank::RemoveEmitter(bank->AsSelf(), lastEmitter, true, true, true);
+                }
+                bank->parent = mgr->banksBegin[newParentId];
+            }
         }
-        v12 += 3;
-        v15 += 3;
-      }
-      while ( v13 != v12 );
+
+        const uint32_t maxPlayback = config->maxPlaybackPerPlatform[config->platformIndex];
+        bank->threshold             = config->threshold;
+        bank->maxPlayback           = maxPlayback;
+        bank->behaviour             = config->behaviour;
+        bank->overridePriority      = config->overridePriority;
+        bank->priorityChildOverride = config->priorityChildOverride;
+
+        const uint32_t reserveTarget = (maxPlayback <= kMaxBankPlaybackLimit) ? maxPlayback : kMaxBankPlaybackLimit;
+        ReserveBankElements(bank, reserveTarget);
+        succeeded = 1;
     }
-    v16 = (void *)v11[7];
-    if ( v16 != nullptr )
-    {
-      v23 = v14;
-      VoxFreeInternal(v16);
-      v14 = v23;
-    }
-    v11[7] = v14;
-    v11[9] = v30 + v14;
-    v11[8] = v14 + 12 * (uint32_t)(uintptr_t)(v28);
-    v5 = 1;
-  }
-LABEL_21:
-  v24 = v5;
-  vox::Mutex::Unlock(a1 + 3);
-  sub_BA06B0();
-  return v24;
+
+    vox::Mutex::Unlock(&mgr->mutex);
+    ProfilerExitScope();
+    return succeeded;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::PriorityBankManager::GetPriorityBankId  (binary VA: 0x103abe0)
 // Original: vox::PriorityBankManager::GetPriorityBankId
 // ----------------------------------------------------------------------------
-int vox::PriorityBankManager::GetPriorityBankId(pthread_mutex_t **self, char *s1)
+int vox::PriorityBankManager::GetPriorityBankId(pthread_mutex_t **self, char *bankName)
 {
-  int v2;
-  pthread_mutex_t *v3;
-  int v5;
+    auto *mgr = reinterpret_cast<PriorityBankManagerLayout *>(self);
+    int foundId = kInvalidBankId;
 
-  v2 = -1;
-  vox::Mutex::Lock(self + 3);
-  if ( s1 != nullptr )
-  {
-    v3 = *self;
-    v5 = ((char *)*(self + 1) - (char *)*self) >> 2;
-    if ( v5 != 0 )
+    vox::Mutex::Lock(&mgr->mutex);
+    if (bankName != nullptr)
     {
-      v2 = 0;
-      while ( **((uint32_t **)&((int32_t *)(v3))[0] + v2) == 0 || strcasecmp(s1, **((const char ***)&((int32_t *)(v3))[0] + v2)) != 0 )
-      {
-        if ( ++v2 == v5 )
+        const uint32_t count = mgr->BankCount();
+        for (uint32_t i = 0; i < count; ++i)
         {
-          v2 = -1;
-          break;
+            const char *name = mgr->banksBegin[i]->name;
+            if (name != nullptr && strcasecmp(bankName, name) == 0)
+            {
+                foundId = static_cast<int>(i);
+                break;
+            }
         }
-      }
     }
-  }
-  vox::Mutex::Unlock(self + 3);
-  return v2;
+    vox::Mutex::Unlock(&mgr->mutex);
+    return foundId;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::PriorityBankManager::AddEmitter  (binary VA: 0x103ac70)
 // Original: vox::PriorityBankManager::AddEmitter
 // ----------------------------------------------------------------------------
-int vox::PriorityBankManager::AddEmitter(pthread_mutex_t **self, unsigned int a3, vox::EmitterObj::Self *a4)
+int vox::PriorityBankManager::AddEmitter(pthread_mutex_t **self, unsigned int bankId, vox::EmitterObj::Self *emitter)
 {
-  uint8_t v5;
+    auto *mgr = reinterpret_cast<PriorityBankManagerLayout *>(self);
 
-  sub_BA06A0();
-  vox::Mutex::Lock(self + 3);
-  v5 = 0;
-  if ( a4 != nullptr && a3 < ((char *)*(self + 1) - (char *)*self) >> 2 && *((uint8_t *)a4 + 48) == 0 )
-    v5 = vox::PriorityBank::AddEmitter(
-           *((vox::PriorityBank::Self **)&G4_MUTEX_LOCK(*self) + a3),
-           a4,
-           nullptr,
-           *((uint32_t *)a4 + 10));
-  vox::Mutex::Unlock(self + 3);
-  sub_BA06B0();
-  return v5;
+    ProfilerEnterScope();
+    vox::Mutex::Lock(&mgr->mutex);
+
+    uint8_t added = 0;
+    if (emitter != nullptr && bankId < mgr->BankCount())
+    {
+        const auto *emitterView = reinterpret_cast<const EmitterObjPriorityView *>(emitter);
+        if (emitterView->inPriorityBank == 0)
+        {
+            added = static_cast<uint8_t>(vox::PriorityBank::AddEmitter(
+                mgr->banksBegin[bankId]->AsSelf(),
+                emitter,
+                nullptr,
+                emitterView->priority));
+        }
+    }
+
+    vox::Mutex::Unlock(&mgr->mutex);
+    ProfilerExitScope();
+    return added;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::PriorityBankManager::RemoveEmitter  (binary VA: 0x103ad40)
 // Original: vox::PriorityBankManager::RemoveEmitter
 // ----------------------------------------------------------------------------
-int vox::PriorityBankManager::RemoveEmitter(pthread_mutex_t **self, unsigned int a2, vox::EmitterObj::Self *a3)
+int vox::PriorityBankManager::RemoveEmitter(pthread_mutex_t **self, unsigned int bankId, vox::EmitterObj::Self *emitter)
 {
-  int v3;
+    auto *mgr = reinterpret_cast<PriorityBankManagerLayout *>(self);
 
-  sub_BA06A0();
-  vox::Mutex::Lock(self + 3);
-  v3 = 0;
-  if ( a2 < ((char *)*(self + 1) - (char *)*self) >> 2 && a3 != nullptr && *((uint8_t *)a3 + 48) != 0 )
-    v3 = vox::PriorityBank::RemoveEmitter(*((vox::PriorityBank::Self **)&G4_MUTEX_LOCK(*self) + a2), a3, false, true, true);
-  vox::Mutex::Unlock(self + 3);
-  sub_BA06B0();
-  return v3;
+    ProfilerEnterScope();
+    vox::Mutex::Lock(&mgr->mutex);
+
+    int removed = 0;
+    if (bankId < mgr->BankCount() && emitter != nullptr)
+    {
+        const auto *emitterView = reinterpret_cast<const EmitterObjPriorityView *>(emitter);
+        if (emitterView->inPriorityBank != 0)
+            removed = vox::PriorityBank::RemoveEmitter(mgr->banksBegin[bankId]->AsSelf(), emitter, false, true, true);
+    }
+
+    vox::Mutex::Unlock(&mgr->mutex);
+    ProfilerExitScope();
+    return removed;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::PriorityBankManager::CanAddEmitter  (binary VA: 0x103ae10)
 // Original: vox::PriorityBankManager::CanAddEmitter
 // ----------------------------------------------------------------------------
-int vox::PriorityBankManager::CanAddEmitter(pthread_mutex_t **self, unsigned int a3, int a4, float a5)
+int vox::PriorityBankManager::CanAddEmitter(pthread_mutex_t **self, unsigned int bankId, int priority, float attenuation)
 {
-  int v5;
-  int v7;
+    auto *mgr = reinterpret_cast<PriorityBankManagerLayout *>(self);
 
-  sub_BA06A0();
-  vox::Mutex::Lock(self + 3);
-  v5 = 0;
-  if ( a3 < ((char *)*(self + 1) - (char *)*self) >> 2 )
-  {
-    v7 = vox::PriorityBank::CanAddEmitter(0.0L, *((vox::PriorityBank::Self **)&G4_MUTEX_LOCK(*self) + a3), nullptr, a4, a5);
-    v5 = v7;
-  }
-  vox::Mutex::Unlock(self + 3);
-  sub_BA06B0();
-  return v5;
+    ProfilerEnterScope();
+    vox::Mutex::Lock(&mgr->mutex);
+
+    int canAdd = 0;
+    if (bankId < mgr->BankCount())
+        canAdd = vox::PriorityBank::CanAddEmitter(0.0L, mgr->banksBegin[bankId]->AsSelf(), nullptr, priority, attenuation);
+
+    vox::Mutex::Unlock(&mgr->mutex);
+    ProfilerExitScope();
+    return canAdd;
 }
 
 // ----------------------------------------------------------------------------
@@ -644,111 +567,48 @@ int vox::PriorityBankManager::CanAddEmitter(pthread_mutex_t **self, unsigned int
 // ----------------------------------------------------------------------------
 void vox::PriorityBankManager::Update(pthread_mutex_t **self)
 {
-  pthread_mutex_t *v1;
-  unsigned int v2;
-  vox::PriorityBank::Self *v3;
+    auto *mgr = reinterpret_cast<PriorityBankManagerLayout *>(self);
 
-  sub_BA06A0();
-  vox::Mutex::Lock(self + 3);
-  v1 = *self;
-  if ( (unsigned int)((char *)*(self + 1) - (char *)*self) >> 2 != 0 )
-  {
-    v2 = 0;
-    do
-    {
-      v3 = (vox::PriorityBank::Self *)*(&((int32_t *)(v1))[0] + v2++);
-      vox::PriorityBank::Update(v3);
-      v1 = *self;
-    }
-    while ( v2 < ((char *)*(self + 1) - (char *)*self) >> 2 );
-  }
-  vox::Mutex::Unlock(self + 3);
-  sub_BA06B0();
+    ProfilerEnterScope();
+    vox::Mutex::Lock(&mgr->mutex);
+
+    for (uint32_t i = 0; i < mgr->BankCount(); ++i)
+        vox::PriorityBank::Update(mgr->banksBegin[i]->AsSelf());
+
+    vox::Mutex::Unlock(&mgr->mutex);
+    ProfilerExitScope();
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::PriorityBankManager::Serialize  (binary VA: 0x103af70)
 // Original: vox::PriorityBankManager::Serialize
 // ----------------------------------------------------------------------------
-int vox::PriorityBankManager::Serialize(int *a1, uint32_t *a2, uint64_t a3)
+int vox::PriorityBankManager::Serialize(int *selfRaw, uint32_t *serializerRaw, uint64_t fieldMask)
 {
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  uint32_t *v10;
-  void *v11;
-  int v13;
-  size_t v14;
-  uint32_t *v15;
-  int v16;
+    const auto *mgr = reinterpret_cast<const PriorityBankManagerLayout *>(selfRaw);
+    auto *serializer = reinterpret_cast<JsonSerializerLayout *>(serializerRaw);
 
-  v3 = a2[50];
-  v15 = a2 + 3;
-  if ( (uint32_t *)v3 != a2 + 50 && *(uint8_t *)(v3 + 8) != 0 )
-  {
-    v13 = a2[48];
-    if ( (uint32_t *)v13 == a2 + 48 )
-      goto LABEL_8;
-    if ( *(uint8_t *)(v13 + 8) != 0 )
-      *(uint8_t *)(v13 + 8) = 0;
-    else
-      g4_std_compat::ostream_write(v15, ",", 1);
-  }
-  v4 = a2[48];
-  v5 = opNew(0xCu);
-  if ( v5 != -8 )
-    *(uint8_t *)(v5 + 8) = 1;
-  sub_1901920(v5, v4);
-  v6 = a2[50];
-  v7 = opNew(0xCu);
-  if ( v7 != -8 )
-    *(uint8_t *)(v7 + 8) = 1;
-  sub_1901920(v7, v6);
-  g4_std_compat::ostream_write(v15, "[", 1);
-LABEL_8:
-  v8 = *a1;
-  v16 = (a1[1] - *a1) >> 2;
-  if ( v16 != 0 )
-  {
-    v9 = 0;
-    while ( 1 )
+    BeginJsonArray(serializer);
+    const uint32_t count = mgr->BankCount();
+    for (uint32_t i = 0; i < count; ++i)
     {
-      v14 = *(uint32_t *)(v8 + 4 * v9++);
-      vox::PriorityBank::Serialize(v14, a2, a3);
-      if ( v9 == v16 )
-        break;
-      v8 = *a1;
+        vox::PriorityBank::Serialize(
+            static_cast<int>(reinterpret_cast<uintptr_t>(mgr->banksBegin[i])),
+            serializerRaw,
+            fieldMask);
     }
-  }
-  v10 = (uint32_t *)a2[48];
-  if ( v10 != a2 + 48 && a2 + 50 != (uint32_t *)a2[50] )
-  {
-    sub_1901940(a2[48]);
-    opDelete(v10);
-    v11 = (void *)a2[50];
-    sub_1901940(v11);
-    opDelete(v11);
-    g4_std_compat::ostream_write(a2 + 3, "]", 1);
-  }
-  return 0;
+    EndJsonArray(serializer);
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::PriorityBankManager::GetBankName  (binary VA: 0x103b130)
 // Original: vox::PriorityBankManager::GetBankName
 // ----------------------------------------------------------------------------
-int vox::PriorityBankManager::GetBankName(vox::PriorityBankManager::Self *self, unsigned int a2)
+int vox::PriorityBankManager::GetBankName(vox::PriorityBankManager::Self *self, unsigned int bankId)
 {
-  int result;
-
-  result = 0;
-  if ( a2 < ((int32_t)(*((uint32_t *)self + 1) - *(uint32_t *)self)) >> 2 )
-    return **(uint32_t **)(*(uint32_t *)self + 4 * a2);
-  return result;
+    const auto *mgr = reinterpret_cast<const PriorityBankManagerLayout *>(self);
+    if (bankId >= mgr->BankCount())
+        return 0;
+    return static_cast<int>(reinterpret_cast<uintptr_t>(mgr->banksBegin[bankId]->name));
 }
-
-

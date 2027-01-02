@@ -1,25 +1,50 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_AccessController.h"
 
+#include <cstddef>
+#include <cstdint>
+
+namespace {
+
+// Reader-writer spin-sleep access controller (12 bytes).
+struct AccessControllerLayout {
+    int32_t          readerCount; // +0x00
+    int32_t          writerCount; // +0x04
+    pthread_mutex_t *mutex;       // +0x08 (vox::Mutex)
+};
+
+static_assert(offsetof(AccessControllerLayout, readerCount) == 0x00, "readerCount offset");
+static_assert(offsetof(AccessControllerLayout, writerCount) == 0x04, "writerCount offset");
+static_assert(offsetof(AccessControllerLayout, mutex) == 0x08, "mutex offset");
+static_assert(sizeof(AccessControllerLayout) == 12, "AccessControllerLayout size");
+
+constexpr uintptr_t kPollSleepMs = 1;
+
+inline void SleepMs(uintptr_t milliseconds)
+{
+    vox::VoxThread::Sleep(reinterpret_cast<vox::VoxThread::Self *>(milliseconds));
+}
+
+} // namespace
+
 // ----------------------------------------------------------------------------
 // Function: vox::AccessController::GetReadAccess  (binary VA: 0x10575b0)
 // Original: vox::AccessController::GetReadAccess
 // ----------------------------------------------------------------------------
 pthread_mutex_t * vox::AccessController::GetReadAccess(vox::AccessController::Self *self)
 {
-  pthread_mutex_t **v1;
+    auto *controller = reinterpret_cast<AccessControllerLayout *>(self);
+    while (true)
+    {
+        vox::Mutex::Lock(&controller->mutex);
+        if (controller->writerCount == 0)
+            break;
+        vox::Mutex::Unlock(&controller->mutex);
+        SleepMs(kPollSleepMs);
+    }
 
-  v1 = (pthread_mutex_t **)((char *)self + 8);
-  while ( 1 )
-  {
-    vox::Mutex::Lock(v1);
-    if ( *((uint32_t *)self + 1) == 0 )
-      break;
-    vox::Mutex::Unlock(v1);
-    vox::VoxThread::Sleep((vox::VoxThread::Self *)((char *)&dword_0 + 1));
-  }
-  ++*(uint32_t *)self;
-  return vox::Mutex::Unlock(v1);
+    ++controller->readerCount;
+    return vox::Mutex::Unlock(&controller->mutex);
 }
 
 // ----------------------------------------------------------------------------
@@ -28,9 +53,10 @@ pthread_mutex_t * vox::AccessController::GetReadAccess(vox::AccessController::Se
 // ----------------------------------------------------------------------------
 pthread_mutex_t * vox::AccessController::ReleaseReadAccess(pthread_mutex_t **self)
 {
-  vox::Mutex::Lock(self + 2);
-  *self = (pthread_mutex_t *)((char *)*self - 1);
-  return vox::Mutex::Unlock(self + 2);
+    auto *controller = reinterpret_cast<AccessControllerLayout *>(self);
+    vox::Mutex::Lock(&controller->mutex);
+    --controller->readerCount;
+    return vox::Mutex::Unlock(&controller->mutex);
 }
 
 // ----------------------------------------------------------------------------
@@ -39,26 +65,17 @@ pthread_mutex_t * vox::AccessController::ReleaseReadAccess(pthread_mutex_t **sel
 // ----------------------------------------------------------------------------
 pthread_mutex_t * vox::AccessController::GetWriteAccess(pthread_mutex_t **self)
 {
-  pthread_mutex_t **v1;
-
-  v1 = self + 2;
-  vox::Mutex::Lock(self + 2);
-  if ( *(self + 1) != nullptr || *self != nullptr )
-  {
-    do
+    auto *controller = reinterpret_cast<AccessControllerLayout *>(self);
+    vox::Mutex::Lock(&controller->mutex);
+    while (controller->writerCount != 0 || controller->readerCount != 0)
     {
-      do
-      {
-        vox::Mutex::Unlock(v1);
-        vox::VoxThread::Sleep((vox::VoxThread::Self *)((char *)&dword_0 + 1));
-        vox::Mutex::Lock(v1);
-      }
-      while ( *(self + 1) != nullptr );
+        vox::Mutex::Unlock(&controller->mutex);
+        SleepMs(kPollSleepMs);
+        vox::Mutex::Lock(&controller->mutex);
     }
-    while ( *self != nullptr );
-  }
-  *(self + 1) = (pthread_mutex_t *)(&dword_0 + 1);
-  return vox::Mutex::Unlock(v1);
+
+    controller->writerCount = 1;
+    return vox::Mutex::Unlock(&controller->mutex);
 }
 
 // ----------------------------------------------------------------------------
@@ -67,9 +84,8 @@ pthread_mutex_t * vox::AccessController::GetWriteAccess(pthread_mutex_t **self)
 // ----------------------------------------------------------------------------
 pthread_mutex_t * vox::AccessController::ReleaseWriteAccess(pthread_mutex_t **self)
 {
-  vox::Mutex::Lock(self + 2);
-  *(self + 1) = (pthread_mutex_t *)((char *)*(self + 1) - 1);
-  return vox::Mutex::Unlock(self + 2);
+    auto *controller = reinterpret_cast<AccessControllerLayout *>(self);
+    vox::Mutex::Lock(&controller->mutex);
+    --controller->writerCount;
+    return vox::Mutex::Unlock(&controller->mutex);
 }
-
-

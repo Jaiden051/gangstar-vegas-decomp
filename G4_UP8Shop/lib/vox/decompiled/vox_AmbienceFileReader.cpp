@@ -1,92 +1,189 @@
 #include "Core/Utils/DecompTypes.h"
+#include "VoxLegacyDecls.h"
 #include "vox_AmbienceFileReader.h"
 
+#include <cstring>
 
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_fd26a0(void);
+namespace {
 
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_fd26a0(void);
+constexpr const char *kAmbienceSourcePath = "F:/G4/G4_UP8Shop/lib/vox/Plugins/ambiences/vox_ambiences.cpp";
 
-// ============================================================================
-// G4_UP8Shop/lib/vox/decompiled/vox_AmbienceFileReader.cpp
-// Library: vox | Module: vox_AmbienceFileReader
-// Binary Address Span: 0xfd15a0 .. 0xfd26a0 (6 functions)
-// Decompiled via IDA Pro 9.5 MCP (Hex-Rays)
-// ============================================================================
+struct RbNode {
+  uint32_t color;
+  RbNode *parent;
+  RbNode *left;
+  RbNode *right;
+  char *key;
+  void *value;
+};
 
-// ============================================================================
-// Address:   0xfd15a0 (size: 35 bytes)
-// Symbol:    _ZN3vox18AmbienceFileReaderC2Ev
-// Demangled: vox::AmbienceFileReader::AmbienceFileReader(void)
-// ============================================================================
-// Alternative name is '_ZN3vox18AmbienceFileReaderC1Ev'
+struct AmbienceElementParamsLayout {
+  float durationSec;
+  float minRadius;
+  float maxRadius;
+  int32_t weight;
+};
+
+struct AmbienceFileParamsLayout {
+  char *bedSoundName;      // +0x00
+  int32_t historyLimit;    // +0x04
+  float minIntervalSec;    // +0x08
+  float maxIntervalSec;    // +0x0C
+  uint32_t mapCompPad;     // +0x10
+  uint32_t mapHeaderColor; // +0x14
+  RbNode *mapRoot;         // +0x18
+  RbNode *mapLeftmost;     // +0x1C
+  RbNode *mapRightmost;    // +0x20
+  uint32_t mapNodeCount;   // +0x24
+};
+
+struct AmbienceFileReaderLayout {
+  uint32_t mapCompPad;     // +0x00
+  uint32_t mapHeaderColor; // +0x04
+  RbNode *mapRoot;         // +0x08
+  RbNode *mapLeftmost;     // +0x0C
+  RbNode *mapRightmost;    // +0x10
+  uint32_t mapNodeCount;   // +0x14
+};
+
+static_assert(offsetof(AmbienceFileReaderLayout, mapRoot) == 0x08, "mapRoot offset mismatch");
+static_assert(offsetof(AmbienceFileReaderLayout, mapNodeCount) == 0x14, "mapNodeCount offset mismatch");
+static_assert(sizeof(AmbienceFileReaderLayout) == 0x18, "AmbienceFileReader size mismatch");
+
+void *VoxAllocTag(std::size_t size, const char *func, int line)
+{
+  return reinterpret_cast<void *>(static_cast<uintptr_t>(VoxAllocInternal(
+      size,
+      0,
+      static_cast<int>(reinterpret_cast<uintptr_t>(kAmbienceSourcePath)),
+      static_cast<int>(reinterpret_cast<uintptr_t>(func)),
+      line)));
+}
+
+void EraseReaderSubtree(void *treeBase, RbNode *node)
+{
+  while (node != nullptr)
+  {
+    if (node->right != nullptr)
+      g4_std::Rb_tree_char_pair_char_const_vox_d0f1ce::M_erase(
+          static_cast<int>(reinterpret_cast<uintptr_t>(treeBase)), node->right);
+    RbNode *left = node->left;
+    VoxFreeInternal(node);
+    node = left;
+  }
+}
+
+RbNode *FindLowerBound(void *treeBase, RbNode *header, RbNode *root, const char *key)
+{
+  RbNode *lower = header;
+  RbNode *node = root;
+  while (node != nullptr)
+  {
+    if (static_cast<uint8_t>(vox::c8stringcompare::opCall(
+            static_cast<int>(reinterpret_cast<uintptr_t>(treeBase)), node->key, key)) == 0)
+    {
+      lower = node;
+      node = node->left;
+    }
+    else
+    {
+      node = node->right;
+    }
+  }
+  return lower;
+}
+
+void InsertElementEntry(AmbienceFileParamsLayout *params, char *key, AmbienceElementParamsLayout *elem)
+{
+  auto *treeBase = reinterpret_cast<uint32_t *>(&params->mapCompPad);
+  auto *header = reinterpret_cast<RbNode *>(&params->mapHeaderColor);
+  RbNode *slot = FindLowerBound(treeBase, header, params->mapRoot, key);
+
+  uint8_t dummyComp = 0;
+  if (slot == header
+   || static_cast<uint8_t>(vox::c8stringcompare::opCall(
+          static_cast<int>(reinterpret_cast<uintptr_t>(&dummyComp)), key, slot->key)) != 0)
+  {
+    uint32_t pairBuf[2] = { static_cast<uint32_t>(reinterpret_cast<uintptr_t>(key)), 0u };
+    int insertedNode = 0;
+    sub_FCF9A0(&insertedNode, treeBase, static_cast<int>(reinterpret_cast<uintptr_t>(slot)),
+               static_cast<int>(reinterpret_cast<uintptr_t>(pairBuf)));
+    slot = reinterpret_cast<RbNode *>(static_cast<uintptr_t>(insertedNode));
+  }
+  slot->value = elem;
+}
+
+void InsertAmbienceEntry(AmbienceFileReaderLayout *reader, char *key, AmbienceFileParamsLayout *params)
+{
+  auto *treeBase = reinterpret_cast<uint32_t *>(&reader->mapCompPad);
+  auto *header = reinterpret_cast<RbNode *>(&reader->mapHeaderColor);
+  RbNode *slot = FindLowerBound(treeBase, header, reader->mapRoot, key);
+
+  uint8_t dummyComp = 0;
+  if (slot == header
+   || static_cast<uint8_t>(vox::c8stringcompare::opCall(
+          static_cast<int>(reinterpret_cast<uintptr_t>(&dummyComp)), key, slot->key)) != 0)
+  {
+    uint32_t pairBuf[2] = { static_cast<uint32_t>(reinterpret_cast<uintptr_t>(key)), 0u };
+    int insertedNode = 0;
+    g4_std::Rb_tree_char_pair_char_const_vox_d0f1ce::M_insert_unique(
+        &insertedNode, treeBase, static_cast<int>(reinterpret_cast<uintptr_t>(slot)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(pairBuf)));
+    slot = reinterpret_cast<RbNode *>(static_cast<uintptr_t>(insertedNode));
+  }
+  slot->value = params;
+}
+
+} // namespace
+
+// ----------------------------------------------------------------------------
+// Function: vox::AmbienceFileReader::AmbienceFileReader  (binary VA: 0xfd15a0)
+// Original: vox::AmbienceFileReader::AmbienceFileReader
+// ----------------------------------------------------------------------------
 struct vox::AmbienceFileReader::Self *vox::AmbienceFileReader::AmbienceFileReader(vox::AmbienceFileReader::Self *self)
 {
-  *((uint32_t *)self + 1) = 0;
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 5) = 0;
-  *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)((char *)self + 4);
-  *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)((char *)self + 4);
+  auto *reader = reinterpret_cast<AmbienceFileReaderLayout *>(self);
+  auto *header = reinterpret_cast<RbNode *>(&reader->mapHeaderColor);
+  reader->mapHeaderColor = 0;
+  reader->mapRoot = nullptr;
+  reader->mapNodeCount = 0;
+  reader->mapLeftmost = header;
+  reader->mapRightmost = header;
   return self;
 }
+
 // ----------------------------------------------------------------------------
 // Function: vox::AmbienceFileReader::GetParameters  (binary VA: 0xfd15d0)
 // Original: vox::AmbienceFileReader::GetParameters
 // ----------------------------------------------------------------------------
-int vox::AmbienceFileReader::GetParameters(vox::AmbienceFileReader::Self *self, const char *a2)
+int vox::AmbienceFileReader::GetParameters(vox::AmbienceFileReader::Self *self, const char *ambienceName)
 {
-  char *v2;
-  char *v4;
+  auto *reader = reinterpret_cast<AmbienceFileReaderLayout *>(self);
+  if (ambienceName == nullptr || reader->mapRoot == nullptr)
+    return 0;
 
-  if ( a2 == nullptr )
-    return 0;
-  v2 = *((char **)self + 2);
-  if ( v2 == nullptr )
-    return 0;
-  v4 = (char *)self + 4;
-  do
+  auto *header = reinterpret_cast<RbNode *>(&reader->mapHeaderColor);
+  RbNode *lower = FindLowerBound(&reader->mapCompPad, header, reader->mapRoot, ambienceName);
+  if (lower != header
+   && static_cast<uint8_t>(vox::c8stringcompare::opCall(
+          static_cast<int>(reinterpret_cast<uintptr_t>(self)), ambienceName, lower->key)) == 0)
   {
-    while ( (uint8_t)vox::c8stringcompare::opCall((int)(uintptr_t)(self), *((char **)v2 + 4), a2) == 0 )
-    {
-      v4 = v2;
-      v2 = *((char **)v2 + 2);
-      if ( v2 == nullptr )
-        goto LABEL_7;
-    }
-    v2 = *((char **)v2 + 3);
+    return static_cast<int>(reinterpret_cast<uintptr_t>(lower->value)); // G4_PTR32
   }
-  while ( v2 != nullptr );
-LABEL_7:
-  if ( (char *)self + 4 != v4
-    && (uint8_t)vox::c8stringcompare::opCall((int)(uintptr_t)(self), a2, *((char **)v4 + 4)) == 0 )
-  {
-    return *((uint32_t *)v4 + 5);
-  }
-  else
-  {
-    return 0;
-  }
+  return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::AmbienceFileReader::ValidateAmbience  (binary VA: 0xfd1690)
 // Original: vox::AmbienceFileReader::ValidateAmbience
 // ----------------------------------------------------------------------------
-int vox::AmbienceFileReader::ValidateAmbience(vox::AmbienceFileReader::Self *self, char *a2, vox::AmbienceFileParams::Self *a3)
+int vox::AmbienceFileReader::ValidateAmbience(vox::AmbienceFileReader::Self *self, char *ambienceName, vox::AmbienceFileParams::Self *paramsPtr)
 {
-  int Parameters;
-  int v4;
+  if (vox::AmbienceFileReader::GetParameters(self, ambienceName) != 0)
+    return 0;
 
-  Parameters = vox::AmbienceFileReader::GetParameters(self, a2);
-  v4 = 0;
-  if ( Parameters == 0 )
-  {
-    v4 = 1;
-    if ( *(uint32_t *)a3 == 0 )
-      LOBYTE(v4) = *((uint32_t *)a3 + 9) != 0;
-  }
-  return v4;
+  const auto *params = reinterpret_cast<const AmbienceFileParamsLayout *>(paramsPtr);
+  return (params->bedSoundName != nullptr || params->mapNodeCount != 0u) ? 1 : 0;
 }
 
 // ----------------------------------------------------------------------------
@@ -95,183 +192,27 @@ int vox::AmbienceFileReader::ValidateAmbience(vox::AmbienceFileReader::Self *sel
 // ----------------------------------------------------------------------------
 char * vox::AmbienceFileReader::Unload(vox::AmbienceFileReader::Self *self)
 {
-  int v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  uint32_t *v9;
-  int v10;
-  int v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  uint32_t *v15;
-  uint32_t *v16;
-  uint32_t *v17;
-  uint32_t *v18;
-  uint32_t *v19;
-  uint32_t *v21;
-  uint32_t *v22;
-  uint32_t *v23;
-  uint32_t *v24;
-  uint32_t *v25;
-  uint32_t *v26;
-  uint32_t *v27;
-  uint32_t *v28;
-  char *v29;
+  auto *reader = reinterpret_cast<AmbienceFileReaderLayout *>(self);
+  auto *header = reinterpret_cast<RbNode *>(&reader->mapHeaderColor);
 
-  v1 = *((uint32_t *)self + 3);
-  v29 = (char *)self + 4;
-  if ( (vox::AmbienceFileReader::Self *)v1 != (vox::AmbienceFileReader::Self *)((char *)self + 4) )
+  for (RbNode *node = reader->mapLeftmost;
+       node != header;
+       node = reinterpret_cast<RbNode *>(static_cast<uintptr_t>(sub_1904890(static_cast<int>(reinterpret_cast<uintptr_t>(node))))))
   {
-    do
+    VoxFreeInternal(node->key);
+    if (node->value != nullptr)
     {
-      VoxFreeInternal(*(void **)(v1 + 16));
-      if ( *(uint32_t *)(v1 + 20) != 0 )
-      {
-        vox::AmbienceFileParams::Destroy(*(vox::AmbienceFileParams::Self **)(v1 + 20));
-        VoxFreeInternal(*(void **)(v1 + 20));
-      }
-      v1 = sub_1904890(v1);
-    }
-    while ( v29 != (char *)v1 );
-  }
-  v2 = *((uint32_t **)self + 2);
-  v23 = v2;
-  if ( v2 != nullptr )
-  {
-    while ( 1 )
-    {
-      v3 = (uint32_t *)v2[3];
-      v24 = v3;
-      if ( v3 != nullptr )
-      {
-        while ( 1 )
-        {
-          v4 = (uint32_t *)v3[3];
-          v25 = v4;
-          if ( v4 != nullptr )
-          {
-            while ( 1 )
-            {
-              v5 = (uint32_t *)v4[3];
-              v26 = v5;
-              if ( v5 != nullptr )
-              {
-                while ( 1 )
-                {
-                  v6 = (uint32_t *)v5[3];
-                  v27 = v6;
-                  if ( v6 != nullptr )
-                  {
-                    while ( 1 )
-                    {
-                      v7 = (uint32_t *)v6[3];
-                      v28 = v7;
-                      if ( v7 != nullptr )
-                      {
-                        while ( 1 )
-                        {
-                          v8 = (uint32_t *)v7[3];
-                          v22 = v8;
-                          if ( v8 != nullptr )
-                          {
-                            while ( 1 )
-                            {
-                              v9 = (uint32_t *)v8[3];
-                              v21 = v9;
-                              if ( v9 != nullptr )
-                              {
-                                while ( 1 )
-                                {
-                                  v10 = v9[3];
-                                  if ( v10 != 0 )
-                                  {
-                                    while ( 1 )
-                                    {
-                                      g4_std::Rb_tree_char_pair_char_const_vox_d0f1ce::M_erase(
-                                        (int)(uintptr_t)(self),
-                                        *(void **)(v10 + 12));
-                                      v11 = *(uint32_t *)(v10 + 8);
-                                      VoxFreeInternal((void *)v10);
-                                      if ( v11 == 0 )
-                                        break;
-                                      v10 = v11;
-                                    }
-                                  }
-                                  v12 = (uint32_t *)v21[2];
-                                  VoxFreeInternal(v21);
-                                  if ( v12 == nullptr )
-                                    break;
-                                  v21 = v12;
-                                  v9 = v12;
-                                }
-                              }
-                              v13 = (uint32_t *)v22[2];
-                              VoxFreeInternal(v22);
-                              if ( v13 == nullptr )
-                                break;
-                              v22 = v13;
-                              v8 = v13;
-                            }
-                          }
-                          v14 = (uint32_t *)v28[2];
-                          VoxFreeInternal(v28);
-                          if ( v14 == nullptr )
-                            break;
-                          v28 = v14;
-                          v7 = v14;
-                        }
-                      }
-                      v15 = (uint32_t *)v27[2];
-                      VoxFreeInternal(v27);
-                      if ( v15 == nullptr )
-                        break;
-                      v27 = v15;
-                      v6 = v15;
-                    }
-                  }
-                  v16 = (uint32_t *)v26[2];
-                  VoxFreeInternal(v26);
-                  if ( v16 == nullptr )
-                    break;
-                  v26 = v16;
-                  v5 = v16;
-                }
-              }
-              v17 = (uint32_t *)v25[2];
-              VoxFreeInternal(v25);
-              if ( v17 == nullptr )
-                break;
-              v25 = v17;
-              v4 = v17;
-            }
-          }
-          v18 = (uint32_t *)v24[2];
-          VoxFreeInternal(v24);
-          if ( v18 == nullptr )
-            break;
-          v24 = v18;
-          v3 = v18;
-        }
-      }
-      v19 = (uint32_t *)v23[2];
-      VoxFreeInternal(v23);
-      if ( v19 == nullptr )
-        break;
-      v23 = v19;
-      v2 = v19;
+      vox::AmbienceFileParams::Destroy(static_cast<vox::AmbienceFileParams::Self *>(node->value));
+      VoxFreeInternal(node->value);
     }
   }
-  *((uint32_t *)self + 2) = 0;
-  *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)(v29);
-  *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)(v29);
-  *((uint32_t *)self + 5) = 0;
-  return (char *)self + 4;
+
+  EraseReaderSubtree(&reader->mapCompPad, reader->mapRoot);
+  reader->mapRoot = nullptr;
+  reader->mapLeftmost = header;
+  reader->mapRightmost = header;
+  reader->mapNodeCount = 0;
+  return reinterpret_cast<char *>(header);
 }
 
 // ----------------------------------------------------------------------------
@@ -280,170 +221,176 @@ char * vox::AmbienceFileReader::Unload(vox::AmbienceFileReader::Self *self)
 // ----------------------------------------------------------------------------
 void vox::AmbienceFileReader::Destroy(vox::AmbienceFileReader::Self *self)
 {
-  uint32_t *v1;
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  int v9;
-  int v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  uint32_t *v15;
-  uint32_t *v16;
-  uint32_t *v17;
-  uint32_t *v18;
-  uint32_t *v19;
-  uint32_t *v20;
-  uint32_t *v21;
-  uint32_t *v22;
-  uint32_t *v23;
-  uint32_t *v24;
-  uint32_t *v25;
-  uint32_t *v26;
-
+  auto *reader = reinterpret_cast<AmbienceFileReaderLayout *>(self);
   vox::AmbienceFileReader::Unload(self);
-  v1 = *((uint32_t **)self + 2);
-  v21 = v1;
-  if ( v1 != nullptr )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)v1[3];
-      v22 = v2;
-      if ( v2 != nullptr )
-      {
-        while ( 1 )
-        {
-          v3 = (uint32_t *)v2[3];
-          v23 = v3;
-          if ( v3 != nullptr )
-          {
-            while ( 1 )
-            {
-              v4 = (uint32_t *)v3[3];
-              v24 = v4;
-              if ( v4 != nullptr )
-              {
-                while ( 1 )
-                {
-                  v5 = (uint32_t *)v4[3];
-                  v25 = v5;
-                  if ( v5 != nullptr )
-                  {
-                    while ( 1 )
-                    {
-                      v6 = (uint32_t *)v5[3];
-                      v26 = v6;
-                      if ( v6 != nullptr )
-                      {
-                        while ( 1 )
-                        {
-                          v7 = (uint32_t *)v6[3];
-                          v20 = v7;
-                          if ( v7 != nullptr )
-                          {
-                            while ( 1 )
-                            {
-                              v8 = (uint32_t *)v7[3];
-                              v19 = v8;
-                              if ( v8 != nullptr )
-                              {
-                                while ( 1 )
-                                {
-                                  v9 = v8[3];
-                                  if ( v9 != 0 )
-                                  {
-                                    while ( 1 )
-                                    {
-                                      g4_std::Rb_tree_char_pair_char_const_vox_d0f1ce::M_erase(
-                                        (int)(uintptr_t)(self),
-                                        *(void **)(v9 + 12));
-                                      v10 = *(uint32_t *)(v9 + 8);
-                                      VoxFreeInternal((void *)v9);
-                                      if ( v10 == 0 )
-                                        break;
-                                      v9 = v10;
-                                    }
-                                  }
-                                  v11 = (uint32_t *)v19[2];
-                                  VoxFreeInternal(v19);
-                                  if ( v11 == nullptr )
-                                    break;
-                                  v19 = v11;
-                                  v8 = v11;
-                                }
-                              }
-                              v12 = (uint32_t *)v20[2];
-                              VoxFreeInternal(v20);
-                              if ( v12 == nullptr )
-                                break;
-                              v20 = v12;
-                              v7 = v12;
-                            }
-                          }
-                          v13 = (uint32_t *)v26[2];
-                          VoxFreeInternal(v26);
-                          if ( v13 == nullptr )
-                            break;
-                          v26 = v13;
-                          v6 = v13;
-                        }
-                      }
-                      v14 = (uint32_t *)v25[2];
-                      VoxFreeInternal(v25);
-                      if ( v14 == nullptr )
-                        break;
-                      v25 = v14;
-                      v5 = v14;
-                    }
-                  }
-                  v15 = (uint32_t *)v24[2];
-                  VoxFreeInternal(v24);
-                  if ( v15 == nullptr )
-                    break;
-                  v24 = v15;
-                  v4 = v15;
-                }
-              }
-              v16 = (uint32_t *)v23[2];
-              VoxFreeInternal(v23);
-              if ( v16 == nullptr )
-                break;
-              v23 = v16;
-              v3 = v16;
-            }
-          }
-          v17 = (uint32_t *)v22[2];
-          VoxFreeInternal(v22);
-          if ( v17 == nullptr )
-            break;
-          v22 = v17;
-          v2 = v17;
-        }
-      }
-      v18 = (uint32_t *)v21[2];
-      VoxFreeInternal(v21);
-      if ( v18 == nullptr )
-        break;
-      v21 = v18;
-      v1 = v18;
-    }
-  }
+  EraseReaderSubtree(&reader->mapCompPad, reader->mapRoot);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::AmbienceFileReader::Load  (binary VA: 0xfd26a0)
 // Original: vox::AmbienceFileReader::Load
 // ----------------------------------------------------------------------------
-int vox::AmbienceFileReader::Load(vox::AmbienceFileReader::Self *self, const char *a2)
+int vox::AmbienceFileReader::Load(vox::AmbienceFileReader::Self *self, const char *filePath)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fd26a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
+  auto *reader = reinterpret_cast<AmbienceFileReaderLayout *>(self);
+  void *fileSystem = vox::FileSystemInterface::GetInstance();
+  if (fileSystem == nullptr)
+    return 0;
+
+  void *file = G4_VCALL<void *>(fileSystem, 8, filePath, 6);
+  if (file == nullptr)
+    return 0;
+
+  char tag[5] = {};
+  G4_VCALL<void>(file, 8, tag, 4, 1);
+  tag[4] = '\0';
+  if (std::strcmp(tag, "voxa") != 0)
+  {
+    G4_VCALL<void>(fileSystem, 12, file);
+    return 0;
+  }
+
+  int32_t fieldLen = 0;
+  G4_VCALL<void>(file, 8, &fieldLen, 4, 1);
+
+  const int versionLen = vox::AmbiencesVersions::GetVersionStringSize();
+  char versionStr[8] = {};
+  G4_VCALL<void>(file, 8, versionStr, versionLen, 1);
+  versionStr[versionLen] = '\0';
+
+  if (static_cast<uint8_t>(vox::AmbiencesVersions::IsVersionValid(
+          reinterpret_cast<vox::AmbiencesVersions::Self *>(versionStr))) == 0)
+  {
+    G4_VCALL<void>(fileSystem, 12, file);
+    return 0;
+  }
+
+  G4_VCALL<void>(file, 8, tag, 4, 1);
+  tag[4] = '\0';
+  if (std::strcmp(tag, "data") != 0)
+  {
+    G4_VCALL<void>(fileSystem, 12, file);
+    return 0;
+  }
+
+  int32_t ambienceCount = 0;
+  G4_VCALL<void>(file, 8, &fieldLen, 4, 1);
+  G4_VCALL<void>(file, 8, &ambienceCount, 4, 1);
+
+  float legacyMinRadius = 0.0f;
+  float legacyMaxRadius = 0.0f;
+
+  for (int32_t i = 0; i < ambienceCount; ++i)
+  {
+    G4_VCALL<void>(file, 8, &fieldLen, 4, 1);
+    auto *ambienceName = static_cast<char *>(VoxAllocTag(static_cast<std::size_t>(fieldLen) + 1u, "Load", 783));
+    if (ambienceName == nullptr)
+    {
+      G4_VCALL<void>(fileSystem, 12, file);
+      return 0;
+    }
+    G4_VCALL<void>(file, 8, ambienceName, fieldLen, 1);
+    ambienceName[fieldLen] = '\0';
+
+    auto *params = static_cast<AmbienceFileParamsLayout *>(
+        VoxAllocTag(sizeof(AmbienceFileParamsLayout), "Load", 796));
+    if (params == nullptr)
+    {
+      G4_VCALL<void>(fileSystem, 12, file);
+      return 0;
+    }
+    vox::AmbienceFileParams::Construct(reinterpret_cast<vox::AmbienceFileParams::Self *>(params));
+
+    G4_VCALL<void>(file, 8, &fieldLen, 4, 1);
+    if (fieldLen > 0)
+    {
+      auto *bedName = static_cast<char *>(VoxAllocTag(static_cast<std::size_t>(fieldLen) + 1u, "Load", 815));
+      params->bedSoundName = bedName;
+      if (bedName != nullptr)
+      {
+        G4_VCALL<void>(file, 8, bedName, fieldLen, 1);
+        bedName[fieldLen] = '\0';
+      }
+      else
+      {
+        G4_VCALL<void>(file, 12, fieldLen, 1);
+      }
+    }
+
+    G4_VCALL<void>(file, 8, &params->historyLimit, 4, 1);
+    G4_VCALL<void>(file, 8, &params->minIntervalSec, 4, 1);
+    G4_VCALL<void>(file, 8, &params->maxIntervalSec, 4, 1);
+
+    char *ver200Label = vox::AmbiencesVersions::GetVersion200Label();
+    if (vox::AmbiencesVersions::CompareVersions(reinterpret_cast<vox::AmbiencesVersions::Self *>(versionStr), ver200Label) <= 0)
+    {
+      G4_VCALL<void>(file, 8, &legacyMinRadius, 4, 1);
+      G4_VCALL<void>(file, 8, &legacyMaxRadius, 4, 1);
+    }
+
+    int32_t elementCount = 0;
+    G4_VCALL<void>(file, 8, &elementCount, 4, 1);
+    if (params->historyLimit >= elementCount)
+      params->historyLimit = elementCount - 1;
+
+    for (int32_t elemIdx = 0; elemIdx < elementCount; ++elemIdx)
+    {
+      G4_VCALL<void>(file, 8, &fieldLen, 4, 1);
+      if (fieldLen <= 0)
+        continue;
+
+      auto *elemName = static_cast<char *>(VoxAllocTag(static_cast<std::size_t>(fieldLen) + 1u, "Load", 888));
+      if (elemName == nullptr)
+      {
+        G4_VCALL<void>(file, 12, fieldLen + 4, 1);
+        continue;
+      }
+
+      G4_VCALL<void>(file, 8, elemName, fieldLen, 1);
+      elemName[fieldLen] = '\0';
+
+      auto *elem = static_cast<AmbienceElementParamsLayout *>(
+          VoxAllocTag(sizeof(AmbienceElementParamsLayout), "Load", 896));
+      elem->durationSec = 0.0f;
+      elem->minRadius = 0.0f;
+      elem->maxRadius = 0.0f;
+      elem->weight = 0;
+
+      float scalar = 0.0f;
+      G4_VCALL<void>(file, 8, &scalar, 4, 1);
+      elem->durationSec = scalar;
+
+      char *ver300Label = vox::AmbiencesVersions::GetVersion300Label();
+      if (vox::AmbiencesVersions::CompareVersions(reinterpret_cast<vox::AmbiencesVersions::Self *>(versionStr), ver300Label) >= 0)
+      {
+        G4_VCALL<void>(file, 8, &scalar, 4, 1);
+        elem->weight = static_cast<int32_t>(10.0f * scalar);
+        G4_VCALL<void>(file, 8, &legacyMinRadius, 4, 1);
+        elem->minRadius = legacyMinRadius;
+        G4_VCALL<void>(file, 8, &legacyMaxRadius, 4, 1);
+        elem->maxRadius = legacyMaxRadius;
+      }
+
+      InsertElementEntry(params, elemName, elem);
+    }
+
+    auto *paramsSelf = reinterpret_cast<vox::AmbienceFileParams::Self *>(params);
+    if (static_cast<uint8_t>(vox::AmbienceFileReader::ValidateAmbience(self, ambienceName, paramsSelf)) != 0)
+    {
+      char *ver200 = vox::AmbiencesVersions::GetVersion200Label();
+      if (vox::AmbiencesVersions::CompareVersions(reinterpret_cast<vox::AmbiencesVersions::Self *>(versionStr), ver200) == 0)
+        vox::AmbienceFileParams::UpgradeFromVersion_2_0_0_to_3_0_0(paramsSelf, legacyMinRadius, legacyMaxRadius);
+
+      InsertAmbienceEntry(reader, ambienceName, params);
+    }
+    else
+    {
+      vox::AmbienceFileParams::Destroy(paramsSelf);
+      VoxFreeInternal(params);
+      VoxFreeInternal(ambienceName);
+    }
+  }
+
+  G4_VCALL<void>(fileSystem, 12, file);
+  return 1;
 }
-
-

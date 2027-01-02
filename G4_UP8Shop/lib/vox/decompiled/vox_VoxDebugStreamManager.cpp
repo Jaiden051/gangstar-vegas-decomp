@@ -1,22 +1,138 @@
 #include "Core/Utils/DecompTypes.h"
 #include "vox_VoxDebugStreamManager.h"
 
+#include <cstddef>
+#include <cstdint>
+
+namespace {
+
+struct ListNodeHeader {
+    ListNodeHeader *next;
+    ListNodeHeader *prev;
+};
+
+struct StdCowString {
+    char *data;
+};
+
+struct StringListNode {
+    ListNodeHeader link;
+    StdCowString   text;
+};
+
+struct VoxDebugStreamLayout {
+    ListNodeHeader commandQueue;       // +0x00..+0x07
+    ListNodeHeader messageQueue;       // +0x08..+0x0F
+    uint32_t       treeComparatorPad;  // +0x10
+    uint32_t       treeHeaderColor;    // +0x14
+    void          *treeRoot;           // +0x18
+    void          *treeLeftmost;       // +0x1C
+    void          *treeRightmost;      // +0x20
+    uint32_t       treeNodeCount;      // +0x24
+    int32_t        updateRate;         // +0x28
+    int32_t        frameCounter;       // +0x2C
+    int32_t        messageLimit;       // +0x30
+    uint8_t        isActive;           // +0x34
+    uint8_t        markedForDestroy;   // +0x35
+    uint8_t        pad36[2];           // +0x36..+0x37
+    int32_t        streamId;           // +0x38
+};
+
+struct StreamPtrListNode {
+    ListNodeHeader        link;
+    VoxDebugStreamLayout *stream;
+};
+
+struct VoxDebugStreamManagerLayout {
+    int32_t          nextStreamId;     // +0x00
+    pthread_mutex_t *mutex;            // +0x04
+    ListNodeHeader   activeStreams;    // +0x08..+0x0F
+    ListNodeHeader   pendingStreams;   // +0x10..+0x17
+};
+
+static_assert(sizeof(VoxDebugStreamLayout) == 0x3C, "VoxDebugStreamLayout size mismatch");
+static_assert(offsetof(VoxDebugStreamLayout, messageQueue) == 0x08, "messageQueue offset mismatch");
+static_assert(offsetof(VoxDebugStreamLayout, treeRoot) == 0x18, "treeRoot offset mismatch");
+static_assert(offsetof(VoxDebugStreamLayout, markedForDestroy) == 0x35, "markedForDestroy offset mismatch");
+static_assert(offsetof(VoxDebugStreamLayout, streamId) == 0x38, "streamId offset mismatch");
+static_assert(offsetof(VoxDebugStreamManagerLayout, mutex) == 0x04, "mutex offset mismatch");
+static_assert(offsetof(VoxDebugStreamManagerLayout, activeStreams) == 0x08, "activeStreams offset mismatch");
+static_assert(offsetof(VoxDebugStreamManagerLayout, pendingStreams) == 0x10, "pendingStreams offset mismatch");
+
+void *VoxInternalNew(size_t byteCount)
+{
+    return reinterpret_cast<void *>(VoxAllocInternal(
+        byteCount,
+        0,
+        static_cast<int>(reinterpret_cast<uintptr_t>("../../../../../lib/vox/include/vox_memory.h")),
+        static_cast<int>(reinterpret_cast<uintptr_t>("internal_new")),
+        181));
+}
+
+void ClearStringList(ListNodeHeader *sentinel)
+{
+    ListNodeHeader *node = sentinel->next;
+    while (node != sentinel)
+    {
+        ListNodeHeader *nextNode = node->next;
+        g4_std::string::Destroy(&reinterpret_cast<StringListNode *>(node)->text);
+        VoxFreeInternal(node);
+        node = nextNode;
+    }
+}
+
+void DestroyDebugStreamInstance(VoxDebugStreamLayout *stream)
+{
+    g4_std::Rb_tree_string_pair_string_const_73770e::M_erase(
+        static_cast<int>(reinterpret_cast<uintptr_t>(&stream->treeComparatorPad)),
+        reinterpret_cast<uint32_t *>(stream->treeRoot));
+    ClearStringList(&stream->messageQueue);
+    ClearStringList(&stream->commandQueue);
+    VoxFreeInternal(stream);
+}
+
+void FreePointerListNodes(ListNodeHeader *sentinel)
+{
+    ListNodeHeader *node = sentinel->next;
+    while (node != sentinel)
+    {
+        ListNodeHeader *nextNode = node->next;
+        VoxFreeInternal(node);
+        node = nextNode;
+    }
+    sentinel->next = sentinel;
+    sentinel->prev = sentinel;
+}
+
+VoxDebugStreamLayout *FindStreamInList(ListNodeHeader *sentinel, int streamId)
+{
+    for (ListNodeHeader *node = sentinel->next; node != sentinel; node = node->next)
+    {
+        VoxDebugStreamLayout *stream = reinterpret_cast<StreamPtrListNode *>(node)->stream;
+        if (stream->streamId == streamId)
+            return stream;
+    }
+    return nullptr;
+}
+
+} // namespace
+
 // ----------------------------------------------------------------------------
 // Function: vox::VoxDebugStreamManager::Lock  (binary VA: 0x103e8a0)
 // Original: vox::VoxDebugStreamManager::Lock
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::VoxDebugStreamManager::Lock(pthread_mutex_t **self)
+pthread_mutex_t *vox::VoxDebugStreamManager::Lock(pthread_mutex_t **self)
 {
-  return vox::Mutex::Lock(self + 1);
+    return vox::Mutex::Lock(self + 1);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxDebugStreamManager::Unlock  (binary VA: 0x103e8d0)
 // Original: vox::VoxDebugStreamManager::Unlock
 // ----------------------------------------------------------------------------
-pthread_mutex_t * vox::VoxDebugStreamManager::Unlock(pthread_mutex_t **self)
+pthread_mutex_t *vox::VoxDebugStreamManager::Unlock(pthread_mutex_t **self)
 {
-  return vox::Mutex::Unlock(self + 1);
+    return vox::Mutex::Unlock(self + 1);
 }
 
 // ----------------------------------------------------------------------------
@@ -25,259 +141,130 @@ pthread_mutex_t * vox::VoxDebugStreamManager::Unlock(pthread_mutex_t **self)
 // ----------------------------------------------------------------------------
 int vox::VoxDebugStreamManager::CreateDebugStream(vox::VoxDebugStreamManager::Self *self)
 {
-  int v1;
-  int v2;
-  int v3;
+    auto *manager = reinterpret_cast<VoxDebugStreamManagerLayout *>(self);
+    const int32_t newId = manager->nextStreamId++;
 
-  v1 = (*(uint32_t *)self)++;
-  v2 = VoxAllocInternal(
-         0x3Cu,
-         0,
-         (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_debug_stream.cpp"),
-         (int)(uintptr_t)("CreateDebugStream"),
-         164);
-  *(uint32_t *)v2 = v2;
-  *(uint32_t *)(v2 + 4) = v2;
-  *(uint32_t *)(v2 + 20) = 0;
-  *(uint32_t *)(v2 + 24) = 0;
-  *(uint32_t *)(v2 + 36) = 0;
-  *(uint32_t *)(v2 + 40) = 1;
-  *(uint32_t *)(v2 + 44) = 0;
-  *(uint32_t *)(v2 + 48) = -1;
-  *(uint8_t *)(v2 + 52) = 0;
-  *(uint8_t *)(v2 + 53) = 0;
-  *(uint32_t *)(v2 + 56) = v1;
-  *(uint32_t *)(v2 + 8) = v2 + 8;
-  *(uint32_t *)(v2 + 12) = v2 + 8;
-  *(uint32_t *)(v2 + 28) = v2 + 20;
-  *(uint32_t *)(v2 + 32) = v2 + 20;
-  v3 = VoxAllocInternal(0xCu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-  if ( v3 != -8 )
-    *(uint32_t *)(v3 + 8) = v2;
-  sub_1901920(v3, (char *)self + 16);
-  return *(uint32_t *)(v2 + 56);
+    auto *stream = reinterpret_cast<VoxDebugStreamLayout *>(VoxAllocInternal(
+        sizeof(VoxDebugStreamLayout),
+        0,
+        static_cast<int>(reinterpret_cast<uintptr_t>("F:/G4/G4_UP8Shop/lib/vox/src/vox_debug_stream.cpp")),
+        static_cast<int>(reinterpret_cast<uintptr_t>("CreateDebugStream")),
+        164));
+
+    stream->commandQueue.next = &stream->commandQueue;
+    stream->commandQueue.prev = &stream->commandQueue;
+    stream->messageQueue.next = &stream->messageQueue;
+    stream->messageQueue.prev = &stream->messageQueue;
+    stream->treeHeaderColor = 0;
+    stream->treeRoot = nullptr;
+    stream->treeLeftmost = &stream->treeHeaderColor;
+    stream->treeRightmost = &stream->treeHeaderColor;
+    stream->treeNodeCount = 0;
+    stream->updateRate = 1;
+    stream->frameCounter = 0;
+    stream->messageLimit = -1;
+    stream->isActive = 0;
+    stream->markedForDestroy = 0;
+    stream->streamId = newId;
+
+    auto *listNode = reinterpret_cast<StreamPtrListNode *>(VoxInternalNew(sizeof(StreamPtrListNode)));
+    if (listNode != nullptr)
+        listNode->stream = stream;
+    sub_1901920(static_cast<int>(reinterpret_cast<uintptr_t>(listNode)), &manager->pendingStreams);
+
+    return stream->streamId;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxDebugStreamManager::GetStream  (binary VA: 0x103ea10)
 // Original: vox::VoxDebugStreamManager::GetStream
 // ----------------------------------------------------------------------------
-char * vox::VoxDebugStreamManager::GetStream(vox::VoxDebugStreamManager::Self *self, int a2)
+char *vox::VoxDebugStreamManager::GetStream(vox::VoxDebugStreamManager::Self *self, int streamId)
 {
-  uint32_t *v2;
-  char *result;
-  char **v4;
-  char *v5;
-  char *v6;
-
-  v2 = *((uint32_t **)self + 2);
-  if ( v2 == (uint32_t *)((char *)self + 8) )
-  {
-LABEL_6:
-    v4 = *((char ***)self + 4);
-    v5 = (char *)self + 16;
-    result = nullptr;
-    if ( v4 != (char **)((char *)self + 16) )
-    {
-      result = v4[2];
-      if ( a2 != *((uint32_t *)result + 14) )
-      {
-        v6 = *v4;
-        if ( v5 == v6 )
-        {
-          return nullptr;
-        }
-        else
-        {
-          while ( 1 )
-          {
-            result = *((char **)v6 + 2);
-            if ( a2 == *((uint32_t *)result + 14) )
-              break;
-            v6 = *(char **)v6;
-            if ( v5 == v6 )
-              return nullptr;
-          }
-        }
-      }
-    }
-  }
-  else
-  {
-    while ( 1 )
-    {
-      result = (char *)v2[2];
-      if ( *((uint32_t *)result + 14) == a2 )
-        break;
-      v2 = (uint32_t *)*v2;
-      if ( (uint32_t *)((char *)self + 8) == v2 )
-        goto LABEL_6;
-    }
-  }
-  return result;
+    auto *manager = reinterpret_cast<VoxDebugStreamManagerLayout *>(self);
+    VoxDebugStreamLayout *found = FindStreamInList(&manager->activeStreams, streamId);
+    if (found == nullptr)
+        found = FindStreamInList(&manager->pendingStreams, streamId);
+    return reinterpret_cast<char *>(found);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxDebugStreamManager::DestroyDebugStream  (binary VA: 0x103ea80)
 // Original: vox::VoxDebugStreamManager::DestroyDebugStream
 // ----------------------------------------------------------------------------
-int vox::VoxDebugStreamManager::DestroyDebugStream(vox::VoxDebugStreamManager::Self *self, int a2)
+int vox::VoxDebugStreamManager::DestroyDebugStream(vox::VoxDebugStreamManager::Self *self, int streamId)
 {
-  char *Stream;
-
-  Stream = vox::VoxDebugStreamManager::GetStream(self, a2);
-  if ( Stream != nullptr && Stream[53] == 0 )
-    Stream[53] = 1;
-  return 0;
+    auto *stream = reinterpret_cast<VoxDebugStreamLayout *>(vox::VoxDebugStreamManager::GetStream(self, streamId));
+    if (stream != nullptr && stream->markedForDestroy == 0)
+        stream->markedForDestroy = 1;
+    return 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxDebugStreamManager::GetStreamList  (binary VA: 0x103eac0)
 // Original: vox::VoxDebugStreamManager::GetStreamList
 // ----------------------------------------------------------------------------
-char * vox::VoxDebugStreamManager::GetStreamList(vox::VoxDebugStreamManager::Self *self)
+char *vox::VoxDebugStreamManager::GetStreamList(vox::VoxDebugStreamManager::Self *self)
 {
-  return (char *)self + 8;
+    auto *manager = reinterpret_cast<VoxDebugStreamManagerLayout *>(self);
+    return reinterpret_cast<char *>(&manager->activeStreams);
 }
 
 // ----------------------------------------------------------------------------
 // Function: vox::VoxDebugStreamManager::PrepareStreamList  (binary VA: 0x103ead0)
 // Original: vox::VoxDebugStreamManager::PrepareStreamList
 // ----------------------------------------------------------------------------
-void ** vox::VoxDebugStreamManager::PrepareStreamList(vox::VoxDebugStreamManager::Self *self)
+void **vox::VoxDebugStreamManager::PrepareStreamList(vox::VoxDebugStreamManager::Self *self)
 {
-  char *v1;
-  int v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  char *v5;
-  char *v6;
-  char *v7;
-  void **result;
-  int v9;
-  uint32_t *v10;
-  int v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  int v14;
-  uint32_t *v15;
-  void **v16;
-  char *v17;
-  void **v18;
-  char *v19;
-  uint32_t *v20;
-  uint32_t v21[2];
+    auto *manager = reinterpret_cast<VoxDebugStreamManagerLayout *>(self);
 
-  v19 = (char *)self + 16;
-  v21[0] = (uint32_t)(uintptr_t)(v21);
-  v21[1] = (uint32_t)(uintptr_t)(v21);
-  v1 = *((char **)self + 4);
-  v17 = (char *)self + 8;
-  if ( v1 != (char *)self + 16 )
-  {
-    do
+    // Append all pending streams to activeStreams and clear pendingStreams.
+    if (manager->pendingStreams.next != &manager->pendingStreams)
     {
-      v2 = VoxAllocInternal(0xCu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-      if ( v2 != -8 )
-        *(uint32_t *)(v2 + 8) = *((uint32_t *)v1 + 2);
-      sub_1901920(v2, v21);
-      v1 = *(char **)v1;
-    }
-    while ( v19 != v1 );
-    if ( (uint32_t *)v21[0] != v21 )
-    {
-      sub_19018A0(v17, v21[0], v21);
-      v3 = (uint32_t *)v21[0];
-      if ( (uint32_t *)v21[0] != v21 )
-      {
-        while ( 1 )
+        ListNodeHeader tempList{&tempList, &tempList};
+        for (ListNodeHeader *node = manager->pendingStreams.next;
+             node != &manager->pendingStreams;
+             node = node->next)
         {
-          v4 = (uint32_t *)*v3;
-          VoxFreeInternal(v3);
-          if ( v4 == v21 )
-            break;
-          v3 = v4;
+            auto *copyNode = reinterpret_cast<StreamPtrListNode *>(VoxInternalNew(sizeof(StreamPtrListNode)));
+            if (copyNode != nullptr)
+                copyNode->stream = reinterpret_cast<StreamPtrListNode *>(node)->stream;
+            sub_1901920(static_cast<int>(reinterpret_cast<uintptr_t>(copyNode)), &tempList);
         }
-      }
-    }
-  }
-  v5 = *((char **)self + 4);
-  if ( v5 != v19 )
-  {
-    while ( 1 )
-    {
-      v6 = *(char **)v5;
-      VoxFreeInternal(v5);
-      if ( v6 == v19 )
-        break;
-      v5 = v6;
-    }
-  }
-  *((uint32_t *)self + 4) = (uint32_t)(uintptr_t)(v19);
-  *((uint32_t *)self + 5) = (uint32_t)(uintptr_t)(v19);
-  v7 = *((char **)self + 2);
-  result = (void **)((char *)self + 8);
-  v18 = (void **)v7;
-  while ( v17 != v7 )
-  {
-    v9 = *((uint32_t *)v7 + 2);
-    v20 = (uint32_t *)v9;
-    if ( *(uint8_t *)(v9 + 53) != 0 )
-    {
-      g4_std::Rb_tree_string_pair_string_const_73770e::M_erase(
-        v9 + 16,
-        *(void **)(v9 + 24));
-      v10 = (uint32_t *)v20[2];
-      if ( v10 != v20 + 2 )
-      {
-        while ( 1 )
+
+        if (tempList.next != &tempList)
         {
-          v11 = v10[2];
-          v12 = (uint32_t *)*v10;
-          if ( (uint32_t *)(v11 - 12) != dword_213B808
-            && __sync_fetch_and_add((volatile int32_t *)(v11 - 4), 0xFFFFFFFF) <= 0 )
-          {
-            g4_std::string::Rep::M_destroy((void *)(v11 - 12));
-          }
-          VoxFreeInternal(v10);
-          if ( v12 == v20 + 2 )
-            break;
-          v10 = v12;
+            sub_19018A0(
+                &manager->activeStreams,
+                static_cast<uint32_t>(reinterpret_cast<uintptr_t>(tempList.next)),
+                &tempList);
+            FreePointerListNodes(&tempList);
         }
-      }
-      v13 = (uint32_t *)*v20;
-      if ( (uint32_t *)*v20 != v20 )
-      {
-        while ( 1 )
-        {
-          v14 = v13[2];
-          v15 = (uint32_t *)*v13;
-          if ( (uint32_t *)(v14 - 12) != dword_213B808
-            && __sync_fetch_and_add((volatile int32_t *)(v14 - 4), 0xFFFFFFFF) <= 0 )
-          {
-            g4_std::string::Rep::M_destroy((void *)(v14 - 12));
-          }
-          VoxFreeInternal(v13);
-          if ( v15 == v20 )
-            break;
-          v13 = v15;
-        }
-      }
-      VoxFreeInternal(v18[2]);
-      v16 = (void **)*v18;
-      sub_1901940(v18);
-      result = (void **)VoxFreeInternal(v18);
-      v18 = v16;
-      v7 = (char *)v16;
     }
-    else
+    FreePointerListNodes(&manager->pendingStreams);
+
+    // Destroy and unlink any active streams flagged for removal.
+    void **lastResult = reinterpret_cast<void **>(&manager->activeStreams);
+    ListNodeHeader *node = manager->activeStreams.next;
+    while (node != &manager->activeStreams)
     {
-      result = (void **)*v18;
-      v18 = result;
-      v7 = (char *)result;
+        ListNodeHeader *nextNode = node->next;
+        VoxDebugStreamLayout *stream = reinterpret_cast<StreamPtrListNode *>(node)->stream;
+        if (stream->markedForDestroy != 0)
+        {
+            DestroyDebugStreamInstance(stream);
+            sub_1901940(node);
+            VoxFreeInternal(node);
+            lastResult = nullptr;
+        }
+        else
+        {
+            lastResult = reinterpret_cast<void **>(nextNode);
+        }
+        node = nextNode;
     }
-  }
-  return result;
+
+    return lastResult;
 }
 
 // ----------------------------------------------------------------------------
@@ -286,123 +273,19 @@ void ** vox::VoxDebugStreamManager::PrepareStreamList(vox::VoxDebugStreamManager
 // ----------------------------------------------------------------------------
 void vox::VoxDebugStreamManager::Destroy(vox::VoxDebugStreamManager::Self *self)
 {
-  void **v1;
-  char *v2;
-  char *v3;
-  char *v4;
-  int v5;
-  char *v6;
-  char *v7;
-  int v8;
-  char *v9;
-  void **i;
-  char *v11;
-  vox::VoxDebugStreamManager::Self **v12;
-  vox::VoxDebugStreamManager::Self *v13;
-  char *v14;
-  char *v15;
-  void **v16;
-  char *v17;
-  char *v18;
+    auto *manager = reinterpret_cast<VoxDebugStreamManagerLayout *>(self);
 
-  v17 = (char *)self + 8;
-  v1 = *((void ***)self + 2);
-  v16 = v1;
-  if ( v1 != (void **)((char *)self + 8) )
-  {
-    do
+    for (ListNodeHeader *node = manager->activeStreams.next;
+         node != &manager->activeStreams;
+         node = node->next)
     {
-      v2 = (char *)v1[2];
-      if ( v2 != nullptr )
-      {
-        g4_std::Rb_tree_string_pair_string_const_73770e::M_erase(
-          (int)(uintptr_t)(v2 + 16),
-          *((void **)v2 + 6));
-        v3 = *((char **)v2 + 2);
-        if ( v3 != v2 + 8 )
-        {
-          v18 = v2;
-          v4 = v2 + 8;
-          while ( 1 )
-          {
-            v5 = *((uint32_t *)v3 + 2);
-            v6 = *(char **)v3;
-            if ( (uint32_t *)(v5 - 12) != dword_213B808
-              && __sync_fetch_and_add((volatile int32_t *)(v5 - 4), 0xFFFFFFFF) <= 0 )
-            {
-              g4_std::string::Rep::M_destroy((void *)(v5 - 12));
-            }
-            VoxFreeInternal(v3);
-            if ( v6 == v4 )
-              break;
-            v3 = v6;
-          }
-          v2 = v18;
-        }
-        v7 = *(char **)v2;
-        if ( *(char **)v2 != v2 )
-        {
-          while ( 1 )
-          {
-            v8 = *((uint32_t *)v7 + 2);
-            v9 = *(char **)v7;
-            if ( (uint32_t *)(v8 - 12) != dword_213B808
-              && __sync_fetch_and_add((volatile int32_t *)(v8 - 4), 0xFFFFFFFF) <= 0 )
-            {
-              g4_std::string::Rep::M_destroy((void *)(v8 - 12));
-            }
-            VoxFreeInternal(v7);
-            if ( v9 == v2 )
-              break;
-            v7 = v9;
-          }
-        }
-        VoxFreeInternal(v16[2]);
-        v1 = v16;
-      }
-      v1 = (void **)*v1;
-      v16 = v1;
+        VoxDebugStreamLayout *stream = reinterpret_cast<StreamPtrListNode *>(node)->stream;
+        if (stream != nullptr)
+            DestroyDebugStreamInstance(stream);
     }
-    while ( v17 != (char *)v1 );
-    v16 = *((void ***)self + 2);
-  }
-  if ( v16 != (void **)v17 )
-  {
-    for ( i = v16; ; i = (void **)v11 )
-    {
-      v11 = (char *)*i;
-      VoxFreeInternal(i);
-      if ( v11 == v17 )
-        break;
-    }
-  }
-  *((uint32_t *)self + 2) = (uint32_t)(uintptr_t)(v17);
-  *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)(v17);
-  v12 = *((vox::VoxDebugStreamManager::Self ***)self + 4);
-  if ( v12 != (vox::VoxDebugStreamManager::Self **)((char *)self + 16) )
-  {
-    while ( 1 )
-    {
-      v13 = *v12;
-      VoxFreeInternal(v12);
-      if ( v13 == (vox::VoxDebugStreamManager::Self *)((char *)self + 16) )
-        break;
-      v12 = (vox::VoxDebugStreamManager::Self **)v13;
-    }
-    v14 = *((char **)self + 2);
-    if ( v14 != v17 )
-    {
-      while ( 1 )
-      {
-        v15 = *(char **)v14;
-        VoxFreeInternal(v14);
-        if ( v15 == v17 )
-          break;
-        v14 = v15;
-      }
-    }
-  }
-  vox::Mutex::Destroy((pthread_mutex_t **)self + 1);
+
+    FreePointerListNodes(&manager->activeStreams);
+    FreePointerListNodes(&manager->pendingStreams);
+
+    vox::Mutex::Destroy(&manager->mutex);
 }
-
-
