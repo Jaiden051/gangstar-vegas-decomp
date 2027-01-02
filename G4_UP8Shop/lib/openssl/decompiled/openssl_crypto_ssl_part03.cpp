@@ -6382,7 +6382,7 @@ LABEL_24:
       if ( v20 >= 0 )
         break;
 LABEL_10:
-      if ( v5 > (unsigned int)(uintptr_t)(&unk_1FFFFFF) && v6 == 0 )
+      if ( v5 > 0x01FFFFFFu && v6 == 0 )
       {
         if ( v22 == nullptr )
         {

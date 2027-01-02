@@ -22479,9 +22479,9 @@ LABEL_201:
   v19 = (void *)(v118 + (v95 << 24));
 LABEL_53:
   v20 = -103;
-  if ( v19 == &unk_2014B50 )
+  if ( reinterpret_cast<uintptr_t>(v19) == 0x02014B50u )
     v20 = 0;
-  v94 = v19 == &unk_2014B50;
+  v94 = reinterpret_cast<uintptr_t>(v19) == 0x02014B50u;
   v110 = v20;
 LABEL_4:
   v112 = *(uint32_t *)(a1 + 32);

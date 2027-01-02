@@ -1206,7 +1206,7 @@ uint32_t * jpeg_set_defaults(int a1)
   *(uint32_t *)v13 = 16908288;
   *(uint32_t *)(v13 + 4) = 50594818;
   *(uint32_t *)(v13 + 8) = 67438340;
-  *(uint32_t *)(v13 + 12) = (uint32_t)(uintptr_t)(&unk_2010004);
+  *(uint32_t *)(v13 + 12) = 0x02010004u;
   *(uint8_t *)(v13 + 16) = 119;
   for ( m = 1; m != 17; ++m )
   {

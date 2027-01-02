@@ -3665,15 +3665,13 @@ int64_t vox::DebugFilterEmitterToMask(vox::Self *self)
                                                 v2 = 0x400000;
                                                 if ( strcmp((const char *)self, "driver_source.gain") != 0 )
                                                 {
-                                                  LODWORD(v2) = (uint32_t)(uintptr_t)(sub_800000);
-                                                  HIDWORD(v2) = 0;
+                                                  v2 = 0x800000;
                                                   if ( strcmp((const char *)self, "driver_source.pitch") != 0 )
                                                   {
                                                     v2 = 0x1000000;
                                                     if ( strcmp((const char *)self, "driver_source.pan") != 0 )
                                                     {
-                                                      LODWORD(v2) = (uint32_t)(uintptr_t)(&unk_2000000);
-                                                      HIDWORD(v2) = 0;
+                                                      v2 = 0x2000000;
                                                       if ( strcmp((const char *)self, "driver_source.doppler") != 0 )
                                                       {
                                                         v2 = 0x8000000;

@@ -10869,7 +10869,7 @@ unsigned int glitch::collada::ps::CSmoothRandomGenerator::Construct(
     }
     v42 = 0;
     v40 = 1;
-    v12 = COERCE_FLOAT((uint32_t)(uintptr_t)&sub_800000);
+    v12 = 1.17549435e-38f;
     v13 = 3.4028235e38f;
     while ( 1 )
     {

@@ -32275,7 +32275,7 @@ int ssl2_put_cipher_by_char(int a1, uint8_t *a2)
   {
     v3 = *(uint32_t *)(a1 + 8);
     result = 0;
-    if ( (void *)(v3 & 0xFF000000) == &unk_2000000 )
+    if ( (v3 & 0xFF000000u) == 0x02000000u )
     {
       a2[2] = v3;
       *a2 = BYTE2(v3);

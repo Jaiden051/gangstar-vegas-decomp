@@ -11236,10 +11236,6 @@ extern uint8_t unk_1D37700[16]; // 0x1d37700
 extern uint8_t unk_1D377A0[16]; // 0x1d377a0
 extern uint8_t unk_1D377C0[16]; // 0x1d377c0
 extern uint8_t unk_1D37C60[16]; // 0x1d37c60
-extern uint8_t unk_1FFFFFF[16]; // 0x1ffffff
-extern uint8_t unk_2000000[16]; // 0x2000000
-extern uint8_t unk_2010004[16]; // 0x2010004
-extern uint8_t unk_2014B50[16]; // 0x2014b50
 extern uint8_t unk_20336B0[16]; // 0x20336b0
 extern uint8_t unk_2036440[16]; // 0x2036440
 extern uint8_t unk_2036A80[16]; // 0x2036a80

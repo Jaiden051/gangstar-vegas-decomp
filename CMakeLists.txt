@@ -126,7 +126,6 @@ set_source_files_properties(
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/GlobalSymbols.cpp"
     # [P3C-LIBSTDCXX-SKIP-PCH-BEGIN]
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/NativeLibstdcxxVtables.cpp"
-    "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/IdaAbsConstAliases.cpp"
     # [P3C-LIBSTDCXX-SKIP-PCH-END]
     # [P3C34-SKIP-PCH-BEGIN]
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/NativeRwData_3C1.cpp"
@@ -147,7 +146,6 @@ set_source_files_properties(
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/VtableRegistry.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/androidPort/GameSpecific/jni/RelocatedDataInit.cpp"
     # === P3C6B_SKIP_PCH_BEGIN ===
-    "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/sources/Core/Data/IdaAbsConstAliases.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/androidPort/GameSpecific/jni/G4_InitStaticSubsystems.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/androidPort/GameSpecific/jni/AndroidJniBootstrap.cpp"
     "${CMAKE_CURRENT_SOURCE_DIR}/G4_UP8Shop/androidPort/GameSpecific/jni/Arm32CompatShims.cpp"

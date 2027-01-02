@@ -2210,7 +2210,7 @@ LABEL_33:
       {
         *v25 = 0;
         v25[1] = 0;
-        v25[2] = (uint32_t)(uintptr_t)(sub_800000);
+        v25[2] = 0x00800000u;
       }
       ++result;
       v24 += 12;
@@ -3259,7 +3259,7 @@ LABEL_40:
       {
         *(uint32_t *)v36 = 0;
         *((uint32_t *)v36 + 1) = 0;
-        *((uint32_t *)v36 + 2) = (uint32_t)(uintptr_t)(sub_800000);
+        *((uint32_t *)v36 + 2) = 0x00800000u;
         v20 = (int)(uintptr_t)(v67);
       }
       ++v28;
