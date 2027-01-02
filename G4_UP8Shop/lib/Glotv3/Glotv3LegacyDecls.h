@@ -116,13 +116,12 @@ namespace glotv3 {
       char * GenericValue_rapidjson_UTF8_char_rapi_ca157b(void *self);
     } // namespace op_rapidjson
     glotv3::EventValue::Self * opAssign(glotv3::EventValue::Self *self, const glotv3::EventValue::Self *a2);
-    glotv3::EventValue::Self * Construct(glotv3::EventValue::Self *self, char *s);
-    inline glotv3::EventValue::Self * Construct(glotv3::EventValue::Self *self, std::nullptr_t) { return Construct(self, static_cast<char *>(nullptr)); }
-    inline glotv3::EventValue::Self * Construct(uint8_t *self, const char *s) { return Construct(reinterpret_cast<glotv3::EventValue::Self *>(self), const_cast<char *>(s)); }
-    inline glotv3::EventValue::Self * Construct(uint8_t *self, uint8_t *s) { return Construct(reinterpret_cast<glotv3::EventValue::Self *>(self), reinterpret_cast<char *>(s)); }
-    inline glotv3::EventValue::Self * Construct(void *self, const char *s) { return Construct(reinterpret_cast<glotv3::EventValue::Self *>(self), const_cast<char *>(s)); }
-    inline glotv3::EventValue::Self * Construct(glotv3::EventValue::Self *self, const char *s) { return Construct(self, const_cast<char *>(s)); }
-    inline glotv3::EventValue::Self * Construct(glotv3::EventValue::Self *self, uint8_t *s) { return Construct(self, reinterpret_cast<char *>(s)); }
+    glotv3::EventValue::Self * Construct(glotv3::EventValue::Self *self, const char *s);
+    inline glotv3::EventValue::Self * Construct(glotv3::EventValue::Self *self, std::nullptr_t) { return Construct(self, static_cast<const char *>(nullptr)); }
+    inline glotv3::EventValue::Self * Construct(uint8_t *self, const char *s) { return Construct(reinterpret_cast<glotv3::EventValue::Self *>(self), s); }
+    inline glotv3::EventValue::Self * Construct(uint8_t *self, uint8_t *s) { return Construct(reinterpret_cast<glotv3::EventValue::Self *>(self), reinterpret_cast<const char *>(s)); }
+    inline glotv3::EventValue::Self * Construct(void *self, const char *s) { return Construct(reinterpret_cast<glotv3::EventValue::Self *>(self), s); }
+    inline glotv3::EventValue::Self * Construct(glotv3::EventValue::Self *self, uint8_t *s) { return Construct(self, reinterpret_cast<const char *>(s)); }
     char * Construct(char **a1, const char **a2);
     char * Construct(char **a1, int **a2);
     void Destroy(void **self);
@@ -217,13 +216,8 @@ namespace glotv3 {
   void ** addRootPair(int a1, uint8_t **a2, glotv3::EventValue::Self *a3);
   template <typename A1, typename A2, typename std::enable_if<!(std::is_convertible<A1, int>::value && std::is_convertible<A2, uint8_t **>::value), int>::type = 0>
   inline void ** addRootPair(A1 a1, A2 a2, glotv3::EventValue::Self *a3) { return glotv3::EventList::addRootPair(g4_arg_cast<int>(a1), g4_arg_cast<uint8_t **>(a2), a3); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint8_t **>::value && g4_can_pass<A3, uint8_t **>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, uint8_t **>::value && g4_can_pass<A3, void *>::value) || std::is_convertible<A3, glotv3::EventValue::Self *>::value), int>::type = 0>
-  inline void ** addRootPair(A1 a1, A2 a2, A3 a3) { return glotv3::EventList::addRootPair(g4_arg_cast<int>(a1), g4_arg_cast<uint8_t **>(a2), g4_arg_cast<uint8_t **>(a3)); }
   } // namespace EventList
 } // namespace glotv3
-namespace glotv3 { namespace EventValue {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, char **>::value && g4_can_pass<A2, const char **>::value) || (g4_can_pass<A1, glotv3::EventValue::Self *>::value && g4_can_pass<A2, char *>::value) || (g4_can_pass<A1, char **>::value && g4_can_pass<A2, int **>::value) || (g4_can_pass<A1, glotv3::EventValue::Self *>::value && g4_can_pass<A2, const glotv3::EventValue::Self *>::value)), int>::type = 0> inline char * Construct(A1 a1, A2 a2) { return glotv3::EventValue::Construct(g4_arg_cast<char **>(a1), g4_arg_cast<const char **>(a2)); }
-} }
 namespace glotv3 {
   namespace EventList {
   void ** addRootPair(int a1, uint8_t **a2, glotv3::EventValue::Self *a3);
@@ -251,11 +245,6 @@ namespace glotv3 { namespace Reader {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glotv3::Reader::Self *>::value && g4_can_pass<A2, char **>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return glotv3::Reader::Construct(g4_arg_cast<glotv3::Reader::Self *>(a1), g4_arg_cast<char **>(a2)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glotv3::Reader::Self *>::value && g4_can_pass<A2, glotv3::Event::Self **>::value)), int>::type = 0> inline int ReadNext(A1 a1, A2 a2) { return glotv3::Reader::ReadNext(g4_arg_cast<glotv3::Reader::Self *>(a1), g4_arg_cast<glotv3::Event::Self **>(a2)); }
 } }
-namespace glotv3 {
-  namespace Writer {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, pthread_mutex_t *>::value && g4_can_pass<A2, const glotv3::EventList::Self *>::value) || (g4_can_pass<A1, pthread_mutex_t *>::value && g4_can_pass<A2, glotv3::Event::Self **>::value)), int>::type = 0> inline int WriteNext(A1 a1, A2 a2) { return glotv3::Writer::WriteNext(g4_arg_cast<pthread_mutex_t *>(a1), g4_arg_cast<const glotv3::EventList::Self *>(a2)); }
-  } // namespace Writer
-} // namespace glotv3
 namespace boost {
   glotv3::Event::Self **make_shared_19a5e0(glotv3::Event::Self **a1);
   glotv3::Event::Self **make_shared_ec64e5( glotv3::Event::Self **a1, char *a2, int a3);

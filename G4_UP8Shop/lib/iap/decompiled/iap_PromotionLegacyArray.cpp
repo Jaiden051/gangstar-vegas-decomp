@@ -19,7 +19,7 @@ int iap::PromotionLegacyArray::read(int (***a1)(uint32_t, uint8_t *), const void
   uint8_t v4[16];
 
   glwebtools::JsonReader::Construct((glwebtools::JsonReader::Self *)v4);
-  glwebtools::JsonReader::parse((glwebtools::Json::Value::Self *)v4, a2);
+  glwebtools::JsonReader::parse((glwebtools::Json::Value::Self *)v4, (const void *)(uintptr_t)a2);
   v2 = (**a1)((uint32_t)(uintptr_t)(a1), v4);
   glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v4);
   return v2;

@@ -425,7 +425,7 @@ int glwebtools::UrlRequest::SetData(int a1, int a2)
   {
     glwebtools::HandleManager::GetObjectPointer(Instance, *(uint32_t *)(a1 + 4), &v5);
     if ( v5 != nullptr )
-      return glwebtools::UrlRequestCore::SetData(v5, a2);
+      return glwebtools::UrlRequestCore::SetData((int)(uintptr_t)v5, (const char **)(uintptr_t)a2);
   }
   return v2;
 }

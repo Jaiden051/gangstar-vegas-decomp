@@ -44,7 +44,7 @@ void gaia::Pandora::Destroy(gaia::Pandora::Self *self)
   {
     g4_std::string::Rep::M_destroy((void *)(v1 - 12));
   }
-  Json::Value::Destroy((gaia::Pandora::Self *)((char *)self + 168));
+  Json::Value::Destroy((Json::Value::Self *)((char *)self + 168));
   v2 = *((uint32_t *)self + 41);
   if ( (uint32_t *)(v2 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v2 - 4), 0xFFFFFFFF) <= 0 )
@@ -109,7 +109,7 @@ void gaia::Pandora::setFinalServicesUrls(gaia::Pandora::Self *self, char *a2, ga
         Json::Value::asString((Json::Value::Self *)v10, (int)(uintptr_t)(Json::Value::opIndex((Json::Value::Self *)v11, (char *)("status"))));
         g4_std::string::append_str((char *)self + 184, v10);
         g4_std::string::Destroy(v10);
-        Json::Value::opAssign((gaia::Pandora::Self *)((char *)self + 168), (const Json::Value::Self *)v11);
+        Json::Value::opAssign((Json::Value::Self *)((char *)self + 168), (const Json::Value::Self *)v11);
       }
       sub_545800(v12);
       Json::Value::Destroy((Json::Value::Self *)v11);

@@ -1382,7 +1382,7 @@ void ** glotv3::EventList::addRootPair(int a1, uint8_t **a2, uint8_t **a3)
 // ----------------------------------------------------------------------------
 void ** glotv3::EventList::setIDFV(int a1, uint8_t **a2)
 {
-  return glotv3::EventList::addRootPair(a1, &glotv3::EventList::keyIDFV, a2);
+  return glotv3::EventList::addRootPair(a1, (uint8_t **)&glotv3::EventList::keyIDFV, a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1391,7 +1391,7 @@ void ** glotv3::EventList::setIDFV(int a1, uint8_t **a2)
 // ----------------------------------------------------------------------------
 void ** glotv3::EventList::setAnonymousId(int a1, uint8_t **a2)
 {
-  return glotv3::EventList::addRootPair(a1, &glotv3::EventList::keyAnonymousId, a2);
+  return glotv3::EventList::addRootPair(a1, (uint8_t **)&glotv3::EventList::keyAnonymousId, a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1409,7 +1409,7 @@ void ** glotv3::EventList::setPHID(int a1, uint8_t **a2)
 // ----------------------------------------------------------------------------
 void ** glotv3::EventList::setGameVersionString(int a1, uint8_t **a2)
 {
-  return glotv3::EventList::addRootPair(a1, &glotv3::EventList::keyGameVersionString, a2);
+  return glotv3::EventList::addRootPair(a1, (uint8_t **)&glotv3::EventList::keyGameVersionString, a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -1448,7 +1448,7 @@ int glotv3::EventList::reset(glotv3::EventList::Self *self)
   glotv3::EventList::addRootPair((int)(uintptr_t)(self), &glotv3::EventList::keyTs, (glotv3::EventValue::Self *)v5);
   glotv3::EventValue::Destroy(v5);
   glotv3::Utils::GetUUID((glotv3::Utils::Self *)&v4);
-  glotv3::EventList::addRootPair((int)(uintptr_t)(self), &glotv3::EventList::keyUuid, &v4);
+  glotv3::EventList::addRootPair((int)(uintptr_t)(self), (uint8_t **)&glotv3::EventList::keyUuid, (uint8_t **)&v4);
   return ((g4_std::string::Destroy(&v4)), (int)0);
 }
 
@@ -1597,7 +1597,7 @@ int glotv3::EventList::setDefaultKeysValues(glotv3::EventList::Self *self)
     (glotv3::EventValue::Self *)&ev1);
   glotv3::EventValue::Destroy(ev1.fields);
   glotv3::Porting::Encrypt((int)(uintptr_t)(&v68), (int)(uintptr_t)(&v66));
-  glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keyAnonymousId, &v68);
+  glotv3::EventList::addRootPair((int)(uintptr_t)(v55), (uint8_t **)&glotv3::EventList::keyAnonymousId, (uint8_t **)&v68);
   g4_std::string::Destroy(&v68);
   glotv3::TrackingManager::getInstance((glotv3::TrackingManager::Self *)&tm1);
   v3 = tm1.px;
@@ -1613,7 +1613,7 @@ int glotv3::EventList::setDefaultKeysValues(glotv3::EventList::Self *self)
   }
   glotv3::TrackingManager::GetFedAccessToken((glotv3::TrackingManager::Self *)&v69, (int)(uintptr_t)v3);
   glotv3::Porting::Encrypt((int)(uintptr_t)(&v70), (int)(uintptr_t)(&v69));
-  glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keyFedAccessToken, &v70);
+  glotv3::EventList::addRootPair((int)(uintptr_t)(v55), (uint8_t **)&glotv3::EventList::keyFedAccessToken, (uint8_t **)&v70);
   g4_std::string::Destroy(&v70);
   g4_std::string::Destroy(&v69);
   v4 = tm1.pn;
@@ -1669,7 +1669,7 @@ int glotv3::EventList::setDefaultKeysValues(glotv3::EventList::Self *self)
     (glotv3::EventValue::Self *)&ev3);
   glotv3::EventValue::Destroy(ev3.fields);
   glotv3::Utils::GetUUID((glotv3::Utils::Self *)&v71);
-  glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keyUuid, &v71);
+  glotv3::EventList::addRootPair((int)(uintptr_t)(v55), (uint8_t **)&glotv3::EventList::keyUuid, (uint8_t **)&v71);
   g4_std::string::Destroy(&v71);
   v14 = (const void *)(uintptr_t)(glotv3::configuration::DEFAULT_UDID);
   v15 = *((uint32_t *)s1 - 3);
@@ -1680,7 +1680,7 @@ int glotv3::EventList::setDefaultKeysValues(glotv3::EventList::Self *self)
   if ( memcmp(s1, glotv3::configuration::DEFAULT_UDID, v15) != 0 || v48 != v16 )
   {
     glotv3::Porting::Encrypt((int)(uintptr_t)(&v72), (int)(uintptr_t)(&s1));
-    glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keyUDID, &v72);
+    glotv3::EventList::addRootPair((int)(uintptr_t)(v55), (uint8_t **)&glotv3::EventList::keyUDID, (uint8_t **)&v72);
     g4_std::string::Destroy(&v72);
     v14 = (const void *)(uintptr_t)(glotv3::configuration::DEFAULT_UDID);
     v16 = *((glotv3::EventValue::Self **)glotv3::configuration::DEFAULT_UDID - 3);
@@ -1692,7 +1692,7 @@ int glotv3::EventList::setDefaultKeysValues(glotv3::EventList::Self *self)
   if ( memcmp(v57, v14, v17) != 0 || v49 != v16 )
   {
     glotv3::Porting::Encrypt((int)(uintptr_t)(&v73), (int)(uintptr_t)(&v57));
-    glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keyIDFV, &v73);
+    glotv3::EventList::addRootPair((int)(uintptr_t)(v55), (uint8_t **)&glotv3::EventList::keyIDFV, (uint8_t **)&v73);
     g4_std::string::Destroy(&v73);
   }
   v18 = *((uint32_t *)v56 - 3);
@@ -1703,7 +1703,7 @@ int glotv3::EventList::setDefaultKeysValues(glotv3::EventList::Self *self)
   if ( memcmp(v56, glotv3::configuration::DEFAULT_HDIDFV, v19) != 0 || v18 != v20 )
   {
     glotv3::Porting::Encrypt((int)(uintptr_t)(&v74), (int)(uintptr_t)(&v56));
-    glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keyHDIDFV, &v74);
+    glotv3::EventList::addRootPair((int)(uintptr_t)(v55), (uint8_t **)&glotv3::EventList::keyHDIDFV, (uint8_t **)&v74);
     g4_std::string::Destroy(&v74);
   }
   v21 = *((uint32_t *)v59 - 3);
@@ -1725,7 +1725,7 @@ int glotv3::EventList::setDefaultKeysValues(glotv3::EventList::Self *self)
   if ( memcmp(v58, glotv3::configuration::DEFAULT_MAC, v25) != 0 || v24 != v26 )
   {
     glotv3::Porting::Encrypt((int)(uintptr_t)(&v76), (int)(uintptr_t)(&v58));
-    glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keyMAC, &v76);
+    glotv3::EventList::addRootPair((int)(uintptr_t)(v55), (uint8_t **)&glotv3::EventList::keyMAC, (uint8_t **)&v76);
     g4_std::string::Destroy(&v76);
   }
   v27 = (const void *)(uintptr_t)(glotv3::configuration::DEFAULT_IDENTIFIER);
@@ -1737,7 +1737,7 @@ int glotv3::EventList::setDefaultKeysValues(glotv3::EventList::Self *self)
   if ( memcmp(v62, glotv3::configuration::DEFAULT_IDENTIFIER, v28) != 0 || v50 != v29 )
   {
     glotv3::Porting::Encrypt((int)(uintptr_t)(&v77), (int)(uintptr_t)(&v62));
-    glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keyIMEI, &v77);
+    glotv3::EventList::addRootPair((int)(uintptr_t)(v55), (uint8_t **)&glotv3::EventList::keyIMEI, (uint8_t **)&v77);
     g4_std::string::Destroy(&v77);
     v27 = (const void *)(uintptr_t)(glotv3::configuration::DEFAULT_IDENTIFIER);
     v29 = *((glotv3::EventValue::Self **)glotv3::configuration::DEFAULT_IDENTIFIER - 3);
@@ -1749,7 +1749,7 @@ int glotv3::EventList::setDefaultKeysValues(glotv3::EventList::Self *self)
   if ( memcmp(v63, v27, v30) != 0 || v51 != v29 )
   {
     glotv3::Porting::Encrypt((int)(uintptr_t)(&v78), (int)(uintptr_t)(&v63));
-    glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keyAndroidId, &v78);
+    glotv3::EventList::addRootPair((int)(uintptr_t)(v55), (uint8_t **)&glotv3::EventList::keyAndroidId, (uint8_t **)&v78);
     g4_std::string::Destroy(&v78);
     v27 = (const void *)(uintptr_t)(glotv3::configuration::DEFAULT_IDENTIFIER);
     v29 = *((glotv3::EventValue::Self **)glotv3::configuration::DEFAULT_IDENTIFIER - 3);
@@ -1761,7 +1761,7 @@ int glotv3::EventList::setDefaultKeysValues(glotv3::EventList::Self *self)
   if ( memcmp(v64, v27, v31) != 0 || v52 != v29 )
   {
     glotv3::Porting::Encrypt((int)(uintptr_t)(&v79), (int)(uintptr_t)(&v64));
-    glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keySerialNumber, &v79);
+    glotv3::EventList::addRootPair((int)(uintptr_t)(v55), (uint8_t **)&glotv3::EventList::keySerialNumber, (uint8_t **)&v79);
     g4_std::string::Destroy(&v79);
     v27 = (const void *)(uintptr_t)(glotv3::configuration::DEFAULT_IDENTIFIER);
     v29 = *((glotv3::EventValue::Self **)glotv3::configuration::DEFAULT_IDENTIFIER - 3);
@@ -1773,7 +1773,7 @@ int glotv3::EventList::setDefaultKeysValues(glotv3::EventList::Self *self)
   if ( memcmp(v65, v27, v32) != 0 || v53 != v29 )
   {
     glotv3::Porting::Encrypt((int)(uintptr_t)(&v80), (int)(uintptr_t)(&v65));
-    glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keyGAID, &v80);
+    glotv3::EventList::addRootPair((int)(uintptr_t)(v55), (uint8_t **)&glotv3::EventList::keyGAID, (uint8_t **)&v80);
     g4_std::string::Destroy(&v80);
     v27 = (const void *)(uintptr_t)(glotv3::configuration::DEFAULT_IDENTIFIER);
     v29 = *((glotv3::EventValue::Self **)glotv3::configuration::DEFAULT_IDENTIFIER - 3);
@@ -1785,7 +1785,7 @@ int glotv3::EventList::setDefaultKeysValues(glotv3::EventList::Self *self)
   if ( memcmp(v61, v27, v33) != 0 || v54 != v29 )
   {
     glotv3::Porting::Encrypt((int)(uintptr_t)(&v81), (int)(uintptr_t)(&v61));
-    glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keyWAID, &v81);
+    glotv3::EventList::addRootPair((int)(uintptr_t)(v55), (uint8_t **)&glotv3::EventList::keyWAID, (uint8_t **)&v81);
     g4_std::string::Destroy(&v81);
   }
   if ( glotv3::Porting::GetPlatform() == 0 )
@@ -1798,7 +1798,7 @@ int glotv3::EventList::setDefaultKeysValues(glotv3::EventList::Self *self)
     if ( memcmp(v58, glotv3::configuration::DEFAULT_MAC, v35) != 0 || v34 != v36 )
     {
       glotv3::Porting::Encrypt((int)(uintptr_t)(&v82), (int)(uintptr_t)(&v58));
-      glotv3::EventList::addRootPair((int)(uintptr_t)(v55), &glotv3::EventList::keyMACW32, &v82);
+      glotv3::EventList::addRootPair((int)(uintptr_t)(v55), (uint8_t **)&glotv3::EventList::keyMACW32, (uint8_t **)&v82);
       g4_std::string::Destroy(&v82);
     }
   }

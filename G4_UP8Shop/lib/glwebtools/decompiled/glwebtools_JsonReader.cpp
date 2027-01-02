@@ -42,7 +42,7 @@ struct glwebtools::JsonReader::Iterator::Self *glwebtools::JsonReader::Iterator:
 // ----------------------------------------------------------------------------
 glwebtools::JsonReader::Iterator::Self * glwebtools::JsonReader::Iterator::Construct(glwebtools::JsonReader::Iterator::Self *self, const glwebtools::JsonReader::Iterator::Self *a2)
 {
-  return (glwebtools::JsonReader::Iterator::Self *)(uintptr_t)(glwebtools::Json::ValueIterator::Construct(self, a2));
+  return (glwebtools::JsonReader::Iterator::Self *)(uintptr_t)(glwebtools::Json::ValueIterator::Construct((glwebtools::Json::ValueIterator::Self *)self, (const glwebtools::Json::ValueIterator::Self *)a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -350,7 +350,7 @@ unsigned int glwebtools::JsonReader::parse(glwebtools::Json::Value::Self *a1, co
 unsigned int glwebtools::JsonReader::Construct(glwebtools::Json::Value::Self *a1, int a2)
 {
   glwebtools::Json::Value::Construct((int)(uintptr_t)(a1), (uint32_t *)(uintptr_t)0);
-  return glwebtools::JsonReader::parse(a1, a2);
+  return glwebtools::JsonReader::parse(a1, (const void *)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -597,7 +597,7 @@ int glwebtools::JsonReader::read(glwebtools::JsonReader::Self *self, glwebtools:
 // ----------------------------------------------------------------------------
 int glwebtools::JsonReader::IsValid(const glwebtools::JsonReader::Self *self)
 {
-  return glwebtools::Json::Value::isNull(self) ^ 1;
+  return glwebtools::Json::Value::isNull((glwebtools::Json::Value::Self *)self) ^ 1;
 }
 
 // ----------------------------------------------------------------------------
@@ -612,7 +612,7 @@ int glwebtools::JsonReader::read(glwebtools::Json::Value::Self *a1, int a2)
   char *s;
   size_t v6;
 
-  IsValid = glwebtools::JsonReader::IsValid(a1);
+  IsValid = glwebtools::JsonReader::IsValid((const glwebtools::JsonReader::Self *)a1);
   v3 = -2147483645;
   if ( IsValid != 0 )
   {
@@ -643,7 +643,7 @@ int glwebtools::JsonReader::read(glwebtools::JsonReader::Self *self, bool *a2)
   v3 = -2147483645;
   if ( IsValid != 0 )
   {
-    isBool = glwebtools::Json::Value::isBool(self);
+    isBool = glwebtools::Json::Value::isBool((glwebtools::Json::Value::Self *)self);
     v3 = -2147483646;
     if ( isBool != 0 )
     {
@@ -667,9 +667,9 @@ int glwebtools::JsonReader::read(long double a1, glwebtools::JsonReader::Self *s
   v4 = -2147483645;
   if ( IsValid != 0 )
   {
-    if ( (uint8_t)glwebtools::Json::Value::isDouble(self) != 0
-      || (uint8_t)glwebtools::Json::Value::isUInt(self) != 0
-      || (uint8_t)glwebtools::Json::Value::isInt(self) != 0 )
+    if ( (uint8_t)glwebtools::Json::Value::isDouble((glwebtools::Json::Value::Self *)self) != 0
+      || (uint8_t)glwebtools::Json::Value::isUInt((glwebtools::Json::Value::Self *)self) != 0
+      || (uint8_t)glwebtools::Json::Value::isInt((glwebtools::Json::Value::Self *)self) != 0 )
     {
       a1 = glwebtools::Json::Value::asDouble(self);
       v4 = 0;
@@ -696,8 +696,8 @@ int glwebtools::JsonReader::read(glwebtools::JsonReader::Self *self, unsigned in
   v3 = -2147483645;
   if ( IsValid == 0 )
     return v3;
-  if ( (uint8_t)glwebtools::Json::Value::isUInt(self) != 0
-    || (uint8_t)glwebtools::Json::Value::isInt(self) != 0 )
+  if ( (uint8_t)glwebtools::Json::Value::isUInt((glwebtools::Json::Value::Self *)self) != 0
+    || (uint8_t)glwebtools::Json::Value::isInt((glwebtools::Json::Value::Self *)self) != 0 )
   {
     *a2 = glwebtools::Json::Value::asUInt(self);
     return 0;
@@ -718,8 +718,8 @@ int glwebtools::JsonReader::read(glwebtools::JsonReader::Self *self, int *a2)
   v3 = -2147483645;
   if ( IsValid == 0 )
     return v3;
-  if ( (uint8_t)glwebtools::Json::Value::isUInt(self) != 0
-    || (uint8_t)glwebtools::Json::Value::isInt(self) != 0 )
+  if ( (uint8_t)glwebtools::Json::Value::isUInt((glwebtools::Json::Value::Self *)self) != 0
+    || (uint8_t)glwebtools::Json::Value::isInt((glwebtools::Json::Value::Self *)self) != 0 )
   {
     *a2 = glwebtools::Json::Value::asInt(self);
     return 0;
@@ -740,8 +740,8 @@ int glwebtools::JsonReader::read(glwebtools::JsonReader::Self *self, uint16_t *a
   v3 = -2147483645;
   if ( IsValid == 0 )
     return v3;
-  if ( (uint8_t)glwebtools::Json::Value::isUInt(self) != 0
-    || (uint8_t)glwebtools::Json::Value::isInt(self) != 0 )
+  if ( (uint8_t)glwebtools::Json::Value::isUInt((glwebtools::Json::Value::Self *)self) != 0
+    || (uint8_t)glwebtools::Json::Value::isInt((glwebtools::Json::Value::Self *)self) != 0 )
   {
     *a2 = glwebtools::Json::Value::asUInt(self);
     return 0;
@@ -762,8 +762,8 @@ int glwebtools::JsonReader::read(glwebtools::JsonReader::Self *self, int16_t *a2
   v3 = -2147483645;
   if ( IsValid == 0 )
     return v3;
-  if ( (uint8_t)glwebtools::Json::Value::isUInt(self) != 0
-    || (uint8_t)glwebtools::Json::Value::isInt(self) != 0 )
+  if ( (uint8_t)glwebtools::Json::Value::isUInt((glwebtools::Json::Value::Self *)self) != 0
+    || (uint8_t)glwebtools::Json::Value::isInt((glwebtools::Json::Value::Self *)self) != 0 )
   {
     *a2 = glwebtools::Json::Value::asInt(self);
     return 0;
@@ -777,7 +777,7 @@ int glwebtools::JsonReader::read(glwebtools::JsonReader::Self *self, int16_t *a2
 // ----------------------------------------------------------------------------
 int glwebtools::JsonReader::isInt(glwebtools::JsonReader::Self *self)
 {
-  return glwebtools::Json::Value::isInt(self);
+  return glwebtools::Json::Value::isInt((glwebtools::Json::Value::Self *)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -786,7 +786,7 @@ int glwebtools::JsonReader::isInt(glwebtools::JsonReader::Self *self)
 // ----------------------------------------------------------------------------
 int glwebtools::JsonReader::isUInt(glwebtools::JsonReader::Self *self)
 {
-  return glwebtools::Json::Value::isUInt(self);
+  return glwebtools::Json::Value::isUInt((glwebtools::Json::Value::Self *)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -795,7 +795,7 @@ int glwebtools::JsonReader::isUInt(glwebtools::JsonReader::Self *self)
 // ----------------------------------------------------------------------------
 int glwebtools::JsonReader::isDouble(glwebtools::JsonReader::Self *self)
 {
-  return glwebtools::Json::Value::isDouble(self);
+  return glwebtools::Json::Value::isDouble((glwebtools::Json::Value::Self *)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -804,7 +804,7 @@ int glwebtools::JsonReader::isDouble(glwebtools::JsonReader::Self *self)
 // ----------------------------------------------------------------------------
 int glwebtools::JsonReader::isBool(glwebtools::JsonReader::Self *self)
 {
-  return glwebtools::Json::Value::isBool(self);
+  return glwebtools::Json::Value::isBool((glwebtools::Json::Value::Self *)self);
 }
 
 // ----------------------------------------------------------------------------
@@ -896,7 +896,7 @@ glwebtools::JsonReader::Self * glwebtools::JsonReader::opIndex(glwebtools::JsonR
 {
   const glwebtools::Json::Value::Self *v3;
 
-  if ( (uint8_t)glwebtools::JsonReader::IsValid(a2) != 0
+  if ( (uint8_t)glwebtools::JsonReader::IsValid((const glwebtools::JsonReader::Self *)a2) != 0
     && (uint8_t)glwebtools::JsonReader::isArray(a2) != 0
     && (uint8_t)glwebtools::Json::Value::isValidIndex(a2, a3) != 0 )
   {
@@ -918,8 +918,8 @@ glwebtools::JsonReader::Self * glwebtools::JsonReader::opIndex(glwebtools::JsonR
 {
   const glwebtools::Json::Value::Self *v3;
 
-  if ( (uint8_t)glwebtools::JsonReader::IsValid(a2) != 0
-    && (uint8_t)glwebtools::JsonReader::isObject(a2) != 0
+  if ( (uint8_t)glwebtools::JsonReader::IsValid((const glwebtools::JsonReader::Self *)a2) != 0
+    && (uint8_t)glwebtools::JsonReader::isObject((const glwebtools::JsonReader::Self *)a2) != 0
     && (uint8_t)glwebtools::Json::Value::isMember(a2, a3) != 0 )
   {
     v3 = (const glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(a2, a3);
@@ -941,8 +941,8 @@ glwebtools::JsonReader::Self * glwebtools::JsonReader::opIndex(glwebtools::JsonR
   const glwebtools::Json::Value::Self *v3;
 
   if ( a3 != nullptr
-    && (uint8_t)glwebtools::JsonReader::IsValid(a2) != 0
-    && (uint8_t)glwebtools::JsonReader::isObject(a2) != 0
+    && (uint8_t)glwebtools::JsonReader::IsValid((const glwebtools::JsonReader::Self *)a2) != 0
+    && (uint8_t)glwebtools::JsonReader::isObject((const glwebtools::JsonReader::Self *)a2) != 0
     && (uint8_t)glwebtools::Json::Value::isMember(a2, a3) != 0 )
   {
     v3 = (const glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(a2, a3);

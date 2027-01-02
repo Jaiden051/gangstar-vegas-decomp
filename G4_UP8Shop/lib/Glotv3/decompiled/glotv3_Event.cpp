@@ -2487,7 +2487,7 @@ volatile int32_t * glotv3::Event::setRootKeysValues(glotv3::Event::Self *self)
   glotv3::Event::addRootPair((int)(uintptr_t)(self), &glotv3::Event::keyTsLocal, (glotv3::EventValue::Self *)v14);
   glotv3::EventValue::Destroy(v14);
   glotv3::Utils::GetUUID((glotv3::Utils::Self *)&v10);
-  glotv3::Event::addRootPair((int)(uintptr_t)(self), &glotv3::Event::keyUuid, (uint8_t **)&v10);
+  glotv3::Event::addRootPair((int)(uintptr_t)(self), (uint8_t **)&glotv3::Event::keyUuid, (uint8_t **)&v10);
   result = v10;
   v8 = v10 - 3;
   if ( v10 - 3 != (volatile int32_t *)(uintptr_t)(dword_213B808) && __sync_fetch_and_add(v10 - 1, 0xFFFFFFFF) <= 0 )

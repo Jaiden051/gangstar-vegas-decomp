@@ -14,7 +14,7 @@ iap::TransactionInfoExtended::Self * iap::TransactionInfoExtended::ToString(iap:
 
   glwebtools::JsonWriter::Construct((glwebtools::JsonWriter::Self *)v3);
   G4_VCALL<void>(a2, 12, v3);
-  glwebtools::JsonWriter::ToString(self, (glwebtools::JsonWriter::Self *)v3);
+  glwebtools::JsonWriter::ToString((glwebtools::JsonWriter::Self *)self, (glwebtools::JsonWriter::Self *)v3);
   glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v3);
   return self;
 }

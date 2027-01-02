@@ -36628,10 +36628,6 @@ extern uint8_t g4_typeinfo_fdee47eb41[16];
 extern uint8_t g4_typeinfo_ff896603b5[16];
 
 namespace glwebtools { namespace JsonReader {
-  template <typename T, typename std::enable_if<!std::is_convertible<T, const glwebtools::JsonReader::Self *>::value, int>::type = 0>
-  inline int IsValid(T self) { return IsValid(g4_arg_cast<const glwebtools::JsonReader::Self *>(self)); }
-  template <typename T, typename std::enable_if<!std::is_convertible<T, const glwebtools::JsonReader::Self *>::value, int>::type = 0>
-  inline int isObject(T self) { return isObject(g4_arg_cast<const glwebtools::JsonReader::Self *>(self)); }
 } }
 template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, size_t>::value && std::is_same<A2, const std::nothrow_t *>::value), int>::type = 0>
 inline int opNew(A1 sz, A2 nt) { return opNew(static_cast<size_t>(sz)); }
@@ -38824,7 +38820,6 @@ namespace glf { namespace fs2 { namespace Path {
 namespace glwebtools {
 }
 namespace glwebtools { namespace AttributeFormatter {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glwebtools::AttributeFormatter::Self *>::value && g4_can_pass<A2, int64_t>::value && g4_can_pass<A3, int>::value) || (g4_can_pass<A1, glwebtools::AttributeFormatter::Self *>::value && g4_can_pass<A2, float>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline glwebtools::AttributeFormatter::Self * ToString(A1 a1, A2 a2, A3 a3) { return glwebtools::AttributeFormatter::ToString(g4_arg_cast<glwebtools::AttributeFormatter::Self *>(a1), g4_arg_cast<int64_t>(a2), g4_arg_cast<int>(a3)); }
 } }
 namespace glwebtools { namespace Codec {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Codec::Self **>::value && g4_can_pass<A2, uint8_t *>::value && g4_can_pass<A3, uint8_t>::value)), int>::type = 0> inline int DecodeBase64(A1 a1, A2 a2, A3 a3) { return glwebtools::Codec::DecodeBase64(g4_arg_cast<glwebtools::Codec::Self **>(a1), g4_arg_cast<uint8_t *>(a2), g4_arg_cast<uint8_t>(a3)); }
@@ -38839,10 +38834,6 @@ namespace glwebtools { namespace Curl {
   template <typename A1> inline void Destroy(A1) { glwebtools::Curl::Destroy(); }
 } }
 namespace glwebtools { namespace CustomArgument {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value) || (g4_can_pass<A1, glwebtools::CustomArgument::Self *>::value && g4_can_pass<A2, const glwebtools::CustomArgument::Self *>::value) || (g4_can_pass<A1, glwebtools::CustomArgument::Self *>::value && g4_can_pass<A2, char *>::value) || (g4_can_pass<A1, glwebtools::CustomArgument::Self *>::value && g4_can_pass<A2, const glwebtools::JSONValue::Self *>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return glwebtools::CustomArgument::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::CustomArgument::Self *>::value)), int>::type = 0> inline void Destroy(A1 a1) { glwebtools::CustomArgument::Destroy(g4_arg_cast<glwebtools::CustomArgument::Self *>(a1)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, const void **>::value && g4_can_pass<A2, const void **>::value)), int>::type = 0> inline bool opEq(A1 a1, A2 a2) { return glwebtools::CustomArgument::opEq(g4_arg_cast<const void **>(a1), g4_arg_cast<const void **>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, void **>::value && g4_can_pass<A2, double *>::value) || (g4_can_pass<A1, void **>::value && g4_can_pass<A2, int *>::value) || (g4_can_pass<A1, void **>::value && g4_can_pass<A2, unsigned int *>::value) || (g4_can_pass<A1, void **>::value && g4_can_pass<A2, float *>::value) || (g4_can_pass<A1, void **>::value && g4_can_pass<A2, bool *>::value) || (g4_can_pass<A1, glwebtools::CustomArgument::Self *>::value && g4_can_pass<A2, int>::value) || (g4_can_pass<A1, const char **>::value && g4_can_pass<A2, glwebtools::SecureString::Self *>::value)), int>::type = 0> inline unsigned int opShr(A1 a1, A2 a2) { return glwebtools::CustomArgument::opShr(g4_arg_cast<void **>(a1), g4_arg_cast<double *>(a2)); }
 } }
 namespace glwebtools { namespace GlWebTools {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::GlWebTools::Self *>::value && g4_can_pass<A2, const glwebtools::GlWebTools::Self *>::value)), int>::type = 0> inline glwebtools::GlWebTools::Self * opAssign(A1 a1, A2 a2) { return glwebtools::GlWebTools::opAssign(g4_arg_cast<glwebtools::GlWebTools::Self *>(a1), g4_arg_cast<const glwebtools::GlWebTools::Self *>(a2)); }
@@ -38858,7 +38849,6 @@ namespace glwebtools { namespace Json { namespace Reader {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, int *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int *>::value)), int>::type = 0> inline int decodeUnicodeCodePoint(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return glwebtools::Json::Reader::decodeUnicodeCodePoint(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int *>(a5)); }
 } } }
 namespace glwebtools { namespace Json { namespace ValueIterator {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value) || (g4_can_pass<A1, glwebtools::Json::ValueIterator::Self *>::value && g4_can_pass<A2, const glwebtools::Json::ValueConstIterator::Self *>::value) || (g4_can_pass<A1, glwebtools::Json::ValueIterator::Self *>::value && g4_can_pass<A2, const glwebtools::Json::ValueIterator::Self *>::value)), int>::type = 0> inline int Construct(A1 a1, A2 a2) { return glwebtools::Json::ValueIterator::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::ValueIterator::Self *>::value && g4_can_pass<A2, const glwebtools::Json::ValueIterator::Self *>::value)), int>::type = 0> inline glwebtools::Json::ValueIterator::Self * opAssign(A1 a1, A2 a2) { return glwebtools::Json::ValueIterator::opAssign(g4_arg_cast<glwebtools::Json::ValueIterator::Self *>(a1), g4_arg_cast<const glwebtools::Json::ValueIterator::Self *>(a2)); }
 } } }
 namespace glwebtools { namespace SecureBuffer {
@@ -38872,7 +38862,6 @@ namespace glwebtools { namespace ServerSideEventParser {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::ServerSideEventParser::Self ***>::value)), int>::type = 0> inline glwebtools::ServerSideEventParser::Self * Clear(A1 a1) { return glwebtools::ServerSideEventParser::Clear(g4_arg_cast<glwebtools::ServerSideEventParser::Self ***>(a1)); }
 } }
 namespace glwebtools { namespace ServerSideEventParser { namespace Field {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::ServerSideEventParser::Field::Self *>::value && g4_can_pass<A2, int>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline glwebtools::ServerSideEventParser::Field::Self * ToString(A1 a1, A2 a2) { return glwebtools::ServerSideEventParser::Field::ToString(g4_arg_cast<glwebtools::ServerSideEventParser::Field::Self *>(a1), g4_arg_cast<int>(a2)); }
 } } }
 namespace glwebtools { namespace TaskQueue {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::TaskQueue::Self *>::value)), int>::type = 0> inline void Clear(A1 a1) { glwebtools::TaskQueue::Clear(g4_arg_cast<glwebtools::TaskQueue::Self *>(a1)); }
@@ -39584,7 +39573,6 @@ namespace glotv3 { namespace TCPConnection {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline int WriteTo(A1 a1, A2 a2) { return glotv3::TCPConnection::WriteTo(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
 } }
 namespace glotv3 { namespace Utils {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glotv3::Utils::Self *>::value && g4_can_pass<A2, int8_t **>::value) || (g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int8_t **>::value)), int>::type = 0> inline glotv3::Utils::Self * GetSHA1(A1 a1, A2 a2) { return glotv3::Utils::GetSHA1(g4_arg_cast<glotv3::Utils::Self *>(a1), g4_arg_cast<int8_t **>(a2)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, unsigned int *>::value)), int>::type = 0> inline int TryParseStringToUInt(A1 a1, A2 a2) { return glotv3::Utils::TryParseStringToUInt(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<unsigned int *>(a2)); }
 } }
 namespace glwebtools {
@@ -39605,7 +39593,6 @@ namespace glwebtools { namespace Curl {
 } }
 namespace glwebtools { namespace CustomArgument {
   // [Step 3: glwebtools::CustomArgument::Construct wired at end of header]
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::CustomArgument::Self *>::value)), int>::type = 0> inline bool IsValid(A1 a1) { return glwebtools::CustomArgument::IsValid(g4_arg_cast<glwebtools::CustomArgument::Self *>(a1)); }
 } }
 namespace glwebtools { namespace CustomAttribute {
 } }
@@ -39629,7 +39616,6 @@ namespace glwebtools { namespace JsonReader {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, const glwebtools::JsonReader::Self *>::value)), int>::type = 0> inline int isArray(A1 a1) { return glwebtools::JsonReader::isArray(g4_arg_cast<const glwebtools::JsonReader::Self *>(a1)); }
 } }
 namespace glwebtools { namespace JsonWriter {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::JsonWriter::Self *>::value && g4_can_pass<A2, glwebtools::JsonWriter::Self *>::value) || (g4_can_pass<A1, glwebtools::JsonWriter::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline glwebtools::JsonWriter::Self * ToString(A1 a1, A2 a2) { return glwebtools::JsonWriter::ToString(g4_arg_cast<glwebtools::JsonWriter::Self *>(a1), g4_arg_cast<glwebtools::JsonWriter::Self *>(a2)); }
 } }
 namespace glwebtools { namespace OpenSSL {
   template <typename A1> inline glwebtools::OpenSSL::Self * Construct(A1) { return glwebtools::OpenSSL::Construct(); }
@@ -40232,7 +40218,6 @@ namespace glotv3 { namespace configuration {
   extern uintptr_t DEFAULT_PHID;
 } }
 namespace glwebtools { namespace JsonReader { namespace Iterator {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::JsonReader::Iterator::Self *>::value && g4_can_pass<A2, const glwebtools::JsonReader::Iterator::Self *>::value) || (g4_can_pass<A1, glwebtools::Json::ValueIterator::Self *>::value && g4_can_pass<A2, glwebtools::Json::ValueIterator::Self *>::value)), int>::type = 0> inline glwebtools::JsonReader::Iterator::Self * Construct(A1 a1, A2 a2) { return glwebtools::JsonReader::Iterator::Construct(g4_arg_cast<glwebtools::JsonReader::Iterator::Self *>(a1), g4_arg_cast<const glwebtools::JsonReader::Iterator::Self *>(a2)); }
 } } }
 namespace iap { namespace Command {
   int ExecuteAction(iap::Command::Self *self, char *a2); template <typename... A> inline int ExecuteAction(A&&... a) { return g4_adapt_call(static_cast<int (*)(iap::Command::Self *, char *)>(&ExecuteAction), a...); } // was a catch-all stub returning 0; real definition exists
@@ -44007,7 +43992,6 @@ namespace glf { namespace fs2 { namespace Path {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glf::fs2::Path::Self *>::value)), int>::type = 0> inline auto Construct(A1 a1) { return ::glf::fs2::Path::Construct(g4_arg_cast<glf::fs2::Path::Self *>(a1)); }
 } } }
 namespace glwebtools { namespace CustomArgument {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::CustomArgument::Self *>::value)), int>::type = 0> inline auto Construct(A1 a1) { return ::glwebtools::CustomArgument::Construct(g4_arg_cast<glwebtools::CustomArgument::Self *>(a1)); }
 } }
 namespace glwebtools { namespace Json { namespace ValueIterator {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::ValueIterator::Self *>::value)), int>::type = 0> inline auto Construct(A1 a1) { return ::glwebtools::Json::ValueIterator::Construct(g4_arg_cast<glwebtools::Json::ValueIterator::Self *>(a1)); }

@@ -860,7 +860,7 @@ extern char g4sym_130fdc0[] __asm__("_Z5crc32iij");
 extern char g4sym_13120a0[] __asm__("_Z7deflateii");
 extern char g4sym_1312f40[] __asm__("_Z10deflateEndi");
 extern char g4sym_1313040[] __asm__("_Z13deflateInit2_PjjiiijPhi");
-extern char g4sym_131a3f0[] __asm__("_ZN6glotv310EventValue9ConstructEPNS0_4SelfEPc");
+extern char g4sym_131a3f0[] __asm__("_ZN6glotv310EventValue9ConstructEPNS0_4SelfEPKc");
 extern char g4sym_131a500[] __asm__("_ZN6glotv310EventValue9ConstructEPPcPPKc");
 extern char g4sym_131ad50[] __asm__("_ZN6glotv310EventValue7DestroyEPPv");
 extern char g4sym_131add0[] __asm__("_ZN6glotv310EventValue9ConstructEPNS0_4SelfEPKS1_");

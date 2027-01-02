@@ -204,7 +204,6 @@ namespace glwebtools {
   } // namespace Json
   namespace JsonReader {
     unsigned int parse(glwebtools::Json::Value::Self *a1, const void *a2);
-    template <typename A2, typename std::enable_if<!(g4_can_pass<A2, const void *>::value), int>::type = 0> inline unsigned int parse(glwebtools::Json::Value::Self *a1, A2 a2) { return glwebtools::JsonReader::parse(a1, g4_arg_cast<const void *>(a2)); }
     unsigned int Construct(glwebtools::Json::Value::Self *a1, int a2);
     int read(glwebtools::Json::Value::Self *a1, int a2);
     glwebtools::JsonReader::Self * Construct(glwebtools::JsonReader::Self *self, const glwebtools::Json::Value::Self *a2);
@@ -302,19 +301,15 @@ namespace glwebtools {
   } // namespace GlWebTools
 } // namespace glwebtools
 namespace glwebtools { namespace Json { namespace Value {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::Value::Self *>::value && g4_can_pass<A2, bool>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value) || (g4_can_pass<A1, glwebtools::Json::Value::Self *>::value && g4_can_pass<A2, unsigned int>::value) || (g4_can_pass<A1, glwebtools::Json::Value::Self *>::value && g4_can_pass<A2, double>::value) || (g4_can_pass<A1, glwebtools::Json::Value::Self *>::value && g4_can_pass<A2, const char *>::value) || (g4_can_pass<A1, glwebtools::Json::Value::Self *>::value && g4_can_pass<A2, const glwebtools::Json::Value::Self *>::value) || (g4_can_pass<A1, glwebtools::Json::Value::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline glwebtools::Json::Value::Self * Construct(A1 a1, A2 a2) { return glwebtools::Json::Value::Construct(g4_arg_cast<glwebtools::Json::Value::Self *>(a1), g4_arg_cast<bool>(a2)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, const glwebtools::Json::Value::Self *>::value)), int>::type = 0> inline int asBool(A1 a1) { return glwebtools::Json::Value::asBool(g4_arg_cast<const glwebtools::Json::Value::Self *>(a1)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, const glwebtools::Json::Value::Self *>::value)), int>::type = 0> inline int asUInt(A1 a1) { return glwebtools::Json::Value::asUInt(g4_arg_cast<const glwebtools::Json::Value::Self *>(a1)); }
   template <typename A1, typename A2> inline int compare(A1, A2) { return glwebtools::Json::Value::compare(); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, const glwebtools::Json::Value::Self *>::value)), int>::type = 0> inline int isArray(A1 a1) { return glwebtools::Json::Value::isArray(g4_arg_cast<const glwebtools::Json::Value::Self *>(a1)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline char isConvertibleTo(A1 a1, A2 a2) { return glwebtools::Json::Value::isConvertibleTo(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<int>(a2)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, const glwebtools::Json::Value::Self *>::value)), int>::type = 0> inline int isObject(A1 a1) { return glwebtools::Json::Value::isObject(g4_arg_cast<const glwebtools::Json::Value::Self *>(a1)); }
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, const glwebtools::Json::Value::Self *>::value)), int>::type = 0> inline int size(A1 a1) { return glwebtools::Json::Value::size(g4_arg_cast<const glwebtools::Json::Value::Self *>(a1)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::Value::Self *>::value && g4_can_pass<A2, uint32_t *>::value) || (g4_can_pass<A1, glwebtools::Json::Value::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline void toCompactString(A1 a1, A2 a2) { glwebtools::Json::Value::toCompactString(g4_arg_cast<glwebtools::Json::Value::Self *>(a1), g4_arg_cast<uint32_t *>(a2)); }
 } } }
 namespace glwebtools {
   namespace JsonReader {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::JsonReader::Self *>::value && g4_can_pass<A2, unsigned int *>::value) || (g4_can_pass<A1, glwebtools::JsonReader::Self *>::value && g4_can_pass<A2, glwebtools::JSONValue::Self *>::value) || (g4_can_pass<A1, glwebtools::Json::Value::Self *>::value && g4_can_pass<A2, int>::value) || (g4_can_pass<A1, glwebtools::JsonReader::Self *>::value && g4_can_pass<A2, bool *>::value) || (g4_can_pass<A1, glwebtools::JsonReader::Self *>::value && g4_can_pass<A2, int *>::value) || (g4_can_pass<A1, glwebtools::JsonReader::Self *>::value && g4_can_pass<A2, uint16_t *>::value) || (g4_can_pass<A1, glwebtools::JsonReader::Self *>::value && g4_can_pass<A2, int16_t *>::value) || (g4_can_pass<A1, glwebtools::JsonReader::Self *>::value && g4_can_pass<A2, glwebtools::JSONObject::Self *>::value)), int>::type = 0> inline int read(A1 a1, A2 a2) { return glwebtools::JsonReader::read(g4_arg_cast<glwebtools::JsonReader::Self *>(a1), g4_arg_cast<unsigned int *>(a2)); }
   } // namespace JsonReader
 } // namespace glwebtools
 namespace glwebtools { namespace TaskGroup {
@@ -342,11 +337,6 @@ namespace glwebtools {
 } // namespace glwebtools
 namespace glwebtools { namespace Json { namespace Value {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, const glwebtools::Json::Value::Self *>::value)), int>::type = 0> inline long double asDouble(A1 a1) { return glwebtools::Json::Value::asDouble(g4_arg_cast<const glwebtools::Json::Value::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::Value::Self *>::value)), int>::type = 0> inline bool isBool(A1 a1) { return glwebtools::Json::Value::isBool(g4_arg_cast<glwebtools::Json::Value::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::Value::Self *>::value)), int>::type = 0> inline bool isDouble(A1 a1) { return glwebtools::Json::Value::isDouble(g4_arg_cast<glwebtools::Json::Value::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::Value::Self *>::value)), int>::type = 0> inline bool isInt(A1 a1) { return glwebtools::Json::Value::isInt(g4_arg_cast<glwebtools::Json::Value::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::Value::Self *>::value)), int>::type = 0> inline bool isNull(A1 a1) { return glwebtools::Json::Value::isNull(g4_arg_cast<glwebtools::Json::Value::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::Value::Self *>::value)), int>::type = 0> inline bool isUInt(A1 a1) { return glwebtools::Json::Value::isUInt(g4_arg_cast<glwebtools::Json::Value::Self *>(a1)); }
 } } }
 namespace glwebtools {
   namespace JsonReader {
@@ -382,11 +372,9 @@ namespace glwebtools { namespace Json { namespace Value { namespace CommentInfo 
 } } } }
 namespace glwebtools {
   namespace JsonReader {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::Json::Value::Self *>::value && g4_can_pass<A2, int>::value) || (g4_can_pass<A1, glwebtools::JsonReader::Self *>::value && g4_can_pass<A2, char *>::value) || (g4_can_pass<A1, glwebtools::JsonReader::Self *>::value && g4_can_pass<A2, const glwebtools::Json::Value::Self *>::value)), int>::type = 0> inline unsigned int Construct(A1 a1, A2 a2) { return glwebtools::JsonReader::Construct(g4_arg_cast<glwebtools::Json::Value::Self *>(a1), g4_arg_cast<int>(a2)); }
   } // namespace JsonReader
 } // namespace glwebtools
 namespace glwebtools { namespace Json { namespace Value {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, int>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, char **>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int setComment(A1 a1, A2 a2, A3 a3) { return glwebtools::Json::Value::setComment(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int>(a3)); }
 } } }
 namespace g4_std { namespace Deque_base_glwebtools_Json_Value_44bc38 {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, std::_Deque_base<glwebtools::Json::Value::Self *> *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> inline int M_initialize_map(A1 a1, A2 a2) { return g4_std::Deque_base_glwebtools_Json_Value_44bc38::M_initialize_map(g4_arg_cast<std::_Deque_base<glwebtools::Json::Value::Self *> *>(a1), g4_arg_cast<unsigned int>(a2)); }

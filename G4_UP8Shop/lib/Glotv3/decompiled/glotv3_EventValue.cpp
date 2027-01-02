@@ -55,7 +55,7 @@ glotv3::EventValue::Self * glotv3::EventValue::opAssign(glotv3::EventValue::Self
 // Function: glotv3::EventValue::Construct  (binary VA: 0x131a3f0)
 // Original: glotv3::EventValue::EventValue
 // ----------------------------------------------------------------------------
-glotv3::EventValue::Self * glotv3::EventValue::Construct(glotv3::EventValue::Self *self, char *s)
+glotv3::EventValue::Self * glotv3::EventValue::Construct(glotv3::EventValue::Self *self, const char *s)
 {
   int v2;
   int v3;

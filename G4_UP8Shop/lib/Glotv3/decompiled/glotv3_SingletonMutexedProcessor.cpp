@@ -321,7 +321,7 @@ int glotv3::SingletonMutexedProcessor::AddCompactedEvent(int a1, int a2)
   v5 = (glotv3::Event::Self *)sub_134C470(a2);
   glotv3::Event::setRootKeysValues(v5);
   v6 = sub_134C470(a2);
-  glotv3::Event::addRootPair(v6, &glotv3::Event::keyUuid, &v9);
+  glotv3::Event::addRootPair(v6, (uint8_t **)&glotv3::Event::keyUuid, (uint8_t **)&v9);
   v7 = (uint32_t *)sub_134C470(a2);
   glotv3::Event::getUUID((glotv3::Event::Self *)v10, v7);
   g4_std::string::construct_copy(v11, &glotv3::errors::BATCHING_UUID_NETWORK);

@@ -50,7 +50,7 @@ gaia::BaseJSONServiceResponse::Self * gaia::BaseJSONServiceResponse::GetJSONMess
 // ----------------------------------------------------------------------------
 void gaia::BaseJSONServiceResponse::Destroy(gaia::BaseJSONServiceResponse::Self *self)
 {
-  Json::Value::Destroy(self);
+  Json::Value::Destroy((Json::Value::Self *)self);
 }
 
 

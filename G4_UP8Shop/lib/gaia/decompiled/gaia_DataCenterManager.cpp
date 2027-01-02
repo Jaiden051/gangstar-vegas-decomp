@@ -94,7 +94,7 @@ int gaia::DataCenterManager::GetCachedPreferredDataCenter(gaia::DataCenterManage
         g4_std::string::assign_str((char *)a2 + 4, v2 + 4);
         g4_std::string::assign_str((char *)a2 + 8, v2 + 8);
         g4_std::string::assign_str((char *)a2 + 12, v2 + 12);
-        Json::Value::opAssign((gaia::DataCenterConfig::Self *)((char *)a2 + 16), (const Json::Value::Self *)(v2 + 16));
+        Json::Value::opAssign((Json::Value::Self *)((char *)a2 + 16), (const Json::Value::Self *)(v2 + 16));
         v4 = 0;
         goto LABEL_6;
       }

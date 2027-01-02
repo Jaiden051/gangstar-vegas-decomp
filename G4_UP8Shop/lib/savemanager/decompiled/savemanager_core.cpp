@@ -396,7 +396,7 @@ LABEL_14:
 LABEL_16:
   *((uint32_t *)v2 + 12) = v15;
   g4_std::string::assign_str((char *)v2 + 56, a2 + 14);
-  Json::Value::opAssign((savemanager::CloudSave::Self *)((char *)v2 + 80), (const Json::Value::Self *)(a2 + 20));
+  Json::Value::opAssign((Json::Value::Self *)((char *)v2 + 80), (const Json::Value::Self *)(a2 + 20));
   if ( *((uint32_t *)v2 + 15) != 0 )
     free(*((void **)v2 + 15));
   *((uint32_t *)v2 + 15) = 0;
@@ -558,7 +558,7 @@ char * savemanager::CloudSave::GetDescription(savemanager::CloudSave::Self *self
 // ----------------------------------------------------------------------------
 Json::Value::Self * savemanager::CloudSave::SetGameSpecificData(savemanager::CloudSave::Self *self, const Json::Value::Self *a2)
 {
-  return Json::Value::opAssign((savemanager::CloudSave::Self *)((char *)self + 80), a2);
+  return Json::Value::opAssign((Json::Value::Self *)((char *)self + 80), a2);
 }
 
 // ----------------------------------------------------------------------------

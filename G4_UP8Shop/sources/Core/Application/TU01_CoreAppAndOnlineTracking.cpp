@@ -10091,9 +10091,9 @@ LABEL_7:
       (const glotv3::EventValue::Self *)&glotv3::TrackingManager::k_Empty);
     sub_4F0380(v27, v10);
     sub_4F0380(v26, v11);
-    glotv3::EventValue::Construct(v25, &v15);
+    glotv3::EventValue::Construct((char **)v25, (const char **)&v15);
     sub_4F0380(v24, v12);
-    glotv3::EventValue::Construct(v23, &v16);
+    glotv3::EventValue::Construct((char **)v23, (const char **)&v16);
     v17[2] = 1;
     v17[6] = 0;
     v18 = nullptr;
@@ -11210,7 +11210,7 @@ LABEL_22:
                  (g4_std::string::compare((int)(uintptr_t)(&v41), "android") == 0) ? 0x1ed62 : 0;
     sub_4F0380((uint32_t *)v52, v26_ret);
     sub_4F0380((uint32_t *)v51, g4_7f8);
-    glotv3::EventValue::Construct(v50, &v40);
+    glotv3::EventValue::Construct((char **)v50, (const char **)&v40);
     sub_4F0380((uint32_t *)v49, v35);
     if ( byte_20D34B0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D34B0) != 0 )
     {
@@ -16592,7 +16592,7 @@ LABEL_12:
       (const glotv3::EventValue::Self *)&glotv3::TrackingManager::k_Empty);
     sub_4F0380(v16, a2 == 0 ? 0x1D8C1 : 0);
     sub_4F0380(v15, 126306);
-    glotv3::EventValue::Construct(v14, &v13);
+    glotv3::EventValue::Construct((char **)v14, (const char **)&v13);
     glotv3::TrackingManager::AddEvent(
       dword_20D18C0,
       106282,
@@ -17818,8 +17818,8 @@ LABEL_37:
     glotv3::EventValue::Construct(v33, a1 + 396);
     sub_4F0380(v32, v22);
     sub_4F0380(v31, v20);
-    glotv3::EventValue::Construct(v30, &v28);
-    glotv3::EventValue::Construct(v29, v25);
+    glotv3::EventValue::Construct((char **)v30, (const char **)&v28);
+    glotv3::EventValue::Construct((char **)v29, (const char **)v25);
     glotv3::TrackingManager::AddEvent(
       dword_20D18C0,
       35076,
@@ -19022,7 +19022,7 @@ int sub_51AB30()
     glotv3::EventValue::Construct(
       (glotv3::EventValue::Self *)v17,
       (const glotv3::EventValue::Self *)&glotv3::TrackingManager::k_Empty);
-    glotv3::EventValue::Construct(v16, &v11);
+    glotv3::EventValue::Construct((char **)v16, (const char **)&v11);
     glotv3::TrackingManager::AddEvent(
       dword_20D18C0,
       168904,

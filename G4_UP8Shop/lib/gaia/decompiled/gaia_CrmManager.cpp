@@ -405,7 +405,7 @@ int gaia::CrmManager::LaunchXpromo(gaia::CrmManager::Self *self, const Json::Val
 
   v2 = (const Json::Value::Self *)Json::Value::opIndex(a2, &gaia::k_szTags);
   v3 = -34;
-  if ( !Json::Value::isNull(v2) && Json::Value::type(v2) == 4 )
+  if ( !Json::Value::isNull(const_cast<Json::Value::Self *>(v2)) && Json::Value::type(v2) == 4 )
   {
     LOWORD(v3) = -36;
     Json::Value::asString((Json::Value::Self *)&v13, (int)(uintptr_t)(v2));
@@ -464,7 +464,7 @@ int gaia::CrmManager::LaunchInterstitialAd(gaia::CrmManager::Self *self, const J
 
   v2 = (const Json::Value::Self *)Json::Value::opIndex(a2, &gaia::k_szTags);
   v3 = -34;
-  if ( !Json::Value::isNull(v2) && Json::Value::type(v2) == 4 )
+  if ( !Json::Value::isNull(const_cast<Json::Value::Self *>(v2)) && Json::Value::type(v2) == 4 )
   {
     Json::Value::asString((Json::Value::Self *)v13, (int)(uintptr_t)(v2));
     Json::Value::Construct((int)(uintptr_t)(v15), nullptr);

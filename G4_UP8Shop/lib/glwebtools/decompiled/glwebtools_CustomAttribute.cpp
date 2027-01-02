@@ -18,7 +18,7 @@ struct glwebtools::CustomAttribute::Self *glwebtools::CustomAttribute::CustomAtt
         glwebtools::CustomAttribute::Self *self)
 {
   *(uint32_t *)self = (uint32_t)(uintptr_t)(&dword_213B814);
-  return (struct glwebtools::CustomAttribute::Self *)(glwebtools::CustomArgument::Construct((glwebtools::CustomAttribute::Self *)((char *)self + 4)));
+  return (struct glwebtools::CustomAttribute::Self *)(glwebtools::CustomArgument::Construct((glwebtools::CustomArgument::Self *)((char *)self + 4)));
 }
 // ----------------------------------------------------------------------------
 // Function: glwebtools::CustomAttribute::key  (binary VA: 0x13d8f50)

@@ -1922,7 +1922,7 @@ LABEL_21:
     }
     v16 = (Json::Value::Self *)Json::Reader::currentValue(a1);
     Json::Value::opAssign(v16, v15);
-    Json::Value::Destroy(v15);
+    Json::Value::Destroy(const_cast<Json::Value::Self *>(v15));
     return 1;
   }
   return result;
@@ -4424,9 +4424,9 @@ int Json::Value::setComment(int a1, char *a2, int a3)
   {
     v5 = (uint32_t *)opNewArray(0x10u);
     *v5 = 3;
-    Json::Value::CommentInfo::CommentInfo((Json::Value::CommentInfo::Self *)(v5 + 1));
-    Json::Value::CommentInfo::CommentInfo((Json::Value::CommentInfo::Self *)(v5 + 2));
-    Json::Value::CommentInfo::CommentInfo((Json::Value::CommentInfo::Self *)(v5 + 3));
+    Json::Value::CommentInfo::Construct((Json::Value::CommentInfo::Self *)(v5 + 1));
+    Json::Value::CommentInfo::Construct((Json::Value::CommentInfo::Self *)(v5 + 2));
+    Json::Value::CommentInfo::Construct((Json::Value::CommentInfo::Self *)(v5 + 3));
     v3 = v5 + 1;
     *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(v5 + 1);
   }
@@ -5245,11 +5245,11 @@ Json::Value::Self * Json::Value::Construct(Json::Value::Self *self, const Json::
     v6 = (uint32_t *)opNewArray(0x10u);
     *v6 = 3;
     v15 = v6 + 1;
-    Json::Value::CommentInfo::CommentInfo((Json::Value::CommentInfo::Self *)(v6 + 1));
-    Json::Value::CommentInfo::CommentInfo((Json::Value::CommentInfo::Self *)(v6 + 2));
+    Json::Value::CommentInfo::Construct((Json::Value::CommentInfo::Self *)(v6 + 1));
+    Json::Value::CommentInfo::Construct((Json::Value::CommentInfo::Self *)(v6 + 2));
     v14 = (Json::Value::CommentInfo::Self *)(v6 + 3);
     v7 = 0;
-    Json::Value::CommentInfo::CommentInfo(v14);
+    Json::Value::CommentInfo::Construct(v14);
     *((uint32_t *)self + 3) = (uint32_t)(uintptr_t)(v15);
     do
     {

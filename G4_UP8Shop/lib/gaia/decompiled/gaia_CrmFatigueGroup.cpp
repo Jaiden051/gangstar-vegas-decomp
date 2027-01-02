@@ -428,9 +428,9 @@ int gaia::CrmFatigueGroup::InitializeFatigueGroup(gaia::CrmFatigueGroup::Self *s
         v7 = (Json::Value::Self *)Json::Value::opIndex((const Json::Value::Self *)v5, (unsigned int)v4);
         v13 = (Json::Value::Self *)Json::Value::opIndex(v7, (const char **)&v18);
         if ( Json::Value::isNull(v12)
-          || Json::Value::isConvertibleTo(v12, 1) == 0
+          || Json::Value::isConvertibleTo((uint8_t *)v12, 1) == 0
           || Json::Value::isNull(v13)
-          || Json::Value::isConvertibleTo(v13, 1) == 0 )
+          || Json::Value::isConvertibleTo((uint8_t *)v13, 1) == 0 )
         {
           v2 = -34;
           goto LABEL_6;

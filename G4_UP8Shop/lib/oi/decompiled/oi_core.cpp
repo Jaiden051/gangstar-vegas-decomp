@@ -288,7 +288,7 @@ unsigned int oi::OfflineStore::Refresh(oi::OfflineStore::Self *a1, int a2)
   alignas(16) uint8_t v8[16];
 
   glwebtools::JsonReader::Construct((glwebtools::JsonReader::Self *)v8);
-  v2 = glwebtools::JsonReader::parse((glwebtools::Json::Value::Self *)v8, a2);
+  v2 = glwebtools::JsonReader::parse((glwebtools::Json::Value::Self *)v8, (const void *)(uintptr_t)a2);
   if ( glwebtools::IsOperationSuccess((glwebtools::Self *)v2) )
   {
     glwebtools::JsonReader::ToString((glwebtools::JsonReader::Self *)&v7, (glwebtools::JsonReader::Self *)v8);
@@ -1160,7 +1160,7 @@ int oi::PromotionOI::read(int (***a1)(uint32_t, uint8_t *), const void *a2)
   int v2;
   uint8_t v4[16];
 
-  glwebtools::JsonReader::Construct((glwebtools::Json::Value::Self *)v4, a2);
+  glwebtools::JsonReader::Construct((glwebtools::Json::Value::Self *)v4, (int)(uintptr_t)a2);
   v2 = (**a1)((uint32_t)(uintptr_t)(a1), v4);
   glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v4);
   return v2;

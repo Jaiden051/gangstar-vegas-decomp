@@ -822,8 +822,8 @@ int iap::Rule::read(iap::Rule::Self *self, const glwebtools::JsonReader::Self *a
   v3 = -2147483645;
   g4_std::string::construct_copy(&v36, &v30);
   v37 = v31;
-  if ( (uint8_t)glwebtools::JsonReader::IsValid(v2) != 0
-    && (uint8_t)glwebtools::JsonReader::isObject(v2) != 0 )
+  if ( (uint8_t)glwebtools::JsonReader::IsValid((const glwebtools::JsonReader::Self *)v2) != 0
+    && (uint8_t)glwebtools::JsonReader::isObject((const glwebtools::JsonReader::Self *)v2) != 0 )
   {
     LOWORD(v3) = 2;
     if ( glwebtools::Json::Value::isMember(v2, (char **)&v36) )
@@ -853,8 +853,8 @@ int iap::Rule::read(iap::Rule::Self *self, const glwebtools::JsonReader::Self *a
   g4_std::string::construct_copy(&v34, &v32);
   v35 = v33;
   v26 = -2147483645;
-  if ( (uint8_t)glwebtools::JsonReader::IsValid(v2) != 0
-    && (uint8_t)glwebtools::JsonReader::isObject(v2) != 0 )
+  if ( (uint8_t)glwebtools::JsonReader::IsValid((const glwebtools::JsonReader::Self *)v2) != 0
+    && (uint8_t)glwebtools::JsonReader::isObject((const glwebtools::JsonReader::Self *)v2) != 0 )
   {
     v26 = -2147483646;
     if ( glwebtools::Json::Value::isMember(v2, (char **)&v34) )

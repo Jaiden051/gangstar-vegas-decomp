@@ -177,8 +177,8 @@ int iap::android_billing::TransactionInfo::read(int a1, iap::android_billing::Tr
     v55 = v36;
     g4_std::string::construct_copy(&v56, &v54);
     v57 = v55;
-    if ( (uint8_t)glwebtools::JsonReader::IsValid(v3) != 0
-      && (uint8_t)glwebtools::JsonReader::isObject(v3) != 0
+    if ( (uint8_t)glwebtools::JsonReader::IsValid((const glwebtools::JsonReader::Self *)v3) != 0
+      && (uint8_t)glwebtools::JsonReader::isObject((const glwebtools::JsonReader::Self *)v3) != 0
       && glwebtools::Json::Value::isMember(v3, &v56) )
     {
       v4 = (const glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(v3, (const char **)&v56);
@@ -199,8 +199,8 @@ int iap::android_billing::TransactionInfo::read(int a1, iap::android_billing::Tr
     v53 = (int *)((char *)v37 + 68);
     g4_std::string::construct_copy(&v58, &v52);
     v59 = v53;
-    if ( (uint8_t)glwebtools::JsonReader::IsValid(v3) != 0
-      && (uint8_t)glwebtools::JsonReader::isObject(v3) != 0
+    if ( (uint8_t)glwebtools::JsonReader::IsValid((const glwebtools::JsonReader::Self *)v3) != 0
+      && (uint8_t)glwebtools::JsonReader::isObject((const glwebtools::JsonReader::Self *)v3) != 0
       && glwebtools::Json::Value::isMember(v3, &v58) )
     {
       v7 = (const glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(v3, (const char **)&v58);
@@ -221,8 +221,8 @@ int iap::android_billing::TransactionInfo::read(int a1, iap::android_billing::Tr
     v51 = (int)(uintptr_t)(v37) + 72;
     g4_std::string::construct_copy(&v60, &v50);
     v61 = v51;
-    if ( (uint8_t)glwebtools::JsonReader::IsValid(v3) != 0
-      && (uint8_t)glwebtools::JsonReader::isObject(v3) != 0
+    if ( (uint8_t)glwebtools::JsonReader::IsValid((const glwebtools::JsonReader::Self *)v3) != 0
+      && (uint8_t)glwebtools::JsonReader::isObject((const glwebtools::JsonReader::Self *)v3) != 0
       && glwebtools::Json::Value::isMember(v3, &v60) )
     {
       v10 = (const glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(v3, (const char **)&v60);
@@ -243,8 +243,8 @@ int iap::android_billing::TransactionInfo::read(int a1, iap::android_billing::Tr
     v49 = (int)(uintptr_t)(v37) + 88;
     g4_std::string::construct_copy(&v62, &v48);
     v63 = v49;
-    if ( (uint8_t)glwebtools::JsonReader::IsValid(v3) != 0
-      && (uint8_t)glwebtools::JsonReader::isObject(v3) != 0
+    if ( (uint8_t)glwebtools::JsonReader::IsValid((const glwebtools::JsonReader::Self *)v3) != 0
+      && (uint8_t)glwebtools::JsonReader::isObject((const glwebtools::JsonReader::Self *)v3) != 0
       && glwebtools::Json::Value::isMember(v3, &v62) )
     {
       v13 = (const glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(v3, (const char **)&v62);

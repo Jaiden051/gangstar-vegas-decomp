@@ -536,8 +536,8 @@ glwebtools::Self * sub_151FD90(glwebtools::Json::Value::Self *a1, int a2)
 
   g4_std::string::construct_copy(&v10, a2);
   v11 = *(uint32_t *)(a2 + 4);
-  if ( (uint8_t)glwebtools::JsonReader::IsValid(a1) != 0
-    && (uint8_t)glwebtools::JsonReader::isObject(a1) != 0
+  if ( (uint8_t)glwebtools::JsonReader::IsValid((const glwebtools::JsonReader::Self *)a1) != 0
+    && (uint8_t)glwebtools::JsonReader::isObject((const glwebtools::JsonReader::Self *)a1) != 0
     && glwebtools::Json::Value::isMember(a1, (char **)&v10) )
   {
     v6 = (const glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(a1, (const char **)&v10);
@@ -611,11 +611,11 @@ glwebtools::Self * glwebtools::opShr_223bbf(glwebtools::Json::Value::Self *a1, i
 
   g4_std::string::construct_copy(&v18, a2);
   v19 = *(uint32_t *)(a2 + 4);
-  IsValid = glwebtools::JsonReader::IsValid(a1);
+  IsValid = glwebtools::JsonReader::IsValid((const glwebtools::JsonReader::Self *)a1);
   v3 = nullptr;
   if ( IsValid != 0 )
   {
-    isObject = glwebtools::JsonReader::isObject(a1);
+    isObject = glwebtools::JsonReader::isObject((const glwebtools::JsonReader::Self *)a1);
     v3 = nullptr;
     if ( isObject != 0 )
     {

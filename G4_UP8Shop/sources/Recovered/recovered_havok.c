@@ -1625,7 +1625,7 @@ extern char g4sym_130da70[] __asm__("TLSv1_client_method");
 extern char g4sym_130fd80[] __asm__("_Z13compressBoundj");
 extern char g4sym_13120a0[] __asm__("_Z7deflateii");
 extern char g4sym_1319820[] __asm__("_Z12inflate_fastPji");
-extern char g4sym_131a3f0[] __asm__("_ZN6glotv310EventValue9ConstructEPNS0_4SelfEPc");
+extern char g4sym_131a3f0[] __asm__("_ZN6glotv310EventValue9ConstructEPNS0_4SelfEPKc");
 extern char g4sym_131a500[] __asm__("_ZN6glotv310EventValue9ConstructEPPcPPKc");
 extern char g4sym_131ad50[] __asm__("_ZN6glotv310EventValue7DestroyEPPv");
 extern char g4sym_131add0[] __asm__("_ZN6glotv310EventValue9ConstructEPNS0_4SelfEPKS1_");

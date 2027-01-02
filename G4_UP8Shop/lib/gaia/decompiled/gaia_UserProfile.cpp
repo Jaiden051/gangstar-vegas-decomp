@@ -758,7 +758,7 @@ LABEL_29:
     }
     Json::Value::Destroy((Json::Value::Self *)v65);
     v18 = gaia::BaseJSONServiceResponse::GetJSONMessage(v58);
-    Json::Value::opAssign((Json::Value::Self *)v64, v18);
+    Json::Value::opAssign((Json::Value::Self *)v64, (const Json::Value::Self *)v18);
     v48 = &dword_213B814;
     Profile = gaia::UserProfile::EncodeData(0.0L, (int)(uintptr_t)(a2), (Json::Value::Self *)v64, (uint32_t *)(&v48));
     g4_std::string::construct_copy(v49, &v48);

@@ -150,7 +150,7 @@ LABEL_8:
   v36 = (Json::Value::Self *)Json::Value::opIndex(a2, (const char **)&gaia::k_szImpressions);
   if ( Json::Value::isNull(v36) || Json::Value::type(v36) != 6 )
     return v7;
-  Json::Value::begin((Json::Value::Self *)v46, v36);
+  Json::Value::begin((Json::Value::Self *)v46, (uint8_t *)v36);
   while ( 1 )
   {
     Json::Value::end((Json::Value::Self *)v47, (int)(uintptr_t)(v36));
@@ -757,7 +757,7 @@ int gaia::CrmAction::ExtractLimitData(gaia::CrmAction::Self *self, const Json::V
   v9 = (Json::Value::Self *)Json::Value::opIndex(a2, (const char **)(&gaia::k_szLimit));
   if ( !Json::Value::isNull(v9) && Json::Value::type(v9) == 6 )
   {
-    Json::Value::begin((Json::Value::Self *)v11, v9);
+    Json::Value::begin((Json::Value::Self *)v11, (uint8_t *)v9);
     while ( 1 )
     {
       Json::Value::end((Json::Value::Self *)v12, (int)(uintptr_t)(v9));
@@ -768,9 +768,9 @@ int gaia::CrmAction::ExtractLimitData(gaia::CrmAction::Self *self, const Json::V
       v4 = (Json::Value::Self *)Json::ValueIteratorBase::deref((Json::ValueIteratorBase::Self *)v11);
       v10 = (Json::Value::Self *)Json::Value::opIndex(v4, (const char **)(&gaia::k_szInterval));
       if ( Json::Value::isNull(v8)
-        || Json::Value::isConvertibleTo(v8, 1) == 0
+        || Json::Value::isConvertibleTo((uint8_t *)v8, 1) == 0
         || Json::Value::isNull(v10)
-        || Json::Value::isConvertibleTo(v10, 1) == 0 )
+        || Json::Value::isConvertibleTo((uint8_t *)v10, 1) == 0 )
       {
         return -34;
       }
@@ -871,8 +871,8 @@ void gaia::CrmAction::Destroy(gaia::CrmAction::Self *self)
   }
   if ( *((uint32_t *)self + 22) != 0 )
     opDelete(*((void **)self + 22));
-  Json::Value::Destroy((gaia::CrmAction::Self *)((char *)self + 68));
-  Json::Value::Destroy((gaia::CrmAction::Self *)((char *)self + 52));
+  Json::Value::Destroy((Json::Value::Self *)((char *)self + 68));
+  Json::Value::Destroy((Json::Value::Self *)((char *)self + 52));
   g4_std::string::Destroy((char *)self + 40);
   g4_std::string::Destroy((char *)self + 36);
   g4_std::string::Destroy((char *)self + 32);

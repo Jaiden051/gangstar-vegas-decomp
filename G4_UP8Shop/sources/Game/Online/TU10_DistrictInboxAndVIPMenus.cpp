@@ -1785,7 +1785,7 @@ void sub_77C110(Json::Value::Self *a1, const Json::Value::Self *a2, Json::Value:
         v8 = v12;
       }
     }
-    Json::Value::opAssign(a2, (const Json::Value::Self *)v40);
+    Json::Value::opAssign(const_cast<Json::Value::Self *>(a2), (const Json::Value::Self *)v40);
     *((uint32_t *)a2 + 4) = v41;
     gaia::BaseJSONServiceResponse::Destroy((gaia::BaseJSONServiceResponse::Self *)v40);
     return;

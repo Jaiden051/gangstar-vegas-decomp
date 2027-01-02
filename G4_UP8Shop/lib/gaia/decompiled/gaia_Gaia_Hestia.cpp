@@ -1181,7 +1181,7 @@ int gaia::Gaia_Hestia::DispatchCurrentConfig(gaia::Gaia_Hestia::Self *a1, int a2
         CurrentConfig = gaia::Gaia_Hestia::GetCurrentConfig((int)(uintptr_t)(a1), (int)(uintptr_t)(&v64_str));
         if ( CurrentConfig == 0 )
         {
-          v11 = glwebtools::JsonReader::parse((glwebtools::Json::Value::Self *)v67, (int)(uintptr_t)(&v64_str));
+          v11 = glwebtools::JsonReader::parse((glwebtools::Json::Value::Self *)v67, (const void *)(&v64_str));
           if ( v11 != 0 )
           {
             *((uint8_t *)a1 + 136) = 1;

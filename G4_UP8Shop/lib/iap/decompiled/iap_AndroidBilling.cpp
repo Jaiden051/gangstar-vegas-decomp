@@ -1957,7 +1957,7 @@ unsigned int iap::AndroidBilling::RequestLimitsValidation::ProcessLimitsReached(
   v2 = a2;
   v9 = a1;
   glwebtools::JsonReader::Construct((glwebtools::JsonReader::Self *)v18);
-  v10 = glwebtools::JsonReader::parse((glwebtools::Json::Value::Self *)v18, v2);
+  v10 = glwebtools::JsonReader::parse((glwebtools::Json::Value::Self *)v18, (const void *)(uintptr_t)v2);
   if ( glwebtools::IsOperationSuccess((glwebtools::Self *)v10) )
   {
     v12[0] = (int)(uintptr_t)(&dword_213B814);
@@ -2506,7 +2506,7 @@ unsigned int iap::AndroidBilling::RequestLimitsValidation::PrepareRequest(iap::A
   v56 = a2;
   InAppBilling_GetHeaders((InAppBilling::Self *)v65);
   glwebtools::JsonReader::Construct((glwebtools::JsonReader::Self *)v104);
-  v54 = glwebtools::JsonReader::parse((glwebtools::Json::Value::Self *)v104, (int)(uintptr_t)(v58) + 12);
+  v54 = glwebtools::JsonReader::parse((glwebtools::Json::Value::Self *)v104, (const void *)((char *)v58 + 12));
   if ( glwebtools::IsOperationSuccess((glwebtools::Self *)v54) )
   {
     v114 = 0;
@@ -2544,7 +2544,7 @@ unsigned int iap::AndroidBilling::RequestLimitsValidation::PrepareRequest(iap::A
     glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v105);
     if ( glwebtools::IsOperationSuccess((glwebtools::Self *)v54) )
     {
-      v54 = glwebtools::JsonReader::parse((glwebtools::Json::Value::Self *)v104, (int)(uintptr_t)(v65));
+      v54 = glwebtools::JsonReader::parse((glwebtools::Json::Value::Self *)v104, (const void *)v65);
       if ( glwebtools::IsOperationSuccess((glwebtools::Self *)v54) )
       {
         v66[0] = (uint32_t)(uintptr_t)(&dword_213B814);

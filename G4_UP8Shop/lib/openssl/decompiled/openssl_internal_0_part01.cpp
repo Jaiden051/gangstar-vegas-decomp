@@ -28258,7 +28258,7 @@ uint8_t *sub_197F230(uint8_t *a1, const char **a2)
   tree.v187 = 0;
   tree.v188 = nullptr;
   tree.v191 = 0;
-  Json::Value::getMemberNames((int)(uintptr_t)(v152), (Json::Value::Self *)&members.v183, v152);
+  Json::Value::getMemberNames((int)(uintptr_t)(v152), (Json::Value::Self *)&members.v183, (uint8_t *)v152);
   v151 = members.v184;
   if ( members.v183 == members.v184 )
     goto LABEL_22;

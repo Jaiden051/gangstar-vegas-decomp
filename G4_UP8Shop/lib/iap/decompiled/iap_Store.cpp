@@ -1955,7 +1955,7 @@ void iap::Store::ProcessCheckLimitations(iap::Store::Self *self, iap::Store::Sel
 
   glwebtools::JsonReader::Construct((glwebtools::JsonReader::Self *)v20);
   *((uint32_t *)self + 5) = 0;
-  if ( glwebtools::JsonReader::parse((glwebtools::Json::Value::Self *)v20, (int)(uintptr_t)(a2) + 16) != 0 )
+  if ( glwebtools::JsonReader::parse((glwebtools::Json::Value::Self *)v20, (const void *)((char *)a2 + 16)) != 0 )
   {
     *((uint8_t *)self + 178) = 0;
   }

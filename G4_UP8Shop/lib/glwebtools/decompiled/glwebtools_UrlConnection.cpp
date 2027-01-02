@@ -653,7 +653,7 @@ int glwebtools::UrlConnection::GetOutputDebugString(glwebtools::HandleManager::S
 // ----------------------------------------------------------------------------
 glwebtools::UrlConnection::Self * glwebtools::UrlConnection::GetUrlResponse(glwebtools::UrlConnection::Self *self, int a2)
 {
-  glwebtools::UrlResponse::Construct(self, *(uint32_t *)(a2 + 4));
+  glwebtools::UrlResponse::Construct((glwebtools::UrlResponse::Self *)self, *(uint32_t *)(a2 + 4));
   return self;
 }
 

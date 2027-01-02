@@ -2487,8 +2487,8 @@ int glwebtools::opShr_63f692(glwebtools::Json::Value::Self *a1, int a2)
   g4_std::string::construct_copy(&v6, a2);
   v7 = *(uint32_t *)(a2 + 4);
   v2 = -2147483645;
-  if ( (uint8_t)glwebtools::JsonReader::IsValid(a1) != 0
-    && (uint8_t)glwebtools::JsonReader::isObject(a1) != 0 )
+  if ( (uint8_t)glwebtools::JsonReader::IsValid((const glwebtools::JsonReader::Self *)a1) != 0
+    && (uint8_t)glwebtools::JsonReader::isObject((const glwebtools::JsonReader::Self *)a1) != 0 )
   {
     LOWORD(v2) = 2;
     if ( (uint8_t)glwebtools::Json::Value::isMember(a1, (const char **)(&v6)) != 0 )

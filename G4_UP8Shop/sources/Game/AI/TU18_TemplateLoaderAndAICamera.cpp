@@ -26123,7 +26123,7 @@ LABEL_21:
   glwebtools::GlWebTools::CreateUrlRequest((glwebtools::GlWebTools::Self *)v52, (glwebtools::UrlRequest::CreationSettings **)v37);
   glwebtools::UrlRequest::opAssign(v38, (const glwebtools::UrlRequest::Self *)v52);
   glwebtools::UrlRequest::Destroy((glwebtools::UrlRequest::Self *)v52);
-  glwebtools::UrlRequest::SetData(v38, (glwebtools::UrlConnection::Self *)((char *)v41 + 48));
+  glwebtools::UrlRequest::SetData(v38, (const std::map<std::string,std::string> *)((char *)v41 + 48));
   glwebtools::UrlRequest::SetUrl(v38, *((const char **)v41 + 6), 0);
   glwebtools::UrlRequest::SetMethod(v38, *((uint32_t *)v41 + 11));
   glwebtools::UrlConnection::StartRequest(v41, v38);
@@ -26281,9 +26281,9 @@ int sub_A474E0(glwebtools::UrlConnection::Self *a1)
   glwebtools::UrlRequest::opAssign((glwebtools::UrlConnection::Self *)((char *)a1 + 8), (const glwebtools::UrlRequest::Self *)v5);
   glwebtools::UrlRequest::Destroy((glwebtools::UrlRequest::Self *)v5);
   glwebtools::UrlRequest::SetData(
-    (glwebtools::UrlConnection::Self *)((char *)a1 + 8),
-    (glwebtools::UrlConnection::Self *)((char *)a1 + 48));
-  glwebtools::UrlRequest::SetUrl((glwebtools::UrlConnection::Self *)((char *)a1 + 8), *((const char **)a1 + 6), 0);
+    (glwebtools::UrlRequest::Self *)((char *)a1 + 8),
+    (const std::map<std::string,std::string> *)((char *)a1 + 48));
+  glwebtools::UrlRequest::SetUrl((glwebtools::UrlRequest::Self *)((char *)a1 + 8), *((const char **)a1 + 6), 0);
   glwebtools::UrlRequest::SetMethod((char *)a1 + 8, *((uint32_t *)a1 + 11));
   glwebtools::UrlConnection::StartRequest(a1, (glwebtools::UrlConnection::Self *)((char *)a1 + 8));
   v1 = *((uint32_t *)a1 + 8);

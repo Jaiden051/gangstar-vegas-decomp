@@ -3261,7 +3261,7 @@ int gaia::ExtractMandatoryField_string_5d9116(Json::Value::Self *a1, int a2, con
 
   v4 = -34;
   v5 = (Json::Value::Self *)Json::Value::opIndex(a1, a3);
-  if ( !Json::Value::isNull(v5) && Json::Value::isConvertibleTo(v5, a2) != 0 )
+  if ( !Json::Value::isNull(v5) && Json::Value::isConvertibleTo((uint8_t *)v5, a2) != 0 )
   {
     Json::Value::asString((Json::Value::Self *)v7, (int)(uintptr_t)(v5));
     g4_std::string::assign_str(a4, v7);
@@ -3282,7 +3282,7 @@ int gaia::ExtractOptionalField_int_id_85ac4a(Json::Value::Self *a1, int a2, cons
 
   v4 = 0;
   v5 = (Json::Value::Self *)Json::Value::opIndex(a1, a3);
-  if ( !Json::Value::isNull(v5) && Json::Value::isConvertibleTo(v5, a2) != 0 )
+  if ( !Json::Value::isNull(v5) && Json::Value::isConvertibleTo((uint8_t *)v5, a2) != 0 )
   {
     v4 = 1;
     *a4 = Json::Value::asInt(v5);
@@ -3302,7 +3302,7 @@ int gaia::ExtractOptionalField_string_601e68(Json::Value::Self *a1, int a2, cons
 
   v4 = 0;
   v5 = (Json::Value::Self *)Json::Value::opIndex(a1, a3);
-  if ( !Json::Value::isNull(v5) && Json::Value::isConvertibleTo(v5, a2) != 0 )
+  if ( !Json::Value::isNull(v5) && Json::Value::isConvertibleTo((uint8_t *)v5, a2) != 0 )
   {
     Json::Value::asString((Json::Value::Self *)v7, (int)(uintptr_t)(v5));
     g4_std::string::assign_str(a4, v7);

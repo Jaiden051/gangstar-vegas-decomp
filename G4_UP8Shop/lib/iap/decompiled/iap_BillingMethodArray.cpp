@@ -121,7 +121,7 @@ glwebtools::Self * iap::BillingMethodArray::read(void *a1_ptr, const void *a2_pt
   }
   *(uint32_t *)(a1 + 8) = (uint32_t)(uintptr_t)(v8);
   glwebtools::JsonReader::Construct((glwebtools::JsonReader::Self *)v9);
-  v5 = (glwebtools::Self *)glwebtools::JsonReader::parse((glwebtools::Json::Value::Self *)v9, a2);
+  v5 = (glwebtools::Self *)glwebtools::JsonReader::parse((glwebtools::Json::Value::Self *)v9, (const void *)(uintptr_t)a2);
   if ( glwebtools::IsOperationSuccess(v5) )
     v5 = (glwebtools::Self *)(**(int (***)(int, uint8_t *))a1)(a1, v9);
   glwebtools::Json::Value::Destroy((glwebtools::Json::Value::Self *)v9);

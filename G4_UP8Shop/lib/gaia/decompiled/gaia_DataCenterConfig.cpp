@@ -72,7 +72,7 @@ gaia::DataCenterConfig::Self * gaia::DataCenterConfig::Construct(gaia::DataCente
 // ----------------------------------------------------------------------------
 void gaia::DataCenterConfig::Destroy(gaia::DataCenterConfig::Self *self)
 {
-  Json::Value::Destroy((gaia::DataCenterConfig::Self *)((char *)self + 16));
+  Json::Value::Destroy((Json::Value::Self *)((char *)self + 16));
   g4_std::string::Destroy((char *)self + 12);
   g4_std::string::Destroy((char *)self + 8);
   g4_std::string::Destroy((char *)self + 4);

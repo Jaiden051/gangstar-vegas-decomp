@@ -5111,7 +5111,7 @@ int sub_556240(int a1, int a2, int a3)
   glf::Mutex::Lock((glf::Mutex::Self *)(a1 + 248));
   g4_std::string::construct_copy(v8, a3);
   g4_std::string::construct_copy(v9, a2);
-  glwebtools::CustomArgument::Construct(v10, v8);
+  glwebtools::CustomArgument::Construct((int)(uintptr_t)v10, (int)(uintptr_t)v8);
   g4_std::string::Destroy(v8);
   updated = iap::Store::UpdateSettings(*(iap::Store::Self **)(a1 + 4), (const glwebtools::CustomAttribute::Self *)v9);
   *(uint32_t *)(a1 + 36) = updated;
@@ -6406,7 +6406,7 @@ int sub_5581F0(int a1, int a2, int a3)
     glf::Mutex::Lock((glf::Mutex::Self *)(v4 + 248));
     g4_std::string::construct_copy(v6, a3);
     g4_std::string::construct_copy(v7, a2);
-    glwebtools::CustomArgument::Construct(v8, v6);
+    glwebtools::CustomArgument::Construct((int)(uintptr_t)v8, (int)(uintptr_t)v6);
     g4_std::string::Destroy(v6);
     updated = iap::Store::UpdateSettings(*(iap::Store::Self **)(v4 + 4), (const glwebtools::CustomAttribute::Self *)v7);
     *(uint32_t *)(v4 + 36) = updated;
@@ -13184,7 +13184,7 @@ uint32_t * sub_5654B0(int a1, int a2, int a3, int a4)
     glf::Mutex::Lock((glf::Mutex::Self *)(v4 + 248));
     g4_std::string::construct_copy(v10, v4 + 244);
     g4_std::string::construct_copy(v11, (char *)&v9 + 1);
-    glwebtools::CustomArgument::Construct(v12, v10);
+    glwebtools::CustomArgument::Construct((int)(uintptr_t)v12, (int)(uintptr_t)v10);
     g4_std::string::Destroy(v10);
     updated = iap::Store::UpdateSettings(*(iap::Store::Self **)(v4 + 4), (const glwebtools::CustomAttribute::Self *)v11);
     *(uint32_t *)(v4 + 36) = updated;
@@ -15032,7 +15032,7 @@ char * sub_56AD30(int a1, int a2)
       glf::Mutex::Lock((glf::Mutex::Self *)(v4 + 248));
       g4_std::string::construct_copy(&v31, &v28);
       g4_std::string::construct_copy(&attr32.v32, &v27);
-      glwebtools::CustomArgument::Construct(attr32.v33, &v31);
+      glwebtools::CustomArgument::Construct((int)(uintptr_t)attr32.v33, (int)(uintptr_t)&v31);
       g4_std::string::Destroy(&v31);
       updated = iap::Store::UpdateSettings(*(iap::Store::Self **)(v21 + 4), (const glwebtools::CustomAttribute::Self *)&attr32.v32);
       *(uint32_t *)(v21 + 36) = updated;
@@ -17799,7 +17799,7 @@ void sub_575780(uint32_t *a1, int a2)
   struct alignas(4) { int (**v7)(iap::StoreItemLegacyArray::Comparator::Self *); char v8; uint8_t pad[3]; } cmp7;
   struct alignas(4) { int (**v9)(iap::StoreItemLegacyArray::Comparator::Self *); char v10; uint8_t pad[3]; } cmp9;
 
-  glwebtools::JsonReader::Construct(v11, a2);
+  glwebtools::JsonReader::Construct((glwebtools::Json::Value::Self *)v11, a2);
   v2 = (iap::StoreItemLegacyArray::Self *)(a1 + 10);
   v3 = 0;
   v6 = (int)(uintptr_t)(iap::StoreItemLegacyArray::read(a1 + 10, a2));
@@ -17929,7 +17929,7 @@ int sub_5758C0(long double a1, int a2, int a3)
   }
   v5 = 0;
   g4_std::string::construct_copy(&v43, a3);
-  glwebtools::JsonReader::Construct(v73, &v43);
+  glwebtools::JsonReader::Construct((glwebtools::Json::Value::Self *)v73, (int)(uintptr_t)&v43);
   v6 = (iap::StoreItemLegacyArray::Self *)(v41 + 40);
   v37 = (iap::PromotionLegacy::Self *)iap::StoreItemLegacyArray::read(v41 + 40, &v43);
   while ( v5 < iap::StoreItemLegacyArray::GetItemCount(v6) )
@@ -18018,7 +18018,7 @@ LABEL_18:
     if ( v18 > v19 / 0x3E8 )
       break;
   }
-  glwebtools::JsonReader::Construct(v72, v38);
+  glwebtools::JsonReader::Construct((glwebtools::Json::Value::Self *)v72, v38);
   s62.v63 = 0;
   s62.v62 = &unk_213B814;
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&s64.v64), "promo_end", (int)(uintptr_t)(&v42_alloc[0]));
@@ -21537,7 +21537,7 @@ void sub_584300(int a1, int a2, char a3)
   }
   v7 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v10, (char *)("item"));
   Json::Value::opAssign(v7, v6);
-  Json::Value::Destroy(v6);
+  Json::Value::Destroy(const_cast<Json::Value::Self *>(v6));
 LABEL_5:
   if ( (uint8_t)Json::Value::isMember((Json::Value::Self *)v10, "item") != 0 )
   {
@@ -22693,7 +22693,7 @@ int sub_587CC0(long double a1, int a2)
     *(uint32_t *)(v2 + 252) = v4;
     if ( v4 != 0 )
       return ((g4_std::string::Destroy(v82)), (int)0);
-    glwebtools::JsonReader::Construct(v89, v82);
+    glwebtools::JsonReader::Construct((glwebtools::Json::Value::Self *)v89, (int)(uintptr_t)v82);
     iap::TransactionInfo::Construct((iap::TransactionInfo::Self *)tx.v90);
     tx.v91 = &unk_213B814;
     tx.v92 = 0;
@@ -23241,7 +23241,7 @@ LABEL_9:
     }
     v8 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v11, (char *)("item"));
     Json::Value::opAssign(v8, v7);
-    Json::Value::Destroy(v7);
+    Json::Value::Destroy(const_cast<Json::Value::Self *>(v7));
     goto LABEL_9;
   }
 }
@@ -32916,7 +32916,7 @@ gaia::BaseJSONServiceResponse::Self * g4_std::copy_move_a_false_gaia_BaseJSONSer
     v5 = a3;
     do
     {
-      Json::Value::opAssign(v5, v3);
+      Json::Value::opAssign((Json::Value::Self *)v5, (const Json::Value::Self *)v3);
       --v4;
       *((uint32_t *)v5 + 4) = *((uint32_t *)v3 + 4);
       v3 = (gaia::BaseJSONServiceResponse::Self *)((char *)v3 + 20);

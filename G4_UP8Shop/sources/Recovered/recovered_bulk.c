@@ -777,7 +777,7 @@ extern char g4sym_130d390[] __asm__("_Z22SSL_CTX_use_PrivateKeyiPi");
 extern char g4sym_130d590[] __asm__("_Z27SSL_CTX_use_PrivateKey_fileiii");
 extern char g4sym_130da70[] __asm__("TLSv1_client_method");
 extern char g4sym_1319310[] __asm__("_Z10uncompressiPiPhi");
-extern char g4sym_131a3f0[] __asm__("_ZN6glotv310EventValue9ConstructEPNS0_4SelfEPc");
+extern char g4sym_131a3f0[] __asm__("_ZN6glotv310EventValue9ConstructEPNS0_4SelfEPKc");
 extern char g4sym_131a500[] __asm__("_ZN6glotv310EventValue9ConstructEPPcPPKc");
 extern char g4sym_131ad50[] __asm__("_ZN6glotv310EventValue7DestroyEPPv");
 extern char g4sym_131add0[] __asm__("_ZN6glotv310EventValue9ConstructEPNS0_4SelfEPKS1_");
