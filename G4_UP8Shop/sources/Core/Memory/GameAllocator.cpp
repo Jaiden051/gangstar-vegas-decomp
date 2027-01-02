@@ -269,25 +269,11 @@ int sub_523B90(int a1)
   int v6;
   unsigned int v7;
   int *v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef char _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef char _g4_t_s[92];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (4u + sizeof(_g4_t_v10)) > _g4_s0 ? (4u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v11)) > _g4_s1 ? (12u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (30u + sizeof(_g4_t_v12)) > _g4_s2 ? (30u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (31u + sizeof(_g4_t_v13)) > _g4_s3 ? (31u + sizeof(_g4_t_v13)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_s)) > _g4_s4 ? (32u + sizeof(_g4_t_s)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 4u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 30u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 31u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 32u);
+  int v10;
+  int v11;
+  char v12;
+  char v13;
+  alignas(4) char s[92];
 
   glf::debugger::ScopeMutex::ScopeMutex((glf::debugger::ScopeMutex::Self *)&v12);
   g4_std::string::construct_from_cstr(a1, (char *)&unk_1B15112, (int)(uintptr_t)(&v13));
@@ -695,34 +681,15 @@ int sub_5247B0(uint32_t *a1, int a2)
   int v9;
   size_t v10;
   bool v11; // cc
-  typedef unsigned int _g4_t_v12;
-  typedef size_t _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef uint8_t _g4_t_v15[5];
-  typedef uint32_t _g4_t_v16[2];
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef char _g4_t_dest[4096];
-  enum : size_t {
-    _g4_s0 = 4240u,
-    _g4_s1 = (8u + sizeof(_g4_t_v12)) > _g4_s0 ? (8u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v13)) > _g4_s1 ? (16u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v14)) > _g4_s2 ? (20u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (31u + sizeof(_g4_t_v15)) > _g4_s3 ? (31u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v16)) > _g4_s4 ? (36u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v17)) > _g4_s5 ? (44u + sizeof(_g4_t_v17)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v18)) > _g4_s6 ? (48u + sizeof(_g4_t_v18)) : _g4_s6,
-    _g4_s8 = (56u + sizeof(_g4_t_dest)) > _g4_s7 ? (56u + sizeof(_g4_t_dest)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 8u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 20u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 31u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 36u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 44u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 48u);
-  _g4_t_dest &dest = *reinterpret_cast<_g4_t_dest *>(_g4_sf + 56u);
+  unsigned int v12;
+  size_t v13;
+  int v14;
+  uint8_t v15_alloc;
+  alignas(4) uint32_t v15_str;
+  alignas(4) uint32_t v16[2];
+  int v17;
+  int v18;
+  alignas(4) char dest[4096];
 
   v16[1] = (uint32_t)(uintptr_t)(&off_2058860);
   result = 0;
@@ -744,9 +711,9 @@ int sub_5247B0(uint32_t *a1, int a2)
     if ( v8 + 4 <= v12 )
     {
       v14 = a1[2];
-      *(uint32_t *)&v15[1] = *(uint32_t *)(v14 + v8);
-      v10 = *(uint32_t *)&v15[1] + 1;
-      v11 = (unsigned int)(*(uint32_t *)&v15[1] + 1) <= 0x1000;
+      v15_str = *(uint32_t *)(v14 + v8);
+      v10 = v15_str + 1;
+      v11 = (unsigned int)(v15_str + 1) <= 0x1000;
       a1[1] = v9;
       if ( !v11 )
         v10 = 4096;
@@ -755,7 +722,7 @@ int sub_5247B0(uint32_t *a1, int a2)
       {
         memcpy(dest, (const void *)(v14 + v9), v10);
         a1[1] = v13;
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(v16), dest, (int)(uintptr_t)(v15));
+        g4_std::string::construct_from_cstr((int)(uintptr_t)(v16), dest, (int)(uintptr_t)(&v15_alloc));
         g4_std::string::assign_str(a2 + 12, v16);
         g4_std::string::Destroy(v16);
         return 1;
