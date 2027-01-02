@@ -401,85 +401,53 @@ int glwebtools::ThreadPool::AddThread(glwebtools::ThreadPool::Self *self)
   int j;
   bool v13;
   int v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef glwebtools::Job::Self *_g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef char *_g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int (**_g4_t_v22)(int);
-  typedef int _g4_t_v23;
-  typedef int (**_g4_t_v24)(int);
-  typedef uint32_t _g4_t_v25[3];
-  typedef int _g4_t_v26;
-  typedef void *_g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef uint8_t _g4_t_v30[4];
-  typedef int _g4_t_v31;
-  typedef uint32_t *_g4_t_v32;
-  typedef uint32_t _g4_t_v33[29];
-  typedef char _g4_t_v34;
-  typedef char _g4_t_v35;
-  typedef int _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef int _g4_t_v39;
-  enum : size_t {
-    _g4_s0 = 320u,
-    _g4_s1 = (0u + sizeof(_g4_t_v15)) > _g4_s0 ? (0u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v16)) > _g4_s1 ? (4u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v17)) > _g4_s2 ? (8u + sizeof(_g4_t_v17)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v18)) > _g4_s3 ? (12u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v19)) > _g4_s4 ? (24u + sizeof(_g4_t_v19)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v20)) > _g4_s5 ? (28u + sizeof(_g4_t_v20)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v21)) > _g4_s6 ? (32u + sizeof(_g4_t_v21)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v22)) > _g4_s7 ? (36u + sizeof(_g4_t_v22)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v23)) > _g4_s8 ? (40u + sizeof(_g4_t_v23)) : _g4_s8,
-    _g4_s10 = (44u + sizeof(_g4_t_v24)) > _g4_s9 ? (44u + sizeof(_g4_t_v24)) : _g4_s9,
-    _g4_s11 = (48u + sizeof(_g4_t_v25)) > _g4_s10 ? (48u + sizeof(_g4_t_v25)) : _g4_s10,
-    _g4_s12 = (60u + sizeof(_g4_t_v26)) > _g4_s11 ? (60u + sizeof(_g4_t_v26)) : _g4_s11,
-    _g4_s13 = (64u + sizeof(_g4_t_v27)) > _g4_s12 ? (64u + sizeof(_g4_t_v27)) : _g4_s12,
-    _g4_s14 = (68u + sizeof(_g4_t_v28)) > _g4_s13 ? (68u + sizeof(_g4_t_v28)) : _g4_s13,
-    _g4_s15 = (72u + sizeof(_g4_t_v29)) > _g4_s14 ? (72u + sizeof(_g4_t_v29)) : _g4_s14,
-    _g4_s16 = (76u + sizeof(_g4_t_v30)) > _g4_s15 ? (76u + sizeof(_g4_t_v30)) : _g4_s15,
-    _g4_s17 = (80u + sizeof(_g4_t_v31)) > _g4_s16 ? (80u + sizeof(_g4_t_v31)) : _g4_s16,
-    _g4_s18 = (84u + sizeof(_g4_t_v32)) > _g4_s17 ? (84u + sizeof(_g4_t_v32)) : _g4_s17,
-    _g4_s19 = (88u + sizeof(_g4_t_v33)) > _g4_s18 ? (88u + sizeof(_g4_t_v33)) : _g4_s18,
-    _g4_s20 = (204u + sizeof(_g4_t_v34)) > _g4_s19 ? (204u + sizeof(_g4_t_v34)) : _g4_s19,
-    _g4_s21 = (205u + sizeof(_g4_t_v35)) > _g4_s20 ? (205u + sizeof(_g4_t_v35)) : _g4_s20,
-    _g4_s22 = (208u + sizeof(_g4_t_v36)) > _g4_s21 ? (208u + sizeof(_g4_t_v36)) : _g4_s21,
-    _g4_s23 = (212u + sizeof(_g4_t_v37)) > _g4_s22 ? (212u + sizeof(_g4_t_v37)) : _g4_s22,
-    _g4_s24 = (216u + sizeof(_g4_t_v38)) > _g4_s23 ? (216u + sizeof(_g4_t_v38)) : _g4_s23,
-    _g4_s25 = (220u + sizeof(_g4_t_v39)) > _g4_s24 ? (220u + sizeof(_g4_t_v39)) : _g4_s24
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s25];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 0u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 4u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 24u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 28u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 32u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 36u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 40u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 44u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 48u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 60u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 64u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 68u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 72u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 76u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 80u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 84u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 88u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 204u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 205u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 208u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 212u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 216u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 220u);
+  int v15;
+  int v16;
+  glwebtools::Job::Self *v17;
+  int v18;
+  char *v19;
+  int v20;
+  int v21;
+  struct alignas(4) LocalStringStream {
+    int (**vptr_in)(int);
+    int gcount;
+    int (**vptr_out)(int);
+    uint32_t sbuf[3];
+    int in_end;
+    void *out_beg;
+    int out_cur;
+    int out_end;
+    uint8_t buf_locale[4];
+    int mode;
+    uint32_t *str;
+    uint32_t ios_base[29];
+    char fill;
+    char fill_init;
+    uint8_t pad[2];
+    int tie;
+    int streambuf;
+    int ctype;
+    int num_put;
+  } ss;
+  static_assert(sizeof(LocalStringStream) == 188, "std::stringstream layout");
+  int (**&v22)(int) = ss.vptr_in;
+  int &v23 = ss.gcount;
+  int (**&v24)(int) = ss.vptr_out;
+  uint32_t (&v25)[3] = ss.sbuf;
+  int &v26 = ss.in_end;
+  void *&v27 = ss.out_beg;
+  int &v28 = ss.out_cur;
+  int &v29 = ss.out_end;
+  uint8_t (&v30)[4] = ss.buf_locale;
+  int &v31 = ss.mode;
+  uint32_t *&v32 = ss.str;
+  uint32_t (&v33)[29] = ss.ios_base;
+  char &v34 = ss.fill;
+  char &v35 = ss.fill_init;
+  int &v36 = ss.tie;
+  int &v37 = ss.streambuf;
+  int &v38 = ss.ctype;
+  int &v39 = ss.num_put;
 
   sub_1900810(v33);
   v33[28] = 0;
@@ -495,8 +463,8 @@ int glwebtools::ThreadPool::AddThread(glwebtools::ThreadPool::Self *self)
   v23 = 0;
   sub_19119D0((char *)&v22 + (uint32_t)(uintptr_t)(*(v22 - 3)), 0);
   v24 = (int (**)(int))(uintptr_t)(&off_20AAEEC);
-  *(uint32_t *)((char *)&v25[-1] + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
-  sub_19119D0((char *)&v25[-1] + (uint32_t)(uintptr_t)(*(v24 - 3)), 0);
+  *(uint32_t *)((char *)&v24 + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
+  sub_19119D0((char *)&v24 + (uint32_t)(uintptr_t)(*(v24 - 3)), 0);
   v22 = (int (**)(int))(uintptr_t)(&off_20AAF6C);
   *(int (***)(int))((char *)&v22 + (uint32_t)*(&off_20AAF6C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF94);
   v25[1] = 0;
@@ -609,7 +577,7 @@ LABEL_6:
   v22 = (int (**)(int))(uintptr_t)(&off_20AAF6C);
   *(int (***)(int))((char *)&v22 + (uint32_t)*(&off_20AAF6C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF94);
   v24 = (int (**)(int))(uintptr_t)(&off_20AAEEC);
-  *(uint32_t *)((char *)&v25[-1] + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
+  *(uint32_t *)((char *)&v24 + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
   v22 = (int (**)(int))(uintptr_t)(&off_20AAF2C);
   *(int (***)(int))((char *)&v22 + (uint32_t)*(&off_20AAF2C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF40);
   v23 = 0;

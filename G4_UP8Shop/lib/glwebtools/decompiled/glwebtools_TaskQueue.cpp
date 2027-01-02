@@ -45,16 +45,8 @@ int glwebtools::TaskQueue::Reschedule(int *a1, uint32_t *a2, uint32_t *a3)
   uint32_t *v4;
   void **v5;
   void **v6;
-  typedef int _g4_t_v8;
-  typedef void *_g4_t_v9[9];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v9)) > _g4_s1 ? (24u + sizeof(_g4_t_v9)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 24u);
+  int v8;
+  void *v9[2];
 
   v3 = a2;
   v9[0] = v9;

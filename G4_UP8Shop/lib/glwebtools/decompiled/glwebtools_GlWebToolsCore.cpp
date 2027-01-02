@@ -478,46 +478,22 @@ int glwebtools::GlWebToolsCore::Update(glwebtools::GlWebToolsCore::Self *self)
   void (***v22)(uint32_t);
   int v23;
   uint64_t updated; // 0:edi.4,4:ebp.4
-  typedef glwebtools::HandleManager::Self *_g4_t_v24;
-  typedef size_t _g4_t_v25;
-  typedef size_t _g4_t_v26;
-  typedef unsigned int _g4_t_v27;
-  typedef unsigned int _g4_t_v28;
-  typedef glwebtools::GlWebToolsCore::Self *_g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef glwebtools::Mutex::Self *_g4_t_v31;
-  typedef glwebtools::HandleManager::Self *_g4_t_Instance;
-  typedef char *_g4_t_v33;
-  typedef uint32_t *_g4_t_v34;
-  typedef uint32_t *_g4_t_v35;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v24)) > _g4_s0 ? (0u + sizeof(_g4_t_v24)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v25)) > _g4_s1 ? (0u + sizeof(_g4_t_v25)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_v26)) > _g4_s2 ? (0u + sizeof(_g4_t_v26)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v27)) > _g4_s3 ? (36u + sizeof(_g4_t_v27)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v28)) > _g4_s4 ? (36u + sizeof(_g4_t_v28)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v29)) > _g4_s5 ? (40u + sizeof(_g4_t_v29)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v30)) > _g4_s6 ? (44u + sizeof(_g4_t_v30)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v31)) > _g4_s7 ? (48u + sizeof(_g4_t_v31)) : _g4_s7,
-    _g4_s9 = (52u + sizeof(_g4_t_Instance)) > _g4_s8 ? (52u + sizeof(_g4_t_Instance)) : _g4_s8,
-    _g4_s10 = (56u + sizeof(_g4_t_v33)) > _g4_s9 ? (56u + sizeof(_g4_t_v33)) : _g4_s9,
-    _g4_s11 = (72u + sizeof(_g4_t_v34)) > _g4_s10 ? (72u + sizeof(_g4_t_v34)) : _g4_s10,
-    _g4_s12 = (76u + sizeof(_g4_t_v35)) > _g4_s11 ? (76u + sizeof(_g4_t_v35)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 0u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 0u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 0u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 36u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 36u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 40u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 44u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 48u);
-  _g4_t_Instance &Instance = *reinterpret_cast<_g4_t_Instance *>(_g4_sf + 52u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 56u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 72u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 76u);
+  glwebtools::HandleManager::Self *v24 = nullptr;
+  size_t v25;
+  size_t v26;
+  unsigned int v27;
+  unsigned int v28;
+  glwebtools::GlWebToolsCore::Self *v29;
+  int v30;
+  glwebtools::Mutex::Self *v31;
+  glwebtools::HandleManager::Self *Instance;
+  char *v33;
+  struct alignas(4) LocalListHead {
+    uint32_t *next;
+    uint32_t *prev;
+  } list_head;
+  uint32_t *&v34 = list_head.next;
+  uint32_t *&v35 = list_head.prev;
 
   v1 = self;
   updated = glwebtools::GlWebToolsCore::UpdateTime(self);
@@ -898,25 +874,23 @@ glwebtools::GlWebToolsCore::Self * glwebtools::GlWebToolsCore::CreateUrlConnecti
   void *v3;
   void *v4;
   void *v5;
-  typedef int _g4_t_v7[4];
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v8)) > _g4_s1 ? (28u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v9)) > _g4_s2 ? (44u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v10)) > _g4_s3 ? (48u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (56u + sizeof(_g4_t_v11)) > _g4_s4 ? (56u + sizeof(_g4_t_v11)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 44u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 48u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 56u);
+  struct alignas(4) LocalUrlConnSettings {
+    int head[4];
+    int s1;
+    uint32_t mid[3];
+    int s2;
+    int s3;
+    uint32_t flags;
+    int s4;
+    uint8_t tail;
+    uint8_t pad[3];
+  } settings;
+  static_assert(sizeof(LocalUrlConnSettings) == 52, "UrlConnection::CreationSettings layout");
+  int (&v7)[4] = settings.head;
+  int &v8 = settings.s1;
+  int &v9 = settings.s2;
+  int &v10 = settings.s3;
+  int &v11 = settings.s4;
 
   glwebtools::UrlConnection::CreationSettings::Construct((glwebtools::UrlConnection::CreationSettings::Self *)v7);
   glwebtools::GlWebToolsCore::CreateUrlConnection(self, a2, v7);
@@ -1011,30 +985,21 @@ int glwebtools::GlWebToolsCore::AddDefaultTaskGroup(glwebtools::GlWebToolsCore::
 {
   int result;
   void *v2;
-  typedef int _g4_t_v3;
-  typedef uint16_t _g4_t_v4[3];
-  typedef uint32_t _g4_t_v5[8];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (22u + sizeof(_g4_t_v4)) > _g4_s1 ? (22u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v5)) > _g4_s2 ? (28u + sizeof(_g4_t_v5)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 22u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 28u);
+  int v3;
+  char name_alloc;
+  uint32_t name_str;
+  uint32_t v5[5];
 
   glwebtools::ThreadPool::CreationSettings::Construct((glwebtools::ThreadPool::CreationSettings::Self *)v5);
   std::memcpy(v5, (char *)self + 164, 20);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v4[1]), "GlWebTools Default TaskGroup", (int)(uintptr_t)(v4));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&name_str), "GlWebTools Default TaskGroup", (int)(uintptr_t)(&name_alloc));
   result = glwebtools::GlWebToolsCore::AddTaskGroup(
              (int)(uintptr_t)(self),
-             (void **)&v4[1],
+             (void **)&name_str,
              (glwebtools::ThreadPool::CreationSettings::Self *)v5);
-  v2 = (void *)(*(uint32_t *)&v4[1] - 12);
-  if ( (uint32_t *)(*(uint32_t *)&v4[1] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(*(uint32_t *)&v4[1] - 4), 0xFFFFFFFF) <= 0 )
+  v2 = (void *)(name_str - 12);
+  if ( (uint32_t *)(name_str - 12) != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(name_str - 4), 0xFFFFFFFF) <= 0 )
   {
     v3 = result;
     g4_std::string::Rep::M_destroy(v2);
@@ -1052,85 +1017,53 @@ int glwebtools::GlWebToolsCore::Initialize(glwebtools::GlWebToolsCore::Self *sel
   int v2;
   uint32_t *v4;
   uint32_t *v5;
-  typedef unsigned int *_g4_t_v6;
-  typedef glwebtools::Thread::Self *_g4_t_v7;
-  typedef void *_g4_t_v8;
-  typedef uint32_t *_g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef uint32_t _g4_t_v12[5];
-  typedef int (**_g4_t_v13)(int);
-  typedef int _g4_t_v14;
-  typedef int (**_g4_t_v15)(int);
-  typedef uint32_t _g4_t_v16[3];
-  typedef int _g4_t_v17;
-  typedef void *_g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef uint8_t _g4_t_v21[4];
-  typedef int _g4_t_v22;
-  typedef uint32_t *_g4_t_v23;
-  typedef uint32_t _g4_t_v24[29];
-  typedef char _g4_t_v25;
-  typedef char _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  enum : size_t {
-    _g4_s0 = 384u,
-    _g4_s1 = (4u + sizeof(_g4_t_v6)) > _g4_s0 ? (4u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (32u + sizeof(_g4_t_v7)) > _g4_s1 ? (32u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (40u + sizeof(_g4_t_v8)) > _g4_s2 ? (40u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (68u + sizeof(_g4_t_v9)) > _g4_s3 ? (68u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (72u + sizeof(_g4_t_v10)) > _g4_s4 ? (72u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (76u + sizeof(_g4_t_v11)) > _g4_s5 ? (76u + sizeof(_g4_t_v11)) : _g4_s5,
-    _g4_s7 = (80u + sizeof(_g4_t_v12)) > _g4_s6 ? (80u + sizeof(_g4_t_v12)) : _g4_s6,
-    _g4_s8 = (100u + sizeof(_g4_t_v13)) > _g4_s7 ? (100u + sizeof(_g4_t_v13)) : _g4_s7,
-    _g4_s9 = (104u + sizeof(_g4_t_v14)) > _g4_s8 ? (104u + sizeof(_g4_t_v14)) : _g4_s8,
-    _g4_s10 = (108u + sizeof(_g4_t_v15)) > _g4_s9 ? (108u + sizeof(_g4_t_v15)) : _g4_s9,
-    _g4_s11 = (112u + sizeof(_g4_t_v16)) > _g4_s10 ? (112u + sizeof(_g4_t_v16)) : _g4_s10,
-    _g4_s12 = (124u + sizeof(_g4_t_v17)) > _g4_s11 ? (124u + sizeof(_g4_t_v17)) : _g4_s11,
-    _g4_s13 = (128u + sizeof(_g4_t_v18)) > _g4_s12 ? (128u + sizeof(_g4_t_v18)) : _g4_s12,
-    _g4_s14 = (132u + sizeof(_g4_t_v19)) > _g4_s13 ? (132u + sizeof(_g4_t_v19)) : _g4_s13,
-    _g4_s15 = (136u + sizeof(_g4_t_v20)) > _g4_s14 ? (136u + sizeof(_g4_t_v20)) : _g4_s14,
-    _g4_s16 = (140u + sizeof(_g4_t_v21)) > _g4_s15 ? (140u + sizeof(_g4_t_v21)) : _g4_s15,
-    _g4_s17 = (144u + sizeof(_g4_t_v22)) > _g4_s16 ? (144u + sizeof(_g4_t_v22)) : _g4_s16,
-    _g4_s18 = (148u + sizeof(_g4_t_v23)) > _g4_s17 ? (148u + sizeof(_g4_t_v23)) : _g4_s17,
-    _g4_s19 = (152u + sizeof(_g4_t_v24)) > _g4_s18 ? (152u + sizeof(_g4_t_v24)) : _g4_s18,
-    _g4_s20 = (268u + sizeof(_g4_t_v25)) > _g4_s19 ? (268u + sizeof(_g4_t_v25)) : _g4_s19,
-    _g4_s21 = (269u + sizeof(_g4_t_v26)) > _g4_s20 ? (269u + sizeof(_g4_t_v26)) : _g4_s20,
-    _g4_s22 = (272u + sizeof(_g4_t_v27)) > _g4_s21 ? (272u + sizeof(_g4_t_v27)) : _g4_s21,
-    _g4_s23 = (276u + sizeof(_g4_t_v28)) > _g4_s22 ? (276u + sizeof(_g4_t_v28)) : _g4_s22,
-    _g4_s24 = (280u + sizeof(_g4_t_v29)) > _g4_s23 ? (280u + sizeof(_g4_t_v29)) : _g4_s23,
-    _g4_s25 = (284u + sizeof(_g4_t_v30)) > _g4_s24 ? (284u + sizeof(_g4_t_v30)) : _g4_s24
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s25];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 32u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 40u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 68u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 72u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 76u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 80u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 100u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 104u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 108u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 112u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 124u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 128u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 132u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 136u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 140u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 144u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 148u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 152u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 268u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 269u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 272u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 276u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 280u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 284u);
+  unsigned int *v6 = nullptr;
+  glwebtools::Thread::Self *v7;
+  void *v8;
+  uint32_t *v9;
+  int v10;
+  int v11;
+  uint32_t v12[5];
+  struct alignas(4) LocalStringStream {
+    int (**vptr_in)(int);
+    int gcount;
+    int (**vptr_out)(int);
+    uint32_t sbuf[3];
+    int in_end;
+    void *out_beg;
+    int out_cur;
+    int out_end;
+    uint8_t buf_locale[4];
+    int mode;
+    uint32_t *str;
+    uint32_t ios_base[29];
+    char fill;
+    char fill_init;
+    uint8_t pad[2];
+    int tie;
+    int streambuf;
+    int ctype;
+    int num_put;
+  } ss;
+  static_assert(sizeof(LocalStringStream) == 188, "std::stringstream layout");
+  int (**&v13)(int) = ss.vptr_in;
+  int &v14 = ss.gcount;
+  int (**&v15)(int) = ss.vptr_out;
+  uint32_t (&v16)[3] = ss.sbuf;
+  int &v17 = ss.in_end;
+  void *&v18 = ss.out_beg;
+  int &v19 = ss.out_cur;
+  int &v20 = ss.out_end;
+  uint8_t (&v21)[4] = ss.buf_locale;
+  int &v22 = ss.mode;
+  uint32_t *&v23 = ss.str;
+  uint32_t (&v24)[29] = ss.ios_base;
+  char &v25 = ss.fill;
+  char &v26 = ss.fill_init;
+  int &v27 = ss.tie;
+  int &v28 = ss.streambuf;
+  int &v29 = ss.ctype;
+  int &v30 = ss.num_put;
 
   v2 = -2147483645;
   if ( *((uint8_t *)self + 228) != 0 )
@@ -1226,8 +1159,8 @@ int glwebtools::GlWebToolsCore::Initialize(glwebtools::GlWebToolsCore::Self *sel
     v14 = 0;
     sub_19119D0((char *)&v13 + (uint32_t)(uintptr_t)(*(v13 - 3)), 0);
     v15 = (int (**)(int))(uintptr_t)(&off_20AAEEC);
-    *(uint32_t *)((char *)&v16[-1] + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
-    sub_19119D0((char *)&v16[-1] + (uint32_t)(uintptr_t)(*(v15 - 3)), 0);
+    *(uint32_t *)((char *)&v15 + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
+    sub_19119D0((char *)&v15 + (uint32_t)(uintptr_t)(*(v15 - 3)), 0);
     v13 = (int (**)(int))(uintptr_t)(&off_20AAF6C);
     *(int (***)(int))((char *)&v13 + (uint32_t)*(&off_20AAF6C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF94);
     v16[1] = 0;
@@ -1296,7 +1229,7 @@ LABEL_21:
     v13 = (int (**)(int))(uintptr_t)(&off_20AAF6C);
     *(int (***)(int))((char *)&v13 + (uint32_t)*(&off_20AAF6C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF94);
     v15 = (int (**)(int))(uintptr_t)(&off_20AAEEC);
-    *(uint32_t *)((char *)&v16[-1] + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
+    *(uint32_t *)((char *)&v15 + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
     v13 = (int (**)(int))(uintptr_t)(&off_20AAF2C);
     *(int (***)(int))((char *)&v13 + (uint32_t)*(&off_20AAF2C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF40);
     v14 = 0;

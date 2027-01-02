@@ -23,19 +23,9 @@ int glwebtools::Time::ConvertISOTimeUTCToTimestamp(glwebtools::Time::Self *self,
   int v3;
   char v4;
   time_t v5;
-  typedef char _g4_t_nptr[4];
-  typedef char _g4_t_v8;
-  typedef struct tm _g4_t_v9;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_nptr)) > _g4_s0 ? (12u + sizeof(_g4_t_nptr)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v8)) > _g4_s1 ? (16u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (17u + sizeof(_g4_t_v9)) > _g4_s2 ? (17u + sizeof(_g4_t_v9)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_nptr &nptr = *reinterpret_cast<_g4_t_nptr *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 17u);
+  alignas(4) char nptr[5];
+  char &v8 = nptr[4];
+  struct tm v9;
 
   if ( self == nullptr )
     return -2147483646;
@@ -84,19 +74,9 @@ int glwebtools::Time::ConvertRFC1123ToTimestamp(glwebtools::Time::Self *self, ch
   size_t v3;
   time_t v5;
   int v6;
-  typedef char _g4_t_nptr[4];
-  typedef char _g4_t_v8;
-  typedef struct tm _g4_t_tp;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_nptr)) > _g4_s0 ? (12u + sizeof(_g4_t_nptr)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v8)) > _g4_s1 ? (16u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (17u + sizeof(_g4_t_tp)) > _g4_s2 ? (17u + sizeof(_g4_t_tp)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_nptr &nptr = *reinterpret_cast<_g4_t_nptr *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
-  _g4_t_tp &tp = *reinterpret_cast<_g4_t_tp *>(_g4_sf + 17u);
+  alignas(4) char nptr[5];
+  char &v8 = nptr[4];
+  struct tm tp;
 
   if ( self == nullptr )
     return -2147483646;
@@ -143,25 +123,15 @@ int glwebtools::Time::ConvertRFC1036ToTimestamp(glwebtools::Time::Self *self, ch
   time_t v9;
   int v10;
   int v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef uint32_t _g4_t_dest[2];
-  typedef int16_t _g4_t_v15;
-  typedef struct tm _g4_t_tp;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (2u + sizeof(_g4_t_v13)) > _g4_s1 ? (2u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_dest)) > _g4_s2 ? (8u + sizeof(_g4_t_dest)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v15)) > _g4_s3 ? (16u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (18u + sizeof(_g4_t_tp)) > _g4_s4 ? (18u + sizeof(_g4_t_tp)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 2u);
-  _g4_t_dest &dest = *reinterpret_cast<_g4_t_dest *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
-  _g4_t_tp &tp = *reinterpret_cast<_g4_t_tp *>(_g4_sf + 18u);
+  char v12;
+  int v13;
+  struct alignas(4) LocalDayBuf {
+    uint32_t head[2];
+    int16_t tail;
+  } day_buf;
+  uint32_t (&dest)[2] = day_buf.head;
+  int16_t &v15 = day_buf.tail;
+  struct tm tp;
 
   if ( self == nullptr )
     return -2147483646;

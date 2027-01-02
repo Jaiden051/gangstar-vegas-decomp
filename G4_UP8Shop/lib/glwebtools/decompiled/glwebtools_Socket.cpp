@@ -15,37 +15,24 @@ int glwebtools::Socket::GetNetInterfaceInfoArray(glwebtools::Socket::Self *self)
   int v6;
   void *v7;
   void *v8;
-  typedef char *_g4_t_v10;
-  typedef char *_g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef char *_g4_t_src;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef char _g4_t_s[19];
-  typedef char _g4_t_dest[32];
-  typedef char _g4_t_v18;
-  enum : size_t {
-    _g4_s0 = 1216u,
-    _g4_s1 = (8u + sizeof(_g4_t_v10)) > _g4_s0 ? (8u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v11)) > _g4_s1 ? (12u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v12)) > _g4_s2 ? (28u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_src)) > _g4_s3 ? (32u + sizeof(_g4_t_src)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v14)) > _g4_s4 ? (36u + sizeof(_g4_t_v14)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v15)) > _g4_s5 ? (40u + sizeof(_g4_t_v15)) : _g4_s5,
-    _g4_s7 = (45u + sizeof(_g4_t_s)) > _g4_s6 ? (45u + sizeof(_g4_t_s)) : _g4_s6,
-    _g4_s8 = (64u + sizeof(_g4_t_dest)) > _g4_s7 ? (64u + sizeof(_g4_t_dest)) : _g4_s7,
-    _g4_s9 = (96u + sizeof(_g4_t_v18)) > _g4_s8 ? (96u + sizeof(_g4_t_v18)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
-  _g4_t_src &src = *reinterpret_cast<_g4_t_src *>(_g4_sf + 32u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 36u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 40u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 45u);
-  _g4_t_dest &dest = *reinterpret_cast<_g4_t_dest *>(_g4_sf + 64u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 96u);
+  char *v10;
+  char *v11;
+  struct alignas(4) LocalIfConf {
+    int ifc_len;
+    char *ifc_buf;
+  } ifc;
+  int &v12 = ifc.ifc_len;
+  char *&src = ifc.ifc_buf;
+  struct alignas(4) LocalNetInterfaceInfo {
+    int name;
+    int mac;
+  } info;
+  int &v14 = info.name;
+  int &v15 = info.mac;
+  char s[19];
+  alignas(4) char dest[32];
+  alignas(4) char ifbuf[1024];
+  char &v18 = ifbuf[0];
 
   v1 = 0;
   v2 = socket(2, 2, 0);

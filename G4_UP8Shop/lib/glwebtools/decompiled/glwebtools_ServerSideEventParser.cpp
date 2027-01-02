@@ -158,67 +158,47 @@ int glwebtools::ServerSideEventParser::PopEvent(glwebtools::ServerSideEventParse
   glwebtools::Self *v4;
   glwebtools::Self *EventId;
   void *v7;
-  typedef int _g4_t_v8;
-  typedef void *_g4_t_v9;
-  typedef uint8_t _g4_t_v10[7];
-  typedef int (**_g4_t_v11)(int);
-  typedef int _g4_t_v12;
-  typedef int (**_g4_t_v13)(int);
-  typedef uint32_t _g4_t_v14[7];
-  typedef uint8_t _g4_t_v15[4];
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef uint32_t _g4_t_v18[5];
-  typedef char _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef char _g4_t_v21;
-  typedef char _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  enum : size_t {
-    _g4_s0 = 352u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v9)) > _g4_s1 ? (8u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (61u + sizeof(_g4_t_v10)) > _g4_s2 ? (61u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (68u + sizeof(_g4_t_v11)) > _g4_s3 ? (68u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (72u + sizeof(_g4_t_v12)) > _g4_s4 ? (72u + sizeof(_g4_t_v12)) : _g4_s4,
-    _g4_s6 = (76u + sizeof(_g4_t_v13)) > _g4_s5 ? (76u + sizeof(_g4_t_v13)) : _g4_s5,
-    _g4_s7 = (80u + sizeof(_g4_t_v14)) > _g4_s6 ? (80u + sizeof(_g4_t_v14)) : _g4_s6,
-    _g4_s8 = (108u + sizeof(_g4_t_v15)) > _g4_s7 ? (108u + sizeof(_g4_t_v15)) : _g4_s7,
-    _g4_s9 = (112u + sizeof(_g4_t_v16)) > _g4_s8 ? (112u + sizeof(_g4_t_v16)) : _g4_s8,
-    _g4_s10 = (116u + sizeof(_g4_t_v17)) > _g4_s9 ? (116u + sizeof(_g4_t_v17)) : _g4_s9,
-    _g4_s11 = (120u + sizeof(_g4_t_v18)) > _g4_s10 ? (120u + sizeof(_g4_t_v18)) : _g4_s10,
-    _g4_s12 = (140u + sizeof(_g4_t_v19)) > _g4_s11 ? (140u + sizeof(_g4_t_v19)) : _g4_s11,
-    _g4_s13 = (232u + sizeof(_g4_t_v20)) > _g4_s12 ? (232u + sizeof(_g4_t_v20)) : _g4_s12,
-    _g4_s14 = (236u + sizeof(_g4_t_v21)) > _g4_s13 ? (236u + sizeof(_g4_t_v21)) : _g4_s13,
-    _g4_s15 = (237u + sizeof(_g4_t_v22)) > _g4_s14 ? (237u + sizeof(_g4_t_v22)) : _g4_s14,
-    _g4_s16 = (240u + sizeof(_g4_t_v23)) > _g4_s15 ? (240u + sizeof(_g4_t_v23)) : _g4_s15,
-    _g4_s17 = (244u + sizeof(_g4_t_v24)) > _g4_s16 ? (244u + sizeof(_g4_t_v24)) : _g4_s16,
-    _g4_s18 = (248u + sizeof(_g4_t_v25)) > _g4_s17 ? (248u + sizeof(_g4_t_v25)) : _g4_s17,
-    _g4_s19 = (252u + sizeof(_g4_t_v26)) > _g4_s18 ? (252u + sizeof(_g4_t_v26)) : _g4_s18
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s19];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 61u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 68u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 72u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 76u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 80u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 108u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 112u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 116u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 120u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 140u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 232u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 236u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 237u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 240u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 244u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 248u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 252u);
+  int v8;
+  void *v9;
+  uint8_t v10_alloc;
+  unsigned int retry_val;
+  struct alignas(4) LocalStringStream {
+    int (**vptr_in)(int);
+    int gcount;
+    int (**vptr_out)(int);
+    uint32_t sbuf[7];
+    uint8_t buf_locale[4];
+    int mode;
+    int str;
+    uint32_t ios_base_head[5];
+    char rdstate;
+    uint8_t ios_base_rest[91];
+    int ios_base_tail;
+    char fill;
+    char fill_init;
+    uint8_t pad[2];
+    int tie;
+    int streambuf;
+    int ctype;
+    int num_put;
+  } ss;
+  static_assert(sizeof(LocalStringStream) == 188, "std::stringstream layout");
+  int (**&v11)(int) = ss.vptr_in;
+  int &v12 = ss.gcount;
+  int (**&v13)(int) = ss.vptr_out;
+  uint32_t (&v14)[7] = ss.sbuf;
+  uint8_t (&v15)[4] = ss.buf_locale;
+  int &v16 = ss.mode;
+  int &v17 = ss.str;
+  uint32_t (&v18)[5] = ss.ios_base_head;
+  char &v19 = ss.rdstate;
+  int &v20 = ss.ios_base_tail;
+  char &v21 = ss.fill;
+  char &v22 = ss.fill_init;
+  int &v23 = ss.tie;
+  int &v24 = ss.streambuf;
+  int &v25 = ss.ctype;
+  int &v26 = ss.num_put;
 
   glwebtools::ServerSideEvent::Clear(a2);
   v2 = *self;
@@ -279,8 +259,8 @@ LABEL_4:
   v12 = 0;
   sub_19119D0((char *)&v11 + (uint32_t)(uintptr_t)(*(v11 - 3)), 0);
   v13 = (int (**)(int))(uintptr_t)(&off_20AAEEC);
-  *(uint32_t *)((char *)&v14[-1] + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
-  sub_19119D0((char *)&v14[-1] + (uint32_t)(uintptr_t)(*(v13 - 3)), 0);
+  *(uint32_t *)((char *)&v13 + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
+  sub_19119D0((char *)&v13 + (uint32_t)(uintptr_t)(*(v13 - 3)), 0);
   v11 = (int (**)(int))(uintptr_t)(&off_20AAF6C);
   *(int (***)(int))((char *)&v11 + (uint32_t)*(&off_20AAF6C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF94);
   memset(&v14[1], 0, 24);
@@ -291,14 +271,14 @@ LABEL_4:
   sub_1903A70(v15);
   v16 = 0;
   v14[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-  sub_193A970((int)(uintptr_t)(&v17), v2[1], *((uint32_t *)v2[1] - 3), (int)(uintptr_t)(v10));
+  sub_193A970((int)(uintptr_t)(&v17), v2[1], *((uint32_t *)v2[1] - 3), (int)(uintptr_t)(&v10_alloc));
   v16 = 24;
   sub_1931CD0(v14, v17, 0, 0);
   sub_19119D0(v18, v14);
-  *(uint32_t *)&v10[3] = 0;
-  sub_1915250(&v11, &v10[3]);
+  retry_val = 0;
+  sub_1915250(&v11, &retry_val);
   if ( (v19 & 5) != 0
-    || (v8 = glwebtools::ServerSideEvent::SetRetry(a2, *(unsigned int *)&v10[3]),
+    || (v8 = glwebtools::ServerSideEvent::SetRetry(a2, retry_val),
         glwebtools::IsOperationSuccess((glwebtools::Self *)v8)) )
   {
     v11 = (int (**)(int))(uintptr_t)(&off_20AAFEC);
@@ -316,7 +296,7 @@ LABEL_4:
     v11 = (int (**)(int))(uintptr_t)(&off_20AAF6C);
     *(int (***)(int))((char *)&v11 + (uint32_t)*(&off_20AAF6C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF94);
     v13 = (int (**)(int))(uintptr_t)(&off_20AAEEC);
-    *(uint32_t *)((char *)&v14[-1] + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
+    *(uint32_t *)((char *)&v13 + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
     v11 = (int (**)(int))(uintptr_t)(&off_20AAF2C);
     *(int (***)(int))((char *)&v11 + (uint32_t)*(&off_20AAF2C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF40);
     v12 = 0;
@@ -339,7 +319,7 @@ LABEL_4:
   v11 = (int (**)(int))(uintptr_t)(&off_20AAF6C);
   *(int (***)(int))((char *)&v11 + (uint32_t)*(&off_20AAF6C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF94);
   v13 = (int (**)(int))(uintptr_t)(&off_20AAEEC);
-  *(uint32_t *)((char *)&v14[-1] + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
+  *(uint32_t *)((char *)&v13 + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
   v11 = (int (**)(int))(uintptr_t)(&off_20AAF2C);
   *(int (***)(int))((char *)&v11 + (uint32_t)*(&off_20AAF2C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF40);
   v12 = 0;
@@ -370,19 +350,13 @@ int glwebtools::ServerSideEventParser::PushField(int a1, uint32_t *a2)
   uint32_t *v4;
   int v6;
   int v7;
-  typedef int _g4_t_v8;
-  typedef uint32_t *_g4_t_v9;
-  typedef uint32_t *_g4_t_v10;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v8)) > _g4_s0 ? (12u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v9)) > _g4_s1 ? (24u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v10)) > _g4_s2 ? (28u + sizeof(_g4_t_v10)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 24u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
+  int v8;
+  struct alignas(4) LocalField {
+    uint32_t *name;
+    uint32_t *value;
+  } field;
+  uint32_t *&v9 = field.name;
+  uint32_t *&v10 = field.value;
 
   v2 = -2147483646;
   if ( *(uint32_t *)(*a2 - 12) != 0 )

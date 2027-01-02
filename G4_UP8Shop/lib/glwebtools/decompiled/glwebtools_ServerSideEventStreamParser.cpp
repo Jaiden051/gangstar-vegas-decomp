@@ -374,34 +374,33 @@ glwebtools::Self * glwebtools::ServerSideEventStreamParser::PushEvent(glwebtools
   uint32_t *v7;
   uint32_t *v8;
   void *v9;
-  typedef int _g4_t_v11;
-  typedef char _g4_t_v12;
-  typedef uint32_t *_g4_t_v13;
-  typedef char _g4_t_v14;
-  typedef uint32_t *_g4_t_v15;
-  typedef char _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef char _g4_t_v18;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v11)) > _g4_s0 ? (0u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (6u + sizeof(_g4_t_v12)) > _g4_s1 ? (6u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v13)) > _g4_s2 ? (8u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (14u + sizeof(_g4_t_v14)) > _g4_s3 ? (14u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v15)) > _g4_s4 ? (16u + sizeof(_g4_t_v15)) : _g4_s4,
-    _g4_s6 = (22u + sizeof(_g4_t_v16)) > _g4_s5 ? (22u + sizeof(_g4_t_v16)) : _g4_s5,
-    _g4_s7 = (24u + sizeof(_g4_t_v17)) > _g4_s6 ? (24u + sizeof(_g4_t_v17)) : _g4_s6,
-    _g4_s8 = (30u + sizeof(_g4_t_v18)) > _g4_s7 ? (30u + sizeof(_g4_t_v18)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 0u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 6u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 8u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 14u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 22u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 24u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 30u);
+  struct alignas(4) LocalServerSideEvent {
+    int f0;
+    uint8_t _p0[2];
+    char f6;
+    uint8_t _p1;
+    uint32_t *f8;
+    uint8_t _p2[2];
+    char f14;
+    uint8_t _p3;
+    uint32_t *f16;
+    uint8_t _p4[2];
+    char f22;
+    uint8_t _p5;
+    int f24;
+    uint8_t _p6[2];
+    char f30;
+    uint8_t _p7;
+  } event;
+  static_assert(sizeof(LocalServerSideEvent) == 32, "ServerSideEvent layout");
+  int &v11 = event.f0;
+  char &v12 = event.f6;
+  uint32_t *&v13 = event.f8;
+  char &v14 = event.f14;
+  uint32_t *&v15 = event.f16;
+  char &v16 = event.f22;
+  int &v17 = event.f24;
+  char &v18 = event.f30;
 
   if ( *(uint32_t *)(*((uint32_t *)self + 3) - 12) == 0
     || (v1 = glwebtools::ServerSideEventStreamParser::PushField(self), glwebtools::IsOperationSuccess(v1)) )
