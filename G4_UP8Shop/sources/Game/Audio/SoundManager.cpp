@@ -9,7 +9,7 @@
 #include "Game/CoreStates/TweakerSystem.h"
 #include "Game/CoreStates/Wave30WorldStreamsAndPhysics.h"
 #include "Game/CoreStates/Wave30GlfSubclasses.h"
-#include "Game/Online/DataManagerReflection.h"
+#include "Core/XmlData/DataManagerReflection.h"
 #include "Game/Online/LargeCoreManagers.h"
 #include "Game/Online/SmallSingletons.h"
 #include "Game/Online/SystemSingletons.h"

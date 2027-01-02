@@ -3,7 +3,7 @@
 #include "Core/Utils/StreamBase.h"
 #include "Game/CoreStates/CoreUtilDebugTweaker.h"
 #include "Game/CoreStates/GlfTaskRunnables.h"
-#include "Game/Online/DataManagerReflection.h"
+#include "Core/XmlData/DataManagerReflection.h"
 #include "Game/Physics/PhysicsBodyCharacter.h"
 
 #include <cstddef>

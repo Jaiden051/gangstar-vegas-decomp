@@ -1,4 +1,4 @@
-#include "Game/Online/DataManagerReflection.h"
+#include "Core/XmlData/DataManagerReflection.h"
 #include "Core/Utils/DecompTypes.h"
 #include "Core/Data/GlobalSymbols.h"
 
