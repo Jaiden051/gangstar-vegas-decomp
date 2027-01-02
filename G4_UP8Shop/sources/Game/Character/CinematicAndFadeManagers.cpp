@@ -1,121 +1,2211 @@
-#include "Game/CoreStates/PropertyAndPhysicsQuery.h"
-#include "Core/Utils/G4SecureInt32.h"
+// Screen fade, AI behavior registry, cinematic playback, dialog, and virtual-pad controller.
+
+#include "Game/Character/CinematicAndFadeManagers.h"
+
 #include "Core/Memory/GameAllocator.h"
-#include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
-#include "GlfLegacyDecls.h"
-#include "GlitchColladaLegacyDecls.h"
-#include "Game/Rendering/GameColladaFactories.h"
-#include "GlitchCoreLegacyDecls.h"
-#include "GlitchSceneLegacyDecls.h"
-#include "Game/Rendering/Wave30SceneAndStreaming.h"
-#include "GlitchVideoLegacyDecls.h"
-#include "VoxLegacyDecls.h"
-#include "gameswf/GameSwfLegacyDecls.h"
+#include "Core/Utils/G4SecureInt32.h"
+#include "Core/Utils/G4VtableBind.h"
+#include "Core/Utils/StreamBase.h"
+#include "Game/AI/TU18_TemplateLoaderAndAICamera.h"
+#include "Game/AI/TemplateData.h"
+#include "Game/AI/TemplateManagers.h"
 #include "Game/Camera/Camera.h"
 #include "Game/Camera/CameraManager.h"
 #include "Game/Camera/CameraSubclasses.h"
 #include "Game/Camera/CinematicAndSceneCamera.h"
 #include "Game/Character/Character.h"
 #include "Game/Character/CharacterAnimAndSpawnTasks.h"
-#include "Game/Character/CinematicAndFadeManagers.h"
+#include "Game/Character/TU17_CharacterAndAnimation.h"
 #include "Game/Character/WantedLevelManager.h"
 #include "Game/CoreStates/ControlHandlers.h"
 #include "Game/CoreStates/CoreSubManagers.h"
-#include "Game/CoreStates/DebugTabsAndTweaks.h"
-#include "Game/Physics/PhysicsBodyCharacter.h"
-#include "Game/Physics/PhysicsVehicleBody.h"
-#include "Game/Rendering/SceneUserDataAndGameplayMisc.h"
-#include "Game/Vehicle/Vehicle.h"
-#include "Game/Character/TU17_CharacterAndAnimation.h"
-#include <cstddef>
-#include <cstring>
-#include <new>
-#include "Game/CoreStates/Wave24GameManagerDecls.h"
-#include "GrapherLegacyDecls.h"
-#include "Core/Utils/DecompTypes.h"
-#include "GlitchCoreLegacyDecls.h"
-#include "GlitchVideoLegacyDecls.h"
-#include "gaia/GaiaLegacyDecls.h"
-#include "gameswf/GameSwfLegacyDecls.h"
-#include "Core/Utils/StreamBase.h"
-#include "Game/CoreStates/Wave30WorldStreamsAndPhysics.h"
-#include "Game/CoreStates/Wave30GlfSubclasses.h"
-#include "Game/AI/TU18_TemplateLoaderAndAICamera.h"
-#include "Game/AI/TemplateManagers.h"
-#include "Game/AI/TemplateData.h"
 #include "Game/CoreStates/CoreUtilDebugTweaker.h"
 #include "Game/CoreStates/DebugTabsAndTweaks.h"
 #include "Game/CoreStates/EventSystem.h"
+#include "Game/CoreStates/PropertyAndPhysicsQuery.h"
+#include "Game/CoreStates/Wave24GameManagerDecls.h"
+#include "Game/CoreStates/Wave30GlfSubclasses.h"
+#include "Game/CoreStates/Wave30WorldStreamsAndPhysics.h"
 #include "Game/Entity/XmlMap.h"
+#include "Game/Grapher/GrapherCore.h"
 #include "Game/Online/SystemSingletons.h"
+#include "Game/Physics/PhysicsBodyCharacter.h"
+#include "Game/Physics/PhysicsVehicleBody.h"
+#include "Game/Rendering/GameColladaFactories.h"
 #include "Game/Rendering/SceneUserDataAndGameplayMisc.h"
-#include <new>
-
-#include "Game/Character/CinematicAndFadeManagers.h"
-
-#include "Core/Utils/DecompTypes.h"
+#include "Game/Rendering/Wave30SceneAndStreaming.h"
+#include "Game/Vehicle/Vehicle.h"
+#include "GlfLegacyDecls.h"
 #include "GlitchColladaLegacyDecls.h"
+#include "GlitchCoreLegacyDecls.h"
+#include "GlitchSceneLegacyDecls.h"
+#include "GlitchVideoLegacyDecls.h"
+#include "GrapherLegacyDecls.h"
 #include "VoxLegacyDecls.h"
+#include "gaia/GaiaLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 
+#include <cmath>
+#include <cstddef>
+#include <cstdint>
+#include <cstdio>
+#include <cstdlib>
 #include <cstring>
 #include <new>
+#include <vector>
+
+// Globals defined in NativeRwData_3C1.cpp (not declared in GlobalSymbols.h).
+extern "C" {
+extern uint32_t dword_20C1770;
+extern uint8_t  byte_20DCAAC;
+extern uint8_t  byte_20DCAAD;
+extern uint8_t  byte_20DCAAE;
+extern uint8_t  byte_20DCAAF;
+}
+
+// Unmigrated TU17-g4rOnly callees (outside Wave 3D-1 Worker 3 scope).
+extern "C" void g4r_99c580(void);
+extern "C" void g4r_9fe1a0(void);
 
 namespace {
+
+// ============================================================================
+// Constants & Low-Level Type/Memory Helpers
+// ============================================================================
+
+constexpr float    kDegToRadFloat        = 0.017453292f;
+constexpr double   kDegToRadDouble       = 0.017453292519943295;
+constexpr float    kRadToDegFloat        = 57.295776f;
+constexpr double   kRadToDegDouble       = 57.29577791868204;
+constexpr float    kHalfPiFloat          = 1.5707964f;
+constexpr float    kPiFloat              = 3.1415927f;
+constexpr uint32_t kCinematicVfxTagHash  = 0xC14EC14Eu; // -1051803314
+constexpr uint32_t kDefaultAnimSetHash   = 0xA347D0D1u; // -1555574575
+constexpr uint32_t kBoostHashGoldenRatio = 0x9E3779B9u; // -1640531527
+constexpr size_t   kMaxFadeContexts      = 0x071C71C7u; // 119304647 (UINT32_MAX / 36)
+constexpr size_t   kMaxActorInputEvents  = 0x15555555u; // UINT32_MAX / 12
+constexpr size_t   kMaxPtrVectorElements = 0x3FFFFFFFu; // UINT32_MAX / 4
+constexpr int32_t  kConditionBufBytes    = 256;
+constexpr int32_t  kMaxBehaviorDepth     = 11;
+constexpr int32_t  kBehaviorStackLayers  = 2;
+constexpr char     kGrapherConfigPath[]  = "../../../../../lib/grapher/inc/grapher/../config.h";
 
 template <typename Base>
 struct TailProbe : public Base {
     uint8_t m_probe;
 };
 
+static inline uint32_t FloatToBits(float value)
+{
+    uint32_t bits = 0;
+    std::memcpy(&bits, &value, sizeof(bits));
+    return bits;
+}
+
+static inline int32_t FloatToIntBits(float value)
+{
+    return static_cast<int32_t>(FloatToBits(value));
+}
+
+template <typename T>
+static inline T *AllocRaw(size_t bytes)
+{
+    return reinterpret_cast<T *>(static_cast<uintptr_t>(opNew(bytes)));
+}
+
+template <typename T>
+static inline T *AllocGameObject(size_t bytes)
+{
+    return reinterpret_cast<T *>(static_cast<uintptr_t>(sub_4EBBF0(bytes, 1)));
+}
+
+template <typename T>
+static inline T *AllocGameArray(size_t bytes)
+{
+    return reinterpret_cast<T *>(static_cast<uintptr_t>(sub_4EBC30(bytes, 1)));
+}
+
+static inline void *AddrToPtr(int32_t addr)
+{
+    return reinterpret_cast<void *>(static_cast<uintptr_t>(static_cast<uint32_t>(addr)));
+}
+
+static inline int32_t PtrToAddr(const void *ptr)
+{
+    return static_cast<int32_t>(reinterpret_cast<uintptr_t>(ptr)); // G4_PTR32
+}
+
+// ============================================================================
+// Binary-Layout Internal Structs (ARM32/x86 32-bit ABI Verified)
+// ============================================================================
+
+struct alignas(4) FadeContext {
+    uint32_t m_field00;           // +0x00
+    int32_t  m_currentState;      // +0x04 (0=transparent, 1=fading in, 2=opaque, 3=fading out)
+    int32_t  m_targetState;       // +0x08
+    int32_t  m_elapsedMs;         // +0x0c
+    int32_t  m_field10;           // +0x10
+    int32_t  m_fadeInDurationMs;  // +0x14
+    int32_t  m_fadeOutDurationMs; // +0x18
+    int32_t  m_alpha;             // +0x1c (0..255)
+    uint8_t  m_audioFlag;         // +0x20
+    uint8_t  m_pad21[3];          // +0x21..+0x23
+};
+static_assert(sizeof(FadeContext) == 36, "FadeContext size mismatch");
+static_assert(alignof(FadeContext) == 4, "FadeContext align mismatch");
+
+struct G4RbNodeBase {
+    uint32_t      color;  // +0x00
+    G4RbNodeBase *parent; // +0x04
+    G4RbNodeBase *left;   // +0x08
+    G4RbNodeBase *right;  // +0x0c
+};
+static_assert(sizeof(G4RbNodeBase) == 16, "G4RbNodeBase size mismatch");
+
+struct BehaviorEntry;
+
+struct G4RbStringBehaviorNode {
+    G4RbNodeBase   base;     // +0x00..+0x0f
+    G4CowStringRaw key;      // +0x10
+    BehaviorEntry      *behavior; // +0x14
+};
+static_assert(sizeof(G4RbStringBehaviorNode) == 24, "G4RbStringBehaviorNode size mismatch");
+
+struct G4RbUintIntNode {
+    G4RbNodeBase base;  // +0x00..+0x0f
+    uint32_t     key;   // +0x10
+    int32_t      value; // +0x14
+};
+static_assert(sizeof(G4RbUintIntNode) == 24, "G4RbUintIntNode size mismatch");
+
+struct G4RbAnimSetNode {
+    G4RbNodeBase base;     // +0x00..+0x0f
+    uint32_t     setHash;  // +0x10
+    G4RbTreeRaw  innerMap; // +0x14..+0x2b
+};
+static_assert(sizeof(G4RbAnimSetNode) == 44, "G4RbAnimSetNode size mismatch");
+
+struct G4RbPtrPairNode {
+    G4RbNodeBase base;  // +0x00..+0x0f
+    uintptr_t    key;   // +0x10
+    int32_t      value; // +0x14
+};
+static_assert(sizeof(G4RbPtrPairNode) == 24, "G4RbPtrPairNode size mismatch");
+
+struct G4PtrListNode {
+    G4PtrListNode *next;  // +0x00
+    G4PtrListNode *prev;  // +0x04
+    void          *value; // +0x08
+};
+static_assert(sizeof(G4PtrListNode) == 12, "G4PtrListNode size mismatch");
+
+struct G4IntListNode {
+    G4IntListNode *next;  // +0x00
+    G4IntListNode *prev;  // +0x04
+    int32_t        value; // +0x08
+};
+static_assert(sizeof(G4IntListNode) == 12, "G4IntListNode size mismatch");
+
+struct BehaviorTransition {
+    G4CowStringRaw *m_targetName;     // +0x00
+    G4VectorRaw    *m_events;         // +0x04 (std::vector<grapher::ActorInputEvent>*)
+    BehaviorEntry       *m_targetBehavior; // +0x08
+    void           *m_conditionBuf;   // +0x0c (256-byte bytecode/condition buffer)
+};
+static_assert(sizeof(BehaviorTransition) == 16, "BehaviorTransition size mismatch");
+
+struct BehaviorEntry {
+    void           *m_enterConditionBuf; // +0x00 (256-byte buffer)
+    void           *m_exitConditionBuf;  // +0x04 (256-byte buffer)
+    BehaviorEntry       *m_parentBehavior;    // +0x08
+    G4VectorRaw    *m_transitionLists;   // +0x0c (new[2] array of vector<BehaviorTransition*>)
+    G4VectorRaw    *m_eventVectors[3];   // +0x10..+0x1b (vector<grapher::ActorInputEvent>*)
+    G4CowStringRaw *m_parentName;        // +0x1c
+    G4CowStringRaw  m_name;              // +0x20
+};
+static_assert(sizeof(BehaviorEntry) == 36, "BehaviorEntry size mismatch");
+
+struct CinematicCameraKeyframe {
+    float pos[3];    // +0x00..+0x0b
+    float target[3]; // +0x0c..+0x17
+    float up[3];     // +0x18..+0x23
+};
+static_assert(sizeof(CinematicCameraKeyframe) == 36, "CinematicCameraKeyframe size mismatch");
+
+struct CinematicSceneBinding {
+    uint32_t *m_nodeHandle;    // +0x00
+    uint32_t  m_field04[3];    // +0x04..+0x0f
+    void     *m_entity;        // +0x10
+    void     *m_ownerSlot;     // +0x14
+    uint8_t   m_savedFlag;     // +0x18
+    uint8_t   m_pad19[3];      // +0x19..+0x1b
+};
+static_assert(sizeof(CinematicSceneBinding) == 28, "CinematicSceneBinding size mismatch");
+
+struct VoxPlayParams {
+    int32_t  m_pos[3];    // +0x00..+0x0b
+    uint32_t m_minDist;   // +0x0c (0.05f = 0x3D4CCCCD)
+    uint32_t m_maxDist;   // +0x10 (1.0f = 0x3F800000)
+    uint32_t m_volume;    // +0x14 (1.0f = 0x3F800000)
+    uint8_t  m_flag18;    // +0x18
+    uint8_t  m_flag19;    // +0x19
+    uint8_t  m_pad1A[2];  // +0x1a..+0x1b
+    int32_t  m_field1C;   // +0x1c
+    uint8_t  m_flag20;    // +0x20
+    uint8_t  m_pad21[3];  // +0x21..+0x23
+    int32_t  m_field24;   // +0x24
+};
+static_assert(sizeof(VoxPlayParams) == 40, "VoxPlayParams size mismatch");
+
+struct alignas(4) CinematicDialog {
+    G4VoxEmitterHandleFull m_emitter;            // +0x00..+0x1f
+    G4CowStringRaw         m_startAnimName;      // +0x20
+    G4CowStringRaw         m_endAnimName;        // +0x24
+    G4CowStringRaw         m_dialogTypeName;     // +0x28
+    void                  *m_speakerCharacter;   // +0x2c
+    int32_t                m_animMode;           // +0x30
+    int32_t                m_endAnimVariantNeg;  // +0x34
+    int32_t                m_delayTimerMs;       // +0x38
+    int32_t                m_displayTimerMs;     // +0x3c
+    int32_t                m_audioTimerMs;       // +0x40
+    int32_t                m_audioTailPct;       // +0x44
+    uint8_t                m_endAnimPlayed;      // +0x48
+    uint8_t                m_audioFinished;      // +0x49
+    uint8_t                m_isIdle;             // +0x4a
+    uint8_t                m_pad4B;              // +0x4b
+};
+static_assert(sizeof(CinematicDialog) == 76, "CinematicDialog size mismatch");
+
+struct alignas(4) DialogAsValue {
+    uint8_t  tag[4]; // +0x00
+    uint32_t lo;     // +0x04
+    uint32_t hi;     // +0x08
+};
+static_assert(sizeof(DialogAsValue) == 12, "DialogAsValue size mismatch");
+
+struct BehaviorStackSlot {
+    BehaviorEntry *m_behavior; // +0x00
+    uint32_t  m_state;    // +0x04
+};
+static_assert(sizeof(BehaviorStackSlot) == 8, "BehaviorStackSlot size mismatch");
+
+struct BehaviorStack {
+    BehaviorStackSlot m_slots[kMaxBehaviorDepth]; // +0x00..+0x57 (88 bytes)
+    int32_t           m_depth;                    // +0x58
+};
+static_assert(sizeof(BehaviorStack) == 92, "BehaviorStack size mismatch");
+
+struct AIControllerLayout {
+    int32_t                   m_owner;                                 // +0x00
+    grapher::ActorContext::Self *m_actorContext;                       // +0x04
+    BehaviorEntry                 *m_rootBehavior;                          // +0x08
+    BehaviorStack             m_frontBuffers[kBehaviorStackLayers];    // +0x0c..+0xc3 (184 bytes)
+    int32_t                   m_activeStackCount;                      // +0xc4 (196)
+    BehaviorStack             m_backBuffers[kBehaviorStackLayers];     // +0xc8..+0x17f (184 bytes)
+    int32_t                   m_nextStackCount;                        // +0x180 (384)
+    BehaviorStack            *m_activeStacks;                          // +0x184 (388)
+    BehaviorStack            *m_nextStacks;                            // +0x188 (392)
+};
+static_assert(offsetof(AIControllerLayout, m_activeStackCount) == 196, "AIController::m_activeStackCount");
+static_assert(offsetof(AIControllerLayout, m_backBuffers) == 200, "AIController::m_backBuffers");
+static_assert(offsetof(AIControllerLayout, m_nextStackCount) == 384, "AIController::m_nextStackCount");
+static_assert(offsetof(AIControllerLayout, m_activeStacks) == 388, "AIController::m_activeStacks");
+static_assert(offsetof(AIControllerLayout, m_nextStacks) == 392, "AIController::m_nextStacks");
+
+struct LocalDequeRaw {
+    uint32_t **m_map;         // +0x00
+    uint32_t   m_mapSize;     // +0x04
+    uint32_t  *m_startCur;    // +0x08
+    uint32_t  *m_startFirst;  // +0x0c
+    uint32_t  *m_startLast;   // +0x10
+    uint32_t **m_startNode;   // +0x14
+    uint32_t  *m_finishCur;   // +0x18
+    uint32_t  *m_finishFirst; // +0x1c
+    uint32_t  *m_finishLast;  // +0x20
+    uint32_t **m_finishNode;  // +0x24
+};
+static_assert(sizeof(LocalDequeRaw) == 40, "LocalDequeRaw size mismatch");
+
+// ============================================================================
+// Singleton & Boundary Helpers
+// ============================================================================
+
 static int *GetEventManagerSingleton()
 {
     if (byte_20D5480 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5480)) != 0)
     {
-        sub_A6BF60(&dword_20D54A0);
+        sub_A6BF60(PtrToAddr(&dword_20D54A0));
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5480));
         __cxa_atexit(reinterpret_cast<void (*)(void *)>(&sub_A732E0), &dword_20D54A0, &unk_20D1280);
     }
     return byte_20D54A8 == 0 ? reinterpret_cast<int *>(&dword_20D54A0) : nullptr;
 }
 
-struct G4RbNodeBase {
-    uint32_t color;
-    G4RbNodeBase *parent;
-    G4RbNodeBase *left;
-    G4RbNodeBase *right;
-};
+static int *GetWorldEntityManagerSingleton()
+{
+    if (byte_20D4A50 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4A50)) != 0)
+    {
+        sub_5B3AF0(&dword_20D4A60);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4A50));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(&sub_5ABAF0), &dword_20D4A60, &unk_20D1280);
+    }
+    return byte_20D4A64 == 0 ? reinterpret_cast<int *>(&dword_20D4A60) : nullptr;
+}
+
+static int *GetGameFlowManagerSingleton()
+{
+    if (byte_20D4980 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4980)) != 0)
+    {
+        sub_82DAB0(&dword_20D49A0);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4980));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(&sub_835490), &dword_20D49A0, &unk_20D1280);
+    }
+    return byte_20D49A8 == 0 ? reinterpret_cast<int *>(&dword_20D49A0) : nullptr;
+}
+
+static int *GetUiDialogManagerSingleton()
+{
+    if (byte_20D5D70 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5D70)) != 0)
+    {
+        sub_785A60(PtrToAddr(&dword_20D5D78));
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5D70));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(&sub_785B80), &dword_20D5D78, &unk_20D1280);
+    }
+    return byte_20D5D7C == 0 ? reinterpret_cast<int *>(&dword_20D5D78) : nullptr;
+}
+
+static int *GetHudManagerSingleton()
+{
+    if (byte_20D3C30 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D3C30)) != 0)
+    {
+        sub_630BF0(&dword_20D3C40);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D3C30));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(&sub_6467F0), &dword_20D3C40, &unk_20D1280);
+    }
+    return byte_20D3C44 == 0 ? reinterpret_cast<int *>(&dword_20D3C40) : nullptr;
+}
+
+static uint32_t *GetVfxManagerSingleton()
+{
+    if (byte_20D4B60 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4B60)) != 0)
+    {
+        sub_7B3590(&dword_20D4B80, nullptr);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4B60));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(&sub_7B7D00), &dword_20D4B80, &unk_20D1280);
+    }
+    return byte_20D4B84 == 0 ? &dword_20D4B80 : nullptr;
+}
+
+static void *GetSceneVisibilityManagerSingleton()
+{
+    if (byte_20D4D70 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4D70)) != 0)
+    {
+        sub_5BEF40(&unk_20D4D80);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4D70));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(&sub_5BEE10), &unk_20D4D80, &unk_20D1280);
+    }
+    return byte_20D4D84 == 0 ? static_cast<void *>(&unk_20D4D80) : nullptr;
+}
+
+static int *GetCinematicStateFlagSingleton()
+{
+    if (byte_20D5C00 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5C00)) != 0)
+    {
+        sub_76C650(PtrToAddr(&dword_20D5C20));
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5C00));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(&sub_76F420), &dword_20D5C20, &unk_20D1280);
+    }
+    return byte_20D5C24 == 0 ? reinterpret_cast<int *>(&dword_20D5C20) : nullptr;
+}
+
+static void EnsureDialogSystemInitialized()
+{
+    if (byte_20D2D50 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2D50)) != 0)
+    {
+        sub_7D7730(&unk_20D2D60);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2D50));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(&sub_77E4C0), &unk_20D2D60, &unk_20D1280);
+    }
+}
+
+static void DestroyActorManagerAtExit(void *ptr)
+{
+    static_cast<grapher::ActorManager *>(ptr)->~ActorManager();
+}
+
+static grapher::ActorManager *GetActorManagerSingleton()
+{
+    if (byte_20D5B50 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5B50)) != 0)
+    {
+        new (&unk_20D5B60) grapher::ActorManager();
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5B50));
+        __cxa_atexit(&DestroyActorManagerAtExit, &unk_20D5B60, &unk_20D1280);
+    }
+    return reinterpret_cast<grapher::ActorManager *>(&unk_20D5B60);
+}
+
+static bool IsCinematicPlaybackStateActive(uint32_t state)
+{
+    return state >= 1u && state <= 6u;
+}
+
+// Padding byte at +0x1b in CinematicManager (between m_field1A and m_field1C).
+static inline void SetCinematicScrubDirty(CinematicManager *self, bool dirty)
+{
+    reinterpret_cast<uint8_t *>(self)[0x1b] = dirty ? 1u : 0u;
+}
+
+// ============================================================================
+// RB-Tree & Linked-List Helpers
+// ============================================================================
 
 // Mirrors x86 0x1904890 (std::_Rb_tree_increment).
-static G4RbNodeBase *RbTreeIncrement(G4RbNodeBase *x)
+static G4RbNodeBase *RbTreeIncrement(G4RbNodeBase *node)
 {
-    if (x->right != nullptr)
+    if (node->right != nullptr)
     {
-        x = x->right;
-        while (x->left != nullptr)
-            x = x->left;
-        return x;
+        node = node->right;
+        while (node->left != nullptr)
+            node = node->left;
+        return node;
     }
-    G4RbNodeBase *y = x->parent;
-    while (x == y->right)
+    G4RbNodeBase *parent = node->parent;
+    while (node == parent->right)
     {
-        x = y;
-        y = y->parent;
+        node = parent;
+        parent = parent->parent;
     }
-    if (x->right != y)
-        x = y;
-    return x;
+    if (node->right != parent)
+        node = parent;
+    return node;
+}
+
+static G4RbNodeBase *RbTreeDecrement(G4RbNodeBase *node)
+{
+    return reinterpret_cast<G4RbNodeBase *>(static_cast<uintptr_t>(sub_19048F0(node)));
 }
 
 static void DestroyRawListNodes(G4ListRaw &list)
 {
-    void **node = static_cast<void **>(list.m_next);
-    void **sentinel = reinterpret_cast<void **>(&list);
+    auto *node = static_cast<G4PtrListNode *>(list.m_next);
+    auto *sentinel = reinterpret_cast<G4PtrListNode *>(&list);
     while (node != sentinel)
     {
-        void **next = static_cast<void **>(*node);
+        G4PtrListNode *next = node->next;
         opDelete(node);
         node = next;
+    }
+}
+
+static bool PointerListContains(const G4ListRaw &list, const void *target)
+{
+    const auto *sentinel = reinterpret_cast<const G4PtrListNode *>(&list);
+    for (const auto *node = static_cast<const G4PtrListNode *>(list.m_next);
+         node != sentinel;
+         node = node->next)
+    {
+        if (node->value == target)
+            return true;
+    }
+    return false;
+}
+
+static void RemoveFromPointerList(G4ListRaw &list, const void *target)
+{
+    auto *sentinel = reinterpret_cast<G4PtrListNode *>(&list);
+    auto *node = static_cast<G4PtrListNode *>(list.m_next);
+    while (node != sentinel)
+    {
+        G4PtrListNode *next = node->next;
+        if (node->value == target)
+        {
+            sub_1901940(node);
+            opDelete(node);
+        }
+        node = next;
+    }
+}
+
+static void EraseUintIntRbTree(G4RbNodeBase *node)
+{
+    while (node != nullptr)
+    {
+        EraseUintIntRbTree(node->right);
+        G4RbNodeBase *left = node->left;
+        opDelete(node);
+        node = left;
+    }
+}
+
+static void EraseStringBehaviorRbTree(G4RbStringBehaviorNode *node)
+{
+    while (node != nullptr)
+    {
+        EraseStringBehaviorRbTree(reinterpret_cast<G4RbStringBehaviorNode *>(node->base.right));
+        auto *left = reinterpret_cast<G4RbStringBehaviorNode *>(node->base.left);
+        g4_std::string::Destroy(&node->key);
+        opDelete(node);
+        node = left;
+    }
+}
+
+static G4RbStringBehaviorNode *FindBehaviorMapLowerBound(G4RbTreeRaw &tree, const G4CowStringRaw *key)
+{
+    auto *header = reinterpret_cast<G4RbStringBehaviorNode *>(&tree.m_headerColor);
+    auto *curr = static_cast<G4RbStringBehaviorNode *>(tree.m_parent);
+    G4RbStringBehaviorNode *result = header;
+    while (curr != nullptr)
+    {
+        if (static_cast<int32_t>(g4_std::string::compare_str(&curr->key, key)) >= 0)
+        {
+            result = curr;
+            curr = reinterpret_cast<G4RbStringBehaviorNode *>(curr->base.left);
+        }
+        else
+        {
+            curr = reinterpret_cast<G4RbStringBehaviorNode *>(curr->base.right);
+        }
+    }
+    return result;
+}
+
+static BehaviorEntry *FindBehaviorByName(BehaviorManager *mgr, const G4CowStringRaw *name)
+{
+    auto *header = reinterpret_cast<G4RbStringBehaviorNode *>(&mgr->m_behaviors.m_headerColor);
+    G4RbStringBehaviorNode *node = FindBehaviorMapLowerBound(mgr->m_behaviors, name);
+    if (node != header && static_cast<int32_t>(g4_std::string::compare_str(name, &node->key)) >= 0)
+        return node->behavior;
+    return nullptr;
+}
+
+// ============================================================================
+// FadeContext Helpers
+// ============================================================================
+
+static FadeContext *UninitializedCopyFadeContexts(const FadeContext *first,
+                                                  const FadeContext *last,
+                                                  FadeContext       *dst)
+{
+    for (const FadeContext *it = first; it != last; ++it, ++dst)
+    {
+        if (dst != nullptr)
+            *dst = *it;
+    }
+    return dst;
+}
+
+static void CopyFadeContextFields(FadeContext &dst, const FadeContext &src)
+{
+    dst.m_field00           = src.m_field00;
+    dst.m_currentState      = src.m_currentState;
+    dst.m_targetState       = src.m_targetState;
+    dst.m_elapsedMs         = src.m_elapsedMs;
+    dst.m_field10           = src.m_field10;
+    dst.m_fadeInDurationMs  = src.m_fadeInDurationMs;
+    dst.m_fadeOutDurationMs = src.m_fadeOutDurationMs;
+    dst.m_alpha             = src.m_alpha;
+    dst.m_audioFlag         = src.m_audioFlag;
+}
+
+static FadeContext *FillInsertFadeContextVector(G4VectorRaw       &vec,
+                                                FadeContext       *pos,
+                                                uint32_t           count,
+                                                const FadeContext *value)
+{
+    if (count == 0)
+        return pos;
+
+    auto *start = static_cast<FadeContext *>(vec.m_start);
+    auto *finish = static_cast<FadeContext *>(vec.m_finish);
+    auto *endOfStorage = static_cast<FadeContext *>(vec.m_endOfStorage);
+
+    const uint32_t spare = static_cast<uint32_t>(endOfStorage - finish);
+    if (count <= spare)
+    {
+        const FadeContext copyVal = *value;
+        const uint32_t elemsAfter = static_cast<uint32_t>(finish - pos);
+
+        if (count < elemsAfter)
+        {
+            FadeContext *split = finish - count;
+            UninitializedCopyFadeContexts(split, finish, finish);
+            vec.m_finish = finish + count;
+
+            FadeContext *dst = finish;
+            for (FadeContext *src = split; src != pos;)
+            {
+                --src;
+                --dst;
+                CopyFadeContextFields(*dst, *src);
+            }
+            for (FadeContext *it = pos; it != pos + count; ++it)
+                CopyFadeContextFields(*it, copyVal);
+        }
+        else
+        {
+            const uint32_t extra = count - elemsAfter;
+            FadeContext *fillDst = finish;
+            for (uint32_t i = 0; i < extra; ++i, ++fillDst)
+            {
+                if (fillDst != nullptr)
+                    *fillDst = copyVal;
+            }
+            vec.m_finish = finish + extra;
+            UninitializedCopyFadeContexts(pos, finish, static_cast<FadeContext *>(vec.m_finish));
+            vec.m_finish = static_cast<FadeContext *>(vec.m_finish) + elemsAfter;
+
+            for (FadeContext *it = pos; it != finish; ++it)
+                CopyFadeContextFields(*it, copyVal);
+        }
+        return finish;
+    }
+
+    const uint32_t oldSize = static_cast<uint32_t>(finish - start);
+    if (count > kMaxFadeContexts - oldSize)
+        sub_1900180(const_cast<char *>("vector::_M_fill_insert"));
+
+    const uint32_t growth = (oldSize >= count) ? oldSize : count;
+    const uint32_t newLen = oldSize + growth;
+    const bool overflow = (newLen < oldSize) || (newLen > kMaxFadeContexts);
+
+    const uint32_t elemsBefore = static_cast<uint32_t>(pos - start);
+    size_t allocBytes = 0;
+    FadeContext *newStart = nullptr;
+    if (overflow)
+    {
+        allocBytes = 0xFFFFFFFCu;
+        newStart = AllocRaw<FadeContext>(allocBytes);
+    }
+    else if (newLen != 0)
+    {
+        allocBytes = sizeof(FadeContext) * newLen;
+        newStart = AllocRaw<FadeContext>(allocBytes);
+    }
+
+    FadeContext *insertDst = newStart + elemsBefore;
+    for (uint32_t i = 0; i < count; ++i, ++insertDst)
+    {
+        if (insertDst != nullptr)
+            *insertDst = *value;
+    }
+
+    FadeContext *afterPrefix = UninitializedCopyFadeContexts(start, pos, newStart);
+    FadeContext *newFinish = UninitializedCopyFadeContexts(pos, finish, afterPrefix + count);
+
+    if (start != nullptr)
+        opDelete(start);
+
+    vec.m_start = newStart;
+    vec.m_finish = newFinish;
+    vec.m_endOfStorage = reinterpret_cast<uint8_t *>(newStart) + allocBytes;
+    return reinterpret_cast<FadeContext *>(vec.m_endOfStorage);
+}
+
+// ============================================================================
+// Behavior & BehaviorManager Internal Helpers
+// ============================================================================
+
+static void DestroyActorInputEventVector(G4VectorRaw *vec)
+{
+    if (vec == nullptr)
+        return;
+
+    auto *begin = static_cast<grapher::ActorInputEvent *>(vec->m_start);
+    auto *end = static_cast<grapher::ActorInputEvent *>(vec->m_finish);
+    for (auto *it = begin; it != end; ++it)
+        it->~ActorInputEvent();
+
+    if (begin != nullptr)
+        sub_4EB800(PtrToAddr(begin));
+    opDelete(vec);
+}
+
+static void DestroyBehavior(BehaviorEntry *behavior)
+{
+    for (int listIdx = 0; listIdx < 2; ++listIdx)
+    {
+        G4VectorRaw *transVec = &behavior->m_transitionLists[listIdx];
+        auto **entries = static_cast<BehaviorTransition **>(transVec->m_start);
+        const size_t count = static_cast<size_t>(
+            static_cast<BehaviorTransition **>(transVec->m_finish) - entries);
+        for (size_t idx = 0; idx < count; ++idx)
+        {
+            BehaviorTransition *trans = entries[idx];
+            if (trans != nullptr)
+            {
+                DestroyActorInputEventVector(trans->m_events);
+                trans->m_events = nullptr;
+                if (trans->m_conditionBuf != nullptr)
+                    opDeleteArray(trans->m_conditionBuf);
+                trans->m_conditionBuf = nullptr;
+                opDelete(trans);
+            }
+            entries[idx] = nullptr;
+            transVec = &behavior->m_transitionLists[listIdx];
+            entries = static_cast<BehaviorTransition **>(transVec->m_start);
+        }
+        transVec->m_finish = transVec->m_start;
+    }
+
+    if (behavior->m_transitionLists != nullptr)
+    {
+        auto *cookiePtr = reinterpret_cast<uint32_t *>(behavior->m_transitionLists) - 1;
+        const uint32_t arrayCount = *cookiePtr;
+        for (uint32_t i = arrayCount; i > 0; --i)
+        {
+            G4VectorRaw &vec = behavior->m_transitionLists[i - 1];
+            if (vec.m_start != nullptr)
+                opDelete(vec.m_start);
+        }
+        opDeleteArray(cookiePtr);
+    }
+    behavior->m_transitionLists = nullptr;
+
+    for (int slot = 0; slot < 3; ++slot)
+    {
+        DestroyActorInputEventVector(behavior->m_eventVectors[slot]);
+        behavior->m_eventVectors[slot] = nullptr;
+    }
+
+    if (behavior->m_enterConditionBuf != nullptr)
+        opDeleteArray(behavior->m_enterConditionBuf);
+    behavior->m_enterConditionBuf = nullptr;
+
+    if (behavior->m_exitConditionBuf != nullptr)
+        opDeleteArray(behavior->m_exitConditionBuf);
+    behavior->m_exitConditionBuf = nullptr;
+
+    g4_std::string::Destroy(&behavior->m_name);
+}
+
+static void ClearBehaviorManagerMap(BehaviorManager *mgr)
+{
+    auto *header = reinterpret_cast<G4RbNodeBase *>(&mgr->m_behaviors.m_headerColor);
+    for (auto *node = static_cast<G4RbNodeBase *>(mgr->m_behaviors.m_left);
+         node != header;
+         node = RbTreeIncrement(node))
+    {
+        auto *entry = reinterpret_cast<G4RbStringBehaviorNode *>(node);
+        if (entry->behavior != nullptr)
+        {
+            DestroyBehavior(entry->behavior);
+            opDelete(entry->behavior);
+        }
+    }
+
+    g4_std::Rb_tree_string_pair_string_const_b47fdd::M_erase(
+        &mgr->m_behaviors,
+        static_cast<uint32_t *>(mgr->m_behaviors.m_parent));
+    mgr->m_behaviors.m_left = &mgr->m_behaviors.m_headerColor;
+    mgr->m_behaviors.m_parent = nullptr;
+    mgr->m_behaviors.m_right = &mgr->m_behaviors.m_headerColor;
+    mgr->m_behaviors.m_nodeCount = 0;
+}
+
+static G4RbStringBehaviorNode *FindOrInsertBehaviorMapEntry(BehaviorManager *mgr,
+                                                            const G4CowStringRaw *key)
+{
+    auto *header = reinterpret_cast<G4RbStringBehaviorNode *>(&mgr->m_behaviors.m_headerColor);
+    G4RbStringBehaviorNode *lower = FindBehaviorMapLowerBound(mgr->m_behaviors, key);
+    if (lower != header && static_cast<int32_t>(g4_std::string::compare_str(key, &lower->key)) >= 0)
+        return lower;
+
+    struct alignas(4) KeyValPair {
+        G4CowStringRaw key;
+        BehaviorEntry      *val;
+    } pair;
+    g4_std::string::construct_copy(&pair.key, const_cast<G4CowStringRaw *>(key));
+    pair.val = nullptr;
+
+    int32_t insertedNodeAddr = 0;
+    sub_96B280(&insertedNodeAddr,
+               reinterpret_cast<uint32_t *>(&mgr->m_behaviors),
+               PtrToAddr(lower),
+               PtrToAddr(&pair));
+    g4_std::string::Destroy(&pair.key);
+    return reinterpret_cast<G4RbStringBehaviorNode *>(static_cast<uintptr_t>(insertedNodeAddr));
+}
+
+static void RegisterBehaviorInManager(BehaviorManager *mgr, BehaviorEntry *behavior)
+{
+    auto *header = reinterpret_cast<G4RbStringBehaviorNode *>(&mgr->m_behaviors.m_headerColor);
+    G4RbStringBehaviorNode *existing = FindBehaviorMapLowerBound(mgr->m_behaviors, &behavior->m_name);
+    if (existing != header &&
+        static_cast<int32_t>(g4_std::string::compare_str(&behavior->m_name, &existing->key)) >= 0)
+    {
+        if (existing->behavior != nullptr)
+        {
+            DestroyBehavior(existing->behavior);
+            opDelete(existing->behavior);
+        }
+    }
+
+    G4RbStringBehaviorNode *slot = FindOrInsertBehaviorMapEntry(mgr, &behavior->m_name);
+    slot->behavior = behavior;
+    mgr->m_isEnabled = true;
+}
+
+static void ReadLengthPrefixedString(void *streamReader, G4CowStringRaw *outStr)
+{
+    uint32_t len = 0;
+    G4_VCALL<void>(streamReader, 40, &len, 4);
+    if (len == 0)
+    {
+        sub_1939D80(reinterpret_cast<size_t **>(outStr), 0, 0);
+        return;
+    }
+
+    sub_1939D80(reinterpret_cast<size_t **>(outStr), len, 0);
+    // Ensure unique COW buffer before reading raw bytes directly into it.
+    if (*reinterpret_cast<int32_t *>(outStr->m_data - 4) >= 0)
+        sub_19397C0(reinterpret_cast<const void **>(outStr));
+    G4_VCALL<void>(streamReader, 40, outStr->m_data, len);
+}
+
+static void PushBackTransitionPtr(G4VectorRaw &vec, BehaviorTransition *item)
+{
+    auto **finish = static_cast<BehaviorTransition **>(vec.m_finish);
+    auto **endOfStorage = static_cast<BehaviorTransition **>(vec.m_endOfStorage);
+    if (finish != endOfStorage)
+    {
+        if (finish != nullptr)
+            *finish = item;
+        vec.m_finish = finish + 1;
+        return;
+    }
+
+    auto **start = static_cast<BehaviorTransition **>(vec.m_start);
+    const uint32_t oldSize = static_cast<uint32_t>(finish - start);
+    uint32_t allocBytes = 4u;
+    if (oldSize != 0)
+    {
+        const uint32_t doubled = oldSize * 2u;
+        allocBytes = (oldSize > doubled || doubled > kMaxPtrVectorElements) ? 0xFFFFFFFCu : (doubled * 4u);
+    }
+
+    auto **newBuf = AllocRaw<BehaviorTransition *>(allocBytes);
+    if (newBuf + oldSize != nullptr)
+        newBuf[oldSize] = item;
+    if (oldSize != 0)
+        std::memmove(newBuf, start, oldSize * sizeof(BehaviorTransition *));
+
+    if (start != nullptr)
+        opDelete(start);
+    vec.m_start = newBuf;
+    vec.m_finish = newBuf + oldSize + 1;
+    vec.m_endOfStorage = reinterpret_cast<uint8_t *>(newBuf) + allocBytes;
+}
+
+static void PushBackActorInputEvent(G4VectorRaw &vec, const grapher::ActorInputEvent &evt)
+{
+    auto *finish = static_cast<grapher::ActorInputEvent *>(vec.m_finish);
+    auto *endOfStorage = static_cast<grapher::ActorInputEvent *>(vec.m_endOfStorage);
+    if (finish != endOfStorage)
+    {
+        if (finish != nullptr)
+        {
+            auto *dstWords = reinterpret_cast<uint32_t *>(finish);
+            dstWords[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20678D0));
+            dstWords[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(evt.m_actor));
+            dstWords[2] = static_cast<uint32_t>(evt.m_pinIndex);
+        }
+        vec.m_finish = finish + 1;
+        return;
+    }
+
+    auto *start = static_cast<grapher::ActorInputEvent *>(vec.m_start);
+    const uint32_t oldSize = static_cast<uint32_t>(finish - start);
+    uint32_t allocBytes = sizeof(grapher::ActorInputEvent);
+    if (oldSize != 0)
+    {
+        const uint32_t doubled = oldSize * 2u;
+        allocBytes = (oldSize > doubled || doubled > kMaxActorInputEvents)
+                         ? 0xFFFFFFFCu
+                         : (doubled * sizeof(grapher::ActorInputEvent));
+    }
+
+    auto *newBuf = reinterpret_cast<grapher::ActorInputEvent *>(
+        static_cast<uintptr_t>(gll_operator_new(allocBytes, kGrapherConfigPath, 146)));
+
+    for (uint32_t i = 0; i < oldSize; ++i)
+    {
+        auto *dstWords = reinterpret_cast<uint32_t *>(&newBuf[i]);
+        dstWords[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20678D0));
+        dstWords[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(start[i].m_actor));
+        dstWords[2] = static_cast<uint32_t>(start[i].m_pinIndex);
+    }
+
+    auto *tailWords = reinterpret_cast<uint32_t *>(&newBuf[oldSize]);
+    tailWords[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_20678D0));
+    tailWords[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(evt.m_actor));
+    tailWords[2] = static_cast<uint32_t>(evt.m_pinIndex);
+
+    for (auto *it = start; it != finish; ++it)
+        it->~ActorInputEvent();
+    if (start != nullptr)
+        sub_4EB800(PtrToAddr(start));
+
+    vec.m_start = newBuf;
+    vec.m_finish = newBuf + oldSize + 1;
+    vec.m_endOfStorage = reinterpret_cast<uint8_t *>(newBuf) + allocBytes;
+}
+
+static void LoadBehaviorsFromFile(BehaviorManager *mgr, const G4CowStringRaw *filePath)
+{
+    alignas(4) uint32_t fileStreamBuf[16];
+    alignas(4) uint32_t readerBuf[3];
+
+    glf::FileStreamImpl::Construct(
+        reinterpret_cast<glf::IOStream::Self *>(fileStreamBuf),
+        filePath->m_data,
+        reinterpret_cast<char *>(static_cast<uintptr_t>(1)));
+    fileStreamBuf[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2048D28));
+    sub_A46990(PtrToAddr(readerBuf), PtrToAddr(fileStreamBuf), 0, 0);
+
+    if (static_cast<uint8_t>(glf::Stream::IsOpened(reinterpret_cast<glf::Stream::Self *>(fileStreamBuf))) != 0)
+    {
+        int16_t behaviorCount = 0;
+        G4_VCALL<void>(readerBuf, 40, &behaviorCount, 2);
+
+        for (int32_t bIdx = 0; bIdx < behaviorCount; ++bIdx)
+        {
+            auto *behavior = AllocGameObject<BehaviorEntry>(sizeof(BehaviorEntry));
+            behavior->m_enterConditionBuf = nullptr;
+            behavior->m_exitConditionBuf = nullptr;
+            behavior->m_parentBehavior = nullptr;
+            behavior->m_transitionLists = nullptr;
+            behavior->m_eventVectors[0] = nullptr;
+            behavior->m_eventVectors[1] = nullptr;
+            behavior->m_eventVectors[2] = nullptr;
+            behavior->m_parentName = nullptr;
+            behavior->m_name.m_data = reinterpret_cast<char *>(&dword_213B814);
+
+            ReadLengthPrefixedString(readerBuf, &behavior->m_name);
+
+            auto *parentName = AllocGameObject<G4CowStringRaw>(sizeof(G4CowStringRaw));
+            parentName->m_data = reinterpret_cast<char *>(&dword_213B814);
+            behavior->m_parentName = parentName;
+            ReadLengthPrefixedString(readerBuf, parentName);
+
+            uint8_t hasCond = 0;
+            G4_VCALL<void>(readerBuf, 40, &hasCond, 1);
+            if (hasCond != 0)
+            {
+                behavior->m_enterConditionBuf = AllocGameArray<uint8_t>(kConditionBufBytes);
+                G4_VCALL<void>(readerBuf, 40, behavior->m_enterConditionBuf, kConditionBufBytes);
+            }
+
+            G4_VCALL<void>(readerBuf, 40, &hasCond, 1);
+            if (hasCond != 0)
+            {
+                behavior->m_exitConditionBuf = AllocGameArray<uint8_t>(kConditionBufBytes);
+                G4_VCALL<void>(readerBuf, 40, behavior->m_exitConditionBuf, kConditionBufBytes);
+            }
+
+            // Allocate new[2] array of G4VectorRaw with leading 4-byte array cookie (2).
+            auto *rawTransArray = AllocGameArray<uint32_t>(sizeof(uint32_t) + 2 * sizeof(G4VectorRaw));
+            rawTransArray[0] = 2u;
+            std::memset(rawTransArray + 1, 0, 2 * sizeof(G4VectorRaw));
+            behavior->m_transitionLists = reinterpret_cast<G4VectorRaw *>(rawTransArray + 1);
+
+            for (int listIdx = 0; listIdx < 2; ++listIdx)
+            {
+                int16_t transitionCount = 0;
+                G4_VCALL<void>(readerBuf, 40, &transitionCount, 2);
+
+                for (int32_t tIdx = 0; tIdx < transitionCount; ++tIdx)
+                {
+                    auto *trans = AllocGameObject<BehaviorTransition>(sizeof(BehaviorTransition));
+                    trans->m_targetName = nullptr;
+                    trans->m_events = nullptr;
+                    trans->m_targetBehavior = nullptr;
+                    trans->m_conditionBuf = nullptr;
+
+                    auto *targetName = AllocGameObject<G4CowStringRaw>(sizeof(G4CowStringRaw));
+                    targetName->m_data = reinterpret_cast<char *>(&dword_213B814);
+                    trans->m_targetName = targetName;
+                    ReadLengthPrefixedString(readerBuf, targetName);
+
+                    uint8_t hasTransCond = 0;
+                    G4_VCALL<void>(readerBuf, 40, &hasTransCond, 1);
+                    if (hasTransCond != 0)
+                    {
+                        trans->m_conditionBuf = AllocGameArray<uint8_t>(kConditionBufBytes);
+                        G4_VCALL<void>(readerBuf, 40, trans->m_conditionBuf, kConditionBufBytes);
+                    }
+
+                    PushBackTransitionPtr(behavior->m_transitionLists[listIdx], trans);
+                }
+            }
+
+            for (int slot = 0; slot < 3; ++slot)
+            {
+                auto *eventVec = AllocGameObject<G4VectorRaw>(sizeof(G4VectorRaw));
+                eventVec->m_start = nullptr;
+                eventVec->m_finish = nullptr;
+                eventVec->m_endOfStorage = nullptr;
+                behavior->m_eventVectors[slot] = eventVec;
+
+                int16_t eventCount = 0;
+                G4_VCALL<void>(readerBuf, 40, &eventCount, 2);
+
+                for (int32_t eIdx = 0; eIdx < eventCount; ++eIdx)
+                {
+                    uint32_t actorId = 0;
+                    int32_t pinIndex = 0;
+                    G4_VCALL<void>(readerBuf, 40, &actorId, 4);
+                    G4_VCALL<void>(readerBuf, 40, &pinIndex, 4);
+
+                    grapher::ActorBase *actor = GetActorManagerSingleton()->GetActor(actorId);
+                    grapher::ActorInputEvent evt(actor, pinIndex);
+                    PushBackActorInputEvent(*eventVec, evt);
+                }
+            }
+
+            if (g4_std::string::compare(&behavior->m_name, "Player") == 0)
+                dword_20D76E0 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(behavior));
+            else if (g4_std::string::compare(&behavior->m_name, "Die") == 0)
+                dword_20D76D0 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(behavior));
+            else if (g4_std::string::compare(&behavior->m_name, "Shutdown") == 0)
+                dword_20D76C0 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(behavior));
+            else if (g4_std::string::compare(&behavior->m_name, "Character") == 0)
+                dword_20D76B0 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(behavior));
+
+            RegisterBehaviorInManager(mgr, behavior);
+        }
+
+        glf::FileStreamImpl::Close(reinterpret_cast<glf::FileStreamImpl::Self *>(fileStreamBuf));
+    }
+
+    sub_A188C0(PtrToAddr(readerBuf));
+    fileStreamBuf[0] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_2048D28));
+    glf::FileStreamImpl::Destroy(reinterpret_cast<glf::FileStreamImpl::Self *>(fileStreamBuf));
+}
+
+// ============================================================================
+// Cinematic Scene / Camera / Dialog Internal Helpers
+// ============================================================================
+
+static void ClearCinematicVfxImpl()
+{
+    uint32_t tagHash = kCinematicVfxTagHash;
+    sub_78CBD0(
+        PtrToAddr(GetVfxManagerSingleton()),
+        reinterpret_cast<uint8_t (*)(int, int)>(&sub_78C5B0),
+        PtrToAddr(&tagHash),
+        reinterpret_cast<void (*)(int, int)>(&sub_7B19E0),
+        0);
+}
+
+static void SyncEntityToCinematicNode(CinematicManager *self, uint32_t *sceneNode, void *entity)
+{
+    if (sceneNode == nullptr)
+        return;
+
+    const bool nodeVisible =
+        (sceneNode[61] & 0x18u) == 0x18u &&
+        (*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sceneNode[52]) + 244u) & 0x18u) == 0x18u;
+
+    if (nodeVisible)
+    {
+        glitch::scene::ISceneNode::updateAbsolutePosition(
+            reinterpret_cast<glitch::scene::ISceneNode::Self *>(sceneNode), false);
+        sub_5B4BF0(PtrToAddr(GetWorldEntityManagerSingleton()), PtrToAddr(entity));
+        G4_VCALL<void>(entity, 324, self->m_field88[0]);
+
+        float pos[3];
+        sub_5EBF20(pos, reinterpret_cast<int *>(sceneNode));
+        G4_VCALL<void>(entity, 308, pos);
+
+        auto *rotSrc = reinterpret_cast<float *>(static_cast<uintptr_t>(G4_VCALL<int>(sceneNode, 72)));
+        float rotMat[11];
+        sub_A041C0(rotMat, rotSrc);
+        G4_VCALL<void>(entity, 316, rotMat);
+    }
+    else if (PointerListContains(self->m_listC8, entity))
+    {
+        sub_5D8870(PtrToAddr(GetWorldEntityManagerSingleton()),
+                   static_cast<uint32_t *>(entity),
+                   0);
+    }
+
+    RemoveFromPointerList(self->m_listC8, entity);
+}
+
+static void AssignIntrusiveSceneNode(uint32_t *&dst, uint32_t *src)
+{
+    if (src != nullptr)
+    {
+        const int32_t refOffset = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(*src) - 16u);
+        __sync_add_and_fetch(
+            reinterpret_cast<volatile int32_t *>(reinterpret_cast<uint8_t *>(src) + refOffset + 4),
+            1u);
+    }
+    uint32_t *old = dst;
+    dst = src;
+    sub_5EDFE0(&old);
+}
+
+static uint32_t *RestoreEntitiesAfterCinematic(CinematicManager *self)
+{
+    uint32_t *activeNode = nullptr;
+    int *worldMgr = GetWorldEntityManagerSingleton();
+    const uintptr_t listBase = static_cast<uintptr_t>(static_cast<uint32_t>(worldMgr[8]));
+
+    for (uint32_t listOffset = 0; listOffset < 96u; listOffset += 24u)
+    {
+        auto *entity = *reinterpret_cast<uint32_t **>(listBase + listOffset + 16u);
+        while (entity != nullptr)
+        {
+            auto *nextEntity = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(entity[111]));
+            const bool isEligible =
+                static_cast<uint8_t>(sub_C16830(PtrToAddr(entity))) != 0 &&
+                (sub_5ECA00(PtrToAddr(entity)) ||
+                 (*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(entity[102]) - 12u) != 0 &&
+                  entity[101] != 0 &&
+                  G4_VCALL<uint8_t>(entity[101], 36) != 0));
+
+            if (isEligible)
+            {
+                const int nodeNameAddr = G4_VCALL<int>(entity, 44);
+                if (*reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(static_cast<uint32_t>(nodeNameAddr))) != 0)
+                {
+                    uint32_t *foundNode = nullptr;
+                    glitch::scene::ISceneNode::getSceneNodeFromName(
+                        reinterpret_cast<glitch::scene::ISceneNode::Self *>(&foundNode),
+                        reinterpret_cast<glitch::scene::ISceneNode::Self *>(self->m_handle3C),
+                        nodeNameAddr);
+                    AssignIntrusiveSceneNode(activeNode, foundNode);
+                    sub_5EDFE0(&foundNode);
+
+                    uint32_t *nodeRef = nullptr;
+                    AssignIntrusiveSceneNode(nodeRef, activeNode);
+                    if (nodeRef != nullptr)
+                        SyncEntityToCinematicNode(self, nodeRef, entity);
+                    sub_5EDFE0(&nodeRef);
+                }
+            }
+            entity = nextEntity;
+        }
+    }
+
+    auto *player = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(static_cast<uint32_t>(sub_8F0680())));
+    const int playerNameAddr = G4_VCALL<int>(player, 44);
+    uint32_t *playerFoundNode = nullptr;
+    glitch::scene::ISceneNode::getSceneNodeFromName(
+        reinterpret_cast<glitch::scene::ISceneNode::Self *>(&playerFoundNode),
+        reinterpret_cast<glitch::scene::ISceneNode::Self *>(self->m_handle3C),
+        playerNameAddr);
+    AssignIntrusiveSceneNode(activeNode, playerFoundNode);
+    sub_5EDFE0(&playerFoundNode);
+
+    if (activeNode != nullptr)
+    {
+        uint32_t *playerNodeRef = nullptr;
+        AssignIntrusiveSceneNode(playerNodeRef, activeNode);
+        SyncEntityToCinematicNode(self, playerNodeRef, player);
+        sub_5EDFE0(&playerNodeRef);
+    }
+
+    auto *sentinel = reinterpret_cast<G4PtrListNode *>(&self->m_listC8);
+    while (self->m_listC8.m_next != sentinel)
+    {
+        auto *node = static_cast<G4PtrListNode *>(self->m_listC8.m_next);
+        G4_VCALL<void>(node->value, 112, 0);
+        sub_1901940(node);
+        opDelete(node);
+    }
+
+    const int playerVehicle = G4_VCALL<int>(player, 456);
+    if (playerVehicle != 0)
+        G4_VCALL<void>(playerVehicle, 416);
+
+    return sub_5EDFE0(&activeNode);
+}
+
+static void ResetColladaDatabaseSlot(G4ColladaDatabaseRaw &db, void *&refA, void *&refB)
+{
+    uint32_t oldDb[5];
+    oldDb[0] = db.m_field00;
+    oldDb[1] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(db.m_name.data));
+    oldDb[2] = 0;
+    oldDb[3] = 0;
+    oldDb[4] = 0;
+
+    db.m_field00 = 0;
+    db.m_name.data = reinterpret_cast<char *>(&glitch::collada::CColladaDatabase::DefaultFactory);
+    glitch::collada::CColladaDatabase::Destroy(
+        reinterpret_cast<glitch::collada::CColladaDatabase::Self *>(oldDb));
+
+    if (refA != nullptr)
+    {
+        auto *oldRef = static_cast<volatile int32_t *>(refA);
+        refA = nullptr;
+        sub_5459C0(oldRef);
+    }
+    if (refB != nullptr)
+    {
+        auto *oldRef = static_cast<volatile int32_t *>(refB);
+        refB = nullptr;
+        sub_5459C0(oldRef);
+    }
+}
+
+static void UpdateSceneNodeAncestorsToRoot(void *leafNode, void *rootNode)
+{
+    std::vector<glitch::scene::ISceneNode::Self *> chain;
+    auto *curr = static_cast<glitch::scene::ISceneNode::Self *>(leafNode);
+    auto *root = static_cast<glitch::scene::ISceneNode::Self *>(rootNode);
+    for (;;)
+    {
+        chain.push_back(curr);
+        if (curr == root)
+            break;
+        curr = *reinterpret_cast<glitch::scene::ISceneNode::Self **>(
+            reinterpret_cast<uint8_t *>(curr) + 208);
+    }
+    for (auto it = chain.rbegin(); it != chain.rend(); ++it)
+        glitch::scene::ISceneNode::updateAbsolutePosition(*it, false);
+}
+
+static void CaptureCameraKeyframe(CinematicManager *self, int32_t frameIndex)
+{
+    auto *camNode = reinterpret_cast<int *>(static_cast<uintptr_t>(self->m_fieldF0));
+    UpdateSceneNodeAncestorsToRoot(camNode, self->m_handle3C);
+    G4_VCALL<void>(camNode, 384);
+
+    auto *keyframes = static_cast<CinematicCameraKeyframe *>(self->m_vecF4.m_start);
+    CinematicCameraKeyframe &dst = keyframes[frameIndex];
+
+    sub_5EBF20(dst.pos, camNode);
+
+    const auto *target = reinterpret_cast<const float *>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(G4_VCALL<int>(camNode, 300))));
+    dst.target[0] = target[0];
+    dst.target[1] = target[1];
+    dst.target[2] = target[2];
+
+    const auto *up = reinterpret_cast<const float *>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(G4_VCALL<int>(camNode, 312))));
+    dst.up[0] = up[0];
+    dst.up[1] = up[1];
+    dst.up[2] = up[2];
+}
+
+static void SetCinematicPlaybackState(CinematicManager *self, int32_t newState, int32_t flowParam)
+{
+    if (static_cast<int32_t>(self->m_field10) == newState)
+        return;
+
+    const uint32_t appPtr = dword_20DDDC0;
+
+    if (newState == 0)
+    {
+        self->m_flagD0 = false;
+        const uint8_t prevFlagD1 = self->m_flagD1 ? 1u : 0u;
+        sub_82D450(PtrToAddr(GetGameFlowManagerSingleton()), prevFlagD1);
+        self->m_flagD1 = true;
+    }
+    else if (newState == 3)
+    {
+        if (self->m_field1A)
+        {
+            if (self->m_frameCounter > 0)
+            {
+                if (self->m_frameCounter == 1)
+                {
+                    uintptr_t *hudMgr = sub_655F30();
+                    sub_677E60(static_cast<int>(hudMgr[13]), 0);
+                }
+                --self->m_frameCounter;
+            }
+            self->m_field1A = false;
+        }
+
+        ClearCinematicVfxImpl();
+
+        WantedLevelManager *wantedMgr = WantedLevelManager::GetInstance();
+        wantedMgr->m_isLevelLocked = false;
+        wantedMgr->m_crimeHeat = wantedMgr->m_savedCrimeHeat;
+        if (wantedMgr->m_crimeHeat <= 0)
+            wantedMgr->SetWantedLevel(0);
+
+        for (int32_t level = static_cast<int32_t>(dword_20D94A0) - 1; level >= 0; --level)
+        {
+            int32_t minMayhem = 0;
+            if (static_cast<uint32_t>(level) < dword_20D94A0)
+            {
+                minMayhem = *reinterpret_cast<const int32_t *>(
+                    static_cast<uintptr_t>(dword_20D9490) + 60u * static_cast<uint32_t>(level) + 8u);
+            }
+            if (wantedMgr->m_crimeHeat >= minMayhem)
+            {
+                wantedMgr->SetWantedLevel(level);
+                break;
+            }
+        }
+
+        auto *playerBytes = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(static_cast<uint32_t>(sub_8F0680())));
+        playerBytes[5009] = 0;
+        sub_7B8F10(PtrToAddr(GetUiDialogManagerSingleton()), 14, -1);
+        unk_20DDDD1[0] = 0;
+    }
+    else if (newState == 1 || newState == 4)
+    {
+        self->m_isPlaying = false;
+
+        auto *playerBytes = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(static_cast<uint32_t>(sub_8F0680())));
+        playerBytes[3905] = 0;
+        if (playerBytes[2336] != 0)
+        {
+            auto *playerWords = reinterpret_cast<uint32_t *>(playerBytes);
+            if (playerWords[731] == 0)
+                playerWords[731] = dword_20DDD80;
+            sub_9129C0(playerWords, 52, FloatToIntBits(-1.0f));
+            sub_913030(PtrToAddr(playerBytes), 60, 1,
+                       reinterpret_cast<int *>(static_cast<uintptr_t>(FloatToBits(-1.0f))));
+            playerBytes[2338] = 0;
+            playerBytes[2337] = playerBytes[2336];
+            playerBytes[2336] = 0;
+            playerWords[468] &= 0xFFE7FFFFu;
+        }
+
+        playerBytes = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(static_cast<uint32_t>(sub_8F0680())));
+        playerBytes[2338] = 0;
+        playerBytes[2337] = playerBytes[2336];
+        playerBytes[2336] = 0;
+        *reinterpret_cast<uint32_t *>(playerBytes + 1872) &= 0xFFE7FFFFu;
+
+        G4_VCALL<void>(sub_8F0680(), 76);
+        sub_5BCA80(dword_20D42C0);
+        sub_82DE90(PtrToAddr(GetGameFlowManagerSingleton()), flowParam);
+        byte_20BADDC = 1;
+        sub_B9D390(static_cast<int>(appPtr), 1);
+        sub_8F1F90(sub_8F0680(), 0, 0, 1);
+
+        auto *player = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(static_cast<uint32_t>(sub_8F0680())));
+        if (static_cast<uint8_t>(sub_5EC9B0(player)) == 0)
+        {
+            const uint32_t flagsHi = player[469];
+            const int32_t flagsLo = static_cast<int32_t>(player[468]);
+            auto *pBytes = reinterpret_cast<uint8_t *>(player);
+            if (flagsLo >= 0 && (flagsHi & 0xDu) == 0 && pBytes[1968] == 0 && player[169] != 156u)
+            {
+                const int animId = (pBytes[3195] != 0) ? 82 : 156;
+                sub_9D4450(PtrToAddr(player), animId, FloatToIntBits(1.0f), 125, 0, 0);
+            }
+        }
+        reinterpret_cast<uint8_t *>(player)[3195] = 0;
+
+        G4_VCALL<void>(sub_8F0680(), 120, 69, 0);
+        G4_VCALL<void>(sub_8F0680(), 464, 1);
+        static_cast<uint32_t *>(sub_5F2A60())[106] = 0;
+
+        WantedLevelManager *wantedMgr = WantedLevelManager::GetInstance();
+        wantedMgr->m_savedCrimeHeat = wantedMgr->m_crimeHeat;
+        wantedMgr->m_isLevelLocked = false;
+        wantedMgr->SetWantedLevel(0);
+        wantedMgr->m_previousStarLevel = 0;
+        wantedMgr->m_activePursuerCount = 0;
+        wantedMgr->m_escalationTimerMs = 0;
+        wantedMgr->m_crimeHeat = 0;
+        wantedMgr->m_hasActiveAlert = false;
+        if (dword_20D94A0 != 0)
+        {
+            wantedMgr->m_previousStarLevel = wantedMgr->m_currentStarLevel;
+            wantedMgr->m_isEvading = false;
+            wantedMgr->m_crimeHeat =
+                *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(dword_20D9490) + 8u);
+            wantedMgr->SetWantedLevel(0);
+            wantedMgr->m_isLevelLocked = true;
+            wantedMgr->m_lockTimerMs = -1;
+        }
+
+        static constexpr int32_t kDisableUiModes[] = {4, 5, 6, 8, 17, 22};
+        for (int32_t mode : kDisableUiModes)
+            sub_62EC40(mode);
+
+        int *worldMgr = GetWorldEntityManagerSingleton();
+        auto *entity = *reinterpret_cast<uint8_t **>(static_cast<uintptr_t>(static_cast<uint32_t>(worldMgr[8])) + 16u);
+        while (entity != nullptr)
+        {
+            if (sub_5ECA00(PtrToAddr(entity)))
+                entity[3376] = 0;
+            entity = *reinterpret_cast<uint8_t **>(entity + 444);
+        }
+
+        sub_7B8F10(PtrToAddr(GetUiDialogManagerSingleton()), -1, -1);
+
+        const int currentVehicle = sub_8F5BA0(sub_8F0680());
+        if (currentVehicle != 0)
+        {
+            const int vehSceneNode = G4_VCALL<int>(currentVehicle, 168);
+            if (vehSceneNode != 0 &&
+                (*reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(static_cast<uint32_t>(vehSceneNode)) + 244u) &
+                 0x18u) == 0x18u)
+            {
+                bool shouldCallSlot44 = true;
+                const auto *vehWords =
+                    reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(static_cast<uint32_t>(currentVehicle)));
+                if (static_cast<int32_t>(vehWords[274]) > 0 &&
+                    *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(vehWords[276])) != 0)
+                {
+                    int *hudMgr = GetHudManagerSingleton();
+                    if (sub_669490(hudMgr[13]) == 5)
+                        shouldCallSlot44 = false;
+                }
+                if (shouldCallSlot44 && G4_VCALL<int>(currentVehicle, 44) != 0)
+                    G4_VCALL<void>(currentVehicle, 44);
+            }
+        }
+    }
+
+    self->m_field10 = static_cast<uint32_t>(newState);
+    sub_5D6E20(PtrToAddr(GetSceneVisibilityManagerSingleton()));
+}
+
+static int32_t StopAndCleanupCinematic(CinematicManager *self)
+{
+    if (self->m_handle3C == nullptr)
+        return 0;
+
+    reinterpret_cast<uint8_t *>(GetCinematicStateFlagSingleton())[92] = 0;
+
+    if (self->m_interface80 != nullptr)
+    {
+        // Original x86 calls vslot +0x34 and discards the x87 st(0) float return.
+        (void)G4_VCALL<double>(self->m_interface80, 52);
+    }
+
+    if (!self->m_field2D && !sub_62ED90())
+        sub_99C220(PtrToAddr(self));
+
+    if (self->m_flagC0 && self->m_flagC1)
+    {
+        auto *emitter = reinterpret_cast<vox::EmitterHandle::Self *>(&self->m_soundEmitter);
+        if (static_cast<uint8_t>(sub_AB0DA0(PtrToAddr(sub_5F28E0()), emitter)) != 0)
+            sub_AB2470(PtrToAddr(sub_5F28E0()), emitter);
+    }
+
+    RestoreEntitiesAfterCinematic(self);
+
+    self->m_field2C = true;
+    if (self->m_frameCounter > 0)
+    {
+        if (self->m_frameCounter == 1)
+        {
+            int *hudMgr = GetHudManagerSingleton();
+            sub_677E60(hudMgr[13], 0);
+        }
+        --self->m_frameCounter;
+    }
+
+    G4_VCALL<void>(sub_8F0680(), 40, 0x2000, 0);
+
+    if (byte_20D186E == 0)
+    {
+        SetCinematicPlaybackState(self, 3, 0);
+        sub_9CE430(sub_5F2A60());
+
+        auto *camMgr = static_cast<uint32_t *>(sub_5F2A60());
+        auto *camNode = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(camMgr[3]));
+        if (camNode != nullptr)
+        {
+            const int32_t refOffset = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(*camNode) - 16u);
+            __sync_add_and_fetch(
+                reinterpret_cast<volatile int32_t *>(reinterpret_cast<uint8_t *>(camNode) + refOffset + 4),
+                1u);
+        }
+
+        auto *sceneMgr = *reinterpret_cast<uint32_t **>(
+            *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(dword_20DDDC0) + 832u) + 16u);
+        glitch::scene::CSceneManager::setActiveCamera(sceneMgr, &camNode);
+        if (camNode != nullptr)
+        {
+            const int32_t refOffset = *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(*camNode) - 16u);
+            sub_5459C0(reinterpret_cast<volatile int32_t *>(reinterpret_cast<uint8_t *>(camNode) + refOffset));
+        }
+
+        *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(camMgr[12]) + 636u) = 0;
+        G4_VCALL<void>(sub_8F0680(), 112, 0);
+        sub_82D430(GetGameFlowManagerSingleton(), 0);
+    }
+
+    const int32_t result = sub_997620(reinterpret_cast<uint32_t *>(self));
+    if (byte_20D186E != 0)
+        self->m_flagD0 = false;
+    return result;
+}
+
+static int32_t LookupDefaultAnimIdByName(const char *animName)
+{
+    auto *outerHeader = reinterpret_cast<G4RbAnimSetNode *>(&dword_20D7CC4);
+    auto *curr = reinterpret_cast<G4RbAnimSetNode *>(static_cast<uintptr_t>(dword_20D7CC8));
+    G4RbAnimSetNode *targetNode = outerHeader;
+
+    while (curr != nullptr)
+    {
+        if (curr->setHash >= kDefaultAnimSetHash)
+        {
+            targetNode = curr;
+            curr = reinterpret_cast<G4RbAnimSetNode *>(curr->base.left);
+        }
+        else
+        {
+            curr = reinterpret_cast<G4RbAnimSetNode *>(curr->base.right);
+        }
+    }
+
+    if (targetNode == outerHeader || targetNode->setHash > kDefaultAnimSetHash)
+    {
+        // Insert an empty inner RB-tree under kDefaultAnimSetHash (matches std::map::operator[]).
+        struct alignas(4) EmptyEntry {
+            uint32_t    key;
+            G4RbTreeRaw inner;
+        } emptyEntry;
+        static_assert(offsetof(EmptyEntry, inner) == 4 && sizeof(EmptyEntry) == 28,
+                      "EmptyEntry layout must match AnimSetHashMap value_type");
+        emptyEntry.key = kDefaultAnimSetHash;
+        emptyEntry.inner.m_keyComparePad = 0;
+        emptyEntry.inner.m_headerColor = 0;
+        emptyEntry.inner.m_parent = nullptr;
+        emptyEntry.inner.m_left = &emptyEntry.inner.m_headerColor;
+        emptyEntry.inner.m_right = &emptyEntry.inner.m_headerColor;
+        emptyEntry.inner.m_nodeCount = 0;
+
+        uint32_t insertedAddr = 0;
+        if (targetNode == outerHeader)
+        {
+            if (dword_20D7CD4 != 0 &&
+                *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(dword_20D7CD0) + 16u) < kDefaultAnimSetHash)
+            {
+                sub_9BC5D0(&insertedAddr, 0,
+                           reinterpret_cast<int *>(static_cast<uintptr_t>(dword_20D7CD0)),
+                           reinterpret_cast<int *>(&emptyEntry));
+                targetNode = reinterpret_cast<G4RbAnimSetNode *>(static_cast<uintptr_t>(insertedAddr));
+            }
+            else
+            {
+                uint32_t pairOut[2];
+                sub_9BC6F0(PtrToAddr(pairOut), reinterpret_cast<int *>(&emptyEntry));
+                targetNode = reinterpret_cast<G4RbAnimSetNode *>(static_cast<uintptr_t>(pairOut[0]));
+            }
+        }
+        else if (targetNode == reinterpret_cast<G4RbAnimSetNode *>(static_cast<uintptr_t>(dword_20D7CCC)))
+        {
+            sub_9BC5D0(&insertedAddr, PtrToAddr(targetNode),
+                       reinterpret_cast<int *>(targetNode),
+                       reinterpret_cast<int *>(&emptyEntry));
+            targetNode = reinterpret_cast<G4RbAnimSetNode *>(static_cast<uintptr_t>(insertedAddr));
+        }
+        else
+        {
+            auto *prev = reinterpret_cast<G4RbAnimSetNode *>(
+                static_cast<uintptr_t>(sub_1904940(targetNode)));
+            if (prev->setHash < kDefaultAnimSetHash)
+            {
+                if (prev->base.right != nullptr)
+                {
+                    sub_9BC5D0(&insertedAddr, PtrToAddr(targetNode),
+                               reinterpret_cast<int *>(targetNode),
+                               reinterpret_cast<int *>(&emptyEntry));
+                }
+                else
+                {
+                    sub_9BC5D0(&insertedAddr, 0,
+                               reinterpret_cast<int *>(prev),
+                               reinterpret_cast<int *>(&emptyEntry));
+                }
+                targetNode = reinterpret_cast<G4RbAnimSetNode *>(static_cast<uintptr_t>(insertedAddr));
+            }
+            else
+            {
+                uint32_t pairOut[2];
+                sub_9BC6F0(PtrToAddr(pairOut), reinterpret_cast<int *>(&emptyEntry));
+                targetNode = reinterpret_cast<G4RbAnimSetNode *>(static_cast<uintptr_t>(pairOut[0]));
+            }
+        }
+        EraseUintIntRbTree(static_cast<G4RbNodeBase *>(emptyEntry.inner.m_parent));
+    }
+
+    // Ground-truth x86 0x9bc931: `movsx ecx, byte ptr [esi]` — MUST sign-extend each byte as int8_t!
+    const size_t len = std::strlen(animName);
+    uint32_t hash = 0;
+    for (size_t idx = 0; idx < len; ++idx)
+    {
+        const int32_t signedByte = static_cast<int32_t>(static_cast<int8_t>(animName[idx]));
+        hash ^= (hash << 6) + (hash >> 2) + kBoostHashGoldenRatio + static_cast<uint32_t>(signedByte);
+    }
+
+    auto *innerHeader = reinterpret_cast<G4RbUintIntNode *>(&targetNode->innerMap.m_headerColor);
+    auto *innerCurr = static_cast<G4RbUintIntNode *>(targetNode->innerMap.m_parent);
+    G4RbUintIntNode *innerMatch = innerHeader;
+    while (innerCurr != nullptr)
+    {
+        if (innerCurr->key >= hash)
+        {
+            innerMatch = innerCurr;
+            innerCurr = reinterpret_cast<G4RbUintIntNode *>(innerCurr->base.left);
+        }
+        else
+        {
+            innerCurr = reinterpret_cast<G4RbUintIntNode *>(innerCurr->base.right);
+        }
+    }
+
+    if (innerMatch != innerHeader && innerMatch->key <= hash)
+        return innerMatch->value;
+    return -1;
+}
+
+static void StopCinematicDialog(CinematicDialog *dialog)
+{
+    sub_AB2FA0(PtrToAddr(sub_5F28E0()), 2, reinterpret_cast<vox::EmitterHandle::Self *>(&dialog->m_emitter), 0);
+
+    G4VoxEmitterHandleFull emptyHandle{&off_208D8A8, -1, -1, {0, 0, 0, 0, 0}};
+    vox::EmitterHandle::opAssign(
+        reinterpret_cast<vox::EmitterHandle::Self *>(&dialog->m_emitter),
+        reinterpret_cast<const vox::EmitterHandle::Self *>(&emptyHandle));
+    vox::EmitterHandle::Destroy(reinterpret_cast<vox::EmitterHandle::Self *>(&emptyHandle));
+
+    dialog->m_isIdle = 1;
+    char *typeStr = dialog->m_dialogTypeName.m_data;
+    if (*reinterpret_cast<const uint32_t *>(typeStr - 12) != 0)
+    {
+        sub_7CCAF0(PtrToAddr(GetUiDialogManagerSingleton()), typeStr);
+        g4_std_compat::string_assign(&dialog->m_dialogTypeName, "", 0);
+    }
+}
+
+static const char *GetDialogTypeNameById(int32_t dialogType)
+{
+    static const char *const kDialogTypeNames[30] = {
+        "DefaultDialog",
+        "GameActionDialog",
+        "ObjectiveDialog",
+        "ObjectiveDialogTutorial",
+        "SubObjectiveDialog_0",
+        "SubObjectiveDialog_1",
+        "SubObjectiveDialog_Stars",
+        "SubObjectiveDialog_Progress",
+        "TimerDialog",
+        "TalkDialog",
+        "CenteredDialog",
+        "AchievementDialog",
+        "TutorialDialog",
+        "MissionStartDialog",
+        "MissionZoneEnterDialog",
+        "SubtitleDialog",
+        "MissionIntroDialog",
+        "EndScreenDialog",
+        "MoneyDialog",
+        "MissionEndDialog",
+        "WarningDialog",
+        "WaveCompleteDialog",
+        "WastedUnskippableDialog",
+        "WastedSkippableDialog",
+        "MissionFailedDialog",
+        "RewardDialog",
+        "RacestartCountdownDialog",
+        "RealEstateDialog",
+        "CreditsDialog",
+        "VehicleDialog",
+    };
+    if (dialogType >= 0 && dialogType < 30)
+        return kDialogTypeNames[dialogType];
+    return nullptr;
+}
+
+static void AssignDialogTypeName(CinematicDialog *dialog, int32_t dialogType)
+{
+    if (dialogType >= 0 && static_cast<uint32_t>(dialogType) < dword_20DA0A0)
+    {
+        const char *name = GetDialogTypeNameById(dialogType);
+        g4_std_compat::string_assign(&dialog->m_dialogTypeName, name, std::strlen(name));
+    }
+    else
+    {
+        g4_std_compat::string_assign(&dialog->m_dialogTypeName, "", 0);
+    }
+}
+
+static void PlayRandomVariantCharacterAnim(uint32_t *character, int32_t baseAnimId, int32_t negVariantCount)
+{
+    const int32_t variantCount = -negVariantCount;
+    if (character[567] != static_cast<uint32_t>(-1))
+        character[567] = static_cast<uint32_t>(-1);
+
+    const int32_t prevAnim = static_cast<int32_t>(character[569]);
+    int32_t chosenAnim = baseAnimId + static_cast<int32_t>(lrand48() % variantCount);
+    character[569] = static_cast<uint32_t>(chosenAnim);
+    if (chosenAnim == prevAnim)
+    {
+        chosenAnim = baseAnimId + static_cast<int32_t>(lrand48() % variantCount);
+        character[569] = static_cast<uint32_t>(chosenAnim);
+        if (chosenAnim == prevAnim)
+        {
+            chosenAnim = baseAnimId + static_cast<int32_t>(lrand48() % variantCount);
+            character[569] = static_cast<uint32_t>(chosenAnim);
+        }
+    }
+    sub_9D4450(PtrToAddr(character), chosenAnim, FloatToIntBits(1.0f), 300, 0, 0);
+    character[567] = static_cast<uint32_t>(baseAnimId);
+    character[568] = static_cast<uint32_t>(variantCount);
+}
+
+static void StartDialogVoiceAudio(CinematicDialog *dialog, char **textKeyStr)
+{
+    if (sub_AB0E80(PtrToAddr(sub_5F28E0()), reinterpret_cast<vox::EmitterHandle::Self *>(&dialog->m_emitter)))
+        return;
+
+    G4CowStringRaw soundName;
+    g4_std::string::construct_copy(&soundName, textKeyStr);
+
+    if (*reinterpret_cast<const int32_t *>(soundName.m_data - 4) >= 0)
+        sub_19397C0(reinterpret_cast<const void **>(&soundName));
+
+    const uint32_t len = *reinterpret_cast<const uint32_t *>(soundName.m_data - 12);
+    for (uint32_t i = 0; i < len; ++i)
+    {
+        if (soundName.m_data[i] == '.')
+            soundName.m_data[i] = '_';
+    }
+
+    VoxPlayParams params{};
+    params.m_minDist = FloatToBits(0.05f);
+    params.m_maxDist = FloatToBits(1.0f);
+    params.m_volume = FloatToBits(1.0f);
+    params.m_flag20 = 1;
+
+    G4VoxEmitterHandleFull tempHandle;
+    sub_AC3450(reinterpret_cast<vox::EmitterHandle::Self *>(&tempHandle),
+               PtrToAddr(sub_5F28E0()),
+               0,
+               reinterpret_cast<glf::Self *>(soundName.m_data),
+               reinterpret_cast<int *>(&params));
+    vox::EmitterHandle::opAssign(
+        reinterpret_cast<vox::EmitterHandle::Self *>(&dialog->m_emitter),
+        reinterpret_cast<const vox::EmitterHandle::Self *>(&tempHandle));
+    vox::EmitterHandle::Destroy(reinterpret_cast<vox::EmitterHandle::Self *>(&tempHandle));
+
+    G4VoxEmitterHandleFull cbHandle;
+    vox::EmitterHandle::Construct(
+        reinterpret_cast<vox::EmitterHandle::Self *>(&cbHandle),
+        reinterpret_cast<const vox::EmitterHandle::Self *>(&dialog->m_emitter));
+    sub_AB0E30(PtrToAddr(sub_5F28E0()),
+               PtrToAddr(&cbHandle),
+               PtrToAddr(dialog),
+               PtrToAddr(reinterpret_cast<const void *>(&sub_966250)));
+    vox::EmitterHandle::Destroy(reinterpret_cast<vox::EmitterHandle::Self *>(&cbHandle));
+
+    dialog->m_audioFinished =
+        sub_AB0E80(PtrToAddr(sub_5F28E0()), reinterpret_cast<vox::EmitterHandle::Self *>(&dialog->m_emitter)) ? 0u : 1u;
+    g4_std::string::Destroy(&soundName);
+}
+
+static void DispatchDialogToHud(CinematicDialog *dialog,
+                                uint32_t        *locManager,
+                                uint32_t         locId,
+                                const char      *speakerPrefix)
+{
+    DialogAsValue asVal;
+    asVal.tag[0] = 2;
+    asVal.tag[1] = 0;
+    asVal.lo = 0;
+    asVal.hi = 0xBFF00000u; // -1.0 double
+
+    G4VectorRaw extraArgs{nullptr, nullptr, nullptr};
+
+    G4CowStringRaw bodyStr;
+    G4CowStringRaw speakerStr;
+    G4CowStringRaw emptyStr;
+    g4_std::string::construct_from_cstr(&emptyStr, const_cast<char *>(""));
+    g4_std::string::construct_from_cstr(&speakerStr, const_cast<char *>(speakerPrefix));
+    g4_std::string::construct_from_cstr(&bodyStr, const_cast<char *>(sub_AC5E50(locManager, static_cast<int>(locId))));
+
+    sub_7E2D40(
+        GetUiDialogManagerSingleton(),
+        reinterpret_cast<uint8_t *>(dialog->m_dialogTypeName.m_data),
+        PtrToAddr(&bodyStr),
+        PtrToAddr(&speakerStr),
+        PtrToAddr(&emptyStr),
+        0,
+        reinterpret_cast<gameswf::ASValue::Self *>(asVal.tag),
+        PtrToAddr(&extraArgs),
+        0);
+
+    g4_std::string::Destroy(&bodyStr);
+    g4_std::string::Destroy(&speakerStr);
+    g4_std::string::Destroy(&emptyStr);
+    gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(asVal.tag));
+
+    auto *argStart = static_cast<uint8_t *>(extraArgs.m_start);
+    auto *argEnd = static_cast<uint8_t *>(extraArgs.m_finish);
+    for (uint8_t *it = argStart; it != argEnd; it += 16)
+    {
+        gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(it + 4));
+        g4_std::string::Destroy(it);
+    }
+    if (argStart != nullptr)
+        sub_4EB870(PtrToAddr(argStart));
+}
+
+// ============================================================================
+// Virtual Pad / Touch Input Controller Helper (0xa6dca0)
+// ============================================================================
+
+static void ApplyOnFootMoveInput(int32_t selfAddr,
+                                 int32_t stickX,
+                                 int32_t stickY,
+                                 int32_t isPressed,
+                                 bool    isAnalogPad,
+                                 uint8_t &dirFlag,
+                                 bool    checkAllReleased)
+{
+    const int player = sub_8F0680();
+    if (G4_VCALL<int>(player, 456) != 0 || static_cast<const uint8_t *>(sub_5F2A60())[73] != 0)
+        return;
+
+    if (isPressed != 0)
+    {
+        const float angleDeg = isAnalogPad
+                                   ? static_cast<float>(sub_A6CD00(selfAddr, stickX, -stickY, 0) - 90)
+                                   : static_cast<float>(sub_A6CD00(selfAddr, stickX, stickY, 1));
+        const float angleRad = static_cast<float>(static_cast<double>(angleDeg) * kDegToRadDouble);
+        G4_VCALL<void>(sub_8F0680(), 572, FloatToIntBits(angleRad), dword_20C1770);
+        dirFlag = 1;
+    }
+    else
+    {
+        dirFlag = 0;
+        if (checkAllReleased &&
+            byte_20DCAAC == 0 && byte_20DCAAD == 0 && byte_20DCAAE == 0 && byte_20DCAAF == 0)
+        {
+            G4_VCALL<void>(sub_8F0680(), 572, 0, 0);
+        }
+    }
+}
+
+static void UpdateVirtualPadInput(uint8_t *self)
+{
+    if (self[144] == 0 || sub_8F0680() == 0 || byte_20D186E != 0)
+        return;
+
+    const auto *words = reinterpret_cast<const int32_t *>(self);
+    auto *mutWords = reinterpret_cast<int32_t *>(self);
+
+    const int32_t stickX = words[30];     // +120
+    const int32_t stickY = words[31];     // +124
+    const int32_t isPressed = words[34];  // +136
+    const int32_t padMode = words[35];    // +140
+
+    if (static_cast<uint32_t>(stickX - 361) > 0xF4u)
+    {
+        mutWords[38] = words[37]; // prevDir = curDir (+152 = +148)
+
+        const int32_t vehicle = words[42]; // +168
+        const char isBike = static_cast<char>(sub_5B5320(vehicle));
+        const char isBoat = static_cast<char>(sub_5B5430(vehicle));
+        bool isAtvOrType5 = false;
+        bool isType6 = false;
+
+        if (vehicle != 0)
+        {
+            const auto *vehWords =
+                reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(static_cast<uint32_t>(vehicle)));
+            const uint32_t namePtr = vehWords[102]; // +408
+            if (*reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(namePtr) - 12u) != 0)
+            {
+                const uint32_t vehData = vehWords[101]; // +404
+                if (vehData != 0)
+                {
+                    if (G4_VCALL<int>(vehData, 28) == 5)
+                    {
+                        isAtvOrType5 = true;
+                    }
+                    else
+                    {
+                        alignas(4) uint32_t atvTmp[3];
+                        sub_AB7AC0(atvTmp, reinterpret_cast<glf::Self *>(const_cast<char *>("ATV")));
+                        isAtvOrType5 = (glf::Stricmp(
+                                            reinterpret_cast<glf::Self *>(static_cast<uintptr_t>(namePtr)),
+                                            reinterpret_cast<const char *>(static_cast<uintptr_t>(atvTmp[2]))) == 0);
+                        g4_std::string::Destroy(&atvTmp[2]);
+                    }
+                }
+                const int32_t vehAfter = words[42];
+                if (vehAfter != 0)
+                {
+                    const auto *vehWords2 =
+                        reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(static_cast<uint32_t>(vehAfter)));
+                    if (*reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(vehWords2[102]) - 12u) != 0 &&
+                        vehWords2[101] != 0)
+                    {
+                        isType6 = (G4_VCALL<int>(vehWords2[101], 28) == 6);
+                    }
+                }
+            }
+        }
+
+        int32_t dist = 0;
+        int32_t direction = 0;
+        if (padMode > 2)
+        {
+            const int32_t angle = sub_A6CD00(PtrToAddr(self), stickX, stickY, 0);
+            if (angle < 0)
+                return;
+
+            if ((stickX | stickY) != 0)
+            {
+                const float mag = static_cast<float>(std::sqrt(
+                    static_cast<double>(static_cast<float>(stickY)) * static_cast<float>(stickY) +
+                    static_cast<double>(static_cast<float>(stickX)) * static_cast<float>(stickX)));
+                dist = static_cast<int32_t>(mag);
+            }
+
+            if (padMode == 3)
+            {
+                if (dist <= 0)
+                {
+                    direction = 0;
+                    mutWords[37] = 0;
+                }
+                else if (static_cast<uint32_t>(angle - 45) <= 0x59u)
+                {
+                    direction = 2;
+                    mutWords[37] = 2;
+                }
+                else if (static_cast<uint32_t>(angle - 225) <= 0x59u)
+                {
+                    direction = 1;
+                    mutWords[37] = 1;
+                }
+                else if (static_cast<uint32_t>(angle - 135) <= 0x59u)
+                {
+                    direction = 3;
+                    mutWords[37] = 3;
+                }
+                else if (static_cast<uint32_t>(angle - 45) > 0x10Du)
+                {
+                    direction = 4;
+                    mutWords[37] = 4;
+                }
+
+                if (self[116] != 0 && words[28] == 0)
+                    direction = 0;
+            }
+        }
+        else
+        {
+            int32_t angle = sub_A6CD00(PtrToAddr(self), stickX, stickY, 1);
+            if (angle < 0)
+                angle += 360;
+
+            if ((stickX | stickY) != 0)
+            {
+                int32_t dx = stickX - 180;
+                if (stickX > 360)
+                    dx = stickX - 786;
+                const int32_t dy = stickY - 180;
+                const float mag = static_cast<float>(std::sqrt(
+                    static_cast<double>(static_cast<float>(dy)) * static_cast<float>(dy) +
+                    static_cast<double>(static_cast<float>(dx)) * static_cast<float>(dx)));
+                dist = static_cast<int32_t>(mag);
+            }
+
+            if (isPressed != 0)
+            {
+                if (static_cast<uint32_t>(angle - 46) <= 0x58u)
+                    direction = 1;
+                else if (static_cast<uint32_t>(angle - 226) <= 0x58u)
+                    direction = 2;
+                else if (static_cast<uint32_t>(angle - 136) <= 0x58u)
+                    direction = 3;
+                else
+                    direction = (static_cast<uint32_t>(angle - 45) < 0x10Fu) ? 2 : 4;
+            }
+        }
+
+        if (static_cast<uint32_t>(dist - 1) <= 0x31u)
+            dword_20C1770 = FloatToBits(0.5f);
+        else if (dist <= 50)
+            dword_20C1770 = 0u;
+        else
+            dword_20C1770 = FloatToBits(1.0f);
+
+        const bool inverted = (self[103] != 0);
+        const bool isAnalogPad = (self[104] != 0);
+
+        if (words[20] == 3)
+        {
+            auto *camMgr = static_cast<uint32_t *>(sub_5F2A60());
+            auto *camOffsets = reinterpret_cast<float *>(static_cast<uintptr_t>(camMgr[5]));
+            switch (direction)
+            {
+            case 0:
+                camOffsets[2] = 0.0f;
+                camOffsets[1] = 0.0f;
+                break;
+            case 1:
+                camOffsets[2] += 0.1f;
+                break;
+            case 2:
+                camOffsets[2] -= 0.1f;
+                break;
+            case 3:
+                camOffsets[1] += inverted ? 0.1f : -0.1f;
+                break;
+            case 4:
+                camOffsets[1] += inverted ? -0.1f : 0.1f;
+                break;
+            default:
+                break;
+            }
+            return;
+        }
+
+        if (isAnalogPad && words[38] == 0 && words[37] == 0)
+            return;
+
+        auto steerLeft = [&]() {
+            const int32_t veh = words[42];
+            if (veh == 0)
+                return;
+            if (isBike != 0)
+            {
+                sub_86FBD0(veh, kHalfPiFloat);
+            }
+            else
+            {
+                *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(static_cast<uint32_t>(veh)) + 500u) = 0;
+                sub_86FB80(veh, -1.0f);
+            }
+        };
+        auto steerRight = [&]() {
+            const int32_t veh = words[42];
+            if (veh == 0)
+                return;
+            if (isBike != 0)
+            {
+                sub_86FBD0(veh, -kHalfPiFloat);
+            }
+            else
+            {
+                *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(static_cast<uint32_t>(veh)) + 500u) = 0;
+                sub_86FB80(veh, 1.0f);
+            }
+        };
+        auto steerForward = [&]() {
+            if (isBike != 0 || isBoat != 0 || isAtvOrType5 || isType6)
+                sub_86FBD0(words[42], 0.0f);
+        };
+        auto steerReverse = [&]() {
+            if (isBike != 0 || isBoat != 0 || isAtvOrType5 || isType6)
+                sub_86FBD0(words[42], kPiFloat);
+        };
+
+        auto *playerPtr = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(static_cast<uint32_t>(sub_8F0680())));
+        const bool inVehicle = (static_cast<uint8_t>(sub_5EC9B0(playerPtr)) != 0);
+
+        switch (direction)
+        {
+        case 0:
+            if (!inVehicle)
+                G4_VCALL<void>(sub_8F0680(), 572, 0, 0);
+            byte_20DCAAC = 0;
+            byte_20DCAAD = 0;
+            byte_20DCAAE = 0;
+            byte_20DCAAF = 0;
+            break;
+
+        case 1:
+            if (inVehicle)
+            {
+                if (inverted)
+                    steerLeft();
+                else
+                    steerForward();
+            }
+            else if (sub_9742A0(static_cast<uint32_t *>(sub_5F2A60()), 5))
+            {
+                const float scale = *reinterpret_cast<const float *>(
+                    static_cast<uintptr_t>(static_cast<uint32_t>(sub_8F0680())) + 848u);
+                const int activeCam = sub_974460(PtrToAddr(sub_5F2A60()));
+                sub_989DA0(activeCam, static_cast<int>(10.0f * scale));
+            }
+            else
+            {
+                ApplyOnFootMoveInput(PtrToAddr(self), stickX, stickY, isPressed, isAnalogPad, byte_20DCAAC, true);
+            }
+            break;
+
+        case 2:
+            if (inVehicle)
+            {
+                if (inverted)
+                    steerRight();
+                else
+                    steerReverse();
+            }
+            else if (sub_9742A0(static_cast<uint32_t *>(sub_5F2A60()), 5))
+            {
+                const float scale = *reinterpret_cast<const float *>(
+                    static_cast<uintptr_t>(static_cast<uint32_t>(sub_8F0680())) + 848u);
+                const int activeCam = sub_974460(PtrToAddr(sub_5F2A60()));
+                sub_989DA0(activeCam, static_cast<int>(-10.0f * scale));
+            }
+            else
+            {
+                ApplyOnFootMoveInput(PtrToAddr(self), stickX, stickY, isPressed, isAnalogPad, byte_20DCAAD, true);
+            }
+            break;
+
+        case 3:
+            if (inVehicle)
+            {
+                if (inverted)
+                    steerReverse();
+                else
+                    steerLeft();
+            }
+            else if (sub_9742A0(static_cast<uint32_t *>(sub_5F2A60()), 5))
+            {
+                const float scale = *reinterpret_cast<const float *>(
+                    static_cast<uintptr_t>(static_cast<uint32_t>(sub_8F0680())) + 848u);
+                const int activeCam = sub_974460(PtrToAddr(sub_5F2A60()));
+                sub_9C9460(activeCam, static_cast<int>(-10.0f * scale));
+            }
+            else
+            {
+                ApplyOnFootMoveInput(PtrToAddr(self), stickX, stickY, isPressed, isAnalogPad, byte_20DCAAF, true);
+            }
+            break;
+
+        case 4:
+            if (inVehicle)
+            {
+                if (inverted)
+                    steerForward();
+                else
+                    steerRight();
+            }
+            else if (sub_9742A0(static_cast<uint32_t *>(sub_5F2A60()), 5))
+            {
+                const float scale = *reinterpret_cast<const float *>(
+                    static_cast<uintptr_t>(static_cast<uint32_t>(sub_8F0680())) + 848u);
+                const int activeCam = sub_974460(PtrToAddr(sub_5F2A60()));
+                sub_9C9460(activeCam, static_cast<int>(10.0f * scale));
+            }
+            else
+            {
+                ApplyOnFootMoveInput(PtrToAddr(self), stickX, stickY, isPressed, isAnalogPad, byte_20DCAAE, true);
+            }
+            break;
+
+        default:
+            break;
+        }
     }
 }
 
@@ -148,13 +2238,8 @@ FadeManager *FadeManager::GetInstance()
 FadeManager::FadeManager()
     : m_contexts{nullptr, nullptr, nullptr}
 {
-    uint8_t zeroCtx[36];
-    std::memset(zeroCtx, 0, sizeof(zeroCtx));
-    g4_std::vector_FadeContext_eec450::M_fill_insert(
-        reinterpret_cast<int *>(&m_contexts),
-        nullptr,
-        2,
-        reinterpret_cast<int *>(zeroCtx));
+    FadeContext zeroCtx{};
+    FillInsertFadeContextVector(m_contexts, nullptr, 2, &zeroCtx);
 }
 
 // Binary VA: 0x9657f0 (D1) / 0x967150 (D0)
@@ -173,30 +2258,23 @@ bool FadeManager::IsFullyIdle() const
 // Binary VA: 0x977b30
 bool FadeManager::IsRenderingFullyOpaque() const
 {
-    if (m_activeContext == nullptr)
-        return false;
-    return static_cast<const uint32_t *>(m_activeContext)[7] == 255;
+    const auto *ctx = static_cast<const FadeContext *>(m_activeContext);
+    return ctx != nullptr && ctx->m_alpha == 255;
 }
 
 // Binary VA: 0x977ac0
 void FadeManager::Draw()
 {
-    uint32_t *ctx = static_cast<uint32_t *>(m_activeContext);
-    if (byte_20D186A != 0)
-    {
-        if (ctx == nullptr || ctx[7] == 255)
-            return;
-    }
-    else if (ctx == nullptr)
-    {
+    auto *ctx = static_cast<FadeContext *>(m_activeContext);
+    if (ctx == nullptr)
         return;
-    }
+    if (byte_20D186A != 0 && ctx->m_alpha == 255)
+        return;
 
-    uint32_t nextState = ctx[2];
-    if (nextState != 0 || ctx[1] != 0)
+    if (ctx->m_targetState != 0 || ctx->m_currentState != 0)
     {
-        ctx[1] = nextState;
-        sub_638290(static_cast<int>(ctx[7]));
+        ctx->m_currentState = ctx->m_targetState;
+        sub_638290(ctx->m_alpha);
     }
 }
 
@@ -234,28 +2312,8 @@ BehaviorManager::BehaviorManager()
 // Binary VA: 0x9ac0d0 (D1) / 0x9ac180 (D0)
 BehaviorManager::~BehaviorManager()
 {
-    auto *header = reinterpret_cast<G4RbNodeBase *>(&m_behaviors.m_headerColor);
-    for (auto *node = static_cast<G4RbNodeBase *>(m_behaviors.m_left);
-         node != header;
-         node = RbTreeIncrement(node))
-    {
-        void **behavior = *reinterpret_cast<void ***>(reinterpret_cast<uint8_t *>(node) + 20);
-        if (behavior != nullptr)
-        {
-            sub_96DF10(behavior);
-            opDelete(behavior);
-        }
-    }
-    g4_std::Rb_tree_string_pair_string_const_b47fdd::M_erase(
-        &m_behaviors,
-        m_behaviors.m_parent);
-    m_behaviors.m_left = &m_behaviors.m_headerColor;
-    m_behaviors.m_right = &m_behaviors.m_headerColor;
-    m_behaviors.m_parent = nullptr;
-    m_behaviors.m_nodeCount = 0;
-    g4_std::Rb_tree_string_pair_string_const_b47fdd::M_erase(
-        &m_behaviors,
-        nullptr);
+    ClearBehaviorManagerMap(this);
+    g4_std::Rb_tree_string_pair_string_const_b47fdd::M_erase(&m_behaviors, nullptr);
 }
 
 // ============================================================================
@@ -328,7 +2386,7 @@ CinematicManager::CinematicManager()
     , m_list100()
     , m_ref108(nullptr)
 {
-    sub_A6C280(GetEventManagerSingleton(), 13, this);
+    sub_A6C280(PtrToAddr(GetEventManagerSingleton()), 13, this);
     dword_20C1800[0] = *reinterpret_cast<uint32_t *>(
         static_cast<uintptr_t>(dword_20D90F0) + 540u * dword_20BAD70 + 152u);
 }
@@ -336,7 +2394,7 @@ CinematicManager::CinematicManager()
 // Binary VA: 0x992de0 (D1) / 0x992fd0 (D0), Thn4: 0x992dd0 / 0x992fc0
 CinematicManager::~CinematicManager()
 {
-    sub_A6C300(GetEventManagerSingleton(), 13, reinterpret_cast<uint32_t *>(static_cast<IEventListener *>(this)));
+    sub_A6C300(PtrToAddr(GetEventManagerSingleton()), 13, PtrToAddr(static_cast<IEventListener *>(this)));
     if (m_ref108 != nullptr)
         sub_5459C0(static_cast<volatile int32_t *>(m_ref108));
     DestroyRawListNodes(m_list100);
@@ -364,5837 +2422,2481 @@ CinematicManager::~CinematicManager()
 // Binary VA: 0x99c9c0
 void CinematicManager::onEvent(const IEvent *evt, const EventManager *)
 {
-    const uint32_t *evWords = reinterpret_cast<const uint32_t *>(evt);
+    const auto *evWords = reinterpret_cast<const uint32_t *>(evt);
     if (G4_VCALL<int>(evWords, 8) != 13)
         return;
 
     const uint32_t btnId = evWords[3];
-    if (btnId == 27)
+    if (btnId == 27 && evWords[2] == 2)
     {
-        if (evWords[2] == 2)
-        {
-            if (m_frameCounter <= 0)
-            {
-                sub_99C580(
-                    this,
-                    0.0L,
-                    evt);
-            }
-            m_isPlaying = false;
-        }
+        if (m_frameCounter <= 0)
+            sub_99C580(this, 0.0L, evt);
+        m_isPlaying = false;
     }
     else if (btnId == 17 && evWords[2] == 2)
     {
-        if (byte_20D4980 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4980)) != 0)
-        {
-            sub_82DAB0(&dword_20D49A0);
-            _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4980));
-            __cxa_atexit(reinterpret_cast<void (*)(void *)>(&sub_835490), &dword_20D49A0, &unk_20D1280);
-        }
+        (void)GetGameFlowManagerSingleton();
         sub_82AB40();
     }
 }
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
-#include "Core/Utils/G4VtableBind.h"
-G4_BIND_VTABLE(off_2066908, _ZTV15BehaviorManager, 8); // [ZTV] 0x2066908
+G4_BIND_VTABLE(off_2066908, _ZTV15BehaviorManager, 8);  // [ZTV] 0x2066908
 G4_BIND_VTABLE(off_2067068, _ZTV16CinematicManager, 8); // [ZTV] 0x2067068
-G4_BIND_VTABLE(off_206707C, _ZTV16CinematicManager, 28); // [ZTV] 0x206707c
-G4_BIND_VTABLE(off_2067090, _ZTV11FadeManager, 8); // [ZTV] 0x2067090
+G4_BIND_VTABLE(off_206707C, _ZTV16CinematicManager, 28);// [ZTV] 0x206707c
+G4_BIND_VTABLE(off_2067090, _ZTV11FadeManager, 8);      // [ZTV] 0x2067090
 // Bound 4 in-TU GlobalSymbols off_XXXX aliases
 // === P3A_VTABLE_BIND_END ===
 
 // ============================================================================
-// Extracted from TU17 & TU18 (Wave 3D-1 Pure Move)
+// Wave 3D-1 Option A/B Export Wrappers for sources/Recovered/*.c
 // ============================================================================
 
-extern "C" void g4r_96f440(void);
-extern "C" void g4r_976d60(void);
-extern "C" void g4r_9947e0(void);
-extern "C" void g4r_99c580(void);
-extern "C" void g4r_9abf10(void);
-extern "C" void g4r_9abfa0(void);
-extern "C" void g4r_9b0ec0(void);
-extern "C" void g4r_9bc7d0(void);
-extern "C" void g4r_9f3aa0(void);
-extern "C" void g4r_9f4720(void);
-extern "C" void g4r_9fe1a0(void);
-extern "C" void g4r_a6dca0(void);
-
-// ----------------------------------------------------------------------------
-// Function: sub_966250  (binary VA: 0x966250)
-// Original: sub_966250
-// ----------------------------------------------------------------------------
-void sub_966250(vox::Handle::Self *a1, vox::Handle::Self *a2, int a3)
+// Binary VA: 0x96f440
+extern "C" void g4w3d1_96f440(int32_t g4p_a1, int32_t *g4p_a2)
 {
-  int v3;
-
-  if ( a3 == 4 )
-  {
-    v3 = (int)(float)((float)((float)*((int *)a2 + 17) * 0.01f) * (float)(int32_t)(-*((uint32_t *)a2 + 16)));
-    if ( (int)__builtin_abs(v3) > 150 )
-      v3 = ((v3 >> 31) & 0xFFFFFED4) + 150;
-    *((uint32_t *)a2 + 16) = v3;
-    if ( (uint8_t)vox::Handle::opEq(a1, a2) != 0 )
-      *((uint8_t *)a2 + 73) = 1;
-  }
+    LoadBehaviorsFromFile(static_cast<BehaviorManager *>(AddrToPtr(g4p_a1)),
+                          reinterpret_cast<const G4CowStringRaw *>(g4p_a2));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9664E0  (binary VA: 0x9664e0)
-// Original: sub_9664E0
-// ----------------------------------------------------------------------------
-unsigned int sub_9664E0(char *a1, char *a2, uint32_t *a3)
+// Binary VA: 0x9947e0
+extern "C" uint32_t *g4w3d1_9947e0(int32_t g4p_arg0)
 {
-  bool v4;
-  unsigned int result;
-  char *v6;
-  uint32_t *v7;
+    return RestoreEntitiesAfterCinematic(static_cast<CinematicManager *>(AddrToPtr(g4p_arg0)));
+}
 
-  v4 = a2 == a1;
-  result = (unsigned int)(uintptr_t)(a3);
-  if ( !v4 )
-  {
-    v6 = a1;
-    v7 = a3;
-    do
+// Binary VA: 0x9abfa0
+extern "C" int32_t g4w3d1_9abfa0()
+{
+    ClearBehaviorManagerMap(BehaviorManager::GetInstance());
+    return 0;
+}
+
+// Binary VA: 0x9b0ec0
+extern "C" void g4w3d1_9b0ec0(int32_t **g4p_eax0, int32_t g4p_edx0, int32_t g4p_a3)
+{
+    (void)g4p_a3;
+    CaptureCameraKeyframe(reinterpret_cast<CinematicManager *>(g4p_eax0), g4p_edx0);
+}
+
+// Binary VA: 0x9f3aa0
+extern "C" void g4w3d1_9f3aa0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3)
+{
+    SetCinematicPlaybackState(static_cast<CinematicManager *>(AddrToPtr(g4p_a1)), g4p_a2, g4p_a3);
+}
+
+// Binary VA: 0x9f4720
+extern "C" int32_t g4w3d1_9f4720(int32_t g4p_a1)
+{
+    return StopAndCleanupCinematic(static_cast<CinematicManager *>(AddrToPtr(g4p_a1)));
+}
+
+// ============================================================================
+// Cleaned TU17 & TU18 Functions (Exported Link Signatures Preserved)
+// ============================================================================
+
+// Binary VA: 0x966250
+// Vox sound completion callback for CinematicDialog (event 4).
+void sub_966250(vox::Handle::Self *handle, vox::Handle::Self *userData, int eventType)
+{
+    if (eventType != 4)
+        return;
+
+    auto *dialog = reinterpret_cast<CinematicDialog *>(userData);
+    int32_t scaledTailMs = static_cast<int32_t>(
+        (static_cast<float>(dialog->m_audioTailPct) * 0.01f) * static_cast<float>(-dialog->m_audioTimerMs));
+    if (std::abs(scaledTailMs) > 150)
+        scaledTailMs = (scaledTailMs < 0) ? -150 : 150;
+    dialog->m_audioTimerMs = scaledTailMs;
+
+    if (static_cast<uint8_t>(vox::Handle::opEq(handle, userData)) != 0)
+        dialog->m_audioFinished = 1;
+}
+
+// Binary VA: 0x9664e0
+// std::uninitialized_copy<FadeContext*, FadeContext*>
+unsigned int sub_9664E0(char *first, char *last, uint32_t *dst)
+{
+    FadeContext *end = UninitializedCopyFadeContexts(
+        reinterpret_cast<const FadeContext *>(first),
+        reinterpret_cast<const FadeContext *>(last),
+        reinterpret_cast<FadeContext *>(dst));
+    return static_cast<unsigned int>(reinterpret_cast<uintptr_t>(end));
+}
+
+// Binary VA: 0x967150
+// FadeManager::~FadeManager() [D0]
+void sub_967150(void **selfPtr)
+{
+    auto *self = reinterpret_cast<FadeManager *>(selfPtr);
+    self->FadeManager::~FadeManager();
+    opDelete(self);
+}
+
+// Binary VA: 0x9672d0
+// std::_Rb_tree<string, pair<const string, Behavior*>>::_M_insert_
+int *sub_9672D0(int *outIter, int treeAddr, int leftHint, int parentAddr, int pairAddr)
+{
+    auto *tree = static_cast<G4RbTreeRaw *>(AddrToPtr(treeAddr));
+    auto *header = reinterpret_cast<G4RbStringBehaviorNode *>(&tree->m_headerColor);
+    auto *parent = static_cast<G4RbStringBehaviorNode *>(AddrToPtr(parentAddr));
+    const auto *srcPair = static_cast<const uint32_t *>(AddrToPtr(pairAddr));
+
+    bool insertLeft = true;
+    if (leftHint == 0 && parent != header)
+        insertLeft = (static_cast<int32_t>(g4_std::string::compare_str(srcPair, &parent->key)) < 0);
+
+    auto *newNode = AllocRaw<G4RbStringBehaviorNode>(sizeof(G4RbStringBehaviorNode));
+    if (newNode != reinterpret_cast<G4RbStringBehaviorNode *>(static_cast<uintptr_t>(-16)))
     {
-      if ( v7 != nullptr )
-      {
-        *v7 = *(uint32_t *)v6;
-        v7[1] = *((uint32_t *)v6 + 1);
-        v7[2] = *((uint32_t *)v6 + 2);
-        v7[3] = *((uint32_t *)v6 + 3);
-        v7[4] = *((uint32_t *)v6 + 4);
-        v7[5] = *((uint32_t *)v6 + 5);
-        v7[6] = *((uint32_t *)v6 + 6);
-        v7[7] = *((uint32_t *)v6 + 7);
-        v7[8] = *((uint32_t *)v6 + 8);
-      }
-      v6 += 36;
-      v7 += 9;
+        g4_std::string::construct_copy(&newNode->key, const_cast<uint32_t *>(srcPair));
+        newNode->behavior = reinterpret_cast<BehaviorEntry *>(static_cast<uintptr_t>(srcPair[1]));
     }
-    while ( v6 != a2 );
-    return (unsigned int)(uintptr_t)(&a3[((unsigned int)(v6 - (a1 + 36)) >> 2) + 9]);
-  }
-  return result;
+
+    sub_1904970(insertLeft ? 1 : 0, newNode, parent, header);
+    ++tree->m_nodeCount;
+    *outIter = PtrToAddr(newNode);
+    return outIter;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_967150  (binary VA: 0x967150)
-// Original: FadeManager::~FadeManager() [D0]
-// ----------------------------------------------------------------------------
-void sub_967150(void **a1)
+// Binary VA: 0x967b50
+// std::_Rb_tree<uint32_t, pair<const uint32_t, int32_t>>::_M_erase
+void sub_967B50(int, uint32_t *root)
 {
-  auto *self = reinterpret_cast<FadeManager *>(a1);
-  self->FadeManager::~FadeManager();
-  opDelete(self);
+    EraseUintIntRbTree(reinterpret_cast<G4RbNodeBase *>(root));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9672D0  (binary VA: 0x9672d0)
-// Original: sub_9672D0
-// ----------------------------------------------------------------------------
-int * sub_9672D0(int *a1, int a2, int a3, int a4, int a5)
+// Binary VA: 0x969dd0
+// std::_Rb_tree<string, pair<const string, Behavior*>>::_M_insert_unique
+int sub_969DD0(int outPairAddr, uint32_t *treeWords, int pairAddr)
 {
-  int v7;
-  int v8;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
+    auto *tree = reinterpret_cast<G4RbTreeRaw *>(treeWords);
+    auto *header = reinterpret_cast<G4RbStringBehaviorNode *>(&tree->m_headerColor);
+    auto *outPair = static_cast<uint32_t *>(AddrToPtr(outPairAddr));
+    const auto *srcPair = static_cast<const uint32_t *>(AddrToPtr(pairAddr));
 
-  v7 = a2 + 4;
-  LOBYTE(v12) = 1;
-  v13 = v7;
-  if ( a3 == 0 && a4 != v7 )
-    v12 = g4_std::string::compare_str(a5, a4 + 16) >> 31;
-  v8 = opNew(0x18u);
-  if ( v8 != -16 )
-  {
-    v10 = v8;
-    g4_std::string::construct_copy(v8 + 16, a5);
-    v8 = v10;
-    *(uint32_t *)(v10 + 20) = *(uint32_t *)(a5 + 4);
-  }
-  v11 = v8;
-  sub_1904970(v12, v8, a4, v13);
-  ++*(uint32_t *)(a2 + 20);
-  *a1 = v11;
-  return a1;
-}
+    auto *curr = static_cast<G4RbStringBehaviorNode *>(tree->m_parent);
+    G4RbStringBehaviorNode *parent = header;
+    bool wentLeft = true;
 
-// ----------------------------------------------------------------------------
-// Function: sub_967B50  (binary VA: 0x967b50)
-// Original: sub_967B50
-// ----------------------------------------------------------------------------
-void sub_967B50(int a1, uint32_t *a2)
-{
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  uint32_t *v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  uint32_t *v15;
-  uint32_t *v16;
-  uint32_t *v17;
-  uint32_t *v18;
-  uint32_t *v19;
-  uint32_t *v20;
-  uint32_t *v21;
-  uint32_t *v22;
-  uint32_t *v23;
-  uint32_t *v24;
-  uint32_t *v25;
-
-  v25 = a2;
-  if ( a2 != nullptr )
-  {
-    while ( 1 )
+    while (curr != nullptr)
     {
-      v2 = (uint32_t *)v25[3];
-      v20 = v2;
-      if ( v2 != nullptr )
-      {
-        while ( 1 )
+        parent = curr;
+        wentLeft = (static_cast<int32_t>(g4_std::string::compare_str(srcPair, &curr->key)) < 0);
+        curr = reinterpret_cast<G4RbStringBehaviorNode *>(wentLeft ? curr->base.left : curr->base.right);
+    }
+
+    G4RbStringBehaviorNode *checkNode = parent;
+    if (wentLeft)
+    {
+        if (parent == static_cast<G4RbStringBehaviorNode *>(tree->m_left))
         {
-          v3 = (uint32_t *)v2[3];
-          v21 = v3;
-          if ( v3 != nullptr )
-          {
-            while ( 1 )
-            {
-              v4 = (uint32_t *)v3[3];
-              v22 = v4;
-              if ( v4 != nullptr )
-              {
-                while ( 1 )
-                {
-                  v5 = (uint32_t *)v4[3];
-                  v23 = v5;
-                  if ( v5 != nullptr )
-                  {
-                    while ( 1 )
-                    {
-                      v6 = (uint32_t *)v5[3];
-                      v24 = v6;
-                      if ( v6 != nullptr )
-                      {
-                        while ( 1 )
-                        {
-                          v7 = (uint32_t *)v6[3];
-                          v19 = v7;
-                          if ( v7 != nullptr )
-                          {
-                            while ( 1 )
-                            {
-                              v8 = (uint32_t *)v7[3];
-                              if ( v8 != nullptr )
-                              {
-                                while ( 1 )
-                                {
-                                  v9 = (uint32_t *)v8[3];
-                                  if ( v9 != nullptr )
-                                  {
-                                    while ( 1 )
-                                    {
-                                      sub_967B50(a1, v9[3]);
-                                      v18 = (uint32_t *)v9[2];
-                                      opDelete(v9);
-                                      if ( v18 == nullptr )
-                                        break;
-                                      v9 = v18;
-                                    }
-                                  }
-                                  v10 = (uint32_t *)v8[2];
-                                  opDelete(v8);
-                                  if ( v10 == nullptr )
-                                    break;
-                                  v8 = v10;
-                                }
-                              }
-                              v11 = (uint32_t *)v19[2];
-                              opDelete(v19);
-                              if ( v11 == nullptr )
-                                break;
-                              v19 = v11;
-                              v7 = v11;
-                            }
-                          }
-                          v12 = (uint32_t *)v24[2];
-                          opDelete(v24);
-                          if ( v12 == nullptr )
-                            break;
-                          v24 = v12;
-                          v6 = v12;
-                        }
-                      }
-                      v13 = (uint32_t *)v23[2];
-                      opDelete(v23);
-                      if ( v13 == nullptr )
-                        break;
-                      v23 = v13;
-                      v5 = v13;
-                    }
-                  }
-                  v14 = (uint32_t *)v22[2];
-                  opDelete(v22);
-                  if ( v14 == nullptr )
-                    break;
-                  v22 = v14;
-                  v4 = v14;
-                }
-              }
-              v15 = (uint32_t *)v21[2];
-              opDelete(v21);
-              if ( v15 == nullptr )
-                break;
-              v21 = v15;
-              v3 = v15;
-            }
-          }
-          v16 = (uint32_t *)v20[2];
-          opDelete(v20);
-          if ( v16 == nullptr )
-            break;
-          v20 = v16;
-          v2 = v16;
+            int32_t inserted = 0;
+            sub_9672D0(&inserted, PtrToAddr(tree), 0, PtrToAddr(parent), pairAddr);
+            outPair[0] = static_cast<uint32_t>(inserted);
+            reinterpret_cast<uint8_t *>(outPair)[4] = 1;
+            return outPairAddr;
         }
-      }
-      v17 = (uint32_t *)v25[2];
-      opDelete(v25);
-      if ( v17 == nullptr )
-        break;
-      v25 = v17;
+        checkNode = reinterpret_cast<G4RbStringBehaviorNode *>(RbTreeDecrement(&parent->base));
     }
-  }
+
+    if (static_cast<int32_t>(g4_std::string::compare_str(&checkNode->key, srcPair)) < 0)
+    {
+        const bool insertLeft =
+            (parent == header) ||
+            (static_cast<int32_t>(g4_std::string::compare_str(srcPair, &parent->key)) < 0);
+
+        auto *newNode = AllocRaw<G4RbStringBehaviorNode>(sizeof(G4RbStringBehaviorNode));
+        if (newNode != reinterpret_cast<G4RbStringBehaviorNode *>(static_cast<uintptr_t>(-16)))
+        {
+            g4_std::string::construct_copy(&newNode->key, const_cast<uint32_t *>(srcPair));
+            newNode->behavior = reinterpret_cast<BehaviorEntry *>(static_cast<uintptr_t>(srcPair[1]));
+        }
+        sub_1904970(insertLeft ? 1 : 0, newNode, parent, header);
+        ++tree->m_nodeCount;
+        outPair[0] = static_cast<uint32_t>(PtrToAddr(newNode));
+        reinterpret_cast<uint8_t *>(outPair)[4] = 1;
+        return outPairAddr;
+    }
+
+    outPair[0] = static_cast<uint32_t>(PtrToAddr(checkNode));
+    reinterpret_cast<uint8_t *>(outPair)[4] = 0;
+    return outPairAddr;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_969DD0  (binary VA: 0x969dd0)
-// Original: sub_969DD0
-// ----------------------------------------------------------------------------
-int sub_969DD0(int a1, uint32_t *a2, int a3)
+// Binary VA: 0x96aa40
+// FadeManager singleton m_contexts _M_fill_insert specialization
+int sub_96AA40(int posAddr, unsigned int count, int *valueWords)
 {
-  int v3;
-  int v4;
-  int v5;
-  char v6;
-  int v7;
-  int v9;
-  int v10;
-  int v11;
-  int v12;
-  int v15;
-  uint32_t *v16;
-  int v17[8];
-
-  v3 = a1;
-  v4 = a2[2];
-  v16 = a2 + 1;
-  if ( v4 == 0 )
-  {
-    v4 = (int)(uintptr_t)(a2 + 1);
-    goto LABEL_12;
-  }
-  while ( 1 )
-  {
-    v7 = v4 + 16;
-    if ( (int)g4_std::string::compare_str(a3, v4 + 16) >= 0 )
-      break;
-    v5 = *(uint32_t *)(v4 + 8);
-    v6 = 1;
-    if ( v5 == 0 )
-      goto LABEL_7;
-LABEL_4:
-    v4 = v5;
-  }
-  v5 = *(uint32_t *)(v4 + 12);
-  v6 = 0;
-  if ( v5 != 0 )
-    goto LABEL_4;
-LABEL_7:
-  v3 = a1;
-  v15 = v4;
-  if ( v6 == 0 )
-    goto LABEL_8;
-LABEL_12:
-  if ( a2[3] == v4 )
-  {
-    sub_9672D0(v17, (int)(uintptr_t)(a2), 0, v4, a3);
-    v10 = v17[0];
-    *(uint8_t *)(v3 + 4) = 1;
-    *(uint32_t *)v3 = v10;
-    return v3;
-  }
-  else
-  {
-    v9 = sub_19048F0(v4);
-    v7 = v9 + 16;
-    v15 = v4;
-    v4 = v9;
-LABEL_8:
-    if ( (int)g4_std::string::compare_str(v7, a3) >= 0 )
-    {
-      *(uint32_t *)v3 = v4;
-      *(uint8_t *)(v3 + 4) = 0;
-      return v3;
-    }
-    LOBYTE(v11) = 1;
-    if ( v16 != (uint32_t *)v15 )
-      v11 = g4_std::string::compare_str(a3, v15 + 16) >> 31;
-    v12 = opNew(0x18u);
-    if ( v12 != -16 )
-    {
-      g4_std::string::construct_copy(v12 + 16, a3);
-      *(uint32_t *)(v12 + 20) = *(uint32_t *)(a3 + 4);
-    }
-    sub_1904970(v11, v12, v15, v16);
-    *(uint32_t *)v3 = v12;
-    *(uint8_t *)(v3 + 4) = 1;
-    ++a2[5];
-    return v3;
-  }
+    auto *mgr = reinterpret_cast<FadeManager *>(&dword_20D5DA8);
+    FadeContext *ret = FillInsertFadeContextVector(
+        mgr->m_contexts,
+        static_cast<FadeContext *>(AddrToPtr(posAddr)),
+        count,
+        reinterpret_cast<const FadeContext *>(valueWords));
+    return PtrToAddr(ret);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_96AA40  (binary VA: 0x96aa40)
-// Original: sub_96AA40
-// ----------------------------------------------------------------------------
-int sub_96AA40(int result, unsigned int a2, int *a3)
-{
-  char *v3;
-  int v4;
-  int v5;
-  size_t v6;
-  uint32_t *v7;
-  unsigned int v8;
-  int v9;
-  bool v10;
-  unsigned int v11;
-  int v12;
-  int *v13;
-  unsigned int i;
-  int v15;
-  uint32_t *v16;
-  char *v17;
-  int v18;
-  int v19;
-  char *v20;
-  uint32_t *v21;
-  size_t v22;
-  int v23;
-  char *v24;
-  char *v25;
-  int v26;
-  unsigned int v27;
-  unsigned int v28;
-  int v29;
-  int v30;
-  size_t v31;
-  size_t v32;
-  struct alignas(4) {
-    int v33;
-    int v34;
-    int v35;
-    int v36;
-    int v37;
-    int v38;
-    int v39;
-    int v40;
-    int v41;
-  } s_v33;
-
-  v3 = (char *)result;
-  v4 = result;
-  if ( a2 == 0 )
-    return result;
-  v5 = dword_20D5DB8;
-  if ( a2 <= 954437177 * ((dword_20D5DBC - dword_20D5DB8) >> 2) )
-  {
-    s_v33.v33 = *a3;
-    s_v33.v34 = a3[1];
-    s_v33.v35 = a3[2];
-    s_v33.v36 = a3[3];
-    s_v33.v37 = a3[4];
-    s_v33.v38 = a3[5];
-    s_v33.v39 = a3[6];
-    s_v33.v40 = a3[7];
-    s_v33.v41 = a3[8];
-    v28 = 954437177 * ((dword_20D5DB8 - result) >> 2);
-    if ( a2 < v28 )
-    {
-      v26 = result;
-      v23 = dword_20D5DB8 - 36 * a2;
-      v30 = 36 * a2;
-      sub_9664E0((char *)v23, (char *)dword_20D5DB8, (uint32_t *)dword_20D5DB8);
-      dword_20D5DB8 += v30;
-      result = 954437177 * ((v23 - v26) >> 2);
-      if ( result > 0 )
-      {
-        do
-        {
-          v23 -= 36;
-          v5 -= 36;
-          --result;
-          *(uint32_t *)v5 = *(uint32_t *)v23;
-          *(uint32_t *)(v5 + 4) = *(uint32_t *)(v23 + 4);
-          *(uint32_t *)(v5 + 8) = *(uint32_t *)(v23 + 8);
-          *(uint32_t *)(v5 + 12) = *(uint32_t *)(v23 + 12);
-          *(uint32_t *)(v5 + 16) = *(uint32_t *)(v23 + 16);
-          *(uint32_t *)(v5 + 20) = *(uint32_t *)(v23 + 20);
-          *(uint32_t *)(v5 + 24) = *(uint32_t *)(v23 + 24);
-          *(uint32_t *)(v5 + 28) = *(uint32_t *)(v23 + 28);
-          *(uint8_t *)(v5 + 32) = *(uint8_t *)(v23 + 32);
-        }
-        while ( result != 0 );
-      }
-      if ( v26 != v26 + v30 )
-      {
-        result = (int)(uintptr_t)(&s_v33.v33);
-        do
-        {
-          *(uint32_t *)v4 = s_v33.v33;
-          *(uint32_t *)(v4 + 4) = s_v33.v34;
-          *(uint32_t *)(v4 + 8) = s_v33.v35;
-          *(uint32_t *)(v4 + 12) = s_v33.v36;
-          *(uint32_t *)(v4 + 16) = s_v33.v37;
-          *(uint32_t *)(v4 + 20) = s_v33.v38;
-          *(uint32_t *)(v4 + 24) = s_v33.v39;
-          *(uint32_t *)(v4 + 28) = s_v33.v40;
-          *(uint8_t *)(v4 + 32) = s_v33.v41;
-          v4 += 36;
-        }
-        while ( v26 + v30 != v4 );
-      }
-    }
-    else
-    {
-      v6 = a2 - v28;
-      v7 = (uint32_t *)dword_20D5DB8;
-      v31 = v6;
-      if ( v6 != 0 )
-      {
-        do
-        {
-          if ( v7 != nullptr )
-          {
-            *v7 = s_v33.v33;
-            v7[1] = s_v33.v34;
-            v7[2] = s_v33.v35;
-            v7[3] = s_v33.v36;
-            v7[4] = s_v33.v37;
-            v7[5] = s_v33.v38;
-            v7[6] = s_v33.v39;
-            v7[7] = s_v33.v40;
-            v7[8] = s_v33.v41;
-          }
-          v7 += 9;
-          --v6;
-        }
-        while ( v6 != 0 );
-        v7 = (uint32_t *)dword_20D5DB8;
-      }
-      v24 = v3;
-      dword_20D5DB8 = (int)(uintptr_t)(&v7[9 * v31]);
-      sub_9664E0(v3, (char *)v5, (uint32_t *)dword_20D5DB8);
-      result = 36 * v28;
-      dword_20D5DB8 += 36 * v28;
-      if ( v24 != (char *)v5 )
-      {
-        result = (int)(uintptr_t)(&s_v33.v33);
-        do
-        {
-          *(uint32_t *)v4 = s_v33.v33;
-          *(uint32_t *)(v4 + 4) = s_v33.v34;
-          *(uint32_t *)(v4 + 8) = s_v33.v35;
-          *(uint32_t *)(v4 + 12) = s_v33.v36;
-          *(uint32_t *)(v4 + 16) = s_v33.v37;
-          *(uint32_t *)(v4 + 20) = s_v33.v38;
-          *(uint32_t *)(v4 + 24) = s_v33.v39;
-          *(uint32_t *)(v4 + 28) = s_v33.v40;
-          *(uint8_t *)(v4 + 32) = s_v33.v41;
-          v4 += 36;
-        }
-        while ( v5 != v4 );
-      }
-    }
-    return result;
-  }
-  v8 = 954437177 * ((dword_20D5DB8 - dword_20D5DB4) >> 2);
-  if ( a2 > 119304647 - v8 )
-    sub_1900180("vector::_M_fill_insert");
-  v9 = a2;
-  if ( v8 >= a2 )
-    v9 = 954437177 * ((dword_20D5DB8 - dword_20D5DB4) >> 2);
-  v10 = __CFADD__(v9, v8);
-  v11 = v9 + v8;
-  if ( v10 || v11 > 0x71C71C7 )
-  {
-    v32 = 0xFFFFFFFC;
-    v22 = 0xFFFFFFFC;
-    v12 = 954437177 * ((int)(uintptr_t)(&v3[-dword_20D5DB4]) >> 2);
-  }
-  else
-  {
-    v12 = 954437177 * ((result - dword_20D5DB4) >> 2);
-    if ( v11 == 0 )
-    {
-      v32 = 0;
-      v29 = 0;
-      goto LABEL_20;
-    }
-    v32 = 36 * v11;
-    v22 = 36 * v11;
-  }
-  v27 = a2;
-  v25 = v3;
-  v29 = opNew(v22);
-  a2 = v27;
-  v3 = v25;
-LABEL_20:
-  v13 = (int *)(v29 + 36 * v12);
-  for ( i = a2; i != 0; --i )
-  {
-    if ( v13 != nullptr )
-    {
-      *v13 = *a3;
-      v13[1] = a3[1];
-      v13[2] = a3[2];
-      v13[3] = a3[3];
-      v13[4] = a3[4];
-      v13[5] = a3[5];
-      v13[6] = a3[6];
-      v13[7] = a3[7];
-      v13[8] = a3[8];
-    }
-    v13 += 9;
-  }
-  v15 = dword_20D5DB4;
-  v16 = (uint32_t *)v29;
-  if ( v3 != (char *)dword_20D5DB4 )
-  {
-    v17 = (char *)dword_20D5DB4;
-    do
-    {
-      if ( v16 != nullptr )
-      {
-        *v16 = *(uint32_t *)v17;
-        v16[1] = *((uint32_t *)v17 + 1);
-        v16[2] = *((uint32_t *)v17 + 2);
-        v16[3] = *((uint32_t *)v17 + 3);
-        v16[4] = *((uint32_t *)v17 + 4);
-        v16[5] = *((uint32_t *)v17 + 5);
-        v16[6] = *((uint32_t *)v17 + 6);
-        v16[7] = *((uint32_t *)v17 + 7);
-        v16[8] = *((uint32_t *)v17 + 8);
-      }
-      v17 += 36;
-      v16 += 9;
-    }
-    while ( v3 != v17 );
-    v16 = (uint32_t *)(v29 + 4 * ((unsigned int)(uintptr_t)(&v3[-v15 - 36]) >> 2) + 36);
-  }
-  v18 = dword_20D5DB8;
-  v19 = (int)(uintptr_t)(&v16[9 * a2]);
-  if ( v3 != (char *)dword_20D5DB8 )
-  {
-    v20 = v3;
-    v21 = (uint32_t *)v19;
-    do
-    {
-      if ( v21 != nullptr )
-      {
-        *v21 = *(uint32_t *)v20;
-        v21[1] = *((uint32_t *)v20 + 1);
-        v21[2] = *((uint32_t *)v20 + 2);
-        v21[3] = *((uint32_t *)v20 + 3);
-        v21[4] = *((uint32_t *)v20 + 4);
-        v21[5] = *((uint32_t *)v20 + 5);
-        v21[6] = *((uint32_t *)v20 + 6);
-        v21[7] = *((uint32_t *)v20 + 7);
-        v21[8] = *((uint32_t *)v20 + 8);
-      }
-      v20 += 36;
-      v21 += 9;
-    }
-    while ( (char *)v18 != v20 );
-    v19 += 4 * ((unsigned int)(v18 - (uint32_t)(uintptr_t)(v3 + 36)) >> 2) + 36;
-  }
-  if ( dword_20D5DB4 != 0 )
-    opDelete((void *)dword_20D5DB4);
-  dword_20D5DB8 = v19;
-  dword_20D5DB4 = v29;
-  dword_20D5DBC = v32 + v29;
-  return v32 + v29;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_96AEC0  (binary VA: 0x96aec0)
-// Original: FadeManager::FadeManager() [0-arg .bss clone]
-// ----------------------------------------------------------------------------
+// Binary VA: 0x96aec0
+// FadeManager::FadeManager() [0-arg .bss clone]
 int sub_96AEC0()
 {
-  new (&dword_20D5DA8) FadeManager();
-  return 0;
+    new (&dword_20D5DA8) FadeManager();
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_96B280  (binary VA: 0x96b280)
-// Original: sub_96B280
-// ----------------------------------------------------------------------------
-int * sub_96B280(int *a1, uint32_t *a2, int a3, int a4)
+// Binary VA: 0x96b280
+// std::_Rb_tree<string, pair<const string, Behavior*>>::_M_insert_unique_ (hinted)
+int *sub_96B280(int *outIter, uint32_t *treeWords, int hintAddr, int pairAddr)
 {
-  int v6;
-  int v8;
-  int v9;
-  char v10;
-  char v11;
-  int v12;
-  int v13;
-  int v14;
-  union { int v15; char v16; };
-  union { int v17; int v18; int v19; };
-  union { uint32_t *v20; int v21; };
-  int v22;
-  alignas(8) uint32_t v23[5];
+    auto *tree = reinterpret_cast<G4RbTreeRaw *>(treeWords);
+    auto *header = reinterpret_cast<G4RbStringBehaviorNode *>(&tree->m_headerColor);
+    auto *hint = static_cast<G4RbStringBehaviorNode *>(AddrToPtr(hintAddr));
+    const auto *srcPair = static_cast<const uint32_t *>(AddrToPtr(pairAddr));
 
-  v20 = a2 + 1;
-  if ( (uint32_t *)a3 == a2 + 1 )
-  {
-    if ( a2[5] != 0 )
-    {
-      v21 = a2[4];
-      if ( (int)g4_std::string::compare_str(v21 + 16, a4) < 0 )
-      {
-        LOBYTE(v9) = 1;
-        if ( a3 != v21 )
-          v9 = g4_std::string::compare_str(a4, v21 + 16) >> 31;
-        v16 = v9;
-        v6 = opNew(0x18u);
-        v10 = v16;
-        if ( v6 != -16 )
+    auto allocAndLink = [&](bool insertLeft, G4RbStringBehaviorNode *parent, G4RbStringBehaviorNode *hdr) -> int * {
+        auto *newNode = AllocRaw<G4RbStringBehaviorNode>(sizeof(G4RbStringBehaviorNode));
+        if (newNode != reinterpret_cast<G4RbStringBehaviorNode *>(static_cast<uintptr_t>(-16)))
         {
-          v19 = v6;
-          g4_std::string::construct_copy(v6 + 16, a4);
-          v6 = v19;
-          *(uint32_t *)(v19 + 20) = *(uint32_t *)(a4 + 4);
-          v10 = v16;
+            g4_std::string::construct_copy(&newNode->key, const_cast<uint32_t *>(srcPair));
+            newNode->behavior = reinterpret_cast<BehaviorEntry *>(static_cast<uintptr_t>(srcPair[1]));
         }
-        v14 = a3;
-        v13 = v21;
-        v12 = v6;
-        v11 = v10;
-LABEL_9:
-        v18 = v6;
-        sub_1904970(v11, v12, v13, v14);
-        ++a2[5];
-        *a1 = v18;
-        return a1;
-      }
-    }
-    goto LABEL_21;
-  }
-  if ( (int)g4_std::string::compare_str(a4, a3 + 16) < 0 )
-  {
-    if ( a3 == a2[3] )
-    {
-      sub_9672D0(a1, (int)(uintptr_t)(a2), a3, a3, a4);
-      return a1;
-    }
-    v15 = sub_1904940(a3);
-    if ( (int)g4_std::string::compare_str(v15 + 16, a4) < 0 )
-    {
-      if ( *(uint32_t *)(v15 + 12) == 0 )
-      {
-        sub_9672D0(a1, (int)(uintptr_t)(a2), 0, v15, a4);
-        return a1;
-      }
-      v6 = opNew(0x18u);
-      if ( v6 != -16 )
-      {
-        v17 = v6;
-        g4_std::string::construct_copy(v6 + 16, a4);
-        v6 = v17;
-        *(uint32_t *)(v17 + 20) = *(uint32_t *)(a4 + 4);
-      }
-      v13 = a3;
-      v14 = (int)(uintptr_t)(v20);
-      v12 = v6;
-      v11 = 1;
-      goto LABEL_9;
-    }
-LABEL_21:
-    sub_969DD0((int)(uintptr_t)(v23), a2, a4);
-LABEL_22:
-    *a1 = v23[0];
-    return a1;
-  }
-  if ( (int)g4_std::string::compare_str(a3 + 16, a4) >= 0 )
-  {
-    *a1 = a3;
-    return a1;
-  }
-  if ( a3 != a2[4] )
-  {
-    v22 = sub_19048E0(a3);
-    if ( (int)g4_std::string::compare_str(a4, v22 + 16) >= 0 )
-    {
-      sub_969DD0((int)(uintptr_t)(v23), a2, a4);
-      goto LABEL_22;
-    }
-    if ( *(uint32_t *)(a3 + 12) != 0 )
-    {
-      v8 = opNew(0x18u);
-      if ( v8 != -16 )
-      {
-        g4_std::string::construct_copy(v8 + 16, a4);
-        *(uint32_t *)(v8 + 20) = *(uint32_t *)(a4 + 4);
-      }
-      sub_1904970(1, v8, v22, v20);
-      ++a2[5];
-      *a1 = v8;
-      return a1;
-    }
-  }
-  sub_9672D0(a1, (int)(uintptr_t)(a2), 0, a3, a4);
-  return a1;
-}
+        sub_1904970(insertLeft ? 1 : 0, newNode, parent, hdr);
+        ++tree->m_nodeCount;
+        *outIter = PtrToAddr(newNode);
+        return outIter;
+    };
 
-// ----------------------------------------------------------------------------
-// Function: sub_96C600  (binary VA: 0x96c600)
-// Original: CinematicManager::CinematicManager() [0-arg .bss clone]
-// ----------------------------------------------------------------------------
-uint32_t * sub_96C600()
-{
-  new (&dword_20D5240) CinematicManager();
-  return dword_20C1800;
-}
+    auto fallbackInsertUnique = [&]() -> int * {
+        uint32_t pairOut[2];
+        sub_969DD0(PtrToAddr(pairOut), treeWords, pairAddr);
+        *outIter = static_cast<int>(pairOut[0]);
+        return outIter;
+    };
 
-// ----------------------------------------------------------------------------
-// Function: sub_96C8E0  (binary VA: 0x96c8e0)
-// Original: sub_96C8E0
-// ----------------------------------------------------------------------------
-int sub_96C8E0(int a1)
-{
-  int *v1;
-  int v2;
-  int *v3;
-
-  G4_VCALL<void>(a1, 108, 1);
-  if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
-  {
-    sub_96C600();
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-    __cxa_atexit((void (*)(void *))sub_992DE0, &dword_20D5240, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D5248 == 0 )
-    v1 = (int *)(&dword_20D5240);
-  v2 = opNew(0xCu);
-  v3 = v1 + 50;
-  if ( v2 != -8 )
-    *(uint32_t *)(v2 + 8) = a1;
-  return sub_1901920(v2, v3);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_96DF10  (binary VA: 0x96df10)
-// Original: sub_96DF10
-// ----------------------------------------------------------------------------
-int sub_96DF10(void **a1)
-{
-  unsigned int v1;
-  int *v2;
-  int v3;
-  uint32_t *v4;
-  void (****v5)(void *);
-  void (***v6)(void *);
-  void (***v7)(void *);
-  void (**v8)(void *);
-  void *v9;
-  void **v10;
-  void **v11;
-  void **v12;
-  int v13;
-  void (****v14)(void *);
-  void (***v15)(void *);
-  void (***v16)(void *);
-  void (**v17)(void *);
-  void *v18;
-  void (***v20)(void *);
-  void (***v21)(void *);
-  unsigned int v22;
-  int v23;
-  void (****v24)(void *);
-  uint32_t **v25;
-  int i;
-
-  for ( i = 0; i != 24; i += 12 )
-  {
-    v1 = 0;
-    v22 = 0;
-    v2 = (int *)((char *)a1[3] + i);
-    v3 = *v2;
-    if ( (unsigned int)(v2[1] - *v2) >> 2 != 0 )
+    if (hint == header)
     {
-      do
-      {
-        v25 = (uint32_t **)(v3 + 4 * v1);
-        v4 = *v25;
-        if ( *v25 != nullptr )
+        if (tree->m_nodeCount != 0)
         {
-          v5 = (void (****)(void *))v4[1];
-          v24 = v5;
-          if ( v5 != nullptr )
-          {
-            v6 = v5[1];
-            v7 = *v5;
-            if ( v6 != *v5 )
+            auto *rightmost = static_cast<G4RbStringBehaviorNode *>(tree->m_right);
+            if (static_cast<int32_t>(g4_std::string::compare_str(&rightmost->key, srcPair)) < 0)
             {
-              do
-              {
-                v8 = *v7;
-                v20 = v7;
-                v7 += 3;
-                (*v8)(v20);
-              }
-              while ( v6 != v7 );
-              v7 = *v24;
+                const bool insertLeft =
+                    (hint == rightmost) ||
+                    (static_cast<int32_t>(g4_std::string::compare_str(srcPair, &rightmost->key)) < 0);
+                return allocAndLink(insertLeft, rightmost, hint);
             }
-            if ( v7 != nullptr )
-              sub_4EB800((int)(uintptr_t)(v7));
-            opDelete(v24);
-          }
-          v9 = (void *)v4[3];
-          v4[1] = 0;
-          if ( v9 != nullptr )
-            opDeleteArray(v9);
-          v4[3] = 0;
-          opDelete(v4);
         }
-        v1 = ++v22;
-        *v25 = nullptr;
-        v2 = (int *)((char *)a1[3] + i);
-        v3 = *v2;
-      }
-      while ( v22 < (v2[1] - *v2) >> 2 );
+        return fallbackInsertUnique();
     }
-    v2[1] = v3;
-  }
-  v10 = (void **)a1[3];
-  if ( v10 != nullptr )
-  {
-    v11 = &v10[3 * (uint32_t)(uintptr_t)(*(v10 - 1))];
-    while ( v11 != v10 )
+
+    if (static_cast<int32_t>(g4_std::string::compare_str(srcPair, &hint->key)) < 0)
     {
-      while ( 1 )
-      {
-        v11 -= 3;
-        if ( *v11 == nullptr )
-          break;
-        opDelete(*v11);
-        v10 = (void **)a1[3];
-        if ( v11 == v10 )
-          goto LABEL_21;
-      }
-    }
-LABEL_21:
-    opDeleteArray(v11 - 1);
-  }
-  v12 = a1;
-  v23 = 0;
-  v13 = 0;
-  a1[3] = nullptr;
-  do
-  {
-    v14 = (void (****)(void *))v12[v13 + 4];
-    if ( v14 != nullptr )
-    {
-      v15 = v14[1];
-      v16 = *v14;
-      if ( v15 != *v14 )
-      {
-        do
+        if (hint == static_cast<G4RbStringBehaviorNode *>(tree->m_left))
+            return sub_9672D0(outIter, PtrToAddr(tree), hintAddr, hintAddr, pairAddr);
+
+        auto *prev = reinterpret_cast<G4RbStringBehaviorNode *>(static_cast<uintptr_t>(sub_1904940(hint)));
+        if (static_cast<int32_t>(g4_std::string::compare_str(&prev->key, srcPair)) < 0)
         {
-          v17 = *v16;
-          v21 = v16;
-          v16 += 3;
-          (*v17)(v21);
+            if (prev->base.right == nullptr)
+                return sub_9672D0(outIter, PtrToAddr(tree), 0, PtrToAddr(prev), pairAddr);
+            return allocAndLink(true, hint, header);
         }
-        while ( v15 != v16 );
-        v16 = *v14;
-      }
-      if ( v16 != nullptr )
-        sub_4EB800((int)(uintptr_t)(v16));
-      opDelete(v14);
-      v13 = v23;
-      v12 = a1;
+        return fallbackInsertUnique();
     }
-    v12[v13++ + 4] = nullptr;
-    v23 = v13;
-  }
-  while ( v13 != 3 );
-  if ( *v12 != nullptr )
-    opDeleteArray(*v12);
-  *a1 = nullptr;
-  v18 = a1[1];
-  if ( v18 != nullptr )
-    opDeleteArray(v18);
-  a1[1] = nullptr;
-  return ((g4_std::string::Destroy(a1 + 8)), (int)0);
+
+    if (static_cast<int32_t>(g4_std::string::compare_str(&hint->key, srcPair)) < 0)
+    {
+        if (hint == static_cast<G4RbStringBehaviorNode *>(tree->m_right))
+            return sub_9672D0(outIter, PtrToAddr(tree), 0, hintAddr, pairAddr);
+
+        auto *next = reinterpret_cast<G4RbStringBehaviorNode *>(static_cast<uintptr_t>(sub_19048E0(hintAddr)));
+        if (static_cast<int32_t>(g4_std::string::compare_str(srcPair, &next->key)) < 0)
+        {
+            if (hint->base.right == nullptr)
+                return sub_9672D0(outIter, PtrToAddr(tree), 0, hintAddr, pairAddr);
+            return allocAndLink(true, next, header);
+        }
+        return fallbackInsertUnique();
+    }
+
+    *outIter = hintAddr;
+    return outIter;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_96EAA0  (binary VA: 0x96eaa0)
-// Original: sub_96EAA0
-// ----------------------------------------------------------------------------
-void sub_96EAA0(uint32_t *a1)
+// Binary VA: 0x96c600
+// CinematicManager::CinematicManager() [0-arg .bss clone]
+uint32_t *sub_96C600()
 {
-  int *v1;
-  int v2;
-  unsigned int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int *v8;
-  int v9;
-  uint32_t *v10;
-  void *v11;
-  int v12;
-  void *v13;
-  int v14;
-  int *v15;
-  unsigned int v16;
-  int *v17;
-  int v18;
-  int v19;
-  int *v20;
-  int *v21;
+    new (&dword_20D5240) CinematicManager();
+    return dword_20C1800;
+}
 
-  if ( byte_20D5CB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5CB0) != 0 )
-  {
-    dword_20D5CC0 = (int)(uintptr_t)(&off_2066908);
-    byte_20D5CC4 = 0;
-    dword_20D5CCC = 0;
-    dword_20D5CD0 = 0;
-    dword_20D5CDC = 0;
-    dword_20D5CD4 = (int)(uintptr_t)(&dword_20D5CCC);
-    dword_20D5CD8 = (int)(uintptr_t)(&dword_20D5CCC);
-    byte_20D5CE0 = 0;
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5CB0);
-    __cxa_atexit((void (*)(void *))sub_9AC0D0, &dword_20D5CCC - 3, &unk_20D1280);
-  }
-  v1 = (int *)(&dword_20D5CC0);
-  if ( byte_20D5CC4 != 0 )
-    v1 = nullptr;
-  v18 = 0;
-  v21 = v1;
-  v2 = a1[3];
-  v20 = v1 + 3;
-  do
-  {
-    v3 = 0;
-    v16 = 0;
-    v4 = *(uint32_t *)(v2 + v18);
-    if ( (unsigned int)(*(uint32_t *)(v2 + v18 + 4) - v4) >> 2 != 0 )
+// Binary VA: 0x96c8e0
+// CinematicManager::RegisterCinematicEntity
+int sub_96C8E0(int entityAddr)
+{
+    G4_VCALL<void>(entityAddr, 108, 1);
+    CinematicManager *mgr = CinematicManager::GetInstance();
+    auto *node = AllocRaw<G4PtrListNode>(sizeof(G4PtrListNode));
+    if (node != reinterpret_cast<G4PtrListNode *>(static_cast<uintptr_t>(-8)))
+        node->value = AddrToPtr(entityAddr);
+    return sub_1901920(node, &mgr->m_listC8);
+}
+
+// Binary VA: 0x96df10
+// Behavior::~Behavior()
+int sub_96DF10(void **behaviorPtr)
+{
+    DestroyBehavior(reinterpret_cast<BehaviorEntry *>(behaviorPtr));
+    return 0;
+}
+
+// Binary VA: 0x96eaa0
+// Behavior::ResolveLinks()
+void sub_96EAA0(uint32_t *behaviorWords)
+{
+    BehaviorManager *mgr = BehaviorManager::GetInstance();
+    auto *behavior = reinterpret_cast<BehaviorEntry *>(behaviorWords);
+
+    for (int listIdx = 0; listIdx < 2; ++listIdx)
     {
-      do
-      {
-        v17 = *(int **)(v4 + 4 * v3);
-        v19 = 4 * v3;
-        v5 = *v17;
-        v6 = v21[4];
-        v7 = 0;
-        if ( v6 != 0 )
+        G4VectorRaw &transVec = behavior->m_transitionLists[listIdx];
+        auto **entries = static_cast<BehaviorTransition **>(transVec.m_start);
+        const size_t count = static_cast<size_t>(
+            static_cast<BehaviorTransition **>(transVec.m_finish) - entries);
+
+        for (size_t idx = 0; idx < count; ++idx)
         {
-          v8 = v20;
-          do
-          {
-            while ( (int)g4_std::string::compare_str(v6 + 16, v5) >= 0 )
+            BehaviorTransition *trans = entries[idx];
+            trans->m_targetBehavior = FindBehaviorByName(mgr, trans->m_targetName);
+            if (trans->m_targetName != nullptr)
             {
-              v8 = (int *)v6;
-              v6 = *(uint32_t *)(v6 + 8);
-              if ( v6 == 0 )
-                goto LABEL_11;
+                g4_std::string::Destroy(trans->m_targetName);
+                opDelete(trans->m_targetName);
+                trans->m_targetName = nullptr;
             }
-            v6 = *(uint32_t *)(v6 + 12);
-          }
-          while ( v6 != 0 );
-LABEL_11:
-          v7 = 0;
-          if ( v20 != v8 )
-          {
-            v9 = g4_std::string::compare_str(v5, v8 + 4);
-            v7 = 0;
-            if ( v9 >= 0 )
-              v7 = v8[5];
-          }
         }
-        v17[2] = v7;
-        v10 = *(uint32_t **)(*(uint32_t *)(a1[3] + v18) + v19);
-        v11 = (void *)*v10;
-        if ( *v10 != 0 )
+    }
+
+    if (g4_std::string::compare(behavior->m_parentName, "") != 0)
+        behavior->m_parentBehavior = FindBehaviorByName(mgr, behavior->m_parentName);
+
+    if (behavior->m_parentName != nullptr)
+    {
+        g4_std::string::Destroy(behavior->m_parentName);
+        opDelete(behavior->m_parentName);
+        behavior->m_parentName = nullptr;
+    }
+}
+
+// Binary VA: 0x96f350
+// BehaviorManager::ResolveAllBehaviorLinks()
+void sub_96F350(int mgrAddr)
+{
+    auto *mgr = static_cast<BehaviorManager *>(AddrToPtr(mgrAddr));
+    auto *header = reinterpret_cast<G4RbNodeBase *>(&mgr->m_behaviors.m_headerColor);
+    for (auto *node = static_cast<G4RbNodeBase *>(mgr->m_behaviors.m_left);
+         node != header;
+         node = RbTreeIncrement(node))
+    {
+        auto *entry = reinterpret_cast<G4RbStringBehaviorNode *>(node);
+        sub_96EAA0(reinterpret_cast<uint32_t *>(entry->behavior));
+    }
+}
+
+// Binary VA: 0x96f3e0
+// BehaviorManager::FinalizeLoadedBehaviors()
+void sub_96F3E0(int mgrAddr)
+{
+    auto *mgr = static_cast<BehaviorManager *>(AddrToPtr(mgrAddr));
+    mgr->m_isEnabled = false;
+    sub_96F350(mgrAddr);
+}
+
+// Binary VA: 0x96f440
+// BehaviorManager::LoadFromFile(const std::string &path)
+void sub_96F440(int mgrAddr, int *filePath)
+{
+    LoadBehaviorsFromFile(static_cast<BehaviorManager *>(AddrToPtr(mgrAddr)),
+                          reinterpret_cast<const G4CowStringRaw *>(filePath));
+}
+
+// Binary VA: 0x970860
+// BehaviorManager::RegisterBehavior(Behavior *behavior)
+int sub_970860(int mgrAddr, int behaviorAddr)
+{
+    RegisterBehaviorInManager(static_cast<BehaviorManager *>(AddrToPtr(mgrAddr)),
+                              static_cast<BehaviorEntry *>(AddrToPtr(behaviorAddr)));
+    return mgrAddr;
+}
+
+// Binary VA: 0x975e90
+// Softfp ABI: KEEP long double return (G4C=4).
+long double sub_975E90(int objAddr)
+{
+    return *reinterpret_cast<const float *>(static_cast<uintptr_t>(static_cast<uint32_t>(objAddr)) + 100u);
+}
+
+// Binary VA: 0x975ea0
+// Softfp ABI: KEEP long double return (G4C=4).
+long double sub_975EA0(int objAddr)
+{
+    return *reinterpret_cast<const float *>(static_cast<uintptr_t>(static_cast<uint32_t>(objAddr)) + 104u);
+}
+
+// Binary VA: 0x975f90
+// Debug print scene node world position.
+int *sub_975F90(int **nodePtr)
+{
+    int *node = *nodePtr;
+    if (node == nullptr)
+        return nullptr;
+
+    float posZ[6];
+    float posY[3];
+    float posX[3];
+    sub_5EBF20(posZ, node);
+    sub_5EBF20(posY, node);
+    sub_5EBF20(posX, node);
+    const char *name = reinterpret_cast<const char *>(
+        static_cast<uintptr_t>(static_cast<uint32_t>(G4_VCALL<int>(node, 48))));
+    return reinterpret_cast<int *>(static_cast<uintptr_t>(
+        std::printf("Node '%s' is at position=<%f, %f, %f>\n",
+                    name,
+                    static_cast<double>(posX[0]),
+                    static_cast<double>(posY[1]),
+                    static_cast<double>(posZ[2]))));
+}
+
+// Binary VA: 0x976230
+// CinematicManager::CinematicManager()
+uint32_t *sub_976230(void *storage)
+{
+    new (storage) CinematicManager();
+    return dword_20C1800;
+}
+
+// Binary VA: 0x976500
+// Unregister listener from event 13.
+int sub_976500(int listenerAddr)
+{
+    return sub_A6C300(PtrToAddr(GetEventManagerSingleton()), 13, listenerAddr);
+}
+
+// Binary VA: 0x9765c0
+// CinematicManager::SetAnimControllersTime
+int sub_9765C0(int selfAddr, int timeArg)
+{
+    auto *self = static_cast<CinematicManager *>(AddrToPtr(selfAddr));
+    if (self->m_interface80 != nullptr)
+        G4_VCALL<void>(self->m_interface80, 16, timeArg);
+    if (self->m_interface84 != nullptr)
+        return G4_VCALL<int>(self->m_interface84, 16, timeArg);
+    return 0;
+}
+
+// Binary VA: 0x976610
+// CinematicManager::SetAnimControllersSpeed
+int sub_976610(int selfAddr, int speedArg)
+{
+    auto *self = static_cast<CinematicManager *>(AddrToPtr(selfAddr));
+    if (self->m_interface80 != nullptr)
+        G4_VCALL<void>(self->m_interface80, 80, speedArg);
+    if (self->m_interface84 != nullptr)
+        return G4_VCALL<int>(self->m_interface84, 80, speedArg);
+    return 0;
+}
+
+// Binary VA: 0x976670
+// CinematicManager::ClearPausedFlag
+int sub_976670(int selfAddr)
+{
+    static_cast<CinematicManager *>(AddrToPtr(selfAddr))->m_field19 = false;
+    return selfAddr;
+}
+
+// Binary VA: 0x976690
+// CinematicManager::IncrementPlaybackLock
+int sub_976690(int selfAddr)
+{
+    auto *self = static_cast<CinematicManager *>(AddrToPtr(selfAddr));
+    ++self->m_frameCounter;
+    if (self->m_frameCounter == 1)
+    {
+        if (self->m_playActor != nullptr)
         {
-          g4_std::string::Destroy(*v10);
-          opDelete(v11);
+            return sub_846AB0(
+                static_cast<grapher::ActorBase::Self *>(self->m_playActor),
+                static_cast<grapher::ActorContext::Self *>(self->m_actorContext));
         }
-        *v10 = 0;
-        v3 = ++v16;
-        v2 = a1[3];
-        v4 = *(uint32_t *)(v2 + v18);
-      }
-      while ( v16 < ((int32_t)(*(uint32_t *)(v2 + v18 + 4) - v4)) >> 2 );
+        if (self->m_stopActor != nullptr)
+            return sub_845570(PtrToAddr(self->m_stopActor));
     }
-    v18 += 12;
-  }
-  while ( v18 != 24 );
-  v12 = g4_std::string::compare(a1[7], (char *)&unk_1B15112);
-  v13 = (void *)a1[7];
-  if ( v12 != 0 )
-  {
-    v14 = v21[4];
-    if ( v14 == 0 )
-      goto LABEL_31;
-    v15 = v21 + 3;
-    do
+    return selfAddr;
+}
+
+// Binary VA: 0x9767d0
+// CinematicManager::HasActivePlaybackLock
+bool sub_9767D0(int selfAddr)
+{
+    return static_cast<const CinematicManager *>(AddrToPtr(selfAddr))->m_frameCounter > 0;
+}
+
+// Binary VA: 0x976820
+// CinematicManager::SetPlayActor
+int sub_976820(int selfAddr, int actorAddr, int contextAddr)
+{
+    auto *self = static_cast<CinematicManager *>(AddrToPtr(selfAddr));
+    self->m_playActor = AddrToPtr(actorAddr);
+    self->m_actorContext = AddrToPtr(contextAddr);
+    return selfAddr;
+}
+
+// Binary VA: 0x976840
+// CinematicManager::SetStopActor
+int sub_976840(int selfAddr, int actorAddr, int contextAddr)
+{
+    auto *self = static_cast<CinematicManager *>(AddrToPtr(selfAddr));
+    self->m_stopActor = AddrToPtr(actorAddr);
+    self->m_actorContext = AddrToPtr(contextAddr);
+    return selfAddr;
+}
+
+// Binary VA: 0x976860
+// CinematicManager::UpdateSkipTapHitTest
+int sub_976860(int selfAddr)
+{
+    auto *self = static_cast<CinematicManager *>(AddrToPtr(selfAddr));
+    uint32_t width = 0;
+    uint32_t height = 0;
+    sub_B9D330(static_cast<int>(dword_20DDDC0), &width, &height);
+
+    alignas(16) float hitRect[4] = {
+        0.0f,
+        0.0f,
+        static_cast<float>(static_cast<int32_t>(width)),
+        static_cast<float>(static_cast<int32_t>(height)),
+    };
+    self->m_isPlaying = (G4_VCALL<int>(dword_20D42C0, 44, hitRect) != 0);
+    sub_5BCA80(dword_20D42C0);
+    return self->m_isPlaying ? 1 : 0;
+}
+
+// Binary VA: 0x976930
+// Set cinematic-active flag (+3376) on all characters in the world list.
+char sub_976930(int, char enabled)
+{
+    int *worldMgr = GetWorldEntityManagerSingleton();
+    auto *entity = *reinterpret_cast<uint8_t **>(static_cast<uintptr_t>(static_cast<uint32_t>(worldMgr[8])) + 16u);
+    char lastResult = static_cast<char>(worldMgr[8]);
+    while (entity != nullptr)
     {
-      while ( (int)g4_std::string::compare_str(v14 + 16, v13) >= 0 )
-      {
-        v15 = (int *)v14;
-        v14 = *(uint32_t *)(v14 + 8);
-        if ( v14 == 0 )
-          goto LABEL_29;
-      }
-      v14 = *(uint32_t *)(v14 + 12);
+        const bool isChar = sub_5ECA00(PtrToAddr(entity));
+        lastResult = isChar ? enabled : 0;
+        if (isChar)
+            entity[3376] = static_cast<uint8_t>(enabled);
+        entity = *reinterpret_cast<uint8_t **>(entity + 444);
     }
-    while ( v14 != 0 );
-LABEL_29:
-    if ( v21 + 3 != v15 && (int)g4_std::string::compare_str(v13, v15 + 4) >= 0 )
-      a1[2] = v15[5];
-    else
-LABEL_31:
-      a1[2] = 0;
-  }
-  if ( v13 != nullptr )
-  {
-    g4_std::string::Destroy(v13);
-    opDelete(v13);
-  }
-  a1[7] = 0;
+    return lastResult;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_96F350  (binary VA: 0x96f350)
-// Original: sub_96F350
-// ----------------------------------------------------------------------------
-void sub_96F350(int a1)
+// Binary VA: 0x9769f0
+// CinematicManager::SetWaitingForFade
+int sub_9769F0(int selfAddr, char waiting)
 {
-  int i;
-
-  for ( i = *(uint32_t *)(a1 + 20); i != a1 + 12; i = sub_1904890(i) )
-    sub_96EAA0(*(uint32_t **)(i + 20));
+    static_cast<CinematicManager *>(AddrToPtr(selfAddr))->m_field2D = (waiting != 0);
+    return sub_64C700();
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_96F3E0  (binary VA: 0x96f3e0)
-// Original: sub_96F3E0
-// ----------------------------------------------------------------------------
-void sub_96F3E0(int a1)
+// Binary VA: 0x976a20
+// CinematicManager::SyncEntityToCinematicNode
+void sub_976A20(int selfAddr, int **sceneNodePtr, uint32_t *entity)
 {
-  int v1;
-  int v2;
-  int i;
-
-  v1 = *(uint32_t *)(a1 + 20);
-  v2 = a1 + 12;
-  *(uint8_t *)(a1 + 32) = 0;
-  if ( v1 != a1 + 12 )
-  {
-    do
-    {
-      sub_96EAA0(*(uint32_t **)(v1 + 20));
-      v1 = sub_1904890(v1);
-    }
-    while ( v1 != v2 );
-    for ( i = *(uint32_t *)(a1 + 20); i != v2; i = sub_1904890(i) )
-      ;
-  }
+    SyncEntityToCinematicNode(
+        static_cast<CinematicManager *>(AddrToPtr(selfAddr)),
+        reinterpret_cast<uint32_t *>(*sceneNodePtr),
+        entity);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_96F440  (binary VA: 0x96f440)
-// Original: sub_96F440
-// ----------------------------------------------------------------------------
-void sub_96F440(int a1, int *a2)
+// Binary VA: 0x976d00
+// CinematicManager::IsAnimationStillRunning
+int sub_976D00(int selfAddr)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_96f440)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
+    auto *self = static_cast<CinematicManager *>(AddrToPtr(selfAddr));
+    if (self->m_interface80 == nullptr)
+        return 0;
+
+    const int nextFrame = G4_VCALL<int>(self->m_interface80, 60) + 1;
+    if (nextFrame < G4_VCALL<int>(self->m_interface80, 32))
+        return self->m_field1A ? 0 : 1;
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_970860  (binary VA: 0x970860)
-// Original: sub_970860
-// ----------------------------------------------------------------------------
-int sub_970860(int a1, int a2)
-{
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  bool v6;
-  int v7;
-  int v8;
-  int v10;
-  void *v11;
-  int v12;
-  int v13;
-  int v14;
-  union {
-    alignas(16) uint8_t _g4_raw[8];
-    char _m0[4];
-    struct { uint8_t _p[4]; int _m; } _s1;
-  } _g4_u0;
-  char (&v15)[4] = _g4_u0._m0;
-  int &v16 = _g4_u0._s1._m;
-  union {
-    alignas(8) uint8_t _g4_raw[8];
-    char _m0[4];
-    struct { uint8_t _p[4]; int _m; } _s1;
-  } _g4_u1;
-  char (&v17)[4] = _g4_u1._m0;
-  int &v18 = _g4_u1._s1._m;
-
-  v2 = a2 + 32;
-  v12 = a1 + 12;
-  if ( *(uint32_t *)(a1 + 16) != 0 )
-  {
-    v3 = *(uint32_t *)(a1 + 16);
-    v13 = v3;
-    v4 = a1 + 12;
-    do
-    {
-      while ( (int)g4_std::string::compare_str(v3 + 16, v2) >= 0 )
-      {
-        v4 = v3;
-        v3 = *(uint32_t *)(v3 + 8);
-        if ( v3 == 0 )
-          goto LABEL_6;
-      }
-      v3 = *(uint32_t *)(v3 + 12);
-    }
-    while ( v3 != 0 );
-LABEL_6:
-    v5 = v4;
-    v6 = v12 == v4;
-    v7 = v13;
-    if ( v6 || (int)g4_std::string::compare_str(v2, v5 + 16) < 0 )
-      goto LABEL_8;
-    v10 = a1 + 12;
-    do
-    {
-      while ( (int)g4_std::string::compare_str(v7 + 16, v2) >= 0 )
-      {
-        v10 = v7;
-        v7 = *(uint32_t *)(v7 + 8);
-        if ( v7 == 0 )
-          goto LABEL_20;
-      }
-      v7 = *(uint32_t *)(v7 + 12);
-    }
-    while ( v7 != 0 );
-LABEL_20:
-    if ( v12 == v10 || (int)g4_std::string::compare_str(v2, v10 + 16) < 0 )
-    {
-      g4_std::string::construct_copy(v15, v2);
-      v16 = 0;
-      sub_96B280(&v14, (uint32_t *)(a1 + 8), v10, (int)(uintptr_t)(v15));
-      v10 = v14;
-      g4_std::string::Destroy(v15);
-    }
-    v11 = *(void **)(v10 + 20);
-    if ( v11 != nullptr )
-    {
-      sub_96DF10(*(void ***)(v10 + 20));
-      opDelete(v11);
-    }
-    v7 = *(uint32_t *)(a1 + 16);
-    if ( v7 != 0 )
-    {
-LABEL_8:
-      v8 = a1 + 12;
-      do
-      {
-        while ( (int)g4_std::string::compare_str(v7 + 16, v2) >= 0 )
-        {
-          v8 = v7;
-          v7 = *(uint32_t *)(v7 + 8);
-          if ( v7 == 0 )
-            goto LABEL_12;
-        }
-        v7 = *(uint32_t *)(v7 + 12);
-      }
-      while ( v7 != 0 );
-LABEL_12:
-      if ( v12 == v8 || (int)g4_std::string::compare_str(v2, v8 + 16) < 0 )
-        goto LABEL_14;
-LABEL_15:
-      *(uint32_t *)(v8 + 20) = a2;
-      *(uint8_t *)(a1 + 32) = 1;
-      return a1;
-    }
-  }
-  v8 = a1 + 12;
-LABEL_14:
-  g4_std::string::construct_copy(v17, v2);
-  v18 = 0;
-  sub_96B280(&v14, (uint32_t *)(a1 + 8), v8, (int)(uintptr_t)(v17));
-  v8 = v14;
-  g4_std::string::Destroy(v17);
-  goto LABEL_15;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_975E90  (binary VA: 0x975e90)
-// Original: sub_975E90
-// ----------------------------------------------------------------------------
-long double sub_975E90(int a1)
-{
-  return *(float *)(a1 + 100);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_975EA0  (binary VA: 0x975ea0)
-// Original: sub_975EA0
-// ----------------------------------------------------------------------------
-long double sub_975EA0(int a1)
-{
-  return *(float *)(a1 + 104);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_975F90  (binary VA: 0x975f90)
-// Original: sub_975F90
-// ----------------------------------------------------------------------------
-int * sub_975F90(int **a1)
-{
-  int *result;
-  int v2;
-  double v3;
-  double v4;
-  double v5;
-  float v6[3];
-  alignas(8) float v7[3];
-  float v8[6];
-
-  result = *a1;
-  if ( *a1 != nullptr )
-  {
-    sub_5EBF20(v8, *a1);
-    v3 = v8[2];
-    sub_5EBF20(v7, *a1);
-    v4 = v7[1];
-    sub_5EBF20(v6, *a1);
-    v5 = v6[0];
-    v2 = (*(int (**)(int *))(**a1 + 48))(*a1);
-    return (int *)printf("Node '%s' is at position=<%f, %f, %f>\n", v2, v5, v4, v3);
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_976230  (binary VA: 0x976230)
-// Original: CinematicManager::CinematicManager()
-// ----------------------------------------------------------------------------
-uint32_t * sub_976230(void *a1)
-{
-  new (a1) CinematicManager();
-  return dword_20C1800;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_976500  (binary VA: 0x976500)
-// Original: sub_976500
-// ----------------------------------------------------------------------------
-int sub_976500(int a1)
-{
-  int *v1;
-
-  if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-  {
-    sub_A6BF60(&dword_20D54A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-    __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D54A8 == 0 )
-    v1 = (int *)(&dword_20D54A0);
-  return sub_A6C300(v1, 13, a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_9765C0  (binary VA: 0x9765c0)
-// Original: sub_9765C0
-// ----------------------------------------------------------------------------
-int sub_9765C0(int a1, int a2)
-{
-  int v2;
-  int result;
-
-  v2 = *(uint32_t *)(a1 + 128);
-  if ( v2 != 0 )
-    G4_VCALL<void>(v2, 16, a2);
-  result = *(uint32_t *)(a1 + 132);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 16, a2);
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_976610  (binary VA: 0x976610)
-// Original: sub_976610
-// ----------------------------------------------------------------------------
-int sub_976610(int a1, int a2)
-{
-  int v2;
-  int result;
-
-  v2 = *(uint32_t *)(a1 + 128);
-  if ( v2 != 0 )
-    G4_VCALL<void>(v2, 80, a2);
-  result = *(uint32_t *)(a1 + 132);
-  if ( result != 0 )
-    return G4_VCALL<int>(result, 80, a2);
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_976670  (binary VA: 0x976670)
-// Original: sub_976670
-// ----------------------------------------------------------------------------
-int sub_976670(int a1)
-{
-  *(uint8_t *)(a1 + 25) = 0;
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_976690  (binary VA: 0x976690)
-// Original: sub_976690
-// ----------------------------------------------------------------------------
-int sub_976690(int a1)
-{
-  int result;
-  int v2;
-  grapher::ActorBase::Self *v3;
-  int v4;
-
-  result = a1;
-  v2 = *(uint32_t *)(a1 + 20) + 1;
-  *(uint32_t *)(a1 + 20) = v2;
-  if ( v2 == 1 )
-  {
-    v3 = *(grapher::ActorBase::Self **)(a1 + 48);
-    if ( v3 != nullptr )
-    {
-      return sub_846AB0(v3, *(grapher::ActorContext::Self **)(a1 + 56));
-    }
-    else
-    {
-      v4 = *(uint32_t *)(a1 + 52);
-      if ( v4 != 0 )
-        return sub_845570(v4);
-    }
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_9767D0  (binary VA: 0x9767d0)
-// Original: sub_9767D0
-// ----------------------------------------------------------------------------
-bool sub_9767D0(int a1)
-{
-  return (int32_t)*(uint32_t *)(a1 + 20) > 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_976820  (binary VA: 0x976820)
-// Original: sub_976820
-// ----------------------------------------------------------------------------
-int sub_976820(int a1, int a2, int a3)
-{
-  *(uint32_t *)(a1 + 48) = a2;
-  *(uint32_t *)(a1 + 56) = a3;
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_976840  (binary VA: 0x976840)
-// Original: sub_976840
-// ----------------------------------------------------------------------------
-int sub_976840(int a1, int a2, int a3)
-{
-  *(uint32_t *)(a1 + 52) = a2;
-  *(uint32_t *)(a1 + 56) = a3;
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_976860  (binary VA: 0x976860)
-// Original: sub_976860
-// ----------------------------------------------------------------------------
-int sub_976860(int a1)
-{
-  void *v1;
-  alignas(8) int v3;
-  int v4;
-  alignas(16) float v5[4];
-
-  v1 = dword_20D42C0;
-  sub_B9D330(dword_20DDDC0, &v3, &v4);
-  v5[2] = (float)v3;
-  v5[0] = 0.0;
-  v5[3] = (float)v4;
-  v5[1] = 0.0;
-  *(uint8_t *)(a1 + 24) = G4_VCALL<int>(v1, 44, v5);
-  sub_5BCA80(v1);
-  return *(uint8_t *)(a1 + 24);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_976930  (binary VA: 0x976930)
-// Original: sub_976930
-// ----------------------------------------------------------------------------
-char sub_976930(int a1, char a2)
-{
-  int *v2;
-  int v3;
-  int i;
-
-  if ( byte_20D4A50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50) != 0 )
-  {
-    sub_5B3AF0(&dword_20D4A60);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
-    __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
-  }
-  v2 = nullptr;
-  if ( byte_20D4A64 == 0 )
-    v2 = (int *)(&dword_20D4A60);
-  v3 = v2[8];
-  for ( i = *(uint32_t *)(v3 + 16); i != 0; i = *(uint32_t *)(i + 444) )
-  {
-    v3 = sub_5ECA00(i);
-    if ( (uint8_t)v3 != 0 )
-    {
-      LOBYTE(v3) = a2;
-      *(uint8_t *)(i + 3376) = a2;
-    }
-  }
-  return v3;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_9769F0  (binary VA: 0x9769f0)
-// Original: sub_9769F0
-// ----------------------------------------------------------------------------
-int sub_9769F0(int a1, char a2)
-{
-  *(uint8_t *)(a1 + 45) = a2;
-  return sub_64C700();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_976A20  (binary VA: 0x976a20)
-// Original: sub_976A20
-// ----------------------------------------------------------------------------
-void sub_976A20(int a1, int **a2, uint32_t *a3)
-{
-  int v3;
-  int *v4;
-  void **v5;
-  void **v6;
-  uint32_t *v7;
-  void **v8;
-  int *v9;
-  void **v10;
-  uint32_t *v11;
-  void **v12;
-  void **v13;
-  int v14;
-  int v15;
-  int *v16;
-  void (*v17)(int, uint8_t *);
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  void **v23;
-  void **v24;
-  void (*v25)(int, float *);
-  float v26[3];
-  alignas(4) uint8_t v27[44];
-
-  v3 = a1;
-  v4 = *a2;
-  if ( *a2 != nullptr )
-  {
-    if ( (v4[61] & 0x18) == 0x18 && (*(uint32_t *)(v4[52] + 244) & 0x18) == 0x18 )
-    {
-      glitch::scene::ISceneNode::updateAbsolutePosition((glitch::scene::ISceneNode::Self *)v4, false);
-      v14 = (int)(uintptr_t)(a3);
-      v15 = a1;
-      if ( byte_20D4A50 == 0 )
-      {
-        v19 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50);
-        v15 = a1;
-        if ( v19 != 0 )
-        {
-          sub_5B3AF0(&dword_20D4A60);
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
-          __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
-          v15 = a1;
-        }
-      }
-      v16 = nullptr;
-      if ( byte_20D4A64 == 0 )
-        v16 = (int *)(&dword_20D4A60);
-      v22 = v15;
-      sub_5B4BF0((int)(uintptr_t)(v16), v14);
-      G4_VCALL<void>(v14, 324, *(uint32_t *)(v22 + 136));
-      v25 = *(void (**)(int, float *))(*(uint32_t *)v14 + 308);
-      sub_5EBF20(v26, *a2);
-      v25(v14, v26);
-      v17 = *(void (**)(int, uint8_t *))(*(uint32_t *)v14 + 316);
-      v18 = (*(int (**)(int *))(**a2 + 72))(*a2);
-      sub_A041C0(v27, v18);
-      v17(v14, v27);
-      v6 = *(void ***)(v22 + 200);
-      v5 = (void **)(v22 + 200);
-    }
-    else
-    {
-      v5 = (void **)(a1 + 200);
-      v6 = *(void ***)(a1 + 200);
-      if ( v6 == (void **)(a1 + 200) )
-        return;
-      v7 = a3;
-      v8 = *(void ***)(a1 + 200);
-      if ( v6[2] == a3 )
-      {
-LABEL_7:
-        if ( byte_20D4A50 == 0 )
-        {
-          v20 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4A50);
-          v3 = a1;
-          if ( v20 != 0 )
-          {
-            sub_5B3AF0(&dword_20D4A60);
-            _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4A50);
-            __cxa_atexit((void (*)(void *))sub_5ABAF0, &dword_20D4A60, &unk_20D1280);
-            v3 = a1;
-          }
-        }
-        v9 = nullptr;
-        v21 = v3;
-        if ( byte_20D4A64 == 0 )
-          v9 = (int *)(&dword_20D4A60);
-        sub_5D8870((int)(uintptr_t)(v9), v7, 0);
-        v6 = *(void ***)(v21 + 200);
-      }
-      else
-      {
-        while ( 1 )
-        {
-          v8 = (void **)*v8;
-          if ( v5 == v8 )
-            break;
-          if ( v8[2] == a3 )
-            goto LABEL_7;
-        }
-      }
-    }
-    if ( v6 == v5 )
-      return;
-    v10 = v5;
-    v24 = v5;
-    v11 = a3;
-    v12 = v10;
-    while ( 1 )
-    {
-      v13 = (void **)*v6;
-      if ( v6[2] != v11 )
-        goto LABEL_13;
-      if ( &a3 == (uint32_t **)(v6 + 2) )
-        break;
-      v23 = v12;
-      sub_1901940(v6);
-      opDelete(v6);
-      v12 = v23;
-      if ( v23 == v13 )
-      {
-LABEL_18:
-        if ( v12 != v24 )
-        {
-          sub_1901940(v24);
-          opDelete(v24);
-        }
-        return;
-      }
-LABEL_14:
-      v6 = v13;
-    }
-    v24 = v6;
-LABEL_13:
-    if ( v12 == v13 )
-      goto LABEL_18;
-    goto LABEL_14;
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_976D00  (binary VA: 0x976d00)
-// Original: sub_976D00
-// ----------------------------------------------------------------------------
-int sub_976D00(int a1)
-{
-  int v1;
-  int v2;
-  int v3;
-
-  v1 = 0;
-  v2 = *(uint32_t *)(a1 + 128);
-  if ( v2 != 0 )
-  {
-    v3 = (*(int (**)(uint32_t))(*(uint32_t *)v2 + 60))(*(uint32_t *)(a1 + 128)) + 1;
-    if ( v3 < (*(int (**)(uint32_t))(**(uint32_t **)(a1 + 128) + 32))(*(uint32_t *)(a1 + 128)) )
-      return *(uint8_t *)(a1 + 26) ^ 1;
-  }
-  return v1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_976D60  (binary VA: 0x976d60)
-// Original: sub_976D60
-// ----------------------------------------------------------------------------
+// Binary VA: 0x976d60
+// CinematicManager::ClearCinematicVfx
 void sub_976D60()
 {
-  reinterpret_cast<void (*)()>(&g4r_976d60)();
+    ClearCinematicVfxImpl();
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9771B0  (binary VA: 0x9771b0)
-// Original: sub_9771B0
-// ----------------------------------------------------------------------------
-int sub_9771B0(int a1, int a2, char a3)
+// Binary VA: 0x9771b0
+int sub_9771B0(int, int target, char flag)
 {
-  return sub_C182B0(a2, a3);
+    return static_cast<int>(sub_C182B0(target, flag));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_977800  (binary VA: 0x977800)
-// Original: sub_977800
-// ----------------------------------------------------------------------------
-long double sub_977800(int a1)
+// Binary VA: 0x977800
+// CinematicManager::GetCurrentAnimTime — Softfp ABI: KEEP long double return (G4C=2).
+long double sub_977800(int selfAddr)
 {
-  return *(float *)(*(uint32_t *)(a1 + 128) + 4);
+    auto *self = static_cast<const CinematicManager *>(AddrToPtr(selfAddr));
+    return *reinterpret_cast<const float *>(static_cast<const uint8_t *>(self->m_interface80) + 4);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_977810  (binary VA: 0x977810)
-// Original: sub_977810
-// ----------------------------------------------------------------------------
-long double sub_977810(int a1)
+// Binary VA: 0x977810
+// CinematicManager::GetAnimDuration — Softfp ABI: KEEP long double return (G4C=2).
+long double sub_977810(int selfAddr)
 {
-  int v1;
-  long double (*v2)(uint32_t, int);
-  int v3;
-
-  v1 = *(uint32_t *)(a1 + 128);
-  v2 = *(long double (**)(uint32_t, int))(*(uint32_t *)v1 + 40);
-  v3 = G4_VCALL<int>(v1, 32);
-  return v2(*(uint32_t *)(a1 + 128), v3 - 1);
+    auto *self = static_cast<const CinematicManager *>(AddrToPtr(selfAddr));
+    const int frameCount = G4_VCALL<int>(self->m_interface80, 32);
+    return G4_VCALL<long double>(self->m_interface80, 40, frameCount - 1);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_977850  (binary VA: 0x977850)
-// Original: sub_977850
-// ----------------------------------------------------------------------------
-bool sub_977850(int a1)
+// Binary VA: 0x977850
+// CinematicManager::HasLoadedCinematicScene
+bool sub_977850(int selfAddr)
 {
-  return *(uint32_t *)(a1 + 60) != 0;
+    return static_cast<const CinematicManager *>(AddrToPtr(selfAddr))->m_handle3C != nullptr;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_977870  (binary VA: 0x977870)
-// Original: sub_977870
-// ----------------------------------------------------------------------------
+// Binary VA: 0x977870
+// GetGlobalCinematicDialog
 int sub_977870()
 {
-  return dword_20D7650;
+    return static_cast<int>(dword_20D7650);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_977890  (binary VA: 0x977890)
-// Original: sub_977890
-// ----------------------------------------------------------------------------
-int sub_977890(int a1)
+// Binary VA: 0x977890
+// CinematicDialog::CinematicDialog()
+int sub_977890(int dialogAddr)
 {
-  int result;
-  int v2[3];
+    auto *dialog = static_cast<CinematicDialog *>(AddrToPtr(dialogAddr));
+    dialog->m_emitter = G4VoxEmitterHandleFull{&off_208D8A8, -1, -1, {0, 0, 0, 0, 0}};
+    dialog->m_startAnimName.m_data = reinterpret_cast<char *>(&dword_213B814);
+    dialog->m_endAnimName.m_data = reinterpret_cast<char *>(&dword_213B814);
 
-  *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_208D8A8);
-  *(uint32_t *)(a1 + 4) = -1;
-  *(uint32_t *)(a1 + 32) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 36) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)(a1 + 8) = -1;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 20) = 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  result = (int)(uintptr_t)(g4_std::string::construct_from_cstr(a1 + 40, (char *)&unk_1B15112, (int)(uintptr_t)(v2)));
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = 0;
-  *(uint32_t *)(a1 + 56) = 0;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint8_t *)(a1 + 72) = 0;
-  *(uint8_t *)(a1 + 73) = 0;
-  *(uint8_t *)(a1 + 74) = 1;
-  return result;
+    int ret = PtrToAddr(g4_std::string::construct_from_cstr(&dialog->m_dialogTypeName, const_cast<char *>("")));
+    dialog->m_speakerCharacter = nullptr;
+    dialog->m_animMode = 0;
+    dialog->m_endAnimVariantNeg = 0;
+    dialog->m_delayTimerMs = 0;
+    dialog->m_displayTimerMs = 0;
+    dialog->m_audioTimerMs = 0;
+    dialog->m_endAnimPlayed = 0;
+    dialog->m_audioFinished = 0;
+    dialog->m_isIdle = 1;
+    return ret;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_977950  (binary VA: 0x977950)
-// Original: sub_977950
-// ----------------------------------------------------------------------------
-void sub_977950(vox::EmitterHandle::Self *a1)
+// Binary VA: 0x977950
+// CinematicDialog::~CinematicDialog()
+void sub_977950(vox::EmitterHandle::Self *dialogPtr)
 {
-  g4_std::string::Destroy((char *)a1 + 40);
-  g4_std::string::Destroy((char *)a1 + 36);
-  g4_std::string::Destroy((char *)a1 + 32);
-  vox::EmitterHandle::Destroy(a1);
+    auto *dialog = reinterpret_cast<CinematicDialog *>(dialogPtr);
+    g4_std::string::Destroy(&dialog->m_dialogTypeName);
+    g4_std::string::Destroy(&dialog->m_endAnimName);
+    g4_std::string::Destroy(&dialog->m_startAnimName);
+    vox::EmitterHandle::Destroy(dialogPtr);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9779C0  (binary VA: 0x9779c0)
-// Original: sub_9779C0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x9779c0
 void sub_9779C0()
 {
-  ;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_977A00  (binary VA: 0x977a00)
-// Original: sub_977A00
-// ----------------------------------------------------------------------------
-__m128i * sub_977A00(__m128i *a1)
+// Binary VA: 0x977a00
+// FadeContext zero-initializer (clears 33 bytes; ARM32 alignment-safe via memset).
+__m128i *sub_977A00(__m128i *ctxPtr)
 {
-  *a1 = g4_m128_from<__m128i>(0LL);
-  a1[1] = g4_m128_from<__m128i>(0LL);
-g4_m128_lane<int8_t>(a1[2], 0) = 0;
-  return a1;
+    std::memset(ctxPtr, 0, 33);
+    return ctxPtr;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_977A40  (binary VA: 0x977a40)
-// Original: sub_977A40
-// ----------------------------------------------------------------------------
-bool sub_977A40(int a1)
+// Binary VA: 0x977a40
+// FadeContext::IsFullyOpaque
+bool sub_977A40(int ctxAddr)
 {
-  bool result;
-
-  result = false;
-  if ( *(uint32_t *)(a1 + 8) == 2 )
-    return *(uint32_t *)(a1 + 4) == 2;
-  return result;
+    const auto *ctx = static_cast<const FadeContext *>(AddrToPtr(ctxAddr));
+    return ctx->m_targetState == 2 && ctx->m_currentState == 2;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_977A60  (binary VA: 0x977a60)
-// Original: sub_977A60
-// ----------------------------------------------------------------------------
-bool sub_977A60(int a1)
+// Binary VA: 0x977a60
+// FadeContext::IsFullyTransparent
+bool sub_977A60(int ctxAddr)
 {
-  bool result;
-
-  result = false;
-  if ( *(uint32_t *)(a1 + 8) == 0 )
-    return *(uint32_t *)(a1 + 4) == 0;
-  return result;
+    const auto *ctx = static_cast<const FadeContext *>(AddrToPtr(ctxAddr));
+    return ctx->m_targetState == 0 && ctx->m_currentState == 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_977A80  (binary VA: 0x977a80)
-// Original: sub_977A80
-// ----------------------------------------------------------------------------
-void sub_977A80(uint32_t *a1)
+// Binary VA: 0x977a80
+// FadeContext::Draw
+void sub_977A80(uint32_t *ctxWords)
 {
-  int v1;
-
-  v1 = a1[2];
-  if ( v1 != 0 || a1[1] != 0 )
-  {
-    a1[1] = v1;
-    sub_638290(a1[7]);
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_977AC0  (binary VA: 0x977ac0)
-// Original: FadeManager::Draw()
-// ----------------------------------------------------------------------------
-void sub_977AC0(int a1)
-{
-  reinterpret_cast<FadeManager *>(static_cast<uintptr_t>(a1))->Draw();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_978620  (binary VA: 0x978620)
-// Original: sub_978620
-// ----------------------------------------------------------------------------
-int sub_978620(int a1)
-{
-  int *v1;
-
-  if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-  {
-    sub_A6BF60(&dword_20D54A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-    __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D54A8 == 0 )
-    v1 = (int *)(&dword_20D54A0);
-  sub_A6C300(v1, 7, a1);
-  sub_A6C300(v1, 9, a1);
-  sub_A6C300(v1, 11, a1);
-  sub_A6C300(v1, 14, a1);
-  sub_A6C300(v1, 13, a1);
-  return sub_A6C300(v1, 6, a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_978D70  (binary VA: 0x978d70)
-// Original: sub_978D70
-// ----------------------------------------------------------------------------
-int sub_978D70(int a1)
-{
-  int *v1;
-
-  if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-  {
-    sub_A6BF60(&dword_20D54A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-    __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D54A8 == 0 )
-    v1 = (int *)(&dword_20D54A0);
-  sub_A6C300(v1, 7, a1);
-  sub_A6C300(v1, 8, a1);
-  return sub_A6C300(v1, 13, a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_9798D0  (binary VA: 0x9798d0)
-// Original: sub_9798D0
-// ----------------------------------------------------------------------------
-int sub_9798D0(int a1)
-{
-  int *v1;
-
-  if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-  {
-    sub_A6BF60(&dword_20D54A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-    __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D54A8 == 0 )
-    v1 = (int *)(&dword_20D54A0);
-  sub_A6C300(v1, 7, a1);
-  sub_A6C300(v1, 8, a1);
-  return sub_A6C300(v1, 13, a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_979A80  (binary VA: 0x979a80)
-// Original: sub_979A80
-// ----------------------------------------------------------------------------
-int sub_979A80(int a1)
-{
-  int *v1;
-
-  if ( byte_20D5480 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
-  {
-    sub_A6BF60(&dword_20D54A0);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
-    __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D54A8 == 0 )
-    v1 = (int *)(&dword_20D54A0);
-  return sub_A6C300(v1, 13, a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_985F80  (binary VA: 0x985f80)
-// Original: sub_985F80
-// ----------------------------------------------------------------------------
-int sub_985F80(int a1)
-{
-  int *v1;
-  int v2;
-  int result;
-
-  if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
-  {
-    sub_96C600();
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-    __cxa_atexit((void (*)(void *))sub_992DE0, &dword_20D5240, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D5248 == 0 )
-    v1 = (int *)(&dword_20D5240);
-  v2 = v1[4];
-  result = 0;
-  if ( v2 != 3 && v2 != 1 && v2 != 2 && v2 != 4 && v2 != 6 && v2 != 5 )
-    return sub_C020A0(*(uint32_t *)(a1 + 676), *(uint32_t *)(a1 + 664), a1 + 464);
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_987640  (binary VA: 0x987640)
-// Original: sub_987640
-// ----------------------------------------------------------------------------
-int sub_987640(uint32_t *a1)
-{
-  int result;
-  int *v2;
-
-  if ( a1[42] != 22 )
-    goto LABEL_2;
-  if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
-  {
-    sub_96C600();
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-    __cxa_atexit((void (*)(void *))sub_992DE0, &dword_20D5240, &unk_20D1280);
-  }
-  v2 = nullptr;
-  if ( byte_20D5248 == 0 )
-    v2 = (int *)(&dword_20D5240);
-  result = v2[4];
-  if ( result == 3 || result == 1 || result == 2 || result == 4 || result == 6 || result == 5 )
-  {
-LABEL_2:
-    result = a1[468];
-    if ( (result & 0x100000) != 0 )
+    auto *ctx = reinterpret_cast<FadeContext *>(ctxWords);
+    if (ctx->m_targetState != 0 || ctx->m_currentState != 0)
     {
-      result |= 0x40000u;
-      a1[469] = a1[469];
-      a1[468] = result;
+        ctx->m_currentState = ctx->m_targetState;
+        sub_638290(ctx->m_alpha);
     }
-  }
-  return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_987730  (binary VA: 0x987730)
-// Original: sub_987730
-// ----------------------------------------------------------------------------
-unsigned int sub_987730(uint32_t *a1)
+// Binary VA: 0x977ac0
+// FadeManager::Draw()
+void sub_977AC0(int selfAddr)
 {
-  unsigned int result;
-  int *v2;
+    static_cast<FadeManager *>(AddrToPtr(selfAddr))->Draw();
+}
 
-  if ( a1[42] != 22 )
-    goto LABEL_2;
-  if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
-  {
-    sub_96C600();
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-    __cxa_atexit((void (*)(void *))sub_992DE0, &dword_20D5240, &unk_20D1280);
-  }
-  v2 = nullptr;
-  if ( byte_20D5248 == 0 )
-    v2 = (int *)(&dword_20D5240);
-  result = v2[4];
-  if ( result == 3 || result == 1 || result == 2 || result == 4 || result == 6 || result == 5 )
-  {
-LABEL_2:
-    result = a1[468];
-    if ( (result & 0x40000) != 0 )
+// Binary VA: 0x978620
+int sub_978620(int listenerAddr)
+{
+    const int mgr = PtrToAddr(GetEventManagerSingleton());
+    sub_A6C300(mgr, 7, listenerAddr);
+    sub_A6C300(mgr, 9, listenerAddr);
+    sub_A6C300(mgr, 11, listenerAddr);
+    sub_A6C300(mgr, 14, listenerAddr);
+    sub_A6C300(mgr, 13, listenerAddr);
+    return sub_A6C300(mgr, 6, listenerAddr);
+}
+
+// Binary VA: 0x978d70
+int sub_978D70(int listenerAddr)
+{
+    const int mgr = PtrToAddr(GetEventManagerSingleton());
+    sub_A6C300(mgr, 7, listenerAddr);
+    sub_A6C300(mgr, 8, listenerAddr);
+    return sub_A6C300(mgr, 13, listenerAddr);
+}
+
+// Binary VA: 0x9798d0
+int sub_9798D0(int listenerAddr)
+{
+    const int mgr = PtrToAddr(GetEventManagerSingleton());
+    sub_A6C300(mgr, 7, listenerAddr);
+    sub_A6C300(mgr, 8, listenerAddr);
+    return sub_A6C300(mgr, 13, listenerAddr);
+}
+
+// Binary VA: 0x979a80
+int sub_979A80(int listenerAddr)
+{
+    return sub_A6C300(PtrToAddr(GetEventManagerSingleton()), 13, listenerAddr);
+}
+
+// Binary VA: 0x985f80
+int sub_985F80(int characterAddr)
+{
+    CinematicManager *cineMgr = CinematicManager::GetInstance();
+    if (!IsCinematicPlaybackStateActive(cineMgr->m_field10))
     {
-      a1[469] = a1[469];
-      result = result & 0xFFEBFFFF | 0x100000;
-      a1[468] = result;
+        const auto *words = static_cast<const uint32_t *>(AddrToPtr(characterAddr));
+        return sub_C020A0(words[169], words[166], characterAddr + 464);
     }
-  }
-  return result;
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_992FC0  (binary VA: 0x992fc0)
-// Original: sub_992FC0
-// ----------------------------------------------------------------------------
-int sub_992FC0(int a1)
+// Binary VA: 0x987640
+int sub_987640(uint32_t *characterWords)
 {
-  return ((sub_992FD0((void *)(a1 - 4))), (int)0);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_992FD0  (binary VA: 0x992fd0)
-// Original: CinematicManager::~CinematicManager() [D0]
-// ----------------------------------------------------------------------------
-void sub_992FD0(void *a1)
-{
-  auto *self = reinterpret_cast<CinematicManager *>(a1);
-  self->CinematicManager::~CinematicManager();
-  opDelete(self);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_9947E0  (binary VA: 0x9947e0)
-// Original: sub_9947E0
-// ----------------------------------------------------------------------------
-uint32_t * sub_9947E0(int a1)
-{
-  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_9947e0)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_997620  (binary VA: 0x997620)
-// Original: sub_997620
-// ----------------------------------------------------------------------------
-int sub_997620(uint32_t *a1)
-{
-  int v1;
-  unsigned int v2;
-  unsigned int v3;
-  uint32_t *v4;
-  int v5;
-  int v6;
-  int v7;
-  unsigned int v8;
-  int v9;
-  int v10;
-  uint32_t *v11;
-  int v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  int v15;
-  uint32_t *v16;
-  int v17;
-  int v18;
-  volatile int32_t *v19;
-  volatile int32_t *v20;
-  volatile int32_t *v21;
-  volatile int32_t *v22;
-  int v23;
-  int v24;
-  volatile int32_t *v25;
-  volatile int32_t *v26;
-  volatile int32_t *v27;
-  volatile int32_t *v28;
-  uint32_t **v30;
-  int v31;
-  alignas(16) uint32_t *v32;
-  uint32_t *v33;
-  alignas(8) uint32_t *v34;
-  uint32_t *v35;
-  alignas(16) uint32_t v36[5];
-  uint32_t v37[5];
-  alignas(8) uint32_t *v38[6];
-  int16_t v39;
-  alignas(8) volatile int32_t *v40[8];
-  alignas(8) volatile int32_t *v41[11];
-
-  v1 = dword_20D7670;
-  if ( -1227133513 * ((dword_20D7674 - dword_20D7670) >> 2) != 0 )
-  {
-    v2 = 0;
-    v3 = 0;
-    do
+    if (characterWords[42] == 22u)
     {
-      v4 = (uint32_t *)(v1 + 28 * v2);
-      if ( *v4 != 0 )
-      {
-        G4_VCALL<void>(*v4, 132);
-        v32 = nullptr;
-        v32 = (uint32_t *)*v4;
-        *v4 = 0;
-        sub_5EDFE0(&v32);
-      }
-      v5 = v4[4];
-      if ( v5 != 0 )
-      {
-        (*(void (**)(uint32_t, int))(**(uint32_t **)(v5 + 40) + 12))(*(uint32_t *)(v5 + 40), v5);
-        v6 = G4_VCALL<int>(v4[4], 168);
-        G4_VCALL<void>(v6, 76, *((uint8_t *)v4 + 24));
-        G4_VCALL<void>(v4[5], 8, v4[4], 0);
-      }
-      v2 = ++v3;
-      v1 = dword_20D7670;
-      v7 = dword_20D7674;
-      v8 = -1227133513 * ((v7 - v1) >> 2);
+        const uint32_t cineState = CinematicManager::GetInstance()->m_field10;
+        if (!IsCinematicPlaybackStateActive(cineState))
+            return static_cast<int>(cineState);
     }
-    while ( v3 < v8 );
-    v9 = dword_20D7670;
-    memset(v38, 0, sizeof(v38));
-    v39 = 0;
-    if ( v8 != 0 )
+
+    uint32_t flags = characterWords[468];
+    if ((flags & 0x100000u) != 0)
     {
-      if ( v7 != v1 )
-      {
-        v31 = v1;
-        v10 = v7;
-        do
+        flags |= 0x40000u;
+        characterWords[468] = flags;
+    }
+    return static_cast<int>(flags);
+}
+
+// Binary VA: 0x987730
+unsigned int sub_987730(uint32_t *characterWords)
+{
+    if (characterWords[42] == 22u)
+    {
+        const uint32_t cineState = CinematicManager::GetInstance()->m_field10;
+        if (!IsCinematicPlaybackStateActive(cineState))
+            return cineState;
+    }
+
+    uint32_t flags = characterWords[468];
+    if ((flags & 0x40000u) != 0)
+    {
+        flags = (flags & 0xFFEBFFFFu) | 0x100000u;
+        characterWords[468] = flags;
+    }
+    return flags;
+}
+
+// Binary VA: 0x992fc0
+// CinematicManager::~CinematicManager() [D0 non-virtual thunk -4]
+int sub_992FC0(int subobjectAddr)
+{
+    sub_992FD0(AddrToPtr(subobjectAddr - 4));
+    return 0;
+}
+
+// Binary VA: 0x992fd0
+// CinematicManager::~CinematicManager() [D0]
+void sub_992FD0(void *selfPtr)
+{
+    auto *self = static_cast<CinematicManager *>(selfPtr);
+    self->CinematicManager::~CinematicManager();
+    opDelete(self);
+}
+
+// Binary VA: 0x9947e0
+// CinematicManager::RestoreEntitiesAfterCinematic
+uint32_t *sub_9947E0(int selfAddr)
+{
+    return RestoreEntitiesAfterCinematic(static_cast<CinematicManager *>(AddrToPtr(selfAddr)));
+}
+
+// Binary VA: 0x997620
+// CinematicManager::ReleaseCinematicResources
+int sub_997620(uint32_t *selfWords)
+{
+    auto *self = reinterpret_cast<CinematicManager *>(selfWords);
+
+    auto *begin = reinterpret_cast<CinematicSceneBinding *>(static_cast<uintptr_t>(dword_20D7670));
+    auto *end = reinterpret_cast<CinematicSceneBinding *>(static_cast<uintptr_t>(dword_20D7674));
+    const size_t count = static_cast<size_t>(end - begin);
+
+    for (size_t idx = 0; idx < count; ++idx)
+    {
+        begin = reinterpret_cast<CinematicSceneBinding *>(static_cast<uintptr_t>(dword_20D7670));
+        CinematicSceneBinding &binding = begin[idx];
+        if (binding.m_nodeHandle != nullptr)
         {
-          v30 = (uint32_t **)v1;
-          v1 += 28;
-          sub_5EDFE0(v30);
+            G4_VCALL<void>(binding.m_nodeHandle, 132);
+            uint32_t *handleToRelease = binding.m_nodeHandle;
+            binding.m_nodeHandle = nullptr;
+            sub_5EDFE0(&handleToRelease);
         }
-        while ( v1 != v10 );
-        v9 = v31;
-      }
-      dword_20D7674 = v9;
+        if (binding.m_entity != nullptr)
+        {
+            void *owner = *reinterpret_cast<void **>(static_cast<uint8_t *>(binding.m_entity) + 40);
+            G4_VCALL<void>(owner, 12, binding.m_entity);
+            const int entityNode = G4_VCALL<int>(binding.m_entity, 168);
+            G4_VCALL<void>(entityNode, 76, binding.m_savedFlag);
+            G4_VCALL<void>(binding.m_ownerSlot, 8, binding.m_entity, 0);
+        }
     }
-  }
-  else
-  {
-    memset(v38, 0, sizeof(v38));
-    v39 = 0;
-  }
-  sub_5EDFE0(v38);
-  v11 = a1;
-  v12 = a1[23];
-  if ( v12 != 0 )
-  {
-    (*(void (**)(uint32_t))(*(uint32_t *)v12 + 132))(a1[23]);
-    v13 = (uint32_t *)a1[23];
-    a1[23] = 0;
-    v33 = v13;
-    sub_5EDFE0(&v33);
-    v11 = a1;
-  }
-  if ( v11[15] != 0 )
-  {
-    if ( dword_20D7660 != 0 )
-      G4_VCALL<void>(dword_20D7660, 132);
-    v14 = (uint32_t *)a1[31];
-    a1[31] = 0;
-    v34 = v14;
-    sub_5EDFE0(&v34);
-    v15 = a1[15];
-    a1[32] = 0;
-    a1[33] = 0;
-    a1[60] = 0;
-    G4_VCALL<void>(v15, 132);
-    v16 = (uint32_t *)a1[15];
-    a1[15] = 0;
-    v35 = v16;
-    sub_5EDFE0(&v35);
-  }
-  memset(v40, 0, 0x1Cu);
-  v40[1] = (volatile int32_t *)&glitch::collada::CColladaDatabase::DefaultFactory;
-  memset(&v36[2], 0, 12);
-  v17 = a1[16];
-  a1[16] = 0;
-  v36[0] = v17;
-  v18 = a1[17];
-  a1[17] = (uint32_t)(uintptr_t)(&glitch::collada::CColladaDatabase::DefaultFactory);
-  v36[1] = v18;
-  glitch::collada::CColladaDatabase::Destroy((glitch::collada::CColladaDatabase::Self *)v36);
-  v19 = v40[5];
-  if ( v40[5] != nullptr )
-    __sync_add_and_fetch(v40[5] + 1, 1u);
-  v20 = (volatile int32_t *)a1[21];
-  a1[21] = (uint32_t)(uintptr_t)(v19);
-  if ( v20 != nullptr )
-    sub_5459C0(v20);
-  v21 = v40[6];
-  if ( v40[6] != nullptr )
-    __sync_add_and_fetch(v40[6] + 1, 1u);
-  v22 = (volatile int32_t *)a1[22];
-  a1[22] = (uint32_t)(uintptr_t)(v21);
-  if ( v22 != nullptr )
-    sub_5459C0(v22);
-  if ( v40[6] != nullptr )
-    sub_5459C0(v40[6]);
-  if ( v40[5] != nullptr )
-    sub_5459C0(v40[5]);
-  glitch::collada::CColladaDatabase::Destroy((glitch::collada::CColladaDatabase::Self *)v40);
-  memset(v41, 0, 0x1Cu);
-  v41[1] = (volatile int32_t *)&glitch::collada::CColladaDatabase::DefaultFactory;
-  memset(&v37[2], 0, 12);
-  v23 = a1[24];
-  a1[24] = 0;
-  v37[0] = v23;
-  v24 = a1[25];
-  a1[25] = (uint32_t)(uintptr_t)(&glitch::collada::CColladaDatabase::DefaultFactory);
-  v37[1] = v24;
-  glitch::collada::CColladaDatabase::Destroy((glitch::collada::CColladaDatabase::Self *)v37);
-  v25 = v41[5];
-  if ( v41[5] != nullptr )
-    __sync_add_and_fetch(v41[5] + 1, 1u);
-  v26 = (volatile int32_t *)a1[29];
-  a1[29] = (uint32_t)(uintptr_t)(v25);
-  if ( v26 != nullptr )
-    sub_5459C0(v26);
-  v27 = v41[6];
-  if ( v41[6] != nullptr )
-    __sync_add_and_fetch(v41[6] + 1, 1u);
-  v28 = (volatile int32_t *)a1[30];
-  a1[30] = (uint32_t)(uintptr_t)(v27);
-  if ( v28 != nullptr )
-    sub_5459C0(v28);
-  if ( v41[6] != nullptr )
-    sub_5459C0(v41[6]);
-  if ( v41[5] != nullptr )
-    sub_5459C0(v41[5]);
-  glitch::collada::CColladaDatabase::Destroy((glitch::collada::CColladaDatabase::Self *)v41);
-  return g4_std_compat::string_assign((int)(uintptr_t)(a1 + 38), &unk_1B15112, 0);
-}
 
-// ----------------------------------------------------------------------------
-// Function: sub_99B4D0  (binary VA: 0x99b4d0)
-// Original: sub_99B4D0
-// ----------------------------------------------------------------------------
-int sub_99B4D0(int a1, int a2)
-{
-  char v2; // bp
-  int *v3;
-  int result;
-
-  v2 = *(uint8_t *)(a1 + 32);
-  v3 = sub_5F28E0();
-  result = sub_AB1040((int)(uintptr_t)(v3), v2);
-  if ( a2 == 1 )
-  {
-    result = 255;
-    if ( *(int *)(a1 + 20) > 0 )
-      result = 0;
-    *(uint32_t *)(a1 + 28) = result;
-  }
-  else if ( a2 <= 1 )
-  {
-    if ( a2 == 0 )
-      *(uint32_t *)(a1 + 28) = 0;
-  }
-  else if ( a2 == 2 )
-  {
-    *(uint32_t *)(a1 + 28) = 255;
-  }
-  else if ( a2 == 3 )
-  {
-    result = 0;
-    if ( *(int *)(a1 + 24) > 0 )
-      result = 255;
-    *(uint32_t *)(a1 + 28) = result;
-  }
-  *(uint32_t *)(a1 + 16) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  *(uint32_t *)(a1 + 8) = a2;
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_99BC10  (binary VA: 0x99bc10)
-// Original: sub_99BC10
-// ----------------------------------------------------------------------------
-void sub_99BC10(char **a1)
-{
-  int *v1;
-  char *v2;
-  int *v3;
-  uint32_t v4[11];
-
-  v1 = sub_5F28E0();
-  sub_AB2FA0((int)(uintptr_t)(v1), 2, (vox::EmitterHandle::Self *)a1, 0);
-  v4[1] = -1;
-  v4[2] = -1;
-  memset(&v4[3], 0, 20);
-  v4[0] = ((uint32_t)(uintptr_t)&off_208D8A8);
-  vox::EmitterHandle::opAssign((vox::EmitterHandle::Self *)a1, (const vox::EmitterHandle::Self *)v4);
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v4);
-  v2 = a1[10];
-  *((uint8_t *)a1 + 74) = 1;
-  if ( *((uint32_t *)v2 - 3) != 0 )
-  {
-    if ( byte_20D5D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5D70) != 0 )
+    begin = reinterpret_cast<CinematicSceneBinding *>(static_cast<uintptr_t>(dword_20D7670));
+    end = reinterpret_cast<CinematicSceneBinding *>(static_cast<uintptr_t>(dword_20D7674));
+    if (begin != end)
     {
-      sub_785A60((int)(uintptr_t)(&dword_20D5D78));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5D70);
-      __cxa_atexit((void (*)(void *))sub_785B80, &dword_20D5D78, &unk_20D1280);
+        for (CinematicSceneBinding *it = begin; it != end; ++it)
+            sub_5EDFE0(&it->m_nodeHandle);
+        dword_20D7674 = dword_20D7670;
     }
-    v3 = nullptr;
-    if ( byte_20D5D7C == 0 )
-      v3 = (int *)(&dword_20D5D78);
-    sub_7CCAF0((int)(uintptr_t)(v3), v2);
-    g4_std_compat::string_assign((int)(uintptr_t)(a1 + 10), &unk_1B15112, 0);
-  }
+
+    uint32_t *nullHandle = nullptr;
+    sub_5EDFE0(&nullHandle);
+
+    if (self->m_handle5C != nullptr)
+    {
+        G4_VCALL<void>(self->m_handle5C, 132);
+        auto *handle = static_cast<uint32_t *>(self->m_handle5C);
+        self->m_handle5C = nullptr;
+        sub_5EDFE0(&handle);
+    }
+
+    if (self->m_handle3C != nullptr)
+    {
+        if (dword_20D7660 != 0)
+            G4_VCALL<void>(dword_20D7660, 132);
+
+        auto *handle7C = static_cast<uint32_t *>(self->m_handle7C);
+        self->m_handle7C = nullptr;
+        sub_5EDFE0(&handle7C);
+
+        self->m_interface80 = nullptr;
+        self->m_interface84 = nullptr;
+        self->m_fieldF0 = 0;
+
+        G4_VCALL<void>(self->m_handle3C, 132);
+        auto *handle3C = static_cast<uint32_t *>(self->m_handle3C);
+        self->m_handle3C = nullptr;
+        sub_5EDFE0(&handle3C);
+    }
+
+    ResetColladaDatabaseSlot(self->m_colladaDbA, self->m_ref54, self->m_ref58);
+    ResetColladaDatabaseSlot(self->m_colladaDbB, self->m_ref74, self->m_ref78);
+
+    return g4_std_compat::string_assign(&self->m_cinematicDialog, "", 0);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_99C220  (binary VA: 0x99c220)
-// Original: sub_99C220
-// ----------------------------------------------------------------------------
-int sub_99C220(int a1)
+// Binary VA: 0x99b4d0
+// FadeContext::SetState
+int sub_99B4D0(int ctxAddr, int targetState)
 {
-  uint32_t *Animators;
-  int v3;
-  uint32_t *v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v10;
-  glf::InputManager::Self *InputMgr;
-  int Keyboard;
-  char IsDown;
-  int v14;
-  char v15;
-  int64_t v16; // rax
-  glf::Self *v17;
-  int *v18;
-  int v19;
-  glf::App::Self *v21;
-  alignas(8) uint8_t v22[32];
-  union {
-    alignas(8) uint8_t _g4_raw[40];
-    int _m0[6];
-    struct { uint8_t _p[24]; char _m; } _s1;
-    struct { uint8_t _p[25]; char _m; } _s2;
-    struct { uint8_t _p[28]; int _m; } _s3;
-    struct { uint8_t _p[32]; char _m; } _s4;
-    struct { uint8_t _p[36]; int _m; } _s5;
-  } _g4_u0;
-  int (&v23)[6] = _g4_u0._m0;
-  char &v24 = _g4_u0._s1._m;
-  char &v25 = _g4_u0._s2._m;
-  int &v26 = _g4_u0._s3._m;
-  char &v27 = _g4_u0._s4._m;
-  int &v28 = _g4_u0._s5._m;
+    auto *ctx = static_cast<FadeContext *>(AddrToPtr(ctxAddr));
+    int result = sub_AB1040(PtrToAddr(sub_5F28E0()), static_cast<char>(ctx->m_audioFlag));
 
-  Animators = (uint32_t *)glitch::scene::ISceneNode::getAnimators(*(glitch::scene::ISceneNode::Self **)(a1 + 60));
-  if ( (uint32_t *)*Animators != Animators )
-  {
-    v3 = -(byte_20C16EC == 0);
-    *(uint32_t *)(*(uint32_t *)(*(uint32_t *)glitch::scene::ISceneNode::getAnimators(*(glitch::scene::ISceneNode::Self **)(a1 + 60))
-                          + 8)
-              + 20) = 1 - v3;
-  }
-  if ( *(uint32_t *)(a1 + 92) != 0 )
-  {
-    v4 = (uint32_t *)glitch::scene::ISceneNode::getAnimators(*(glitch::scene::ISceneNode::Self **)(a1 + 92));
-    if ( (uint32_t *)*v4 != v4 )
+    switch (targetState)
     {
-      v5 = -(byte_20C16EC == 0);
-      *(uint32_t *)(*(uint32_t *)(*(uint32_t *)glitch::scene::ISceneNode::getAnimators(*(glitch::scene::ISceneNode::Self **)(a1 + 92))
-                            + 8)
-                + 20) = 1 - v5;
+    case 0:
+        ctx->m_alpha = 0;
+        break;
+    case 1:
+        result = (ctx->m_fadeInDurationMs > 0) ? 0 : 255;
+        ctx->m_alpha = result;
+        break;
+    case 2:
+        ctx->m_alpha = 255;
+        break;
+    case 3:
+        result = (ctx->m_fadeOutDurationMs > 0) ? 255 : 0;
+        ctx->m_alpha = result;
+        break;
+    default:
+        break;
     }
-  }
-  if ( *(uint8_t *)(a1 + 192) != 0 && *(uint8_t *)(a1 + 193) == 0 )
-  {
-    memset(v23, 0, 12);
-    v23[3] = 1028443341;
-    v23[4] = 1065353216;
-    v23[5] = 1065353216;
-    v24 = 0;
-    v25 = 0;
-    v26 = 0;
-    v27 = 0;
-    v28 = 0;
-    v17 = *(glf::Self **)(a1 + 152);
-    v18 = sub_5F28E0();
-    sub_AC3450((vox::EmitterHandle::Self *)v22, (int)(uintptr_t)(v18), 2, v17, v23);
-    vox::EmitterHandle::opAssign((vox::EmitterHandle::Self *)(a1 + 156), (const vox::EmitterHandle::Self *)v22);
-    vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v22);
-    *(uint32_t *)(a1 + 188) = 0;
-    *(uint8_t *)(a1 + 193) = 1;
-  }
-  else
-  {
-    v6 = *(uint32_t *)(a1 + 128);
-    if ( v6 != 0 )
-      G4_VCALL<void>(v6, 80, 1065353216);
-    v7 = *(uint32_t *)(a1 + 132);
-    if ( v7 != 0 )
-      G4_VCALL<void>(v7, 80, 1065353216);
-  }
-  if ( *(uint8_t *)(a1 + 194) == 0 )
-  {
-    v8 = *(uint32_t *)(a1 + 128);
-    v9 = 0;
-    if ( v8 != 0 )
-      v9 = *(uint32_t *)(v8 + 4);
-    *(uint32_t *)(a1 + 144) = v9;
-  }
-  v10 = 0;
-  InputMgr = (glf::InputManager::Self *)glf::App::GetInputMgr((glf::App::Self *)dword_20DDDC0);
-  Keyboard = glf::InputManager::GetKeyboard(InputMgr);
-  IsDown = glf::SimpleButton::IsDown((glf::SimpleButton::Self *)(Keyboard + 476));
-  v14 = *(uint32_t *)(a1 + 128);
-  if ( v14 != 0 )
-    v10 = (int)*(float *)(v14 + 4);
-  v21 = (glf::App::Self *)(Keyboard + 224);
-  if ( IsDown != 0 )
-  {
-    if ( (uint8_t)glf::SimpleButton::IsDown(v21) != 0 )
-    {
-LABEL_20:
-      v10 += dword_20C1740;
-      byte_20D7654 = 1;
-      v15 = 1;
-      goto LABEL_21;
-    }
-    if ( (uint8_t)glf::SimpleButton::IsDown((glf::SimpleButton::Self *)(Keyboard + 232)) == 0 )
-    {
-      if ( (uint8_t)glf::SimpleButton::WasPressed((glf::SimpleButton::Self *)(Keyboard + 228)) != 0 )
-      {
-        byte_20D7654 = 0;
-        v15 = 0;
-        goto LABEL_21;
-      }
-      goto LABEL_40;
-    }
-LABEL_29:
-    v10 -= dword_20C1740;
-    byte_20D7654 = 1;
-    v15 = 1;
-    goto LABEL_21;
-  }
-  if ( (uint8_t)glf::SimpleButton::WasPressed(v21) != 0 )
-    goto LABEL_20;
-  if ( (uint8_t)glf::SimpleButton::WasPressed((glf::SimpleButton::Self *)(Keyboard + 232)) != 0 )
-    goto LABEL_29;
-  if ( (uint8_t)glf::SimpleButton::WasPressed((glf::SimpleButton::Self *)(Keyboard + 236)) == 0 )
-  {
-    if ( (uint8_t)glf::SimpleButton::WasPressed((glf::SimpleButton::Self *)(Keyboard + 228)) != 0 )
-      ++dword_20C1740;
-LABEL_40:
-    v15 = byte_20D7654;
-    goto LABEL_21;
-  }
-  --dword_20C1740;
-  v19 = 0;
-  if ( (int32_t)dword_20C1740 >= 0 )
-    v19 = dword_20C1740;
-  dword_20C1740 = v19;
-  v15 = byte_20D7654;
-LABEL_21:
-  v16 = *(unsigned int *)(a1 + 128);
-  if ( (uint32_t)v16 != 0 )
-    HIDWORD(v16) = (int)*(float *)(v16 + 4);
-  if ( v15 == 0 || v10 != HIDWORD(v16) )
-    *(uint8_t *)(a1 + 27) = 1;
-  return v16;
+
+    ctx->m_field10 = 0;
+    ctx->m_elapsedMs = 0;
+    ctx->m_targetState = targetState;
+    return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_99C530  (binary VA: 0x99c530)
-// Original: sub_99C530
-// ----------------------------------------------------------------------------
-void sub_99C530(int a1)
+// Binary VA: 0x99bc10
+// CinematicDialog::Stop
+void sub_99BC10(char **dialogPtr)
 {
-  if ( *(uint8_t *)(a1 + 45) == 0 && !sub_62ED90() )
-    sub_99C220(a1);
+    StopCinematicDialog(reinterpret_cast<CinematicDialog *>(dialogPtr));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_99C580  (binary VA: 0x99c580)
-// Original: sub_99C580
-// ----------------------------------------------------------------------------
-extern "C" void g4r_99c580(void);
+// Binary VA: 0x99c220
+// CinematicManager::UpdatePlaybackAndDebugScrub
+int sub_99C220(int selfAddr)
+{
+    auto *self = static_cast<CinematicManager *>(AddrToPtr(selfAddr));
+
+    auto updateNodeAnimatorMode = [](void *sceneNode) {
+        auto *animList = reinterpret_cast<uint32_t *>(
+            glitch::scene::ISceneNode::getAnimators(static_cast<glitch::scene::ISceneNode::Self *>(sceneNode)));
+        if (reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(*animList)) != animList)
+        {
+            const uint32_t mode = (byte_20C16EC == 0) ? 2u : 1u;
+            const uint32_t firstNode = *animList;
+            const uint32_t animator = *reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(firstNode) + 8u);
+            *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(animator) + 20u) = mode;
+        }
+    };
+
+    updateNodeAnimatorMode(self->m_handle3C);
+    if (self->m_handle5C != nullptr)
+        updateNodeAnimatorMode(self->m_handle5C);
+
+    if (self->m_flagC0 && !self->m_flagC1)
+    {
+        VoxPlayParams params{};
+        params.m_minDist = FloatToBits(0.05f);
+        params.m_maxDist = FloatToBits(1.0f);
+        params.m_volume = FloatToBits(1.0f);
+
+        G4VoxEmitterHandleFull tempHandle;
+        sub_AC3450(
+            reinterpret_cast<vox::EmitterHandle::Self *>(&tempHandle),
+            PtrToAddr(sub_5F28E0()),
+            2,
+            reinterpret_cast<glf::Self *>(self->m_cinematicDialog.data),
+            reinterpret_cast<int *>(&params));
+        vox::EmitterHandle::opAssign(
+            reinterpret_cast<vox::EmitterHandle::Self *>(&self->m_soundEmitter),
+            reinterpret_cast<const vox::EmitterHandle::Self *>(&tempHandle));
+        vox::EmitterHandle::Destroy(reinterpret_cast<vox::EmitterHandle::Self *>(&tempHandle));
+
+        self->m_fieldBC = 0;
+        self->m_flagC1 = true;
+    }
+    else
+    {
+        if (self->m_interface80 != nullptr)
+            G4_VCALL<void>(self->m_interface80, 80, FloatToIntBits(1.0f));
+        if (self->m_interface84 != nullptr)
+            G4_VCALL<void>(self->m_interface84, 80, FloatToIntBits(1.0f));
+    }
+
+    if (!self->m_flagC2)
+    {
+        self->m_field88[2] =
+            (self->m_interface80 != nullptr)
+                ? *reinterpret_cast<const uint32_t *>(static_cast<const uint8_t *>(self->m_interface80) + 4)
+                : 0u;
+    }
+
+    auto *inputMgr = reinterpret_cast<glf::InputManager::Self *>(
+        glf::App::GetInputMgr(reinterpret_cast<glf::App::Self *>(static_cast<uintptr_t>(dword_20DDDC0))));
+    const uintptr_t keyboard = static_cast<uintptr_t>(static_cast<uint32_t>(glf::InputManager::GetKeyboard(inputMgr)));
+    const bool modifierDown =
+        glf::SimpleButton::IsDown(reinterpret_cast<glf::SimpleButton::Self *>(keyboard + 476)) != 0;
+
+    int32_t currentTimeInt =
+        (self->m_interface80 != nullptr)
+            ? static_cast<int32_t>(*reinterpret_cast<const float *>(static_cast<const uint8_t *>(self->m_interface80) + 4))
+            : 0;
+
+    auto *btnForward = reinterpret_cast<glf::App::Self *>(keyboard + 224);
+    auto *btnStepUp = reinterpret_cast<glf::SimpleButton::Self *>(keyboard + 228);
+    auto *btnBackward = reinterpret_cast<glf::SimpleButton::Self *>(keyboard + 232);
+    auto *btnStepDown = reinterpret_cast<glf::SimpleButton::Self *>(keyboard + 236);
+
+    bool scrubActive = (byte_20D7654 != 0);
+    if (modifierDown)
+    {
+        if (static_cast<uint8_t>(glf::SimpleButton::IsDown(btnForward)) != 0)
+        {
+            currentTimeInt += static_cast<int32_t>(dword_20C1740);
+            byte_20D7654 = 1;
+            scrubActive = true;
+        }
+        else if (static_cast<uint8_t>(glf::SimpleButton::IsDown(btnBackward)) != 0)
+        {
+            currentTimeInt -= static_cast<int32_t>(dword_20C1740);
+            byte_20D7654 = 1;
+            scrubActive = true;
+        }
+        else if (static_cast<uint8_t>(glf::SimpleButton::WasPressed(btnStepUp)) != 0)
+        {
+            byte_20D7654 = 0;
+            scrubActive = false;
+        }
+    }
+    else
+    {
+        if (static_cast<uint8_t>(glf::SimpleButton::WasPressed(btnForward)) != 0)
+        {
+            currentTimeInt += static_cast<int32_t>(dword_20C1740);
+            byte_20D7654 = 1;
+            scrubActive = true;
+        }
+        else if (static_cast<uint8_t>(glf::SimpleButton::WasPressed(btnBackward)) != 0)
+        {
+            currentTimeInt -= static_cast<int32_t>(dword_20C1740);
+            byte_20D7654 = 1;
+            scrubActive = true;
+        }
+        else if (static_cast<uint8_t>(glf::SimpleButton::WasPressed(btnStepDown)) != 0)
+        {
+            const int32_t dec = static_cast<int32_t>(dword_20C1740) - 1;
+            dword_20C1740 = (dec >= 0) ? static_cast<uint32_t>(dec) : 0u;
+        }
+        else if (static_cast<uint8_t>(glf::SimpleButton::WasPressed(btnStepUp)) != 0)
+        {
+            ++dword_20C1740;
+        }
+    }
+
+    int32_t animTimeInt = 0;
+    if (self->m_interface80 != nullptr)
+        animTimeInt = static_cast<int32_t>(*reinterpret_cast<const float *>(static_cast<const uint8_t *>(self->m_interface80) + 4));
+
+    if (!scrubActive || currentTimeInt != animTimeInt)
+        SetCinematicScrubDirty(self, true);
+
+    return PtrToAddr(self->m_interface80);
+}
+
+// Binary VA: 0x99c530
+// CinematicManager::StepPlaybackIfReady
+void sub_99C530(int selfAddr)
+{
+    auto *self = static_cast<CinematicManager *>(AddrToPtr(selfAddr));
+    if (!self->m_field2D && !sub_62ED90())
+        sub_99C220(selfAddr);
+}
+
+// Binary VA: 0x99c580
+// Unmigrated TU17-g4rOnly wrapper (keep intact).
 int sub_99C580(const void *a1_ptr, long double a2, const void *a3_ptr)
 {
-  int a1 = (int)(uintptr_t)a1_ptr;
-  int a3 = (int)(uintptr_t)a3_ptr;
-  (void)a2;
-  return reinterpret_cast<int32_t (*)(int32_t, int32_t)>(&g4r_99c580)(a1, a3);
+    int a1 = PtrToAddr(a1_ptr);
+    int a3 = PtrToAddr(a3_ptr);
+    (void)a2;
+    return reinterpret_cast<int32_t (*)(int32_t, int32_t)>(&g4r_99c580)(a1, a3);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_99C9A0  (binary VA: 0x99c9a0)
-// Original: sub_99C9A0
-// ----------------------------------------------------------------------------
-int sub_99C9A0(long double a1, int a2)
+// Binary VA: 0x99c9a0
+// CRITICAL ABI: g4pad_99c9a0 target — keep phantom long double parameter intact!
+int sub_99C9A0(long double phantomPad, int selfAddr)
 {
-  int result;
-
-  result = a2;
-  if ( *(int *)(a2 + 20) <= 0 )
-    return sub_99C580((const void *)(uintptr_t)(a2), a1, (const void *)(uintptr_t)(a2));
-  return result;
+    auto *self = static_cast<CinematicManager *>(AddrToPtr(selfAddr));
+    if (self->m_frameCounter <= 0)
+        return sub_99C580(self, phantomPad, self);
+    return selfAddr;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_99C9C0  (binary VA: 0x99c9c0)
-// Original: CinematicManager::onEvent(const IEvent *, const EventManager *)
-// ----------------------------------------------------------------------------
-void sub_99C9C0(long double, int a2, uint32_t *a3)
+// Binary VA: 0x99c9c0
+// CinematicManager::onEvent(const IEvent *, const EventManager *)
+void sub_99C9C0(long double, int selfAddr, uint32_t *evtWords)
 {
-  reinterpret_cast<CinematicManager *>(static_cast<uintptr_t>(a2))->CinematicManager::onEvent(
-      reinterpret_cast<const IEvent *>(a3), nullptr);
+    static_cast<CinematicManager *>(AddrToPtr(selfAddr))->CinematicManager::onEvent(
+        reinterpret_cast<const IEvent *>(evtWords), nullptr);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9ABF10  (binary VA: 0x9abf10)
-// Original: sub_9ABF10
-// ----------------------------------------------------------------------------
-int sub_9ABF10(int a1)
+// Binary VA: 0x9abf10
+// BehaviorManager::ClearBehaviors()
+int sub_9ABF10(int mgrAddr)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_9abf10)((uint32_t)a1);
+    ClearBehaviorManagerMap(static_cast<BehaviorManager *>(AddrToPtr(mgrAddr)));
+    return 0;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9ABFA0  (binary VA: 0x9abfa0)
-// Original: sub_9ABFA0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x9abfa0
+// BehaviorManager::ClearSingletonBehaviors()
 int sub_9ABFA0()
 {
-  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_9abfa0)();
+    ClearBehaviorManagerMap(BehaviorManager::GetInstance());
+    return 0;
 }
 
-
-
-// ----------------------------------------------------------------------------
-// Function: sub_9AC180  (binary VA: 0x9ac180)
-// Original: BehaviorManager::~BehaviorManager() [D0]
-// ----------------------------------------------------------------------------
-void sub_9AC180(char *a1)
+// Binary VA: 0x9ac180
+// BehaviorManager::~BehaviorManager() [D0]
+void sub_9AC180(char *selfPtr)
 {
-  auto *self = reinterpret_cast<BehaviorManager *>(a1);
-  self->BehaviorManager::~BehaviorManager();
-  opDelete(self);
+    auto *self = reinterpret_cast<BehaviorManager *>(selfPtr);
+    self->BehaviorManager::~BehaviorManager();
+    opDelete(self);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9B0EC0  (binary VA: 0x9b0ec0)
-// Original: sub_9B0EC0
-// ----------------------------------------------------------------------------
-void sub_9B0EC0(int a1, int a2, int a3)
+// Binary VA: 0x9b0ec0
+// CinematicManager::CaptureCameraKeyframe
+void sub_9B0EC0(int selfAddr, int frameIndex, int unusedArg)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_9b0ec0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
+    (void)unusedArg;
+    CaptureCameraKeyframe(static_cast<CinematicManager *>(AddrToPtr(selfAddr)), frameIndex);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9B1190  (binary VA: 0x9b1190)
-// Original: sub_9B1190
-// ----------------------------------------------------------------------------
-void sub_9B1190(int a1, int a2, int a3, int a4, int a5)
+// Binary VA: 0x9b1190
+// CinematicManager::SampleCameraAtTime
+void sub_9B1190(int selfAddr, int sampleTime, int frameIndex, int animCtrl, int animator)
 {
-  if ( *(uint32_t *)(a1 + 60) != 0 && a5 != 0 && a4 != 0 )
-  {
-    G4_VCALL<void>(a4, 16, a2);
-    G4_VCALL<void>(a5, 16, *(uint32_t *)(a1 + 60), 0);
-    if ( *(uint32_t *)(a1 + 240) != 0 )
-      sub_9B0EC0(a1, a3, a1);
-  }
+    auto *self = static_cast<CinematicManager *>(AddrToPtr(selfAddr));
+    if (self->m_handle3C == nullptr || animator == 0 || animCtrl == 0)
+        return;
+
+    G4_VCALL<void>(animCtrl, 16, sampleTime);
+    G4_VCALL<void>(animator, 16, self->m_handle3C, 0);
+    if (self->m_fieldF0 != 0)
+        CaptureCameraKeyframe(self, frameIndex);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9BC5D0  (binary VA: 0x9bc5d0)
-// Original: sub_9BC5D0
-// ----------------------------------------------------------------------------
-uint32_t * sub_9BC5D0(uint32_t *a1, int a2, int *a3, int *a4)
+// Binary VA: 0x9bc5d0
+// AnimSetHashMap::_M_insert_
+uint32_t *sub_9BC5D0(uint32_t *outIter, int leftHint, int *parentPtr, int *entryWords)
 {
-  uint32_t *v4;
-  int v5;
-  int *v6;
-  uint32_t *v7;
-  uint32_t *i;
-  char v11;
+    auto *header = reinterpret_cast<G4RbAnimSetNode *>(&dword_20D7CC4);
+    auto *parent = reinterpret_cast<G4RbAnimSetNode *>(parentPtr);
+    const auto newKey = static_cast<uint32_t>(entryWords[0]);
 
-  if ( a2 != 0 )
-  {
-    v11 = 1;
-  }
-  else
-  {
-    v11 = 1;
-    if ( a3 != (int *)(uintptr_t)(&dword_20D7CC4) )
-      v11 = *a4 < (unsigned int)a3[4];
-  }
-  v4 = (uint32_t *)opNew(0x2Cu);
-  if ( v4 != (uint32_t *)-16 )
-  {
-    v5 = *a4;
-    v4[6] = 0;
-    v4[4] = v5;
-    v4[7] = 0;
-    v4[10] = 0;
-    v4[8] = (uint32_t)(uintptr_t)(v4 + 6);
-    v4[9] = (uint32_t)(uintptr_t)(v4 + 6);
-    v6 = (int *)a4[3];
-    if ( v6 != nullptr )
+    bool insertLeft = true;
+    if (leftHint == 0 && parent != header)
+        insertLeft = (newKey < parent->setHash);
+
+    auto *newNode = AllocRaw<G4RbAnimSetNode>(sizeof(G4RbAnimSetNode));
+    if (newNode != reinterpret_cast<G4RbAnimSetNode *>(static_cast<uintptr_t>(-16)))
     {
-      v7 = g4_std::Rb_tree_unsigned_int_pair_unsign_cdf969::M_copy(
-             (int)(uintptr_t)(v4 + 5),
-             v6,
-             (int)(uintptr_t)(v4 + 6));
-      v4[7] = (uint32_t)(uintptr_t)(v7);
-      for ( i = v7; i[2] != 0; i = (uint32_t *)i[2] )
-        ;
-      v4[8] = (uint32_t)(uintptr_t)(i);
-      while ( v7[3] != 0 )
-        v7 = (uint32_t *)v7[3];
-      v4[9] = (uint32_t)(uintptr_t)(v7);
-      v4[10] = a4[6];
-    }
-  }
-  sub_1904970(v11, v4, a3, &dword_20D7CC4);
-  ++dword_20D7CD4;
-  *a1 = (uint32_t)(uintptr_t)(v4);
-  return a1;
-}
+        newNode->setHash = newKey;
+        newNode->innerMap.m_headerColor = 0;
+        newNode->innerMap.m_parent = nullptr;
+        newNode->innerMap.m_left = &newNode->innerMap.m_headerColor;
+        newNode->innerMap.m_right = &newNode->innerMap.m_headerColor;
+        newNode->innerMap.m_nodeCount = 0;
 
-// ----------------------------------------------------------------------------
-// Function: sub_9BC6F0  (binary VA: 0x9bc6f0)
-// Original: sub_9BC6F0
-// ----------------------------------------------------------------------------
-int sub_9BC6F0(int a1, int *a2)
-{
-  int *v3;
-  unsigned int v4;
-  int *v5;
-  char v6; // bp
-  unsigned int v7;
-  int v9;
-  int *v11;
-  uint32_t v12[8];
-
-  v3 = (int *)dword_20D7CC8;
-  if ( dword_20D7CC8 == 0 )
-  {
-    v3 = (int *)(&dword_20D7CC4);
-    goto LABEL_10;
-  }
-  v4 = *a2;
-  while ( 1 )
-  {
-    v7 = v3[4];
-    if ( v7 <= v4 )
-      break;
-    v5 = (int *)v3[2];
-    v6 = 1;
-    if ( v5 == nullptr )
-      goto LABEL_7;
-LABEL_4:
-    v3 = v5;
-  }
-  v5 = (int *)v3[3];
-  v6 = 0;
-  if ( v5 != nullptr )
-    goto LABEL_4;
-LABEL_7:
-  v11 = v3;
-  if ( v6 == 0 )
-  {
-    if ( v4 <= v7 )
-      goto LABEL_9;
-LABEL_12:
-    sub_9BC5D0(v12, 0, v11, a2);
-LABEL_13:
-    v9 = v12[0];
-    *(uint8_t *)(a1 + 4) = 1;
-    *(uint32_t *)a1 = v9;
-    return a1;
-  }
-LABEL_10:
-  if ( (int *)dword_20D7CCC == v3 )
-  {
-    sub_9BC5D0(v12, 0, v3, a2);
-    goto LABEL_13;
-  }
-  v11 = v3;
-  v3 = (int *)sub_19048F0(v3);
-  if ( *a2 > (unsigned int)v3[4] )
-    goto LABEL_12;
-LABEL_9:
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(v3);
-  *(uint8_t *)(a1 + 4) = 0;
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_9BC7D0  (binary VA: 0x9bc7d0)
-// Original: sub_9BC7D0
-// ----------------------------------------------------------------------------
-int sub_9BC7D0(const char *a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_9bc7d0)((uint32_t)(uintptr_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_9C74E0  (binary VA: 0x9c74e0)
-// Original: sub_9C74E0
-// ----------------------------------------------------------------------------
-char * sub_9C74E0(int a1, float *a2)
-{
-  int *v2;
-  char *result;
-  float v4; // xmm0_4
-  float v5; // xmm2_4
-  int v6;
-  int v7;
-  int *v8;
-  char v9;
-  float *v10;
-  float v11; // xmm1_4
-  float v12; // xmm0_4
-  float v13; // xmm1_4
-  float v14; // xmm0_4
-  unsigned int v15; // xmm0_4
-  float v16; // xmm1_4
-  float v17; // xmm0_4
-  float v18; // xmm3_4
-  float v19; // xmm1_4
-  float v20; // xmm2_4
-  bool v21;
-  int v22;
-  float v23;
-  float v24;
-  float v25;
-  float v26;
-
-  if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
-  {
-    sub_96C600();
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-    __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_992DE0), &dword_20D5240, &unk_20D1280);
-  }
-  v2 = nullptr;
-  if ( byte_20D5248 == 0 )
-    v2 = (int *)(&dword_20D5240);
-  result = (char *)v2[4];
-  if ( result != (char *)(uintptr_t)((uint8_t *)&dword_0 + 3)
-    && result != (char *)(uintptr_t)((uint8_t *)&dword_0 + 1)
-    && result != (char *)(uintptr_t)((uint8_t *)&dword_0 + 2)
-    && result != (char *)&loc_4
-    && result != (char *)&loc_6
-    && result != (char *)(uintptr_t)((uint8_t *)&loc_4 + 1) )
-  {
-    result = *(char **)(a1 + 4);
-    if ( result != nullptr )
-    {
-      G4_VCALL<void>(a2, 8);
-      v4 = a2[4];
-      v5 = a2[2];
-      if ( v4 < 0.995f && v4 > -0.995f )
-      {
-        if ( byte_20D4980 == 0 )
+        auto *srcRoot = reinterpret_cast<int *>(static_cast<uintptr_t>(static_cast<uint32_t>(entryWords[3])));
+        if (srcRoot != nullptr)
         {
-          v24 = a2[2];
-          v5 = v24;
-          if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-          {
-            sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
-            _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-            __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-            v5 = v24;
-          }
+            uint32_t *copiedRoot = g4_std::Rb_tree_unsigned_int_pair_unsign_cdf969::M_copy(
+                PtrToAddr(&newNode->innerMap),
+                srcRoot,
+                PtrToAddr(&newNode->innerMap.m_headerColor));
+            newNode->innerMap.m_parent = copiedRoot;
+
+            auto *leftmost = reinterpret_cast<G4RbNodeBase *>(copiedRoot);
+            while (leftmost->left != nullptr)
+                leftmost = leftmost->left;
+            newNode->innerMap.m_left = leftmost;
+
+            auto *rightmost = reinterpret_cast<G4RbNodeBase *>(copiedRoot);
+            while (rightmost->right != nullptr)
+                rightmost = rightmost->right;
+            newNode->innerMap.m_right = rightmost;
+
+            newNode->innerMap.m_nodeCount = static_cast<uint32_t>(entryWords[6]);
         }
-        v8 = nullptr;
-        if ( byte_20D49A8 == 0 )
-          v8 = (int *)(&dword_20D49A0);
-        if ( v8[14] == 0x8000 )
+    }
+
+    sub_1904970(insertLeft ? 1 : 0, newNode, parent, header);
+    ++dword_20D7CD4;
+    *outIter = static_cast<uint32_t>(PtrToAddr(newNode));
+    return outIter;
+}
+
+// Binary VA: 0x9bc6f0
+// AnimSetHashMap::_M_insert_unique
+int sub_9BC6F0(int outPairAddr, int *entryWords)
+{
+    auto *outPair = static_cast<uint32_t *>(AddrToPtr(outPairAddr));
+    auto *header = reinterpret_cast<G4RbAnimSetNode *>(&dword_20D7CC4);
+    auto *curr = reinterpret_cast<G4RbAnimSetNode *>(static_cast<uintptr_t>(dword_20D7CC8));
+    const auto key = static_cast<uint32_t>(entryWords[0]);
+
+    G4RbAnimSetNode *parent = header;
+    bool wentLeft = true;
+    while (curr != nullptr)
+    {
+        parent = curr;
+        wentLeft = (key < curr->setHash);
+        curr = reinterpret_cast<G4RbAnimSetNode *>(wentLeft ? curr->base.left : curr->base.right);
+    }
+
+    G4RbAnimSetNode *checkNode = parent;
+    if (wentLeft)
+    {
+        if (parent == reinterpret_cast<G4RbAnimSetNode *>(static_cast<uintptr_t>(dword_20D7CCC)))
         {
-          v9 = sub_B9E840(dword_20DDDC0);
-          v10 = *(float **)(dword_20DDDC0 + 856);
-          v26 = v10[18];
-          v11 = v10[20];
-          v25 = v10[22];
-          if ( fabs(v26) <= fabs(v11) || (float)(*(float *)(a1 + 24) * 0.017453292f) <= fabs(v10[22]) )
-          {
-            *(float *)(*(uint32_t *)(a1 + 4) + 500) = v26;
-            v12 = v5;
-            v13 = (float)*(int32_t *)unk_20C15B8 * 0.011111111f;
-            if ( v9 != 0 )
+            uint32_t inserted = 0;
+            sub_9BC5D0(&inserted, 0, reinterpret_cast<int *>(parent), entryWords);
+            outPair[0] = inserted;
+            reinterpret_cast<uint8_t *>(outPair)[4] = 1;
+            return outPairAddr;
+        }
+        checkNode = reinterpret_cast<G4RbAnimSetNode *>(RbTreeDecrement(&parent->base));
+    }
+
+    if (checkNode->setHash < key)
+    {
+        uint32_t inserted = 0;
+        sub_9BC5D0(&inserted, 0, reinterpret_cast<int *>(parent), entryWords);
+        outPair[0] = inserted;
+        reinterpret_cast<uint8_t *>(outPair)[4] = 1;
+        return outPairAddr;
+    }
+
+    outPair[0] = static_cast<uint32_t>(PtrToAddr(checkNode));
+    reinterpret_cast<uint8_t *>(outPair)[4] = 0;
+    return outPairAddr;
+}
+
+// Binary VA: 0x9bc7d0
+// LookupDefaultAnimIdByName (signed-char Boost hash_combine).
+int sub_9BC7D0(const char *animName)
+{
+    return LookupDefaultAnimIdByName(animName);
+}
+
+// Binary VA: 0x9c74e0
+// UpdateAccelerometerSteeringInput
+char *sub_9C74E0(int ctrlAddr, float *accelInput)
+{
+    const uint32_t cineState = CinematicManager::GetInstance()->m_field10;
+    if (IsCinematicPlaybackStateActive(cineState))
+        return reinterpret_cast<char *>(static_cast<uintptr_t>(cineState));
+
+    auto *ctrl = static_cast<uint8_t *>(AddrToPtr(ctrlAddr));
+    auto *vehicle = *reinterpret_cast<uint8_t **>(ctrl + 4);
+    if (vehicle == nullptr)
+        return nullptr;
+
+    G4_VCALL<void>(accelInput, 8);
+    const float verticalAccel = accelInput[4];
+    const float lateralAccel = accelInput[2];
+
+    if (verticalAccel < 0.995f && verticalAccel > -0.995f &&
+        GetGameFlowManagerSingleton()[14] == 0x8000)
+    {
+        const bool isLandscapeFlipped = sub_B9E840(static_cast<int>(dword_20DDDC0));
+        const auto *gyro = *reinterpret_cast<const float *const *>(static_cast<uintptr_t>(dword_20DDDC0) + 856u);
+        const float tiltX = gyro[18];
+        const float tiltY = gyro[20];
+        const float tiltZ = gyro[22];
+
+        const float maxTiltThreshold = (*reinterpret_cast<const float *>(ctrl + 24)) * kDegToRadFloat;
+        float steerInput = lateralAccel;
+        if (std::fabs(tiltX) <= std::fabs(tiltY) || maxTiltThreshold <= std::fabs(tiltZ))
+        {
+            *reinterpret_cast<float *>(vehicle + 500) = tiltX;
+            if (!isLandscapeFlipped)
+                steerInput = -lateralAccel;
+        }
+        else if (isLandscapeFlipped)
+        {
+            *reinterpret_cast<float *>(vehicle + 500) = -tiltY;
+        }
+        else
+        {
+            *reinterpret_cast<float *>(vehicle + 500) = tiltY;
+            steerInput = -lateralAccel;
+        }
+
+        int32_t sensitivitySetting = 0;
+        std::memcpy(&sensitivitySetting, unk_20C15B8, sizeof(sensitivitySetting));
+        const float deadzone = static_cast<float>(sensitivitySetting) * 0.011111111f;
+        const float rawSteer = (steerInput <= deadzone)
+                                   ? (steerInput / deadzone) - 1.0f
+                                   : (steerInput - deadzone) / (1.0f - std::fminf(deadzone, 0.99f));
+        const float clampedSteer = std::fminf(std::fmaxf(rawSteer, -1.0f), 1.0f);
+        const uint32_t negatedSteerBits = FloatToBits(clampedSteer) ^ 0x80000000u;
+
+        *reinterpret_cast<uint32_t *>(vehicle + 504) = negatedSteerBits;
+        char *ret = reinterpret_cast<char *>(vehicle);
+        if (*reinterpret_cast<const int32_t *>(vehicle + 1096) > 0)
+        {
+            auto *subComp = **reinterpret_cast<char ***>(vehicle + 1104);
+            ret = subComp;
+            if (subComp != nullptr)
+                ret = reinterpret_cast<char *>(static_cast<uintptr_t>(
+                    static_cast<uint32_t>(G4_VCALL<int>(subComp, 728, negatedSteerBits))));
+        }
+
+        const float smoothAlpha = *reinterpret_cast<const float *>(ctrl + 12);
+        const float prevSmoothed = *reinterpret_cast<const float *>(ctrl + 28);
+        float smoothed = (1.0f - smoothAlpha) * tiltX + smoothAlpha * prevSmoothed;
+        const float minDeltaRad = kDegToRadFloat * (*reinterpret_cast<const float *>(ctrl + 20));
+        if (std::fabs(smoothed - prevSmoothed) > minDeltaRad)
+        {
+            const float tiltZDeg = std::fabs(tiltZ) * kRadToDegFloat;
+            const float upperDeg = *reinterpret_cast<const float *>(ctrl + 32);
+            *reinterpret_cast<float *>(ctrl + 28) = smoothed;
+            if (upperDeg > tiltZDeg)
             {
-LABEL_27:
-              if ( v12 <= v13 )
-                v14 = (float)(v12 / v13) - 1.0;
-              else
-                v14 = (float)(v12 - v13) / (float)(1.0 - fminf(v13, 0.99f));
-              v15 = COERCE_UNSIGNED_INT(fminf(fmaxf(v14, -1.0), 1.0)) ^ 0x80000000;
-              *(uint32_t *)(*(uint32_t *)(a1 + 4) + 504) = v15;
-              result = *(char **)(a1 + 4);
-              if ( *((int *)result + 274) > 0 )
-              {
-                result = **((char ***)result + 276);
-                if ( result != nullptr )
-                  result = (char *)G4_VCALL<int>(result, 728, v15);
-              }
-              v16 = *(float *)(a1 + 28);
-              v17 = (1.0 - *(float *)(a1 + 12)) * v26 + (float)(*(float *)(a1 + 12) * v16);
-              if ( fabs(v17 - v16) > (float)(0.017453292f * *(float *)(a1 + 20)) )
-              {
-                v18 = fabs(v25) * 57.295776f;
-                v19 = *(float *)(a1 + 32);
-                *(float *)(a1 + 28) = v17;
-                if ( v19 > v18 )
+                const float lowerDeg = *reinterpret_cast<const float *>(ctrl + 36);
+                if (tiltZDeg <= lowerDeg)
+                    smoothed = 0.0f;
+                else
+                    smoothed *= (tiltZDeg - lowerDeg) / (upperDeg - lowerDeg);
+            }
+            const float camRoll = smoothed / (*reinterpret_cast<const float *>(ctrl + 16));
+            ret = static_cast<char *>(sub_5F2A60());
+            reinterpret_cast<float *>(ret)[106] = camRoll;
+        }
+        return ret;
+    }
+
+    *reinterpret_cast<uint32_t *>(vehicle + 500) = 0;
+    *reinterpret_cast<uint32_t *>(vehicle + 504) = 0;
+    if (*reinterpret_cast<const int32_t *>(vehicle + 1096) > 0)
+    {
+        auto *subComp = **reinterpret_cast<uint32_t ***>(vehicle + 1104);
+        if (subComp != nullptr)
+            G4_VCALL<void>(subComp, 728, 0);
+    }
+    auto *camMgr = static_cast<char *>(sub_5F2A60());
+    reinterpret_cast<uint32_t *>(camMgr)[106] = 0;
+    return camMgr;
+}
+
+// Binary VA: 0x9f3350
+// CinematicDialog::PlayEndAnimation
+int sub_9F3350(int dialogAddr)
+{
+    auto *dialog = static_cast<CinematicDialog *>(AddrToPtr(dialogAddr));
+    auto *speaker = static_cast<uint32_t *>(dialog->m_speakerCharacter);
+    if (speaker == nullptr || dialog->m_endAnimPlayed != 0)
+        return PtrToAddr(speaker);
+
+    if ((reinterpret_cast<const uint8_t *>(speaker)[1872] & 1u) != 0)
+        return PtrToAddr(speaker);
+
+    const int inVeh = sub_5EC9B0(speaker);
+    if (static_cast<uint8_t>(inVeh) != 0)
+        return inVeh;
+
+    if (speaker[567] != static_cast<uint32_t>(-1))
+        speaker[567] = static_cast<uint32_t>(-1);
+
+    int result = LookupDefaultAnimIdByName(dialog->m_endAnimName.m_data);
+    if (result != -1)
+    {
+        if (dialog->m_endAnimVariantNeg != 0)
+        {
+            PlayRandomVariantCharacterAnim(speaker, result, dialog->m_endAnimVariantNeg);
+            result = -dialog->m_endAnimVariantNeg;
+        }
+        else
+        {
+            result = sub_9D4450(PtrToAddr(speaker), result, FloatToIntBits(1.0f), 600, 0, 0);
+        }
+    }
+    dialog->m_endAnimPlayed = 1;
+    return result;
+}
+
+// Binary VA: 0x9f34f0
+// CinematicDialog::Update(int deltaMs)
+void sub_9F34F0(vox::EmitterHandle::Self *dialogPtr, int deltaMs)
+{
+    auto *dialog = reinterpret_cast<CinematicDialog *>(dialogPtr);
+    if (dialog->m_speakerCharacter != nullptr && G4_VCALL<uint8_t>(dialog->m_speakerCharacter, 208) != 0)
+    {
+        StopCinematicDialog(dialog);
+        return;
+    }
+
+    const int animMgr = sub_A04BF0();
+    EnsureDialogSystemInitialized();
+
+    dialog->m_delayTimerMs -= deltaMs;
+    dialog->m_displayTimerMs -= deltaMs;
+    dialog->m_audioTimerMs -= deltaMs;
+
+    CinematicManager *cineMgr = CinematicManager::GetInstance();
+    if (cineMgr->m_isPlaying && cineMgr->m_handle3C == nullptr && cineMgr->m_field2C)
+    {
+        cineMgr->m_field2C = false;
+        StopCinematicDialog(dialog);
+        return;
+    }
+
+    if (dialog->m_speakerCharacter != nullptr)
+    {
+        const int startAnimId = LookupDefaultAnimIdByName(dialog->m_startAnimName.m_data);
+        int animSlot = -1;
+        if (startAnimId >= 0)
+        {
+            animSlot = sub_C01FB0(
+                animMgr,
+                reinterpret_cast<uint32_t *>(static_cast<uint8_t *>(dialog->m_speakerCharacter) + 464),
+                startAnimId);
+        }
+
+        if (dialog->m_animMode == 0)
+        {
+            bool triggerEndAnim = (animSlot < 0);
+            if (!triggerEndAnim)
+            {
+                const auto *speakerBytes = static_cast<const uint8_t *>(dialog->m_speakerCharacter);
+                const auto *speakerWords = static_cast<const uint32_t *>(dialog->m_speakerCharacter);
+                if (sub_C019B0(animSlot))
                 {
-                  v20 = *(float *)(a1 + 36);
-                  if ( v18 <= v20 )
-                    v17 = 0.0;
-                  else
-                    v17 = v17 * (float)((float)(v18 - v20) / (float)(v19 - v20));
+                    const bool idMatches =
+                        (speakerWords[176] != static_cast<uint32_t>(-2)) &&
+                        (static_cast<uint32_t>(startAnimId) == speakerWords[180]);
+                    triggerEndAnim = idMatches && (speakerBytes[698] != 0);
                 }
-                v23 = v17 / *(float *)(a1 + 16);
-                result = (char *)sub_5F2A60();
-                *((float *)result + 106) = v23;
-              }
-              return result;
-            }
-          }
-          else
-          {
-            v21 = v9 == 0;
-            v22 = *(uint32_t *)(a1 + 4);
-            if ( !v21 )
-            {
-              *(float *)(v22 + 500) = -v11;
-              v12 = v5;
-              v13 = (float)*(int32_t *)unk_20C15B8 * 0.011111111f;
-              goto LABEL_27;
-            }
-            *(float *)(v22 + 500) = v11;
-            v13 = (float)*(int32_t *)unk_20C15B8 * 0.011111111f;
-          }
-          v12 = -v5;
-          goto LABEL_27;
-        }
-      }
-      *(uint32_t *)(*(uint32_t *)(a1 + 4) + 500) = 0;
-      *(uint32_t *)(*(uint32_t *)(a1 + 4) + 504) = 0;
-      v6 = *(uint32_t *)(a1 + 4);
-      if ( *(int *)(v6 + 1096) > 0 )
-      {
-        v7 = **(uint32_t **)(v6 + 1104);
-        if ( v7 != 0 )
-          G4_VCALL<void>(v7, 728, 0);
-      }
-      result = (char *)sub_5F2A60();
-      *((uint32_t *)result + 106) = 0;
-    }
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_9F3350  (binary VA: 0x9f3350)
-// Original: sub_9F3350
-// ----------------------------------------------------------------------------
-int sub_9F3350(int a1)
-{
-  int result;
-  int v2;
-  int v3;
-  int v4;
-  uint32_t *v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-
-  result = *(uint32_t *)(a1 + 44);
-  if ( result != 0 && *(uint8_t *)(a1 + 72) == 0 && (*(uint8_t *)(result + 1872) & 1) == 0 )
-  {
-    result = sub_5EC9B0(*(uint32_t **)(a1 + 44));
-    if ( (uint8_t)result == 0 )
-    {
-      v2 = *(uint32_t *)(a1 + 44);
-      if ( *(uint32_t *)(v2 + 2268) != -1 )
-        *(uint32_t *)(v2 + 2268) = -1;
-      result = sub_9BC7D0(*(const char **)(a1 + 36));
-      v3 = result;
-      if ( result != -1 )
-      {
-        v4 = *(uint32_t *)(a1 + 52);
-        if ( v4 != 0 )
-        {
-          v5 = *(uint32_t **)(a1 + 44);
-          v9 = -v4;
-          if ( v5[567] != -1 )
-            v5[567] = -1;
-          v8 = v5[569];
-          v6 = v3 + lrand48() % v9;
-          v5[569] = v6;
-          if ( v8 == v6 && (v6 = v3 + lrand48() % v9, v5[569] = v6, v8 == v6) )
-          {
-            v7 = v3 + lrand48() % v9;
-            v5[569] = v7;
-          }
-          else
-          {
-            v7 = v6;
-          }
-          sub_9D4450((int)(uintptr_t)(v5), v7, 1065353216, 300, 0, 0);
-          result = v9;
-          v5[567] = v3;
-          v5[568] = v9;
-        }
-        else
-        {
-          result = sub_9D4450(*(uint32_t *)(a1 + 44), v3, 1065353216, 600, 0, 0);
-        }
-      }
-      *(uint8_t *)(a1 + 72) = 1;
-    }
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_9F34F0  (binary VA: 0x9f34f0)
-// Original: sub_9F34F0
-// ----------------------------------------------------------------------------
-void sub_9F34F0(vox::EmitterHandle::Self *a1, int a2)
-{
-  int v2;
-  int *v3;
-  char *v4;
-  int v5;
-  char v6;
-  int *v7;
-  int v8;
-  int v9;
-  char v10;
-  int *v11;
-  int *v12;
-  int *v13;
-  int *v14;
-  char v15;
-  int v16;
-  bool v17;
-  char v18;
-  int *v19;
-  bool v20;
-  uint32_t v21[11];
-
-  v2 = *((uint32_t *)a1 + 11);
-  if ( v2 != 0 && (*(uint8_t (**)(uint32_t))(*(uint32_t *)v2 + 208))(*((uint32_t *)a1 + 11)) != 0 )
-  {
-    v3 = sub_5F28E0();
-    sub_AB2FA0((int)(uintptr_t)(v3), 2, a1, 0);
-    v21[1] = -1;
-    v21[2] = -1;
-    memset(&v21[3], 0, 20);
-    v21[0] = ((uint32_t)(uintptr_t)&off_208D8A8);
-    vox::EmitterHandle::opAssign(a1, (const vox::EmitterHandle::Self *)v21);
-    vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v21);
-    v4 = *((char **)a1 + 10);
-    *((uint8_t *)a1 + 74) = 1;
-    if ( *((uint32_t *)v4 - 3) != 0 )
-    {
-      if ( byte_20D5D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5D70) != 0 )
-      {
-        sub_785A60((int)(uintptr_t)(&dword_20D5D78));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5D70);
-        __cxa_atexit((void (*)(void *))sub_785B80, &dword_20D5D78, &unk_20D1280);
-      }
-      v19 = nullptr;
-      if ( byte_20D5D7C == 0 )
-        v19 = (int *)(&dword_20D5D78);
-      sub_7CCAF0((int)(uintptr_t)(v19), v4);
-      g4_std_compat::string_assign((int)(uintptr_t)(a1) + 40, &unk_1B15112, 0);
-    }
-  }
-  else
-  {
-    v5 = sub_A04BF0();
-    if ( byte_20D2D50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
-    {
-      sub_7D7730(&unk_20D2D60);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
-      __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
-    }
-    *((uint32_t *)a1 + 14) -= a2;
-    *((uint32_t *)a1 + 15) -= a2;
-    *((uint32_t *)a1 + 16) -= a2;
-    if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
-    {
-      sub_96C600();
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-      __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_992DE0), &dword_20D5240, &unk_20D1280);
-    }
-    v6 = byte_20D5248;
-    v7 = nullptr;
-    if ( byte_20D5248 == 0 )
-      v7 = (int *)(&dword_20D5240);
-    if ( *((uint8_t *)v7 + 24) == 0 )
-      goto LABEL_10;
-    if ( byte_20D5220 == 0 )
-    {
-      if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
-      {
-        sub_96C600();
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-        __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_992DE0), &dword_20D5240, &unk_20D1280);
-      }
-      v6 = byte_20D5248;
-    }
-    v13 = nullptr;
-    if ( v6 == 0 )
-      v13 = (int *)(&dword_20D5240);
-    if ( v13[15] == 0 && *((uint8_t *)v13 + 44) != 0 )
-    {
-      if ( byte_20D5220 == 0 )
-      {
-        if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
-        {
-          sub_96C600();
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-          __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_992DE0), &dword_20D5240, &unk_20D1280);
-        }
-        v6 = byte_20D5248;
-      }
-      v14 = nullptr;
-      if ( v6 == 0 )
-        v14 = (int *)(&dword_20D5240);
-      *((uint8_t *)v14 + 44) = 0;
-      sub_99BC10((char **)a1);
-    }
-    else
-    {
-LABEL_10:
-      if ( *((uint32_t *)a1 + 11) != 0 )
-      {
-        v8 = sub_9BC7D0(*((const char **)a1 + 8));
-        v9 = -1;
-        if ( v8 >= 0 )
-          v9 = sub_C01FB0(v5, *((uint32_t *)a1 + 11) + 464, v8);
-        if ( *((uint32_t *)a1 + 12) == 0 )
-        {
-          if ( v9 < 0 )
-            goto LABEL_46;
-          v15 = sub_C019B0(v9);
-          v16 = *((uint32_t *)a1 + 11);
-          if ( v15 == 1 )
-          {
-            v17 = false;
-            if ( *(uint32_t *)(v16 + 704) != -2 )
-              v17 = v8 == *(uint32_t *)(v16 + 720);
-            v18 = *(uint8_t *)(v16 + 698);
-          }
-          else
-          {
-            v17 = v8 < 0 ? v8 == *(uint32_t *)(v16 + 660) : v8 == *(uint32_t *)(v16 + 676);
-            v18 = *(uint8_t *)(v16 + 654);
-          }
-          if ( v17 && v18 != 0 )
-          {
-LABEL_46:
-            if ( *((uint8_t *)a1 + 72) == 0 )
-              sub_9F3350((int)(uintptr_t)(a1));
-          }
-        }
-      }
-      if ( *((uint8_t *)a1 + 73) != 0 && *((int *)a1 + 16) <= 0 && *((int *)a1 + 15) <= 0 && *((int *)a1 + 14) <= 0 )
-        goto LABEL_56;
-      if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
-      {
-        sub_96C600();
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-        __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_992DE0), &dword_20D5240, &unk_20D1280);
-      }
-      v10 = byte_20D5248;
-      v11 = nullptr;
-      if ( byte_20D5248 == 0 )
-        v11 = (int *)(&dword_20D5240);
-      if ( *((uint8_t *)v11 + 24) != 0 )
-      {
-        if ( byte_20D5220 == 0 )
-        {
-          if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
-          {
-            sub_96C600();
-            _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-            __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_992DE0), &dword_20D5240, &unk_20D1280);
-          }
-          v10 = byte_20D5248;
-        }
-        v12 = nullptr;
-        if ( v10 == 0 )
-          v12 = (int *)(&dword_20D5240);
-        if ( v12[15] == 0 && *((uint8_t *)v12 + 44) != 0 )
-        {
-LABEL_56:
-          v20 = *((uint8_t *)a1 + 72) == 0;
-          *((uint32_t *)a1 + 14) = -1;
-          if ( v20 )
-            sub_9F3350((int)(uintptr_t)(a1));
-          sub_99BC10((char **)a1);
-        }
-      }
-    }
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_9F3AA0  (binary VA: 0x9f3aa0)
-// Original: sub_9F3AA0
-// ----------------------------------------------------------------------------
-void sub_9F3AA0(int a1, int a2, int a3)
-{
-  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_9f3aa0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_9F4720  (binary VA: 0x9f4720)
-// Original: sub_9F4720
-// ----------------------------------------------------------------------------
-int sub_9F4720(int a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_9f4720)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_9F6DE0  (binary VA: 0x9f6de0)
-// Original: sub_9F6DE0
-// ----------------------------------------------------------------------------
-void sub_9F6DE0(long double a1, int a2, int a3)
-{
-  int v3;
-  glitch::scene::ISceneNode::Self *v4;
-  int v5;
-  int v6;
-  int *v7;
-  int v8;
-  float *v9;
-  int v10;
-  volatile int32_t *v11;
-  int v12;
-  int v13;
-  int v14;
-  char *v15;
-  glitch::scene::ISceneNode::Self *v16;
-  int *v17;
-  int v18;
-  int v19;
-  int v20;
-  int v21;
-  int v22;
-  volatile int32_t *v23;
-  int v24;
-  int v25;
-  int v26;
-  int *v27;
-  uint32_t *v28;
-  int v29;
-  int *v30;
-  int v31;
-  int v32;
-  int v33;
-  int v34;
-  int v35;
-  bool v36;
-  int v37;
-  float v38;
-  volatile int32_t *v39;
-  volatile int32_t *v40;
-  int v41;
-  int v42;
-  uint32_t *v43;
-  union { int v44; glitch::scene::ISceneNode::Self *v45; float *v46; };
-  alignas(16) glitch::scene::ISceneNode::Self *i;
-  union {
-    alignas(4) uint8_t _g4_raw[40];
-    uint32_t _m0[6];
-    struct { uint8_t _p[24]; char *_m; } _s1;
-    struct { uint8_t _p[28]; char *_m; } _s2;
-    struct { uint8_t _p[36]; uint32_t *_m; } _s3;
-  } _g4_u0;
-  uint32_t (&v48)[6] = _g4_u0._m0;
-  char *&v49 = _g4_u0._s1._m;
-  char *&v50 = _g4_u0._s2._m;
-  uint32_t *&v52 = _g4_u0._s3._m;
-  alignas(4) uint8_t v53[52];
-
-  v3 = a2;
-  if ( *(uint8_t *)(a2 + 208) == 0 )
-    goto LABEL_4;
-  v4 = *(glitch::scene::ISceneNode::Self **)(a2 + 60);
-  if ( v4 == nullptr )
-    goto LABEL_4;
-  v42 = a2 + 256;
-  if ( *(uint32_t *)(a2 + 256) != a2 + 256 )
-    goto LABEL_4;
-  v43 = *(uint32_t **)(*(uint32_t *)glitch::scene::ISceneNode::getAnimators(v4) + 8);
-  v8 = G4_VCALL<int>(v43, 68);
-  v9 = *(float **)v8;
-  if ( (float)*(int *)(a2 + 232) >= *(float *)(*(uint32_t *)v8 + 20) )
-    goto LABEL_4;
-  v38 = v9[1];
-  v41 = (int)(float)((float)(v38 - (float)*(int *)(a2 + 220)) / (float)*(int *)(a2 + 224));
-  v10 = v43[4];
-  v39 = (volatile int32_t *)v10;
-  if ( v10 != 0 )
-    __sync_add_and_fetch((volatile int32_t *)(v10 + 4), 1u);
-  v11 = *(volatile int32_t **)(v10 + 12);
-  v40 = v11;
-  if ( v11 != nullptr )
-    __sync_add_and_fetch(v11 + 1, 1u);
-  sub_A049D0(*(uint32_t *)(a2 + 264));
-  if ( v41 >= (int32_t)*(uint32_t *)(a2 + 212) )
-  {
-    g4_std_compat::ostream_write(&unk_213A780, "Animation streaming reset", 25);
-    sub_192CE40(&unk_213A780);
-    v31 = (int)v38;
-    v32 = *(uint32_t *)(a2 + 212);
-    *(uint32_t *)(a2 + 236) = 0;
-    *(uint32_t *)(a2 + 228) = 0;
-    *(uint32_t *)(a2 + 232) = (int)v38;
-    *(uint32_t *)(a2 + 220) = (int)v38;
-    if ( v32 > 0 )
-    {
-      v46 = v9;
-      v33 = 0;
-      while ( 1 )
-      {
-        if ( *(uint32_t *)(a2 + 60) != 0 )
-        {
-          G4_VCALL<void>(v46, 16, fminf((float)v31, v46[5]));
-          (*(void (**)(uint32_t, int, int))(*(uint32_t *)v43 + 16))((uint32_t)(uintptr_t)(v43), *(uint32_t *)(a2 + 60), 0);
-          if ( *(uint32_t *)(a2 + 240) != 0 )
-            sub_9B0EC0(a2, v33, (int)(uintptr_t)(v43));
-          v31 = *(uint32_t *)(a2 + 232);
-        }
-        *(uint32_t *)(a2 + 232) = *(uint32_t *)(a2 + 224) + v31;
-        v34 = opNew(0xCu);
-        if ( v34 != -8 )
-          *(uint32_t *)(v34 + 8) = v33;
-        ++v33;
-        sub_1901920(v34, v42);
-        if ( (int32_t)*(uint32_t *)(a2 + 212) <= v33 )
-          break;
-        v31 = *(uint32_t *)(a2 + 232);
-      }
-      v9 = v46;
-    }
-    if ( v41 <= 0 )
-      goto LABEL_63;
-    goto LABEL_44;
-  }
-  v12 = *(uint32_t *)(a2 + 228);
-  *(uint32_t *)(a2 + 236) = v12;
-  if ( v41 > 0 )
-  {
-    v44 = 0;
-    do
-    {
-      v13 = *(uint32_t *)(a2 + 232);
-      if ( *(uint32_t *)(a2 + 60) != 0 )
-      {
-        v37 = v12;
-        G4_VCALL<void>(v9, 16, fminf((float)v13, v9[5]));
-        (*(void (**)(uint32_t, int, int))(*(uint32_t *)v43 + 16))((uint32_t)(uintptr_t)(v43), *(uint32_t *)(a2 + 60), 0);
-        if ( *(uint32_t *)(a2 + 240) != 0 )
-          sub_9B0EC0(a2, v37, (int)(uintptr_t)(v43));
-        v13 = *(uint32_t *)(a2 + 232);
-      }
-      *(uint32_t *)(a2 + 232) = *(uint32_t *)(a2 + 224) + v13;
-      v14 = opNew(0xCu);
-      if ( v14 != -8 )
-        *(uint32_t *)(v14 + 8) = *(uint32_t *)(a2 + 228);
-      sub_1901920(v14, v42);
-      ++v44;
-      v12 = ((int32_t)(*(uint32_t *)(a2 + 228) + 1)) % (int32_t)*(uint32_t *)(a2 + 212);
-      *(uint32_t *)(a2 + 220) += *(uint32_t *)(a2 + 224);
-      *(uint32_t *)(a2 + 228) = v12;
-    }
-    while ( v44 != v41 );
-LABEL_44:
-    G4_VCALL<void>(v9, 16, COERCE_FLOAT(LODWORD(v38)));
-    G4_VCALL<void>(v43, 16, *(uint32_t *)(a2 + 60), 0);
-    v45 = *(glitch::scene::ISceneNode::Self **)(a2 + 240);
-    if ( v45 != nullptr )
-    {
-      memset(v53, 0, 40);
-      g4_std::Deque_base_scene_ISceneNode_1d113e::M_initialize_map(
-        (std::_Deque_base<glitch::scene::ISceneNode::Self *> *)v53,
-        0);
-      g4_std::stack_scene_ISceneNode_f21bf9::Construct(
-        (std::stack<glitch::scene::ISceneNode::Self *> *)v48,
-        (const std::deque<glitch::scene::ISceneNode::Self *> *)v53);
-      g4_std::deque_scene_ISceneNode_fbdf1e::Destroy((std::deque<glitch::scene::ISceneNode::Self *> *)v53);
-      for ( i = v45; ; i = *((glitch::scene::ISceneNode::Self **)i + 52) )
-      {
-        g4_std::deque_scene_ISceneNode_fbdf1e::push_back((std::deque<glitch::scene::ISceneNode::Self *> *)v48, &i);
-        if ( i == *(glitch::scene::ISceneNode::Self **)(a2 + 60) )
-          break;
-      }
-      v15 = v49;
-      if ( v49 != (char *)v48[2] )
-      {
-        do
-        {
-          if ( v50 == v15 )
-          {
-            v16 = *(glitch::scene::ISceneNode::Self **)(*(v52 - 1) + 508);
-            opDelete(v15);
-            v50 = (char *)*--v52;
-            v49 = v50 + 508;
-          }
-          else
-          {
-            v16 = *((glitch::scene::ISceneNode::Self **)v15 - 1);
-            v49 = v15 - 4;
-          }
-          glitch::scene::ISceneNode::updateAbsolutePosition(v16, false);
-          v15 = v49;
-        }
-        while ( v49 != (char *)v48[2] );
-        v3 = a2;
-      }
-      G4_VCALL<void>(v45, 384);
-      g4_std::deque_scene_ISceneNode_fbdf1e::Destroy((std::deque<glitch::scene::ISceneNode::Self *> *)v48);
-    }
-  }
-LABEL_63:
-  v20 = *(uint32_t *)(*(uint32_t *)(v3 + 264) + 12);
-  v21 = 0;
-  if ( v20 != 0 )
-  {
-    v22 = *(uint32_t *)(v20 + 8);
-    if ( v22 != 0 )
-      v21 = v22 - 8;
-  }
-  v23 = *(volatile int32_t **)(v21 + 12);
-  if ( v23 != nullptr )
-  {
-    *(uint8_t *)(v21 + 20) = 1;
-    *(uint32_t *)(v21 + 12) = 0;
-    sub_5459C0(v23);
-  }
-  if ( v40 != nullptr )
-  {
-    sub_A049D0(v40);
-    sub_5459C0(v40);
-  }
-  sub_5459C0(v39);
-LABEL_4:
-  if ( *(uint8_t *)(v3 + 25) != 0 )
-    return;
-  if ( *(uint8_t *)(v3 + 45) != 0 )
-  {
-    *(uint8_t *)(v3 + 45) = sub_62ED90();
-    return;
-  }
-  v5 = *(uint32_t *)(v3 + 16);
-  if ( v5 == 1 )
-  {
-    v24 = sub_8F0680();
-    if ( G4_VCALL<uint8_t>(v24, 568) != 0 )
-    {
-      v29 = *(uint32_t *)(dword_20DDDC0 + 868);
-      if ( *(uint8_t *)(v29 + 36) != 0 && *(uint32_t *)(v29 + 4) == *(uint32_t *)(v29 + 20) )
-        sub_9C7E90(v29, 1, 1, 0);
-    }
-    sub_9F3AA0(v3, 2, 0);
-    v25 = sub_8F0680();
-    if ( G4_VCALL<int>(v25, 456) != 0 )
-    {
-      v26 = sub_8F0680();
-      G4_VCALL<void>(v26, 456);
-      if ( byte_20C15B0 != 0 )
-      {
-        v27 = sub_5F28E0();
-        sub_AB5090(a1, (int)(uintptr_t)(v27));
-      }
-    }
-  }
-  else
-  {
-    switch ( v5 )
-    {
-      case 3:
-        sub_9F3AA0(v3, 0, 0);
-        v28 = (uint32_t *)sub_8F0680();
-        if ( (uint8_t)sub_5EC9B0(v28) != 0 )
-        {
-          G4_VCALL<void>(v28, 456);
-          if ( byte_20C15B0 != 0 && *(uint8_t *)(G4_VCALL<int>(v28, 456) + 2073) != 0 )
-          {
-            v30 = sub_5F28E0();
-            sub_AC41A0(a1, (int)(uintptr_t)(v30), -1);
-          }
-        }
-        break;
-      case 4:
-        sub_9F3AA0(v3, 5, 0);
-        goto LABEL_10;
-      case 6:
-        sub_9F3AA0(v3, 0, 0);
-        break;
-      default:
-        goto LABEL_10;
-    }
-    if ( byte_20D3C30 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3C30) != 0 )
-    {
-      sub_630BF0((int)(uintptr_t)(&dword_20D3C40));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3C30);
-      __cxa_atexit((void (*)(void *))sub_6467F0, &dword_20D3C40, &unk_20D1280);
-    }
-    sub_633B20();
-  }
-LABEL_10:
-  if ( *(uint32_t *)(v3 + 60) != 0 )
-  {
-    if ( *(uint8_t *)(v3 + 194) == 0 || *(uint8_t *)(v3 + 26) != 0 )
-    {
-      if ( byte_20D767C != 0 && *(float *)(*(uint32_t *)(v3 + 128) + 4) > 8.0 )
-      {
-        if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-        {
-          sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-          __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-        }
-        v7 = nullptr;
-        if ( byte_20D49A8 == 0 )
-          v7 = (int *)(&dword_20D49A0);
-        byte_20D767C = sub_82AAE0((int)(uintptr_t)(v7));
-      }
-      if ( *(uint8_t *)(v3 + 45) != 0 || sub_62ED90() )
-      {
-        LOBYTE(v6) = 1;
-      }
-      else
-      {
-        sub_99C220(v3);
-        LOBYTE(v6) = 1;
-      }
-      goto LABEL_16;
-    }
-    if ( byte_20D5DA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5DA0) != 0 )
-    {
-      sub_96AEC0();
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5DA0);
-      __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_9657F0), &dword_20D5DA8, &unk_20D1280);
-    }
-    v17 = nullptr;
-    if ( byte_20D5DAC == 0 )
-      v17 = (int *)(&dword_20D5DA8);
-    if ( (unsigned int)dword_20D9E60 > 8 )
-    {
-      v18 = *(uint32_t *)(dword_20D9E50 + 200);
-      if ( v18 >= 0 )
-      {
-        v19 = v17[3];
-        if ( v18 < (unsigned int)(954437177 * ((v17[4] - v19) >> 2)) )
-        {
-          v35 = v19 + 36 * v18;
-          if ( v35 != 0 )
-          {
-            v6 = *(uint32_t *)(v35 + 8);
-            if ( v6 != 0 )
-            {
-              v36 = v6 == 2;
-              LOBYTE(v6) = 0;
-              if ( !v36 || *(uint32_t *)(v35 + 4) != 2 )
-              {
-LABEL_16:
-                if ( *(uint8_t *)(v3 + 194) != 0 && (uint8_t)v6 != 0 )
-                  *(uint8_t *)(v3 + 26) = 0;
-                goto LABEL_19;
-              }
-            }
-            else if ( *(uint32_t *)(v35 + 4) != 0 )
-            {
-              goto LABEL_16;
-            }
-          }
-        }
-      }
-    }
-    sub_9F4720(v3);
-    LOBYTE(v6) = 1;
-    goto LABEL_16;
-  }
-LABEL_19:
-  if ( *(uint8_t *)(dword_20D7650 + 74) == 0 )
-    sub_9F34F0((vox::EmitterHandle::Self *)dword_20D7650, a3);
-  *(uint8_t *)(v3 + 44) = 1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_9FC980  (binary VA: 0x9fc980)
-// Original: sub_9FC980
-// ----------------------------------------------------------------------------
-int sub_9FC980(int a1, uint32_t *a2, char **a3, int a4, const char **a5, int a6)
-{
-  int *v7;
-  char *v8;
-  uint32_t *v9;
-  unsigned int v10;
-  int v11;
-  int v12;
-  int *v13;
-  bool v14;
-  char *v15;
-  int *v16;
-  int v17;
-  int v18;
-  int v19;
-  int v20;
-  int *v21;
-  int *v23;
-  size_t v24;
-  int v25;
-  glf::Self *v26;
-  int v27;
-  int *v28;
-  int *v29;
-  int *v30;
-  int v31;
-  void *obj;
-  void *obja;
-  int v34;
-  const char **v36;
-  int v37;
-  char **v38;
-  int v39;
-  int v40;
-  uint8_t *v41;
-  g4_cxa_guard_t *v42;
-  char v43_alloc[3];
-  alignas(4) uint8_t v43_str[4];
-  int v44;
-  int v45;
-  int v46;
-  struct alignas(4) {
-    int v47;
-    int v48;
-    int v49;
-  } s_v47;
-  struct alignas(4) {
-    uint8_t tag[4];
-    uint32_t lo;
-    uint32_t hi;
-  } s_v50;
-  alignas(4) uint8_t v52[32];
-  alignas(4) uint8_t v53[32];
-  uint32_t v54[8];
-  struct alignas(4) {
-    int v55[6];
-    char v56;
-    char v57;
-    uint8_t _pad_26[2];
-    int v58;
-    char v59;
-    uint8_t _pad_33[3];
-    int v60;
-  } s_v55;
-  uint32_t s[64];
-
-  v38 = a3;
-  v37 = a4;
-  v36 = a5;
-  v34 = a6;
-  v7 = sub_5F28E0();
-  sub_AB2FA0((int)(uintptr_t)(v7), 2, (vox::EmitterHandle::Self *)a1, 0);
-  v54[1] = -1;
-  v54[2] = -1;
-  memset(&v54[3], 0, 20);
-  v54[0] = ((uint32_t)(uintptr_t)&off_208D8A8);
-  vox::EmitterHandle::opAssign((vox::EmitterHandle::Self *)a1, (const vox::EmitterHandle::Self *)v54);
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v54);
-  v8 = *(char **)(a1 + 40);
-  *(uint8_t *)(a1 + 74) = 1;
-  v39 = a1 + 40;
-  if ( *((uint32_t *)v8 - 3) == 0 )
-  {
-    if ( byte_20D2D50 != 0 )
-      goto LABEL_3;
-    goto LABEL_31;
-  }
-  if ( byte_20D5D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5D70) != 0 )
-  {
-    sub_785A60((int)(uintptr_t)(&dword_20D5D78));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5D70);
-    __cxa_atexit((void (*)(void *))sub_785B80, &dword_20D5D78, &unk_20D1280);
-  }
-  v23 = nullptr;
-  if ( byte_20D5D7C == 0 )
-    v23 = (int *)(&dword_20D5D78);
-  sub_7CCAF0((int)(uintptr_t)(v23), v8);
-  v39 = a1 + 40;
-  g4_std_compat::string_assign(a1 + 40, &unk_1B15112, 0);
-  if ( byte_20D2D50 == 0 )
-  {
-LABEL_31:
-    if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
-    {
-      sub_7D7730(&unk_20D2D60);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
-      __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
-    }
-  }
-LABEL_3:
-  v9 = *(uint32_t **)(dword_20DDDC0 + 864);
-  *(uint32_t *)(a1 + 44) = 0;
-  v10 = sub_AB6410((int)(uintptr_t)(v9), *v38, 46);
-  *(uint32_t *)(a1 + 56) = 0;
-  v40 = v10;
-  v11 = sub_AB72D0((int)(uintptr_t)(v9), v10);
-  v12 = v11;
-  if ( byte_20D5220 == 0 )
-  {
-    obj = (void *)v11;
-    v25 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220);
-    v12 = (int)(uintptr_t)(obj);
-    if ( v25 != 0 )
-    {
-      sub_96C600();
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-      __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_992DE0), &dword_20D5240, &unk_20D1280);
-      v12 = (int)(uintptr_t)(obj);
-    }
-  }
-  v13 = (int *)(&dword_20D5240);
-  if ( byte_20D5248 != 0 )
-    v13 = nullptr;
-  v14 = v13[15] == 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint32_t *)(a1 + 68) = 5;
-  *(uint32_t *)(a1 + 60) = (v14 ? 40 : 150) * v12;
-  sprintf((char *)s, "<b>%s:</b> ", *a2);
-  if ( v37 >= 0 && v37 < (unsigned int)dword_20DA0A0 )
-  {
-    switch ( v37 )
-    {
-      case 0:
-        g4_std_compat::string_assign(v39, "DefaultDialog", 0xDu);
-        break;
-      case 1:
-        g4_std_compat::string_assign(v39, "GameActionDialog", 0x10u);
-        break;
-      case 2:
-        g4_std_compat::string_assign(v39, "ObjectiveDialog", 0xFu);
-        break;
-      case 3:
-        g4_std_compat::string_assign(v39, "ObjectiveDialogTutorial", 0x17u);
-        break;
-      case 4:
-        g4_std_compat::string_assign(v39, "SubObjectiveDialog_0", 0x14u);
-        break;
-      case 5:
-        g4_std_compat::string_assign(v39, "SubObjectiveDialog_1", 0x14u);
-        break;
-      case 6:
-        g4_std_compat::string_assign(v39, "SubObjectiveDialog_Stars", 0x18u);
-        break;
-      case 7:
-        g4_std_compat::string_assign(v39, "SubObjectiveDialog_Progress", 0x1Bu);
-        break;
-      case 8:
-        g4_std_compat::string_assign(v39, "TimerDialog", 0xBu);
-        break;
-      case 9:
-        g4_std_compat::string_assign(v39, "TalkDialog", 0xAu);
-        break;
-      case 10:
-        g4_std_compat::string_assign(v39, "CenteredDialog", 0xEu);
-        break;
-      case 11:
-        g4_std_compat::string_assign(v39, "AchievementDialog", 0x11u);
-        break;
-      case 12:
-        g4_std_compat::string_assign(v39, "TutorialDialog", 0xEu);
-        break;
-      case 13:
-        g4_std_compat::string_assign(v39, "MissionStartDialog", 0x12u);
-        break;
-      case 14:
-        g4_std_compat::string_assign(v39, "MissionZoneEnterDialog", 0x16u);
-        break;
-      case 15:
-        g4_std_compat::string_assign(v39, "SubtitleDialog", 0xEu);
-        break;
-      case 16:
-        g4_std_compat::string_assign(v39, "MissionIntroDialog", 0x12u);
-        break;
-      case 17:
-        g4_std_compat::string_assign(v39, "EndScreenDialog", 0xFu);
-        break;
-      case 18:
-        g4_std_compat::string_assign(v39, "MoneyDialog", 0xBu);
-        break;
-      case 19:
-        g4_std_compat::string_assign(v39, "MissionEndDialog", 0x10u);
-        break;
-      case 20:
-        g4_std_compat::string_assign(v39, "WarningDialog", 0xDu);
-        break;
-      case 21:
-        g4_std_compat::string_assign(v39, "WaveCompleteDialog", 0x12u);
-        break;
-      case 22:
-        g4_std_compat::string_assign(v39, "WastedUnskippableDialog", 0x17u);
-        break;
-      case 23:
-        g4_std_compat::string_assign(v39, "WastedSkippableDialog", 0x15u);
-        break;
-      case 24:
-        g4_std_compat::string_assign(v39, "MissionFailedDialog", 0x13u);
-        break;
-      case 25:
-        g4_std_compat::string_assign(v39, "RewardDialog", 0xCu);
-        break;
-      case 26:
-        g4_std_compat::string_assign(v39, "RacestartCountdownDialog", 0x18u);
-        break;
-      case 27:
-        g4_std_compat::string_assign(v39, "RealEstateDialog", 0x10u);
-        break;
-      case 28:
-        g4_std_compat::string_assign(v39, "CreditsDialog", 0xDu);
-        break;
-      case 29:
-        g4_std_compat::string_assign(v39, "VehicleDialog", 0xDu);
-        break;
-      default:
-        v24 = strlen(nullptr);
-        g4_std_compat::string_assign(v39, nullptr, v24);
-        break;
-    }
-  }
-  else
-  {
-    g4_std_compat::string_assign(v39, &unk_1B15112, 0);
-  }
-  s_v50.lo = 0;
-  s_v50.hi = 0xBFF00000u;
-  s_v47.v47 = 0;
-  s_v47.v48 = 0;
-  s_v47.v49 = 0;
-  s_v50.tag[0] = 2;
-  s_v50.tag[1] = 0;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v46), (char *)&unk_1B15112, (int)(uintptr_t)(&v43_alloc[2]));
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v45), (char *)s, (int)(uintptr_t)(&v43_alloc[1]));
-  v15 = (char *)sub_AC5E50(v9, v40);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v44), v15, (int)(uintptr_t)(&v43_alloc[0]));
-  v41 = *(uint8_t **)(a1 + 40);
-  if ( byte_20D5D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5D70) != 0 )
-  {
-    sub_785A60((int)(uintptr_t)(&dword_20D5D78));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5D70);
-    __cxa_atexit((void (*)(void *))sub_785B80, &dword_20D5D78, &unk_20D1280);
-  }
-  v16 = nullptr;
-  if ( byte_20D5D7C == 0 )
-    v16 = (int *)(&dword_20D5D78);
-  sub_7E2D40(v16, v41, (int)(uintptr_t)(&v44), (int)(uintptr_t)(&v45), (int)(uintptr_t)(&v46), 0, (gameswf::ASValue::Self *)s_v50.tag, (int)(uintptr_t)(&s_v47.v47), 0);
-  g4_std::string::Destroy(&v44);
-  g4_std::string::Destroy(&v45);
-  g4_std::string::Destroy(&v46);
-  gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)s_v50.tag);
-  v17 = s_v47.v47;
-  if ( s_v47.v48 != s_v47.v47 )
-  {
-    v42 = (g4_cxa_guard_t *)a1;
-    v18 = s_v47.v48;
-    do
-    {
-      gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)(v17 + 4));
-      v31 = v17;
-      v17 += 16;
-      g4_std::string::Destroy(v31);
-    }
-    while ( v18 != v17 );
-    a1 = (int)(uintptr_t)(v42);
-    v17 = s_v47.v47;
-  }
-  if ( v17 != 0 )
-    sub_4EB870(v17);
-  v19 = *(uint32_t *)(a1 + 44);
-  if ( v19 != 0 )
-  {
-    if ( *(uint32_t *)(v19 + 2268) != -1 )
-      *(uint32_t *)(v19 + 2268) = -1;
-    g4_std::string::assign_str(a1 + 32, v36);
-    g4_std::string::assign_str(a1 + 36, v34);
-    v20 = sub_9BC7D0(*v36);
-    if ( v20 != -1
-      && (*(uint8_t *)(*(uint32_t *)(a1 + 44) + 1872) & 1) == 0
-      && (uint8_t)sub_5EC9B0(*(uint32_t **)(a1 + 44)) == 0 )
-    {
-      sub_9D4450(*(uint32_t *)(a1 + 44), v20, 1065353216, 600, 0, 0);
-    }
-  }
-  v21 = sub_5F28E0();
-  if ( !sub_AB0E80((int)(uintptr_t)(v21), (vox::EmitterHandle::Self *)a1) )
-  {
-    g4_std::string::construct_copy(v43_str, v38);
-    v26 = *(glf::Self **)v43_str;
-    if ( *(int *)(*(uint32_t *)v43_str - 4) < 0 )
-    {
-      v27 = *(uint32_t *)v43_str + *(uint32_t *)(*(uint32_t *)v43_str - 12);
-    }
-    else
-    {
-      sub_19397C0(v43_str);
-      v26 = *(glf::Self **)v43_str;
-      v27 = *(uint32_t *)v43_str + *(uint32_t *)(*(uint32_t *)v43_str - 12);
-      if ( *(int *)(*(uint32_t *)v43_str - 4) >= 0 )
-      {
-        obja = (void *)(*(uint32_t *)v43_str + *(uint32_t *)(*(uint32_t *)v43_str - 12));
-        sub_19397C0(v43_str);
-        v26 = *(glf::Self **)v43_str;
-        v27 = (int)(uintptr_t)(obja);
-      }
-    }
-    if ( v26 != (glf::Self *)v27 )
-    {
-      do
-      {
-        while ( *(uint8_t *)v26 != 46 )
-        {
-          v26 = (glf::Self *)((char *)v26 + 1);
-          if ( v26 == (glf::Self *)v27 )
-            goto LABEL_47;
-        }
-        *(uint8_t *)v26 = 95;
-        v26 = (glf::Self *)((char *)v26 + 1);
-      }
-      while ( v26 != (glf::Self *)v27 );
-LABEL_47:
-      v26 = *(glf::Self **)v43_str;
-    }
-    memset(s_v55.v55, 0, 12);
-    s_v55.v55[3] = 1028443341;
-    s_v55.v55[4] = 1065353216;
-    s_v55.v55[5] = 1065353216;
-    s_v55.v56 = 0;
-    s_v55.v57 = 0;
-    s_v55.v58 = 0;
-    s_v55.v59 = 1;
-    s_v55.v60 = 0;
-    v28 = sub_5F28E0();
-    sub_AC3450((vox::EmitterHandle::Self *)v53, (int)(uintptr_t)(v28), 0, v26, s_v55.v55);
-    vox::EmitterHandle::opAssign((vox::EmitterHandle::Self *)a1, (const vox::EmitterHandle::Self *)v53);
-    vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v53);
-    vox::EmitterHandle::Construct((vox::EmitterHandle::Self *)v52, (const vox::EmitterHandle::Self *)a1);
-    v29 = sub_5F28E0();
-    sub_AB0E30((int)(uintptr_t)(v29), (int)(uintptr_t)(v52), a1, (int)(uintptr_t)(sub_966250));
-    vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v52);
-    v30 = sub_5F28E0();
-    *(uint8_t *)(a1 + 73) = !sub_AB0E80((int)(uintptr_t)(v30), (vox::EmitterHandle::Self *)a1);
-    g4_std::string::Destroy(v43_str);
-  }
-  *(uint8_t *)(a1 + 72) = 0;
-  *(uint8_t *)(a1 + 74) = 0;
-  return 1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_9FE1A0  (binary VA: 0x9fe1a0)
-// Original: sub_9FE1A0
-// ----------------------------------------------------------------------------
-extern "C" void g4r_9fe1a0(void);
-int * sub_9FE1A0(int a1, int a2, int a3)
-{
-  (void)a2; (void)a3;
-  return reinterpret_cast<int *>(reinterpret_cast<int32_t *(*)(int32_t)>(&g4r_9fe1a0)(a1));
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_9FECE0  (binary VA: 0x9fece0)
-// Original: sub_9FECE0
-// ----------------------------------------------------------------------------
-int sub_9FECE0(int a1, int a2, uint32_t *a3, char **a4, int a5, const char **a6, int a7, int a8, int a9, int a10, void *a11)
-{
-  int v11;
-  int v12;
-  int *v13;
-  char *v14;
-  g4_cxa_guard_t *v15;
-  char v16;
-  int v17;
-  unsigned int v18;
-  int v19;
-  vox::EmitterHandle::Self *v20;
-  int *v21;
-  bool v22;
-  int v23;
-  char *v24;
-  int *v25;
-  int v26;
-  int v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  g4_cxa_guard_t *v33;
-  int v34;
-  int v35;
-  int v36;
-  int v37;
-  int *v38;
-  int *v40;
-  size_t v41;
-  int v42;
-  int v43;
-  glf::Self *v44;
-  glf::Self *v45;
-  int *v46;
-  int *v47;
-  int *v48;
-  int v49;
-  vox::EmitterHandle::Self *v50;
-  vox::EmitterHandle::Self *v51;
-  uint32_t *obj;
-  uint32_t *obja;
-  glf::Self *objb;
-  int v55;
-  int v56;
-  int v57;
-  uint32_t *v58;
-  char **v59;
-  const char **v60;
-  int v61;
-  int v62;
-  void *v63;
-  int v64;
-  uint8_t *v65;
-  g4_cxa_guard_t *v66;
-  g4_cxa_guard_t *v67;
-  g4_cxa_guard_t *v68;
-  char v69_alloc[3];
-  int v70;
-  int v71;
-  int v72;
-  glf::Self *v73;
-  struct alignas(4) {
-    int v74;
-    int v75;
-    int v76;
-  } s_v74;
-  struct alignas(4) {
-    uint8_t tag[4];
-    uint32_t lo;
-    uint32_t hi;
-  } s_v77;
-  alignas(4) uint8_t v79[32];
-  alignas(4) uint8_t v80[32];
-  uint32_t v81[8];
-  struct alignas(4) {
-    int v82[6];
-    char v83;
-    char v84;
-    uint8_t _pad_26[2];
-    int v85;
-    char v86;
-    uint8_t _pad_33[3];
-    int v87;
-  } s_v82;
-  uint32_t s[64];
-
-  v58 = a3;
-  v64 = a5;
-  v60 = a6;
-  v61 = a7;
-  v11 = a1;
-  v12 = a2;
-  v56 = a8;
-  v63 = a11;
-  v57 = a10;
-  v59 = a4;
-  v13 = sub_5F28E0();
-  sub_AB2FA0((int)(uintptr_t)(v13), 2, (vox::EmitterHandle::Self *)v11, 0);
-  v81[1] = -1;
-  v81[2] = -1;
-  memset(&v81[3], 0, 20);
-  v81[0] = ((uint32_t)(uintptr_t)&off_208D8A8);
-  vox::EmitterHandle::opAssign((vox::EmitterHandle::Self *)v11, (const vox::EmitterHandle::Self *)v81);
-  vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v81);
-  v14 = *(char **)(v11 + 40);
-  *(uint8_t *)(v11 + 74) = 1;
-  if ( *((uint32_t *)v14 - 3) == 0 )
-  {
-    if ( byte_20D2D50 != 0 )
-      goto LABEL_3;
-    goto LABEL_42;
-  }
-  if ( byte_20D5D70 == 0 )
-  {
-    v51 = (vox::EmitterHandle::Self *)v14;
-    v43 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5D70);
-    v14 = (char *)v51;
-    if ( v43 != 0 )
-    {
-      sub_785A60((int)(uintptr_t)(&dword_20D5D78));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5D70);
-      __cxa_atexit((void (*)(void *))sub_785B80, &dword_20D5D78, &unk_20D1280);
-      v14 = (char *)v51;
-    }
-  }
-  v40 = nullptr;
-  if ( byte_20D5D7C == 0 )
-    v40 = (int *)(&dword_20D5D78);
-  sub_7CCAF0((int)(uintptr_t)(v40), v14);
-  g4_std_compat::string_assign(v11 + 40, &unk_1B15112, 0);
-  if ( byte_20D2D50 == 0 )
-  {
-LABEL_42:
-    if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
-    {
-      sub_7D7730(&unk_20D2D60);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
-      __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
-    }
-  }
-LABEL_3:
-  v15 = *(g4_cxa_guard_t **)(dword_20DDDC0 + 864);
-  *(uint32_t *)(v11 + 44) = v12;
-  v66 = v15;
-  if ( v12 == 0 || (v16 = G4_VCALL<int>(v12, 208), v17 = 0, v16 == 0) )
-  {
-    v18 = sub_AB6410((int)(uintptr_t)(v66), *v59, 46);
-    *(uint32_t *)(v11 + 56) = v57;
-    v55 = v18;
-    v19 = sub_AB72D0((int)(uintptr_t)(v66), v18);
-    v20 = (vox::EmitterHandle::Self *)v19;
-    if ( byte_20D5220 == 0 )
-    {
-      v50 = (vox::EmitterHandle::Self *)v19;
-      v42 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220);
-      v20 = v50;
-      if ( v42 != 0 )
-      {
-        sub_96C600();
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5220);
-        __cxa_atexit((void (*)(void *))((int (** (*)(int a1))(int))sub_992DE0), &dword_20D5240, &unk_20D1280);
-        v20 = v50;
-      }
-    }
-    v21 = (int *)(&dword_20D5240);
-    if ( byte_20D5248 != 0 )
-      v21 = nullptr;
-    v22 = v21[15] == 0;
-    *(uint32_t *)(v11 + 64) = 0;
-    *(uint32_t *)(v11 + 60) = (uint32_t)(uintptr_t)(v20) * (v22 ? 40 : 150);
-    v23 = 5;
-    if ( (int)(uintptr_t)(v63) >= 0 )
-      v23 = (int)(uintptr_t)(v63);
-    *(uint32_t *)(v11 + 68) = v23;
-    sprintf((char *)s, "<b>%s:</b> ", *v58);
-    if ( v64 >= 0 && v64 < (unsigned int)dword_20DA0A0 )
-    {
-      switch ( v64 )
-      {
-        case 0:
-          g4_std_compat::string_assign(v11 + 40, "DefaultDialog", 0xDu);
-          break;
-        case 1:
-          g4_std_compat::string_assign(v11 + 40, "GameActionDialog", 0x10u);
-          break;
-        case 2:
-          g4_std_compat::string_assign(v11 + 40, "ObjectiveDialog", 0xFu);
-          break;
-        case 3:
-          g4_std_compat::string_assign(v11 + 40, "ObjectiveDialogTutorial", 0x17u);
-          break;
-        case 4:
-          g4_std_compat::string_assign(v11 + 40, "SubObjectiveDialog_0", 0x14u);
-          break;
-        case 5:
-          g4_std_compat::string_assign(v11 + 40, "SubObjectiveDialog_1", 0x14u);
-          break;
-        case 6:
-          g4_std_compat::string_assign(v11 + 40, "SubObjectiveDialog_Stars", 0x18u);
-          break;
-        case 7:
-          g4_std_compat::string_assign(v11 + 40, "SubObjectiveDialog_Progress", 0x1Bu);
-          break;
-        case 8:
-          g4_std_compat::string_assign(v11 + 40, "TimerDialog", 0xBu);
-          break;
-        case 9:
-          g4_std_compat::string_assign(v11 + 40, "TalkDialog", 0xAu);
-          break;
-        case 10:
-          g4_std_compat::string_assign(v11 + 40, "CenteredDialog", 0xEu);
-          break;
-        case 11:
-          g4_std_compat::string_assign(v11 + 40, "AchievementDialog", 0x11u);
-          break;
-        case 12:
-          g4_std_compat::string_assign(v11 + 40, "TutorialDialog", 0xEu);
-          break;
-        case 13:
-          g4_std_compat::string_assign(v11 + 40, "MissionStartDialog", 0x12u);
-          break;
-        case 14:
-          g4_std_compat::string_assign(v11 + 40, "MissionZoneEnterDialog", 0x16u);
-          break;
-        case 15:
-          g4_std_compat::string_assign(v11 + 40, "SubtitleDialog", 0xEu);
-          break;
-        case 16:
-          g4_std_compat::string_assign(v11 + 40, "MissionIntroDialog", 0x12u);
-          break;
-        case 17:
-          g4_std_compat::string_assign(v11 + 40, "EndScreenDialog", 0xFu);
-          break;
-        case 18:
-          g4_std_compat::string_assign(v11 + 40, "MoneyDialog", 0xBu);
-          break;
-        case 19:
-          g4_std_compat::string_assign(v11 + 40, "MissionEndDialog", 0x10u);
-          break;
-        case 20:
-          g4_std_compat::string_assign(v11 + 40, "WarningDialog", 0xDu);
-          break;
-        case 21:
-          g4_std_compat::string_assign(v11 + 40, "WaveCompleteDialog", 0x12u);
-          break;
-        case 22:
-          g4_std_compat::string_assign(v11 + 40, "WastedUnskippableDialog", 0x17u);
-          break;
-        case 23:
-          g4_std_compat::string_assign(v11 + 40, "WastedSkippableDialog", 0x15u);
-          break;
-        case 24:
-          g4_std_compat::string_assign(v11 + 40, "MissionFailedDialog", 0x13u);
-          break;
-        case 25:
-          g4_std_compat::string_assign(v11 + 40, "RewardDialog", 0xCu);
-          break;
-        case 26:
-          g4_std_compat::string_assign(v11 + 40, "RacestartCountdownDialog", 0x18u);
-          break;
-        case 27:
-          g4_std_compat::string_assign(v11 + 40, "RealEstateDialog", 0x10u);
-          break;
-        case 28:
-          g4_std_compat::string_assign(v11 + 40, "CreditsDialog", 0xDu);
-          break;
-        case 29:
-          g4_std_compat::string_assign(v11 + 40, "VehicleDialog", 0xDu);
-          break;
-        default:
-          v41 = strlen(nullptr);
-          g4_std_compat::string_assign(v11 + 40, nullptr, v41);
-          break;
-      }
-    }
-    else
-    {
-      g4_std_compat::string_assign(v11 + 40, &unk_1B15112, 0);
-    }
-    s_v77.lo = 0;
-  s_v77.hi = 0xBFF00000u;
-    s_v74.v74 = 0;
-    s_v74.v75 = 0;
-    s_v74.v76 = 0;
-    s_v77.tag[0] = 2;
-    s_v77.tag[1] = 0;
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v72), (char *)&unk_1B15112, (int)(uintptr_t)(&v69_alloc[2]));
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v71), (char *)s, (int)(uintptr_t)(&v69_alloc[1]));
-    v24 = (char *)sub_AC5E50(v66, v55);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v70), v24, (int)(uintptr_t)(&v69_alloc[0]));
-    v65 = *(uint8_t **)(v11 + 40);
-    if ( byte_20D5D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5D70) != 0 )
-    {
-      sub_785A60((int)(uintptr_t)(&dword_20D5D78));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5D70);
-      __cxa_atexit((void (*)(void *))sub_785B80, &dword_20D5D78, &unk_20D1280);
-    }
-    v25 = nullptr;
-    if ( byte_20D5D7C == 0 )
-      v25 = (int *)(&dword_20D5D78);
-    sub_7E2D40(v25, v65, (int)(uintptr_t)(&v70), (int)(uintptr_t)(&v71), (int)(uintptr_t)(&v72), 0, (gameswf::ASValue::Self *)s_v77.tag, (int)(uintptr_t)(&s_v74.v74), 0);
-    g4_std::string::Destroy(&v70);
-    g4_std::string::Destroy(&v71);
-    g4_std::string::Destroy(&v72);
-    gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)s_v77.tag);
-    v26 = s_v74.v74;
-    if ( s_v74.v75 != s_v74.v74 )
-    {
-      v67 = (g4_cxa_guard_t *)v11;
-      v27 = s_v74.v75;
-      do
-      {
-        gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)(v26 + 4));
-        v49 = v26;
-        v26 += 16;
-        g4_std::string::Destroy(v49);
-      }
-      while ( v27 != v26 );
-      v11 = (int)(uintptr_t)(v67);
-      v26 = s_v74.v74;
-    }
-    if ( v26 != 0 )
-      sub_4EB870(v26);
-    v28 = *(uint32_t *)(v11 + 44);
-    if ( v28 != 0 )
-    {
-      if ( *(uint32_t *)(v28 + 2268) != -1 )
-        *(uint32_t *)(v28 + 2268) = -1;
-      g4_std::string::assign_str(v11 + 32, v60);
-      g4_std::string::assign_str(v11 + 36, v56);
-      v29 = sub_9BC7D0(*v60);
-      if ( v29 != -1
-        && (*(uint8_t *)(*(uint32_t *)(v11 + 44) + 1872) & 1) == 0
-        && (uint8_t)sub_5EC9B0(*(uint32_t **)(v11 + 44)) == 0 )
-      {
-        if ( v61 != 0 )
-        {
-          v62 = -v61;
-          v30 = *(uint32_t *)(v11 + 44);
-          if ( *(uint32_t *)(v30 + 2268) != -1 )
-            *(uint32_t *)(v30 + 2268) = -1;
-          obj = (uint32_t *)v30;
-          v68 = *(g4_cxa_guard_t **)(v30 + 2276);
-          v31 = lrand48();
-          v32 = (int)(uintptr_t)(obj);
-          v33 = (g4_cxa_guard_t *)(v29 + v31 % v62);
-          obj[569] = (uint32_t)(uintptr_t)(v33);
-          if ( v68 == v33
-            && (v34 = lrand48(), v32 = (int)(uintptr_t)(obj), v33 = (g4_cxa_guard_t *)(v29 + v34 % v62), obj[569] = (uint32_t)(uintptr_t)(v33), v68 == v33) )
-          {
-            v35 = lrand48();
-            v32 = (int)(uintptr_t)(obj);
-            v36 = v29 + v35 % v62;
-            obj[569] = v36;
-            v37 = v36;
-          }
-          else
-          {
-            v37 = (int)(uintptr_t)(v33);
-          }
-          obja = (uint32_t *)v32;
-          sub_9D4450(v32, v37, 1065353216, 300, 0, 0);
-          obja[567] = v29;
-          obja[568] = v62;
-        }
-        else
-        {
-          sub_9D4450(*(uint32_t *)(v11 + 44), v29, 1065353216, 600, 0, 0);
-        }
-      }
-    }
-    v38 = sub_5F28E0();
-    if ( !sub_AB0E80((int)(uintptr_t)(v38), (vox::EmitterHandle::Self *)v11) )
-    {
-      g4_std::string::construct_copy(&v73, v59);
-      v44 = v73;
-      if ( *((int *)v73 - 1) < 0 )
-      {
-        v45 = (glf::Self *)((char *)v73 + *((uint32_t *)v73 - 3));
-      }
-      else
-      {
-        sub_19397C0(&v73);
-        v44 = v73;
-        v45 = (glf::Self *)((char *)v73 + *((uint32_t *)v73 - 3));
-        if ( *((int *)v73 - 1) >= 0 )
-        {
-          objb = (glf::Self *)((char *)v73 + *((uint32_t *)v73 - 3));
-          sub_19397C0(&v73);
-          v44 = v73;
-          v45 = objb;
-        }
-      }
-      if ( v44 != v45 )
-      {
-        do
-        {
-          while ( *(uint8_t *)v44 != 46 )
-          {
-            v44 = (glf::Self *)((char *)v44 + 1);
-            if ( v44 == v45 )
-              goto LABEL_59;
-          }
-          *(uint8_t *)v44 = 95;
-          v44 = (glf::Self *)((char *)v44 + 1);
-        }
-        while ( v44 != v45 );
-LABEL_59:
-        v44 = v73;
-      }
-      memset(s_v82.v82, 0, 12);
-      s_v82.v82[3] = 1028443341;
-      s_v82.v82[4] = 1065353216;
-      s_v82.v82[5] = 1065353216;
-      s_v82.v83 = 0;
-      s_v82.v84 = 0;
-      s_v82.v85 = 0;
-      s_v82.v86 = 1;
-      s_v82.v87 = 0;
-      v46 = sub_5F28E0();
-      sub_AC3450((vox::EmitterHandle::Self *)v79, (int)(uintptr_t)(v46), 0, v44, s_v82.v82);
-      vox::EmitterHandle::opAssign((vox::EmitterHandle::Self *)v11, (const vox::EmitterHandle::Self *)v79);
-      vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v79);
-      vox::EmitterHandle::Construct((vox::EmitterHandle::Self *)v80, (const vox::EmitterHandle::Self *)v11);
-      v47 = sub_5F28E0();
-      sub_AB0E30((int)(uintptr_t)(v47), (int)(uintptr_t)(v80), v11, (int)(uintptr_t)(sub_966250));
-      vox::EmitterHandle::Destroy((vox::EmitterHandle::Self *)v80);
-      v48 = sub_5F28E0();
-      *(uint8_t *)(v11 + 73) = !sub_AB0E80((int)(uintptr_t)(v48), (vox::EmitterHandle::Self *)v11);
-      g4_std::string::Destroy(&v73);
-    }
-    *(uint8_t *)(v11 + 72) = 0;
-    *(uint8_t *)(v11 + 74) = 0;
-    return 1;
-  }
-  return v17;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_A049D0  (binary VA: 0xa049d0)
-// Original: sub_A049D0
-// ----------------------------------------------------------------------------
-int sub_A049D0(int a1)
-{
-  int v1;
-  int v2;
-  int v3;
-  volatile int32_t *v4;
-
-  if ( a1 != 0 )
-    __sync_add_and_fetch((volatile int32_t *)(a1 + 4), 1u);
-  v1 = *(uint32_t *)(a1 + 12);
-  v2 = 0;
-  if ( v1 != 0 )
-  {
-    v3 = *(uint32_t *)(v1 + 8);
-    if ( v3 != 0 )
-      v2 = v3 - 8;
-  }
-  if ( a1 != *(uint32_t *)(v2 + 12) )
-  {
-    __sync_add_and_fetch((volatile int32_t *)(a1 + 4), 1u);
-    v4 = *(volatile int32_t **)(v2 + 12);
-    *(uint32_t *)(v2 + 12) = a1;
-    if ( v4 != nullptr )
-      sub_5459C0(v4);
-    *(uint8_t *)(v2 + 20) = 1;
-  }
-  return sub_5459C0((volatile int32_t *)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: g4_std::Rb_tree_string_pair_string_const_b47fdd::M_erase  (binary VA: 0xa15160)
-// Original: std::_Rb_tree<std::string,std::pair<std::string const,Behavior *>,std::_Select1st<std::pair<std::string const,Behavior *>>,std::less<std::string>,std::allocator<std::pair<std::string const,Behavior *>>>::_M_erase
-// ----------------------------------------------------------------------------
-void g4_std::Rb_tree_string_pair_string_const_b47fdd::M_erase(const void *a1, uint32_t *a2)
-{
-  uint32_t *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  int v9;
-  int v10;
-  uint32_t *v11;
-  uint32_t *v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  uint32_t *v15;
-  uint32_t *v16;
-  uint32_t *v17;
-  uint32_t *v18;
-  uint32_t *v19;
-  uint32_t *v20;
-  uint32_t *v21;
-  uint32_t *v22;
-  uint32_t *v23;
-  uint32_t *v24;
-  uint32_t *v25;
-
-  if ( a2 != nullptr )
-  {
-    while ( 1 )
-    {
-      v2 = (uint32_t *)a2[3];
-      v21 = v2;
-      if ( v2 != nullptr )
-      {
-        while ( 1 )
-        {
-          v3 = (uint32_t *)v2[3];
-          v22 = v3;
-          if ( v3 != nullptr )
-          {
-            while ( 1 )
-            {
-              v4 = (uint32_t *)v3[3];
-              v23 = v4;
-              if ( v4 != nullptr )
-              {
-                while ( 1 )
+                else
                 {
-                  v5 = (uint32_t *)v4[3];
-                  v24 = v5;
-                  if ( v5 != nullptr )
-                  {
-                    while ( 1 )
+                    const uint32_t curId = (startAnimId < 0) ? speakerWords[165] : speakerWords[169];
+                    triggerEndAnim = (static_cast<uint32_t>(startAnimId) == curId) && (speakerBytes[654] != 0);
+                }
+            }
+
+            if (triggerEndAnim && dialog->m_endAnimPlayed == 0)
+                sub_9F3350(PtrToAddr(dialog));
+        }
+    }
+
+    const bool timersExpired =
+        dialog->m_audioFinished != 0 &&
+        dialog->m_audioTimerMs <= 0 &&
+        dialog->m_displayTimerMs <= 0 &&
+        dialog->m_delayTimerMs <= 0;
+
+    cineMgr = CinematicManager::GetInstance();
+    const bool interruptedBySkip = cineMgr->m_isPlaying && cineMgr->m_handle3C == nullptr && cineMgr->m_field2C;
+    if (timersExpired || interruptedBySkip)
+    {
+        const bool needEndAnim = (dialog->m_endAnimPlayed == 0);
+        dialog->m_delayTimerMs = -1;
+        if (needEndAnim)
+            sub_9F3350(PtrToAddr(dialog));
+        StopCinematicDialog(dialog);
+    }
+}
+
+// Binary VA: 0x9f3aa0
+// CinematicManager::SetPlaybackState
+void sub_9F3AA0(int selfAddr, int newState, int flowParam)
+{
+    SetCinematicPlaybackState(static_cast<CinematicManager *>(AddrToPtr(selfAddr)), newState, flowParam);
+}
+
+// Binary VA: 0x9f4720
+// CinematicManager::StopAndCleanup
+int sub_9F4720(int selfAddr)
+{
+    return StopAndCleanupCinematic(static_cast<CinematicManager *>(AddrToPtr(selfAddr)));
+}
+
+// Binary VA: 0x9f6de0
+// CinematicManager::Update — CRITICAL ABI: g4pad_9f6de0 target, KEEP phantom long double a1!
+void sub_9F6DE0(long double phantomPad, int selfAddr, int deltaMs)
+{
+    auto *self = static_cast<CinematicManager *>(AddrToPtr(selfAddr));
+
+    // Advance camera animation streaming ring buffer when active and queue is empty.
+    if (self->m_flagD0 && self->m_handle3C != nullptr && self->m_list100.m_next == &self->m_list100)
+    {
+        auto *animList = reinterpret_cast<uint32_t *>(
+            glitch::scene::ISceneNode::getAnimators(static_cast<glitch::scene::ISceneNode::Self *>(self->m_handle3C)));
+        auto *animator = *reinterpret_cast<uint32_t **>(static_cast<uintptr_t>(*animList) + 8u);
+        auto *animCtrl = *reinterpret_cast<float **>(static_cast<uintptr_t>(static_cast<uint32_t>(G4_VCALL<int>(animator, 68))));
+
+        auto &ringSize = reinterpret_cast<int32_t &>(self->m_fieldD4[0]);
+        auto &baseFrame = reinterpret_cast<int32_t &>(self->m_fieldD4[2]);
+        auto &frameStep = reinterpret_cast<int32_t &>(self->m_fieldD4[3]);
+        auto &writeIdx = reinterpret_cast<int32_t &>(self->m_fieldD4[4]);
+        auto &sampleFrame = reinterpret_cast<int32_t &>(self->m_fieldD4[5]);
+        auto &readIdx = reinterpret_cast<int32_t &>(self->m_fieldD4[6]);
+
+        if (static_cast<float>(sampleFrame) < animCtrl[5])
+        {
+            const float currentTime = animCtrl[1];
+            const int32_t framesToAdvance =
+                static_cast<int32_t>((currentTime - static_cast<float>(baseFrame)) / static_cast<float>(frameStep));
+
+            auto *refOwner = reinterpret_cast<volatile int32_t *>(static_cast<uintptr_t>(animator[4]));
+            if (refOwner != nullptr)
+                __sync_add_and_fetch(refOwner + 1, 1u);
+            auto *savedStreamRef = *reinterpret_cast<volatile int32_t **>(
+                reinterpret_cast<uint8_t *>(const_cast<int32_t *>(refOwner)) + 12);
+            if (savedStreamRef != nullptr)
+                __sync_add_and_fetch(savedStreamRef + 1, 1u);
+
+            sub_A049D0(PtrToAddr(self->m_ref108));
+
+            auto pushQueuedFrame = [&](int32_t slotIndex) {
+                auto *node = AllocRaw<G4IntListNode>(sizeof(G4IntListNode));
+                if (node != reinterpret_cast<G4IntListNode *>(static_cast<uintptr_t>(-8)))
+                    node->value = slotIndex;
+                sub_1901920(node, &self->m_list100);
+            };
+
+            if (framesToAdvance >= ringSize)
+            {
+                g4_std_compat::ostream_write(&unk_213A780, "Animation streaming reset", 25);
+                sub_192CE40(&unk_213A780);
+
+                readIdx = 0;
+                writeIdx = 0;
+                sampleFrame = static_cast<int32_t>(currentTime);
+                baseFrame = static_cast<int32_t>(currentTime);
+
+                for (int32_t slot = 0; slot < ringSize; ++slot)
+                {
+                    if (self->m_handle3C != nullptr)
                     {
-                      v6 = (uint32_t *)v5[3];
-                      v25 = v6;
-                      if ( v6 != nullptr )
-                      {
-                        while ( 1 )
-                        {
-                          v7 = (uint32_t *)v6[3];
-                          v20 = v7;
-                          if ( v7 != nullptr )
-                          {
-                            while ( 1 )
-                            {
-                              v8 = (uint32_t *)v7[3];
-                              v19 = v8;
-                              if ( v8 != nullptr )
-                              {
-                                while ( 1 )
-                                {
-                                  v9 = v8[3];
-                                  if ( v9 != 0 )
-                                  {
-                                    while ( 1 )
-                                    {
-                                      g4_std::Rb_tree_string_pair_string_const_b47fdd::M_erase(
-                                        a1,
-                                        (uint32_t *)(*(void **)(v9 + 12)));
-                                      v10 = *(uint32_t *)(v9 + 8);
-                                      g4_std::string::Destroy(v9 + 16);
-                                      opDelete((void *)v9);
-                                      if ( v10 == 0 )
-                                        break;
-                                      v9 = v10;
-                                    }
-                                  }
-                                  v11 = (uint32_t *)v19[2];
-                                  g4_std::string::Destroy(v19 + 4);
-                                  opDelete(v19);
-                                  if ( v11 == nullptr )
-                                    break;
-                                  v19 = v11;
-                                  v8 = v11;
-                                }
-                              }
-                              v12 = (uint32_t *)v20[2];
-                              g4_std::string::Destroy(v20 + 4);
-                              opDelete(v20);
-                              if ( v12 == nullptr )
-                                break;
-                              v20 = v12;
-                              v7 = v12;
-                            }
-                          }
-                          v13 = (uint32_t *)v25[2];
-                          g4_std::string::Destroy(v25 + 4);
-                          opDelete(v25);
-                          if ( v13 == nullptr )
-                            break;
-                          v25 = v13;
-                          v6 = v13;
-                        }
-                      }
-                      v14 = (uint32_t *)v24[2];
-                      g4_std::string::Destroy(v24 + 4);
-                      opDelete(v24);
-                      if ( v14 == nullptr )
-                        break;
-                      v24 = v14;
-                      v5 = v14;
+                        G4_VCALL<void>(animCtrl, 16, std::fminf(static_cast<float>(sampleFrame), animCtrl[5]));
+                        G4_VCALL<void>(animator, 16, self->m_handle3C, 0);
+                        if (self->m_fieldF0 != 0)
+                            CaptureCameraKeyframe(self, slot);
                     }
-                  }
-                  v15 = (uint32_t *)v23[2];
-                  g4_std::string::Destroy(v23 + 4);
-                  opDelete(v23);
-                  if ( v15 == nullptr )
-                    break;
-                  v23 = v15;
-                  v4 = v15;
+                    sampleFrame += frameStep;
+                    pushQueuedFrame(slot);
                 }
-              }
-              v16 = (uint32_t *)v22[2];
-              g4_std::string::Destroy(v22 + 4);
-              opDelete(v22);
-              if ( v16 == nullptr )
-                break;
-              v22 = v16;
-              v3 = v16;
-            }
-          }
-          v17 = (uint32_t *)v21[2];
-          g4_std::string::Destroy(v21 + 4);
-          opDelete(v21);
-          if ( v17 == nullptr )
-            break;
-          v21 = v17;
-          v2 = v17;
-        }
-      }
-      v18 = (uint32_t *)a2[2];
-      g4_std::string::Destroy(a2 + 4);
-      opDelete(a2);
-      if ( v18 == nullptr )
-        break;
-      a2 = v18;
-    }
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: g4_std::deque_scene_ISceneNode_fbdf1e::push_back  (binary VA: 0xa153a0)
-// Original: std::deque<glitch::scene::ISceneNode *>::push_back
-// ----------------------------------------------------------------------------
-glitch::scene::ISceneNode::Self ** g4_std::deque_scene_ISceneNode_fbdf1e::push_back(std::deque<glitch::scene::ISceneNode::Self *> *self, glitch::scene::ISceneNode::Self **a2)
-{
-  glitch::scene::ISceneNode::Self **result;
-  int v3;
-  char *v4;
-  int v5;
-  unsigned int v6;
-  glitch::scene::ISceneNode::Self **v7;
-  glitch::scene::ISceneNode::Self ***v8;
-  unsigned int v9;
-  int v10;
-  void *dest;
-  int v12;
-  int *v13;
-  int v14;
-  int v15;
-  int v16;
-  int v17;
-  int v18;
-  int v19;
-  int *v20;
-  int *v21;
-  int *v22;
-  void *v23;
-  int v24;
-  int v25;
-  int *v26;
-  void *src;
-  int v28;
-
-  result = *((glitch::scene::ISceneNode::Self ***)self + 6);
-  if ( result == (glitch::scene::ISceneNode::Self **)(*((uint32_t *)self + 8) - 4) )
-  {
-    v4 = *((char **)self + 9);
-    v5 = *(uint32_t *)self;
-    v6 = *((uint32_t *)self + 1);
-    if ( v6 - ((int)(uintptr_t)(&v4[-*(uint32_t *)self]) >> 2) <= 1 )
-    {
-      v26 = *((int **)self + 5);
-      v28 = ((v4 - (char *)v26) >> 2) + 1;
-      v19 = ((v4 - (char *)v26) >> 2) + 2;
-      if ( v6 > 2 * v19 )
-      {
-        v16 = v4 + 4 - (char *)v26;
-        v13 = (int *)(v5 + 4 * ((v6 - v19) >> 1));
-        if ( v26 <= v13 )
-        {
-          v18 = v16 >> 2;
-          if ( v18 != 0 )
-          {
-            v22 = (int *)(v5 + 4 * ((v6 - v19) >> 1));
-            memmove(&v13[v28 - v18], v26, 4 * v18);
-            v13 = v22;
-          }
-        }
-        else
-        {
-          v17 = v16 >> 2;
-          if ( v17 != 0 )
-          {
-            v21 = (int *)(v5 + 4 * ((v6 - v19) >> 1));
-            memmove(v13, v26, 4 * v17);
-            v13 = v21;
-          }
-        }
-      }
-      else
-      {
-        v9 = 3;
-        if ( v6 != 0 )
-        {
-          v9 = 2 * v6 + 2;
-          if ( v9 > 0x3FFFFFFF )
-            sub_18FFEE0(v5, 2 * v19);
-        }
-        v10 = opNew(4 * v9);
-        dest = (void *)(v10 + 4 * ((v9 - v19) >> 1));
-        src = *((void **)self + 5);
-        v12 = ((int32_t)(*((uint32_t *)self + 9) + 4 - (int)(uintptr_t)(src))) >> 2;
-        if ( v12 != 0 )
-        {
-          v23 = (void *)(v10 + 4 * ((v9 - v19) >> 1));
-          v25 = v10;
-          memmove(dest, src, 4 * v12);
-          v10 = v25;
-          dest = v23;
-        }
-        v20 = (int *)dest;
-        v24 = v10;
-        opDelete(*(void **)self);
-        *((uint32_t *)self + 1) = v9;
-        *(uint32_t *)self = v24;
-        v13 = v20;
-      }
-      *((uint32_t *)self + 5) = (uint32_t)(uintptr_t)(v13);
-      v14 = *v13;
-      *((uint32_t *)self + 3) = *v13;
-      *((uint32_t *)self + 4) = v14 + 512;
-      v4 = (char *)&v13[v28 - 1];
-      *((uint32_t *)self + 9) = (uint32_t)(uintptr_t)(v4);
-      v15 = *(uint32_t *)v4;
-      *((uint32_t *)self + 7) = *(uint32_t *)v4;
-      *((uint32_t *)self + 8) = v15 + 512;
-    }
-    *((uint32_t *)v4 + 1) = opNew(0x200u);
-    v7 = *((glitch::scene::ISceneNode::Self ***)self + 6);
-    if ( v7 != nullptr )
-      *v7 = *a2;
-    v8 = (glitch::scene::ISceneNode::Self ***)(*((uint32_t *)self + 9) + 4);
-    *((uint32_t *)self + 9) = (uint32_t)(uintptr_t)(v8);
-    result = *v8;
-    *((uint32_t *)self + 7) = (uint32_t)(uintptr_t)(*v8);
-    *((uint32_t *)self + 6) = (uint32_t)(uintptr_t)(result);
-    *((uint32_t *)self + 8) = (uint32_t)(uintptr_t)(result + 128);
-  }
-  else
-  {
-    v3 = 0;
-    if ( result != nullptr )
-    {
-      *result = *a2;
-      v3 = *((uint32_t *)self + 6);
-    }
-    *((uint32_t *)self + 6) = v3 + 4;
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: g4_std::vector_FadeContext_eec450::M_fill_insert  (binary VA: 0xa16ea0)
-// Original: std::vector<FadeContext>::_M_fill_insert
-// ----------------------------------------------------------------------------
-void g4_std::vector_FadeContext_eec450::M_fill_insert(int *a1, char *a2, unsigned int a3, int *a4)
-{
-  int *v4;
-  char *v5;
-  int v6;
-  unsigned int v7;
-  uint32_t *v8;
-  uint32_t *v9;
-  int v10;
-  unsigned int v11;
-  unsigned int v12;
-  bool v13;
-  unsigned int v14;
-  int v15;
-  unsigned int v16;
-  int *v17;
-  char *v18;
-  uint32_t *v19;
-  char *v20;
-  char *v21;
-  uint32_t *v22;
-  char *v23;
-  int v24;
-  size_t v25;
-  int v26;
-  int v27;
-  int *v28;
-  uint32_t *v29;
-  int v30;
-  unsigned int v31;
-  int v32;
-  size_t v33;
-  int v34;
-  int v35;
-  int v36;
-  int v37;
-  int v38;
-  int v39;
-  int v40;
-  int v41;
-  int v42;
-
-  v4 = a1;
-  v5 = a2;
-  if ( a3 == 0 )
-    return;
-  v6 = a1[1];
-  if ( a3 <= 954437177 * ((a1[2] - v6) >> 2) )
-  {
-    v34 = *a4;
-    v35 = a4[1];
-    v36 = a4[2];
-    v37 = a4[3];
-    v38 = a4[4];
-    v39 = a4[5];
-    v40 = a4[6];
-    v41 = a4[7];
-    v42 = a4[8];
-    v31 = 954437177 * ((v6 - (int)(uintptr_t)(a2)) >> 2);
-    if ( a3 < v31 )
-    {
-      v26 = v6 - 36 * a3;
-      v30 = 36 * a3;
-      sub_9664E0((char *)v26, (char *)v6, (uint32_t *)v6);
-      a1[1] += 36 * a3;
-      v27 = 954437177 * ((v26 - (int)(uintptr_t)(a2)) >> 2);
-      if ( v27 > 0 )
-      {
-        do
-        {
-          v26 -= 36;
-          v6 -= 36;
-          --v27;
-          *(uint32_t *)v6 = *(uint32_t *)v26;
-          *(uint32_t *)(v6 + 4) = *(uint32_t *)(v26 + 4);
-          *(uint32_t *)(v6 + 8) = *(uint32_t *)(v26 + 8);
-          *(uint32_t *)(v6 + 12) = *(uint32_t *)(v26 + 12);
-          *(uint32_t *)(v6 + 16) = *(uint32_t *)(v26 + 16);
-          *(uint32_t *)(v6 + 20) = *(uint32_t *)(v26 + 20);
-          *(uint32_t *)(v6 + 24) = *(uint32_t *)(v26 + 24);
-          *(uint32_t *)(v6 + 28) = *(uint32_t *)(v26 + 28);
-          *(uint8_t *)(v6 + 32) = *(uint8_t *)(v26 + 32);
-        }
-        while ( v27 != 0 );
-      }
-      if ( &a2[v30] != a2 )
-      {
-        do
-        {
-          *(uint32_t *)v5 = v34;
-          *((uint32_t *)v5 + 1) = v35;
-          *((uint32_t *)v5 + 2) = v36;
-          *((uint32_t *)v5 + 3) = v37;
-          *((uint32_t *)v5 + 4) = v38;
-          *((uint32_t *)v5 + 5) = v39;
-          *((uint32_t *)v5 + 6) = v40;
-          *((uint32_t *)v5 + 7) = v41;
-          v5[32] = v42;
-          v5 += 36;
-        }
-        while ( &a2[v30] != v5 );
-      }
-    }
-    else
-    {
-      v7 = a3 - v31;
-      v8 = (uint32_t *)a1[1];
-      if ( a3 != v31 )
-      {
-        do
-        {
-          if ( v8 != nullptr )
-          {
-            *v8 = v34;
-            v8[1] = v35;
-            v8[2] = v36;
-            v8[3] = v37;
-            v8[4] = v38;
-            v8[5] = v39;
-            v8[6] = v40;
-            v8[7] = v41;
-            v8[8] = v42;
-          }
-          v8 += 9;
-          --v7;
-        }
-        while ( v7 != 0 );
-        v8 = (uint32_t *)a1[1];
-      }
-      v9 = &v8[9 * (a3 - v31)];
-      a1[1] = (int)(uintptr_t)(v9);
-      sub_9664E0(a2, (char *)v6, v9);
-      a1[1] += 4 * ((v6 - (int)(uintptr_t)(a2)) >> 2);
-      if ( (char *)v6 != a2 )
-      {
-        do
-        {
-          *(uint32_t *)v5 = v34;
-          *((uint32_t *)v5 + 1) = v35;
-          *((uint32_t *)v5 + 2) = v36;
-          *((uint32_t *)v5 + 3) = v37;
-          *((uint32_t *)v5 + 4) = v38;
-          *((uint32_t *)v5 + 5) = v39;
-          *((uint32_t *)v5 + 6) = v40;
-          *((uint32_t *)v5 + 7) = v41;
-          v5[32] = v42;
-          v5 += 36;
-        }
-        while ( (char *)v6 != v5 );
-      }
-    }
-    return;
-  }
-  v10 = *a1;
-  v11 = 954437177 * ((v6 - *a1) >> 2);
-  if ( a3 > 119304647 - v11 )
-    sub_1900180("vector::_M_fill_insert");
-  v12 = a3;
-  if ( v11 >= a3 )
-    v12 = v11;
-  v13 = __CFADD__(v11, v12);
-  v14 = v11 + v12;
-  if ( v13 || v14 > 0x71C71C7 )
-  {
-    v33 = 0xFFFFFFFC;
-    v24 = (int)(uintptr_t)(&a2[-v10]);
-    v25 = 0xFFFFFFFC;
-    v15 = 954437177 * (v24 >> 2);
-  }
-  else
-  {
-    v15 = 954437177 * ((int)(uintptr_t)(&a2[-v10]) >> 2);
-    if ( v14 == 0 )
-    {
-      v33 = 0;
-      v32 = 0;
-      goto LABEL_19;
-    }
-    v33 = 36 * v14;
-    v25 = 36 * v14;
-  }
-  v32 = opNew(v25);
-  v4 = a1;
-LABEL_19:
-  v16 = a3;
-  v17 = (int *)(v32 + 36 * v15);
-  do
-  {
-    if ( v17 != nullptr )
-    {
-      *v17 = *a4;
-      v17[1] = a4[1];
-      v17[2] = a4[2];
-      v17[3] = a4[3];
-      v17[4] = a4[4];
-      v17[5] = a4[5];
-      v17[6] = a4[6];
-      v17[7] = a4[7];
-      v17[8] = a4[8];
-    }
-    v17 += 9;
-    --v16;
-  }
-  while ( v16 != 0 );
-  v18 = (char *)*v4;
-  v19 = (uint32_t *)v32;
-  if ( (char *)*v4 != a2 )
-  {
-    v20 = (char *)*v4;
-    do
-    {
-      if ( v19 != nullptr )
-      {
-        *v19 = *(uint32_t *)v20;
-        v19[1] = *((uint32_t *)v20 + 1);
-        v19[2] = *((uint32_t *)v20 + 2);
-        v19[3] = *((uint32_t *)v20 + 3);
-        v19[4] = *((uint32_t *)v20 + 4);
-        v19[5] = *((uint32_t *)v20 + 5);
-        v19[6] = *((uint32_t *)v20 + 6);
-        v19[7] = *((uint32_t *)v20 + 7);
-        v19[8] = *((uint32_t *)v20 + 8);
-      }
-      v20 += 36;
-      v19 += 9;
-    }
-    while ( a2 != v20 );
-    v19 = (uint32_t *)(v32 + 4 * ((unsigned int)(a2 - (v18 + 36)) >> 2) + 36);
-  }
-  v21 = (char *)v4[1];
-  v29 = &v19[9 * a3];
-  if ( v21 != a2 )
-  {
-    v22 = &v19[9 * a3];
-    v23 = a2;
-    do
-    {
-      if ( v22 != nullptr )
-      {
-        *v22 = *(uint32_t *)v23;
-        v22[1] = *((uint32_t *)v23 + 1);
-        v22[2] = *((uint32_t *)v23 + 2);
-        v22[3] = *((uint32_t *)v23 + 3);
-        v22[4] = *((uint32_t *)v23 + 4);
-        v22[5] = *((uint32_t *)v23 + 5);
-        v22[6] = *((uint32_t *)v23 + 6);
-        v22[7] = *((uint32_t *)v23 + 7);
-        v22[8] = *((uint32_t *)v23 + 8);
-      }
-      v23 += 36;
-      v22 += 9;
-    }
-    while ( v21 != v23 );
-    v29 += ((unsigned int)(v21 - (a2 + 36)) >> 2) + 9;
-  }
-  if ( *v4 != 0 )
-  {
-    v28 = v4;
-    opDelete((void *)*v4);
-    v4 = v28;
-  }
-  *v4 = v32;
-  v4[1] = (int)(uintptr_t)(v29);
-  v4[2] = v33 + v32;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_A6BF60  (binary VA: 0xa6bf60)
-// Original: sub_A6BF60
-// ----------------------------------------------------------------------------
-int sub_A6BF60(int a1)
-{
-  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) EventManager();
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_A6C280  (binary VA: 0xa6c280)
-// Original: sub_A6C280
-// ----------------------------------------------------------------------------
-int sub_A6C280(int a1, int a2, const void *a3_ptr)
-{
-  int a3 = (int)(uintptr_t)a3_ptr;
-  uint32_t *v3;
-
-  v3 = (uint32_t *)sub_4EB830(0x14u);
-  if ( v3 != (uint32_t *)-8 )
-  {
-    v3[4] = 0;
-    v3[2] = a2;
-    v3[3] = a3;
-    *((uint8_t *)v3 + 16) = 1;
-  }
-  sub_1901920(v3, a1 + 44);
-  return 1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_A6C300  (binary VA: 0xa6c300)
-// Original: sub_A6C300
-// ----------------------------------------------------------------------------
-int sub_A6C300(int a1, int a2, int a3)
-{
-  uint32_t *v3;
-
-  v3 = (uint32_t *)sub_4EB830(0x14u);
-  if ( v3 != (uint32_t *)-8 )
-  {
-    v3[4] = 0;
-    v3[2] = a2;
-    v3[3] = a3;
-    *((uint8_t *)v3 + 16) = 0;
-  }
-  sub_1901920(v3, a1 + 44);
-  return 1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_A6CC70  (binary VA: 0xa6cc70)
-// Original: sub_A6CC70
-// ----------------------------------------------------------------------------
-int sub_A6CC70(int a1, uint8_t a2)
-{
-  *(uint32_t *)(a1 + 80) = a2;
-  *(uint8_t *)(a1 + 84) = 1;
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_A6CD00  (binary VA: 0xa6cd00)
-// Original: sub_A6CD00
-// ----------------------------------------------------------------------------
-int sub_A6CD00(int a1, int a2, int a3, char a4)
-{
-  int v4;
-  int v5;
-  int result;
-  float v7; // xmm0_4
-  float v8; // xmm0_4
-
-  if ( a4 == 0 )
-  {
-    v7 = atan((float)((float)a3 / (float)a2)) * 57.29577791868204;
-    if ( a2 < 0 )
-    {
-      v7 = v7 + 180.0;
-      if ( v7 >= 0.0 )
-        return (int)v7;
-    }
-    else if ( v7 >= 0.0 )
-    {
-      return (int)v7;
-    }
-    return (int)(float)(v7 + 360.0);
-  }
-  v4 = a3 - 180;
-  v5 = a2 - 180;
-  if ( a2 > 360 )
-    v5 = a2 - 786;
-  if ( v5 != 0 )
-  {
-    v8 = atan((float)((float)v4 / (float)v5)) * 57.29577791868204;
-    if ( v5 < 0 )
-      v8 = v8 + 180.0;
-    if ( v8 < 0.0 )
-      v8 = v8 + 360.0;
-    return (int)v8 - 90;
-  }
-  else
-  {
-    result = 90;
-    if ( v4 <= 0 )
-      return 270;
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_A6CE50  (binary VA: 0xa6ce50)
-// Original: sub_A6CE50
-// ----------------------------------------------------------------------------
-long double sub_A6CE50(int a1, int64_t a2, char a3)
-{
-  int64_t v3; // rax
-  float v4; // xmm0_4
-
-  v3 = a2;
-  v4 = 0.0;
-  if ( a2 != 0 )
-  {
-    if ( a3 != 0 )
-    {
-      HIDWORD(v3) = HIDWORD(a2) - 180;
-      LODWORD(v3) = a2 - 180;
-      if ( (int)a2 > 360 )
-        LODWORD(v3) = a2 - 786;
-    }
-    return (float)sqrt((double)(float)SHIDWORD(v3) * (float)SHIDWORD(v3) + (double)(float)(int)v3 * (float)(int)v3);
-  }
-  return v4;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_A6D180  (binary VA: 0xa6d180)
-// Original: sub_A6D180
-// ----------------------------------------------------------------------------
-int sub_A6D180(int *a1, int a2)
-{
-  int *v2;
-  int *v3;
-  grapher::ActorContext::Self *v4;
-  int *v5;
-  int *v6;
-  int *v7;
-  int v8;
-  char v10; // di
-  int v11;
-  int v12;
-  union { int *v13; int *v14; };
-  int *v15;
-  union { int *v16; int *v17; int v18; };
-  union { alignas(16) int *v19; uint8_t _g4_pad_v19[8]; };
-  int *v20;
-  union {
-    alignas(16) uint8_t _g4_raw[8];
-    grapher::ActorContext::Self *_m0;
-    struct { uint8_t _p[4]; int _m; } _s1;
-  } _g4_u0;
-  grapher::ActorContext::Self *&v21 = _g4_u0._m0;
-  int &v22 = _g4_u0._s1._m;
-
-  *a1 = a2;
-  a1[1] = 0;
-  a1[2] = 0;
-  v16 = a1 + 3;
-  do
-  {
-    v2 = v16;
-    do
-    {
-      v13 = v2;
-      v2 += 2;
-      sub_970AF0(v13);
-    }
-    while ( v2 != v16 + 22 );
-    v16[22] = 0;
-    v16 += 23;
-  }
-  while ( v16 != a1 + 49 );
-  a1[49] = 0;
-  v17 = a1 + 50;
-  do
-  {
-    v3 = v17;
-    do
-    {
-      v14 = v3;
-      v3 += 2;
-      sub_970AF0(v14);
-    }
-    while ( v3 != v17 + 22 );
-    v17[22] = 0;
-    v17 += 23;
-  }
-  while ( v17 != a1 + 96 );
-  a1[98] = (int)(uintptr_t)(a1 + 3);
-  a1[96] = 0;
-  a1[97] = (int)(uintptr_t)(a1 + 50);
-  v4 = (grapher::ActorContext::Self *)sub_4EBBF0(0x38u, 1);
-  grapher::ActorContext::Construct(v4, "AIController");
-  a1[1] = (int)(uintptr_t)(v4);
-  v5 = (int *)dword_20D7788;
-  if ( dword_20D7788 != 0 )
-  {
-    v6 = (int *)(&dword_20D7784);
-    do
-    {
-      while ( (unsigned int)(uintptr_t)(v4) <= v5[4] )
-      {
-        v6 = v5;
-        v5 = (int *)v5[2];
-        if ( v5 == nullptr )
-          goto LABEL_14;
-      }
-      v5 = (int *)v5[3];
-    }
-    while ( v5 != nullptr );
-LABEL_14:
-    v15 = v6;
-    if ( v6 != (int *)(uintptr_t)(&dword_20D7784) )
-    {
-      if ( (unsigned int)(uintptr_t)(v4) >= v6[4] )
-        goto LABEL_22;
-      v21 = v4;
-      v22 = 0;
-      if ( (int *)dword_20D778C == v6 )
-      {
-        sub_A38510((int *)&v20, (int)(uintptr_t)(v6), v6, (int *)&v21);
-        v6 = v20;
-        goto LABEL_22;
-      }
-      v7 = (int *)sub_1904940(v6);
-      v18 = (int)(uintptr_t)(v7);
-      if ( (unsigned int)(uintptr_t)(v4) <= v7[4] )
-        goto LABEL_28;
-      if ( v7[3] == 0 )
-      {
-        v10 = v7 == (int *)(uintptr_t)(&dword_20D7784);
-        v6 = (int *)opNew(0x18u);
-        if ( v6 != (int *)-16 )
-        {
-          v12 = v22;
-          v6[4] = (int)(uintptr_t)(v21);
-          v6[5] = v12;
-        }
-LABEL_27:
-        sub_1904970(v10, v6, v18, &dword_20D7784);
-        ++dword_20D7794;
-        goto LABEL_22;
-      }
-      v6 = (int *)opNew(0x18u);
-      if ( v6 != (int *)-16 )
-      {
-        v8 = v22;
-        v6[4] = (int)(uintptr_t)(v21);
-        v6[5] = v8;
-      }
-      sub_1904970(1, v6, v15, &dword_20D7784);
-      ++dword_20D7794;
-LABEL_22:
-      v6[5] = a2;
-      return a2;
-    }
-  }
-  v21 = v4;
-  v22 = 0;
-  if ( dword_20D7794 != 0 )
-  {
-    v18 = dword_20D7790;
-    if ( (unsigned int)(uintptr_t)(v4) > *(uint32_t *)(dword_20D7790 + 16) )
-    {
-      v10 = dword_20D7790 == (uint32_t)(uintptr_t)(&dword_20D7784);
-      v6 = (int *)opNew(0x18u);
-      if ( v6 != (int *)-16 )
-      {
-        v11 = v22;
-        v6[4] = (int)(uintptr_t)(v21);
-        v6[5] = v11;
-      }
-      goto LABEL_27;
-    }
-  }
-LABEL_28:
-  sub_A3AD50((int)(uintptr_t)(&v19), (int *)&v21);
-  v6 = v19;
-  goto LABEL_22;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_A6D490  (binary VA: 0xa6d490)
-// Original: sub_A6D490
-// ----------------------------------------------------------------------------
-void sub_A6D490(int a1)
-{
-  int *v1;
-  unsigned int v2;
-  int *v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  void *v10;
-
-  v1 = (int *)dword_20D7788;
-  v2 = *(uint32_t *)(a1 + 4);
-  if ( dword_20D7788 != 0 )
-  {
-    v3 = (int *)(&dword_20D7784);
-    do
-    {
-      while ( v2 <= v1[4] )
-      {
-        v3 = v1;
-        v1 = (int *)v1[2];
-        if ( v1 == nullptr )
-          goto LABEL_6;
-      }
-      v1 = (int *)v1[3];
-    }
-    while ( v1 != nullptr );
-LABEL_6:
-    if ( v3 != (int *)(uintptr_t)(&dword_20D7784) && v2 >= v3[4] )
-    {
-      v10 = (void *)sub_1904AE0(v3, &dword_20D7784);
-      opDelete(v10);
-      --dword_20D7794;
-      v2 = *(uint32_t *)(a1 + 4);
-    }
-  }
-  if ( v2 != 0 )
-    G4_VCALL<void>(v2, 4);
-  *(uint32_t *)(a1 + 4) = 0;
-  v4 = a1 + 384;
-  do
-  {
-    v5 = v4 - 92;
-    if ( v4 != 92 )
-    {
-      v6 = v4 - 4;
-      do
-      {
-        v6 -= 8;
-        sub_970B10();
-      }
-      while ( v5 != v6 );
-    }
-    v4 = v5;
-  }
-  while ( a1 + 200 != v5 );
-  v7 = a1 + 196;
-  do
-  {
-    v8 = v7 - 92;
-    if ( v7 != 92 )
-    {
-      v9 = v7 - 4;
-      do
-      {
-        v9 -= 8;
-        sub_970B10();
-      }
-      while ( v8 != v9 );
-    }
-    v7 = v8;
-  }
-  while ( a1 + 12 != v8 );
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_A6D590  (binary VA: 0xa6d590)
-// Original: sub_A6D590
-// ----------------------------------------------------------------------------
-void sub_A6D590(int a1, int a2, char a3)
-{
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int i;
-  int *v11;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  uint8_t *v17;
-  bool v18;
-  int v19;
-  int v20;
-  int *v21;
-  int v22;
-  int v23;
-  int v24;
-  int v25;
-  int v26;
-  int *v27;
-  int v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  int v33;
-  uint16_t *v34;
-  uint16_t *v35;
-  unsigned int v36;
-  int v37;
-  uint16_t *v38;
-  uint16_t *v39;
-  int v40;
-  int v41;
-  int v42;
-  char v43;
-  int v44;
-  int v45;
-  int v46;
-  int v47;
-  int j;
-  int v49;
-  int v50;
-
-  if ( a3 == 0 )
-  {
-    v3 = *(uint32_t *)(a1 + 196);
-    goto LABEL_3;
-  }
-  v8 = *(uint32_t *)(a1 + 8);
-  if ( v8 == 0 || (uint8_t)sub_971390(v8, (uint32_t **)a1) == 0 )
-  {
-    v3 = *(uint32_t *)(a1 + 384);
-    goto LABEL_14;
-  }
-  v3 = *(uint32_t *)(a1 + 384);
-  v49 = *(uint32_t *)(a1 + 8);
-  if ( v49 != 0 )
-  {
-    while ( 2 )
-    {
-      if ( v3 > 1 )
-        goto LABEL_14;
-      if ( (int32_t)*(uint32_t *)(a1 + 196) > v3 && (v17 = (uint8_t *)(*(uint32_t *)(a1 + 388) + 92 * v3), v49 == *(uint32_t *)v17) )
-      {
-        v33 = *(uint32_t *)(a1 + 392) + 92 * v3;
-        v34 = (uint16_t *)(*(uint32_t *)(a1 + 388) + 92 * v3);
-        v35 = (uint16_t *)v33;
-        v36 = 92;
-        if ( (v33 & 1) != 0 )
-        {
-          v35 = (uint16_t *)(v33 + 1);
-          *(uint8_t *)v33 = *v17;
-          v34 = (uint16_t *)(v17 + 1);
-          LOBYTE(v36) = 91;
-        }
-        if ( ((uint8_t)(uintptr_t)(v35) & 2) != 0 )
-        {
-          v36 -= 2;
-          *v35++ = *v34++;
-        }
-        v37 = 0;
-        std::memcpy(v35, v34, 4 * (v36 >> 2));
-        v39 = &v34[2 * (v36 >> 2)];
-        v38 = &v35[2 * (v36 >> 2)];
-        if ( (v36 & 2) != 0 )
-        {
-          *v38 = *v39;
-          v37 = 1;
-        }
-        if ( (v36 & 1) != 0 )
-          LOBYTE(v38[v37]) = v39[v37];
-        v40 = *(uint32_t *)(a1 + 384);
-        v41 = *(uint32_t *)(a1 + 392);
-        v19 = *(uint32_t *)(v41 + 92 * v40 + 88);
-        if ( v19 > 0 )
-        {
-          while ( 1 )
-          {
-            v42 = v19 - 1;
-            v47 = *(uint32_t *)(v41 + 92 * v40 + 8 * (v19 - 1));
-            v43 = sub_971120(v47, (uint32_t **)a1);
-            v45 = v47;
-            if ( v43 == 0 )
-              break;
-            --v19;
-            if ( v42 == 0 )
-              goto LABEL_84;
-            v41 = *(uint32_t *)(a1 + 392);
-            v40 = *(uint32_t *)(a1 + 384);
-          }
-        }
-        else
-        {
-          v45 = 0;
-        }
-        if ( v19 != 0 )
-        {
-          v44 = sub_9715F0(v45, (uint32_t **)a1, 0);
-          v50 = v44;
-          if ( v44 == 0 )
-          {
-LABEL_58:
-            v3 = *(uint32_t *)(a1 + 384);
-LABEL_59:
-            v28 = *(uint32_t *)(a1 + 392);
-            v30 = *(uint32_t *)(v28 + 92 * v3 + 88);
-            while ( v19 < v30 )
-            {
-              v27 = nullptr;
-              if ( v30 > 0 )
-                v27 = (int *)(92 * v3 + v28 + 8 * v30 - 8);
-              sub_96F1A0(*v27, a1);
-              v3 = *(uint32_t *)(a1 + 384);
-              v28 = *(uint32_t *)(a1 + 392);
-              v29 = v28 + 92 * v3;
-              v30 = *(uint32_t *)(v29 + 88);
-              if ( v30 > 0 )
-              {
-                sub_970B20((uint32_t *)(v29 + 8 * v30 - 8), 0);
-                --*(uint32_t *)(v29 + 88);
-                goto LABEL_58;
-              }
-            }
-            v31 = v30 - 1;
-            if ( v30 - 1 <= 0 )
-            {
-LABEL_87:
-              *(uint32_t *)(a1 + 384) = ++v3;
             }
             else
             {
-              while ( 1 )
-              {
-                v32 = sub_9715F0(*(uint32_t *)(v28 + 92 * v3 + 8 * v31--), (uint32_t **)a1, 1);
-                if ( v31 == 0 )
-                  break;
-                if ( v32 != 0 )
-                  goto LABEL_64;
-                v28 = *(uint32_t *)(a1 + 392);
-                v3 = *(uint32_t *)(a1 + 384);
-              }
-              if ( v32 == 0 )
-              {
-                v3 = *(uint32_t *)(a1 + 384);
-                goto LABEL_87;
-              }
-LABEL_64:
-              v3 = *(uint32_t *)(a1 + 384) + 1;
-              v49 = *(uint32_t *)(v32 + 8);
-              *(uint32_t *)(a1 + 384) = v3;
-              if ( v49 != 0 )
-                continue;
+                readIdx = writeIdx;
+                for (int32_t step = 0; step < framesToAdvance; ++step)
+                {
+                    if (self->m_handle3C != nullptr)
+                    {
+                        G4_VCALL<void>(animCtrl, 16, std::fminf(static_cast<float>(sampleFrame), animCtrl[5]));
+                        G4_VCALL<void>(animator, 16, self->m_handle3C, 0);
+                        if (self->m_fieldF0 != 0)
+                            CaptureCameraKeyframe(self, writeIdx);
+                    }
+                    sampleFrame += frameStep;
+                    pushQueuedFrame(writeIdx);
+                    baseFrame += frameStep;
+                    writeIdx = (writeIdx + 1) % ringSize;
+                }
             }
-            goto LABEL_14;
-          }
-          v49 = *(uint32_t *)(v44 + 8);
-          v3 = *(uint32_t *)(a1 + 384);
-          v18 = v19 <= 10;
+
+            if (framesToAdvance > 0)
+            {
+                G4_VCALL<void>(animCtrl, 16, currentTime);
+                G4_VCALL<void>(animator, 16, self->m_handle3C, 0);
+                if (self->m_fieldF0 != 0)
+                {
+                    void *camNode = reinterpret_cast<void *>(static_cast<uintptr_t>(self->m_fieldF0));
+                    UpdateSceneNodeAncestorsToRoot(camNode, self->m_handle3C);
+                    G4_VCALL<void>(camNode, 384);
+                }
+            }
+
+            auto *streamHolder = *reinterpret_cast<uint32_t **>(static_cast<uint8_t *>(self->m_ref108) + 12);
+            uint8_t *slotObj = nullptr;
+            if (streamHolder != nullptr && streamHolder[2] != 0)
+                slotObj = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(streamHolder[2]) - 8u);
+            auto *prevBound = *reinterpret_cast<volatile int32_t **>(slotObj + 12);
+            if (prevBound != nullptr)
+            {
+                slotObj[20] = 1;
+                *reinterpret_cast<uint32_t *>(slotObj + 12) = 0;
+                sub_5459C0(prevBound);
+            }
+
+            if (savedStreamRef != nullptr)
+            {
+                sub_A049D0(PtrToAddr(const_cast<int32_t *>(savedStreamRef)));
+                sub_5459C0(savedStreamRef);
+            }
+            sub_5459C0(refOwner);
+        }
+    }
+
+    if (self->m_field19)
+        return;
+
+    if (self->m_field2D)
+    {
+        self->m_field2D = sub_62ED90();
+        return;
+    }
+
+    switch (self->m_field10)
+    {
+    case 1:
+    {
+        if (G4_VCALL<uint8_t>(sub_8F0680(), 568) != 0)
+        {
+            auto *ctrlObj = *reinterpret_cast<uint8_t **>(static_cast<uintptr_t>(dword_20DDDC0) + 868u);
+            if (ctrlObj[36] != 0 &&
+                *reinterpret_cast<uint32_t *>(ctrlObj + 4) == *reinterpret_cast<uint32_t *>(ctrlObj + 20))
+            {
+                sub_9C7E90(PtrToAddr(ctrlObj), 1, 1, 0);
+            }
+        }
+        SetCinematicPlaybackState(self, 2, 0);
+        if (G4_VCALL<int>(sub_8F0680(), 456) != 0)
+        {
+            G4_VCALL<void>(sub_8F0680(), 456);
+            if (byte_20C15B0 != 0)
+                sub_AB5090(phantomPad, PtrToAddr(sub_5F28E0()));
+        }
+        break;
+    }
+
+    case 3:
+    {
+        SetCinematicPlaybackState(self, 0, 0);
+        auto *player = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(static_cast<uint32_t>(sub_8F0680())));
+        if (static_cast<uint8_t>(sub_5EC9B0(player)) != 0)
+        {
+            G4_VCALL<void>(player, 456);
+            if (byte_20C15B0 != 0)
+            {
+                const int vehicle = G4_VCALL<int>(player, 456);
+                if (*reinterpret_cast<const uint8_t *>(static_cast<uintptr_t>(static_cast<uint32_t>(vehicle)) + 2073u) != 0)
+                    sub_AC41A0(phantomPad, PtrToAddr(sub_5F28E0()), -1);
+            }
+        }
+        (void)GetHudManagerSingleton();
+        sub_633B20();
+        break;
+    }
+
+    case 4:
+        SetCinematicPlaybackState(self, 5, 0);
+        break;
+
+    case 6:
+        SetCinematicPlaybackState(self, 0, 0);
+        (void)GetHudManagerSingleton();
+        sub_633B20();
+        break;
+
+    default:
+        break;
+    }
+
+    if (self->m_handle3C != nullptr)
+    {
+        bool steppedOrStopped = false;
+        if (!self->m_flagC2 || self->m_field1A)
+        {
+            if (byte_20D767C != 0 &&
+                *reinterpret_cast<const float *>(static_cast<const uint8_t *>(self->m_interface80) + 4) > 8.0f)
+            {
+                byte_20D767C = static_cast<uint8_t>(sub_82AAE0(PtrToAddr(GetGameFlowManagerSingleton())));
+            }
+            if (!self->m_field2D && !sub_62ED90())
+                sub_99C220(selfAddr);
+            steppedOrStopped = true;
         }
         else
         {
-LABEL_84:
-          v3 = *(uint32_t *)(a1 + 384);
-          v18 = true;
-          v19 = 0;
-          v50 = 0;
-        }
-      }
-      else
-      {
-        v18 = true;
-        v19 = 0;
-        v50 = 0;
-      }
-      break;
-    }
-    if ( v49 != 0 && v18 )
-    {
-      while ( 1 )
-      {
-        v20 = *(uint32_t *)(a1 + 392);
-        if ( v49 != *(uint32_t *)(v20 + 92 * v3 + 8 * v19) )
-        {
-LABEL_44:
-          v23 = *(uint32_t *)(v20 + 92 * v3 + 88);
-          while ( v19 < v23 )
-          {
-            v21 = nullptr;
-            if ( v23 > 0 )
-              v21 = (int *)(v20 + 92 * v3 + 8 * v23 - 8);
-            sub_96F1A0(*v21, a1);
-            v3 = *(uint32_t *)(a1 + 384);
-            v20 = *(uint32_t *)(a1 + 392);
-            v22 = v20 + 92 * v3;
-            v23 = *(uint32_t *)(v22 + 88);
-            if ( v23 > 0 )
+            FadeManager *fadeMgr = FadeManager::GetInstance();
+            bool fadeReady = true;
+            if (dword_20D9E60 > 8u)
             {
-              sub_970B20((uint32_t *)(v22 + 8 * v23 - 8), 0);
-              --*(uint32_t *)(v22 + 88);
-              v20 = *(uint32_t *)(a1 + 392);
-              v3 = *(uint32_t *)(a1 + 384);
-              goto LABEL_44;
+                const int32_t fadeIdx =
+                    *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(dword_20D9E50) + 200u);
+                const auto *start = static_cast<const FadeContext *>(fadeMgr->m_contexts.m_start);
+                const auto *finish = static_cast<const FadeContext *>(fadeMgr->m_contexts.m_finish);
+                if (fadeIdx >= 0 && static_cast<size_t>(fadeIdx) < static_cast<size_t>(finish - start))
+                {
+                    const FadeContext &ctx = start[fadeIdx];
+                    if (ctx.m_targetState == 0)
+                        fadeReady = (ctx.m_currentState == 0);
+                    else
+                        fadeReady = (ctx.m_targetState == 2 && ctx.m_currentState == 2);
+                }
             }
-          }
-          if ( v50 != 0 )
-            sub_96DCF0(v50, a1);
-          sub_96EEC0(v49, a1);
-          v24 = *(uint32_t *)(a1 + 392) + 92 * *(uint32_t *)(a1 + 384);
-          v25 = *(uint32_t *)(v24 + 88);
-          if ( v25 <= 10 )
-          {
-            *(uint32_t *)(v24 + 88) = v25 + 1;
-            sub_970B20((uint32_t *)(v24 + 8 * v25), v49);
-          }
+            if (fadeReady)
+            {
+                StopAndCleanupCinematic(self);
+                steppedOrStopped = true;
+            }
         }
-        v26 = sub_9715F0(v49, (uint32_t **)a1, 0);
-        v50 = v26;
-        if ( v26 == 0 )
-          break;
-        ++v19;
-        v49 = *(uint32_t *)(v26 + 8);
-        v3 = *(uint32_t *)(a1 + 384);
-        if ( v19 > 10 || *(uint32_t *)(v26 + 8) == 0 )
-          goto LABEL_59;
-      }
-      ++v19;
-      v3 = *(uint32_t *)(a1 + 384);
+
+        if (self->m_flagC2 && steppedOrStopped)
+            self->m_field1A = false;
     }
-    goto LABEL_59;
-  }
-LABEL_14:
-  v9 = *(uint32_t *)(a1 + 196);
-  for ( i = *(uint32_t *)(a1 + 388); v3 < v9; *(uint32_t *)(a1 + 196) = v9 )
-  {
-LABEL_20:
-    --v9;
-    v13 = *(uint32_t *)(i + 92 * v9 + 88);
-    while ( v13 != 0 )
+
+    auto *globalDialog = reinterpret_cast<CinematicDialog *>(static_cast<uintptr_t>(dword_20D7650));
+    if (globalDialog->m_isIdle == 0)
+        sub_9F34F0(reinterpret_cast<vox::EmitterHandle::Self *>(globalDialog), deltaMs);
+
+    self->m_field2C = true;
+}
+
+// Binary VA: 0x9fc980
+// CinematicDialog::ShowSimpleDialog
+int sub_9FC980(int dialogAddr, uint32_t *speakerNameStr, char **textKeyStr, int dialogType, const char **startAnimStr, int endAnimStrAddr)
+{
+    auto *dialog = static_cast<CinematicDialog *>(AddrToPtr(dialogAddr));
+    StopCinematicDialog(dialog);
+    EnsureDialogSystemInitialized();
+
+    auto *locMgr = *reinterpret_cast<uint32_t **>(static_cast<uintptr_t>(dword_20DDDC0) + 864u);
+    dialog->m_speakerCharacter = nullptr;
+    const uint32_t locId = sub_AB6410(PtrToAddr(locMgr), *textKeyStr, 46);
+    dialog->m_delayTimerMs = 0;
+
+    const int32_t charCount = sub_AB72D0(PtrToAddr(locMgr), static_cast<uint16_t>(locId));
+    const bool inCinematic = (CinematicManager::GetInstance()->m_handle3C != nullptr);
+    dialog->m_audioTimerMs = 0;
+    dialog->m_audioTailPct = 5;
+    dialog->m_displayTimerMs = (inCinematic ? 150 : 40) * charCount;
+
+    char speakerPrefix[256];
+    std::sprintf(speakerPrefix, "<b>%s:</b> ",
+                 reinterpret_cast<const char *>(static_cast<uintptr_t>(*speakerNameStr)));
+
+    AssignDialogTypeName(dialog, dialogType);
+    DispatchDialogToHud(dialog, locMgr, locId, speakerPrefix);
+
+    if (dialog->m_speakerCharacter != nullptr)
     {
-      v11 = nullptr;
-      if ( v13 > 0 )
-        v11 = (int *)(92 * v9 + i + 8 * v13 - 8);
-      sub_96F1A0(*v11, a1);
-      i = *(uint32_t *)(a1 + 388);
-      v9 = *(uint32_t *)(a1 + 196) - 1;
-      v12 = i + 92 * v9;
-      v13 = *(uint32_t *)(v12 + 88);
-      if ( v13 > 0 )
-      {
-        sub_970B20((uint32_t *)(v12 + 8 * v13 - 8), 0);
-        --*(uint32_t *)(v12 + 88);
-        i = *(uint32_t *)(a1 + 388);
-        v9 = *(uint32_t *)(a1 + 196);
-        goto LABEL_20;
-      }
-    }
-    v3 = *(uint32_t *)(a1 + 384);
-  }
-  if ( v9 != 0 )
-  {
-    do
-    {
-      while ( 1 )
-      {
-        --v9;
-        v14 = i + 92 * v9;
-        v15 = *(uint32_t *)(v14 + 88);
-        if ( v15 == 0 )
-          break;
-        if ( v15 <= 0 )
+        auto *speaker = static_cast<uint32_t *>(dialog->m_speakerCharacter);
+        if (speaker[567] != static_cast<uint32_t>(-1))
+            speaker[567] = static_cast<uint32_t>(-1);
+        g4_std::string::assign_str(&dialog->m_startAnimName, const_cast<char **>(startAnimStr));
+        g4_std::string::assign_str(&dialog->m_endAnimName, AddrToPtr(endAnimStrAddr));
+        const int animId = LookupDefaultAnimIdByName(*startAnimStr);
+        if (animId != -1 &&
+            (reinterpret_cast<const uint8_t *>(speaker)[1872] & 1u) == 0 &&
+            static_cast<uint8_t>(sub_5EC9B0(speaker)) == 0)
         {
-          while ( 1 )
-            ;
+            sub_9D4450(PtrToAddr(speaker), animId, FloatToIntBits(1.0f), 600, 0, 0);
         }
-        sub_970B20((uint32_t *)(v14 + 8 * v15 - 8), 0);
-        --*(uint32_t *)(v14 + 88);
-        i = *(uint32_t *)(a1 + 388);
-        v9 = *(uint32_t *)(a1 + 196);
-      }
-      *(uint32_t *)(a1 + 196) = v9;
     }
-    while ( v9 != 0 );
-    v3 = *(uint32_t *)(a1 + 384);
-  }
-  v16 = *(uint32_t *)(a1 + 392);
-  *(uint32_t *)(a1 + 196) = v3;
-  *(uint32_t *)(a1 + 388) = v16;
-  *(uint32_t *)(a1 + 392) = i;
-  *(uint32_t *)(a1 + 384) = 0;
-LABEL_3:
-  if ( v3 > 0 )
-  {
-    v4 = *(uint32_t *)(a1 + 388);
-    for ( j = 0; j < v3; ++j )
+
+    StartDialogVoiceAudio(dialog, textKeyStr);
+    dialog->m_endAnimPlayed = 0;
+    dialog->m_isIdle = 0;
+    return 1;
+}
+
+// Binary VA: 0x9fe1a0
+// Unmigrated TU17-g4rOnly wrapper (keep intact).
+int *sub_9FE1A0(int a1, int a2, int a3)
+{
+    (void)a2;
+    (void)a3;
+    return reinterpret_cast<int *>(reinterpret_cast<int32_t *(*)(int32_t)>(&g4r_9fe1a0)(a1));
+}
+
+// Binary VA: 0x9fece0
+// CinematicDialog::ShowCharacterDialog
+int sub_9FECE0(int dialogAddr,
+               int speakerAddr,
+               uint32_t *speakerNameStr,
+               char **textKeyStr,
+               int dialogType,
+               const char **startAnimStr,
+               int startAnimVariantNeg,
+               int endAnimStrAddr,
+               int,
+               int delayMs,
+               void *audioTailPct)
+{
+    auto *dialog = static_cast<CinematicDialog *>(AddrToPtr(dialogAddr));
+    StopCinematicDialog(dialog);
+    EnsureDialogSystemInitialized();
+
+    auto *locMgr = *reinterpret_cast<uint32_t **>(static_cast<uintptr_t>(dword_20DDDC0) + 864u);
+    dialog->m_speakerCharacter = AddrToPtr(speakerAddr);
+    if (speakerAddr != 0 && static_cast<uint8_t>(G4_VCALL<int>(speakerAddr, 208)) != 0)
+        return 0;
+
+    const uint32_t locId = sub_AB6410(PtrToAddr(locMgr), *textKeyStr, 46);
+    dialog->m_delayTimerMs = delayMs;
+
+    const int32_t charCount = sub_AB72D0(PtrToAddr(locMgr), static_cast<uint16_t>(locId));
+    const bool inCinematic = (CinematicManager::GetInstance()->m_handle3C != nullptr);
+    dialog->m_audioTimerMs = 0;
+    dialog->m_displayTimerMs = charCount * (inCinematic ? 150 : 40);
+    const int32_t tailPct = PtrToAddr(audioTailPct);
+    dialog->m_audioTailPct = (tailPct >= 0) ? tailPct : 5;
+
+    char speakerPrefix[256];
+    std::sprintf(speakerPrefix, "<b>%s:</b> ",
+                 reinterpret_cast<const char *>(static_cast<uintptr_t>(*speakerNameStr)));
+
+    AssignDialogTypeName(dialog, dialogType);
+    DispatchDialogToHud(dialog, locMgr, locId, speakerPrefix);
+
+    if (dialog->m_speakerCharacter != nullptr)
     {
-      v5 = 92 * j;
-      v6 = 0;
-      v7 = v4 + 92 * j;
-      if ( *(int *)(v7 + 88) > 0 )
-      {
-        do
+        auto *speaker = static_cast<uint32_t *>(dialog->m_speakerCharacter);
+        if (speaker[567] != static_cast<uint32_t>(-1))
+            speaker[567] = static_cast<uint32_t>(-1);
+
+        g4_std::string::assign_str(&dialog->m_startAnimName, const_cast<char **>(startAnimStr));
+        g4_std::string::assign_str(&dialog->m_endAnimName, AddrToPtr(endAnimStrAddr));
+
+        const int animId = LookupDefaultAnimIdByName(*startAnimStr);
+        if (animId != -1 &&
+            (reinterpret_cast<const uint8_t *>(speaker)[1872] & 1u) == 0 &&
+            static_cast<uint8_t>(sub_5EC9B0(speaker)) == 0)
         {
-          v46 = *(uint32_t *)(v7 + 8 * v6++);
-          sub_96F030(v46, a1);
-          v4 = *(uint32_t *)(a1 + 388);
-          v7 = v4 + v5;
+            if (startAnimVariantNeg != 0)
+                PlayRandomVariantCharacterAnim(speaker, animId, startAnimVariantNeg);
+            else
+                sub_9D4450(PtrToAddr(speaker), animId, FloatToIntBits(1.0f), 600, 0, 0);
         }
-        while ( (int32_t)*(uint32_t *)(v4 + v5 + 88) > v6 );
-        v3 = *(uint32_t *)(a1 + 196);
-      }
     }
-  }
+
+    StartDialogVoiceAudio(dialog, textKeyStr);
+    dialog->m_endAnimPlayed = 0;
+    dialog->m_isIdle = 0;
+    return 1;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_A6DB00  (binary VA: 0xa6db00)
-// Original: sub_A6DB00
-// ----------------------------------------------------------------------------
-int sub_A6DB00(int a1, int a2)
+// Binary VA: 0xa049d0
+// BindCinematicAnimationStreamHandle
+int sub_A049D0(int streamHandleAddr)
 {
-  *(uint32_t *)(a1 + 8) = a2;
-  return a1;
-}
+    auto *streamHandle = static_cast<uint8_t *>(AddrToPtr(streamHandleAddr));
+    if (streamHandle != nullptr)
+        __sync_add_and_fetch(reinterpret_cast<volatile int32_t *>(streamHandle + 4), 1u);
 
-// ----------------------------------------------------------------------------
-// Function: sub_A6DB10  (binary VA: 0xa6db10)
-// Original: sub_A6DB10
-// ----------------------------------------------------------------------------
-int sub_A6DB10(int a1)
-{
-  return *(uint32_t *)(a1 + 8);
-}
+    auto *holder = *reinterpret_cast<uint32_t **>(streamHandle + 12);
+    uint8_t *slotObj = nullptr;
+    if (holder != nullptr && holder[2] != 0)
+        slotObj = reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(holder[2]) - 8u);
 
-// ----------------------------------------------------------------------------
-// Function: sub_A6DB30  (binary VA: 0xa6db30)
-// Original: sub_A6DB30
-// ----------------------------------------------------------------------------
-int sub_A6DB30(uint32_t *a1)
-{
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int result;
-
-  v1 = a1[49];
-  if ( v1 != 0 )
-  {
-    v2 = a1[97];
-    do
+    if (streamHandle != *reinterpret_cast<uint8_t **>(slotObj + 12))
     {
-      while ( 1 )
-      {
-        v3 = v1 - 1;
-        v4 = v2 + 92 * (v1 - 1);
-        v5 = *(uint32_t *)(v4 + 88);
-        if ( v5 == 0 )
-          break;
-        if ( v5 <= 0 )
+        __sync_add_and_fetch(reinterpret_cast<volatile int32_t *>(streamHandle + 4), 1u);
+        auto *prev = *reinterpret_cast<volatile int32_t **>(slotObj + 12);
+        *reinterpret_cast<uint8_t **>(slotObj + 12) = streamHandle;
+        if (prev != nullptr)
+            sub_5459C0(prev);
+        slotObj[20] = 1;
+    }
+    return sub_5459C0(reinterpret_cast<volatile int32_t *>(streamHandle));
+}
+
+// Binary VA: 0xa15160
+// std::_Rb_tree<std::string, std::pair<const std::string, Behavior *>>::_M_erase
+void g4_std::Rb_tree_string_pair_string_const_b47fdd::M_erase(const void *, uint32_t *root)
+{
+    EraseStringBehaviorRbTree(reinterpret_cast<G4RbStringBehaviorNode *>(root));
+}
+
+// Binary VA: 0xa153a0
+// std::deque<glitch::scene::ISceneNode *>::push_back
+glitch::scene::ISceneNode::Self **g4_std::deque_scene_ISceneNode_fbdf1e::push_back(
+    std::deque<glitch::scene::ISceneNode::Self *> *self,
+    glitch::scene::ISceneNode::Self              **value)
+{
+    auto *dq = reinterpret_cast<LocalDequeRaw *>(self);
+    auto **cur = reinterpret_cast<glitch::scene::ISceneNode::Self **>(dq->m_finishCur);
+    auto **lastSlot = reinterpret_cast<glitch::scene::ISceneNode::Self **>(dq->m_finishLast) - 1;
+
+    if (cur != lastSlot)
+    {
+        if (cur != nullptr)
+            *cur = *value;
+        dq->m_finishCur = reinterpret_cast<uint32_t *>(cur + 1);
+        return cur;
+    }
+
+    // Reserve one map node at the back if needed.
+    const uint32_t usedTail = static_cast<uint32_t>(dq->m_finishNode - dq->m_map);
+    if (dq->m_mapSize - usedTail <= 1u)
+    {
+        const uint32_t oldNumNodes = static_cast<uint32_t>(dq->m_finishNode - dq->m_startNode) + 1u;
+        const uint32_t newNumNodes = oldNumNodes + 1u;
+        uint32_t **newStartNode = nullptr;
+
+        if (dq->m_mapSize > 2u * newNumNodes)
         {
-          while ( 1 )
-            ;
+            newStartNode = dq->m_map + ((dq->m_mapSize - newNumNodes) >> 1);
+            if (newStartNode < dq->m_startNode)
+                std::memmove(newStartNode, dq->m_startNode, oldNumNodes * sizeof(uint32_t *));
+            else
+                std::memmove(newStartNode, dq->m_startNode, oldNumNodes * sizeof(uint32_t *));
         }
-        sub_970B20((uint32_t *)(v4 + 8 * v5 - 8), 0);
-        --*(uint32_t *)(v4 + 88);
-        v2 = a1[97];
-        v1 = a1[49];
-      }
-      v1 = v3;
-      a1[49] = v3;
+        else
+        {
+            uint32_t newMapSize = 3u;
+            if (dq->m_mapSize != 0)
+            {
+                newMapSize = 2u * dq->m_mapSize + 2u;
+                if (newMapSize > kMaxPtrVectorElements)
+                    sub_18FFEE0();
+            }
+            auto **newMap = AllocRaw<uint32_t *>(newMapSize * sizeof(uint32_t *));
+            newStartNode = newMap + ((newMapSize - newNumNodes) >> 1);
+            std::memmove(newStartNode, dq->m_startNode, oldNumNodes * sizeof(uint32_t *));
+            opDelete(dq->m_map);
+            dq->m_map = newMap;
+            dq->m_mapSize = newMapSize;
+        }
+
+        dq->m_startNode = newStartNode;
+        dq->m_startFirst = *newStartNode;
+        dq->m_startLast = dq->m_startFirst + 128;
+
+        dq->m_finishNode = newStartNode + (oldNumNodes - 1u);
+        dq->m_finishFirst = *dq->m_finishNode;
+        dq->m_finishLast = dq->m_finishFirst + 128;
     }
-    while ( v3 != 0 );
-  }
-  while ( 1 )
-  {
-    v6 = a1[98] + 92 * a1[96];
-    result = *(uint32_t *)(v6 + 88);
-    if ( result <= 0 )
-      break;
-    sub_970B20((uint32_t *)(v6 + 8 * result - 8), 0);
-    --*(uint32_t *)(v6 + 88);
-  }
-  a1[96] = 0;
-  return result;
+
+    dq->m_finishNode[1] = AllocRaw<uint32_t>(0x200u);
+    if (dq->m_finishCur != nullptr)
+        *reinterpret_cast<glitch::scene::ISceneNode::Self **>(dq->m_finishCur) = *value;
+
+    ++dq->m_finishNode;
+    uint32_t *newChunk = *dq->m_finishNode;
+    dq->m_finishFirst = newChunk;
+    dq->m_finishCur = newChunk;
+    dq->m_finishLast = newChunk + 128;
+    return reinterpret_cast<glitch::scene::ISceneNode::Self **>(newChunk);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_A6DBF0  (binary VA: 0xa6dbf0)
-// Original: sub_A6DBF0
-// ----------------------------------------------------------------------------
-uint32_t * sub_A6DBF0(uint32_t *a1, int a2, int a3)
+// Binary VA: 0xa16ea0
+// std::vector<FadeContext>::_M_fill_insert
+void g4_std::vector_FadeContext_eec450::M_fill_insert(int *vecWords, char *pos, unsigned int count, int *valueWords)
 {
-  int v3;
-  int v4;
-  int v5;
-  int v6;
+    FillInsertFadeContextVector(
+        *reinterpret_cast<G4VectorRaw *>(vecWords),
+        reinterpret_cast<FadeContext *>(pos),
+        count,
+        reinterpret_cast<const FadeContext *>(valueWords));
+}
 
-  v3 = 0;
-  v4 = 92 * a3;
-  *a1 = (uint32_t)(uintptr_t)(&dword_213B814);
-  v5 = *(uint32_t *)(a2 + 388);
-  if ( *(int *)(v5 + 92 * a3 + 88) > 0 )
-  {
-    while ( 1 )
+// Binary VA: 0xa6bf60
+// EventManager placement-new wrapper
+int sub_A6BF60(int storageAddr)
+{
+    new (AddrToPtr(storageAddr)) EventManager();
+    return storageAddr;
+}
+
+// Binary VA: 0xa6c280
+// EventManager::QueueAddListener
+int sub_A6C280(int mgrAddr, int eventType, const void *listenerPtr)
+{
+    auto *node = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_4EB830(0x14u)));
+    if (node != reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(-8)))
     {
-      v6 = *(uint32_t *)(v5 + v4 + 8 * v3++) + 32;
-      g4_std::string::append_str(a1, v6);
-      v5 = *(uint32_t *)(a2 + 388);
-      if ( (int32_t)*(uint32_t *)(v5 + v4 + 88) <= v3 )
-        break;
-      if ( v3 != 0 )
-      {
-        g4_std::string::append((int)(uintptr_t)(a1), ".", 1u);
-        v5 = *(uint32_t *)(a2 + 388);
-      }
+        node[4] = 0;
+        node[2] = static_cast<uint32_t>(eventType);
+        node[3] = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(listenerPtr));
+        reinterpret_cast<uint8_t *>(node)[16] = 1;
     }
-  }
-  return a1;
+    sub_1901920(node, static_cast<uint8_t *>(AddrToPtr(mgrAddr)) + 44);
+    return 1;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_A6DCA0  (binary VA: 0xa6dca0)
-// Original: sub_A6DCA0
-// ----------------------------------------------------------------------------
-void sub_A6DCA0(int a1)
+// Binary VA: 0xa6c300
+// EventManager::QueueRemoveListener
+int sub_A6C300(int mgrAddr, int eventType, int listenerAddr)
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_a6dca0)((uint32_t)a1);
+    auto *node = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_4EB830(0x14u)));
+    if (node != reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(-8)))
+    {
+        node[4] = 0;
+        node[2] = static_cast<uint32_t>(eventType);
+        node[3] = static_cast<uint32_t>(listenerAddr);
+        reinterpret_cast<uint8_t *>(node)[16] = 0;
+    }
+    sub_1901920(node, static_cast<uint8_t *>(AddrToPtr(mgrAddr)) + 44);
+    return 1;
 }
 
+// Binary VA: 0xa6cc70
+// VirtualPadController::SetMode
+int sub_A6CC70(int selfAddr, uint8_t mode)
+{
+    auto *self = static_cast<uint8_t *>(AddrToPtr(selfAddr));
+    *reinterpret_cast<uint32_t *>(self + 80) = mode;
+    self[84] = 1;
+    return selfAddr;
+}
+
+// Binary VA: 0xa6cd00
+// VirtualPadController::ComputeStickAngleDeg
+int sub_A6CD00(int, int x, int y, char screenSpaceOrigin)
+{
+    if (screenSpaceOrigin == 0)
+    {
+        float deg = static_cast<float>(std::atan(static_cast<float>(y) / static_cast<float>(x)) * kRadToDegDouble);
+        if (x < 0)
+            deg += 180.0f;
+        if (deg < 0.0f)
+            deg += 360.0f;
+        return static_cast<int>(deg);
+    }
+
+    const int dy = y - 180;
+    const int dx = (x > 360) ? (x - 786) : (x - 180);
+    if (dx == 0)
+        return (dy > 0) ? 90 : 270;
+
+    float deg = static_cast<float>(std::atan(static_cast<float>(dy) / static_cast<float>(dx)) * kRadToDegDouble);
+    if (dx < 0)
+        deg += 180.0f;
+    if (deg < 0.0f)
+        deg += 360.0f;
+    return static_cast<int>(deg) - 90;
+}
+
+// Binary VA: 0xa6ce50
+// VirtualPadController::ComputeStickDistance — KEEP long double & int64_t signature!
+long double sub_A6CE50(int, int64_t packedXY, char screenSpaceOrigin)
+{
+    if (packedXY == 0)
+        return 0.0f;
+
+    int32_t x = static_cast<int32_t>(static_cast<uint64_t>(packedXY) & 0xFFFFFFFFu);
+    int32_t y = static_cast<int32_t>(static_cast<uint64_t>(packedXY) >> 32);
+    if (screenSpaceOrigin != 0)
+    {
+        y -= 180;
+        x = (x > 360) ? (x - 786) : (x - 180);
+    }
+    const float fx = static_cast<float>(x);
+    const float fy = static_cast<float>(y);
+    return static_cast<float>(std::sqrt(static_cast<double>(fy) * fy + static_cast<double>(fx) * fx));
+}
+
+// Binary VA: 0xa6d180
+// AIController::AIController(owner)
+int sub_A6D180(int *selfWords, int owner)
+{
+    auto *self = reinterpret_cast<AIControllerLayout *>(selfWords);
+    self->m_owner = owner;
+    self->m_actorContext = nullptr;
+    self->m_rootBehavior = nullptr;
+
+    for (int layer = 0; layer < kBehaviorStackLayers; ++layer)
+    {
+        for (int s = 0; s < kMaxBehaviorDepth; ++s)
+            sub_970AF0(reinterpret_cast<uint32_t *>(&self->m_frontBuffers[layer].m_slots[s]));
+        self->m_frontBuffers[layer].m_depth = 0;
+    }
+    self->m_activeStackCount = 0;
+
+    for (int layer = 0; layer < kBehaviorStackLayers; ++layer)
+    {
+        for (int s = 0; s < kMaxBehaviorDepth; ++s)
+            sub_970AF0(reinterpret_cast<uint32_t *>(&self->m_backBuffers[layer].m_slots[s]));
+        self->m_backBuffers[layer].m_depth = 0;
+    }
+    self->m_nextStackCount = 0;
+    self->m_activeStacks = self->m_backBuffers;
+    self->m_nextStacks = self->m_frontBuffers;
+
+    auto *ctx = AllocGameObject<grapher::ActorContext::Self>(0x38u);
+    grapher::ActorContext::Construct(ctx, "AIController");
+    self->m_actorContext = ctx;
+
+    // Insert/update mapping: g_aiContextToOwnerMap[ctx] = owner.
+    const auto ctxKey = reinterpret_cast<uintptr_t>(ctx);
+    auto *header = reinterpret_cast<G4RbPtrPairNode *>(&dword_20D7784);
+    auto *curr = reinterpret_cast<G4RbPtrPairNode *>(static_cast<uintptr_t>(dword_20D7788));
+    G4RbPtrPairNode *lower = header;
+    while (curr != nullptr)
+    {
+        if (ctxKey <= curr->key)
+        {
+            lower = curr;
+            curr = reinterpret_cast<G4RbPtrPairNode *>(curr->base.left);
+        }
+        else
+        {
+            curr = reinterpret_cast<G4RbPtrPairNode *>(curr->base.right);
+        }
+    }
+
+    if (lower != header && ctxKey >= lower->key)
+    {
+        lower->value = owner;
+        return owner;
+    }
+
+    struct alignas(4) ContextOwnerEntry {
+        grapher::ActorContext::Self *ctx;
+        int32_t                      ownerVal;
+    } entry{ctx, 0};
+
+    G4RbPtrPairNode *targetSlot = nullptr;
+    if (lower == header)
+    {
+        if (dword_20D7794 != 0 &&
+            ctxKey > *reinterpret_cast<const uintptr_t *>(static_cast<uintptr_t>(dword_20D7790) + 16u))
+        {
+            auto *rightmost = reinterpret_cast<G4RbPtrPairNode *>(static_cast<uintptr_t>(dword_20D7790));
+            targetSlot = AllocRaw<G4RbPtrPairNode>(sizeof(G4RbPtrPairNode));
+            if (targetSlot != reinterpret_cast<G4RbPtrPairNode *>(static_cast<uintptr_t>(-16)))
+            {
+                targetSlot->key = ctxKey;
+                targetSlot->value = 0;
+            }
+            sub_1904970(rightmost == header ? 1 : 0, targetSlot, rightmost, header);
+            ++dword_20D7794;
+        }
+        else
+        {
+            int *pairOut[2];
+            sub_A3AD50(PtrToAddr(pairOut), reinterpret_cast<int *>(&entry));
+            targetSlot = reinterpret_cast<G4RbPtrPairNode *>(pairOut[0]);
+        }
+    }
+    else if (lower == reinterpret_cast<G4RbPtrPairNode *>(static_cast<uintptr_t>(dword_20D778C)))
+    {
+        int *inserted = nullptr;
+        sub_A38510(reinterpret_cast<int *>(&inserted), PtrToAddr(lower),
+                   reinterpret_cast<int *>(lower), reinterpret_cast<int *>(&entry));
+        targetSlot = reinterpret_cast<G4RbPtrPairNode *>(inserted);
+    }
+    else
+    {
+        auto *prev = reinterpret_cast<G4RbPtrPairNode *>(static_cast<uintptr_t>(sub_1904940(lower)));
+        if (ctxKey <= prev->key)
+        {
+            int *pairOut[2];
+            sub_A3AD50(PtrToAddr(pairOut), reinterpret_cast<int *>(&entry));
+            targetSlot = reinterpret_cast<G4RbPtrPairNode *>(pairOut[0]);
+        }
+        else if (prev->base.right == nullptr)
+        {
+            targetSlot = AllocRaw<G4RbPtrPairNode>(sizeof(G4RbPtrPairNode));
+            if (targetSlot != reinterpret_cast<G4RbPtrPairNode *>(static_cast<uintptr_t>(-16)))
+            {
+                targetSlot->key = ctxKey;
+                targetSlot->value = 0;
+            }
+            sub_1904970(prev == header ? 1 : 0, targetSlot, prev, header);
+            ++dword_20D7794;
+        }
+        else
+        {
+            targetSlot = AllocRaw<G4RbPtrPairNode>(sizeof(G4RbPtrPairNode));
+            if (targetSlot != reinterpret_cast<G4RbPtrPairNode *>(static_cast<uintptr_t>(-16)))
+            {
+                targetSlot->key = ctxKey;
+                targetSlot->value = 0;
+            }
+            sub_1904970(1, targetSlot, lower, header);
+            ++dword_20D7794;
+        }
+    }
+
+    targetSlot->value = owner;
+    return owner;
+}
+
+// Binary VA: 0xa6d490
+// AIController::~AIController()
+void sub_A6D490(int selfAddr)
+{
+    auto *self = static_cast<AIControllerLayout *>(AddrToPtr(selfAddr));
+    const auto ctxKey = reinterpret_cast<uintptr_t>(self->m_actorContext);
+    auto *header = reinterpret_cast<G4RbPtrPairNode *>(&dword_20D7784);
+    auto *curr = reinterpret_cast<G4RbPtrPairNode *>(static_cast<uintptr_t>(dword_20D7788));
+    G4RbPtrPairNode *match = header;
+
+    while (curr != nullptr)
+    {
+        if (ctxKey <= curr->key)
+        {
+            match = curr;
+            curr = reinterpret_cast<G4RbPtrPairNode *>(curr->base.left);
+        }
+        else
+        {
+            curr = reinterpret_cast<G4RbPtrPairNode *>(curr->base.right);
+        }
+    }
+
+    if (match != header && ctxKey >= match->key)
+    {
+        void *unlinked = AddrToPtr(sub_1904AE0(match, header));
+        opDelete(unlinked);
+        --dword_20D7794;
+    }
+
+    if (self->m_actorContext != nullptr)
+    {
+        G4_VCALL<void>(self->m_actorContext, 4);
+        self->m_actorContext = nullptr;
+    }
+
+    for (int layer = kBehaviorStackLayers - 1; layer >= 0; --layer)
+    {
+        for (int s = kMaxBehaviorDepth - 1; s >= 0; --s)
+            sub_970B10();
+    }
+    for (int layer = kBehaviorStackLayers - 1; layer >= 0; --layer)
+    {
+        for (int s = kMaxBehaviorDepth - 1; s >= 0; --s)
+            sub_970B10();
+    }
+}
+
+// Binary VA: 0xa6d590
+// AIController::Update(int deltaMs, bool evaluateTransitions)
+void sub_A6D590(int selfAddr, int, char evaluateTransitions)
+{
+    auto *self = static_cast<AIControllerLayout *>(AddrToPtr(selfAddr));
+
+    auto popAndExitStackToDepth = [&](BehaviorStack &stack, int32_t targetDepth) {
+        while (targetDepth < stack.m_depth)
+        {
+            BehaviorStackSlot &top = stack.m_slots[stack.m_depth - 1];
+            sub_96F1A0(PtrToAddr(top.m_behavior), selfAddr);
+            sub_970B20(reinterpret_cast<uint32_t *>(&stack.m_slots[stack.m_depth - 1]), 0);
+            --stack.m_depth;
+        }
+    };
+
+    if (evaluateTransitions != 0)
+    {
+        auto **selfWordsPtr = reinterpret_cast<uint32_t **>(self);
+        if (self->m_rootBehavior != nullptr &&
+            static_cast<uint8_t>(sub_971390(PtrToAddr(self->m_rootBehavior), selfWordsPtr)) != 0)
+        {
+            BehaviorEntry *candidate = self->m_rootBehavior;
+            while (candidate != nullptr && self->m_nextStackCount <= 1)
+            {
+                const int32_t layer = self->m_nextStackCount;
+                BehaviorStack &nextStack = self->m_nextStacks[layer];
+                int32_t depth = 0;
+                int32_t pendingTransition = 0;
+                bool keepWalking = true;
+
+                if (self->m_activeStackCount > layer &&
+                    self->m_activeStacks[layer].m_slots[0].m_behavior == candidate)
+                {
+                    std::memcpy(&nextStack, &self->m_activeStacks[layer], sizeof(BehaviorStack));
+                    depth = nextStack.m_depth;
+
+                    BehaviorEntry *surviving = nullptr;
+                    while (depth > 0)
+                    {
+                        BehaviorEntry *topBehav = nextStack.m_slots[depth - 1].m_behavior;
+                        if (static_cast<uint8_t>(sub_971120(PtrToAddr(topBehav), selfWordsPtr)) == 0)
+                        {
+                            surviving = topBehav;
+                            break;
+                        }
+                        --depth;
+                    }
+
+                    if (depth != 0)
+                    {
+                        pendingTransition = sub_9715F0(PtrToAddr(surviving), selfWordsPtr, 0);
+                        if (pendingTransition == 0)
+                        {
+                            keepWalking = false;
+                        }
+                        else
+                        {
+                            candidate = static_cast<BehaviorTransition *>(AddrToPtr(pendingTransition))->m_targetBehavior;
+                            keepWalking = (depth <= 10);
+                        }
+                    }
+                    else
+                    {
+                        pendingTransition = 0;
+                    }
+                }
+
+                if (keepWalking && candidate != nullptr)
+                {
+                    while (depth <= 10 && candidate != nullptr)
+                    {
+                        BehaviorStack &curNext = self->m_nextStacks[self->m_nextStackCount];
+                        if (curNext.m_slots[depth].m_behavior != candidate)
+                        {
+                            popAndExitStackToDepth(curNext, depth);
+                            if (pendingTransition != 0)
+                                sub_96DCF0(pendingTransition, selfAddr);
+                            sub_96EEC0(PtrToAddr(candidate), selfAddr);
+                            BehaviorStack &updatedNext = self->m_nextStacks[self->m_nextStackCount];
+                            if (updatedNext.m_depth <= 10)
+                            {
+                                const int32_t slotIdx = updatedNext.m_depth++;
+                                sub_970B20(reinterpret_cast<uint32_t *>(&updatedNext.m_slots[slotIdx]),
+                                           PtrToAddr(candidate));
+                            }
+                        }
+
+                        pendingTransition = sub_9715F0(PtrToAddr(candidate), selfWordsPtr, 0);
+                        ++depth;
+                        if (pendingTransition == 0)
+                            break;
+                        candidate = static_cast<BehaviorTransition *>(AddrToPtr(pendingTransition))->m_targetBehavior;
+                    }
+                }
+
+                BehaviorStack &finalNext = self->m_nextStacks[self->m_nextStackCount];
+                popAndExitStackToDepth(finalNext, depth);
+
+                int32_t parallelTrans = 0;
+                for (int32_t idx = finalNext.m_depth - 1; idx > 0; --idx)
+                {
+                    parallelTrans = sub_9715F0(PtrToAddr(finalNext.m_slots[idx].m_behavior), selfWordsPtr, 1);
+                    if (parallelTrans != 0)
+                        break;
+                }
+
+                ++self->m_nextStackCount;
+                candidate = (parallelTrans != 0)
+                                ? static_cast<BehaviorTransition *>(AddrToPtr(parallelTrans))->m_targetBehavior
+                                : nullptr;
+            }
+        }
+
+        // Exit any leftover active layers beyond m_nextStackCount.
+        while (self->m_nextStackCount < self->m_activeStackCount)
+        {
+            --self->m_activeStackCount;
+            BehaviorStack &oldStack = self->m_activeStacks[self->m_activeStackCount];
+            popAndExitStackToDepth(oldStack, 0);
+        }
+
+        // Clear remaining active stack slots without invoking exit callbacks.
+        while (self->m_activeStackCount > 0)
+        {
+            --self->m_activeStackCount;
+            BehaviorStack &oldStack = self->m_activeStacks[self->m_activeStackCount];
+            while (oldStack.m_depth > 0)
+            {
+                sub_970B20(reinterpret_cast<uint32_t *>(&oldStack.m_slots[oldStack.m_depth - 1]), 0);
+                --oldStack.m_depth;
+            }
+        }
+
+        // Swap active and next stack buffers.
+        BehaviorStack *prevActive = self->m_activeStacks;
+        self->m_activeStacks = self->m_nextStacks;
+        self->m_nextStacks = prevActive;
+        self->m_activeStackCount = self->m_nextStackCount;
+        self->m_nextStackCount = 0;
+    }
+
+    // Tick all behaviors on all active stack layers.
+    for (int32_t layer = 0; layer < self->m_activeStackCount; ++layer)
+    {
+        for (int32_t idx = 0; idx < self->m_activeStacks[layer].m_depth; ++idx)
+        {
+            BehaviorEntry *behav = self->m_activeStacks[layer].m_slots[idx].m_behavior;
+            sub_96F030(PtrToAddr(behav), selfAddr);
+        }
+    }
+}
+
+// Binary VA: 0xa6db00
+// AIController::SetRootBehavior
+int sub_A6DB00(int selfAddr, int behaviorAddr)
+{
+    static_cast<AIControllerLayout *>(AddrToPtr(selfAddr))->m_rootBehavior =
+        static_cast<BehaviorEntry *>(AddrToPtr(behaviorAddr));
+    return selfAddr;
+}
+
+// Binary VA: 0xa6db10
+// AIController::GetRootBehavior
+int sub_A6DB10(int selfAddr)
+{
+    return PtrToAddr(static_cast<const AIControllerLayout *>(AddrToPtr(selfAddr))->m_rootBehavior);
+}
+
+// Binary VA: 0xa6db30
+// AIController::ClearActiveStacks
+int sub_A6DB30(uint32_t *selfWords)
+{
+    auto *self = reinterpret_cast<AIControllerLayout *>(selfWords);
+    while (self->m_activeStackCount > 0)
+    {
+        --self->m_activeStackCount;
+        BehaviorStack &stack = self->m_activeStacks[self->m_activeStackCount];
+        while (stack.m_depth > 0)
+        {
+            sub_970B20(reinterpret_cast<uint32_t *>(&stack.m_slots[stack.m_depth - 1]), 0);
+            --stack.m_depth;
+        }
+    }
+
+    BehaviorStack &nextStack = self->m_nextStacks[self->m_nextStackCount];
+    while (nextStack.m_depth > 0)
+    {
+        sub_970B20(reinterpret_cast<uint32_t *>(&nextStack.m_slots[nextStack.m_depth - 1]), 0);
+        --nextStack.m_depth;
+    }
+    self->m_nextStackCount = 0;
+    return 0;
+}
+
+// Binary VA: 0xa6dbf0
+// AIController::GetActiveStackPath — CRITICAL ABI: KEEP explicit 4-byte G4CowStringRaw out* sret!
+uint32_t *sub_A6DBF0(uint32_t *outString, int selfAddr, int layerIndex)
+{
+    *outString = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&dword_213B814));
+    const auto *self = static_cast<const AIControllerLayout *>(AddrToPtr(selfAddr));
+    const BehaviorStack &stack = self->m_activeStacks[layerIndex];
+
+    for (int32_t idx = 0; idx < stack.m_depth; ++idx)
+    {
+        if (idx > 0)
+            g4_std::string::append(PtrToAddr(outString), ".", 1u);
+        g4_std::string::append_str(outString, &stack.m_slots[idx].m_behavior->m_name);
+    }
+    return outString;
+}
+
+// Binary VA: 0xa6dca0
+// VirtualPadController::UpdateInput
+void sub_A6DCA0(int selfAddr)
+{
+    UpdateVirtualPadInput(static_cast<uint8_t *>(AddrToPtr(selfAddr)));
+}

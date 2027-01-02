@@ -2,13 +2,40 @@
 #include "GlitchCoreLegacyDecls.h"
 #include "VoxLegacyDecls.h"
 #include "Game/Character/NPC.h"
+#include "Game/Character/WantedLevelManager.h"
 
+#include <cmath>
 #include <cstring>
 
 extern "C" {
-char      g4r_910b50(void *g4p_a1, int32_t g4p_a2);
 uint32_t *g4r_9e54b0(void *g4p_a1);
 }
+
+namespace {
+
+constexpr float kNpcNearPlayerRadiusSqCm = 1000000.0f; // 10 meters squared
+constexpr float kNpcDeathFadeRatePerMs = 0.0005f;      // 2000 ms fade-out
+constexpr float kNpcSpawnFadeRatePerMs = 0.001f;       // 1000 ms fade-in
+
+bool IsCharacterOutsideActiveVehicle(const Character *character)
+{
+    if (character->getVehicle() == nullptr)
+        return true;
+
+    const uint32_t stateLo = character->m_charStateFlagsLo;
+    const uint32_t stateHi = character->m_charStateFlagsHi;
+    return (stateLo & 0x100u) == 0 || static_cast<int32_t>(stateLo) < 0 || (stateHi & 1u) != 0 || (stateHi & 4u) != 0;
+}
+
+float DistanceSquared3D(const G4Vec3f &a, const G4Vec3f &b)
+{
+    const float dx = a.x - b.x;
+    const float dy = a.y - b.y;
+    const float dz = a.z - b.z;
+    return dx * dx + dy * dy + dz * dz;
+}
+
+} // namespace
 
 void NPC::VerifyLayout()
 {
@@ -104,10 +131,123 @@ void NPC::WarmUp()
     sub_8DC2B0(this);
 }
 
-// [6] Binary VA: 0x910b50 (g4r_910b50)
+// [6] Binary VA: 0x910b50
 void NPC::Update(int32_t dt)
 {
-    g4r_910b50(this, dt);
+    auto *selfBytes = reinterpret_cast<uint8_t *>(this);
+    const uintptr_t cfgBase =
+        static_cast<uintptr_t>(dword_20D90F0) + 540u * static_cast<uint32_t>(dword_20BAD70);
+    const bool cfgFlag = *reinterpret_cast<const uint8_t *>(cfgBase + 353u) != 0;
+    m_flagED1 = cfgFlag;
+    m_isAnimLockedOrRagdoll = cfgFlag;
+
+    // Fade out and despawn dead NPCs when m_fadeOnDeath is enabled.
+    if ((m_charStateFlagsLo & 0x2000u) != 0 && (m_charStateFlagsLo & 0x1000u) == 0 && m_fadeOnDeath)
+    {
+        auto &fadeElapsedMs = *reinterpret_cast<int32_t *>(selfBytes + 0x444);
+        fadeElapsedMs += dt;
+        const float alpha = std::fminf(std::fmaxf(1.0f - static_cast<float>(fadeElapsedMs) * kNpcDeathFadeRatePerMs, 0.0f), 1.0f);
+        sub_8EE120(static_cast<int>(reinterpret_cast<uintptr_t>(this)), 1, alpha, 0);
+        if (alpha == 0.0f)
+        {
+            G4_VCALL<void>(this, 40, 1024, 1);
+            return;
+        }
+    }
+
+    if (!isDead())
+    {
+        auto *player = reinterpret_cast<Character *>(static_cast<uintptr_t>(dword_20D7070));
+        bool isNearPlayer = false;
+        if (IsCharacterOutsideActiveVehicle(player))
+            isNearPlayer = DistanceSquared3D(GetPosition(), player->GetPosition()) <= kNpcNearPlayerRadiusSqCm;
+        selfBytes[0x8d8] = isNearPlayer ? 1u : 0u;
+
+        if ((static_cast<uint32_t>(sub_987F30(reinterpret_cast<uint32_t *>(this))) & 0xFFu) != 0)
+            sub_985930(static_cast<int>(reinterpret_cast<uintptr_t>(this)));
+
+        if (selfBytes[0x79d] != 0)
+            sub_8FAE20(reinterpret_cast<uint32_t *>(this));
+
+        WantedLevelManager *wantedMgr = WantedLevelManager::GetInstance();
+        if (wantedMgr->GetWantedLevel() != 0
+            && selfBytes[0xbd] != 0
+            && ((static_cast<uint32_t>(sub_C16830(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) & 0xFFu) == 0
+                || selfBytes[0x7ac] != 0)
+            && selfBytes[0x441] != 0)
+        {
+            wantedMgr->NotifyPlayerSpotted(this);
+        }
+
+        updateState();
+
+        if (m_physicsCharacterBody != nullptr)
+        {
+            const uint8_t wasEnabled = static_cast<uint8_t>(G4_VCALL<int32_t>(m_physicsCharacterBody, 32));
+            bool shouldEnable = true;
+            if (static_cast<int8_t>(sub_987D40(reinterpret_cast<int *>(this))) == 0
+                && selfBytes[0x429] == 0
+                && !m_flagC7B)
+            {
+                const int animatorAddr = static_cast<int>(reinterpret_cast<uintptr_t>(this)) + 0x1cc;
+                shouldEnable = sub_9882C0(animatorAddr, 83) || sub_9882C0(animatorAddr, 84);
+            }
+            if ((shouldEnable ? 1u : 0u) != wasEnabled)
+                G4_VCALL<void>(m_physicsCharacterBody, 28, shouldEnable ? 1 : 0);
+        }
+    }
+
+    if ((static_cast<uint32_t>(sub_986060(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) & 0xFFu) == 0)
+    {
+        sub_987430(static_cast<int>(reinterpret_cast<uintptr_t>(this)));
+        m_flagC82 = false;
+        m_isCrouching = false;
+    }
+
+    Character::Update(dt);
+
+    if (m_field13E8 >= 0)
+    {
+        const int soundMgr = static_cast<int>(reinterpret_cast<uintptr_t>(sub_5F28E0()));
+        auto *emitter = reinterpret_cast<vox::EmitterHandle::Self *>(&m_npcVoiceEmitter);
+        if (sub_AB0E80(soundMgr, emitter))
+        {
+            G4Vec3f pos = GetPosition();
+            const int soundMgrNow = static_cast<int>(reinterpret_cast<uintptr_t>(sub_5F28E0()));
+            sub_AB1ED0(soundMgrNow, emitter, &pos.x);
+        }
+        else
+        {
+            m_field13E8 = -1;
+        }
+    }
+
+    if (selfBytes[0x44c] != 0)
+    {
+        auto &fadeInRemainingMs = *reinterpret_cast<int32_t *>(selfBytes + 0x448);
+        if ((static_cast<uint32_t>(sub_C16830(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) & 0xFFu) != 0)
+        {
+            selfBytes[0x44c] = 0;
+            sub_8EE120(static_cast<int>(reinterpret_cast<uintptr_t>(this)), 0, 1.0f, 0);
+        }
+        else
+        {
+            fadeInRemainingMs -= dt;
+            if (fadeInRemainingMs <= 0)
+            {
+                selfBytes[0x44c] = 0;
+                sub_8EE120(static_cast<int>(reinterpret_cast<uintptr_t>(this)), 0, 1.0f, 0);
+            }
+            else
+            {
+                sub_8EE120(
+                    static_cast<int>(reinterpret_cast<uintptr_t>(this)),
+                    1,
+                    1.0f - static_cast<float>(fadeInRemainingMs) * kNpcSpawnFadeRatePerMs,
+                    0);
+            }
+        }
+    }
 }
 
 // [7] Binary VA: 0x8dd650

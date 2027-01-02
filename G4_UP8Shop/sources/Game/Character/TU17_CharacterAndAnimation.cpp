@@ -34,12 +34,8 @@
 extern "C" void g4r_96c4e0(void);
 extern "C" void g4r_97ddc0(void);
 extern "C" void g4r_9ce6b0(void);
-extern "C" void g4r_965b70(void);
 extern "C" void g4r_97a990(void);
-extern "C" void g4r_9abf10(void);
-extern "C" void g4r_9abfa0(void);
 extern "C" void g4r_9b7d50(void);
-extern "C" void g4r_9bc7d0(void);
 extern "C" void g4r_9cd080(void);
 extern "C" void g4r_9b3800(void);
 extern "C" void g4r_9e62b0(void);
@@ -49,7 +45,6 @@ extern "C" void g4r_982190(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_964f60(void);
-extern "C" void g4r_96cc40(void);
 extern "C" void g4r_97c970(void);
 extern "C" void g4r_97c9f0(void);
 extern "C" void g4r_97cc40(void);
@@ -74,7 +69,6 @@ extern "C" void g4r_9b49d0(void);
 extern "C" void g4r_9b7760(void);
 extern "C" void g4r_9b7830(void);
 extern "C" void g4r_9c5c00(void);
-extern "C" void g4r_9ce8e0(void);
 extern "C" void g4r_9d40b0(void);
 extern "C" void g4r_9d5010(void);
 extern "C" void g4r_9e1580(void);
@@ -102,14 +96,11 @@ extern "C" void g4r_a14be0(void);
 
 
 // recovered bodies (sources/Recovered)
-extern "C" void g4r_968330(void);
 extern "C" void g4r_968930(void);
-extern "C" void g4r_96f440(void);
 extern "C" void g4r_9bb650(void);
 extern "C" void g4r_9bb8a0(void);
 
 // recovered bodies (sources/Recovered)
-extern "C" void g4r_968860(void);
 extern "C" void g4r_97c540(void);
 extern "C" void g4r_97c840(void);
 extern "C" void g4r_997c60(void);
@@ -117,7 +108,6 @@ extern "C" void g4r_997d40(void);
 extern "C" void g4r_997e40(void);
 extern "C" void g4r_997f30(void);
 extern "C" void g4r_99ada0(void);
-extern "C" void g4r_9c44e0(void);
 extern "C" void g4r_9cbfc0(void);
 extern "C" void g4r_9ce370(void);
 extern "C" void g4r_9d9ed0(void);
@@ -127,39 +117,23 @@ extern "C" void g4r_9eace0(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_9659f0(void);
-extern "C" void g4r_969b60(void);
-extern "C" void g4r_974570(void);
-extern "C" void g4r_974e40(void);
-extern "C" void g4r_976d60(void);
 extern "C" void g4r_9787e0(void);
 extern "C" void g4r_97bfb0(void);
-extern "C" void g4r_980de0(void);
 extern "C" void g4r_982630(void);
 extern "C" void g4r_983a50(void);
-extern "C" void g4r_987b60(void);
-extern "C" void g4r_98a020(void);
-extern "C" void g4r_98b220(void);
 extern "C" void g4r_98c400(void);
 extern "C" void g4r_98cba0(void);
 extern "C" void g4r_98d1d0(void);
-extern "C" void g4r_98e880(void);
 extern "C" void g4r_98f350(void);
 extern "C" void g4r_990db0(void);
 extern "C" void g4r_992a00(void);
-extern "C" void g4r_994620(void);
-extern "C" void g4r_9947e0(void);
 extern "C" void g4r_995690(void);
 extern "C" void g4r_997090(void);
-extern "C" void g4r_998200(void);
-extern "C" void g4r_999100(void);
-extern "C" void g4r_999b20(void);
-extern "C" void g4r_9a5c10(void);
 extern "C" void g4r_9af650(void);
 extern "C" void g4r_9afc10(void);
 extern "C" void g4r_9b0440(void);
 extern "C" void g4r_9b0890(void);
 extern "C" void g4r_9b09e0(void);
-extern "C" void g4r_9b0ec0(void);
 extern "C" void g4r_9b1bb0(void);
 extern "C" void g4r_9b4eb0(void);
 extern "C" void g4r_9bbb00(void);
@@ -173,8 +147,6 @@ extern "C" void g4r_9da760(void);
 extern "C" void g4r_9ddf90(void);
 extern "C" void g4r_9def80(void);
 extern "C" void g4r_9ee090(void);
-extern "C" void g4r_9f3aa0(void);
-extern "C" void g4r_9f4720(void);
 extern "C" void g4r_a02540(void);
 
 
@@ -186,17 +158,14 @@ extern "C" void g4r_99e870(void);
 extern "C" void g4r_9a1e30(void);
 extern "C" void g4r_9a27e0(void);
 extern "C" void g4r_9a2b80(void);
-extern "C" void g4r_9a6530(void);
 extern "C" void g4r_9a83b0(void);
 extern "C" void g4r_9ab9e0(void);
 extern "C" void g4r_9affd0(void);
 extern "C" void g4r_9ba920(void);
 extern "C" void g4r_9c11a0(void);
 extern "C" void g4r_9c55e0(void);
-extern "C" void g4r_9c9240(void);
 extern "C" void g4r_9c9cc0(void);
 extern "C" void g4r_9cd5f0(void);
-extern "C" void g4r_9cf9e0(void);
 extern "C" void g4r_9d9d60(void);
 extern "C" void g4r_9da470(void);
 extern "C" void g4r_9dd280(void);
@@ -218,17 +187,14 @@ extern "C" void g4r_99e870(void);
 extern "C" void g4r_9a1e30(void);
 extern "C" void g4r_9a27e0(void);
 extern "C" void g4r_9a2b80(void);
-extern "C" void g4r_9a6530(void);
 extern "C" void g4r_9a83b0(void);
 extern "C" void g4r_9ab9e0(void);
 extern "C" void g4r_9affd0(void);
 extern "C" void g4r_9ba920(void);
 extern "C" void g4r_9c11a0(void);
 extern "C" void g4r_9c55e0(void);
-extern "C" void g4r_9c9240(void);
 extern "C" void g4r_9c9cc0(void);
 extern "C" void g4r_9cd5f0(void);
-extern "C" void g4r_9cf9e0(void);
 extern "C" void g4r_9d9d60(void);
 extern "C" void g4r_9da470(void);
 extern "C" void g4r_9dd280(void);
@@ -243,7 +209,6 @@ extern "C" void g4r_9f7790(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_97ff70(void);
-extern "C" void g4r_9c98d0(void);
 
 // recovered from x86 (sources/Recovered)
 extern "C" {
@@ -254,9 +219,7 @@ void g4r_9fc930(void);
 
 // recovered from x86 (sources/Recovered)
 extern "C" {
-void g4r_96bf20(void);
 void g4r_96e100(void);
-void g4r_9826f0(void);
 void g4r_992930(void);
 void g4r_993170(void);
 void g4r_998030(void);

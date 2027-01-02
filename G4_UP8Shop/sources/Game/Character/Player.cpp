@@ -1,28 +1,151 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Core/Utils/G4SecureInt32.h"
 #include "GlitchCoreLegacyDecls.h"
+#include "VoxLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
 #include "Game/Character/Player.h"
+#include "Game/Character/WantedLevelManager.h"
+#include "Game/CoreStates/Wave24GameManagers.h"
+#include "Game/HUD/CHudManager.h"
+#include "Game/Online/DialogAndGPSManagers.h"
+#include "Game/Online/LargeCoreManagers.h"
 
+#include <cmath>
+#include <cstdlib>
 #include <cstring>
 
+int32_t LevelObject_ResetHealthToMax(LevelObject *self);
+
 extern "C" {
-int32_t   g4r_8e3720(int32_t *g4p_a1);
-void      g4r_938580(int32_t *g4p_a1, int32_t g4p_a2);
-int32_t   g4r_925410(uint32_t *g4p_a1);
-int32_t   g4r_925030(void *g4p_arg0);
-int32_t   g4r_8df580(void *g4p_a1, int32_t g4p_a2);
-char      g4r_9073c0(char *g4p_arg0, int32_t g4p_a2, int32_t g4p_a3);
-void      g4r_95a8e0(void *g4p_a1);
-int32_t   g4r_9593c0(void *g4p_a1, int32_t g4p_a2);
-uint32_t *g4r_959870(void *g4p_a1, int32_t g4p_a2);
+int32_t g4r_958be0(int32_t g4p_a1, int32_t g4p__80);
+int32_t g4r_959bb0(int32_t g4p_a1, int32_t g4p_a2);
 }
 
 namespace {
+
+constexpr float kParachuteInputCurveExp      = 1.6180000305175781f;
+constexpr float kParachuteSteerScale         = 128.0f;
+constexpr float kParachuteSpringStiffness    = 150.0f;
+constexpr float kKmhToMetersPerSec           = 0.2777778f;
+constexpr float kSkydivingMinAltitudeCm      = 3000.0f;
+constexpr float kSkydivingGroundCheckStartZ  = 100.0f;
+constexpr float kSkydivingGroundCheckDepthCm = 3000.0f;
+constexpr float kAnimBlendEpsilon            = 0.00000011920929f;
+constexpr float kMeleeSnapMaxDistSqCm        = 32400.0f; // 180 cm squared
+constexpr float kMeleeSnapIdealDistSqCm      = 10000.0f; // 100 cm squared
+constexpr float kMeleeSnapToleranceSqCm      = 400.0f;
+constexpr float kMeleeSnapOffsetCm           = 100.0f;
+constexpr float kMeleeSnapRayHeightCm        = 50.0f;
+constexpr float kLowHealthSoundFadeSec       = 0.05f;
+
+struct PhysicsRayCastInput {
+    void    *vptr;
+    uint32_t field04;
+    uint32_t filterMask;
+    uint8_t  flag0C;
+    uint8_t  pad0D[3];
+    uint32_t field10;
+    G4Vec3f  start;
+    G4Vec3f  end;
+};
+static_assert(sizeof(PhysicsRayCastInput) == 0x2c, "PhysicsRayCastInput size mismatch");
+
+struct PhysicsRayCastResult {
+    int32_t  hitStatus;
+    void    *hitBody;
+    uint32_t fields08[9];
+    int32_t  field2C;
+    int32_t  field30;
+    uint32_t fields34[8];
+};
+static_assert(sizeof(PhysicsRayCastResult) == 0x54, "PhysicsRayCastResult size mismatch");
+
+struct VoxFadeStopParams {
+    uint32_t pad00[3];
+    float    fadeOutTime;
+    float    volume1;
+    float    volume2;
+    uint16_t flags18;
+    uint16_t pad1A;
+    uint32_t field1C;
+    uint8_t  flag20;
+    uint8_t  pad21[3];
+    uint32_t field24;
+};
+static_assert(sizeof(VoxFadeStopParams) == 0x28, "VoxFadeStopParams size mismatch");
 
 inline int32_t FloatBits(float f)
 {
     int32_t bits = 0;
     std::memcpy(&bits, &f, sizeof(bits));
     return bits;
+}
+
+float GetAbilityModifier(const char *modifierName)
+{
+    AbilityManager *abilityMgr = AbilityManager::GetInstance();
+    return static_cast<float>(sub_8182E0(abilityMgr, modifierName, 0));
+}
+
+bool IsCharacterOutsideActiveVehicle(const Character *character)
+{
+    if (character->getVehicle() == nullptr)
+        return true;
+
+    const uint32_t stateLo = character->m_charStateFlagsLo;
+    const uint32_t stateHi = character->m_charStateFlagsHi;
+    return (stateLo & 0x100u) == 0 || static_cast<int32_t>(stateLo) < 0 || (stateHi & 1u) != 0 || (stateHi & 4u) != 0;
+}
+
+bool IsRttiDerivedFrom(const void *rttiNode, const void *targetRtti)
+{
+    const auto *cur = static_cast<const uint32_t *>(rttiNode);
+    while (cur != nullptr)
+    {
+        if (cur == targetRtti)
+            return true;
+        cur = reinterpret_cast<const uint32_t *>(static_cast<uintptr_t>(cur[1]));
+    }
+    return false;
+}
+
+int32_t *GetDriveByWeaponValidator()
+{
+    if (byte_20D5130 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5130)) != 0)
+    {
+        dword_20D5140 = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(&off_204A6C0));
+        byte_20D5144 = 0;
+        dword_20D5148 = 0;
+        dword_20D514C = 0;
+        dword_20D5150 = 0;
+        dword_20D5154 = 0;
+        dword_20D5158 = 0;
+        dword_20D515C = 0;
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D5130));
+        __cxa_atexit(
+            reinterpret_cast<void (*)(void *)>(&sub_5E79C0),
+            &dword_20D5140,
+            unk_20D1280);
+    }
+    return (byte_20D5144 == 0) ? reinterpret_cast<int32_t *>(&dword_20D5140) : nullptr;
+}
+
+void StopLowHealthSound(vox::EmitterHandle::Self *emitter)
+{
+    VoxFadeStopParams stopParams{};
+    stopParams.fadeOutTime = kLowHealthSoundFadeSec;
+    stopParams.volume1 = 1.0f;
+    stopParams.volume2 = 1.0f;
+    const int soundMgr = static_cast<int>(reinterpret_cast<uintptr_t>(sub_5F28E0()));
+    sub_AB1FF0(soundMgr, 2, emitter, static_cast<int>(reinterpret_cast<uintptr_t>(&stopParams)));
+}
+
+void UpdateAnimBlendChannelWeight(uint32_t *blendNode, int32_t weightIndex, float newWeight)
+{
+    auto *weights = reinterpret_cast<float *>(static_cast<uintptr_t>(blendNode[10]));
+    blendNode[19] -= (weights[weightIndex] > kAnimBlendEpsilon) ? 1u : 0u;
+    weights[weightIndex] = newWeight;
+    blendNode[19] += (weights[weightIndex] > kAnimBlendEpsilon) ? 1u : 0u;
 }
 
 } // namespace
@@ -56,10 +179,69 @@ void Player::DeclareProperties()
     sub_8E5560(this);
 }
 
-// [1] Binary VA: 0x8e3720 (g4r_8e3720)
+// [1] Binary VA: 0x8e3720
 void Player::PostLoadProperties()
 {
-    g4r_8e3720(reinterpret_cast<int32_t *>(this));
+    Character::PostLoadProperties();
+
+    const uint32_t presetCount = dword_20D9600;
+    auto clampPreset = [presetCount](int32_t &preset) {
+        if (preset < 0 || static_cast<uint32_t>(preset) >= presetCount)
+            preset = 0;
+    };
+    clampPreset(m_spawnInputsPresetNPC);
+    clampPreset(m_spawnInputsPresetVehicle);
+    clampPreset(m_spawnInputsPresetParkedVehicle);
+    clampPreset(m_spawnInputsPresetCopNPC);
+    clampPreset(m_spawnInputsPresetCopCar);
+    clampPreset(m_spawnInputsPresetRoadBlock);
+
+    m_field480 = dword_20D76E0;
+
+    WantedLevelManager::GetInstance()->ResetWantedLevel();
+
+    if (m_animGraphController != nullptr)
+        sub_97CFD0(static_cast<int>(reinterpret_cast<uintptr_t>(m_animGraphController)));
+
+    const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(this));
+    sub_9D4450(selfAddr, 156, FloatBits(1.0f), 0, 0, 0);
+    resetCollisions();
+    init();
+    removeCollisions(false);
+    sub_C1BB90(reinterpret_cast<uint32_t *>(this));
+
+    // Apply player skill/ability modifiers to max health, max armor, and stamina timers.
+    const int32_t maxHp = static_cast<int32_t>(GetAbilityModifier("Health_MaxHP") * 3000.0f);
+    m_maxHealth = maxHp;
+    // Note: LevelObject::m_health (+0x118) stores secure max HP; m_maxHealthSecure (+0x120) stores current HP.
+    m_health = maxHp;
+
+    auto *selfBytes = reinterpret_cast<uint8_t *>(this);
+    auto *curArmorSecure = reinterpret_cast<G4SecureInt32 *>(selfBytes + 0x73c);
+    auto *maxArmorSecure = reinterpret_cast<G4SecureInt32 *>(selfBytes + 0x744);
+    const int32_t prevMaxArmor = maxArmorSecure->GetValue();
+    *maxArmorSecure = static_cast<int32_t>(GetAbilityModifier("Armor_MaxAP") * 2000.0f);
+    if (prevMaxArmor != maxArmorSecure->GetValue())
+        std::memcpy(curArmorSecure, maxArmorSecure, sizeof(G4SecureInt32));
+
+    *reinterpret_cast<uint32_t *>(selfBytes + 0xb64) =
+        static_cast<uint32_t>(GetAbilityModifier("Sprint_Length") * 10000.0f);
+    *reinterpret_cast<uint32_t *>(selfBytes + 0xb68) =
+        static_cast<uint32_t>(GetAbilityModifier("Swim_Length") * 10000.0f);
+    *reinterpret_cast<uint32_t *>(selfBytes + 0xb70) =
+        static_cast<uint32_t>(GetAbilityModifier("Sprint_Recovery") * 5000.0f);
+    *reinterpret_cast<uint32_t *>(selfBytes + 0xb74) =
+        static_cast<uint32_t>(GetAbilityModifier("Swim_Recovery") * 5000.0f);
+
+    WantedLevelManager::GetInstance()->RefreshPoliceConnectionsModifier();
+
+    Vehicle *veh = getVehicle();
+    if (veh != nullptr)
+        G4_VCALL<void>(veh, 800, 0);
+
+    LevelObject_ResetHealthToMax(this);
+    *reinterpret_cast<int32_t *>(selfBytes + 0x984) = 0;
+    m_threatProfileIndex = 0;
 }
 
 // [2..3] Binary VA: 0x939c70 (D1) / 0x939fc0 (D0), -12 thunks (0x939c60 / 0x939fb0)
@@ -79,10 +261,205 @@ const void *Player::GetRtti() const
     return GetRttiStatic();
 }
 
-// [6] Binary VA: 0x938580 (g4r_938580)
+// [6] Binary VA: 0x938580
 void Player::Update(int32_t dt)
 {
-    g4r_938580(reinterpret_cast<int32_t *>(this), dt);
+    if (!TestSnapToFloor())
+        return;
+
+    auto *selfBytes = reinterpret_cast<uint8_t *>(this);
+    const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(this));
+    auto &idleVoiceLastMs = *reinterpret_cast<uint32_t *>(selfBytes + 0x1530);
+    auto &idleVoiceDelayMs = *reinterpret_cast<uint32_t *>(selfBytes + 0x1534);
+
+    if (selfBytes[0x1505] != 0)
+    {
+        void *weapon = getWeapon();
+        if (weapon != nullptr)
+            sub_5B2FC0(static_cast<int>(reinterpret_cast<uintptr_t>(weapon)));
+        selfBytes[0x1505] = 0;
+        idleVoiceLastMs = dword_20DDD80;
+        idleVoiceDelayMs = static_cast<uint32_t>(lrand48() % 5000 + 10000);
+        return;
+    }
+
+    if (IsCharacterOutsideActiveVehicle(this) && (static_cast<uint32_t>(sub_9878E0(selfAddr)) & 0xFFu) == 0)
+        sub_994620(reinterpret_cast<int *>(this), 1);
+
+    if (!sub_97FD50(selfAddr))
+    {
+        sub_9F8C90(selfAddr + 0x1cc, dt);
+        sub_9380E0(reinterpret_cast<uint32_t *>(this));
+        sub_9085A0(selfAddr + 0x1604);
+        return;
+    }
+
+    if (m_flag880 && IsCharacterOutsideActiveVehicle(this))
+        pollForCover();
+    else
+        sub_9A1C30(selfAddr + 0x7b0);
+
+    const int32_t cameraCtx =
+        *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(dword_20DDDC0) + 868u);
+    const bool wasCamFlagActive = static_cast<int8_t>(sub_9784C0(cameraCtx)) != 0;
+    const bool shouldSuppressCam =
+        static_cast<const uint8_t *>(sub_5F2A60())[74] == 0
+        && (!IsCharacterOutsideActiveVehicle(this)
+            || (static_cast<uint32_t>(sub_9878E0(selfAddr)) & 0xFFu) != 0
+            || selfBytes[0x1506] != 0);
+    if (shouldSuppressCam)
+    {
+        if (wasCamFlagActive)
+            sub_9784B0(cameraCtx);
+    }
+    else if (!wasCamFlagActive)
+    {
+        sub_9784A0(cameraCtx);
+    }
+
+    Character::Update(dt);
+    sub_924350(reinterpret_cast<uint32_t *>(this));
+
+    const float focusRadius = static_cast<float>(*reinterpret_cast<const int32_t *>(
+        static_cast<uintptr_t>(dword_20D90F0) + 540u * static_cast<uint32_t>(dword_20BAD70) + 64u));
+    G4Vec3f focusPos = GetPosition();
+    const int physWorld = sub_6645E0();
+    sub_665920(
+        *reinterpret_cast<uint32_t **>(static_cast<uintptr_t>(physWorld) + 12u),
+        0,
+        &focusPos.x,
+        focusRadius);
+
+    auto *lowHealthEmitter = reinterpret_cast<vox::EmitterHandle::Self *>(selfBytes + 0x1510);
+    if ((static_cast<uint32_t>(sub_62F450(0)) & 0xFFu) != 0)
+    {
+        if (!sub_978260(cameraCtx))
+            sub_8F07C0(selfAddr);
+
+        // m_maxHealthSecure (+0x120) holds current HP; m_health (+0x118) holds max HP.
+        const float healthPct =
+            (static_cast<float>(m_maxHealthSecure.GetRawValue()) * 100.0f)
+            / static_cast<float>(m_health.GetRawValue());
+        if (healthPct <= 100.0f && (healthPct < 0.0f || static_cast<int32_t>(healthPct) <= 24))
+        {
+            const int soundMgr = static_cast<int>(reinterpret_cast<uintptr_t>(sub_5F28E0()));
+            if (!sub_AB0E80(soundMgr, lowHealthEmitter))
+            {
+                G4VoxEmitterHandle tmpEmitter{};
+                sub_AC4FE0(
+                    reinterpret_cast<vox::EmitterHandle::Self *>(&tmpEmitter),
+                    sub_5F28E0(),
+                    reinterpret_cast<glf::Self *>(m_lowHealthSound.data),
+                    FloatBits(kLowHealthSoundFadeSec));
+                vox::EmitterHandle::opAssign(
+                    lowHealthEmitter,
+                    reinterpret_cast<const vox::EmitterHandle::Self *>(&tmpEmitter));
+                vox::EmitterHandle::Destroy(reinterpret_cast<vox::EmitterHandle::Self *>(&tmpEmitter));
+            }
+        }
+        else
+        {
+            StopLowHealthSound(lowHealthEmitter);
+        }
+    }
+    else
+    {
+        StopLowHealthSound(lowHealthEmitter);
+    }
+
+    if (isInSnipingHUD() || byte_20D7648 != 0)
+    {
+        sub_985930(selfAddr);
+    }
+    else if ((m_charStateFlagsLo & 0x1000u) == 0
+             && static_cast<int32_t>(m_charStateFlagsLo) >= 0
+             && (m_charStateFlagsHi & 1u) == 0
+             && (m_charStateFlagsHi & 4u) == 0
+             && (static_cast<uint32_t>(sub_97EBD0(selfAddr)) & 0xFFu) == 0
+             && !sub_978260(cameraCtx))
+    {
+        sub_92C2E0(selfAddr, dt);
+    }
+
+    if ((static_cast<uint32_t>(sub_9784C0(cameraCtx)) & 0xFFu) == 0
+        && selfBytes[0xf41] == 0
+        && m_isInCombatPose)
+    {
+        sub_984000(selfAddr);
+    }
+
+    updateState();
+
+    const bool useOnFootListener =
+        IsCharacterOutsideActiveVehicle(this)
+        || (m_vehicle != nullptr
+            && (*reinterpret_cast<const uint8_t *>(
+                    static_cast<uintptr_t>(dword_20D90F0) + 540u * static_cast<uint32_t>(dword_20BAD70) + 339u) != 0
+                || reinterpret_cast<const uint8_t *>(m_vehicle)[2072] != 0));
+    if (useOnFootListener)
+    {
+        G4Vec3f listenerPos = GetPosition();
+        const int soundMgr = static_cast<int>(reinterpret_cast<uintptr_t>(sub_5F28E0()));
+        sub_ACCAC0(0.0L, soundMgr, reinterpret_cast<uint32_t *>(&listenerPos));
+    }
+    else
+    {
+        sub_AB4CD0(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(sub_5F28E0())));
+    }
+
+    sub_AC3A10(static_cast<int>(reinterpret_cast<uintptr_t>(sub_5F28E0())));
+    sub_8F2700(selfAddr, dt);
+
+    const bool isPassengerOrDriverInVeh =
+        !IsCharacterOutsideActiveVehicle(this)
+        && (static_cast<uint32_t>(sub_9871C0(reinterpret_cast<uint32_t *>(this))) & 0xFFu) == 0;
+    bool hasDisallowedDriveByWeapon = false;
+    if (getWeapon() != nullptr && m_inventory != nullptr)
+    {
+        const auto *invWords = reinterpret_cast<const uint32_t *>(m_inventory);
+        if (invWords[13] != 0)
+        {
+            const int weaponAddr = static_cast<int>(reinterpret_cast<uintptr_t>(getWeapon()));
+            const int validatorAddr = static_cast<int>(reinterpret_cast<uintptr_t>(GetDriveByWeaponValidator()));
+            hasDisallowedDriveByWeapon = !sub_78D190(validatorAddr, selfAddr, weaponAddr);
+        }
+    }
+    if (isPassengerOrDriverInVeh && hasDisallowedDriveByWeapon)
+    {
+        const uintptr_t invCfg = G4_VCALL<uintptr_t>(m_inventory, 32);
+        const int32_t fallbackSlot = *reinterpret_cast<const int32_t *>(invCfg + 492u);
+        sub_906A30(reinterpret_cast<uint32_t *>(this), fallbackSlot);
+    }
+
+    const G4Vec3f cachedPos = GetPosition();
+    std::memcpy(selfBytes + 0x1578, &cachedPos, sizeof(cachedPos));
+
+    if ((static_cast<uint32_t>(sub_62F450(0)) & 0xFFu) != 0)
+    {
+        if ((static_cast<uint32_t>(sub_9878A0(reinterpret_cast<uint32_t *>(this))) & 0xFFu) != 0)
+        {
+            if (dword_20DDD80 >= idleVoiceLastMs + idleVoiceDelayMs)
+            {
+                // Legacy sub_913030 expects float -1.0f bit pattern (0xBF800000) in its 4th parameter slot.
+                sub_913030(selfAddr, 22, 0, reinterpret_cast<int *>(static_cast<uintptr_t>(0xBF800000u)));
+                idleVoiceDelayMs = static_cast<uint32_t>(lrand48() % 2000 + 1000);
+                idleVoiceLastMs = dword_20DDD80;
+            }
+        }
+        else
+        {
+            idleVoiceDelayMs = static_cast<uint32_t>(lrand48() % 2000 + 3000);
+            idleVoiceLastMs = dword_20DDD80;
+        }
+    }
+    else
+    {
+        idleVoiceDelayMs = static_cast<uint32_t>(lrand48() % 5000 + 10000);
+        idleVoiceLastMs = dword_20DDD80;
+    }
+
+    sub_9380E0(reinterpret_cast<uint32_t *>(this));
+    sub_9085A0(selfAddr + 0x1604);
 }
 
 // [7] Binary VA: 0x8dd620
@@ -205,10 +582,94 @@ void Player::vslot97_v182_attachModularMesh(const char *a, const char *b)
     sub_8DC430(this, const_cast<char *>(a), const_cast<char *>(b));
 }
 
-// [104] Binary VA: 0x925410 (g4r_925410)
+// [104] Binary VA: 0x925410
 void Player::snapToTarget()
 {
-    g4r_925410(reinterpret_cast<uint32_t *>(this));
+    Character *target = m_combatTarget;
+    if (target == nullptr)
+        return;
+
+    const auto *targetBytes = reinterpret_cast<const uint8_t *>(target);
+    const uintptr_t targetNameData = *reinterpret_cast<const uintptr_t *>(targetBytes + 408u);
+    if (*reinterpret_cast<const uint32_t *>(targetNameData - 12u) == 0)
+        return;
+
+    void *targetSubObj = *reinterpret_cast<void *const *>(targetBytes + 404u);
+    if (targetSubObj == nullptr)
+        return;
+
+    if ((G4_VCALL<int32_t>(targetSubObj, 32) & 2) == 0)
+        return;
+
+    const G4Vec3f selfPos = GetPosition();
+    const G4Vec3f targetPos = target->GetPosition();
+    const float dx = selfPos.x - targetPos.x;
+    const float dy = selfPos.y - targetPos.y;
+    const float dz = selfPos.z - targetPos.z;
+    const float distSq = dy * dy + dx * dx + dz * dz;
+    if (distSq > kMeleeSnapMaxDistSqCm || std::fabs(distSq - kMeleeSnapIdealDistSqCm) <= kMeleeSnapToleranceSqCm)
+        return;
+
+    if (!target->m_isInCombatAlert || target->m_isSpecialDeathMode)
+    {
+        auto *globalPlayer = reinterpret_cast<Character *>(static_cast<uintptr_t>(dword_20D7070));
+        const G4Vec3f curTargetPos = target->GetPosition();
+        const G4Vec3f playerPos = globalPlayer->GetPosition();
+        float dirToPlayer[3] = {
+            playerPos.x - curTargetPos.x,
+            playerPos.y - curTargetPos.y,
+            playerPos.z - curTargetPos.z
+        };
+        const float *unitDir = sub_5ED3D0(dirToPlayer);
+        float faceDir[3] = { unitDir[0], unitDir[1], unitDir[2] };
+        sub_98EFF0(
+            static_cast<int>(reinterpret_cast<uintptr_t>(target)),
+            static_cast<int>(reinterpret_cast<uintptr_t>(faceDir)),
+            1);
+    }
+
+    if (target->m_combatTarget != this)
+    {
+        sub_9A5670(
+            reinterpret_cast<float *>(&target->m_combatTarget),
+            static_cast<int>(reinterpret_cast<uintptr_t>(this)));
+        sub_9AB7E0(static_cast<int>(reinterpret_cast<uintptr_t>(target)), 1);
+    }
+
+    float deltaToSelf[3] = { dx, dy, dz };
+    const float *unitToSelf = sub_5ED3D0(deltaToSelf);
+    const G4Vec3f snapPos{
+        selfPos.x - unitToSelf[0] * kMeleeSnapOffsetCm,
+        selfPos.y - unitToSelf[1] * kMeleeSnapOffsetCm,
+        selfPos.z - unitToSelf[2] * kMeleeSnapOffsetCm
+    };
+
+    PhysicsRayCastInput rayIn{};
+    rayIn.vptr = &off_204B138;
+    rayIn.start = G4Vec3f{ targetPos.x, targetPos.y, targetPos.z + kMeleeSnapRayHeightCm };
+    rayIn.end = G4Vec3f{ snapPos.x, snapPos.y, snapPos.z + kMeleeSnapRayHeightCm };
+
+    PhysicsRayCastResult rayOut{};
+    rayOut.hitStatus = -1;
+    rayOut.field2C = -1;
+    rayOut.field30 = -1;
+
+    const int physWorld = sub_6645E0();
+    const int8_t hitSomething = G4_VCALL<int8_t>(
+        reinterpret_cast<void *>(static_cast<uintptr_t>(physWorld)),
+        48,
+        &rayIn,
+        &rayOut);
+
+    uintptr_t hitOwner = 0;
+    if (rayOut.hitBody != nullptr)
+        hitOwner = G4_VCALL<uintptr_t>(rayOut.hitBody, 256);
+
+    if (hitSomething == 0 || hitOwner == static_cast<uintptr_t>(dword_20D7070))
+        target->SetPosition(snapPos);
+
+    if (rayOut.hitBody != nullptr)
+        sub_5459F0(&rayOut.hitBody, reinterpret_cast<uint8_t *>(rayOut.hitBody) + 4);
 }
 
 // [105] Binary VA: 0x8e7540
@@ -291,10 +752,76 @@ void Player::onCombat()
     sub_92BDB0(this);
 }
 
-// [132] Binary VA: 0x925030 (g4r_925030)
+// [132] Binary VA: 0x925030
 void Player::SetFallingState()
 {
-    g4r_925030(this);
+    bool fallbackToNormalFall = false;
+
+    Vehicle *veh = getVehicle();
+    if (veh != nullptr && G4_VCALL<uint8_t>(veh, 564) != 0)
+        fallbackToNormalFall = true;
+
+    if (!fallbackToNormalFall && GetPosition().z <= kSkydivingMinAltitudeCm)
+        fallbackToNormalFall = true;
+
+    if (!fallbackToNormalFall && (m_charStateFlagsLo & 0x2000u) != 0)
+        fallbackToNormalFall = true;
+
+    if (!fallbackToNormalFall)
+    {
+        const G4Vec3f pos = GetPosition();
+        PhysicsRayCastInput rayIn{};
+        rayIn.vptr = &off_204B138;
+        rayIn.filterMask = 18;
+        rayIn.flag0C = 1;
+        rayIn.start = G4Vec3f{ pos.x, pos.y, pos.z + kSkydivingGroundCheckStartZ };
+        rayIn.end = G4Vec3f{ pos.x, pos.y, (pos.z + kSkydivingGroundCheckStartZ) - kSkydivingGroundCheckDepthCm };
+
+        G4VectorRaw hits{};
+        const auto *bodyWords = reinterpret_cast<const uintptr_t *>(m_physicsCharacterBody);
+        const intptr_t vbaseOff = *reinterpret_cast<const intptr_t *>(bodyWords[0] - 12u);
+        void *queryWorld = *reinterpret_cast<void *const *>(
+            reinterpret_cast<const uint8_t *>(m_physicsCharacterBody) + vbaseOff + 28);
+        G4_VCALL<void>(queryWorld, 52, &rayIn, &hits);
+
+        const bool hitGround = (hits.m_finish != hits.m_start);
+        sub_9242C0(&hits.m_start);
+        if (hitGround)
+            fallbackToNormalFall = true;
+    }
+
+    if (fallbackToNormalFall)
+    {
+        if (m_ragdollInstance == nullptr)
+            Character::SetFallingState();
+        return;
+    }
+
+    const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(this));
+    if (m_ragdollInstance != nullptr)
+    {
+        if (getLinearVelocity().z > -1.0f)
+            return;
+
+        sub_9E5400(reinterpret_cast<uint32_t *>(this));
+        m_flagEA7 = false;
+        sub_9AD330(selfAddr);
+        sub_97E8F0(selfAddr);
+        sub_9D6900(selfAddr, 125);
+        sub_9D6780(selfAddr, 125);
+
+        reinterpret_cast<uint32_t *>(m_animGraphController)[1] = 0;
+        const int graphAddr = static_cast<int>(reinterpret_cast<uintptr_t>(m_animGraphController));
+        UpdateAnimBlendChannelWeight(sub_97C4D0(graphAddr, 6), 0, 1.0f);
+        UpdateAnimBlendChannelWeight(sub_97C4D0(graphAddr, 6), 1, 0.0f);
+        sub_9D4450(selfAddr, 183, FloatBits(1.0f), 125, 0, 0);
+    }
+
+    m_fallDuration = 0.0f;
+    sub_987390(selfAddr, 12);
+    sub_9862D0(selfAddr);
+    sub_9D4450(selfAddr, 183, FloatBits(1.0f), 125, 0, 0);
+    std::memset(reinterpret_cast<uint8_t *>(this) + 0x15a4, 0, 56u);
 }
 
 // [134] Binary VA: 0x92a570
@@ -315,10 +842,49 @@ void Player::UpdateParachute(int32_t dt)
     sub_92BEB0(this, dt);
 }
 
-// [137] Binary VA: 0x8df580 (g4r_8df580)
+// [137] Binary VA: 0x8df580
 void Player::vslot137_v182_parachuteAction(int32_t a)
 {
-    g4r_8df580(this, a);
+    const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(this));
+    if ((sub_9873F0(selfAddr, 13) || sub_9873F0(selfAddr, 12)) && !sub_9882C0(selfAddr + 0x1cc, 184))
+    {
+        auto *selfBytes = reinterpret_cast<uint8_t *>(this);
+        float inputMag = 0.0f;
+        std::memcpy(&inputMag, &m_fieldF44, sizeof(inputMag));
+
+        const double inputSign = (inputMag >= 0.0f) ? 1.0 : -1.0;
+        const float curvedMag = static_cast<float>(
+            std::pow(static_cast<double>(std::fabs(inputMag)), static_cast<double>(kParachuteInputCurveExp))
+            * inputSign);
+
+        const double headingRad = static_cast<double>(*reinterpret_cast<const float *>(selfBytes + 0xe5c));
+        const float sinComp = std::fminf(
+            std::fmaxf(static_cast<float>(std::sin(headingRad)) * curvedMag, -1.0f),
+            1.0f);
+        float cosComp = std::fminf(
+            std::fmaxf(static_cast<float>(std::cos(headingRad)) * curvedMag, -1.0f),
+            1.0f);
+        if (sub_9873F0(selfAddr, 13))
+            cosComp = -cosComp;
+
+        auto *spring = reinterpret_cast<float *>(selfBytes + 0x15a4);
+        spring[3] = spring[0];
+        spring[4] = spring[1];
+        spring[5] = spring[2];
+        spring[6] = sinComp * kParachuteSteerScale;
+        spring[7] = cosComp * kParachuteSteerScale;
+        spring[8] = 0.0f;
+        spring[9] = 0.0f;
+        spring[10] = 0.0f;
+        spring[11] = 0.0f;
+        spring[12] = kParachuteSpringStiffness;
+        spring[13] = kParachuteSpringStiffness;
+
+        sub_522F70(selfAddr + 0x15a4, static_cast<float>(a), 0, 0, 0);
+        sub_9E62B0(reinterpret_cast<float *>(this), spring[0], spring[1]);
+    }
+
+    UpdateParachute(a);
 }
 
 // [139] Binary VA: 0x900830
@@ -431,10 +997,165 @@ void Player::endEnterVehicle()
     sub_8DF0F0(this);
 }
 
-// [165] Binary VA: 0x9073c0 (g4r_9073c0)
+// [165] Binary VA: 0x9073c0
 void Player::finalizeEnterVehicle(bool a, bool b)
 {
-    g4r_9073c0(reinterpret_cast<char *>(this), a ? 1 : 0, b ? 1 : 0);
+    Character::finalizeEnterVehicle(a, true);
+
+    const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(this));
+    if (!sub_97FD50(selfAddr))
+        return;
+
+    auto *selfBytes = reinterpret_cast<uint8_t *>(this);
+    Vehicle *vehicle = getVehicle();
+    const int hudMgr = static_cast<int>(reinterpret_cast<uintptr_t>(CHudManager::GetInstance()));
+
+    // Enable aircraft/special GPS mode when entering vehicles derived from 0x20d6ef0 or 0x20d6920.
+    bool enableSpecialGps = false;
+    if (m_vehicle != nullptr)
+    {
+        const void *vehRtti = G4_VCALL<const void *>(m_vehicle, 16);
+        if (IsRttiDerivedFrom(vehRtti, &dword_20D6EF0) || IsRttiDerivedFrom(vehRtti, &dword_20D6920))
+            enableSpecialGps = MenuMgr::GetInstance()->m_flag32;
+    }
+
+    GPSManager *gpsMgr = GPSManager::GetInstance();
+    const int gpsAddr = static_cast<int>(reinterpret_cast<uintptr_t>(gpsMgr));
+    if (enableSpecialGps)
+    {
+        if (sub_787B40(gpsAddr, 1u))
+            sub_787A70(reinterpret_cast<uint8_t *>(gpsMgr), 1u, 1u);
+    }
+    else
+    {
+        if (sub_787B40(gpsAddr, 0u))
+            sub_787A70(reinterpret_cast<uint8_t *>(gpsMgr), 0u, 0u);
+    }
+
+    if (reinterpret_cast<uintptr_t>(vehicle) == *reinterpret_cast<const uintptr_t *>(selfBytes + 0x138c))
+        sub_82DA30(hudMgr, 0);
+
+    const uintptr_t camBase =
+        *reinterpret_cast<const uintptr_t *>(static_cast<uintptr_t>(dword_20DDDC0) + 856u);
+    const int32_t scaledSteer =
+        static_cast<int32_t>(std::fabs(*reinterpret_cast<const float *>(camBase + 88u)) * 90.0f);
+    uint32_t clampedSteer = 10u;
+    if (scaledSteer > 9)
+        clampedSteer = (scaledSteer <= 80) ? static_cast<uint32_t>(scaledSteer) : 80u;
+    std::memcpy(unk_20C15B8, &clampedSteer, sizeof(clampedSteer));
+
+    if (vehicle != nullptr)
+    {
+        const int vehAddr = static_cast<int>(reinterpret_cast<uintptr_t>(vehicle));
+        auto *vehBytes = reinterpret_cast<uint8_t *>(vehicle);
+        const bool isGameplay = (static_cast<uint32_t>(sub_62F450(0)) & 0xFFu) != 0;
+        const bool showVehicleCamera = isGameplay && (G4_VCALL<uint8_t>(vehicle, 564) == 0);
+        const int32_t cameraCtx =
+            *reinterpret_cast<const int32_t *>(static_cast<uintptr_t>(dword_20DDDC0) + 868u);
+
+        sub_977DC0(cameraCtx, selfAddr, vehAddr, showVehicleCamera ? 1 : 0, a ? 1 : 0);
+        sub_82AFF0(hudMgr, vehAddr);
+        sub_82A1F0(hudMgr, 0x10u, 0, 0);
+
+        if ((static_cast<uint32_t>(sub_9871C0(reinterpret_cast<uint32_t *>(this))) & 0xFFu) == 0)
+            sub_906A30(reinterpret_cast<uint32_t *>(this), *reinterpret_cast<const int32_t *>(selfBytes + 0x13a0));
+
+        vehBytes[1011] = 1;
+        sub_82ADA0(hudMgr, static_cast<int>(reinterpret_cast<uintptr_t>(getWeapon())), 1, 0);
+
+        if (static_cast<int8_t>(selfBytes[0x752]) < 0)
+        {
+            *reinterpret_cast<uint32_t *>(vehBytes + 1016) &= ~0x20000000u;
+            const float maxSpeedKmh = static_cast<float>(G4_VCALL<double>(vehicle, 668));
+            sub_86F550(vehAddr, FloatBits(maxSpeedKmh * kKmhToMetersPerSec), 0);
+            G4_VCALL<void>(vehicle, 416);
+            G4_VCALL<void>(vehicle, 800, 0);
+            sub_870CB0(reinterpret_cast<float *>(vehicle));
+        }
+
+        const int32_t vehTemplateId = *reinterpret_cast<const int32_t *>(vehBytes + 1320);
+        if (vehTemplateId >= 0 && static_cast<uint32_t>(vehTemplateId) < dword_20D7EA0)
+        {
+            uint8_t *vehDesc = sub_5B5800(sub_59D770(), vehTemplateId);
+            if (vehDesc != nullptr && IsRttiDerivedFrom(G4_VCALL<const void *>(vehDesc, 0), &dword_20D6F78))
+            {
+                if (isGameplay && b)
+                {
+                    G4ASValueRaw asVal{};
+                    asVal.m_type = 2; // ASValue::NUMBER
+                    asVal.m_flag = 0;
+                    const double negOne = -1.0;
+                    // ARM32 alignment-safe copy into 4-byte-aligned ASValue payload (+4).
+                    std::memcpy(&asVal.m_payloadLo, &negOne, sizeof(negOne));
+
+                    G4VectorRaw dialogResults{};
+                    G4CowStringRaw strArgA{};
+                    G4CowStringRaw strArgB{};
+                    G4CowStringRaw vehNameStr{};
+                    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&strArgA), const_cast<char *>(""));
+                    g4_std::string::construct_from_cstr(reinterpret_cast<uint32_t *>(&strArgB), const_cast<char *>(""));
+                    sub_8F7500(
+                        reinterpret_cast<uint32_t *>(&vehNameStr),
+                        static_cast<int>(reinterpret_cast<uintptr_t>(vehDesc)));
+
+                    sub_7E2D40(
+                        reinterpret_cast<int *>(DialogManager::GetInstance()),
+                        const_cast<uint8_t *>(reinterpret_cast<const uint8_t *>("VehicleDialog")),
+                        static_cast<int>(reinterpret_cast<uintptr_t>(&vehNameStr)),
+                        static_cast<int>(reinterpret_cast<uintptr_t>(&strArgB)),
+                        static_cast<int>(reinterpret_cast<uintptr_t>(&strArgA)),
+                        0u,
+                        reinterpret_cast<gameswf::ASValue::Self *>(&asVal),
+                        static_cast<int>(reinterpret_cast<uintptr_t>(&dialogResults)),
+                        0);
+
+                    g4_std::string::Destroy(&vehNameStr);
+                    g4_std::string::Destroy(&strArgB);
+                    g4_std::string::Destroy(&strArgA);
+                    gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(&asVal));
+
+                    auto *cur = static_cast<uint8_t *>(dialogResults.m_start);
+                    auto *end = static_cast<uint8_t *>(dialogResults.m_finish);
+                    while (cur != end)
+                    {
+                        gameswf::ASValue::dropRefs(reinterpret_cast<gameswf::ASValue::Self *>(cur + 4));
+                        g4_std::string::Destroy(cur);
+                        cur += 16;
+                    }
+                    if (dialogResults.m_start != nullptr)
+                        sub_4EB870(static_cast<int>(reinterpret_cast<uintptr_t>(dialogResults.m_start)));
+                }
+
+                if (vehDesc[188] == 0)
+                {
+                    vehDesc[188] = 1;
+                    if (dword_20D95C0 > 0x59u)
+                    {
+                        auto *&statTracker = *reinterpret_cast<uint32_t **>(selfBytes + 0x156c);
+                        if (statTracker == nullptr)
+                        {
+                            statTracker = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(sub_4EBBF0(0x10u, 1)));
+                            sub_76C300(statTracker);
+                        }
+                        if (statTracker != nullptr)
+                        {
+                            uint32_t encodedDelta[2] = {};
+                            sub_BDF7A0(encodedDelta, 1);
+                            sub_732BC0(
+                                static_cast<int>(reinterpret_cast<uintptr_t>(statTracker)),
+                                89,
+                                encodedDelta[0],
+                                encodedDelta[1]);
+                        }
+                    }
+                }
+            }
+        }
+
+        sub_9071E0(static_cast<int>(dword_20D7070));
+    }
+
+    byte_20D76A5 = (static_cast<int8_t>(selfBytes[0x752]) >= 0) ? 1u : 0u;
 }
 
 // [166] Binary VA: 0x8dc4e0
@@ -501,22 +1222,105 @@ void Player::finalizeExitVehicle(bool flag)
     sub_8E24B0(reinterpret_cast<uint32_t *>(this));
 }
 
-// [178] Binary VA: 0x95a8e0 (g4r_95a8e0)
+// [178] Binary VA: 0x95a8e0
 void Player::pollForCover()
 {
-    g4r_95a8e0(this);
+    const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(this));
+    if (sub_97EB90(selfAddr))
+    {
+        if (!m_isCrouching && m_physicsCharacterBody != nullptr)
+            G4_VCALL<void>(m_physicsCharacterBody, 28, 0);
+
+        if ((static_cast<uint32_t>(sub_9878E0(selfAddr)) & 0xFFu) != 0)
+            leaveCover(true);
+
+        sub_9A1C30(selfAddr + 0x7b0);
+    }
+    else
+    {
+        const int32_t coverState = *reinterpret_cast<const int32_t *>(reinterpret_cast<const uint8_t *>(this) + 0x884);
+        if (static_cast<uint32_t>(coverState - 2) > 3u
+            && sub_97FD30(selfAddr)
+            && m_physicsCharacterBody != nullptr)
+        {
+            g4r_959bb0(selfAddr, selfAddr);
+        }
+    }
 }
 
-// [179] Binary VA: 0x9593c0 (g4r_9593c0)
+// [179] Binary VA: 0x9593c0
 void Player::takeCover(bool flag)
 {
-    g4r_9593c0(this, flag ? 1 : 0);
+    const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(this));
+    if ((static_cast<uint32_t>(sub_9878E0(selfAddr)) & 0xFFu) == 0)
+        g4r_958be0(selfAddr, flag ? 1 : 0);
 }
 
-// [180] Binary VA: 0x959870 (g4r_959870)
+// [180] Binary VA: 0x959870
 void Player::leaveCover(bool flag)
 {
-    g4r_959870(this, flag ? 1 : 0);
+    const int hudMgr = static_cast<int>(reinterpret_cast<uintptr_t>(CHudManager::GetInstance()));
+    sub_82A1F0(hudMgr, 0xFu, 0, 0);
+    sub_994620(reinterpret_cast<int *>(this), 1);
+
+    if (m_animGraphController == nullptr)
+        return;
+
+    const int selfAddr = static_cast<int>(reinterpret_cast<uintptr_t>(this));
+    if (sub_9882C0(selfAddr + 0x1cc, 443) || sub_9882C0(selfAddr + 0x1cc, 445))
+        return;
+
+    sub_97D320(reinterpret_cast<uint32_t *>(m_animGraphController), -1, 1u, 150, 1u);
+
+    auto *selfBytes = reinterpret_cast<uint8_t *>(this);
+    auto &coverState = *reinterpret_cast<int32_t *>(selfBytes + 0x884);
+    const int32_t prevCoverState = coverState;
+    m_fieldB48 = -1;
+    m_fieldB44 = -1;
+    *reinterpret_cast<int32_t *>(selfBytes + 0x1044) = 0;
+    selfBytes[0xd21] = 0;
+
+    if (prevCoverState != 0)
+    {
+        const bool isHighCover = selfBytes[0x8a4] != 0;
+        const bool isFacingRight = selfBytes[0x108c] != 0;
+        const int32_t exitAnimId = isHighCover ? (isFacingRight ? 416 : 396) : (isFacingRight ? 417 : 397);
+        if (sub_97FD30(selfAddr))
+        {
+            sub_981750(selfAddr, 9, exitAnimId);
+            sub_9D4450(selfAddr, 9, FloatBits(1.0f), 125, 0, 0);
+        }
+    }
+    else
+    {
+        sub_9D4450(selfAddr, 156, FloatBits(1.0f), 125, 0, 0);
+    }
+
+    coverState = 0;
+
+    if (flag)
+    {
+        m_isInCover = false;
+        void *weapon = getWeapon();
+        if (weapon != nullptr)
+        {
+            if (dword_20DE720 == 0)
+            {
+                const int mgrAddr = sub_4EBBF0(0x4Cu, 1);
+                sub_C01030(mgrAddr);
+                dword_20DE720 = static_cast<uint32_t>(mgrAddr);
+                sub_C025A0(mgrAddr);
+            }
+            sub_C012C0(static_cast<int>(dword_20DE720), selfAddr, reinterpret_cast<uint32_t *>(weapon));
+        }
+
+        leaveCombat(false);
+        sub_987350(selfAddr, 32);
+        coverState = 0;
+    }
+
+    if (sub_97FD30(selfAddr))
+        sub_959430();
 }
 
 // [181] Binary VA: 0x8dc600

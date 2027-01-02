@@ -19,7 +19,6 @@
 #include "Game/Rendering/SceneUserDataAndGameplayMisc.h"
 
 #include <new>
-extern "C" void g4r_a6dca0(void);
 extern "C" void g4r_a77b20(void);
 extern "C" void g4r_a444e0(void);
 extern "C" void g4r_a37740(void);
@@ -58,14 +57,9 @@ extern "C" void g4r_a380f0(void);
 
 
 // recovered bodies (sources/Recovered)
-extern "C" void g4r_a72fd0(void);
 
 
 // recovered bodies (sources/Recovered)
-extern "C" void g4r_a37690(void);
-extern "C" void g4r_a3b2f0(void);
-extern "C" void g4r_a7cc40(void);
-extern "C" void g4r_a7e480(void);
 extern "C" void g4r_a8bef0(void);
 
 // recovered bodies (sources/Recovered)
@@ -373,14 +367,11 @@ extern "C" void g4r_a691d0(void);
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_a736a0(void);
 extern "C" void g4r_a7a270(void);
-extern "C" void g4r_a7bc00(void);
 extern "C" void g4r_a8e8f0(void);
 extern "C" void g4r_a92e90(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_a3a5b0(void);
-extern "C" void g4r_a3e010(void);
-extern "C" void g4r_a3e880(void);
 extern "C" void g4r_a47ab0(void);
 extern "C" void g4r_a48260(void);
 extern "C" void g4r_a69950(void);
@@ -399,8 +390,6 @@ extern "C" void g4r_a92c00(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_a3a5b0(void);
-extern "C" void g4r_a3e010(void);
-extern "C" void g4r_a3e880(void);
 extern "C" void g4r_a47ab0(void);
 extern "C" void g4r_a48260(void);
 extern "C" void g4r_a69950(void);

@@ -266,7 +266,7 @@ extern "C" void g4r_8e34e0(void);
 
 
 // recovered bodies (sources/Recovered)
-extern "C" void g4r_910b50(void);
+extern "C" void g4w3d1_910b50(void) __asm__("_ZN3NPC6UpdateEi");
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_8ff870(void);
@@ -277,8 +277,8 @@ extern "C" void g4r_929c50(void);
 
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_8dd290(void);
-extern "C" void g4r_8df580(void);
-extern "C" void g4r_8e3720(void);
+extern "C" void g4w3d1_8df580(void) __asm__("_ZN6Player29vslot137_v182_parachuteActionEi");
+extern "C" void g4w3d1_8e3720(void) __asm__("_ZN6Player18PostLoadPropertiesEv");
 extern "C" void g4r_8e3f30(void);
 extern "C" void g4r_8edcf0(void);
 extern "C" void g4r_8ee120(void);
@@ -295,8 +295,8 @@ extern "C" void g4r_934b90(void);
 extern "C" void g4r_935420(void);
 extern "C" void g4r_935740(void);
 extern "C" void g4r_937230(void);
-extern "C" void g4r_938580(void);
-extern "C" void g4r_959870(void);
+extern "C" void g4w3d1_938580(void) __asm__("_ZN6Player6UpdateEi");
+extern "C" void g4w3d1_959870(void) __asm__("_ZN6Player10leaveCoverEb");
 extern "C" void g4r_95b620(void);
 extern "C" void g4r_95d450(void);
 
@@ -314,8 +314,8 @@ extern "C" void g4r_8fae20(void);
 extern "C" void g4r_8fb550(void);
 extern "C" void g4r_90c010(void);
 extern "C" void g4r_9110d0(void);
-extern "C" void g4r_925030(void);
-extern "C" void g4r_925410(void);
+extern "C" void g4w3d1_925030(void) __asm__("_ZN6Player15SetFallingStateEv");
+extern "C" void g4w3d1_925410(void) __asm__("_ZN6Player12snapToTargetEv");
 extern "C" void g4r_925860(void);
 extern "C" void g4r_934460(void);
 extern "C" void g4r_95bda0(void);
@@ -328,8 +328,6 @@ extern "C" void g4r_8f5d00(void);
 extern "C" void g4r_8fae20(void);
 extern "C" void g4r_8fb550(void);
 extern "C" void g4r_90c010(void);
-extern "C" void g4r_925030(void);
-extern "C" void g4r_925410(void);
 extern "C" void g4r_925860(void);
 extern "C" void g4r_934460(void);
 extern "C" void g4r_95bda0(void);
@@ -3576,7 +3574,7 @@ int sub_8DF380(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_8DF580(int a1, int a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_8df580)((uint32_t)a1, (uint32_t)a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4w3d1_8df580)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -5631,7 +5629,7 @@ void sub_8E34E0(int a1, float *a2)
 // ----------------------------------------------------------------------------
 int sub_8E3720(uint32_t *a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_8e3720)((uint32_t)(uintptr_t)a1);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4w3d1_8e3720)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -26430,7 +26428,7 @@ int sub_910AC0(const void *a1_ptr)
 // ----------------------------------------------------------------------------
 char sub_910B50(int a1, int a2)
 {
-  return (char)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_910b50)((uint32_t)a1, (uint32_t)a2);
+  return (char)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4w3d1_910b50)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -31307,7 +31305,7 @@ void sub_924080(const void *a1_ptr, int a2)
 // ----------------------------------------------------------------------------
 int sub_925030(int a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_925030)((uint32_t)a1);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4w3d1_925030)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -31316,7 +31314,7 @@ int sub_925030(int a1)
 // ----------------------------------------------------------------------------
 int sub_925410(uint32_t *a1)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_925410)((uint32_t)(uintptr_t)a1);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4w3d1_925410)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -36819,7 +36817,7 @@ int sub_9380E0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_938580(long double a1, int a2, int a3)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_938580)((uint32_t)a2, (uint32_t)a3);
+  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4w3d1_938580)((uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -38211,7 +38209,7 @@ LABEL_11:
 // ----------------------------------------------------------------------------
 uint32_t * sub_959870(int a1, char a2)
 {
-  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_959870)((uint32_t)a1, (uint32_t)a2);
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4w3d1_959870)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------

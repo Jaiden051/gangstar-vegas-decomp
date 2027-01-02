@@ -70,6 +70,7 @@ CameraManager *CameraManager::GetInstance()
     return (byte_20D4E64 == 0) ? reinterpret_cast<CameraManager *>(&unk_20D4E60) : nullptr;
 }
 
+// Binary VA: 0x973e20
 void CameraManager::setImmediateFov(float fov)
 {
     if (m_activeCamera != static_cast<Camera *>(m_cinematicCamera))

@@ -933,6 +933,7 @@ x86_va,old_name,new_name,evidence,confidence
 0x8ddf30,sub_8DDF30,CoverObject::GetRotation,CoverObject vtable slot [14] at off_2063FC8; returns m_attachNode rotation or m_rioRotation,high
 0x8de270,sub_8DE270,SpawnGroups::CopyStringVector,"x86 regparm(eax,edx) std::vector<std::string> copy ctor; called 129x exclusively by SpawnGroupManager::LoadSpawnGroups (0x940d80)",high
 0x8df400,sub_8DF400,CoverObject::PushStrafePoint,std::vector<GameObjectInterface*>::push_back helper called exclusively by CoverObject::PostLoad,high
+0x8df580,g4r_8df580,Player::vslot137_v182_parachuteAction,P2 Player.cpp [137] direct g4r_8df580 migrated into Player::vslot137_v182_parachuteAction,high
 0x8e04a0,g4r_8e04a0,Airplane::Update,Vtable slot [6] at off_2065108; migrated from g4r_8e04a0,high
 0x8e0700,g4r_8e0700,Airplane::ComputeTurn,Vtable slot [144] at off_2065108; migrated from g4r_8e0700 (keep virtual double),high
 0x8e0920,g4r_8e0920,Helicopter::ComputeTilt,Vtable slot [145] at off_2065BA8; migrated from g4r_8e0920 (keep virtual double),high
@@ -940,6 +941,7 @@ x86_va,old_name,new_name,evidence,confidence
 0x8e2d20,g4r_8e2d20,Hovercraft::PostLoadProperties,Vtable slot [1] at off_2065F48; migrated from g4r_8e2d20,high
 0x8e2f10,g4r_8e2f10,Airplane::PostLoadProperties,Vtable slot [1] at off_2065108; migrated from g4r_8e2f10,high
 0x8e32b0,g4r_8e32b0,Jetpack::ComputeTilt,Vtable slot [145] at off_20662C8; migrated from g4r_8e32b0 (keep virtual double),high
+0x8e3720,g4r_8e3720,Player::PostLoadProperties,P2 Player.cpp [1] direct g4r_8e3720 migrated into Player::PostLoadProperties (Health_MaxHP/Armor_MaxAP/Sprint_*/Swim_*),high
 0x8e45a0,g4r_8e45a0,Helicopter::UpdateRotors,Vtable slot [210] at off_2065BA8; migrated from g4r_8e45a0,high
 0x8e47e0,sub_8E47E0,CoverObject::GetFront,CoverObject vtable slot [74] at off_2063FC8 (sret G4Vec3f); migrated from g4r_8e47e0,high
 0x8e48e0,sub_8E48E0,CoverObject::GetRight,CoverObject vtable slot [73] at off_2063FC8 (sret G4Vec3f); migrated from g4r_8e48e0,high
@@ -962,10 +964,12 @@ x86_va,old_name,new_name,evidence,confidence
 0x901500,g4r_901500,Boat::grabSceneNode,Vtable slot [20] at off_20654A8; migrated from g4r_901500,high
 0x9020a0,g4r_9020a0,Hovercraft::grabSceneNode,Vtable slot [20] at off_2065F48; migrated from g4r_9020a0,high
 0x902970,g4r_902970,Jetpack::grabSceneNode,Vtable slot [20] at off_20662C8; migrated from g4r_902970,high
+0x9073c0,g4r_9073c0,Player::finalizeEnterVehicle,P2 Player.cpp [165] direct g4r_9073c0 migrated into Player::finalizeEnterVehicle (VehicleDialog),high
 0x90a3f0,sub_90A3F0,Exoskeleton::UnequipFromCharacter,"Clears inventory lock flags, restores weapon and defaultHead/defaultTorso/defaultLegs meshes (#%s_%s-mesh-skin)",high
 0x90a6b0,sub_90A6B0,Exoskeleton::UnequipAndDestroy,"Calls Exoskeleton::UnequipFromCharacter, deletes Character+0x14f8 via vslot +12, and nulls slot",high
 0x90dd60,Jetpack::Unknown_90DD60,Jetpack::vslot160_v182_added,"Vtable slot [160] at off_20662C8; x86 proves post-explosion driver ejection using m_afterExplosionPlayer{Vertical,Horizontal,Angular}Velocity (+0x1f20..+0x1f28) and m_explosionCameraPreset (+0x1f2c); header keeps vslot160_v182_added",medium
 0x90f7d0,g4r_90f7d0,Jetpack::UpdateCarSounds,Vtable slot [95] at off_20662C8; migrated from g4r_90f7d0,high
+0x910b50,g4r_910b50,NPC::Update,"P2 NPC.cpp [6] direct g4r_910b50 migrated into NPC::Update (death/spawn fade, WantedLevelManager spotting, voice emitter)",high
 0x91b470,sub_91B470,Exoskeleton::DeclareProperties,Exoskeleton vtable slot [0] at off_2064168; registers module/useDefaultHead/weapon/resistances XML properties,high
 0x91ce80,sub_91CE80,SpawnGroup::AddEntry,Appends SpawnGroupEntry (40 B) to SpawnGroup::m_entries and increments SpawnGroup::m_totalWeight,high
 0x922740,sub_922740,GrenadeInventory::IsUnlimited,Reads GrenadeDefinition::m_unlimited (+8) from Inventory::m_grenadeMap (+0x1c),high
@@ -989,6 +993,8 @@ x86_va,old_name,new_name,evidence,confidence
 0x924140,sub_924140,CoverObject::AttachToVehicleById,"Resolves LevelObject by ID, sets CoverObject::m_coverVehicle (+0x214) and m_attachNode (+0x218)",high
 0x9242c0,sub_9242C0,CombatCollision::DestroyContacts,Destroys vector of 84-byte collision contact entries releasing embedded handles via sub_5459F0; called by ProcessPlayerContacts and Player::~Player,high
 0x924350,sub_924350,CombatCollision::ProcessPlayerContacts,Migrated from g4r_924350 (360L); runs QueryShapeSphere/QueryLinearCast MCPushFront collision contact processing for Player::Update,medium
+0x925030,g4r_925030,Player::SetFallingState,P2 Player.cpp [132] direct g4r_925030 migrated into Player::SetFallingState (high-altitude skydiving check),high
+0x925410,g4r_925410,Player::snapToTarget,P2 Player.cpp [104] direct g4r_925410 migrated into Player::snapToTarget (melee target snap raycast),high
 0x927cd0,sub_927CD0,CoverObject::~CoverObject,Non-virtual thunk -12 to D0 at off_206413C [1],high
 0x927ce0,sub_927CE0,CoverObject::~CoverObject,D0 deleting destructor at off_2063FC8 [3],high
 0x92d8c0,sub_92D8C0,CoverQuery::FindEligibleCovers,"Scans level objects with type==32 (CoverObject), filters eligible/ineligible lists, m_user, and m_coverVehicle",high
@@ -996,6 +1002,7 @@ x86_va,old_name,new_name,evidence,confidence
 0x935a20,g4r_935a20,Boat::UpdateVFX,Vtable slot [195] at off_20654A8; migrated from g4r_935a20,high
 0x935a80,g4r_935a80,Helicopter::UpdateVFX,Vtable slot [195] at off_2065BA8; migrated from g4r_935a80,high
 0x936bf0,g4r_936bf0,Jetpack::UpdateVFX,Vtable slot [195] at off_20662C8; migrated from g4r_936bf0,high
+0x938580,g4r_938580,Player::Update,"P2 Player.cpp [6] direct g4r_938580 migrated into Player::Update (calls Wave 3C sub_924350, low-health audio, drive-by weapon check)",high
 0x939820,g4r_939820,Airplane::UpdateVFX,Vtable slot [195] at off_2065108; migrated from g4r_939820 (delete RecoveredGroupCFuncs.inl:707),high
 0x93a000,sub_93A000,SpawnGroupManager::PushGroup,"std::vector<SpawnGroup>::push_back (x86 regparm eax,edx); migrated from g4r_93a000",high
 0x93a3f0,g4r_93a3f0,Helicopter::CreateBody,Vtable slot [115] at off_2065BA8; migrated from g4r_93a3f0,high
@@ -1009,6 +1016,9 @@ x86_va,old_name,new_name,evidence,confidence
 0x940c30,sub_940C30,SpawnGroupEntry::SpawnGroupEntry,GCC regparm(eax) IPA-CP clone of 0x940410; called 129x by SpawnGroupManager::LoadSpawnGroups,high
 0x940d80,sub_940D80,SpawnGroupManager::LoadSpawnGroups,"Migrated from 12,696-line g4r_940d80; populates all 129 SpawnGroup_* tables from 258 DataManager XML globals",high
 0x958890,g4r_958890,Helicopter::getElevation,Vtable slot [173] at off_2065BA8; migrated from g4r_958890,high
+0x9593c0,g4r_9593c0,Player::takeCover,P2 Player.cpp [179] direct g4r_9593c0 migrated into Player::takeCover,high
+0x959870,g4r_959870,Player::leaveCover,P2 Player.cpp [180] direct g4r_959870 migrated into Player::leaveCover,high
+0x95a8e0,g4r_95a8e0,Player::pollForCover,P2 Player.cpp [178] direct g4r_95a8e0 migrated into Player::pollForCover,high
 0x95b7e0,sub_95B7E0,Exoskeleton::CopyFromCharacter,Unequips destination Character exoskeleton and copies source Character exoskeleton template or falls back to sub_95B620,high
 0x95ecc0,sub_95ECC0,CoverObject::GetRtti,CoverObject vtable slot [4] at off_2063FC8 -> &dword_20D70F4,high
 0x95ef50,sub_95EF50,Exoskeleton::GetRtti,Exoskeleton vtable slot [4] at off_2064168 -> &dword_20D70E0,high
@@ -1030,7 +1040,28 @@ x86_va,old_name,new_name,evidence,confidence
 0x964d30,sub_964D30,WantedLevelManager::~WantedLevelManager,Complete destructor D1 at off_2066928 +0x00; registered with __cxa_atexit for singleton dword_20D3BC0,high
 0x9657a0,sub_9657A0,WantedLevelManager::~WantedLevelManager,Non-virtual thunk -8 to D0 deleting destructor at off_206693C +0x04,high
 0x9657b0,sub_9657B0,WantedLevelManager::~WantedLevelManager,Deleting destructor D0 at off_2066928 +0x04; calls opDelete,high
+0x965b70,g4r_965b70,Camera::updateAngles,Camera.cpp: migrated Direct-Inline g4r_965b70; scales screen-space dx/dy by viewport size and sensitivity settings (dword_20DA1B0+14976..14988),high
+0x966250,sub_966250,CinematicDialog::OnSoundEventCallback,Vox handle callback registered via sub_AB0E30 in sub_9FC980/sub_9FECE0; handles event 4 audio finish and tail clamping (+/-150),high
+0x9664e0,sub_9664E0,UninitializedCopyFadeContexts,Copies 36-byte FadeContext ranges; called by sub_96AA40 and vector_FadeContext_eec450::M_fill_insert,high
+0x967150,sub_967150,FadeManager::~FadeManager,D0 deleting destructor for FadeManager (vtable off_2067090),high
+0x967b50,sub_967B50,EraseUintIntRbTree,"Erases std::_Rb_tree<uint32_t, std::pair<const uint32_t, int32_t>> nodes; called by sub_9BC7D0",high
+0x968330,g4r_968330,sub_968330,"CharacterAnimAndSpawnTasks.cpp migrated g4r_968330 (recursive ISceneNode child strstr search; regparm(edx,eax) Option-A export g4w3d1_968330)",high
 0x968680,sub_968680,WantedLevelManager::ConstructSingleton,0-arg GCC IPA-CP clone of WantedLevelManager ctor hardcoding &dword_20D3BC0; called by 4 TU17 functions,high
+0x968860,g4r_968860,BuildZAxisRotationQuat,"CameraImpl.cpp: migrated Option-B regparm(eax) g4r_968860 + exported g4w3d1_968860; constructs (0,0,sin(a/2),cos(a/2)) Z-axis quaternion",high
+0x969b60,g4r_969b60,Character::ResetPathWaypointTimers,CameraImpl.cpp: migrated Option-B regparm(eax) g4r_969b60 + exported g4w3d1_969b60; clears path wait/stuck timers (+4316..+4332) and snaps path target,high
+0x96aa40,sub_96AA40,FadeManager::FillInsertSingletonContexts,Singleton-specialized vector<FadeContext>::_M_fill_insert operating on dword_20D5DB4..C,high
+0x96aec0,sub_96AEC0,FadeManager::FadeManager,0-arg .bss singleton constructor for FadeManager (dword_20D5DA8),high
+0x96bf20,g4r_96bf20,Character::Flip180AroundZ,"CameraImpl.cpp: migrated Option-B regparm(eax,edx) g4r_96bf20 (bloated 6->2 in sub_96BF20) + exported g4w3d1_96bf20; flips character & root bone rotation 180 deg around Z",high
+0x96c600,sub_96C600,CinematicManager::CinematicManager,0-arg .bss singleton constructor for CinematicManager (dword_20D5240),high
+0x96c8e0,sub_96C8E0,CinematicManager::RegisterCinematicEntity,Calls entity vslot +108(1) and appends entity pointer to CinematicManager::m_listC8,high
+0x96cc40,g4r_96cc40,CinematicCamera::update,CinematicAndSceneCamera.cpp: migrated Direct-Inline g4r_96cc40; updates world/local matrix via sub_5EBF20 and clamps near plane 1.0f->20.0f,high
+0x96df10,sub_96DF10,Behavior::~Behavior,"Destroys Behavior transition vectors (new[2] cookie), 3 ActorInputEvent vectors, condition buffers, and COW m_name; called by BehaviorManager::~BehaviorManager and ClearBehaviors",high
+0x96eaa0,sub_96EAA0,Behavior::ResolveLinks,Resolves transition target names and parent behavior name via BehaviorManager::m_behaviors map and frees temporary name strings,high
+0x96f310,sub_96F310,BehaviorManager::BehaviorManager,Constructor for BehaviorManager (vtable off_2066908),high
+0x96f350,sub_96F350,BehaviorManager::ResolveAllBehaviorLinks,Iterates BehaviorManager::m_behaviors RB-tree and invokes Behavior::ResolveLinks on each entry,high
+0x96f3e0,sub_96F3E0,BehaviorManager::FinalizeLoadedBehaviors,Clears BehaviorManager::m_isEnabled and resolves all behavior links,high
+0x96f440,g4r_96f440,BehaviorManager::LoadFromFile,"Migrated g4r_96f440 (export g4w3d1_96f440); reads binary behavior file via glf::FileStreamImpl, loads transitions/ActorInputEvents, caches Player/Die/Shutdown/Character behaviors",high
+0x970860,sub_970860,BehaviorManager::RegisterBehavior,Replaces existing Behavior* entry by m_name in BehaviorManager::m_behaviors and sets m_isEnabled = true,high
 0x971d40,sub_971D40,WantedLevelManager::WantedLevelManager,"C1/C2 constructor taking this; sets vtables off_2066928/off_206693C, zeroes 0x70-byte fields, loads Wanted_PoliceConnections",high
 0x971ee0,sub_971EE0,WantedLevelManager::IsValidLevel,Instance method checking 0 <= level < g_wantedLevelCount (giv_wanted_level.xml.bin),high
 0x971f10,sub_971F10,WantedLevelManager::IsMaxLevel,Instance method checking level == g_wantedLevelCount - 1,high
@@ -1077,11 +1108,147 @@ x86_va,old_name,new_name,evidence,confidence
 0x973c70,sub_973C70,WantedLevelManager::RecordCrimeAlert,Records player position into m_crimeAlertPos (+0x60..+0x6b) and g_gameTimeMs into m_crimeAlertTimestampMs (+0x6c); called by 0x5cf420,high
 0x973ce0,sub_973CE0,WantedLevelManager::ClearCrimeAlert,Clears m_crimeAlertTimestampMs (+0x6c = 0); called by 0x911c10,high
 0x973cf0,sub_973CF0,WantedLevelManager::IsWithinRecentCrimeAlert,Checks entity is within 10000 ms and 50 m (25000000.0f cm^2) of m_crimeAlertPos; called by 0x95da80,high
+0x973e20,sub_973E20,CameraManager::setImmediateFov,CameraManager.cpp & CameraImpl.cpp: updates camera node FOV (+328) and stores FOV at CameraManager+0x3c; packed int64_t sub_973E20 forwarder kept,high
+0x974570,g4r_974570,CameraManager::CopyActiveCameraToSceneCamera,CameraImpl.cpp: migrated Direct-Inline g4r_974570; copies active camera world position/rotation and FOV to scene camera node and switches camera,high
+0x974e40,g4r_974e40,CameraManager::SetFollowCameraMode,CameraImpl.cpp: migrated Option-A g4r_974e40 + exported g4w3d1_974e40; transitions active camera to FollowCamera and configures follow mode via sub_BFC860,high
+0x975f90,sub_975F90,DebugPrintSceneNodePosition,"Logs 'Node %s is at position=<%f, %f, %f>' using scene node vslot +48 and sub_5EBF20",high
+0x976230,sub_976230,CinematicManager::CinematicManager,1-arg placement constructor wrapper for CinematicManager,high
+0x976500,sub_976500,UnregisterEventListener13,Queues EventManager listener removal for event 13 (sub_A6C300),high
+0x9765c0,sub_9765C0,CinematicManager::SetAnimControllersTime,Invokes vslot +16 on m_interface80 and m_interface84,high
+0x976610,sub_976610,CinematicManager::SetAnimControllersSpeed,Invokes vslot +80 on m_interface80 and m_interface84,high
+0x976670,sub_976670,CinematicManager::ClearPausedFlag,Clears CinematicManager::m_field19 (+0x19),medium
+0x976690,sub_976690,CinematicManager::IncrementPlaybackLock,Increments m_frameCounter (+0x14); on 0->1 triggers m_playActor (sub_846AB0) or m_stopActor (sub_845570),high
+0x9767d0,sub_9767D0,CinematicManager::HasActivePlaybackLock,Returns m_frameCounter (+0x14) > 0,high
+0x976820,sub_976820,CinematicManager::SetPlayActor,Stores m_playActor (+0x30) and m_actorContext (+0x38),high
+0x976840,sub_976840,CinematicManager::SetStopActor,Stores m_stopActor (+0x34) and m_actorContext (+0x38),high
+0x976860,sub_976860,CinematicManager::UpdateSkipTapHitTest,Queries screen dimensions via sub_B9D330 and tests skip touch rect via dword_20D42C0 vslot +44 into m_isPlaying,medium
+0x976930,sub_976930,CinematicManager::SetAllCharactersCinematicFlag,Iterates world entity list and sets character flag +3376 for all characters (sub_5ECA00),high
+0x9769f0,sub_9769F0,CinematicManager::SetWaitingForFade,Sets CinematicManager::m_field2D (+0x2d) and calls sub_64C700,medium
+0x976a20,sub_976A20,CinematicManager::SyncEntityToCinematicNode,Syncs entity position/rotation to visible Collada scene node or hides it via sub_5D8870 and removes from m_listC8,high
+0x976d00,sub_976D00,CinematicManager::IsAnimationStillRunning,Checks m_interface80 current frame + 1 < frameCount and !m_field1A,high
+0x976d60,g4r_976d60,CinematicManager::ClearCinematicVfx,Migrated g4r_976d60 Direct-Inline; clears VFXManager entries matching tag hash 0xC14EC14E (-1051803314),high
+0x977800,sub_977800,CinematicManager::GetCurrentAnimTime,"Reads float at m_interface80 + 4; x86 fld dword (softfp long double return, G4C=2)",high
+0x977810,sub_977810,CinematicManager::GetAnimDuration,"Calls m_interface80 vslot +40(frameCount - 1); x86 st(0) (softfp long double return, G4C=2)",high
+0x977850,sub_977850,CinematicManager::HasLoadedCinematicScene,Returns m_handle3C (+0x3c) != nullptr,high
+0x977870,sub_977870,GetGlobalCinematicDialog,Returns global dword_20D7650 CinematicDialog instance,high
+0x977890,sub_977890,CinematicDialog::CinematicDialog,"Constructs embedded vox::EmitterHandle (+0x00), 3 COW strings, timers, and idle flag (+0x4a = 1)",high
+0x977950,sub_977950,CinematicDialog::~CinematicDialog,Destroys 3 COW strings and embedded vox::EmitterHandle,high
+0x977a00,sub_977A00,FadeContext::ZeroInit,Zero-initializes 33 bytes of FadeContext (ARM32 alignment-safe memset),high
+0x977a40,sub_977A40,FadeContext::IsFullyOpaque,Returns m_targetState == 2 && m_currentState == 2,high
+0x977a60,sub_977A60,FadeContext::IsFullyTransparent,Returns m_targetState == 0 && m_currentState == 0,high
+0x977a80,sub_977A80,FadeContext::Draw,Syncs m_currentState = m_targetState and calls sub_638290(m_alpha) when non-idle,high
+0x977ac0,sub_977AC0,FadeManager::Draw,P2 FadeManager::Draw() bridge,high
+0x977b30,sub_977B30,FadeManager::IsRenderingFullyOpaque,P2 FadeManager::IsRenderingFullyOpaque(),high
+0x977b50,sub_977B50,FadeManager::IsFullyIdle,P2 FadeManager::IsFullyIdle(),high
+0x980de0,g4r_980de0,Character::FindBlockingVehicleOrCharacter,CameraImpl.cpp: migrated Direct-Inline g4r_980de0; scans vehicle/character lists along path segment to find closest obstacle,high
+0x9826f0,g4r_9826f0,Camera::ClampAngleDeltaDeg,"CameraImpl.cpp: migrated Direct-Inline g4r_9826f0 (bloated 24->3 in sub_9826F0); wraps angle delta to [-180,180] and clamps by maxDelta",high
+0x987b60,g4r_987b60,Character::FlipCoverSide,CameraImpl.cpp: migrated Option-A g4r_987b60 + exported g4w3d1_987b60; toggles cover side state bits (0x1000000/0x2000000) and mirror flag (+1956),high
+0x98a020,g4r_98a020,Camera::getFacing,Camera.cpp: migrated Direct-Inline g4r_98a020 (sret G4Vec3f); returns unit direction from camera position to look-at target,high
+0x98b220,g4r_98b220,SceneCamera::update,"CinematicAndSceneCamera.cpp: migrated Direct-Inline g4r_98b220; updates look-at/node/orbit/target modes, applies 1.0f->20.0f near clamp, and optionally resets camera on completion",high
+0x98e880,g4r_98e880,FPSCamera::enter,"CameraSubclasses.cpp: migrated Direct-Inline g4r_98e880; sets crosshair/HUD state, applies sniper FOV zoom, and aligns target yaw with camera",high
+0x992fc0,sub_992FC0,CinematicManager::~CinematicManager,D0 non-virtual thunk -4 delegating to sub_992FD0,high
+0x992fd0,sub_992FD0,CinematicManager::~CinematicManager,D0 deleting destructor for CinematicManager,high
+0x994620,g4r_994620,Character::AttachWeaponToHand,CameraImpl.cpp: migrated Option-A g4r_994620 (G4C=30) + exported g4w3d1_994620; attaches active weapon mesh to primary (+3852) or alt (+3856) hand bone,high
+0x9947e0,g4r_9947e0,CinematicManager::RestoreEntitiesAfterCinematic,"Migrated g4r_9947e0 (export g4w3d1_9947e0); syncs world entities and player to Collada scene nodes, clears m_listC8",high
+0x997620,sub_997620,CinematicManager::ReleaseCinematicResources,"Releases cinematic entity bindings (dword_20D7670..4), scene handles, both CColladaDatabase slots, and m_cinematicDialog",high
+0x998200,g4r_998200,sub_998200,CharacterAnimAndSpawnTasks.cpp migrated g4r_998200 (sync modular skinned mesh modules & ColorVar1..4 params; Option-A export g4w3d1_998200),high
+0x999100,g4r_999100,sub_999100,CharacterAnimAndSpawnTasks.cpp migrated g4r_999100 (recursive cutscene marker_/go_ attachment resolver into caller vec; Option-A export g4w3d1_999100),high
+0x999b20,g4r_999b20,sub_999B20,"CharacterAnimAndSpawnTasks.cpp migrated g4r_999b20 (recursive cutscene marker_/go_ attachment resolver into global vec dword_20D7670; regparm(eax,edx) Option-A export g4w3d1_999b20)",high
+0x99b4d0,sub_99B4D0,FadeContext::SetState,"Updates FadeContext state (0..3), initial alpha, resets timers, and notifies audio via sub_AB1040",high
+0x99bc10,sub_99BC10,CinematicDialog::Stop,"Stops vox emitter handle, hides active UI dialog via sub_7CCAF0, and sets m_isIdle = 1",high
+0x99c220,sub_99C220,CinematicManager::UpdatePlaybackAndDebugScrub,"Updates scene node animator playback modes, starts cinematic sound emitter, and processes debug keyboard scrubbing",high
+0x99c530,sub_99C530,CinematicManager::StepPlaybackIfReady,Calls UpdatePlaybackAndDebugScrub when !m_field2D and !sub_62ED90(),high
+0x99c9c0,sub_99C9C0,CinematicManager::onEvent,"P2 CinematicManager::onEvent(const IEvent*, const EventManager*)",high
+0x9a5c10,g4r_9a5c10,SceneCamera::init,"CinematicAndSceneCamera.cpp: migrated Direct-Inline g4r_9a5c10; initializes scene camera from RIO node, calls DeclareProperties (vslot +0x60), and resolves position/look-at/FOV",high
+0x9a5f80,sub_9A5F80,FlyingCamera::init,CameraSubclasses.cpp & CameraImpl.cpp: inlined clean body in FlyingCamera::init with 1-line sub_9A5F80 forwarder,high
+0x9a6530,g4r_9a6530,DebugCamera::init,CameraSubclasses.cpp: migrated Direct-Inline g4r_9a6530; resets debug camera orientation/FOV and optionally clones active camera transform,high
+0x9abf10,g4r_9abf10,BehaviorManager::ClearBehaviors,Migrated g4r_9abf10 Direct-Inline; destroys all Behavior* values in m_behaviors and resets RB-tree,high
+0x9abfa0,g4r_9abfa0,BehaviorManager::ClearSingletonBehaviors,Migrated g4r_9abfa0 (export g4w3d1_9abfa0); invokes ClearBehaviors on BehaviorManager::GetInstance(),high
+0x9ac180,sub_9AC180,BehaviorManager::~BehaviorManager,D0 deleting destructor for BehaviorManager,high
+0x9b0ec0,g4r_9b0ec0,CinematicManager::CaptureCameraKeyframe,"Migrated g4r_9b0ec0 (regparm(eax,edx), export g4w3d1_9b0ec0); updates camera ancestor transforms up to m_handle3C and saves pos/target/up into m_vecF4[frameIndex]",high
+0x9b1190,sub_9B1190,CinematicManager::SampleCameraAtTime,Evaluates animation controller + animator at sampleTime and captures camera keyframe into m_vecF4[frameIndex],high
+0x9bc7d0,g4r_9bc7d0,LookupDefaultAnimIdByName,"Migrated g4r_9bc7d0 Direct-Inline; looks up animation ID by signed-char Boost hash_combine (movsx ecx, byte ptr [esi] at x86 0x9bc931) in anim map bucket 0xA347D0D1",high
+0x9c0920,sub_9C0920,VehicleCamera::init,CameraSubclasses.cpp & CameraImpl.cpp: inlined clean body in VehicleCamera::init with 1-line sub_9C0920 forwarder,high
+0x9c44e0,g4r_9c44e0,Character::UpdatePathStuckRecovery,"CameraImpl.cpp: migrated Option-B regparm(eax) g4r_9c44e0 + exported g4w3d1_9c44e0; tracks waypoint progress timers, frustum visibility, and teleports stuck offscreen vehicles",high
+0x9c74e0,sub_9C74E0,UpdateAccelerometerSteeringInput,Applies accelerometer/gyro tilt steering and camera roll when CinematicManager is inactive and GameFlow state == 0x8000,high
+0x9c8890,sub_9C8890,FPSCamera::update,CameraSubclasses.cpp & CameraImpl.cpp: inlined clean body in FPSCamera::update with 1-line sub_9C8890 forwarder,high
+0x9c9240,g4r_9c9240,FPSCamera::exit,"CameraSubclasses.cpp: migrated Direct-Inline g4r_9c9240; restores camera preset FOV, clears HUD sniper flag, and unregisters HUD lock target",high
+0x9c98d0,g4r_9c98d0,DebugCamera::UpdateTouchInput,CameraImpl.cpp: migrated Direct-Inline g4r_9c98d0; queries active touch list via sret vslot +0x4c and updates debug camera orbit/pan/zoom,high
+0x9ce8e0,g4r_9ce8e0,FlyingCamera::update,"CameraSubclasses.cpp: migrated Direct-Inline g4r_9ce8e0; updates aircraft chase camera orbit, touch/gamepad input, quaternion slerp, and collision check",high
+0x9cf9e0,g4r_9cf9e0,VehicleCamera::update,"CameraSubclasses.cpp: migrated Direct-Inline g4r_9cf9e0; updates vehicle chase camera speed/boost curve, auto-center orbit, rear-view flip, and terrain collision",high
+0x9f3350,sub_9F3350,CinematicDialog::PlayEndAnimation,Resolves m_endAnimName via LookupDefaultAnimIdByName and plays single or random-variant end animation on m_speakerCharacter,high
+0x9f34f0,sub_9F34F0,CinematicDialog::Update,"Ticks dialog delay/display/audio timers, triggers end animation when start animation finishes, and stops dialog on expiry or skip",high
+0x9f3aa0,g4r_9f3aa0,CinematicManager::SetPlaybackState,"Migrated g4r_9f3aa0 (G4C=9, export g4w3d1_9f3aa0); transitions cinematic playback state (0/1/3/4), locks/restores WantedLevelManager, hides/restores HUD/VFX/characters",high
+0x9f4720,g4r_9f4720,CinematicManager::StopAndCleanup,"Migrated g4r_9f4720 (export g4w3d1_9f4720); stops cinematic audio, restores entities/camera/gameflow, and releases Collada resources",high
+0x9f6de0,sub_9F6DE0,CinematicManager::Update,"Updates streaming camera keyframe ring buffer ('Animation streaming reset'), playback state machine, fade-out stop check, and global CinematicDialog; g4pad_9f6de0 target",high
+0x9fc980,sub_9FC980,CinematicDialog::ShowSimpleDialog,"Formats '<b>%s:</b> ', maps dialogType 0..29 (DefaultDialog..VehicleDialog), dispatches HUD dialog and starts voice audio",high
+0x9fece0,sub_9FECE0,CinematicDialog::ShowCharacterDialog,Shows speaker-bound HUD dialog with start/variant character animation and voice audio,high
+0xa049d0,sub_A049D0,BindCinematicAnimationStreamHandle,Binds intrusive-refcounted animation stream handle onto its holder slot and marks dirty,medium
+0xa160a0,g4_std::vector_CameraParameters_2b7d80::M_fill_insert,g4_std::vector_CameraParameters_2b7d80::M_fill_insert,CameraImpl.cpp: replaced 650-line unrolled SIMD fill-insert with clean 36-byte CameraParamRaw copy/memmove implementation,high
+0xa18800,sub_A18800,TemplateData::GetName,"Vtable slot [4] (+0x10); calls GetMetaValue(\id\""","false)"""
+0xa18840,sub_A18840,TemplateData::GetParentName,"Vtable slot [5] (+0x14); calls GetMetaValue(\parent-id\""","false)"""
+0xa18880,sub_A18880,TemplateData::GetCppClassName,"Vtable slot [6] (+0x18); calls GetMetaValue(\cpp-class\""","true)"""
 0xa21680,g4r_a21680,xmldata::structures::WantedLevel::Init,WantedLevel vtable slot [0] (off_2068708); initializes all 14 XML fields to defaults,high
 0xa216f0,sub_A216F0,xmldata::structures::WantedLevel::Load,WantedLevel vtable slot [1] (off_2068708); deserializes all 14 fields from StreamBase,high
+0xa23b90,sub_A23B90,TemplateData::DebugPrint,Vtable slot [19] (+0x4c); walks m_valueMap.m_map04 RB-tree (logging stripped),high
 0xa34760,sub_A34760,xmldata::structures::WantedLevel::Unload,WantedLevel vtable slot [2] (off_2068708); clears m_isLoaded and calls Init(),high
+0xa37690,g4r_a37690,GetXmlNodePropertyValue,"Migrated g4r_a37690 (regparm eax=xmlNode, edx=propertyName); exported g4w3d1_a37690; reads <property name=... attr=.../>",high
+0xa39a20,sub_A39A20,TemplateData::GetMeleeStats,Vtable slot [17] (+0x44); applies Melee_WeakStriking and Melee_StrongStriking modifiers,high
+0xa39bf0,sub_A39BF0,TemplateData::GetVehicleStats,Vtable slot [16] (+0x40); applies vehicle speed/accel/health modifiers via sub_8184F0/818410/8185D0,high
+0xa39e90,sub_A39E90,TemplateData::GetProjectileStats,Vtable slot [18] (+0x48); applies Thrown_Damage/Thrown_Range/Thrown_TotalHeld modifiers from projectile table,high
+0xa3a150,sub_A3A150,TemplateData::GetResolvedValue,Vtable slot [23] (+0x5c); resolves keyHash in m_valueMap.m_map04 with optional parent inheritance,high
+0xa3a390,sub_A3A390,TemplateManagerXMLLoader::~TemplateManagerXMLLoader,D0 deleting destructor for TemplateManagerXMLLoader (moved to TemplateManagers.cpp),high
+0xa3a4c0,sub_A3A4C0,TemplateData::InitParent,Vtable slot [21] (+0x54); reads parent-id and resolves m_parentTemplate via TemplateManager,high
+0xa3b2f0,g4r_a3b2f0,CloneValueTreeNode,"Migrated g4r_a3b2f0 (regparm eax,edx); exported g4w3d1_a3b2f0; deep-copies ValueMap RB-tree nodes (0x1C bytes)",high
+0xa3dc80,sub_A3DC80,TemplateData::GetMetaValue,Vtable slot [24] (+0x60); signed-char boost::hash_combine lookup in m_valueMap.m_map1C with parent fallback,high
+0xa3de10,sub_A3DE10,TemplateDataFromXML::TemplateDataFromXML,"C1 ctor for TemplateDataFromXML; base XmlMap(\TemplateData\"") hashes via signed char""",high
+0xa3e010,g4r_a3e010,TemplateDataFromXML::PopulateMetaAttributes,Migrated g4r_a3e010 (Direct-Inline); signed-char boost::hash_combine on XML attributes into m_valueMap.m_map1C,high
+0xa3e880,g4r_a3e880,TemplateManagerXMLLoader::PopulateAllXmlTemplates,"Migrated g4r_a3e880 (Direct-Inline); populates all XML templates (2x signed-char hash loops, \Template was supposed to be XML","but it's not\"""
+0xa3f5c0,sub_A3F5C0,TemplateManagerXMLLoader::FindXmlTemplate,Looks up template in TemplateManager via sub_AB7E90 and checks IsXML(),high
+0xa3f680,g4r_a3f680,TemplateManagerXMLLoader::FindPropertyInParentChain,Migrated g4r_a3f680; exported g4w3d1_a3f680; walks parent-id chain assigning matching XML attribute/property into COW string,high
 0xa54de0,sub_A54DE0,xmldata::WantedLevelTable::Load,Loads giv_wanted_level.xml.bin array into dword_20D9490/dword_20D94A0; called by DataManager.cpp:9601,high
 0xa54f30,sub_A54F30,xmldata::WantedLevelTable::Unload,Unloads and frees WantedLevel array via opDeleteArray,high
+0xa6bf60,sub_A6BF60,EventManager::PlacementNew,Placement-new wrapper for EventManager singleton,high
+0xa6c280,sub_A6C280,EventManager::QueueAddListener,Allocates 20-byte listener op node (add=1) and pushes onto EventManager list at +44,high
+0xa6c300,sub_A6C300,EventManager::QueueRemoveListener,Allocates 20-byte listener op node (add=0) and pushes onto EventManager list at +44,high
+0xa6cc70,sub_A6CC70,VirtualPadController::SetMode,Sets virtual pad mode at +80 and marks dirty flag +84 = 1,medium
+0xa6cd00,sub_A6CD00,VirtualPadController::ComputeStickAngleDeg,Computes stick angle in degrees (atan * rad2deg) in raw or screen-space origin mode,high
+0xa6ce50,sub_A6CE50,VirtualPadController::ComputeStickDistance,"Computes 2D stick magnitude from packed int64_t (x,y); x86 fld dword (softfp long double return)",high
+0xa6d180,sub_A6D180,AIController::AIController,"Initializes double-buffered 2x11 behavior stacks, creates 'AIController' grapher::ActorContext, and registers context->owner mapping in dword_20D7784",high
+0xa6d490,sub_A6D490,AIController::~AIController,"Unregisters ActorContext from dword_20D7784 map, destroys context, and tears down behavior stack slots",high
+0xa6d590,sub_A6D590,AIController::Update,"Evaluates behavior tree transitions, swaps active/next behavior stacks, and ticks active behaviors via sub_96F030",high
+0xa6db00,sub_A6DB00,AIController::SetRootBehavior,Sets m_rootBehavior (+0x08),high
+0xa6db10,sub_A6DB10,AIController::GetRootBehavior,Gets m_rootBehavior (+0x08),high
+0xa6db30,sub_A6DB30,AIController::ClearActiveStacks,Clears all slots in m_activeStacks and current m_nextStacks layer,high
+0xa6dbf0,sub_A6DBF0,AIController::GetActiveStackPath,Concatenates active stack behavior names separated by '.' into explicit 4-byte G4CowStringRaw out* (SysV sret ABI),high
+0xa6dca0,g4r_a6dca0,VirtualPadController::UpdateInput,"Migrated g4r_a6dca0 Direct-Inline; processes stick angle/magnitude, ATV/bike/boat steering, camera offset mode, and on-foot character movement",high
+0xa70dd0,g4r_a70dd0,TemplateManagerXMLLoader::LoadPrimitivesXml,"Migrated g4r_a70dd0 (regparm eax=filePath, edx=xmlDoc) into TemplateManagers.cpp; exported g4w3d1_a70dd0; loads primitives/primitive nodes",high
+0xa72fd0,g4r_a72fd0,TemplateManagerXMLLoader::LoadXmlFile,"Migrated g4r_a72fd0 (Direct-Inline) into TemplateManagers.cpp; allocates 0xC8 xml_document, calls LoadPrimitivesXml, appends to m_xmlFiles",high
+0xa79a70,sub_A79A70,ParseValueMapRecords,Parses 0x1E-delimited key=value and backtick-prefixed meta records into std::deque<ValueMap>; signed-char hash on meta keys,medium
+0xa7a770,sub_A7A770,XmlMap::GetPropertyMap,Returns &s_propertyRegistry[m_classNameHash] from unk_20DCB10 singleton,high
+0xa7a840,sub_A7A840,XmlMap::GetPropertyMapConst,Identical to 0xa7a770; returns property map for m_classNameHash,high
+0xa7a910,sub_A7A910,XmlMap::RegisterProperty,Registers Property* under signed-char lowercased hash in unk_20DCB10; deletes prior Property*; 156 external callers,high
+0xa7ab20,sub_A7AB20,TemplateData::DeclareProperties,Vtable slot [0] (+0x00); registers 14 TemplateData XML properties (type..meleeFierceDamage),high
+0xa7b200,sub_A7B200,XmlMap::HasProperty,Signed-char hash lookup checking whether property exists for m_classNameHash,high
+0xa7b570,sub_A7B570,XmlMap::LoadFromValueMap,Applies ValueMap (with optional parent-id/cpp-class inheritance via TemplateManager) to registered properties; signed-char hash,high
+0xa7ba20,sub_A7BA20,XmlMap::DebugDumpProperties,Iterates class property map in unk_20DCB10 (logging stripped in release),medium
+0xa7bb00,sub_A7BB00,XmlMap::ResetAllPropertiesToDefaults,Calls vslot +24 on every registered Property* for m_classNameHash,high
+0xa7bc00,g4r_a7bc00,XmlMap::SetPropertyByHash,Migrated g4r_a7bc00 (Direct-Inline); looks up Property* by keyHash and calls SetFromString (+12) or ResetToDefault (+24),high
+0xa7bd90,sub_A7BD90,XmlMap::GetPropertyByName,Signed-char hash lookup/insert returning Property* for m_classNameHash,high
+0xa7bf20,sub_A7BF20,XmlMap::GetPropertyHandleByHash,"8-byte sret (ret 0x4); writes {Property*, XmlMap*} looked up by keyHash",high
+0xa7c060,sub_A7C060,XmlMap::GetPropertyHandleByName,"Signed-char hash + 8-byte sret (ret 0x4); writes {Property*, XmlMap*} looked up by name",high
+0xa7c210,sub_A7C210,XmlMap::SetPropertyByName,Signed-char hash lookup; calls SetFromString (+12) if value non-null else ResetToDefault (+24),high
+0xa7c410,sub_A7C410,XmlMap::LoadFromTemplateData,Resolves each registered property via TemplateData::GetResolvedValue (+92) and applies (+16) or resets (+24),high
+0xa7c590,sub_A7C590,XmlMap::WritePropertiesToStream,"Writes formatted property dump (\\\t%s ==> %s\\n\"") to StreamBase via Property::GetValueAsString sret (+8)""",high
+0xa7c810,sub_A7C810,TemplateData::PopulateProps,"Vtable slot [25] (+0x64); declares properties if needed, resets defaults, populates from GetResolvedValue",high
+0xa7cc40,g4r_a7cc40,XmlMap::LoadPropertiesFromXmlNode,"Migrated g4r_a7cc40 (regparm eax=targetObj, edx=xmlNode); exported g4w3d1_a7cc40; signed-char hash; loads parent-id chain then XML properties",high
+0xa7df20,sub_A7DF20,XmlMap::LoadFromXmlNode,Calls LoadPropertiesFromXmlNode if xmlNode is non-empty,high
+0xa7df80,sub_A7DF80,TemplateDataFromXML::PopulateProps,"Vtable slot [25] (+0x64) override; resolves parent-id, ensures properties declared, loads XML properties, populates meta attributes",high
+0xa7e3e0,sub_A7E3E0,XmlMap::LoadFromXmlNodeWithParent,"Calls LoadPropertiesFromXmlNode(target, xmlNode, true) if xmlNode is non-empty",high
+0xa7e480,g4r_a7e480,TemplateManagerXMLLoader::LoadParentPropertiesFromXml,Migrated g4r_a7e480 (Direct-Inline); looks up parent-id XML template and calls LoadPropertiesFromXmlNode,high
+0xa86710,sub_A86710,TemplateDataFromXML::IsValid,Vtable slot [20] (+0x50) override; returns true if m_xmlNode valid or m_propsPopulated,high
+0xa8d9c0,sub_A8D9C0,TemplateData::~TemplateData,D0 deleting destructor bridge for TemplateData,high
+0xa8da40,sub_A8DA40,TemplateDataFromXML::~TemplateDataFromXML,D0 deleting destructor bridge for TemplateDataFromXML,high
 0xa9e890,sub_A9E890,SoundManager::FillInsertSingletonRadioSlots,GCC regparm(1) std::vector<RadioStationSlot>::_M_fill_insert for singleton m_emitters (0x20d4b40); called by SoundManager::SoundManager,high
 0xa9ed00,sub_A9ED00,SoundManager::SoundManager,C1 constructor for singleton SoundManager (vtable off_206A000),high
 0xab06c0,sub_AB06C0,SoundManager::ReconfigurePriorityBanks,Applies device profile priority bank voice caps via vox::VoxSoundPackXML::GetBankInfo and vox::VoxEngine::ReconfigurePriorityBank,high

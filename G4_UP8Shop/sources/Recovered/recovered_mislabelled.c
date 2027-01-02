@@ -503,7 +503,7 @@ extern char g4rx_904550[] __asm__("g4r_904550");
 #define G4C_973df0 ((int32_t (*)(void))((void *)g4sym_973df0))
 #define G4C_97e610 ((int32_t (*)(void))((void *)g4sym_97e610))
 #define G4C_997580 ((int32_t (*)(int32_t))((void *)g4sym_997580))
-extern char g4rx_9abfa0[] __asm__("g4r_9abfa0");
+extern char g4rx_9abfa0[] __asm__("g4w3d1_9abfa0");
 #define G4C_9abfa0 ((int32_t (*)(void))((void *)g4rx_9abfa0))
 extern char g4rx_9c9cc0[] __asm__("g4r_9c9cc0");
 #define G4C_9c9cc0 ((int32_t (*)(int32_t))((void *)g4rx_9c9cc0))

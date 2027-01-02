@@ -1,15 +1,28 @@
 #include "Core/Utils/DecompTypes.h"
 #include "GlitchSceneLegacyDecls.h"
 #include "Game/Camera/FollowCamera.h"
-#include <new>
-#include <new>
 #include "Game/Camera/Camera.h"
 
 #include <cstring>
+#include <new>
 
-// Recovered bodies (sources/Recovered/recovered_havok.c & recovered_flagged.c)
-extern "C" int32_t g4r_965b70(void *g4p_a1, float g4p_a2, float g4p_a3);
-extern "C" float *g4r_98a020(float *g4p_a1, const void *g4p_a2);
+namespace {
+
+constexpr float kAngleDeltaScale = 100.0f;
+
+inline float ReadCameraSetting(size_t offsetBytes)
+{
+    return *reinterpret_cast<const float *>(static_cast<uintptr_t>(dword_20DA1B0) + offsetBytes);
+}
+
+inline const int32_t *GetViewportRect()
+{
+    const uintptr_t app = static_cast<uintptr_t>(static_cast<uint32_t>(sub_B97E20()));
+    const auto *const *viewportHolder = *reinterpret_cast<const int32_t *const *const *>(app + 300u);
+    return *viewportHolder;
+}
+
+} // namespace
 
 void Camera::VerifyLayout()
 {
@@ -165,15 +178,33 @@ void Camera::exit()
 // Binary VA: 0x98a020
 G4Vec3f Camera::getFacing() const
 {
-    G4Vec3f out = { 0.0f, 0.0f, 0.0f };
-    g4r_98a020(&out.x, this);
-    return out;
+    const G4Vec3f &pos = getPosition();
+    const G4Vec3f look = getLookAt();
+    G4Vec3f facing = {
+        look.x - pos.x,
+        look.y - pos.y,
+        look.z - pos.z
+    };
+    sub_5ED3D0(&facing.x);
+    return facing;
 }
 
 // Binary VA: 0x965b70
 void Camera::updateAngles(float dx, float dy)
 {
-    g4r_965b70(this, dx, dy);
+    const int32_t *rectX = GetViewportRect();
+    const float normalizedDx = dx / static_cast<float>(rectX[8] - rectX[6]);
+
+    const int32_t *rectY = GetViewportRect();
+    const float normalizedDy = dy / static_cast<float>(rectY[7] - rectY[5]);
+
+    const float invertX = (ReadCameraSetting(14976u) == -1.0f) ? -1.0f : 1.0f;
+    const float sensX = ReadCameraSetting(14980u);
+    m_angleDeltaX = ((sensX * kAngleDeltaScale) * normalizedDx) * invertX;
+
+    const float invertY = (ReadCameraSetting(14984u) == -1.0f) ? -1.0f : 1.0f;
+    const float sensY = ReadCameraSetting(14988u);
+    m_angleDeltaY = ((kAngleDeltaScale * sensY) * normalizedDy) * invertY;
 }
 
 // Binary VA: 0xa03b40

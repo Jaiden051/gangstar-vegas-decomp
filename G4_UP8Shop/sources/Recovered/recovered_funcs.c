@@ -959,7 +959,7 @@ extern char g4rx_baf000[] __asm__("g4r_baf000");
 #define G4V_5f6700 ((void *)g4sym_5f6700)
 #define G4V_a3a260 ((void *)g4sym_a3a260)
 #define G4V_a3e840 ((void *)g4sym_a3e840)
-extern char g4rx_a3f680[] __asm__("g4r_a3f680");
+extern char g4rx_a3f680[] __asm__("g4w3d1_a3f680");
 #define G4V_a3f680 ((void *)g4rx_a3f680)
 #define G4V_a69470 ((void *)g4sym_a69470)
 #define G4V_a7a270 ((void *)g4rx_a7a270)

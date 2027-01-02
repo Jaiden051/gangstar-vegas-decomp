@@ -4,13 +4,85 @@
 #include "Game/Camera/CameraManager.h"
 #include "Game/Camera/CinematicAndSceneCamera.h"
 #include "Game/CoreStates/PropertyAndPhysicsQuery.h"
+#include "Game/HUD/CHudManager.h"
+
+#include <cmath>
+#include <cstring>
 #include <new>
 
-extern "C" {
-void   g4r_96cc40(void *g4p_arg0);
-float *g4r_9a5c10(float *g4p_arg0, uint32_t *g4p_a1);
-void   g4r_98b220(void *g4p_a1, float g4p_a2);
+namespace {
+
+constexpr float kDegToRadF = 0.017453292f;
+constexpr double kAutoTrackScale = 1.8181818181818181;
+constexpr float kScreenEdgeTrackThreshold = 0.85f;
+constexpr float kSceneCameraResetTrackTimer = 6.0f;
+
+inline void AddSceneNodeRef(void *node)
+{
+    if (node == nullptr)
+        return;
+    const auto *vtable = *reinterpret_cast<const uint32_t *const *>(node);
+    const ptrdiff_t baseOffset = static_cast<ptrdiff_t>(static_cast<int32_t>(vtable[-4]));
+    __sync_add_and_fetch(
+        reinterpret_cast<volatile int32_t *>(reinterpret_cast<char *>(node) + baseOffset + 4),
+        1);
 }
+
+inline G4Vec3f ReadSceneNodeAbsPosition(void *node)
+{
+    G4Vec3f pos = { 0.0f, 0.0f, 0.0f };
+    sub_5EBF20(&pos.x, reinterpret_cast<int *>(node));
+    return pos;
+}
+
+inline const float *GetIdentityMatrix4()
+{
+    if (byte_20D4920 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4920)) != 0)
+    {
+        std::memset(&dword_20D4940, 0, 0x40u);
+        dword_20D4940 = 0x3F800000u; // 1.0f
+        dword_20D4954 = 0x3F800000u;
+        dword_20D4968 = 0x3F800000u;
+        dword_20D497C = 0x3F800000u;
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4920));
+    }
+    return reinterpret_cast<const float *>(&dword_20D4940);
+}
+
+inline const float *GetObjectWorldMatrix(LevelObject *obj)
+{
+    void *sceneNode = G4_VCALL<void *>(obj, 168);
+    if (sceneNode == nullptr)
+        return GetIdentityMatrix4();
+    return G4_VCALL<const float *>(sceneNode, 72);
+}
+
+inline void EnsureInputDeviceSingleton()
+{
+    if (byte_20D32F8 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D32F8)) != 0)
+    {
+        sub_A728F0(&unk_20D3300);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D32F8));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_545B10), &unk_20D3300, &unk_20D1280);
+    }
+}
+
+inline bool IsHudCameraDragActive()
+{
+    CHudManager *hud = CHudManager::GetInstance();
+    const auto *graphicHud = *reinterpret_cast<const uint8_t *const *>(reinterpret_cast<const uint8_t *>(hud) + 40u);
+    const auto *touchStates = *reinterpret_cast<const uint8_t *const *>(graphicHud + 140u);
+    const uint32_t touchIdx = *reinterpret_cast<const uint32_t *>(graphicHud + 144u);
+    return touchIdx <= 3u && touchStates[32u * touchIdx + 1u] != 0;
+}
+
+inline float InvSqrtRefined(float lenSq)
+{
+    const float inv = 1.0f / std::sqrt(lenSq);
+    return ((lenSq * inv * inv) - 3.0f) * (inv * -0.5f);
+}
+
+} // namespace
 
 // ============================================================================
 // CinematicCamera
@@ -65,10 +137,17 @@ void CinematicCamera::init(LevelObject * /*target*/, int /*dir*/, bool /*snap*/)
         m_lookAtObj->m_offset = { 0.0f, 0.0f, 0.0f };
 }
 
-// [6] Binary VA: 0x96cc40 (g4r-backed)
+// [6] Binary VA: 0x96cc40
 void CinematicCamera::update(float /*dt*/)
 {
-    g4r_96cc40(this);
+    // Original v1.8.2f behavior: queries absolute position twice before storing into Camera::m_position (+0x10).
+    (void)ReadSceneNodeAbsPosition(m_cameraNode);
+    Camera::m_position = ReadSceneNodeAbsPosition(m_cameraNode);
+
+    // ARM32 softfp: ICameraSceneNode::getNearValue (vslot +0x13c) returns float via x87 st(0).
+    const float nearValue = static_cast<float>(G4_VCALL<double>(m_cameraNode, 316));
+    if (nearValue == 1.0f)
+        G4_VCALL<void>(m_cameraNode, 336, 20.0f);
 }
 
 // [23] Binary VA: 0xa03c90 (-100[4] thunk 0xa03c80)
@@ -130,33 +209,24 @@ SceneCamera::SceneCamera(const char *className)
     , m_field2BC(0.0f)
     , m_hasCollision(false)
 {
-    g4r_9a5c10(reinterpret_cast<float *>(this), nullptr);
+    SceneCamera::init(nullptr, 0, false);
 
-    auto *lookAt = static_cast<Camera::LookAt *>(Core::Memory::AllocateTracked(0x10u, ((const char *)(uintptr_t)(0)), 0, (1) != 0));
+    auto *lookAt = static_cast<Camera::LookAt *>(Core::Memory::AllocateTracked(0x10u, nullptr, 0, true));
     auto *lookAtNode = static_cast<glitch::scene::CEmptySceneNode::Self *>(
-        Core::Memory::AllocateTracked(0x128u, ((const char *)(uintptr_t)(0)), 0, (1) != 0));
+        Core::Memory::AllocateTracked(0x128u, nullptr, 0, true));
     glitch::scene::CEmptySceneNode::Construct(lookAtNode, 0);
     lookAt->m_object = reinterpret_cast<LevelObject *>(lookAtNode);
-    if (lookAtNode != nullptr)
-    {
-        __sync_add_and_fetch(
-            reinterpret_cast<volatile int32_t *>(
-                reinterpret_cast<char *>(lookAtNode) + *reinterpret_cast<uint32_t *>(*reinterpret_cast<uint32_t *>(lookAtNode) - 16) + 4),
-            1u);
-    }
+    AddSceneNodeRef(lookAtNode);
     lookAt->m_offset = { 0.0f, 0.0f, 0.0f };
     m_lookAtObj = lookAt;
 
     auto *camNode = static_cast<glitch::scene::CEmptySceneNode::Self *>(
-        Core::Memory::AllocateTracked(0x128u, ((const char *)(uintptr_t)(0)), 0, (1) != 0));
+        Core::Memory::AllocateTracked(0x128u, nullptr, 0, true));
     glitch::scene::CEmptySceneNode::Construct(camNode, 0);
     void *newNode = nullptr;
     if (camNode != nullptr)
     {
-        __sync_add_and_fetch(
-            reinterpret_cast<volatile int32_t *>(
-                reinterpret_cast<char *>(camNode) + *reinterpret_cast<uint32_t *>(*reinterpret_cast<uint32_t *>(camNode) - 16) + 4),
-            1u);
+        AddSceneNodeRef(camNode);
         newNode = camNode;
     }
     void *oldNode = m_cameraSceneNode;
@@ -181,16 +251,299 @@ SceneCamera::~SceneCamera()
     // Base ~RioTransformation() and ~Camera() run automatically.
 }
 
-// [5] Binary VA: 0x9a5c10 (g4r-backed)
+// [5] Binary VA: 0x9a5c10
 void SceneCamera::init(LevelObject *target, int /*dir*/, bool /*snap*/)
 {
-    g4r_9a5c10(reinterpret_cast<float *>(this), reinterpret_cast<uint32_t *>(target));
+    LevelObject *resolvedTarget = target;
+    if (resolvedTarget != nullptr
+        && sub_5ECA00(static_cast<int>(reinterpret_cast<uintptr_t>(resolvedTarget)))
+        && static_cast<uint8_t>(sub_5EC9B0(reinterpret_cast<uint32_t *>(resolvedTarget))) != 0)
+    {
+        resolvedTarget = G4_VCALL<LevelObject *>(resolvedTarget, 456);
+    }
+
+    setTarget(resolvedTarget);
+    // Original v1.8.2f behavior: virtual call to slot +0x60 (SceneCamera::DeclareProperties).
+    DeclareProperties();
+
+    if (m_target.ptr != nullptr)
+    {
+        RioTransformation *rio = static_cast<RioTransformation *>(this);
+        const G4Vec3f localPos = G4_VCALL<G4Vec3f>(rio, 52);
+        m_vec258[0] = localPos.x;
+        m_vec258[1] = localPos.y;
+        m_vec258[2] = localPos.z;
+        m_vec258[3] = m_targetPosition.x;
+        m_vec258[4] = m_targetPosition.y;
+        m_vec258[5] = m_targetPosition.z;
+
+        void *targetNode = G4_VCALL<void *>(m_target.ptr, 168);
+        G4_VCALL<void>(targetNode, 104, &m_cameraSceneNode);
+        G4_VCALL<void>(m_cameraSceneNode, 184, &m_vec258[0]);
+
+        void *targetNodeForLookAt = G4_VCALL<void *>(m_target.ptr, 168);
+        G4_VCALL<void>(targetNodeForLookAt, 104, m_lookAtObj);
+        G4_VCALL<void>(m_lookAtObj->m_object, 184, &m_targetPosition);
+
+        m_field29C = 0.0f;
+        m_field2A0 = 0.0f;
+        update(0.0f);
+    }
+
+    if (m_lookAtObj != nullptr)
+    {
+        m_lookAtObj->m_offset = { 0.0f, 0.0f, 0.0f };
+        G4Vec3f lookAtPos = { 0.0f, 0.0f, 0.0f };
+        if (m_lookAtObj->m_object != nullptr)
+        {
+            const G4Vec3f absPos = ReadSceneNodeAbsPosition(m_lookAtObj->m_object);
+            lookAtPos.x = m_lookAtObj->m_offset.x + absPos.x;
+            lookAtPos.y = m_lookAtObj->m_offset.y + absPos.y;
+            lookAtPos.z = m_lookAtObj->m_offset.z + absPos.z;
+        }
+        m_vec274.x = Camera::m_position.x - lookAtPos.x;
+        m_vec274.y = Camera::m_position.y - lookAtPos.y;
+        m_vec274.z = Camera::m_position.z - lookAtPos.z;
+        sub_5ED3D0(&m_vec274.x);
+    }
 }
 
-// [6] Binary VA: 0x98b220 (g4r-backed)
+// [6] Binary VA: 0x98b220
 void SceneCamera::update(float dt)
 {
-    g4r_98b220(this, dt);
+    LevelObject *target = m_target.ptr;
+    if (target == nullptr)
+        return;
+
+    // Advance auto-track cooldown timer stored in m_vec2A8 (current/start/target) + m_field2B4/m_field2B8.
+    m_vec2A8.y = m_vec2A8.x;
+    float timer = m_vec2A8.x - dt;
+    if (timer < 0.0f)
+        timer = 0.0f;
+    m_vec2A8.x = timer;
+
+    if (m_field2B4 != 0.0f)
+    {
+        timer += m_field2B4;
+        m_vec2A8.x = timer;
+        if ((m_field2B8 >= 0.0f) == (m_field2B4 >= 0.0f))
+        {
+            m_field2B8 -= m_field2B4;
+        }
+        else
+        {
+            m_field2B4 = 0.0f;
+            m_field2B8 = 0.0f;
+        }
+    }
+
+    if (timer <= 0.0f)
+    {
+        const uintptr_t player = static_cast<uintptr_t>(static_cast<uint32_t>(sub_8F0680()));
+        if (*reinterpret_cast<const uint8_t *>(player + 3904u) != 0
+            && *reinterpret_cast<const uint32_t *>(player + 2296u) != 0)
+        {
+            m_vec2A8 = { kSceneCameraResetTrackTimer, kSceneCameraResetTrackTimer, kSceneCameraResetTrackTimer };
+            m_field2B4 = 0.0f;
+            m_field2B8 = 0.0f;
+        }
+        target = m_target.ptr;
+    }
+
+    const float camLocalX = m_vec258[0];
+    const float camLocalY = m_vec258[1];
+    const float camLocalZ = m_vec258[2];
+    const float *worldMat = GetObjectWorldMatrix(target);
+
+    const float worldCamX = (camLocalX * worldMat[0]) + (camLocalY * worldMat[4]) + (camLocalZ * worldMat[8]);
+    const float worldCamY = (camLocalX * worldMat[1]) + (camLocalY * worldMat[5]) + (camLocalZ * worldMat[9]);
+    const float worldCamZ = (camLocalX * worldMat[2]) + (camLocalY * worldMat[6]) + (camLocalZ * worldMat[10]);
+
+    const float lookLocalX = m_vec258[3];
+    const float lookLocalY = m_vec258[4];
+    const float lookLocalZ = m_vec258[5];
+    const float *worldMat2 = GetObjectWorldMatrix(m_target.ptr);
+
+    const float dirX = ((lookLocalX * worldMat2[0]) + (lookLocalY * worldMat2[4]) - worldCamX) + (lookLocalZ * worldMat2[8]);
+    const float dirY = ((lookLocalX * worldMat2[1]) + (lookLocalY * worldMat2[5]) - worldCamY) + (lookLocalZ * worldMat2[9]);
+    const float dirZ = ((lookLocalX * worldMat2[2]) + (lookLocalY * worldMat2[6]) - worldCamZ) + (lookLocalZ * worldMat2[10]);
+
+    const float dirLen = std::sqrt((dirY * dirY) + (dirX * dirX) + (dirZ * dirZ));
+    const float invLen = 1.0f / dirLen;
+    const float fwdX = dirX * invLen;
+    const float fwdY = dirY * invLen;
+    const float fwdZ = dirZ * invLen;
+
+    // Build orthonormal right/up basis from forward direction.
+    float rightX = fwdY;
+    float rightY = -fwdX;
+    float upX = rightY * fwdZ;
+    float upY = -(fwdZ * fwdY);
+    float upZ = (fwdY * fwdY) - (fwdX * (-fwdX));
+
+    bool autoTrackActive = false;
+    if (m_vec2A8.x > 0.0f)
+    {
+        const uintptr_t player = static_cast<uintptr_t>(static_cast<uint32_t>(sub_8F0680()));
+        const uint32_t lockTarget = *reinterpret_cast<const uint32_t *>(player + 2296u);
+        if (lockTarget != 0)
+        {
+            void *lockNode = G4_VCALL<void *>(lockTarget, 168);
+            G4Vec3f lockPos = ReadSceneNodeAbsPosition(lockNode);
+            G4Vec3f screenPos = { 0.0f, 0.0f, 0.0f };
+            sub_808700(&screenPos.x, &lockPos.x, 0);
+            if (screenPos.x > kScreenEdgeTrackThreshold || screenPos.x < -kScreenEdgeTrackThreshold
+                || screenPos.y > kScreenEdgeTrackThreshold || screenPos.y < -kScreenEdgeTrackThreshold)
+            {
+                autoTrackActive = true;
+                G4Vec3f toLock = { lockPos.x - worldCamX, lockPos.y - worldCamY, lockPos.z - worldCamZ };
+                sub_5ED3D0(&toLock.x);
+
+                const float projFwd = std::fmin(std::fmax((fwdY * toLock.y) + (fwdX * toLock.x) + (fwdZ * toLock.z), -1.0f), 1.0f);
+                const float projUp = std::fmin(std::fmax((toLock.y * upY) + (toLock.x * upX) + (toLock.z * upZ), -1.0f), 1.0f);
+                const double trackRate = static_cast<double>(dt) * kAutoTrackScale;
+
+                const float pitchDot = std::fmin(std::fmax(
+                    (((upY * projUp) + (fwdY * projFwd)) * fwdY)
+                    + (((upX * projUp) + (fwdX * projFwd)) * fwdX)
+                    + (((upZ * projUp) + (projFwd * fwdZ)) * fwdZ),
+                    -1.0f), 1.0f);
+                const float deltaPitch = static_cast<float>(std::acos(static_cast<double>(pitchDot)) * trackRate);
+                m_angleDeltaY = deltaPitch;
+
+                const float yawDot = std::fmin(std::fmax(
+                    (((fwdY * projUp) + (fwdX * projFwd)) * fwdX)
+                    + (((rightY * projUp) + (fwdY * projFwd)) * fwdY)
+                    + ((projFwd * fwdZ) * fwdZ),
+                    -1.0f), 1.0f);
+                const float deltaYaw = static_cast<float>(std::acos(static_cast<double>(yawDot)) * trackRate);
+                m_angleDeltaX = deltaYaw;
+
+                if (projUp < 0.0f)
+                {
+                    m_angleDeltaX = -deltaYaw;
+                    m_angleDeltaY = -deltaPitch;
+                }
+            }
+        }
+    }
+
+    bool shouldRotate = IsHudCameraDragActive() || autoTrackActive;
+    if (!shouldRotate)
+    {
+        EnsureInputDeviceSingleton();
+        shouldRotate = (byte_20D3368 != 0) || (byte_20D3366 != 0);
+    }
+
+    if (shouldRotate)
+    {
+        float pitchRad = (m_angleDeltaY * kDegToRadF) + m_field29C;
+        const float maxPitchRad = m_maxVerticalAngle * kDegToRadF;
+        if (pitchRad > maxPitchRad)
+            pitchRad = maxPitchRad;
+        else
+            pitchRad = std::fmax(m_minVerticalAngle * kDegToRadF, pitchRad);
+        m_field29C = pitchRad;
+
+        float yawRad = m_field2A0 - (m_angleDeltaX * kDegToRadF);
+        const float maxYawRad = m_maxHorizontalAngle * kDegToRadF;
+        if (yawRad > maxYawRad)
+            yawRad = maxYawRad;
+        else
+            yawRad = std::fmax(kDegToRadF * m_minHorizontalAngle, yawRad);
+        m_field2A0 = yawRad;
+
+        if (yawRad < 0.0f)
+        {
+            upZ = -upZ;
+            upX = -upX;
+            upY = fwdZ * fwdY;
+        }
+        const float halfYaw = std::fabs(yawRad) * 0.5f;
+        const float sinHalfYaw = std::sin(halfYaw);
+        const float cosHalfYaw = std::cos(halfYaw);
+        const float qYawX = sinHalfYaw * upX;
+        const float qYawY = upY * sinHalfYaw;
+        const float qYawZ = upZ * sinHalfYaw;
+
+        if (pitchRad < 0.0f)
+        {
+            rightX = -fwdY;
+            rightY = fwdX;
+        }
+        const float halfPitch = std::fabs(pitchRad) * 0.5f;
+        const float sinHalfPitch = std::sin(halfPitch);
+        const float cosHalfPitch = std::cos(halfPitch);
+        const float qPitchX = sinHalfPitch * rightX;
+        const float qPitchY = rightY * sinHalfPitch;
+
+        float qx = (qPitchX * cosHalfYaw) + (cosHalfPitch * qYawX) - (qPitchY * qYawZ);
+        float qy = (cosHalfYaw * qPitchY) + (qYawZ * qPitchX) + (qYawY * cosHalfPitch);
+        float qz = (qYawX * qPitchY) + (qYawZ * cosHalfPitch) - (qPitchX * qYawY);
+        float qw = (cosHalfYaw * cosHalfPitch) - (qYawX * qPitchX) - (qPitchY * qYawY);
+
+        const float qLenSq = (qy * qy) + (qx * qx) + (qz * qz) + (qw * qw);
+        if (qLenSq != 0.0f)
+        {
+            const float scale = InvSqrtRefined(qLenSq);
+            qx *= scale;
+            qy *= scale;
+            qz *= scale;
+            qw *= scale;
+        }
+
+        // Rotate base forward vector by combined yaw/pitch quaternion.
+        const float cx = (fwdY * qx) - (fwdX * qy);
+        const float cy = (fwdX * qz) - (fwdZ * qx);
+        const float cz = (fwdZ * qy) - (fwdY * qz);
+        const float twoW = qw + qw;
+        G4Vec3f rotatedDir = {
+            (((cx * qy) - (cy * qz)) * 2.0f) + ((cz * twoW) + fwdX),
+            ((twoW * cy) + fwdY) + (((qz * cz) - (cx * qx)) * 2.0f),
+            ((cx * twoW) + fwdZ) + (((qx * cy) - (qy * cz)) * 2.0f)
+        };
+        sub_5ED3D0(&rotatedDir.x);
+        rotatedDir.x *= dirLen;
+        rotatedDir.y *= dirLen;
+        rotatedDir.z *= dirLen;
+
+        // Transform rotated world look-at offset back to target local space.
+        const float *targetMat = GetObjectWorldMatrix(m_target.ptr);
+        const float localX = (targetMat[1] * rotatedDir.y) + (targetMat[0] * rotatedDir.x) + (targetMat[2] * rotatedDir.z);
+        const float localY = (targetMat[5] * rotatedDir.y) + (targetMat[4] * rotatedDir.x) + (targetMat[6] * rotatedDir.z);
+        const float localZ = (rotatedDir.y * targetMat[9]) + (rotatedDir.x * targetMat[8]) + (rotatedDir.z * targetMat[10]);
+
+        G4Vec3f newLookLocal = {
+            localX + m_vec258[0],
+            m_vec258[1] + localY,
+            m_vec258[2] + localZ
+        };
+        G4_VCALL<void>(m_lookAtObj->m_object, 184, &newLookLocal);
+
+        auto *targetNode = G4_VCALL<glitch::scene::ISceneNode::Self *>(m_target.ptr, 168);
+        glitch::scene::ISceneNode::updateAbsolutePosition(targetNode, true);
+
+        m_lookAt = ReadSceneNodeAbsPosition(m_lookAtObj->m_object);
+        const G4Vec3f newCamPos = ReadSceneNodeAbsPosition(m_cameraSceneNode);
+        setPosition(newCamPos);
+        m_angleDeltaX = 0.0f;
+        m_angleDeltaY = 0.0f;
+    }
+    else if (m_target.ptr != nullptr)
+    {
+        auto *targetNode = G4_VCALL<glitch::scene::ISceneNode::Self *>(m_target.ptr, 168);
+        glitch::scene::ISceneNode::updateAbsolutePosition(targetNode, true);
+
+        const G4Vec3f newCamPos = ReadSceneNodeAbsPosition(m_cameraSceneNode);
+        setPosition(newCamPos);
+
+        const G4Vec3f newLookAt = ReadSceneNodeAbsPosition(m_lookAtObj->m_object);
+        m_lookAt = newLookAt;
+        m_vec274.x = newLookAt.x - Camera::m_position.x;
+        m_vec274.y = newLookAt.y - Camera::m_position.y;
+        m_vec274.z = newLookAt.z - Camera::m_position.z;
+        sub_5ED3D0(&m_vec274.x);
+    }
 }
 
 // [17] & -100[39] Binary VA: 0xa03c60 / 0xa03c50
