@@ -2257,9 +2257,7 @@ static int g4_hk_fn_1699C60(int a1)
 // 0x1699c90
 static uint32_t *g4_hk_fn_1699C90()
 {
-  alignas(16) uint8_t _g4_sf[352] = {};
-  typedef uint32_t _g4_t_v1[71];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[272] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkpStorageExtendedMeshShapeMaterialClass,
@@ -2297,11 +2295,11 @@ static uint32_t *g4_hk_fn_1699C90()
     nullptr,
     0,
     3u);
-  hkpStorageExtendedMeshShape::MeshSubpartStorage::Construct(v1);
+  hkpStorageExtendedMeshShape::MeshSubpartStorage::Construct((uint32_t *)obj);
   *(uint32_t *)(unk_2124734) = ((uint32_t)(uintptr_t)("!hkpStorageExtendedMeshShape::MeshSubpartStorage"));
   *(uint32_t *)(unk_2124738) = ((uint32_t)(uintptr_t)(g4_hk_fn_1699C60));
   *(uint32_t *)(unk_212473C) = ((uint32_t)(uintptr_t)(g4_hk_fn_1699BA0));
-  *(uint32_t *)(unk_2124740) = ((uint32_t)(uintptr_t)(v1[0]));
+  *(uint32_t *)(unk_2124740) = ((uint32_t)(uintptr_t)((*(uint32_t *)obj)));
   hkpStorageExtendedMeshShapeMeshSubpartStorageTypeInfo = ((uint32_t)(uintptr_t)("hkpStorageExtendedMeshShapeMeshSubpartStorage"));
   *(uint32_t *)(unk_2124744) = ((uint32_t)(uintptr_t)(104));
   hkClass::Construct(
@@ -2319,11 +2317,11 @@ static uint32_t *g4_hk_fn_1699C90()
     nullptr,
     0,
     2u);
-  hkpStorageExtendedMeshShape::ShapeSubpartStorage::Construct(v1);
+  hkpStorageExtendedMeshShape::ShapeSubpartStorage::Construct((uint32_t *)obj);
   *(uint32_t *)(unk_21246D4) = ((uint32_t)(uintptr_t)("!hkpStorageExtendedMeshShape::ShapeSubpartStorage"));
   *(uint32_t *)(unk_21246D8) = ((uint32_t)(uintptr_t)(g4_hk_fn_1699C30));
   *(uint32_t *)(unk_21246DC) = ((uint32_t)(uintptr_t)(g4_hk_fn_1699BC0));
-  *(uint32_t *)(unk_21246E0) = ((uint32_t)(uintptr_t)(v1[0]));
+  *(uint32_t *)(unk_21246E0) = ((uint32_t)(uintptr_t)((*(uint32_t *)obj)));
   hkpStorageExtendedMeshShapeShapeSubpartStorageTypeInfo = ((uint32_t)(uintptr_t)("hkpStorageExtendedMeshShapeShapeSubpartStorage"));
   *(uint32_t *)(unk_21246E4) = ((uint32_t)(uintptr_t)(44));
   hkClass::Construct(
@@ -2341,12 +2339,12 @@ static uint32_t *g4_hk_fn_1699C90()
     nullptr,
     0,
     0);
-  hkpStorageExtendedMeshShape::Construct((uint32_t *)(uintptr_t)(v1), (uint32_t *)(uintptr_t)(0));
+  hkpStorageExtendedMeshShape::Construct((uint32_t *)obj, (uint32_t *)(uintptr_t)(0));
   hkpStorageExtendedMeshShapeTypeInfo[1] = ((uint32_t)(uintptr_t)("!hkpStorageExtendedMeshShape"));
   hkpStorageExtendedMeshShapeTypeInfo[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_1699C00));
   hkpStorageExtendedMeshShapeTypeInfo[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_1699BE0));
   hkpStorageExtendedMeshShapeTypeInfo[0] = ((uint32_t)(uintptr_t)("hkpStorageExtendedMeshShape"));
-  hkpStorageExtendedMeshShapeTypeInfo[4] = v1[0];
+  hkpStorageExtendedMeshShapeTypeInfo[4] = (*(uint32_t *)obj);
   hkpStorageExtendedMeshShapeTypeInfo[5] = 272;
   return (uint32_t *)(uintptr_t)(hkpStorageExtendedMeshShapeTypeInfo);
 }
@@ -2565,8 +2563,7 @@ static void (**g4_hk_fn_1711FF0(int a1, int a2))(hkpRagdollLimitsData::Self *sel
 // 0x1712090
 static uint32_t *g4_hk_fn_1712090()
 {
-  alignas(16) uint8_t _g4_sf[304] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[224] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkpRagdollLimitsDataAtomsClass,
@@ -2604,7 +2601,7 @@ static uint32_t *g4_hk_fn_1712090()
     nullptr,
     0,
     0);
-  hkpConstraintData::Construct(&v1);
+  hkpConstraintData::Construct((int *)obj);
   (&hkpRagdollLimitsDataTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpRagdollLimitsData"));
   (&hkpRagdollLimitsDataTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_1711FF0));
   (&hkpRagdollLimitsDataTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_1711FD0));
@@ -2711,8 +2708,7 @@ static void (**g4_hk_fn_1712550(uint32_t *a1))(hkpFixedConstraintData::Self *sel
 // 0x17125d0
 static uint32_t *g4_hk_fn_17125D0()
 {
-  alignas(16) uint8_t _g4_sf[288] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[208] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkpFixedConstraintDataAtomsClass,
@@ -2750,7 +2746,7 @@ static uint32_t *g4_hk_fn_17125D0()
     nullptr,
     0,
     0);
-  hkpConstraintData::Construct(&v1);
+  hkpConstraintData::Construct((int *)obj);
   (&hkpFixedConstraintDataTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpFixedConstraintData"));
   (&hkpFixedConstraintDataTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_1712550));
   (&hkpFixedConstraintDataTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_1712530));
@@ -2777,10 +2773,9 @@ static void (**g4_hk_fn_17127B0(uint32_t *a1))(hkpDeformableFixedConstraintData:
 // 0x17127f0
 static void (**g4_hk_fn_17127F0())(hkpDeformableFixedConstraintData::Self *self)
 {
-  alignas(16) uint8_t _g4_sf[432] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[352] = {};
 
-  hkpConstraintData::Construct(&v1);
+  hkpConstraintData::Construct((int *)obj);
   return (void (**) (hkpDeformableFixedConstraintData::Self *self))(uintptr_t)(((uint32_t)(uintptr_t)&off_209D428));
 }
 
@@ -2852,8 +2847,7 @@ static void (**g4_hk_fn_1712A30(uint32_t *a1))(hkpStiffSpringConstraintData::Sel
 // 0x1712ab0
 static uint32_t *g4_hk_fn_1712AB0()
 {
-  alignas(16) uint8_t _g4_sf[176] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[96] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkpStiffSpringConstraintDataAtomsClass,
@@ -2891,7 +2885,7 @@ static uint32_t *g4_hk_fn_1712AB0()
     nullptr,
     0,
     0);
-  hkpConstraintData::Construct(&v1);
+  hkpConstraintData::Construct((int *)obj);
   (&hkpStiffSpringConstraintDataTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpStiffSpringConstraintData"));
   (&hkpStiffSpringConstraintDataTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_1712A30));
   (&hkpStiffSpringConstraintDataTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_1712A10));
@@ -2924,15 +2918,13 @@ static int g4_hk_fn_1712CB0(uint32_t *a1, int a2)
 // 0x1712d00
 static void (**g4_hk_fn_1712D00())(hkpLinearClearanceConstraintData::Self *self)
 {
-  alignas(16) uint8_t _g4_sf[368] = {};
-  typedef void (**_g4_t_v1)(hkpLinearClearanceConstraintData::Self *);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
-  int &v2 = *reinterpret_cast<int *>(_g4_sf + 16u);
+  alignas(16) uint8_t obj[288] = {};
+  typedef void (**VptrFn)(hkpLinearClearanceConstraintData::Self *);
 
-  hkpConstraintData::Construct(&v1);
-  v1 = reinterpret_cast<std::remove_reference<decltype(v1)>::type>(&off_209D688);
-  hkpLinearClearanceConstraintData::Atoms::Construct((int)(uintptr_t)(&v2), 0);
-  return v1;
+  hkpConstraintData::Construct(obj);
+  *reinterpret_cast<VptrFn *>(obj) = reinterpret_cast<VptrFn>(&off_209D688);
+  hkpLinearClearanceConstraintData::Atoms::Construct((int)(uintptr_t)((obj + 16)), 0);
+  return *reinterpret_cast<VptrFn *>(obj);
 }
 
 // 0x1712da0
@@ -3003,8 +2995,7 @@ static void (**g4_hk_fn_1712F60(uint32_t *a1))(hkpPulleyConstraintData::Self *se
 // 0x1712fe0
 static uint32_t *g4_hk_fn_1712FE0()
 {
-  alignas(16) uint8_t _g4_sf[208] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[128] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkpPulleyConstraintDataAtomsClass,
@@ -3042,7 +3033,7 @@ static uint32_t *g4_hk_fn_1712FE0()
     nullptr,
     0,
     0);
-  hkpConstraintData::Construct(&v1);
+  hkpConstraintData::Construct((int *)obj);
   (&hkpPulleyConstraintDataTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpPulleyConstraintData"));
   (&hkpPulleyConstraintDataTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_1712F60));
   (&hkpPulleyConstraintDataTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_1712F40));
@@ -3096,8 +3087,7 @@ static uint32_t *g4_hk_fn_1713220(uint32_t *a1, int a2)
 // 0x17132b0
 static uint32_t *g4_hk_fn_17132B0()
 {
-  alignas(16) uint8_t _g4_sf[288] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[208] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkpWheelFrictionConstraintDataRuntimeClass,
@@ -3156,7 +3146,7 @@ static uint32_t *g4_hk_fn_17132B0()
     nullptr,
     0,
     0);
-  hkpConstraintData::Construct(&v1);
+  hkpConstraintData::Construct((int *)obj);
   (&hkpWheelFrictionConstraintDataTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpWheelFrictionConstraintData"));
   (&hkpWheelFrictionConstraintDataTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_17131C0));
   (&hkpWheelFrictionConstraintDataTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_17131A0));
@@ -3183,8 +3173,7 @@ static void (**g4_hk_fn_1713530(uint32_t *a1))(hkpRotationalConstraintData::Self
 // 0x17135b0
 static uint32_t *g4_hk_fn_17135B0()
 {
-  alignas(16) uint8_t _g4_sf[224] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[144] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkpRotationalConstraintDataAtomsClass,
@@ -3222,7 +3211,7 @@ static uint32_t *g4_hk_fn_17135B0()
     nullptr,
     0,
     0);
-  hkpConstraintData::Construct(&v1);
+  hkpConstraintData::Construct((int *)obj);
   (&hkpRotationalConstraintDataTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpRotationalConstraintData"));
   (&hkpRotationalConstraintDataTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_1713530));
   (&hkpRotationalConstraintDataTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_1713510));
@@ -3331,8 +3320,7 @@ static void (**g4_hk_fn_1715610(uint32_t *a1))(hkpCogWheelConstraintData::Self *
 // 0x1715690
 static uint32_t *g4_hk_fn_1715690()
 {
-  alignas(16) uint8_t _g4_sf[256] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[176] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkpCogWheelConstraintDataAtomsClass,
@@ -3370,7 +3358,7 @@ static uint32_t *g4_hk_fn_1715690()
     nullptr,
     0,
     0);
-  hkpConstraintData::Construct(&v1);
+  hkpConstraintData::Construct((int *)obj);
   (&hkpCogWheelConstraintDataTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpCogWheelConstraintData"));
   (&hkpCogWheelConstraintDataTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_1715610));
   (&hkpCogWheelConstraintDataTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_17155F0));
@@ -3397,8 +3385,7 @@ static void (**g4_hk_fn_1715870(uint32_t *a1))(hkpBallAndSocketConstraintData::S
 // 0x17158f0
 static uint32_t *g4_hk_fn_17158F0()
 {
-  alignas(16) uint8_t _g4_sf[176] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[96] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkpBallAndSocketConstraintDataAtomsClass,
@@ -3436,7 +3423,7 @@ static uint32_t *g4_hk_fn_17158F0()
     nullptr,
     0,
     0);
-  hkpConstraintData::Construct(&v1);
+  hkpConstraintData::Construct((int *)obj);
   (&hkpBallAndSocketConstraintDataTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpBallAndSocketConstraintData"));
   (&hkpBallAndSocketConstraintDataTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_1715870));
   (&hkpBallAndSocketConstraintDataTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_1715850));
@@ -3463,8 +3450,7 @@ static void (**g4_hk_fn_1715B20(uint32_t *a1))(hkpRackAndPinionConstraintData::S
 // 0x1715ba0
 static uint32_t *g4_hk_fn_1715BA0()
 {
-  alignas(16) uint8_t _g4_sf[256] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[176] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkpRackAndPinionConstraintDataAtomsClass,
@@ -3502,7 +3488,7 @@ static uint32_t *g4_hk_fn_1715BA0()
     nullptr,
     0,
     0);
-  hkpConstraintData::Construct(&v1);
+  hkpConstraintData::Construct((int *)obj);
   (&hkpRackAndPinionConstraintDataTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpRackAndPinionConstraintData"));
   (&hkpRackAndPinionConstraintDataTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_1715B20));
   (&hkpRackAndPinionConstraintDataTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_1715B00));
@@ -3529,8 +3515,7 @@ static void (**g4_hk_fn_1715D80(uint32_t *a1))(hkpHingeConstraintData::Self *sel
 // 0x1715e00
 static uint32_t *g4_hk_fn_1715E00()
 {
-  alignas(16) uint8_t _g4_sf[288] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[208] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkpHingeConstraintDataAtomsClass,
@@ -3568,7 +3553,7 @@ static uint32_t *g4_hk_fn_1715E00()
     nullptr,
     0,
     0);
-  hkpConstraintData::Construct(&v1);
+  hkpConstraintData::Construct((int *)obj);
   (&hkpHingeConstraintDataTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpHingeConstraintData"));
   (&hkpHingeConstraintDataTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_1715D80));
   (&hkpHingeConstraintDataTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_1715D60));
@@ -3595,8 +3580,7 @@ static void (**g4_hk_fn_17161B0(uint32_t *a1))(hkpPointToPlaneConstraintData::Se
 // 0x1716230
 static uint32_t *g4_hk_fn_1716230()
 {
-  alignas(16) uint8_t _g4_sf[256] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[176] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkpPointToPlaneConstraintDataAtomsClass,
@@ -3634,7 +3618,7 @@ static uint32_t *g4_hk_fn_1716230()
     nullptr,
     0,
     0);
-  hkpConstraintData::Construct(&v1);
+  hkpConstraintData::Construct((int *)obj);
   (&hkpPointToPlaneConstraintDataTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpPointToPlaneConstraintData"));
   (&hkpPointToPlaneConstraintDataTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_17161B0));
   (&hkpPointToPlaneConstraintDataTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_1716190));
@@ -3681,10 +3665,9 @@ static void (**g4_hk_fn_17164D0(uint32_t *a1))(hkpWheelConstraintData::Self *sel
 // 0x1716510
 static void (**g4_hk_fn_1716510())(hkpWheelConstraintData::Self *self)
 {
-  alignas(16) uint8_t _g4_sf[464] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[384] = {};
 
-  hkpConstraintData::Construct(&v1);
+  hkpConstraintData::Construct((int *)obj);
   return (void (**) (hkpWheelConstraintData::Self *self))(uintptr_t)(((uint32_t)(uintptr_t)&off_209D748));
 }
 
@@ -3761,8 +3744,7 @@ static hkpBridgeConstraintAtom::Self *g4_hk_fn_17174A0(int a1, int a2)
 // 0x1717520
 static uint32_t *g4_hk_fn_1717520()
 {
-  alignas(16) uint8_t _g4_sf[256] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[176] = {};
 
   *(uint32_t *)(unk_20C7C90) = ((uint32_t)(uintptr_t)((&hkpPointToPathConstraintDataOrientationConstraintTypeEnum)[0]));
   hkClass::Construct(
@@ -3780,7 +3762,7 @@ static uint32_t *g4_hk_fn_1717520()
     nullptr,
     0,
     0);
-  hkpConstraintData::Construct(&v1);
+  hkpConstraintData::Construct((int *)obj);
   (&hkpPointToPathConstraintDataTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpPointToPathConstraintData"));
   (&hkpPointToPathConstraintDataTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_17174A0));
   (&hkpPointToPathConstraintDataTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_1717480));
@@ -4492,15 +4474,13 @@ static int g4_hk_fn_171AFC0(uint32_t *a1, int a2)
 // 0x171b010
 static void (**g4_hk_fn_171B010())(hkpLimitedHingeConstraintData::Self *self)
 {
-  alignas(16) uint8_t _g4_sf[352] = {};
-  typedef void (**_g4_t_v1)(hkpLimitedHingeConstraintData::Self *);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
-  int &v2 = *reinterpret_cast<int *>(_g4_sf + 16u);
+  alignas(16) uint8_t obj[272] = {};
+  typedef void (**VptrFn)(hkpLimitedHingeConstraintData::Self *);
 
-  hkpConstraintData::Construct(&v1);
-  v1 = reinterpret_cast<std::remove_reference<decltype(v1)>::type>(&off_209D7C8);
-  hkpLimitedHingeConstraintData::Atoms::Construct((uint16_t *)(uintptr_t)(&v2), 0);
-  return v1;
+  hkpConstraintData::Construct(obj);
+  *reinterpret_cast<VptrFn *>(obj) = reinterpret_cast<VptrFn>(&off_209D7C8);
+  hkpLimitedHingeConstraintData::Atoms::Construct((uint16_t *)(uintptr_t)((obj + 16)), 0);
+  return *reinterpret_cast<VptrFn *>(obj);
 }
 
 // 0x171b0b0
@@ -4571,8 +4551,7 @@ static void (**g4_hk_fn_171B270(uint32_t *a1))(hkpHingeLimitsData::Self *self)
 // 0x171b2f0
 static uint32_t *g4_hk_fn_171B2F0()
 {
-  alignas(16) uint8_t _g4_sf[240] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[160] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkpHingeLimitsDataAtomsClass,
@@ -4610,7 +4589,7 @@ static uint32_t *g4_hk_fn_171B2F0()
     nullptr,
     0,
     0);
-  hkpConstraintData::Construct(&v1);
+  hkpConstraintData::Construct((int *)obj);
   (&hkpHingeLimitsDataTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpHingeLimitsData"));
   (&hkpHingeLimitsDataTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_171B270));
   (&hkpHingeLimitsDataTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_171B250));
@@ -4668,11 +4647,10 @@ static int g4_hk_fn_171BD50(int a1, int a2)
 // 0x171be30
 static int g4_hk_fn_171BE30()
 {
-  alignas(16) uint8_t _g4_sf[464] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[384] = {};
 
-  hkpRagdollConstraintData::Construct((int)&v1, 0);
-  return v1;
+  hkpRagdollConstraintData::Construct((int)(uintptr_t)obj, 0);
+  return *(int *)obj;
 }
 
 // 0x171beb0
@@ -4789,10 +4767,8 @@ static int g4_hk_fn_171DD80(uint32_t *a1, int a2)
 // 0x171de10
 static uint32_t *g4_hk_fn_171DE10()
 {
-  alignas(16) uint8_t _g4_sf[336] = {};
-  typedef void (**_g4_t_v1)(hkpPrismaticConstraintData::Self *);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
-  int &v2 = *reinterpret_cast<int *>(_g4_sf + 16u);
+  alignas(16) uint8_t obj[256] = {};
+  typedef void (**VptrFn)(hkpPrismaticConstraintData::Self *);
 
   hkClass::Construct(
     (hkClass::Self *)&hkpPrismaticConstraintDataAtomsClass,
@@ -4830,14 +4806,14 @@ static uint32_t *g4_hk_fn_171DE10()
     nullptr,
     0,
     0);
-  hkpConstraintData::Construct(&v1);
-  v1 = reinterpret_cast<std::remove_reference<decltype(v1)>::type>(&off_209DC08);
-  hkpPrismaticConstraintData::Atoms::Construct((int)(uintptr_t)(&v2), 0);
+  hkpConstraintData::Construct(obj);
+  *reinterpret_cast<VptrFn *>(obj) = reinterpret_cast<VptrFn>(&off_209DC08);
+  hkpPrismaticConstraintData::Atoms::Construct((int)(uintptr_t)((obj + 16)), 0);
   (&hkpPrismaticConstraintDataTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpPrismaticConstraintData"));
   (&hkpPrismaticConstraintDataTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_171DD80));
   (&hkpPrismaticConstraintDataTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_171DD30));
   (&hkpPrismaticConstraintDataTypeInfo)[0] = ((uint32_t)(uintptr_t)("hkpPrismaticConstraintData"));
-  (&hkpPrismaticConstraintDataTypeInfo)[4] = ((uint32_t)(uintptr_t)(v1));
+  (&hkpPrismaticConstraintDataTypeInfo)[4] = (*(uint32_t *)obj);
   (&hkpPrismaticConstraintDataTypeInfo)[5] = 256;
   return (uint32_t *)(&hkpPrismaticConstraintDataTypeInfo);
 }
@@ -4991,8 +4967,7 @@ static void (**g4_hk_fn_172AF30(uint32_t *a1, int a2))(hkpAabbPhantom::Self *sel
 // 0x172aff0
 static uint32_t *g4_hk_fn_172AFF0()
 {
-  alignas(16) uint8_t _g4_sf[288] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[208] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkpAabbPhantomClass,
@@ -5009,7 +4984,7 @@ static uint32_t *g4_hk_fn_172AFF0()
     nullptr,
     0,
     0);
-  hkpWorldObject::Construct(&v1, 0);
+  hkpWorldObject::Construct((int *)obj, 0);
   (&hkpAabbPhantomTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpAabbPhantom"));
   (&hkpAabbPhantomTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_172AF30));
   (&hkpAabbPhantomTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_172AF10));
@@ -5149,11 +5124,10 @@ static int g4_hk_fn_172B5A0(int a1)
 // 0x172b5d0
 static int g4_hk_fn_172B5D0()
 {
-  alignas(16) uint8_t _g4_sf[976] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[896] = {};
 
-  hkpWorld::Construct((int)(uintptr_t)(&v1));
-  return v1;
+  hkpWorld::Construct((int)(uintptr_t)obj);
+  return *(int *)obj;
 }
 
 // 0x172b630
@@ -5269,9 +5243,7 @@ static int g4_hk_fn_172B960(hkpConstraintData::Self *a1, int a2)
 // 0x172b9b0
 static uint32_t *g4_hk_fn_172B9B0()
 {
-  alignas(16) uint8_t _g4_sf[128] = {};
-  typedef uint32_t _g4_t_v1[14];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[48] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkpBreakableConstraintDataClass,
@@ -5288,12 +5260,12 @@ static uint32_t *g4_hk_fn_172B9B0()
     (const hkCustomAttributes::Self *)((uint32_t)(uintptr_t)&off_203B6A8),
     0,
     2u);
-  hkpBreakableConstraintData::Construct((hkpConstraintData::Self **)(uintptr_t)((hkpConstraintData::Self *)v1), 0);
+  hkpBreakableConstraintData::Construct((hkpConstraintData::Self **)(uintptr_t)((hkpConstraintData::Self *)obj), 0);
   (&hkpBreakableConstraintDataTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpBreakableConstraintData"));
   (&hkpBreakableConstraintDataTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_172B960));
   (&hkpBreakableConstraintDataTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_172B940));
   (&hkpBreakableConstraintDataTypeInfo)[0] = ((uint32_t)(uintptr_t)("hkpBreakableConstraintData"));
-  (&hkpBreakableConstraintDataTypeInfo)[4] = v1[0];
+  (&hkpBreakableConstraintDataTypeInfo)[4] = (*(uint32_t *)obj);
   (&hkpBreakableConstraintDataTypeInfo)[5] = 48;
   return (uint32_t *)(&hkpBreakableConstraintDataTypeInfo);
 }
@@ -5512,9 +5484,7 @@ static int g4_hk_fn_1751FB0(hkpConstraintData::Self *a1, int a2)
 // 0x1752020
 static uint32_t *g4_hk_fn_1752020()
 {
-  alignas(16) uint8_t _g4_sf[144] = {};
-  typedef uint32_t _g4_t_v1[18];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[64] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkpStiffSpringChainDataConstraintInfoClass,
@@ -5552,12 +5522,12 @@ static uint32_t *g4_hk_fn_1752020()
     nullptr,
     0,
     0);
-  hkpStiffSpringChainData::Construct((hkpConstraintData::Self **)(uintptr_t)((hkpConstraintData::Self *)v1), 0);
+  hkpStiffSpringChainData::Construct((hkpConstraintData::Self **)(uintptr_t)((hkpConstraintData::Self *)obj), 0);
   (&hkpStiffSpringChainDataTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpStiffSpringChainData"));
   (&hkpStiffSpringChainDataTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_1751FB0));
   (&hkpStiffSpringChainDataTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_1751F90));
   (&hkpStiffSpringChainDataTypeInfo)[0] = ((uint32_t)(uintptr_t)("hkpStiffSpringChainData"));
-  (&hkpStiffSpringChainDataTypeInfo)[4] = v1[0];
+  (&hkpStiffSpringChainDataTypeInfo)[4] = (*(uint32_t *)obj);
   (&hkpStiffSpringChainDataTypeInfo)[5] = 64;
   return (uint32_t *)(&hkpStiffSpringChainDataTypeInfo);
 }
@@ -5577,11 +5547,10 @@ static void (**g4_hk_fn_1752A80(int a1, int a2))(hkpKeyframedRigidMotion::Self *
 // 0x1752ab0
 static int g4_hk_fn_1752AB0()
 {
-  alignas(16) uint8_t _g4_sf[624] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[544] = {};
 
-  hkpEntity::Construct((int)&v1, 0);
-  return v1;
+  hkpEntity::Construct((int)(uintptr_t)obj, 0);
+  return *(int *)obj;
 }
 
 // 0x1752af0
@@ -5912,10 +5881,9 @@ static int g4_hk_fn_175B050(int (***a1)(uint32_t))
 // 0x175b070
 static void (**g4_hk_fn_175B070())(hkpCachingShapePhantom::Self *self)
 {
-  alignas(16) uint8_t _g4_sf[432] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[352] = {};
 
-  hkpWorldObject::Construct((int)&v1, 0);
+  hkpWorldObject::Construct((int)(uintptr_t)obj, 0);
   return (void (**) (hkpCachingShapePhantom::Self *self))(uintptr_t)(((uint32_t)(uintptr_t)&off_209FEE8));
 }
 
@@ -6002,9 +5970,7 @@ static int g4_hk_fn_175DE30(hkpConstraintData::Self *a1, int a2)
 // 0x175dea0
 static uint32_t *g4_hk_fn_175DEA0()
 {
-  alignas(16) uint8_t _g4_sf[144] = {};
-  typedef uint32_t _g4_t_v1[18];
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[64] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkpBallSocketChainDataConstraintInfoClass,
@@ -6042,12 +6008,12 @@ static uint32_t *g4_hk_fn_175DEA0()
     nullptr,
     0,
     1u);
-  hkpBallSocketChainData::Construct((hkpConstraintData::Self **)(uintptr_t)((hkpConstraintData::Self *)v1), 0);
+  hkpBallSocketChainData::Construct((hkpConstraintData::Self **)(uintptr_t)((hkpConstraintData::Self *)obj), 0);
   (&hkpBallSocketChainDataTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpBallSocketChainData"));
   (&hkpBallSocketChainDataTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_175DE30));
   (&hkpBallSocketChainDataTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_175DE10));
   (&hkpBallSocketChainDataTypeInfo)[0] = ((uint32_t)(uintptr_t)("hkpBallSocketChainData"));
-  (&hkpBallSocketChainDataTypeInfo)[4] = v1[0];
+  (&hkpBallSocketChainDataTypeInfo)[4] = (*(uint32_t *)obj);
   (&hkpBallSocketChainDataTypeInfo)[5] = 64;
   return (uint32_t *)(&hkpBallSocketChainDataTypeInfo);
 }
@@ -6087,8 +6053,7 @@ static float *g4_hk_fn_175F4A0(float *a1, int a2)
 // 0x175f4f0
 static uint32_t *g4_hk_fn_175F4F0()
 {
-  alignas(16) uint8_t _g4_sf[320] = {};
-  float &v1 = *reinterpret_cast<float *>(_g4_sf + 0u);
+  alignas(16) uint32_t obj[60] = {};
 
   dword_20C8370 = ((uint32_t)(uintptr_t)(hkpWorldCinfoBroadPhaseTypeEnum));
   dword_20C8388 = ((uint32_t)(uintptr_t)(hkpWorldCinfoBroadPhaseBorderBehaviourEnum));
@@ -6109,12 +6074,12 @@ static uint32_t *g4_hk_fn_175F4F0()
     nullptr,
     0,
     0x12u);
-  hkpWorldCinfo::Construct(&v1, 0);
+  hkpWorldCinfo::Construct((float *)obj, 0);
   (&hkpWorldCinfoTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpWorldCinfo"));
   (&hkpWorldCinfoTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_175F4A0));
   (&hkpWorldCinfoTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_175F480));
   (&hkpWorldCinfoTypeInfo)[0] = ((uint32_t)(uintptr_t)("hkpWorldCinfo"));
-  *(float *)&(&hkpWorldCinfoTypeInfo)[4] = v1;
+  (&hkpWorldCinfoTypeInfo)[4] = obj[0];
   (&hkpWorldCinfoTypeInfo)[5] = 240;
   return (uint32_t *)(&hkpWorldCinfoTypeInfo);
 }
@@ -6180,8 +6145,7 @@ static int g4_hk_fn_1763740(int a1, int a2)
 // 0x1763790
 static uint32_t *g4_hk_fn_1763790()
 {
-  alignas(16) uint8_t _g4_sf[128] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[48] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkpExtendedMeshShapeBreakableMaterialClass,
@@ -6198,12 +6162,12 @@ static uint32_t *g4_hk_fn_1763790()
     nullptr,
     0,
     0);
-  hkpExtendedMeshShapeBreakableMaterial::Construct((uint32_t *)(uintptr_t)(&v1));
+  hkpExtendedMeshShapeBreakableMaterial::Construct((uint32_t *)obj);
   (&hkpExtendedMeshShapeBreakableMaterialTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpExtendedMeshShapeBreakableMaterial"));
   (&hkpExtendedMeshShapeBreakableMaterialTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_1763740));
   (&hkpExtendedMeshShapeBreakableMaterialTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_1763720));
   (&hkpExtendedMeshShapeBreakableMaterialTypeInfo)[0] = ((uint32_t)(uintptr_t)("hkpExtendedMeshShapeBreakableMaterial"));
-  (&hkpExtendedMeshShapeBreakableMaterialTypeInfo)[4] = ((uint32_t)(uintptr_t)(v1));
+  (&hkpExtendedMeshShapeBreakableMaterialTypeInfo)[4] = (*(uint32_t *)obj);
   (&hkpExtendedMeshShapeBreakableMaterialTypeInfo)[5] = 36;
   return (uint32_t *)(&hkpExtendedMeshShapeBreakableMaterialTypeInfo);
 }
@@ -6269,8 +6233,7 @@ static int g4_hk_fn_17686C0(int a1, int a2)
 // 0x1768710
 static uint32_t *g4_hk_fn_1768710()
 {
-  alignas(16) uint8_t _g4_sf[128] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[48] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkpListShapeBreakableMaterialClass,
@@ -6287,12 +6250,12 @@ static uint32_t *g4_hk_fn_1768710()
     nullptr,
     0,
     0);
-  hkpListShapeBreakableMaterial::Construct((uint32_t *)(uintptr_t)(&v1));
+  hkpListShapeBreakableMaterial::Construct((uint32_t *)obj);
   (&hkpListShapeBreakableMaterialTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpListShapeBreakableMaterial"));
   (&hkpListShapeBreakableMaterialTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_17686C0));
   (&hkpListShapeBreakableMaterialTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_17686A0));
   (&hkpListShapeBreakableMaterialTypeInfo)[0] = ((uint32_t)(uintptr_t)("hkpListShapeBreakableMaterial"));
-  (&hkpListShapeBreakableMaterialTypeInfo)[4] = ((uint32_t)(uintptr_t)(v1));
+  (&hkpListShapeBreakableMaterialTypeInfo)[4] = (*(uint32_t *)obj);
   (&hkpListShapeBreakableMaterialTypeInfo)[5] = 36;
   return (uint32_t *)(&hkpListShapeBreakableMaterialTypeInfo);
 }
@@ -6448,8 +6411,7 @@ static int g4_hk_fn_178DC40(int a1, int a2)
 // 0x178dc90
 static uint32_t *g4_hk_fn_178DC90()
 {
-  alignas(16) uint8_t _g4_sf[304] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[224] = {};
 
   *(uint32_t *)(unk_20C88A0) = ((uint32_t)(uintptr_t)(hkpWeldingUtilityWeldingTypeEnum[0]));
   hkClass::Construct(
@@ -6467,12 +6429,12 @@ static uint32_t *g4_hk_fn_178DC90()
     nullptr,
     0,
     2u);
-  hkpBvCompressedMeshShape::ConstructLegacy(&v1, 0);
+  hkpBvCompressedMeshShape::ConstructLegacy((int *)obj, 0);
   (&hkpBvCompressedMeshShapeTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpBvCompressedMeshShape"));
   (&hkpBvCompressedMeshShapeTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_178DC40));
   (&hkpBvCompressedMeshShapeTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_178DC20));
   (&hkpBvCompressedMeshShapeTypeInfo)[0] = ((uint32_t)(uintptr_t)("hkpBvCompressedMeshShape"));
-  (&hkpBvCompressedMeshShapeTypeInfo)[4] = ((uint32_t)(uintptr_t)(v1));
+  (&hkpBvCompressedMeshShapeTypeInfo)[4] = (*(uint32_t *)obj);
   (&hkpBvCompressedMeshShapeTypeInfo)[5] = 224;
   return (uint32_t *)(&hkpBvCompressedMeshShapeTypeInfo);
 }
@@ -6753,8 +6715,7 @@ static int g4_hk_fn_180CBB0(uint32_t *a1)
   int v10;
   int v11;
   int result;
-  alignas(16) uint8_t _g4_sf[96] = {};
-  uint32_t * &v13 = *reinterpret_cast<uint32_t * *>(_g4_sf + 0u);
+  uint32_t *v13;
 
   v1 = a1[32];
   a1[31] = 0;
@@ -6914,8 +6875,7 @@ static int g4_hk_fn_1818FF0(uint32_t *a1)
   int v10;
   int v11;
   int result;
-  alignas(16) uint8_t _g4_sf[96] = {};
-  uint32_t * &v13 = *reinterpret_cast<uint32_t * *>(_g4_sf + 0u);
+  uint32_t *v13;
 
   v1 = a1[32];
   a1[31] = 0;
@@ -7547,10 +7507,9 @@ static uint8_t *g4_hk_fn_1828AF0(int a1, int a2)
 // 0x1828b30
 static void (**g4_hk_fn_1828B30())(hkpSerializedAgentNnEntry::Self *self)
 {
-  alignas(16) uint8_t _g4_sf[400] = {};
-  char &v1 = *reinterpret_cast<char *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[320] = {};
 
-  hkpSimpleContactConstraintAtom::Construct((uint8_t *)(uintptr_t)(&v1), 0);
+  hkpSimpleContactConstraintAtom::Construct(obj, 0);
   return (void (**) (hkpSerializedAgentNnEntry::Self *self))(uintptr_t)(((uint32_t)(uintptr_t)&off_20A1B48));
 }
 
@@ -8056,11 +8015,9 @@ static int g4_hk_fn_182FC40(int a1, int a2)
   int v9;
   int v10;
   int v11;
-  alignas(16) uint8_t _g4_sf[112] = {};
-  typedef void (**_g4_t_v12)(hkpBallGun::Self *);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  int &v13 = *reinterpret_cast<int *>(_g4_sf + 4u);
-  size_t &v14 = *reinterpret_cast<size_t *>(_g4_sf + 8u);
+  void (**v12)(hkpBallGun::Self *);
+  int v13;
+  size_t v14;
 
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_20A35C8);
   hkStringPtr::Construct();
@@ -8300,8 +8257,7 @@ static int g4_hk_fn_18313B0(int a1, int a2)
 // 0x1831400
 static uint32_t *g4_hk_fn_1831400()
 {
-  alignas(16) uint8_t _g4_sf[192] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[112] = {};
 
   byte_20C8DD0 = 1;
   (*reinterpret_cast<g4_uint128_t *>((g4_rw_02137100 + 0x40u))) = (*reinterpret_cast<const g4_uint128_t *>(g4_ro_1c7cd70));
@@ -8326,12 +8282,12 @@ static uint32_t *g4_hk_fn_1831400()
     nullptr,
     0,
     0);
-  hkpMountedBallGun::Construct((int)(uintptr_t)&v1, 0);
+  hkpMountedBallGun::Construct((int)(uintptr_t)obj, 0);
   (&hkpMountedBallGunTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpMountedBallGun"));
   (&hkpMountedBallGunTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_18313B0));
   (&hkpMountedBallGunTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_1831390));
   (&hkpMountedBallGunTypeInfo)[0] = ((uint32_t)(uintptr_t)("hkpMountedBallGun"));
-  (&hkpMountedBallGunTypeInfo)[4] = ((uint32_t)(uintptr_t)(v1));
+  (&hkpMountedBallGunTypeInfo)[4] = (*(uint32_t *)obj);
   (&hkpMountedBallGunTypeInfo)[5] = 112;
   return (uint32_t *)(&hkpMountedBallGunTypeInfo);
 }
@@ -8351,8 +8307,7 @@ static int g4_hk_fn_1834CB0(int a1, int a2)
 // 0x1834d00
 static uint32_t *g4_hk_fn_1834D00()
 {
-  alignas(16) uint8_t _g4_sf[176] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[96] = {};
 
   byte_20C8EB0 = 1;
   byte_20C8EB1 = 1;
@@ -8421,12 +8376,12 @@ static uint32_t *g4_hk_fn_1834D00()
     nullptr,
     0,
     0);
-  hkpGravityGun::Construct((int)(uintptr_t)&v1, 0);
+  hkpGravityGun::Construct((int)(uintptr_t)obj, 0);
   (&hkpGravityGunTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpGravityGun"));
   (&hkpGravityGunTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_1834CB0));
   (&hkpGravityGunTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_1834C90));
   (&hkpGravityGunTypeInfo)[0] = ((uint32_t)(uintptr_t)("hkpGravityGun"));
-  (&hkpGravityGunTypeInfo)[4] = ((uint32_t)(uintptr_t)(v1));
+  (&hkpGravityGunTypeInfo)[4] = (*(uint32_t *)obj);
   (&hkpGravityGunTypeInfo)[5] = 96;
   return (uint32_t *)(&hkpGravityGunTypeInfo);
 }
@@ -8446,8 +8401,7 @@ static uint32_t *g4_hk_fn_1835F90(uint32_t *a1)
 // 0x1836000
 static uint32_t *g4_hk_fn_1836000()
 {
-  alignas(16) uint8_t _g4_sf[160] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[80] = {};
 
   dword_2137310 = ((uint32_t)(uintptr_t)(hkColor::rgbFromChars((hkColor::Self *)(uintptr_t)0xFFu, 0xFFu, 0xFFu, 0x70u)));
   dword_20C8F18 = ((uint32_t)(uintptr_t)((&hkpTriggerVolumeOperationEnum)[0]));
@@ -8487,12 +8441,12 @@ static uint32_t *g4_hk_fn_1836000()
     nullptr,
     0,
     0);
-  hkpTriggerVolume::Construct((uint32_t *)(uintptr_t)(&v1));
+  hkpTriggerVolume::Construct((uint32_t *)obj);
   (&hkpTriggerVolumeTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpTriggerVolume"));
   (&hkpTriggerVolumeTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_1835F90));
   (&hkpTriggerVolumeTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_1835F70));
   (&hkpTriggerVolumeTypeInfo)[0] = ((uint32_t)(uintptr_t)("hkpTriggerVolume"));
-  (&hkpTriggerVolumeTypeInfo)[4] = ((uint32_t)(uintptr_t)(v1));
+  (&hkpTriggerVolumeTypeInfo)[4] = (*(uint32_t *)obj);
   (&hkpTriggerVolumeTypeInfo)[5] = 68;
   return (uint32_t *)(&hkpTriggerVolumeTypeInfo);
 }
@@ -9798,8 +9752,7 @@ static void (**g4_hk_fn_1868EC0(uint32_t *a1, int a2))(hkpVehicleInstance::Self 
 // 0x1869040
 static uint32_t *g4_hk_fn_1869040()
 {
-  alignas(16) uint8_t _g4_sf[240] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[160] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkpVehicleInstanceWheelInfoClass,
@@ -9837,12 +9790,12 @@ static uint32_t *g4_hk_fn_1869040()
     nullptr,
     0,
     2u);
-  hkpVehicleInstance::Construct((uint32_t *)&v1, 0);
+  hkpVehicleInstance::Construct((uint32_t *)obj, 0);
   (&hkpVehicleInstanceTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpVehicleInstance"));
   (&hkpVehicleInstanceTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_1868EC0));
   (&hkpVehicleInstanceTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_1868EA0));
   (&hkpVehicleInstanceTypeInfo)[0] = ((uint32_t)(uintptr_t)("hkpVehicleInstance"));
-  (&hkpVehicleInstanceTypeInfo)[4] = ((uint32_t)(uintptr_t)(v1));
+  (&hkpVehicleInstanceTypeInfo)[4] = (*(uint32_t *)obj);
   (&hkpVehicleInstanceTypeInfo)[5] = 148;
   return (uint32_t *)(&hkpVehicleInstanceTypeInfo);
 }
@@ -10691,8 +10644,7 @@ static void g4_hk_fn_1871F50(uint32_t *a1)
 // 0x18720c0
 static uint32_t *g4_hk_fn_18720C0()
 {
-  alignas(16) uint8_t _g4_sf[112] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[32] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkxTextureFileClass,
@@ -10709,12 +10661,12 @@ static uint32_t *g4_hk_fn_18720C0()
     nullptr,
     0,
     1u);
-  hkxTextureFile::Construct((uint32_t *)(uintptr_t)(&v1));
+  hkxTextureFile::Construct((uint32_t *)obj);
   (&hkxTextureFileTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkxTextureFile"));
   (&hkxTextureFileTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_1871F50));
   (&hkxTextureFileTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_1871ED0));
   (&hkxTextureFileTypeInfo)[0] = ((uint32_t)(uintptr_t)("hkxTextureFile"));
-  (&hkxTextureFileTypeInfo)[4] = ((uint32_t)(uintptr_t)(v1));
+  (&hkxTextureFileTypeInfo)[4] = (*(uint32_t *)obj);
   (&hkxTextureFileTypeInfo)[5] = 20;
   return (uint32_t *)(&hkxTextureFileTypeInfo);
 }
@@ -10832,8 +10784,7 @@ static int g4_hk_fn_1872460(uint32_t *a1)
 // 0x18725e0
 static uint32_t *g4_hk_fn_18725E0()
 {
-  alignas(16) uint8_t _g4_sf[192] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[112] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkxVertexBufferVertexDataClass,
@@ -10871,12 +10822,12 @@ static uint32_t *g4_hk_fn_18725E0()
     nullptr,
     0,
     1u);
-  hkxVertexBuffer::Construct((uint32_t *)(uintptr_t)(&v1), 0);
+  hkxVertexBuffer::Construct((uint32_t *)obj, 0);
   (&hkxVertexBufferTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkxVertexBuffer"));
   (&hkxVertexBufferTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_1872430));
   (&hkxVertexBufferTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_1872410));
   (&hkxVertexBufferTypeInfo)[0] = ((uint32_t)(uintptr_t)("hkxVertexBuffer"));
-  (&hkxVertexBufferTypeInfo)[4] = ((uint32_t)(uintptr_t)(v1));
+  (&hkxVertexBufferTypeInfo)[4] = (*(uint32_t *)obj);
   (&hkxVertexBufferTypeInfo)[5] = 104;
   return (uint32_t *)(&hkxVertexBufferTypeInfo);
 }
@@ -11061,9 +11012,8 @@ static void g4_hk_fn_18731D0(hkStringPtr::Self *a1)
   int32_t v8;
   int32_t v9;
   int v10;
-  alignas(16) uint8_t _g4_sf[112] = {};
-  char * &v11 = *reinterpret_cast<char * *>(_g4_sf + 0u);
-  int &v12 = *reinterpret_cast<int *>(_g4_sf + 4u);
+  char *v11;
+  int v12;
 
   v1 = *((uint32_t *)a1 + 1);
   v2 = *((uint32_t *)a1 + 2) - 1;
@@ -11247,9 +11197,8 @@ static void g4_hk_fn_1873960(uint32_t *a1)
 // 0x1873a70
 static uint32_t *g4_hk_fn_1873A70()
 {
-  alignas(16) uint8_t _g4_sf[112] = {};
-  typedef void (**_g4_t_v1)(hkxMesh::UserChannelInfo::Self *);
-  _g4_t_v1 &v1 = *reinterpret_cast<_g4_t_v1 *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[32] = {};
+  typedef void (**VptrFn)(hkxMesh::UserChannelInfo::Self *);
 
   hkClass::Construct(
     (hkClass::Self *)&hkxMeshUserChannelInfoClass,
@@ -11266,7 +11215,7 @@ static uint32_t *g4_hk_fn_1873A70()
     nullptr,
     0,
     0);
-  v1 = reinterpret_cast<std::remove_reference<decltype(v1)>::type>(&off_20A5AE8);
+  *reinterpret_cast<VptrFn *>(obj) = reinterpret_cast<VptrFn>(&off_20A5AE8);
   hkStringPtr::Construct();
   hkStringPtr::Construct();
   *(uint32_t *)(unk_2138F14) = ((uint32_t)(uintptr_t)("!hkxMesh::UserChannelInfo"));
@@ -11290,12 +11239,12 @@ static uint32_t *g4_hk_fn_1873A70()
     nullptr,
     0,
     1u);
-  hkxMesh::Construct((uint32_t *)(uintptr_t)(&v1));
+  hkxMesh::Construct((uint32_t *)obj);
   (&hkxMeshTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkxMesh"));
   (&hkxMeshTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_1873930));
   (&hkxMeshTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_18738C0));
   (&hkxMeshTypeInfo)[0] = ((uint32_t)(uintptr_t)("hkxMesh"));
-  (&hkxMeshTypeInfo)[4] = ((uint32_t)(uintptr_t)(v1));
+  (&hkxMeshTypeInfo)[4] = (*(uint32_t *)obj);
   (&hkxMeshTypeInfo)[5] = 32;
   return (uint32_t *)(&hkxMeshTypeInfo);
 }
@@ -11465,8 +11414,7 @@ static int g4_hk_fn_1874DE0(int a1, int a2)
 // 0x1874e30
 static uint32_t *g4_hk_fn_1874E30()
 {
-  alignas(16) uint8_t _g4_sf[112] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[32] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkAlignSceneToNodeOptionsClass,
@@ -11483,12 +11431,12 @@ static uint32_t *g4_hk_fn_1874E30()
     nullptr,
     0,
     2u);
-  hkAlignSceneToNodeOptions::Construct((uint32_t *)&v1);
+  hkAlignSceneToNodeOptions::Construct((uint32_t *)obj);
   (&hkAlignSceneToNodeOptionsTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkAlignSceneToNodeOptions"));
   (&hkAlignSceneToNodeOptionsTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_1874DE0));
   (&hkAlignSceneToNodeOptionsTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_1874DC0));
   (&hkAlignSceneToNodeOptionsTypeInfo)[0] = ((uint32_t)(uintptr_t)("hkAlignSceneToNodeOptions"));
-  (&hkAlignSceneToNodeOptionsTypeInfo)[4] = ((uint32_t)(uintptr_t)(v1));
+  (&hkAlignSceneToNodeOptionsTypeInfo)[4] = (*(uint32_t *)obj);
   (&hkAlignSceneToNodeOptionsTypeInfo)[5] = 24;
   return (uint32_t *)(&hkAlignSceneToNodeOptionsTypeInfo);
 }
@@ -11552,8 +11500,7 @@ static void g4_hk_fn_18764E0(uint32_t *a1)
 // 0x18766c0
 static uint32_t *g4_hk_fn_18766C0()
 {
-  alignas(16) uint8_t _g4_sf[128] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[48] = {};
 
   dword_20C95C0 = ((uint32_t)(uintptr_t)((&hkxMaterialShaderShaderTypeEnum)[0]));
   hkClass::Construct(
@@ -11571,12 +11518,12 @@ static uint32_t *g4_hk_fn_18766C0()
     nullptr,
     0,
     1u);
-  hkxMaterialShader::Construct((uint32_t *)(uintptr_t)(&v1));
+  hkxMaterialShader::Construct((uint32_t *)obj);
   (&hkxMaterialShaderTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkxMaterialShader"));
   (&hkxMaterialShaderTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_18764E0));
   (&hkxMaterialShaderTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_1876420));
   (&hkxMaterialShaderTypeInfo)[0] = ((uint32_t)(uintptr_t)("hkxMaterialShader"));
-  (&hkxMaterialShaderTypeInfo)[4] = ((uint32_t)(uintptr_t)(v1));
+  (&hkxMaterialShaderTypeInfo)[4] = (*(uint32_t *)obj);
   (&hkxMaterialShaderTypeInfo)[5] = 40;
   return (uint32_t *)(&hkxMaterialShaderTypeInfo);
 }
@@ -11720,8 +11667,7 @@ static int g4_hk_fn_18771E0(int a1)
 // 0x1877230
 static uint32_t *g4_hk_fn_1877230()
 {
-  alignas(16) uint8_t _g4_sf[112] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[32] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkxMaterialShaderSetClass,
@@ -11738,12 +11684,12 @@ static uint32_t *g4_hk_fn_1877230()
     nullptr,
     0,
     1u);
-  hkxMaterialShaderSet::Construct((uint32_t *)(uintptr_t)(&v1));
+  hkxMaterialShaderSet::Construct((uint32_t *)obj);
   (&hkxMaterialShaderSetTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkxMaterialShaderSet"));
   (&hkxMaterialShaderSetTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_18771E0));
   (&hkxMaterialShaderSetTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_18771C0));
   (&hkxMaterialShaderSetTypeInfo)[0] = ((uint32_t)(uintptr_t)("hkxMaterialShaderSet"));
-  (&hkxMaterialShaderSetTypeInfo)[4] = ((uint32_t)(uintptr_t)(v1));
+  (&hkxMaterialShaderSetTypeInfo)[4] = (*(uint32_t *)obj);
   (&hkxMaterialShaderSetTypeInfo)[5] = 20;
   return (uint32_t *)(&hkxMaterialShaderSetTypeInfo);
 }
@@ -12146,8 +12092,7 @@ static int g4_hk_fn_187A590(uint32_t *a1, int a2)
 // 0x187ab00
 static uint32_t *g4_hk_fn_187AB00()
 {
-  alignas(16) uint8_t _g4_sf[208] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[132] = {};
 
   dword_20C97A8 = ((uint32_t)(uintptr_t)(hkxVertexDescriptionDataUsageEnum));
   hkClass::Construct(
@@ -12186,7 +12131,7 @@ static uint32_t *g4_hk_fn_187AB00()
     nullptr,
     0,
     0);
-  hkxVertexBuffer::Construct((uint32_t *)(uintptr_t)(&v1), 0);
+  hkxVertexBuffer::Construct((uint32_t *)obj, 0);
   (&hkxVertexAnimationTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkxVertexAnimation"));
   (&hkxVertexAnimationTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_187A590));
   (&hkxVertexAnimationTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_187A570));
@@ -12324,8 +12269,7 @@ static void g4_hk_fn_187BE70()
 // 0x187bf00
 static uint32_t *g4_hk_fn_187BF00()
 {
-  alignas(16) uint8_t _g4_sf[112] = {};
-  int &v1 = *reinterpret_cast<int *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[32] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkxEnvironmentVariableClass,
@@ -12363,12 +12307,12 @@ static uint32_t *g4_hk_fn_187BF00()
     nullptr,
     0,
     1u);
-  hkxEnvironment::Construct((uint32_t *)(uintptr_t)(&v1));
+  hkxEnvironment::Construct((uint32_t *)obj);
   (&hkxEnvironmentTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkxEnvironment"));
   (&hkxEnvironmentTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_187BE40));
   (&hkxEnvironmentTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_187BDE0));
   (&hkxEnvironmentTypeInfo)[0] = ((uint32_t)(uintptr_t)("hkxEnvironment"));
-  (&hkxEnvironmentTypeInfo)[4] = ((uint32_t)(uintptr_t)(v1));
+  (&hkxEnvironmentTypeInfo)[4] = (*(uint32_t *)obj);
   (&hkxEnvironmentTypeInfo)[5] = 20;
   return (uint32_t *)(&hkxEnvironmentTypeInfo);
 }
@@ -12644,10 +12588,9 @@ static uint32_t *g4_hk_fn_18966C0(uint32_t *a1)
   int32_t v8;
   int32_t v9;
   int v10;
-  alignas(16) uint8_t _g4_sf[128] = {};
-  hkStringPtr::Self * &v12 = *reinterpret_cast<hkStringPtr::Self * *>(_g4_sf + 0u);
-  int &v13 = *reinterpret_cast<int *>(_g4_sf + 16u);
-  int &v14 = *reinterpret_cast<int *>(_g4_sf + 20u);
+  hkStringPtr::Self *v12;
+  int v13;
+  int v14;
 
   v1 = *a1;
   v2 = a1[1] - 1;
@@ -12787,9 +12730,7 @@ static int g4_hk_fn_1896AA0(int a1, int a2)
 // 0x1896b90
 static void g4_hk_fn_1896B90()
 {
-  alignas(16) uint8_t _g4_sf[128] = {};
-  typedef uint32_t _g4_t_v0[15];
-  _g4_t_v0 &v0 = *reinterpret_cast<_g4_t_v0 *>(_g4_sf + 0u);
+  alignas(16) uint8_t obj[48] = {};
 
   hkClass::Construct(
     (hkClass::Self *)&hkMemoryResourceContainerClass,
@@ -12806,12 +12747,12 @@ static void g4_hk_fn_1896B90()
     nullptr,
     0,
     1u);
-  hkMemoryResourceContainer::Construct((uint32_t *)(uintptr_t)(v0), 0);
+  hkMemoryResourceContainer::Construct((uint32_t *)obj, 0);
   *(uint32_t *)(unk_2139D14) = ((uint32_t)(uintptr_t)("!hkMemoryResourceContainer"));
   *(uint32_t *)(unk_2139D18) = ((uint32_t)(uintptr_t)(g4_hk_fn_1896AA0));
   *(uint32_t *)(unk_2139D1C) = ((uint32_t)(uintptr_t)(g4_hk_fn_18969A0));
   hkMemoryResourceContainerTypeInfo = ((uint32_t)(uintptr_t)("hkMemoryResourceContainer"));
-  *(uint32_t *)(unk_2139D20) = ((uint32_t)(uintptr_t)(v0[0]));
+  *(uint32_t *)(unk_2139D20) = ((uint32_t)(uintptr_t)((*(uint32_t *)obj)));
   *(uint32_t *)(unk_2139D24) = ((uint32_t)(uintptr_t)(40));
   hkClass::Construct(
     (hkClass::Self *)&hkMemoryResourceHandleExternalLinkClass,
@@ -12849,11 +12790,11 @@ static void g4_hk_fn_1896B90()
     nullptr,
     0,
     3u);
-  hkMemoryResourceHandle::Construct((uint32_t *)(v0));
+  hkMemoryResourceHandle::Construct((uint32_t *)obj);
   *(uint32_t *)(unk_2139C54) = ((uint32_t)(uintptr_t)("!hkMemoryResourceHandle"));
   *(uint32_t *)(unk_2139C58) = ((uint32_t)(uintptr_t)(g4_hk_fn_18969E0));
   *(uint32_t *)(unk_2139C5C) = ((uint32_t)(uintptr_t)(g4_hk_fn_18969C0));
-  *(uint32_t *)(unk_2139C60) = ((uint32_t)(uintptr_t)(v0[0]));
+  *(uint32_t *)(unk_2139C60) = ((uint32_t)(uintptr_t)((*(uint32_t *)obj)));
   hkMemoryResourceHandleTypeInfo = ((uint32_t)(uintptr_t)("hkMemoryResourceHandle"));
   *(uint32_t *)(unk_2139C64) = ((uint32_t)(uintptr_t)(28));
   hkClass::Construct(
