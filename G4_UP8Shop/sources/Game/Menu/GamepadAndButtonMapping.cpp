@@ -685,7 +685,6 @@ extern "C" void g4r_c1f070(void);
 extern "C" void g4r_c1fb80(void);
 extern "C" void g4r_c242e0(void);
 extern "C" void g4r_c27dd0(void);
-gameswf::CharacterHandle::Self * sub_C276B0(uint32_t *a1);
 
 // ----------------------------------------------------------------------------
 // Function: sub_C1C730  (binary VA: 0xc1c730)
@@ -807,15 +806,6 @@ int sub_C1C8E0(int a1, uint32_t *a2)
   }
   g4_std::string::construct_copy(a1, a2);
   return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C1C960  (binary VA: 0xc1c960)
-// Original: sub_C1C960
-// ----------------------------------------------------------------------------
-int sub_C1C960(int a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c1c960)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -1264,16 +1254,6 @@ int * sub_C1D440()
   }
   dword_20D42D0 = reinterpret_cast<uint8_t *>(&dword_20DE8A0);
   return (int *)(&dword_20D42D0);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C1D7F0  (binary VA: 0xc1d7f0)
-// Original: sub_C1D7F0
-// ----------------------------------------------------------------------------
-int sub_C1D7F0(int a1)
-{
-  new ((void *)(uintptr_t)a1) GamepadControllerManager();
-  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -2261,34 +2241,6 @@ uint32_t * sub_C20180(int a1)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_C20330  (binary VA: 0xc20330)
-// Original: sub_C20330
-// ----------------------------------------------------------------------------
-void sub_C20330(uint32_t *a1)
-{
-  reinterpret_cast<GamepadControllerManager *>(a1)->GamepadControllerManager::~GamepadControllerManager();
-  opDelete(a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C204F0  (binary VA: 0xc204f0)
-// Original: sub_C204F0
-// ----------------------------------------------------------------------------
-int sub_C204F0()
-{
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C20500  (binary VA: 0xc20500)
-// Original: sub_C20500
-// ----------------------------------------------------------------------------
-void * sub_C20500()
-{
-  return &glf::IOSGameController::sRtti;
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_C20520  (binary VA: 0xc20520)
 // Original: sub_C20520
 // ----------------------------------------------------------------------------
@@ -2325,25 +2277,6 @@ int sub_C22BF0(void *a1_raw, int a2)
     }
   }
   return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C22C60  (binary VA: 0xc22c60)
-// Original: sub_C22C60
-// ----------------------------------------------------------------------------
-void sub_C22C60(uint32_t *a1)
-{
-  reinterpret_cast<HudButtonMappingBase *>(a1)->HudButtonMappingBase::~HudButtonMappingBase();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C22CF0  (binary VA: 0xc22cf0)
-// Original: sub_C22CF0
-// ----------------------------------------------------------------------------
-uint32_t * sub_C22CF0(uint32_t *a1)
-{
-  reinterpret_cast<HudGamepadController *>(a1)->HudGamepadController::~HudGamepadController();
-  return a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -2400,16 +2333,6 @@ int sub_C22E40(int a1, char *s)
   *(uint8_t *)(a1 + 18) = v8;
   *(uint8_t *)(a1 + 19) = result;
   return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C22EE0  (binary VA: 0xc22ee0)
-// Original: sub_C22EE0
-// ----------------------------------------------------------------------------
-void sub_C22EE0(uint32_t *a1)
-{
-  reinterpret_cast<HudGamepadController *>(a1)->HudGamepadController::~HudGamepadController();
-  opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -2796,27 +2719,6 @@ LABEL_7:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_C23CB0  (binary VA: 0xc23cb0)
-// Original: sub_C23CB0
-// ----------------------------------------------------------------------------
-void sub_C23CB0(uint32_t *a1)
-{
-  reinterpret_cast<HudButtonMappingBase *>(a1)->HudButtonMappingBase::~HudButtonMappingBase();
-  opDelete(a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C24280  (binary VA: 0xc24280)
-// Original: sub_C24280
-// ----------------------------------------------------------------------------
-int sub_C24280(int a1)
-{
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206B848);
-  HudButtonMappingBase::ConstructBase(reinterpret_cast<HudButtonMappingBase *>((void *)(uintptr_t)a1));
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_C242E0  (binary VA: 0xc242e0)
 // Original: sub_C242E0
 // ----------------------------------------------------------------------------
@@ -2857,15 +2759,6 @@ int sub_C248B0(uint32_t *a1, int a2)
 void sub_C24970(uint32_t *a1, int a2)
 {
   reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_c24970)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C24E00  (binary VA: 0xc24e00)
-// Original: sub_C24E00
-// ----------------------------------------------------------------------------
-int sub_C24E00(uint32_t *a1, int a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c24e00)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2917,25 +2810,6 @@ int sub_C250F0(uint32_t *a1, int a2)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_C25190  (binary VA: 0xc25190)
-// Original: sub_C25190
-// ----------------------------------------------------------------------------
-void sub_C25190(float *a1, int a2)
-{
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_c25190)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C25A40  (binary VA: 0xc25a40)
-// Original: sub_C25A40
-// ----------------------------------------------------------------------------
-void sub_C25A40(float *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15)
-{
-  // the lift lost track of this frame (locals read as arguments): use the recovered body
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_c25a40)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_C25D70  (binary VA: 0xc25d70)
 // Original: sub_C25D70
 // ----------------------------------------------------------------------------
@@ -2960,49 +2834,6 @@ int sub_C25D70(uint32_t *a1, int a2)
   return G4_VCALL<int>(a1, 24, a2, v2);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C25E40  (binary VA: 0xc25e40)
-// Original: sub_C25E40
-// ----------------------------------------------------------------------------
-int sub_C25E40(int a1)
-{
-  new ((void *)(uintptr_t)a1) HudButtonMappingOnFoot();
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C266B0  (binary VA: 0xc266b0)
-// Original: sub_C266B0
-// ----------------------------------------------------------------------------
-int sub_C266B0(int a1)
-{
-  new ((void *)(uintptr_t)a1) HudButtonMappingSniper();
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C26AF0  (binary VA: 0xc26af0)
-// Original: sub_C26AF0
-// ----------------------------------------------------------------------------
-int sub_C26AF0(int a1)
-{
-  new ((void *)(uintptr_t)a1) HudButtonMappingVehicle();
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C27160  (binary VA: 0xc27160)
-// Original: sub_C27160
-// ----------------------------------------------------------------------------
-int sub_C27160(uint32_t *a1)
-{
-  new (a1) HudButtonMappingDrive();
-  return (int)(uintptr_t)a1;
-}
-
-
-
-// ============================================================================
 // Address:   0xc27320 (size: 461 bytes)
 // Symbol:    sub_C27320
 // Demangled: sub_C27320
@@ -3012,46 +2843,6 @@ int (**sub_C27320(uint32_t *a1))(int)
   new (a1) HudButtonMappingDriveAlt();
   return (int (**)(int))(uintptr_t)(&off_206B988);
 }
-// ----------------------------------------------------------------------------
-// Function: sub_C274F0  (binary VA: 0xc274f0)
-// Original: sub_C274F0
-// ----------------------------------------------------------------------------
-int sub_C274F0(uint32_t *a1)
-{
-  new (a1) HudButtonMappingDriveArrows();
-  return (int)(uintptr_t)a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C276B0  (binary VA: 0xc276b0)
-// Original: sub_C276B0
-// ----------------------------------------------------------------------------
-gameswf::CharacterHandle::Self * sub_C276B0(uint32_t *a1)
-{
-  auto *obj = new (a1) HudButtonMappingSpecial();
-  return reinterpret_cast<gameswf::CharacterHandle::Self *>(&obj->m_swfHandle);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C27710  (binary VA: 0xc27710)
-// Original: sub_C27710
-// ----------------------------------------------------------------------------
-int sub_C27710(int a1)
-{
-  new ((void *)(uintptr_t)a1) HudButtonMappingParachute();
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C27910  (binary VA: 0xc27910)
-// Original: sub_C27910
-// ----------------------------------------------------------------------------
-int sub_C27910(int a1)
-{
-  new ((void *)(uintptr_t)a1) HudGamepadController();
-  return a1;
-}
-
 // ----------------------------------------------------------------------------
 // Function: sub_C27DD0  (binary VA: 0xc27dd0)
 // Original: sub_C27DD0
@@ -3328,15 +3119,6 @@ LABEL_41:
     *(uint32_t *)(a1 + 60) = *(uint32_t *)(v4[4] + 8 * (v16 != 0));
   }
   return ((glf::InputManager::EmulateGamepadWin32(InputMgr, 5)), (int)0);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C28D30  (binary VA: 0xc28d30)
-// Original: sub_C28D30
-// ----------------------------------------------------------------------------
-unsigned int sub_C28D30(unsigned int a1, int a2, float a3, char a4, char a5, float a6)
-{
-  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_c28d30)((uint32_t)a1, (uint32_t)a2, COERCE_UNSIGNED_INT(a3), (uint32_t)a4, (uint32_t)a5, COERCE_UNSIGNED_INT(a6));
 }
 
 // ----------------------------------------------------------------------------
@@ -3793,158 +3575,6 @@ LABEL_21:
     }
   }
   return v3;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C2A170  (binary VA: 0xc2a170)
-// Original: sub_C2A170
-// ----------------------------------------------------------------------------
-void sub_C2A170(uint32_t *a1)
-{
-  reinterpret_cast<HudButtonMappingSniper *>(a1)->HudButtonMappingSniper::~HudButtonMappingSniper();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C2A200  (binary VA: 0xc2a200)
-// Original: sub_C2A200
-// ----------------------------------------------------------------------------
-void sub_C2A200(uint32_t *a1)
-{
-  reinterpret_cast<HudButtonMappingOnFoot *>(a1)->HudButtonMappingOnFoot::~HudButtonMappingOnFoot();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C2A290  (binary VA: 0xc2a290)
-// Original: sub_C2A290
-// ----------------------------------------------------------------------------
-void sub_C2A290(uint32_t *a1)
-{
-  reinterpret_cast<HudButtonMappingVehicle *>(a1)->HudButtonMappingVehicle::~HudButtonMappingVehicle();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C2A320  (binary VA: 0xc2a320)
-// Original: sub_C2A320
-// ----------------------------------------------------------------------------
-void sub_C2A320(uint32_t *a1)
-{
-  reinterpret_cast<HudButtonMappingParachute *>(a1)->HudButtonMappingParachute::~HudButtonMappingParachute();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C2A3B0  (binary VA: 0xc2a3b0)
-// Original: sub_C2A3B0
-// ----------------------------------------------------------------------------
-void sub_C2A3B0(uint32_t *a1)
-{
-  reinterpret_cast<HudButtonMappingParachute *>(a1)->HudButtonMappingParachute::~HudButtonMappingParachute();
-  opDelete(a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C2A450  (binary VA: 0xc2a450)
-// Original: sub_C2A450
-// ----------------------------------------------------------------------------
-void sub_C2A450(uint32_t *a1)
-{
-  reinterpret_cast<HudButtonMappingOnFoot *>(a1)->HudButtonMappingOnFoot::~HudButtonMappingOnFoot();
-  opDelete(a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C2A4F0  (binary VA: 0xc2a4f0)
-// Original: sub_C2A4F0
-// ----------------------------------------------------------------------------
-void sub_C2A4F0(uint32_t *a1)
-{
-  reinterpret_cast<HudButtonMappingSniper *>(a1)->HudButtonMappingSniper::~HudButtonMappingSniper();
-  opDelete(a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C2A590  (binary VA: 0xc2a590)
-// Original: sub_C2A590
-// ----------------------------------------------------------------------------
-void sub_C2A590(uint32_t *a1)
-{
-  reinterpret_cast<HudButtonMappingDrive *>(a1)->HudButtonMappingDrive::~HudButtonMappingDrive();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C2A620  (binary VA: 0xc2a620)
-// Original: sub_C2A620
-// ----------------------------------------------------------------------------
-void sub_C2A620(uint32_t *a1)
-{
-  reinterpret_cast<HudButtonMappingSpecial *>(a1)->HudButtonMappingSpecial::~HudButtonMappingSpecial();
-  opDelete(a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C2A6D0  (binary VA: 0xc2a6d0)
-// Original: sub_C2A6D0
-// ----------------------------------------------------------------------------
-void sub_C2A6D0(uint32_t *a1)
-{
-  reinterpret_cast<HudButtonMappingSpecial *>(a1)->HudButtonMappingSpecial::~HudButtonMappingSpecial();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C2A770  (binary VA: 0xc2a770)
-// Original: sub_C2A770
-// ----------------------------------------------------------------------------
-void sub_C2A770(uint32_t *a1)
-{
-  reinterpret_cast<HudButtonMappingDriveArrows *>(a1)->HudButtonMappingDriveArrows::~HudButtonMappingDriveArrows();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C2A800  (binary VA: 0xc2a800)
-// Original: sub_C2A800
-// ----------------------------------------------------------------------------
-void sub_C2A800(uint32_t *a1)
-{
-  reinterpret_cast<HudButtonMappingVehicle *>(a1)->HudButtonMappingVehicle::~HudButtonMappingVehicle();
-  opDelete(a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C2A8A0  (binary VA: 0xc2a8a0)
-// Original: sub_C2A8A0
-// ----------------------------------------------------------------------------
-void sub_C2A8A0(uint32_t *a1)
-{
-  reinterpret_cast<HudButtonMappingDriveArrows *>(a1)->HudButtonMappingDriveArrows::~HudButtonMappingDriveArrows();
-  opDelete(a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C2A940  (binary VA: 0xc2a940)
-// Original: sub_C2A940
-// ----------------------------------------------------------------------------
-void sub_C2A940(uint32_t *a1)
-{
-  reinterpret_cast<HudButtonMappingDriveAlt *>(a1)->HudButtonMappingDriveAlt::~HudButtonMappingDriveAlt();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C2A9D0  (binary VA: 0xc2a9d0)
-// Original: sub_C2A9D0
-// ----------------------------------------------------------------------------
-void sub_C2A9D0(uint32_t *a1)
-{
-  reinterpret_cast<HudButtonMappingDriveAlt *>(a1)->HudButtonMappingDriveAlt::~HudButtonMappingDriveAlt();
-  opDelete(a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C2AA70  (binary VA: 0xc2aa70)
-// Original: sub_C2AA70
-// ----------------------------------------------------------------------------
-void sub_C2AA70(uint32_t *a1)
-{
-  reinterpret_cast<HudButtonMappingDrive *>(a1)->HudButtonMappingDrive::~HudButtonMappingDrive();
-  opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------

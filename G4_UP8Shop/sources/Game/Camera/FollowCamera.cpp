@@ -241,76 +241,6 @@ void FollowCamera::setFollowMode(eFollowMode mode)
 extern "C" void g4r_bfb870(void);
 
 // ----------------------------------------------------------------------------
-// Function: sub_BFA660  (binary VA: 0xbfa660)
-// Original: FollowCamera::getLookAt() const
-// ----------------------------------------------------------------------------
-uint32_t * sub_BFA660(uint32_t *a1, uint32_t *a2)
-{
-  G4Vec3f v = reinterpret_cast<const FollowCamera *>(a2)->FollowCamera::getLookAt();
-  std::memcpy(a1, &v, sizeof(v));
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BFA690  (binary VA: 0xbfa690)
-// Original: FollowCamera::setPosition(const vector3d<float>&)
-// ----------------------------------------------------------------------------
-uint32_t * sub_BFA690(uint32_t *a1, int *a2)
-{
-  reinterpret_cast<FollowCamera *>(a1)->FollowCamera::setPosition(*reinterpret_cast<const G4Vec3f *>(a2));
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BFA720  (binary VA: 0xbfa720)
-// Original: FollowCamera::setPosition(const vector3d<float>&, int)
-// ----------------------------------------------------------------------------
-int sub_BFA720(int a1, int *a2, int a3)
-{
-  reinterpret_cast<FollowCamera *>(static_cast<uintptr_t>(a1))->FollowCamera::setPosition(
-      *reinterpret_cast<const G4Vec3f *>(a2), a3);
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BFA7F0  (binary VA: 0xbfa7f0)
-// Original: FollowCamera::getCameraPreset() const
-// ----------------------------------------------------------------------------
-const char * sub_BFA7F0(int a1)
-{
-  return reinterpret_cast<const FollowCamera *>(static_cast<uintptr_t>(a1))->FollowCamera::getCameraPreset();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BFA820  (binary VA: 0xbfa820)
-// Original: FollowCamera::enter()
-// ----------------------------------------------------------------------------
-int sub_BFA820(int a1)
-{
-  reinterpret_cast<FollowCamera *>(static_cast<uintptr_t>(a1))->FollowCamera::enter();
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BFA870  (binary VA: 0xbfa870)
-// Original: FollowCamera::~FollowCamera() [D1]
-// ----------------------------------------------------------------------------
-void sub_BFA870(uint32_t *a1)
-{
-  reinterpret_cast<FollowCamera *>(a1)->FollowCamera::~FollowCamera();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BFA8A0  (binary VA: 0xbfa8a0)
-// Original: FollowCamera::resetLock(bool)
-// ----------------------------------------------------------------------------
-float * sub_BFA8A0(float *a1, char a2)
-{
-  reinterpret_cast<FollowCamera *>(a1)->FollowCamera::resetLock(a2 != 0);
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_BFA920  (binary VA: 0xbfa920)
 // Original: sub_BFA920
 // ----------------------------------------------------------------------------
@@ -542,16 +472,6 @@ int sub_BFAB60(float *a1, float *a2)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_BFB040  (binary VA: 0xbfb040)
-// Original: FollowCamera::~FollowCamera() [D0]
-// ----------------------------------------------------------------------------
-void sub_BFB040(uint32_t *a1)
-{
-  reinterpret_cast<FollowCamera *>(a1)->FollowCamera::~FollowCamera();
-  opDelete(a1);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_BFB080  (binary VA: 0xbfb080)
 // Original: sub_BFB080
 // ----------------------------------------------------------------------------
@@ -769,25 +689,6 @@ uint32_t * sub_BFB2C0(uint32_t *result, uint32_t *a2)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_BFB320  (binary VA: 0xbfb320)
-// Original: FollowCamera::hasCollisions() const
-// ----------------------------------------------------------------------------
-int sub_BFB320(int a1)
-{
-  return reinterpret_cast<const FollowCamera *>(static_cast<uintptr_t>(a1))->FollowCamera::hasCollisions() ? 1 : 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BFB3A0  (binary VA: 0xbfb3a0)
-// Original: FollowCamera::getCharacter()
-// ----------------------------------------------------------------------------
-int sub_BFB3A0(void *a1)
-{
-  return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<const FollowCamera *>(a1)->getTarget()));
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_BFB3D0  (binary VA: 0xbfb3d0)
 // Original: FollowCamera::goBehind(LevelObject *)
 // ----------------------------------------------------------------------------
@@ -941,16 +842,6 @@ int sub_BFB870(const char *a1)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_BFBB80  (binary VA: 0xbfbb80)
-// Original: FollowCamera::setGlobals(FollowCamera::eFollowMode)
-// ----------------------------------------------------------------------------
-int sub_BFBB80(int *a1, int a2)
-{
-  reinterpret_cast<FollowCamera *>(a1)->setGlobals(static_cast<FollowCamera::eFollowMode>(a2));
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_BFBEB0  (binary VA: 0xbfbeb0)
 // Original: FollowCamera::_init(LevelObject *, FollowCamera::eCamDirection, bool)
 // ----------------------------------------------------------------------------
@@ -971,17 +862,6 @@ int sub_BFC860(int a1, int a2)
 {
   reinterpret_cast<FollowCamera *>(static_cast<uintptr_t>(a1))->setFollowMode(
       static_cast<FollowCamera::eFollowMode>(a2));
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BFC8C0  (binary VA: 0xbfc8c0)
-// Original: FollowCamera::init(LevelObject *, int, bool)
-// ----------------------------------------------------------------------------
-int sub_BFC8C0(int a1, int a2, int a3, char a4)
-{
-  reinterpret_cast<FollowCamera *>(static_cast<uintptr_t>(a1))->FollowCamera::init(
-      reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)), a3, a4 != 0);
   return 0;
 }
 
@@ -2234,19 +2114,6 @@ LABEL_110:
   }
   return result;
 }
-
-// ----------------------------------------------------------------------------
-// Function: sub_BFEF40  (binary VA: 0xbfef40)
-// Original: FollowCamera::setCameraPreset(const std::string&)
-// ----------------------------------------------------------------------------
-int sub_BFEF40(int *a1, int a2)
-{
-  reinterpret_cast<FollowCamera *>(a1)->FollowCamera::setCameraPreset(
-      *reinterpret_cast<const G4CowStringSlot *>(static_cast<uintptr_t>(a2)));
-  return 0;
-}
-
-
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
 #include "Core/Utils/G4VtableBind.h"

@@ -106,6 +106,7 @@ public:
     virtual void addToDebugger();                                                 // [89] +0x164 (0x5e6530)
     virtual void removeFromDebugger();                                            // [90] +0x168 (0x5e6540)
 
+    uint32_t GetMapFlags() const;                                                 // 0xc163d0
     uint32_t setType(uint32_t type);                                              // 0xc163e0
 
     static const void *GetRttiStatic();

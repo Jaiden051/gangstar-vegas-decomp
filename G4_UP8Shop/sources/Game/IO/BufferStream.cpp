@@ -311,41 +311,16 @@ uint8_t *BufferStream::GetBytes(int count)
 // Moved verbatim from Game/Menu/TU22..TU38 (Stage 1 Wave 2B Move)
 // ============================================================================
 
-// Function: sub_C207E0  (binary VA: 0xc207e0) -> BufferStream::GetPtr
-const void *sub_C207E0(const void *a1)
-{
-  return reinterpret_cast<const BufferStream *>(a1)->BufferStream::GetPtr();
-}
-
 // Function: sub_C207F0  (binary VA: 0xc207f0) -> BufferStream::GetBufferPtr
 const void *sub_C207F0(const void *a1)
 {
   return static_cast<const BufferStream *>(a1)->BufferStream::GetBufferPtr();
 }
 
-// Function: sub_C20800  (binary VA: 0xc20800) -> BufferStream::Read
-size_t sub_C20800(uint32_t *a1, void *dest, size_t a3)
-{
-  return (size_t)reinterpret_cast<BufferStream *>(a1)->BufferStream::Read(dest, (int)a3);
-}
-
 // Function: sub_C20870  (binary VA: 0xc20870) -> BufferStream::Close
 void sub_C20870(int a1)
 {
   reinterpret_cast<BufferStream *>(a1)->BufferStream::Close();
-}
-
-// Function: sub_C208E0  (binary VA: 0xc208e0) -> BufferStream::AllocateBuffer
-void sub_C208E0(int a1, int a2)
-{
-  reinterpret_cast<BufferStream *>(a1)->AllocateBuffer(a2);
-}
-
-// Function: sub_C20980  (binary VA: 0xc20980) -> BufferStream::~BufferStream (D0)
-void sub_C20980(char *a1)
-{
-  reinterpret_cast<BufferStream *>(a1)->BufferStream::~BufferStream();
-  opDelete(a1);
 }
 
 // Function: sub_C20A00  (binary VA: 0xc20a00) -> BufferStream::~BufferStream (D1)
@@ -361,32 +336,6 @@ int sub_C20A80(int a1, int a2, int a3)
   return reinterpret_cast<BufferStream *>(a1)->BufferStream::Seek(a2, a3);
 }
 
-// Function: sub_C20B10  (binary VA: 0xc20b10) -> BufferStream::Write(Stream&, int)
-int sub_C20B10(int a1, int a2, int a3)
-{
-  reinterpret_cast<BufferStream *>(a1)->BufferStream::Write(*reinterpret_cast<Stream *>(a2), a3);
-  return a3;
-}
-
-// Function: sub_C20C00  (binary VA: 0xc20c00) -> BufferStream::Write(const void*, int)
-size_t sub_C20C00(int a1, void *src, size_t n)
-{
-  return (size_t)reinterpret_cast<BufferStream *>(a1)->BufferStream::Write(src, (int)n);
-}
-
-// Function: sub_C20CF0  (binary VA: 0xc20cf0) -> BufferStream::ReserveBuffer
-void sub_C20CF0(int a1, signed int a2)
-{
-  reinterpret_cast<BufferStream *>(a1)->ReserveBuffer(a2);
-}
-
-// Function: sub_C20D90  (binary VA: 0xc20d90) -> BufferStream::BufferStream()
-int (**sub_C20D90(int a1))(int)
-{
-  new (reinterpret_cast<void *>(a1)) BufferStream();
-  return (int (**)(int))(uintptr_t)(&off_206B728);
-}
-
 // Function: sub_C20DF0  (binary VA: 0xc20df0) -> BufferStream::BufferStream(int, int, void*, bool)
 int sub_C20DF0(int a1, int a2, int a3, int a4, uint8_t a5)
 {
@@ -399,46 +348,6 @@ int sub_C20EC0(int a1, int a2, int a3, int a4)
 {
   new (reinterpret_cast<void *>(a1)) BufferStream(a2, a3, reinterpret_cast<void *>(a4));
   return a2;
-}
-
-// Function: sub_C20F90  (binary VA: 0xc20f90) -> BufferStream::Open(int, int, void*, bool)
-int sub_C20F90(int a1, int a2, int a3, int a4, uint8_t a5)
-{
-  reinterpret_cast<BufferStream *>(a1)->Open(a2, a3, reinterpret_cast<void *>(a4), a5 != 0);
-  return a5;
-}
-
-// Function: sub_C21030  (binary VA: 0xc21030) -> BufferStream::Open(int, int, void*)
-void sub_C21030(int a1, int a2, int a3, int a4)
-{
-  reinterpret_cast<BufferStream *>(a1)->Open(a2, a3, reinterpret_cast<void *>(a4));
-}
-
-// Function: sub_C210C0  (binary VA: 0xc210c0) -> BufferStream::ReadString(char**)
-size_t sub_C210C0(int a1, uint32_t *a2)
-{
-  char *str = nullptr;
-  int res = reinterpret_cast<BufferStream *>(a1)->ReadString(&str);
-  *reinterpret_cast<char **>(a2) = str;
-  return (size_t)res;
-}
-
-// Function: sub_C21150  (binary VA: 0xc21150) -> BufferStream::GetBytes
-void *sub_C21150(uint32_t *a1, int a2)
-{
-  return reinterpret_cast<BufferStream *>(a1)->GetBytes(a2);
-}
-
-// Function: sub_C21190  (binary VA: 0xc21190) -> BufferStream::Size
-int sub_C21190(int a1)
-{
-  return reinterpret_cast<BufferStream *>(a1)->BufferStream::Size();
-}
-
-// Function: sub_C211A0  (binary VA: 0xc211a0) -> BufferStream::Tell
-int sub_C211A0(int a1)
-{
-  return reinterpret_cast<const BufferStream *>(a1)->BufferStream::Tell();
 }
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===

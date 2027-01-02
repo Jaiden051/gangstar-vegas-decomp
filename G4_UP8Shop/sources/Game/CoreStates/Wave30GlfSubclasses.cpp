@@ -504,31 +504,6 @@ static_assert(offsetof(G4IOSGameControllerTailProbe, tail) == 160,
 
 
 // ============================================================================
-// Moved verbatim from Game/Menu/TU22..TU38 (Stage 1 Wave 2B Move)
-// ============================================================================
-void sub_C20530(glf::InputDevice::Self *a1);
-void sub_C20590(glf::InputDevice::Self *a1);
-
-// ----------------------------------------------------------------------------
-// Function: sub_C20530  (binary VA: 0xc20530)
-// Original: sub_C20530
-// ----------------------------------------------------------------------------
-void sub_C20530(glf::InputDevice::Self *a1)
-{
-  reinterpret_cast<glf::IOSGameController *>(a1)->glf::IOSGameController::~IOSGameController();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C20590  (binary VA: 0xc20590)
-// Original: sub_C20590
-// ----------------------------------------------------------------------------
-void sub_C20590(glf::InputDevice::Self *a1)
-{
-  reinterpret_cast<glf::IOSGameController *>(a1)->glf::IOSGameController::~IOSGameController();
-  opDelete(a1);
-}
-
-
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-11: Game Rendering & Glitch Subclasses) ===
 #include "Core/Utils/G4VtableBind.h"

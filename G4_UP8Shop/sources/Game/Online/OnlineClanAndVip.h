@@ -178,6 +178,7 @@ public:
     VipCrmManager();                                                        // C1: 0xc0bbb0
     ~VipCrmManager() override;                                              // [0..1] D1: 0xc0a0a0, D0: 0xc0a260
 
+    static VipCrmManager *GetInstance();                                    // 0xc0bdd0
     static void VerifyLayout();
 
     G4CowStringRaw m_configFile;                                            // +0x08

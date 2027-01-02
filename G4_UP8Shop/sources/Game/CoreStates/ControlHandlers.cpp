@@ -889,15 +889,6 @@ int sub_BFFFC0(int a1)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_C00080  (binary VA: 0xc00080)
-// Original: sub_C00080
-// ----------------------------------------------------------------------------
-int * sub_C00080(int a1, int a2)
-{
-  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c00080)((uint32_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_C00220  (binary VA: 0xc00220)
 // Original: sub_C00220
 // ----------------------------------------------------------------------------
@@ -979,15 +970,6 @@ int sub_C003D0(int a1, int a2)
 
   v2 = sub_8F0680();
   return G4_VCALL<int>(v2, 404, *(uint8_t *)(a2 + 8), *(uint32_t *)(a2 + 12));
-}
-
-// ----------------------------------------------------------------------------
-// Function: nullsub_520  (binary VA: 0xc00428)
-// Original: nullsub_520
-// ----------------------------------------------------------------------------
-void nullsub_520()
-{
-  ;
 }
 
 // ----------------------------------------------------------------------------
@@ -1212,26 +1194,6 @@ LABEL_38:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_C00920  (binary VA: 0xc00920)
-// Original: sub_C00920
-// ----------------------------------------------------------------------------
-int * sub_C00920(long double a1, int a2, int a3)
-{
-  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c00920)((uint32_t)a2, (uint32_t)a3);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C00AA0  (binary VA: 0xc00aa0)
-// Original: FlyingControlHandler::~FlyingControlHandler() [D0]
-// ----------------------------------------------------------------------------
-void sub_C00AA0(uint32_t *a1)
-{
-  auto *self = reinterpret_cast<FlyingControlHandler *>(a1);
-  self->FlyingControlHandler::~FlyingControlHandler();
-  opDelete(a1);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_C00C10  (binary VA: 0xc00c10)
 // Original: sub_C00C10
 // ----------------------------------------------------------------------------
@@ -1284,28 +1246,6 @@ void sub_C00C10(const void *a1_ptr, const void *a2_ptr)
 
 
 // ============================================================================
-// Address:   0xc00ce0 (size: 357 bytes)
-// Symbol:    sub_C00CE0
-// Demangled: FlyingControlHandler::~FlyingControlHandler()
-// ============================================================================
-int (**sub_C00CE0(uint32_t *a1))(int)
-{
-  auto *self = reinterpret_cast<FlyingControlHandler *>(a1);
-  self->FlyingControlHandler::~FlyingControlHandler();
-  return reinterpret_cast<int (**)(int)>(*reinterpret_cast<uintptr_t *>(self));
-}
-// ----------------------------------------------------------------------------
-// Function: sub_C00E50  (binary VA: 0xc00e50)
-// Original: FlyingControlHandler::FlyingControlHandler()
-// ----------------------------------------------------------------------------
-void *sub_C00E50(void *a1)
-{
-  new (a1) FlyingControlHandler();
-  return a1;
-}
-
-
-
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
 #include "Core/Utils/G4VtableBind.h"
 G4_BIND_VTABLE(off_20670C8, _ZTV21DrivingControlHandler, 8); // [ZTV] 0x20670c8

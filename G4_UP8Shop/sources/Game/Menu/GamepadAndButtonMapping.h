@@ -52,6 +52,9 @@ public:
     ~GamepadControllerManager() override;                                   // [2..3] D1: 0xc20180, D0: 0xc20330
     virtual void    *vslot4_setEnabled(char enabled);                       // [4]    0xc20520 (5 slots!)
 
+    static GamepadControllerManager *GetInstance();                         // 0xc1d440
+    void ApplyButtonsMappingToHud(bool showTouchButtons);                   // 0xc1df60
+    void DisconnectController();                                            // 0xc1fa10
     static void VerifyLayout();
 
     void                 *m_profileData;                                    // +0x0c
@@ -109,6 +112,7 @@ public:
 
     // Base field initializer for legacy abstract-base TU38 caller (sub_C24280).
     static void ConstructBase(HudButtonMappingBase *self);
+    static void DispatchSwfButtonEvent(uint32_t swfObj, const char *eventName, int32_t stageX, int32_t stageY); // 0xc22fd0
     static void VerifyLayout();
 
     void    *m_list04[2];                                                   // +0x04..+0x0b (std::list head)

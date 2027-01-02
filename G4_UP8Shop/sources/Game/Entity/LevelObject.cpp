@@ -1015,7 +1015,6 @@ extern "C" void g4r_c180f0(void);
 extern "C" void g4r_c184b0(void);
 extern "C" void g4r_c18a00(void);
 extern "C" void g4r_c1ae70(void);
-glitch::scene::ISceneNode::Self * sub_C184B0(float a1, float a2, float a3, __m128 a4, float a5, int32_t a6, float a7, float a8, float a9, float a10, float a11, float a12, float a13, float a14, float a15, int a16, float a17, float a18, float a19, int a20, float a21, float a22, float a23, int a24, float a25, float a26, float a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, int a36, int a37, int a38, int a39, int a40, float a41, float a42, float a43, int a44, float a45, float a46, float a47, int a48, float a49, float a50, float a51, int a52, float a53, float a54, float a55, int a56, float a57, float a58, float a59, int a60);
 
 // ----------------------------------------------------------------------------
 // Function: sub_C10EA0  (binary VA: 0xc10ea0)
@@ -1024,33 +1023,6 @@ glitch::scene::ISceneNode::Self * sub_C184B0(float a1, float a2, float a3, __m12
 int sub_C10EA0()
 {
   return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: nullsub_522  (binary VA: 0xc10eb8)
-// Original: nullsub_522
-// ----------------------------------------------------------------------------
-void nullsub_522()
-{
-  ;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C10EC0  (binary VA: 0xc10ec0)
-// Original: LevelObject::getMapIcon() const
-// ----------------------------------------------------------------------------
-int sub_C10EC0(int a1)
-{
-  return reinterpret_cast<const LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::getMapIcon();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C10ED0  (binary VA: 0xc10ed0)
-// Original: LevelObject::getFrameActions() const
-// ----------------------------------------------------------------------------
-int sub_C10ED0(int a1)
-{
-  return reinterpret_cast<const LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::getFrameActions();
 }
 
 // ----------------------------------------------------------------------------
@@ -1074,24 +1046,6 @@ void sub_C10F50()
 }
 
 // ----------------------------------------------------------------------------
-// Function: nullsub_523  (binary VA: 0xc10f68)
-// Original: nullsub_523
-// ----------------------------------------------------------------------------
-void nullsub_523()
-{
-  ;
-}
-
-// ----------------------------------------------------------------------------
-// Function: nullsub_524  (binary VA: 0xc10f78)
-// Original: nullsub_524
-// ----------------------------------------------------------------------------
-void nullsub_524()
-{
-  ;
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_C10F80  (binary VA: 0xc10f80)
 // Original: LevelObject::Stop()
 // ----------------------------------------------------------------------------
@@ -1109,24 +1063,6 @@ int sub_C10F90(int a1, int a2, char a3)
   reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(static_cast<uint32_t>(a1)))->LevelObject::SetFlag(
       static_cast<int32_t>(a2), a3 != 0);
   return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: nullsub_525  (binary VA: 0xc10fb8)
-// Original: nullsub_525
-// ----------------------------------------------------------------------------
-void nullsub_525()
-{
-  ;
-}
-
-// ----------------------------------------------------------------------------
-// Function: nullsub_526  (binary VA: 0xc10fc8)
-// Original: nullsub_526
-// ----------------------------------------------------------------------------
-void nullsub_526()
-{
-  ;
 }
 
 // ----------------------------------------------------------------------------
@@ -1154,37 +1090,6 @@ int sub_C10FE0(uint8_t *a1)
 const void *sub_C11040(const void *a1)
 {
   return static_cast<const LevelObject *>(a1)->LevelObject::GetGlitchSceneNode();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C11050  (binary VA: 0xc11050)
-// Original: LevelObject::getAttacker() const
-// ----------------------------------------------------------------------------
-int sub_C11050(void *a1)
-{
-  return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<const LevelObject *>(a1)->LevelObject::getAttacker()));
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C11060  (binary VA: 0xc11060)
-// Original: LevelObject::clearAttacker()
-// ----------------------------------------------------------------------------
-int sub_C11060(int a1)
-{
-  reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::clearAttacker();
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C11080  (binary VA: 0xc11080)
-// Original: LevelObject::notifyLevelObjectOfDespawn()
-// ----------------------------------------------------------------------------
-uint32_t ** sub_C11080(uint32_t *a1)
-{
-  LevelObject *lo = reinterpret_cast<LevelObject *>(a1);
-  lo->LevelObject::notifyLevelObjectOfDespawn();
-  return static_cast<uint32_t **>(lo->m_strongHandles.m_start);
 }
 
 // ----------------------------------------------------------------------------
@@ -1409,26 +1314,6 @@ int sub_C115D0(uint32_t *a1, uint32_t *a2)
 {
   reinterpret_cast<LevelObject *>(a1)->LevelObject::SetPosition(*reinterpret_cast<const G4Vec3f *>(a2));
   return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C11680  (binary VA: 0xc11680)
-// Original: LevelObject::GetRotation() const
-// ----------------------------------------------------------------------------
-int sub_C11680(void *a1)
-{
-  return static_cast<int>(reinterpret_cast<uintptr_t>(
-      &reinterpret_cast<const LevelObject *>(a1)->LevelObject::GetRotation()));
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C11730  (binary VA: 0xc11730)
-// Original: LevelObject::getBoundingBox()
-// ----------------------------------------------------------------------------
-int sub_C11730(void *a1)
-{
-  return static_cast<int>(reinterpret_cast<uintptr_t>(
-      &reinterpret_cast<LevelObject *>(a1)->LevelObject::getBoundingBox()));
 }
 
 // ----------------------------------------------------------------------------
@@ -2093,15 +1978,6 @@ float * sub_C126E0(float *a1, float *a2)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_C127C0  (binary VA: 0xc127c0)
-// Original: sub_C127C0
-// ----------------------------------------------------------------------------
-float * sub_C127C0(float *a1, int a2)
-{
-  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c127c0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_C128C0  (binary VA: 0xc128c0)
 // Original: sub_C128C0
 // ----------------------------------------------------------------------------
@@ -2169,33 +2045,6 @@ void * sub_C128C0(uint32_t *a1, unsigned int a2)
   }
   *a1 = v7 + 12;
   return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C12A20  (binary VA: 0xc12a20)
-// Original: sub_C12A20
-// ----------------------------------------------------------------------------
-float * sub_C12A20(float *a1, int a2)
-{
-  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c12a20)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C12B10  (binary VA: 0xc12b10)
-// Original: sub_C12B10
-// ----------------------------------------------------------------------------
-float * sub_C12B10(float *a1, int a2)
-{
-  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c12b10)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C12C00  (binary VA: 0xc12c00)
-// Original: sub_C12C00
-// ----------------------------------------------------------------------------
-float * sub_C12C00(float *a1, int a2)
-{
-  return (float *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c12c00)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -4126,15 +3975,6 @@ int sub_C15FD0(int a1)
 }
 
 // ----------------------------------------------------------------------------
-// Function: nullsub_527  (binary VA: 0xc16268)
-// Original: nullsub_527
-// ----------------------------------------------------------------------------
-void nullsub_527()
-{
-  ;
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_C16270  (binary VA: 0xc16270)
 // Original: sub_C16270
 // ----------------------------------------------------------------------------
@@ -5648,26 +5488,6 @@ int sub_C18480(int a1)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_C184B0  (binary VA: 0xc184b0)
-// Original: sub_C184B0
-// ----------------------------------------------------------------------------
-glitch::scene::ISceneNode::Self * sub_C184B0(float a1, float a2, float a3, __m128 a4, float a5, int32_t a6, float a7, float a8, float a9, float a10, float a11, float a12, float a13, float a14, float a15, int a16, float a17, float a18, float a19, int a20, float a21, float a22, float a23, int a24, float a25, float a26, float a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, int a36, int a37, int a38, int a39, int a40, float a41, float a42, float a43, int a44, float a45, float a46, float a47, int a48, float a49, float a50, float a51, int a52, float a53, float a54, float a55, int a56, float a57, float a58, float a59, int a60)
-{
-  // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (glitch::scene::ISceneNode::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c184b0)(LODWORD(a1), LODWORD(a2));
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C18A00  (binary VA: 0xc18a00)
-// Original: sub_C18A00
-// ----------------------------------------------------------------------------
-uint32_t * sub_C18A00(uint8_t *a1, int a2, int a3, uint32_t *a4, int a5, int a6, uint8_t *a7, uint32_t *a8, float a9, float a10, float a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31)
-{
-  // the lift lost track of this frame (locals read as arguments): use the recovered body
-  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_c18a00)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_C18D50  (binary VA: 0xc18d50)
 // Original: sub_C18D50
 // ----------------------------------------------------------------------------
@@ -5846,25 +5666,6 @@ int sub_C19100(int a1, uint32_t **a2)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_C19230  (binary VA: 0xc19230)
-// Original: sub_C19230
-// ----------------------------------------------------------------------------
-void sub_C19230(int a1)
-{
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_c19230)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C1A310  (binary VA: 0xc1a310)
-// Original: LevelObject::setAttacker(Character *)
-// ----------------------------------------------------------------------------
-void sub_C1A310(int a1, int a2)
-{
-  reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a1))->LevelObject::setAttacker(
-      reinterpret_cast<Character *>(static_cast<uintptr_t>(a2)));
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_C1A3E0  (binary VA: 0xc1a3e0)
 // Original: LevelObject::LevelObject(const char *)
 // ----------------------------------------------------------------------------
@@ -5986,17 +5787,6 @@ void sub_C1AB20(uint32_t *a1, char a2)
   sub_C1A860((int)(uintptr_t)(a1));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_C1ACA0  (binary VA: 0xc1aca0)
-// Original: non-virtual thunk to LevelObject::~LevelObject()
-// ----------------------------------------------------------------------------
-int sub_C1ACA0(int a1)
-{
-  reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a1 - 12))->LevelObject::~LevelObject();
-  return 0;
-}
-
-// ============================================================================
 // Address:   0xc1acb0 (size: 368 bytes)
 // Symbol:    sub_C1ACB0
 // Demangled: LevelObject::~LevelObject()
@@ -6005,46 +5795,6 @@ void ( **sub_C1ACB0(uint32_t *a1))()
 {
   reinterpret_cast<LevelObject *>(a1)->LevelObject::~LevelObject();
   return nullptr;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C1AE20  (binary VA: 0xc1ae20)
-// Original: non-virtual thunk to LevelObject::~LevelObject() [deleting]
-// ----------------------------------------------------------------------------
-int sub_C1AE20(int a1)
-{
-  auto *lo = reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a1 - 12));
-  lo->LevelObject::~LevelObject();
-  opDelete(lo);
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C1AE30  (binary VA: 0xc1ae30)
-// Original: LevelObject::~LevelObject() [deleting]
-// ----------------------------------------------------------------------------
-void sub_C1AE30(uint32_t *a1)
-{
-  reinterpret_cast<LevelObject *>(a1)->LevelObject::~LevelObject();
-  opDelete(a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C1AE70  (binary VA: 0xc1ae70)
-// Original: sub_C1AE70
-// ----------------------------------------------------------------------------
-int sub_C1AE70(int a1, float *a2, unsigned int a3, float a4, float a5, int a6, unsigned int a7, char a8, int a9, int a10, int a11, float a12, int a13, int a14, float a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, int a36)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_c1ae70)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, COERCE_UNSIGNED_INT(a4), COERCE_UNSIGNED_INT(a5));
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C1B080  (binary VA: 0xc1b080)
-// Original: sub_C1B080
-// ----------------------------------------------------------------------------
-int sub_C1B080(int *a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_c1b080)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -6712,15 +6462,6 @@ int sub_C1C090(int a1, int a2, char *s)
       break;
   }
   return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C1C280  (binary VA: 0xc1c280)
-// Original: LevelObject::GetRtti() const
-// ----------------------------------------------------------------------------
-int * sub_C1C280()
-{
-  return const_cast<int *>(static_cast<const int *>(LevelObject::GetRttiStatic()));
 }
 
 // ----------------------------------------------------------------------------

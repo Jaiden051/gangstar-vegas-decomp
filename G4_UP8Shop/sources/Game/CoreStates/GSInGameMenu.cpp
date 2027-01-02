@@ -328,33 +328,6 @@ size_t sub_C0C940(int *a1, uint32_t *a2)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_C0CAC0  (binary VA: 0xc0cac0)
-// Original: sub_C0CAC0
-// ----------------------------------------------------------------------------
-int * sub_C0CAC0()
-{
-  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)()>(&g4r_c0cac0)();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C0CE10  (binary VA: 0xc0ce10) -> GSInGameMenu::ctor
-// ----------------------------------------------------------------------------
-int sub_C0CE10(int a1)
-{
-  reinterpret_cast<GSInGameMenu *>(a1)->GSInGameMenu::ctor(nullptr);
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C0D0D0  (binary VA: 0xc0d0d0) -> GSInGameMenu::~GSInGameMenu (D0)
-// ----------------------------------------------------------------------------
-void sub_C0D0D0(uint32_t *a1)
-{
-  reinterpret_cast<GSInGameMenu *>(a1)->GSInGameMenu::~GSInGameMenu();
-  opDelete(a1);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_C0D1C0  (binary VA: 0xc0d1c0)
 // Original: sub_C0D1C0
 // ----------------------------------------------------------------------------
@@ -1283,36 +1256,11 @@ int sub_C0E430(long double a1)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_C0ECC0  (binary VA: 0xc0ecc0)
-// Original: sub_C0ECC0
-// ----------------------------------------------------------------------------
-char * sub_C0ECC0(int a1, long double a2, int a3)
-{
-  (void)a1;
-  (void)a2;
-  return reinterpret_cast<char *(*)(int32_t)>(&g4r_c0ecc0)(a3);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_C0F250  (binary VA: 0xc0f250) -> GSInGameMenu::GetRtti
 // ----------------------------------------------------------------------------
 int * sub_C0F250()
 {
   return (int *)(&dword_20DE798);
-}
-
-// ----------------------------------------------------------------------------
-// Function: nullsub_521  (binary VA: 0xc0f278)
-// Original: nullsub_521
-// ----------------------------------------------------------------------------
-extern "C" char *g4_sub_C0ECC0_vslot(int a3)
-{
-  return sub_C0ECC0(0, 0.0L, a3);
-}
-
-void nullsub_521()
-{
-  ;
 }
 
 // ----------------------------------------------------------------------------

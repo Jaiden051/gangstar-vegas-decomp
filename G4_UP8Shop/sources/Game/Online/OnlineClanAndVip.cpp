@@ -1374,15 +1374,6 @@ LABEL_53:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_C06040  (binary VA: 0xc06040)
-// Original: sub_C06040
-// ----------------------------------------------------------------------------
-int sub_C06040(int a1, unsigned int a2, int a3)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_c06040)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_C06EE0  (binary VA: 0xc06ee0)
 // Original: sub_C06EE0
 // ----------------------------------------------------------------------------
@@ -3365,26 +3356,6 @@ void sub_C09F40(Json::Value::Self *a1, std::map<int,int> *a2, int a3)
     *v8 = Json::Value::asInt(v9);
   }
   Json::Value::Destroy((Json::Value::Self *)v14);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C0A0A0  (binary VA: 0xc0a0a0)
-// Original: sub_C0A0A0
-// ----------------------------------------------------------------------------
-uint32_t * sub_C0A0A0(int a1)
-{
-  reinterpret_cast<VipCrmManager *>(static_cast<uintptr_t>(a1))->VipCrmManager::~VipCrmManager();
-  return reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(a1));
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_C0A260  (binary VA: 0xc0a260)
-// Original: sub_C0A260
-// ----------------------------------------------------------------------------
-void sub_C0A260(void *a1)
-{
-  reinterpret_cast<VipCrmManager *>(a1)->VipCrmManager::~VipCrmManager();
-  opDelete(a1);
 }
 
 // ----------------------------------------------------------------------------

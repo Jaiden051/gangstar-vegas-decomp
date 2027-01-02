@@ -103,6 +103,8 @@ public:
     void setTarget(LevelObject *target) override;                          // [9]    0xc00c10
     LevelObject *getTarget() const override;                               // [10]   0xbff090
 
+    void HandlePauseMenuAction();                                          // 0xbff300
+    void HandleControlEvent(const IEvent *evt);                            // 0xc00590
     static void VerifyLayout();
 
     G4Handle<LevelObject> m_target;      // +0x04
