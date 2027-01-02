@@ -4527,27 +4527,15 @@ float * glitch::collada::animation_track::CVirtualEx_collada_animation_track_57d
 int glitch::collada::animation_track::CVirtualEx_collada_animation_track_b57676::applyKeyBasedValue(glitch::collada::animation_track::CVirtualEx<glitch::collada::animation_track::CApplyValueEx<float [4], glitch::collada::animation_track::CMixin<float, 4, glitch::collada::animation_track::SMaterialSetParam<glitch::collada::animation_track::SAnimationTypes<float [4], float [4]>>, -1, float>>> *self, const glitch::collada::SAnimationAccessor *a2, int a3, void *a4, glitch::collada::animation_track::CApplicatorInfo::Self *a5)
 {
   unsigned int v5;
-  typedef __m128 _g4_t_v7;
-  typedef int _g4_t_v8;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v8)) > _g4_s1 ? (16u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
+  alignas(16) float v7[4];
 
   v5 = sub_D8C1A0(*(uint32_t *)a2, *((uint32_t *)a2 + 1), a3);
-  if ( (unsigned int)(uintptr_t)(&v7) > v5 + 16 || v5 > (unsigned int)(uintptr_t)(&v8) )
-    v7 = _mm_loadh_ps((const double *)(v5 + 8));
-  else
-    v7 = *(__m128 *)v5;
+  std::memcpy(v7, (const void *)(uintptr_t)v5, 16);
   return glitch::video::detail::IMaterialParameters_video_CMaterial_ISharedM_2c2257::setParameterCvt_vector4d_float_00488f(
            a4,
            *((uint16_t *)a5 + 4),
            0,
-           &v7);
+           v7);
 }
 
 // ----------------------------------------------------------------------------
