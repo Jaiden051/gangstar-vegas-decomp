@@ -1709,16 +1709,6 @@ int (**sub_6C4ED0(int a1))(int)
   return (int (**)(int))(uintptr_t)(&off_20556C8);
 }
 // ----------------------------------------------------------------------------
-// Function: sub_6C51D0  (binary VA: 0x6c51d0)
-// Original: sub_6C51D0
-// ----------------------------------------------------------------------------
-uint32_t * sub_6C51D0(uint32_t *a1)
-{
-  new (a1) PhysicsVTOLContextOutput();
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_6CADA0  (binary VA: 0x6cada0)
 // Original: sub_6CADA0
 // ----------------------------------------------------------------------------
@@ -3382,19 +3372,6 @@ void sub_6D2E70(uint32_t *a1)
   reinterpret_cast<PhysicsVTOLContextInput *>(a1)->PhysicsVTOLContextInput::~PhysicsVTOLContextInput();
   opDelete(a1);
 }
-
-// ----------------------------------------------------------------------------
-// Function: sub_6D33D0  (binary VA: 0x6d33d0)
-// Original: sub_6D33D0
-// ----------------------------------------------------------------------------
-int sub_6D33D0(int a1)
-{
-  reinterpret_cast<PhysicsVehicleBrake *>(a1)->PhysicsVehicleBrake::~PhysicsVehicleBrake();
-  PhysicsVehicleBrake::operator delete(reinterpret_cast<void *>(a1), sizeof(PhysicsVehicleBrake));
-  return 0;
-}
-
-// [Deduplicated EA block removed; canonical definition kept in dedicated module]
 
 // ----------------------------------------------------------------------------
 // Function: sub_6D3970  (binary VA: 0x6d3970)
