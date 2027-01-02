@@ -37,6 +37,159 @@ extern "C" void g4r_11a3150(void);
 extern "C" void g4r_11a43c0(void);
 extern "C" void g4r_11a4400(void);
 
+namespace {
+
+struct JsonValueRaw {
+  uint32_t valueWords[2]; // +0x00..+0x07 (union: int/uint/double/string/map; 4-byte aligned on x86)
+  uint32_t typeAndFlags;  // +0x08 (ValueType type_ : 8, allocated_ : 1)
+  void *comments;         // +0x0c (CommentInfo *)
+};
+static_assert(sizeof(JsonValueRaw) == 16u, "Json::Value is 16 bytes");
+
+struct JsonTokenRaw {
+  int32_t type;       // +0x00
+  const char *start;  // +0x04
+  const char *end;    // +0x08
+};
+static_assert(sizeof(JsonTokenRaw) == 12u, "Json::Reader::Token is 12 bytes");
+
+struct JsonPathArgumentRaw {
+  uint32_t key;    // +0x00 (COW std::string data ptr)
+  uint32_t index;  // +0x04
+  int32_t kind;    // +0x08
+};
+static_assert(sizeof(JsonPathArgumentRaw) == 12u, "Json::PathArgument is 12 bytes");
+
+struct JsonStyledWriterRaw {
+  void (**vptr)(Json::StyledWriter::Self *); // +0x00
+  uint32_t *childValuesBegin;                // +0x04
+  uint32_t *childValuesEnd;                  // +0x08
+  uint32_t *childValuesCap;                  // +0x0c
+  int document;                              // +0x10 (COW std::string)
+  int indentString;                          // +0x14 (COW std::string)
+  int32_t rightMargin;                       // +0x18
+  int32_t indentSize;                        // +0x1c
+  uint8_t addChildValues;                    // +0x20
+  uint8_t pad[3];                            // +0x21..+0x23
+};
+static_assert(sizeof(JsonStyledWriterRaw) == 36u, "Json::StyledWriter is 36 bytes");
+static_assert(offsetof(JsonStyledWriterRaw, document) == 0x10u, "StyledWriter::document_ offset");
+static_assert(offsetof(JsonStyledWriterRaw, indentString) == 0x14u, "StyledWriter::indentString_ offset");
+static_assert(offsetof(JsonStyledWriterRaw, addChildValues) == 0x20u, "StyledWriter::addChildValues_ offset");
+
+struct JsonStyledStreamWriterRaw {
+  uint32_t *childValuesBegin; // +0x00
+  uint32_t *childValuesEnd;   // +0x04
+  uint32_t *childValuesCap;   // +0x08
+  void *document;             // +0x0c (std::ostream *)
+  int indentString;           // +0x10 (COW std::string)
+  int32_t rightMargin;        // +0x14
+  int indentation;            // +0x18 (COW std::string)
+  uint8_t addChildValues;     // +0x1c
+  uint8_t pad[3];             // +0x1d..+0x1f
+};
+static_assert(sizeof(JsonStyledStreamWriterRaw) == 32u, "Json::StyledStreamWriter is 32 bytes");
+static_assert(offsetof(JsonStyledStreamWriterRaw, indentString) == 0x10u, "StyledStreamWriter::indentString_ offset");
+static_assert(offsetof(JsonStyledStreamWriterRaw, indentation) == 0x18u, "StyledStreamWriter::indentation_ offset");
+
+struct JsonMemberNamesVectorRaw {
+  uint32_t *begin; // +0x00
+  uint32_t *end;   // +0x04
+  uint32_t *cap;   // +0x08
+};
+static_assert(sizeof(JsonMemberNamesVectorRaw) == 12u, "std::vector<std::string> is 12 bytes");
+
+struct GnuIosBaseRaw {
+  uint32_t vptr;            // +0x00
+  int32_t precision;        // +0x04
+  int32_t width;            // +0x08
+  uint32_t flags;           // +0x0c
+  uint32_t exceptionMask;   // +0x10
+  uint32_t streambufState;  // +0x14
+  void *callbacks;          // +0x18
+  uint32_t wordZero[2];     // +0x1c..+0x23
+  uint32_t localWords[16];  // +0x24..+0x63
+  int32_t wordSize;         // +0x64
+  void *words;              // +0x68
+  void *locale;             // +0x6c
+};
+static_assert(sizeof(GnuIosBaseRaw) == 112u, "GNU libstdc++ std::ios_base is 112 bytes");
+
+struct GnuBasicIosRaw {
+  GnuIosBaseRaw base; // +0x00..+0x6f
+  uint32_t tie;       // +0x70
+  char fill;          // +0x74
+  char fillInit;      // +0x75
+  uint8_t pad[2];     // +0x76..+0x77
+  int streambuf;      // +0x78
+  int ctype;          // +0x7c
+  int numPut;         // +0x80
+  int numGet;         // +0x84
+};
+static_assert(sizeof(GnuBasicIosRaw) == 136u, "GNU libstdc++ std::basic_ios<char> is 136 bytes");
+static_assert(offsetof(GnuBasicIosRaw, tie) == 0x70u, "basic_ios tie offset");
+static_assert(offsetof(GnuBasicIosRaw, fill) == 0x74u, "basic_ios fill offset");
+static_assert(offsetof(GnuBasicIosRaw, ctype) == 0x7cu, "basic_ios ctype offset");
+
+struct GnuStringBufRaw {
+  int (**vptr)(int);    // +0x00
+  uint32_t inBeg;       // +0x04
+  uint32_t inCur;       // +0x08
+  int inEnd;            // +0x0c
+  void *outBeg;         // +0x10
+  int outCur;           // +0x14
+  int outEnd;           // +0x18
+  uint8_t bufLocale[4]; // +0x1c
+  int mode;             // +0x20
+  uint32_t *str;        // +0x24
+};
+static_assert(sizeof(GnuStringBufRaw) == 40u, "GNU libstdc++ std::basic_stringbuf<char> is 40 bytes");
+static_assert(offsetof(GnuStringBufRaw, bufLocale) == 0x1cu, "stringbuf locale offset");
+static_assert(offsetof(GnuStringBufRaw, str) == 0x24u, "stringbuf str offset");
+
+struct GnuOStringStreamRaw {
+  int (**ostreamVptr)(int);  // +0x00 (vbase offset = +44)
+  GnuStringBufRaw stringBuf; // +0x04..+0x2b (40B)
+  GnuBasicIosRaw ios;        // +0x2c..+0xb3 (136B)
+};
+static_assert(sizeof(GnuOStringStreamRaw) == 180u, "GNU libstdc++ std::ostringstream is 180 bytes");
+static_assert(offsetof(GnuOStringStreamRaw, stringBuf) == 4u, "ostringstream stringBuf offset");
+static_assert(offsetof(GnuOStringStreamRaw, ios) == 44u, "ostringstream ios vbase offset");
+
+struct GnuStringStreamRaw {
+  int (**istreamVptr)(int);  // +0x00 (vbase offset = +52)
+  int gcount;                // +0x04
+  int (**ostreamVptr)(int);  // +0x08 (vbase offset = +44 -> +52)
+  GnuStringBufRaw stringBuf; // +0x0c..+0x33 (40B)
+  GnuBasicIosRaw ios;        // +0x34..+0xbb (136B)
+};
+static_assert(sizeof(GnuStringStreamRaw) == 188u, "GNU libstdc++ std::stringstream is 188 bytes");
+static_assert(offsetof(GnuStringStreamRaw, ostreamVptr) == 8u, "stringstream ostream offset");
+static_assert(offsetof(GnuStringStreamRaw, stringBuf) == 12u, "stringstream stringBuf offset");
+static_assert(offsetof(GnuStringStreamRaw, ios) == 52u, "stringstream ios vbase offset");
+
+inline void destroyCowStringPtr(char *dataPtr) {
+  uint32_t *rep = reinterpret_cast<uint32_t *>(dataPtr - 12);
+  if (rep != dword_213B808
+      && __sync_fetch_and_add(reinterpret_cast<volatile int32_t *>(dataPtr - 4), 0xFFFFFFFF) <= 0)
+  {
+    g4_std::string::Rep::M_destroy(rep);
+  }
+}
+
+inline void destroyCowStringSlot(int dataAddr) {
+  destroyCowStringPtr(reinterpret_cast<char *>(static_cast<uintptr_t>(static_cast<uint32_t>(dataAddr))));
+}
+
+inline void destroyCowStringVector(uint32_t *begin, uint32_t *end) {
+  for (uint32_t *it = begin; it != end; ++it)
+    destroyCowStringPtr(reinterpret_cast<char *>(static_cast<uintptr_t>(*it)));
+  if (begin != nullptr)
+    opDelete(begin);
+}
+
+} // namespace
+
 // ============================================================================
 // G4_UP8Shop/lib/jsoncpp/decompiled/jsoncpp_all.cpp
 // Library: jsoncpp | Module: jsoncpp_all
@@ -1570,113 +1723,50 @@ int Json::Reader::decodeString(Json::Reader::Self *a1, int *a2)
 int Json::Reader::decodeDouble(Json::Reader::Self *a1, int a2)
 {
   void *src;
-  int v3;
-  int v4;
+  int len;
+  int parsed;
   int result;
-  void *v6;
-  void *v7;
-  void *v8;
-  char *v9;
-  Json::Value::Self *v10;
-  typedef char *_g4_t_s;
-  typedef uint8_t _g4_t_sa;
-  typedef uint8_t _g4_t_sb;
-  typedef uint8_t _g4_t_sc;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef double _g4_t_v19;
-  typedef uint8_t _g4_t_v20[16];
-  typedef char *_g4_t_dest[15];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_s)) > _g4_s0 ? (12u + sizeof(_g4_t_s)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_sa)) > _g4_s1 ? (12u + sizeof(_g4_t_sa)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_sb)) > _g4_s2 ? (12u + sizeof(_g4_t_sb)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_sc)) > _g4_s3 ? (12u + sizeof(_g4_t_sc)) : _g4_s3,
-    _g4_s5 = (22u + sizeof(_g4_t_v15)) > _g4_s4 ? (22u + sizeof(_g4_t_v15)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v16)) > _g4_s5 ? (28u + sizeof(_g4_t_v16)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v17)) > _g4_s6 ? (32u + sizeof(_g4_t_v17)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v18)) > _g4_s7 ? (36u + sizeof(_g4_t_v18)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v19)) > _g4_s8 ? (40u + sizeof(_g4_t_v19)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v20)) > _g4_s9 ? (48u + sizeof(_g4_t_v20)) : _g4_s9,
-    _g4_s11 = (64u + sizeof(_g4_t_dest)) > _g4_s10 ? (64u + sizeof(_g4_t_dest)) : _g4_s10
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 12u);
-  _g4_t_sa &sa = *reinterpret_cast<_g4_t_sa *>(_g4_sf + 12u);
-  _g4_t_sb &sb = *reinterpret_cast<_g4_t_sb *>(_g4_sf + 12u);
-  _g4_t_sc &sc = *reinterpret_cast<_g4_t_sc *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 22u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 28u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 32u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 36u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 40u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 48u);
-  _g4_t_dest &dest = *reinterpret_cast<_g4_t_dest *>(_g4_sf + 64u);
+  Json::Value::Self *curVal;
+  double value = 0.0;
 
-  v19 = 0.0;
   src = *(void **)(a2 + 4);
-  v3 = *(uint32_t *)(a2 + 8) - (uint32_t)(uintptr_t)(src);
-  if ( v3 > 32 )
+  len = *(uint32_t *)(a2 + 8) - (uint32_t)(uintptr_t)(src);
+  if ( len > 32 )
   {
-    sub_119F570((int)(uintptr_t)(dest), src, *(uint32_t *)(a2 + 8), (int)(uintptr_t)(&v15));
-    v4 = sscanf(dest[0], (const char *)&off_1B67382, &v19);
-    v9 = dest[0] - 12;
-    if ( (uint32_t *)dest[0] - 3 != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)dest[0] - 1, 0xFFFFFFFF) <= 0 )
-    {
-      s = (char *)v4;
-      g4_std::string::Rep::M_destroy(v9);
-      v4 = (int)(uintptr_t)(s);
-    }
+    char *numStr = nullptr;
+    sub_119F570(reinterpret_cast<uint32_t *>(&numStr), static_cast<uint8_t *>(src), reinterpret_cast<uint8_t *>(*(uintptr_t *)(a2 + 8)));
+    parsed = sscanf(numStr, (const char *)&off_1B67382, &value);
+    destroyCowStringPtr(numStr);
   }
   else
   {
-    memcpy(dest, src, *(uint32_t *)(a2 + 8) - (uint32_t)(uintptr_t)(src));
-    *((uint8_t *)dest + v3) = 0;
-    v4 = sscanf((const char *)dest, (const char *)&off_1B67382, &v19);
+    char buf[33];
+    memcpy(buf, src, len);
+    buf[len] = 0;
+    parsed = sscanf(buf, (const char *)&off_1B67382, &value);
   }
-  if ( v4 == 1 )
+  if ( parsed == 1 )
   {
-    Json::Value::Construct((Json::Value::Self *)v20, v19);
-    v10 = (Json::Value::Self *)Json::Reader::currentValue(a1);
-    Json::Value::opAssign(v10, (const Json::Value::Self *)v20);
-    Json::Value::Destroy((Json::Value::Self *)v20);
+    JsonValueRaw jsonVal;
+    Json::Value::Construct(reinterpret_cast<Json::Value::Self *>(&jsonVal), value);
+    curVal = (Json::Value::Self *)Json::Reader::currentValue(a1);
+    Json::Value::opAssign(curVal, reinterpret_cast<const Json::Value::Self *>(&jsonVal));
+    Json::Value::Destroy(reinterpret_cast<Json::Value::Self *>(&jsonVal));
     return 1;
   }
   else
   {
-    sub_119F570((int)(uintptr_t)(&v18), *(void **)(a2 + 4), *(uint32_t *)(a2 + 8), (int)(uintptr_t)(&v15) + 2);
-    sub_59E340(&v17, (char *)a0, &v18);
-    g4_std::string::construct_copy(&v16, &v17);
-    g4_std::string::append((int)(uintptr_t)(&v16), "' is not a number.", 0x12u);
-    result = Json::Reader::addError(a1, (int)(uintptr_t)(&v16), (int *)a2, 0);
-    v6 = (void *)(v16 - 12);
-    if ( (uint32_t *)(v16 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v16 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      sa = result;
-      g4_std::string::Rep::M_destroy(v6);
-      result = sa;
-    }
-    v7 = (void *)(v17 - 12);
-    if ( (uint32_t *)(v17 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v17 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      sc = result;
-      g4_std::string::Rep::M_destroy(v7);
-      result = sc;
-    }
-    v8 = (void *)(v18 - 12);
-    if ( (uint32_t *)(v18 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v18 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      sb = result;
-      g4_std::string::Rep::M_destroy(v8);
-      return sb;
-    }
+    int rawTokenStr;
+    int prefixStr;
+    int msgStr;
+    sub_119F570(reinterpret_cast<uint32_t *>(&rawTokenStr), *(uint8_t **)(a2 + 4), reinterpret_cast<uint8_t *>(*(uintptr_t *)(a2 + 8)));
+    sub_59E340(&prefixStr, (char *)a0, &rawTokenStr);
+    g4_std::string::construct_copy(&msgStr, &prefixStr);
+    g4_std::string::append((int)(uintptr_t)(&msgStr), "' is not a number.", 0x12u);
+    result = Json::Reader::addError(a1, (int)(uintptr_t)(&msgStr), (int *)a2, 0);
+    destroyCowStringSlot(msgStr);
+    destroyCowStringSlot(prefixStr);
+    destroyCowStringSlot(rawTokenStr);
   }
   return result;
 }
@@ -2639,8 +2729,6 @@ int Json::Reader::readObject(void **a1)
   Json::Value::Self *v1;
   int v2;
   int result;
-  void *v4;
-  int v5;
   char Token;
   Json::Value::Self *v7;
   char Value;
@@ -2649,68 +2737,32 @@ int Json::Reader::readObject(void **a1)
   char v11;
   void **v12;
   char *v13;
-  typedef uint8_t _g4_t_v14;
-  typedef char _g4_t_v15;
-  typedef uint8_t _g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef Json::Value::Self *_g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23[3];
-  typedef int _g4_t_v24[3];
-  typedef int _g4_t_v25[3];
-  typedef uint8_t _g4_t_v26[44];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (8u + sizeof(_g4_t_v14)) > _g4_s0 ? (8u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v15)) > _g4_s1 ? (8u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v16)) > _g4_s2 ? (8u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (17u + sizeof(_g4_t_v17)) > _g4_s3 ? (17u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v18)) > _g4_s4 ? (24u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v19)) > _g4_s5 ? (28u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v20)) > _g4_s6 ? (32u + sizeof(_g4_t_v20)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v21)) > _g4_s7 ? (36u + sizeof(_g4_t_v21)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v22)) > _g4_s8 ? (40u + sizeof(_g4_t_v22)) : _g4_s8,
-    _g4_s10 = (44u + sizeof(_g4_t_v23)) > _g4_s9 ? (44u + sizeof(_g4_t_v23)) : _g4_s9,
-    _g4_s11 = (56u + sizeof(_g4_t_v24)) > _g4_s10 ? (56u + sizeof(_g4_t_v24)) : _g4_s10,
-    _g4_s12 = (68u + sizeof(_g4_t_v25)) > _g4_s11 ? (68u + sizeof(_g4_t_v25)) : _g4_s11,
-    _g4_s13 = (80u + sizeof(_g4_t_v26)) > _g4_s12 ? (80u + sizeof(_g4_t_v26)) : _g4_s12
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 8u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 8u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 17u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 24u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 28u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 32u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 36u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 40u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 44u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 56u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 68u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 80u);
+  char allocTmp;
+  int memberName;
+  Json::Value::Self *childVal;
+  JsonTokenRaw tokenName;
+  JsonTokenRaw colon;
+  JsonTokenRaw comma;
+  JsonValueRaw objVal;
 
-  v18 = (int)(uintptr_t)(&dword_213B814);
-  Json::Value::Construct(v26, 7);
+  memberName = (int)(uintptr_t)(&dword_213B814);
+  Json::Value::Construct(reinterpret_cast<uint8_t *>(&objVal), 7);
   v1 = (Json::Value::Self *)Json::Reader::currentValue((Json::Reader::Self *)a1);
-  Json::Value::opAssign(v1, (const Json::Value::Self *)v26);
-  Json::Value::Destroy((Json::Value::Self *)v26);
+  Json::Value::opAssign(v1, reinterpret_cast<const Json::Value::Self *>(&objVal));
+  Json::Value::Destroy(reinterpret_cast<Json::Value::Self *>(&objVal));
   while ( 1 )
   {
 LABEL_2:
-    if ( (uint8_t)Json::Reader::readToken((Json::Reader::Self *)a1, v23) == 0 )
+    if ( (uint8_t)Json::Reader::readToken((Json::Reader::Self *)a1, reinterpret_cast<int *>(&tokenName)) == 0 )
       goto LABEL_15;
-    v2 = v23[0];
-    if ( v23[0] == 12 )
+    v2 = tokenName.type;
+    if ( tokenName.type == 12 )
     {
       while ( 1 )
       {
-        Token = Json::Reader::readToken((Json::Reader::Self *)a1, v23);
-        v2 = v23[0];
-        if ( v23[0] != 12 )
+        Token = Json::Reader::readToken((Json::Reader::Self *)a1, reinterpret_cast<int *>(&tokenName));
+        v2 = tokenName.type;
+        if ( tokenName.type != 12 )
           break;
         if ( Token == 0 )
           goto LABEL_15;
@@ -2720,51 +2772,38 @@ LABEL_2:
     }
     if ( v2 == 2 )
     {
-      v5 = v18;
       result = 1;
-      if ( *(uint32_t *)(v18 - 12) == 0 )
+      if ( *(uint32_t *)(memberName - 12) == 0 )
         goto LABEL_10;
 LABEL_15:
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), "Missing '}' or object member name", (int)(uintptr_t)(&v17) + 2);
-      result = Json::Reader::addErrorAndRecover((Json::Reader::Self *)a1, (int)(uintptr_t)(&v22), v23, 2);
-      v4 = (void *)(v22 - 12);
-      if ( (uint32_t *)(v22 - 12) == dword_213B808
-        || __sync_fetch_and_add((volatile int32_t *)(v22 - 4), 0xFFFFFFFF) > 0 )
       {
-        goto LABEL_9;
+        int errMsg;
+        g4_std::string::construct_from_cstr((int)(uintptr_t)(&errMsg), "Missing '}' or object member name", (int)(uintptr_t)(&allocTmp));
+        result = Json::Reader::addErrorAndRecover((Json::Reader::Self *)a1, (int)(uintptr_t)(&errMsg), reinterpret_cast<int *>(&tokenName), 2);
+        destroyCowStringSlot(errMsg);
       }
-LABEL_25:
-      v14 = result;
-      g4_std::string::Rep::M_destroy(v4);
-      v5 = v18;
-      result = v14;
       goto LABEL_10;
     }
     if ( v2 != 5 )
       goto LABEL_15;
-    g4_std_compat::string_assign((int)(uintptr_t)(&v18), &unk_1B15112, 0);
-    if ( (uint8_t)Json::Reader::decodeString(a1, v23, &v18) == 0 )
+    g4_std_compat::string_assign((int)(uintptr_t)(&memberName), &unk_1B15112, 0);
+    if ( (uint8_t)Json::Reader::decodeString(a1, reinterpret_cast<int *>(&tokenName), &memberName) == 0 )
       break;
-    if ( (uint8_t)Json::Reader::readToken((Json::Reader::Self *)a1, v24) == 0 || v24[0] != 11 )
+    if ( (uint8_t)Json::Reader::readToken((Json::Reader::Self *)a1, reinterpret_cast<int *>(&colon)) == 0 || colon.type != 11 )
     {
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v19), "Missing ':' after object member name", (int)(uintptr_t)(&v17));
-      result = Json::Reader::addErrorAndRecover((Json::Reader::Self *)a1, (int)(uintptr_t)(&v19), v24, 2);
-      v4 = (void *)(v19 - 12);
-      if ( (uint32_t *)(v19 - 12) == dword_213B808
-        || __sync_fetch_and_add((volatile int32_t *)(v19 - 4), 0xFFFFFFFF) > 0 )
-      {
-        goto LABEL_9;
-      }
-      goto LABEL_25;
+      int errMsg;
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&errMsg), "Missing ':' after object member name", (int)(uintptr_t)(&allocTmp));
+      result = Json::Reader::addErrorAndRecover((Json::Reader::Self *)a1, (int)(uintptr_t)(&errMsg), reinterpret_cast<int *>(&colon), 2);
+      destroyCowStringSlot(errMsg);
+      goto LABEL_10;
     }
     v7 = (Json::Value::Self *)Json::Reader::currentValue((Json::Reader::Self *)a1);
-    v20 = (Json::Value::Self *)Json::Value::opIndex(v7, (char **)(&v18));
-    g4_std::deque_Json_Value_be3ad0::push_back((std::deque<Json::Value::Self *> *)a1, &v20);
+    childVal = (Json::Value::Self *)Json::Value::opIndex(v7, (char **)(&memberName));
+    g4_std::deque_Json_Value_be3ad0::push_back((std::deque<Json::Value::Self *> *)a1, &childVal);
     Value = Json::Reader::readValue((Json::Reader::Self *)a1);
     v9 = (char *)a1[6];
     if ( v9 == a1[7] )
     {
-      v15 = Value;
       opDelete(a1[6]);
       v12 = (void **)((char *)a1[9] - 4);
       a1[9] = v12;
@@ -2772,7 +2811,6 @@ LABEL_25:
       a1[7] = *v12;
       a1[8] = v13 + 512;
       a1[6] = v13 + 508;
-      Value = v15;
     }
     else
     {
@@ -2780,31 +2818,27 @@ LABEL_25:
     }
     if ( Value == 0 )
       break;
-    if ( (uint8_t)Json::Reader::readToken((Json::Reader::Self *)a1, v25) == 0 )
+    if ( (uint8_t)Json::Reader::readToken((Json::Reader::Self *)a1, reinterpret_cast<int *>(&comma)) == 0 )
       goto LABEL_23;
-    v10 = v25[0];
-    if ( v25[0] == 10 || v25[0] == 2 )
+    v10 = comma.type;
+    if ( comma.type == 10 || comma.type == 2 )
       goto LABEL_32;
-    if ( v25[0] != 12 )
+    if ( comma.type != 12 )
     {
 LABEL_23:
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), "Missing ',' or '}' in object declaration", (int)(uintptr_t)(&v17) + 1);
-      result = Json::Reader::addErrorAndRecover((Json::Reader::Self *)a1, (int)(uintptr_t)(&v21), v25, 2);
-      v4 = (void *)(v21 - 12);
-      if ( (uint32_t *)(v21 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v21 - 4), 0xFFFFFFFF) <= 0 )
       {
-        goto LABEL_25;
+        int errMsg;
+        g4_std::string::construct_from_cstr((int)(uintptr_t)(&errMsg), "Missing ',' or '}' in object declaration", (int)(uintptr_t)(&allocTmp));
+        result = Json::Reader::addErrorAndRecover((Json::Reader::Self *)a1, (int)(uintptr_t)(&errMsg), reinterpret_cast<int *>(&comma), 2);
+        destroyCowStringSlot(errMsg);
       }
-LABEL_9:
-      v5 = v18;
       goto LABEL_10;
     }
     while ( 1 )
     {
-      v11 = Json::Reader::readToken((Json::Reader::Self *)a1, v25);
-      v10 = v25[0];
-      if ( v25[0] != 12 )
+      v11 = Json::Reader::readToken((Json::Reader::Self *)a1, reinterpret_cast<int *>(&comma));
+      v10 = comma.type;
+      if ( comma.type != 12 )
         break;
       if ( v11 == 0 )
         goto LABEL_2;
@@ -2812,21 +2846,13 @@ LABEL_9:
 LABEL_32:
     if ( v10 == 2 )
     {
-      v5 = v18;
       result = 1;
       goto LABEL_10;
     }
   }
   result = Json::Reader::recoverFromError((Json::Reader::Self *)a1, 2);
-  v5 = v18;
 LABEL_10:
-  if ( (uint32_t *)(v5 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v5 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    v16 = result;
-    g4_std::string::Rep::M_destroy((void *)(v5 - 12));
-    return v16;
-  }
+  destroyCowStringSlot(memberName);
   return result;
 }
 
@@ -4455,63 +4481,18 @@ int Json::Value::getComment(int a1, int a2, int a3)
 // ----------------------------------------------------------------------------
 Json::Value::Self * Json::Value::toStyledString(Json::Value::Self *self, const Json::Value::Self *a2)
 {
-  void *v1;
-  void *v2;
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  typedef void (**_g4_t_v7)(Json::StyledWriter::Self *);
-  typedef void *_g4_t_v8;
-  typedef uint32_t *_g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v8)) > _g4_s1 ? (16u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v9)) > _g4_s2 ? (20u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v10)) > _g4_s3 ? (28u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v11)) > _g4_s4 ? (32u + sizeof(_g4_t_v11)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 20u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 32u);
+  JsonStyledWriterRaw writer;
 
-  Json::StyledWriter::Construct((Json::StyledWriter::Self *)&v7);
-  Json::StyledWriter::write((Json::StyledWriter::Self *)self, (const Json::Value::Self *)&v7, (Json::Value::Self *)a2);
-  v7 = (void (**)(Json::StyledWriter::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2091B90));
-  v1 = (void *)(v11 - 12);
-  if ( (uint32_t *)(v11 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v11 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v1);
-  }
-  v2 = (void *)(v10 - 12);
-  if ( (uint32_t *)(v10 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v10 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v2);
-  }
-  v3 = v9;
-  v4 = (uint32_t *)(v8);
-  if ( v9 != v8 )
-  {
-    do
-    {
-      v5 = (uint32_t *)(*v4 - 12);
-      if ( v5 != dword_213B808 && __sync_fetch_and_add((volatile int32_t *)(*v4 - 4), 0xFFFFFFFF) <= 0 )
-        g4_std::string::Rep::M_destroy(v5);
-      ++v4;
-    }
-    while ( v3 != v4 );
-    v4 = (uint32_t *)(v8);
-  }
-  if ( v4 != nullptr )
-    opDelete(v4);
-  Json::Writer::Destroy((Json::Writer::Self *)&v7);
+  Json::StyledWriter::Construct(reinterpret_cast<Json::StyledWriter::Self *>(&writer));
+  Json::StyledWriter::write(
+    (Json::StyledWriter::Self *)self,
+    reinterpret_cast<const Json::Value::Self *>(&writer),
+    (Json::Value::Self *)a2);
+  writer.vptr = (void (**)(Json::StyledWriter::Self *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2091B90));
+  destroyCowStringSlot(writer.indentString);
+  destroyCowStringSlot(writer.document);
+  destroyCowStringVector(writer.childValuesBegin, writer.childValuesEnd);
+  Json::Writer::Destroy(reinterpret_cast<Json::Writer::Self *>(&writer));
   return self;
 }
 
@@ -4925,43 +4906,21 @@ void Json::Path::makePath(int a1, uint32_t *a2, int **a3)
   uint32_t *v7;
   int v8;
   int v9;
-  void *v10;
-  char *v11;
   char v12;
   char *v13;
   unsigned int v14;
   int v15;
   int v16;
-  void *v17;
-  typedef size_t *_g4_t_v18;
-  typedef uint8_t *_g4_t_v19;
-  typedef size_t _g4_t_n;
-  typedef int *_g4_t_v21;
-  typedef char *_g4_t_v22;
-  typedef uint32_t _g4_t_v23[3];
-  typedef uint32_t _g4_t_v24[10];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v18)) > _g4_s0 ? (0u + sizeof(_g4_t_v18)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v19)) > _g4_s1 ? (4u + sizeof(_g4_t_v19)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_n)) > _g4_s2 ? (12u + sizeof(_g4_t_n)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v21)) > _g4_s3 ? (32u + sizeof(_g4_t_v21)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v22)) > _g4_s4 ? (36u + sizeof(_g4_t_v22)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v23)) > _g4_s5 ? (40u + sizeof(_g4_t_v23)) : _g4_s5,
-    _g4_s7 = (52u + sizeof(_g4_t_v24)) > _g4_s6 ? (52u + sizeof(_g4_t_v24)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 0u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 4u);
-  _g4_t_n &n = *reinterpret_cast<_g4_t_n *>(_g4_sf + 12u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 32u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 36u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 40u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 52u);
+  uint8_t *nameEnd;
+  size_t n;
+  int *inArgIt;
+  char *nameStr;
+  JsonPathArgumentRaw indexArg;
+  JsonPathArgumentRaw keyArg;
 
   v3 = (uint8_t *)*a2;
   v4 = *a2 + *(uint32_t *)(*a2 - 12);
-  v21 = *a3;
+  inArgIt = *a3;
 LABEL_2:
   while ( (uint8_t *)v4 != v3 )
   {
@@ -4973,7 +4932,7 @@ LABEL_2:
       if ( v5 == 37 )
       {
         ++v3;
-        Json::Path::addPathInArg(a1, (int)(uintptr_t)(a2), (int)(uintptr_t)(a3), &v21, (int *)((char *)&dword_0 + 2));
+        Json::Path::addPathInArg(a1, (int)(uintptr_t)(a2), (int)(uintptr_t)(a3), &inArgIt, (int *)((char *)&dword_0 + 2));
         goto LABEL_2;
       }
       if ( v5 == 46 )
@@ -4981,34 +4940,32 @@ LABEL_2:
         ++v3;
         goto LABEL_2;
       }
-      v19 = v3;
+      nameEnd = v3;
       if ( v3 != (uint8_t *)v4 )
       {
         while ( strchr("[.", v5) == nullptr )
         {
-          if ( (uint8_t *)v4 == ++v19 )
+          if ( (uint8_t *)v4 == ++nameEnd )
             break;
-          v5 = *v19;
+          v5 = *nameEnd;
         }
       }
-      if ( v3 == v19 )
+      if ( v3 == nameEnd )
       {
         v7 = &dword_213B814;
       }
       else
       {
-        n = v19 - v3;
-        v6 = (size_t *)sub_1938930(v19 - v3, 0);
+        n = nameEnd - v3;
+        v6 = (size_t *)sub_1938930(nameEnd - v3, 0);
         v7 = (uint32_t *)(v6 + 3);
-        if ( v19 - v3 == 1 )
+        if ( n == 1 )
         {
           *((uint8_t *)v6 + 12) = *v3;
         }
         else
         {
-          v18 = v6;
           memcpy(v7, v3, n);
-          v6 = v18;
         }
         if ( v6 != (size_t *)(uintptr_t)(dword_213B808) )
         {
@@ -5017,48 +4974,37 @@ LABEL_2:
           *((uint8_t *)v6 + n + 12) = 0;
         }
       }
-      v22 = (char *)v7;
-      Json::PathArgument::Construct((int)(uintptr_t)(v24), &v22);
+      nameStr = (char *)v7;
+      Json::PathArgument::Construct((int)(uintptr_t)(&keyArg), &nameStr);
       v8 = *(uint32_t *)(a1 + 4);
       if ( v8 == *(uint32_t *)(a1 + 8) )
       {
-        g4_std::vector_Json_PathArgument_b5c2fb::M_insert_aux(a1, v8, v24);
+        g4_std::vector_Json_PathArgument_b5c2fb::M_insert_aux(a1, v8, reinterpret_cast<uint32_t *>(&keyArg));
       }
       else
       {
         v9 = 0;
         if ( v8 != 0 )
         {
-          g4_std::string::construct_copy(v8, v24);
-          *(uint32_t *)(v8 + 4) = v24[1];
-          *(uint32_t *)(v8 + 8) = v24[2];
+          g4_std::string::construct_copy(v8, reinterpret_cast<uint32_t *>(&keyArg));
+          *(uint32_t *)(v8 + 4) = keyArg.index;
+          *(uint32_t *)(v8 + 8) = keyArg.kind;
           v9 = *(uint32_t *)(a1 + 4);
         }
         *(uint32_t *)(a1 + 4) = v9 + 12;
       }
-      v10 = (void *)(v24[0] - 12);
-      if ( (uint32_t *)(v24[0] - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v24[0] - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v10);
-      }
-      v11 = v22 - 12;
-      if ( v22 - 12 != (char *)dword_213B808 )
-      {
-        v3 = v19;
-        if ( __sync_fetch_and_add((volatile int32_t *)v22 - 1, 0xFFFFFFFF) <= 0 )
-          g4_std::string::Rep::M_destroy(v11);
-        goto LABEL_2;
-      }
-      v3 = v19;
-      if ( (uint8_t *)v4 == v19 )
+      destroyCowStringPtr(reinterpret_cast<char *>(static_cast<uintptr_t>(keyArg.key)));
+      destroyCowStringPtr(nameStr);
+      v3 = nameEnd;
+      if ( (uint8_t *)v4 == nameEnd )
         return;
+      goto LABEL_2;
     }
     v12 = v3[1];
     v13 = (char *)(v3 + 1);
     if ( v12 == 37 )
     {
-      Json::Path::addPathInArg(a1, (int)(uintptr_t)(a2), (int)(uintptr_t)(a3), &v21, (int *)((char *)&dword_0 + 1));
+      Json::Path::addPathInArg(a1, (int)(uintptr_t)(a2), (int)(uintptr_t)(a3), &inArgIt, (int *)((char *)&dword_0 + 1));
     }
     else
     {
@@ -5076,30 +5022,25 @@ LABEL_2:
           v12 = *v13;
         }
       }
-      Json::PathArgument::Construct((Json::PathArgument::Self *)v23, v14);
+      Json::PathArgument::Construct(reinterpret_cast<Json::PathArgument::Self *>(&indexArg), v14);
       v15 = *(uint32_t *)(a1 + 4);
       if ( v15 == *(uint32_t *)(a1 + 8) )
       {
-        g4_std::vector_Json_PathArgument_b5c2fb::M_insert_aux(a1, v15, v23);
+        g4_std::vector_Json_PathArgument_b5c2fb::M_insert_aux(a1, v15, reinterpret_cast<uint32_t *>(&indexArg));
       }
       else
       {
         v16 = 0;
         if ( v15 != 0 )
         {
-          g4_std::string::construct_copy(v15, v23);
-          *(uint32_t *)(v15 + 4) = v23[1];
-          *(uint32_t *)(v15 + 8) = v23[2];
+          g4_std::string::construct_copy(v15, reinterpret_cast<uint32_t *>(&indexArg));
+          *(uint32_t *)(v15 + 4) = indexArg.index;
+          *(uint32_t *)(v15 + 8) = indexArg.kind;
           v16 = *(uint32_t *)(a1 + 4);
         }
         *(uint32_t *)(a1 + 4) = v16 + 12;
       }
-      v17 = (void *)(v23[0] - 12);
-      if ( (uint32_t *)(v23[0] - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v23[0] - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v17);
-      }
+      destroyCowStringPtr(reinterpret_cast<char *>(static_cast<uintptr_t>(indexArg.key)));
     }
     if ( v13 == (char *)v4 )
     {
@@ -6633,330 +6574,186 @@ int Json::StyledStreamWriter::pushValue(int a1, uint32_t *a2)
 // ----------------------------------------------------------------------------
 void Json::StyledStreamWriter::writeValue(long double a1, Json::StyledStreamWriter::Self *self, const Json::Value::Self *a3)
 {
-  void **v3;
-  char *v4;
-  char v5;
-  int *v6;
-  void *v7;
-  void *v8;
-  const char **v9;
-  const Json::Value::Self *v10;
-  void *v11;
-  void *v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  uint32_t *v15;
-  void *v16;
-  uint8_t *v17;
-  int v18;
-  unsigned int v19;
-  char *v20;
-  void *v21;
-  char *v22;
-  unsigned int v23;
-  char *v24;
-  void *v25;
-  unsigned int v26;
-  const char *v27;
-  void *v28;
-  char v29;
-  char *v30;
-  void *v31;
-  char *v32;
-  void *v33;
-  typedef char *_g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef int _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef int _g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef int _g4_t_v41;
-  typedef int _g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef int _g4_t_v44;
-  typedef int _g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef int _g4_t_v47;
-  typedef int _g4_t_v48;
-  typedef int _g4_t_v49;
-  typedef void *_g4_t_s;
-  typedef uint32_t *_g4_t_v51;
-  typedef uint8_t _g4_t_v52[29];
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (12u + sizeof(_g4_t_v34)) > _g4_s0 ? (12u + sizeof(_g4_t_v34)) : _g4_s0,
-    _g4_s2 = (50u + sizeof(_g4_t_v35)) > _g4_s1 ? (50u + sizeof(_g4_t_v35)) : _g4_s1,
-    _g4_s3 = (54u + sizeof(_g4_t_v36)) > _g4_s2 ? (54u + sizeof(_g4_t_v36)) : _g4_s2,
-    _g4_s4 = (56u + sizeof(_g4_t_v37)) > _g4_s3 ? (56u + sizeof(_g4_t_v37)) : _g4_s3,
-    _g4_s5 = (62u + sizeof(_g4_t_v38)) > _g4_s4 ? (62u + sizeof(_g4_t_v38)) : _g4_s4,
-    _g4_s6 = (64u + sizeof(_g4_t_v39)) > _g4_s5 ? (64u + sizeof(_g4_t_v39)) : _g4_s5,
-    _g4_s7 = (72u + sizeof(_g4_t_v40)) > _g4_s6 ? (72u + sizeof(_g4_t_v40)) : _g4_s6,
-    _g4_s8 = (76u + sizeof(_g4_t_v41)) > _g4_s7 ? (76u + sizeof(_g4_t_v41)) : _g4_s7,
-    _g4_s9 = (80u + sizeof(_g4_t_v42)) > _g4_s8 ? (80u + sizeof(_g4_t_v42)) : _g4_s8,
-    _g4_s10 = (84u + sizeof(_g4_t_v43)) > _g4_s9 ? (84u + sizeof(_g4_t_v43)) : _g4_s9,
-    _g4_s11 = (88u + sizeof(_g4_t_v44)) > _g4_s10 ? (88u + sizeof(_g4_t_v44)) : _g4_s10,
-    _g4_s12 = (92u + sizeof(_g4_t_v45)) > _g4_s11 ? (92u + sizeof(_g4_t_v45)) : _g4_s11,
-    _g4_s13 = (96u + sizeof(_g4_t_v46)) > _g4_s12 ? (96u + sizeof(_g4_t_v46)) : _g4_s12,
-    _g4_s14 = (100u + sizeof(_g4_t_v47)) > _g4_s13 ? (100u + sizeof(_g4_t_v47)) : _g4_s13,
-    _g4_s15 = (104u + sizeof(_g4_t_v48)) > _g4_s14 ? (104u + sizeof(_g4_t_v48)) : _g4_s14,
-    _g4_s16 = (108u + sizeof(_g4_t_v49)) > _g4_s15 ? (108u + sizeof(_g4_t_v49)) : _g4_s15,
-    _g4_s17 = (112u + sizeof(_g4_t_s)) > _g4_s16 ? (112u + sizeof(_g4_t_s)) : _g4_s16,
-    _g4_s18 = (116u + sizeof(_g4_t_v51)) > _g4_s17 ? (116u + sizeof(_g4_t_v51)) : _g4_s17,
-    _g4_s19 = (143u + sizeof(_g4_t_v52)) > _g4_s18 ? (143u + sizeof(_g4_t_v52)) : _g4_s18
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s19];
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 12u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 50u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 54u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 56u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 62u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 64u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 72u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 76u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 80u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 84u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 88u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 92u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 96u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 100u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 104u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 108u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 112u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 116u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 143u);
-
   switch ( Json::Value::type(a3) )
   {
     case 0:
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v40), "null", (int)(uintptr_t)(&v35));
-      Json::StyledStreamWriter::pushValue((int)(uintptr_t)(self), (uint32_t *)(&v40));
-      v16 = (void *)(v40 - 12);
-      if ( (uint32_t *)(v40 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v40 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v16);
-      }
+    {
+      int strVal;
+      char allocTmp;
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&strVal), "null", (int)(uintptr_t)(&allocTmp));
+      Json::StyledStreamWriter::pushValue((int)(uintptr_t)(self), (uint32_t *)(&strVal));
+      destroyCowStringSlot(strVal);
       return;
+    }
     case 1:
-      v17 = v52;
-      v18 = Json::Value::asInt((Json::Value::Self *)(a3));
-      v52[0] = 0;
-      v19 = -v18;
-      if ( v18 >= 0 )
-        v19 = v18;
+    {
+      char numBuf[32];
+      char *cur = &numBuf[31];
+      int val = Json::Value::asInt((Json::Value::Self *)(a3));
+      numBuf[31] = 0;
+      unsigned int mag = (val >= 0) ? (unsigned int)val : (unsigned int)(0u - (unsigned int)val);
       while ( 1 )
       {
-        *(v17 - 1) = v19 % 0xA + 48;
-        v19 /= 0xAu;
-        if ( v19 == 0 )
+        *(cur - 1) = (char)(mag % 0xAu + 48);
+        mag /= 0xAu;
+        if ( mag == 0 )
           break;
-        --v17;
+        --cur;
       }
-      v20 = (char *)(v17 - 1);
-      if ( v18 < 0 )
+      --cur;
+      if ( val < 0 )
       {
-        v20 = (char *)(v17 - 2);
-        *(v17 - 2) = 45;
+        --cur;
+        *cur = 45;
       }
-      if ( v20 < (char *)&s )
-      {
-        v34 = v20;
+      if ( cur < numBuf )
         __assert2(
           "../../../../../lib/jsoncpp/include/json/writer.h",
           235,
           "std::string Json::valueToString(Json::Int)",
           "current >= buffer");
-        v20 = v34;
-      }
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v41), v20, (int)(uintptr_t)(&v35) + 2);
-      Json::StyledStreamWriter::pushValue((int)(uintptr_t)(self), (uint32_t *)(&v41));
-      v21 = (void *)(v41 - 12);
-      if ( (uint32_t *)(v41 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v41 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v21);
-      }
+      int strVal;
+      char allocTmp;
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&strVal), cur, (int)(uintptr_t)(&allocTmp));
+      Json::StyledStreamWriter::pushValue((int)(uintptr_t)(self), (uint32_t *)(&strVal));
+      destroyCowStringSlot(strVal);
       return;
+    }
     case 2:
-      v22 = (char *)(v52);
-      v23 = Json::Value::asUInt((Json::Value::Self *)(a3));
-      v52[0] = 0;
+    {
+      char numBuf[32];
+      char *cur = &numBuf[31];
+      unsigned int val = Json::Value::asUInt((Json::Value::Self *)(a3));
+      numBuf[31] = 0;
       do
       {
-        v24 = v22 - 1;
-        v22 = v24;
-        *v24 = v23 % 0xA + 48;
-        v23 /= 0xAu;
+        --cur;
+        *cur = (char)(val % 0xAu + 48);
+        val /= 0xAu;
       }
-      while ( v23 != 0 );
-      if ( v24 < (char *)&s )
+      while ( val != 0 );
+      if ( cur < numBuf )
         __assert2(
           "../../../../../lib/jsoncpp/include/json/writer.h",
           247,
           "std::string Json::valueToString(Json::UInt)",
           "current >= buffer");
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v42), v24, (int)(uintptr_t)(&v36));
-      Json::StyledStreamWriter::pushValue((int)(uintptr_t)(self), (uint32_t *)(&v42));
-      v25 = (void *)(v42 - 12);
-      if ( (uint32_t *)(v42 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v42 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v25);
-      }
+      int strVal;
+      char allocTmp;
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&strVal), cur, (int)(uintptr_t)(&allocTmp));
+      Json::StyledStreamWriter::pushValue((int)(uintptr_t)(self), (uint32_t *)(&strVal));
+      destroyCowStringSlot(strVal);
       return;
+    }
     case 3:
+    {
+      char doubleBuf[32];
       a1 = Json::Value::asDouble((Json::Value::Self *)(a3));
-      sprintf((char *)&s, "%#.16g", (double)a1);
-      v26 = strlen((const char *)&s) - 1;
-      if ( *((uint8_t *)&s + v26) == 48 )
+      sprintf(doubleBuf, "%#.16g", (double)a1);
+      unsigned int lastIdx = strlen(doubleBuf) - 1;
+      if ( doubleBuf[lastIdx] == 48 )
       {
-        v3 = (void **)((char *)&s + v26);
-        if ( v3 > &s )
+        char *endPtr = doubleBuf + lastIdx;
+        if ( endPtr > doubleBuf )
         {
           do
-            v3 = (void **)((char *)v3 - 1);
-          while ( v3 != &s && *(uint8_t *)v3 == 48 );
+            --endPtr;
+          while ( endPtr != doubleBuf && *endPtr == 48 );
         }
-        else if ( v3 < &s )
+        if ( endPtr >= doubleBuf )
         {
-LABEL_9:
-          v6 = &v37;
-LABEL_10:
-          g4_std::string::construct_from_cstr((int)(uintptr_t)(&v43), (char *)&s, (int)(uintptr_t)(v6));
-          goto LABEL_11;
-        }
-        v4 = (char *)v3;
-        while ( 1 )
-        {
-          v5 = *v4;
-          if ( *v4 == 46 )
-            break;
-          if ( v5 < 46 || (uint8_t)(v5 - 48) > 9u )
+          char *scan = endPtr;
+          while ( 1 )
           {
-            v32 = (char *)&v37 + 1;
-            goto LABEL_64;
+            char ch = *scan;
+            if ( ch == 46 )
+            {
+              endPtr[2] = 0;
+              break;
+            }
+            if ( ch < 46 || (uint8_t)(ch - 48) > 9u )
+              break;
+            if ( --scan < doubleBuf )
+              break;
           }
-          if ( --v4 < (char *)&s )
-            goto LABEL_9;
         }
-        *((uint8_t *)v3 + 2) = 0;
-        v6 = (int *)((char *)&v37 + 2);
-        goto LABEL_10;
       }
-      v32 = (char *)&v37 + 3;
-LABEL_64:
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v43), (char *)&s, (int)(uintptr_t)(v32));
-LABEL_11:
-      Json::StyledStreamWriter::pushValue((int)(uintptr_t)(self), (uint32_t *)(&v43));
-      v7 = (void *)(v43 - 12);
-      if ( (uint32_t *)(v43 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v43 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v7);
-      }
+      int strVal;
+      char allocTmp;
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&strVal), doubleBuf, (int)(uintptr_t)(&allocTmp));
+      Json::StyledStreamWriter::pushValue((int)(uintptr_t)(self), (uint32_t *)(&strVal));
+      destroyCowStringSlot(strVal);
       return;
+    }
     case 4:
-      v27 = (const char *)Json::Value::asCString((Json::Value::Self *)(a3));
-      Json::valueToQuotedString((Json::Self *)&v44, v27);
-      Json::StyledStreamWriter::pushValue((int)(uintptr_t)(self), (uint32_t *)(&v44));
-      v28 = (void *)(v44 - 12);
-      if ( (uint32_t *)(v44 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v44 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v28);
-      }
+    {
+      int strVal;
+      const char *cstr = (const char *)Json::Value::asCString((Json::Value::Self *)(a3));
+      Json::valueToQuotedString((Json::Self *)&strVal, cstr);
+      Json::StyledStreamWriter::pushValue((int)(uintptr_t)(self), (uint32_t *)(&strVal));
+      destroyCowStringSlot(strVal);
       return;
+    }
     case 5:
-      v29 = Json::Value::asBool((Json::Value::Self *)(a3));
-      v30 = "true";
-      if ( v29 == 0 )
-        v30 = "false";
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v45), v30, (int)(uintptr_t)(&v38));
-      Json::StyledStreamWriter::pushValue((int)(uintptr_t)(self), (uint32_t *)(&v45));
-      v31 = (void *)(v45 - 12);
-      if ( (uint32_t *)(v45 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v45 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v31);
-      }
+    {
+      int strVal;
+      char allocTmp;
+      char flag = Json::Value::asBool((Json::Value::Self *)(a3));
+      const char *lit = (flag != 0) ? "true" : "false";
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&strVal), (char *)lit, (int)(uintptr_t)(&allocTmp));
+      Json::StyledStreamWriter::pushValue((int)(uintptr_t)(self), (uint32_t *)(&strVal));
+      destroyCowStringSlot(strVal);
       return;
+    }
     case 6:
       Json::StyledStreamWriter::writeArrayValue(self, a3);
       return;
     case 7:
-      Json::Value::getMemberNames(0, (Json::Value::Self *)(&s), (uint8_t *)(a3)); // x86: s = a3->getMemberNames()
-      if ( v51 == s )
+    {
+      JsonMemberNamesVectorRaw members;
+      char allocTmp;
+      Json::Value::getMemberNames(0, reinterpret_cast<Json::Value::Self *>(&members), (uint8_t *)(a3)); // x86: members = a3->getMemberNames()
+      if ( members.end == members.begin )
       {
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(&v46), "{}", (int)(uintptr_t)(&v39));
-        Json::StyledStreamWriter::pushValue((int)(uintptr_t)(self), (uint32_t *)(&v46));
-        v33 = (void *)(v46 - 12);
-        if ( (uint32_t *)(v46 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v46 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v33);
-        }
+        int strVal;
+        g4_std::string::construct_from_cstr((int)(uintptr_t)(&strVal), "{}", (int)(uintptr_t)(&allocTmp));
+        Json::StyledStreamWriter::pushValue((int)(uintptr_t)(self), (uint32_t *)(&strVal));
+        destroyCowStringSlot(strVal);
       }
       else
       {
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(&v47), "{", (int)(uintptr_t)(&v39) + 1);
-        Json::StyledStreamWriter::writeWithIndent(self, (uint32_t *)(uintptr_t)((int)(uintptr_t)(&v47)));
-        v8 = (void *)(v47 - 12);
-        if ( (uint32_t *)(v47 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v47 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v8);
-        }
+        int braceStr;
+        g4_std::string::construct_from_cstr((int)(uintptr_t)(&braceStr), "{", (int)(uintptr_t)(&allocTmp));
+        Json::StyledStreamWriter::writeWithIndent(self, (uint32_t *)(uintptr_t)((int)(uintptr_t)(&braceStr)));
+        destroyCowStringSlot(braceStr);
         Json::StyledStreamWriter::indent(self);
-        v9 = (const char **)s;
+        const char **it = reinterpret_cast<const char **>(members.begin);
+        const Json::Value::Self *child;
         while ( 1 )
         {
-          v10 = (const Json::Value::Self *)Json::Value::opIndex(a3, (int)(uintptr_t)(v9));
-          Json::StyledStreamWriter::writeCommentBeforeValue(self, v10);
-          Json::valueToQuotedString((Json::Self *)&v48, *v9);
-          Json::StyledStreamWriter::writeWithIndent(self, (uint32_t *)(uintptr_t)((int)(uintptr_t)(&v48)));
-          v11 = (void *)(v48 - 12);
-          if ( (uint32_t *)(v48 - 12) != dword_213B808
-            && __sync_fetch_and_add((volatile int32_t *)(v48 - 4), 0xFFFFFFFF) <= 0 )
-          {
-            g4_std::string::Rep::M_destroy(v11);
-          }
-          ++v9;
+          int quotedName;
+          child = (const Json::Value::Self *)Json::Value::opIndex(a3, (int)(uintptr_t)(it));
+          Json::StyledStreamWriter::writeCommentBeforeValue(self, child);
+          Json::valueToQuotedString((Json::Self *)&quotedName, *it);
+          Json::StyledStreamWriter::writeWithIndent(self, (uint32_t *)(uintptr_t)((int)(uintptr_t)(&quotedName)));
+          destroyCowStringSlot(quotedName);
+          ++it;
           g4_std_compat::ostream_write(*((uint32_t *)self + 3), " : ", 3);
-          Json::StyledStreamWriter::writeValue(self, v10);
-          if ( v51 == (uint32_t *)(uintptr_t)(v9) )
+          Json::StyledStreamWriter::writeValue(self, child);
+          if ( members.end == reinterpret_cast<uint32_t *>(it) )
             break;
           g4_std_compat::ostream_write(*((uint32_t *)self + 3), ",", 1);
-          Json::StyledStreamWriter::writeCommentAfterValueOnSameLine(self, v10);
+          Json::StyledStreamWriter::writeCommentAfterValueOnSameLine(self, child);
         }
-        Json::StyledStreamWriter::writeCommentAfterValueOnSameLine(self, v10);
+        Json::StyledStreamWriter::writeCommentAfterValueOnSameLine(self, child);
         Json::StyledStreamWriter::unindent(self);
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(&v49), "}", (int)(uintptr_t)(&v39) + 2);
-        Json::StyledStreamWriter::writeWithIndent(self, (uint32_t *)(uintptr_t)((int)(uintptr_t)(&v49)));
-        v12 = (void *)(v49 - 12);
-        if ( (uint32_t *)(v49 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v49 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v12);
-        }
+        g4_std::string::construct_from_cstr((int)(uintptr_t)(&braceStr), "}", (int)(uintptr_t)(&allocTmp));
+        Json::StyledStreamWriter::writeWithIndent(self, (uint32_t *)(uintptr_t)((int)(uintptr_t)(&braceStr)));
+        destroyCowStringSlot(braceStr);
       }
-      v13 = v51;
-      v14 = (uint32_t *)(s);
-      if ( v51 != s )
-      {
-        do
-        {
-          v15 = (uint32_t *)(*v14 - 12);
-          if ( v15 != dword_213B808 && __sync_fetch_and_add((volatile int32_t *)(*v14 - 4), 0xFFFFFFFF) <= 0 )
-            g4_std::string::Rep::M_destroy(v15);
-          ++v14;
-        }
-        while ( v13 != v14 );
-        v14 = (uint32_t *)(s);
-      }
-      if ( v14 != nullptr )
-        opDelete(v14);
+      destroyCowStringVector(members.begin, members.end);
       return;
+    }
     default:
       return;
   }
@@ -7096,72 +6893,17 @@ int Json::StyledStreamWriter::write(long double a1, Json::StyledStreamWriter::Se
 // ----------------------------------------------------------------------------
 int Json::opShl(long double a1, int a2, Json::Value::Self *a3)
 {
-  void *v3;
-  void *v4;
-  void *v5;
-  uint32_t *v6;
-  uint32_t *v7;
-  uint32_t *v8;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef void *_g4_t_v12;
-  typedef uint32_t *_g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (7u + sizeof(_g4_t_v10)) > _g4_s0 ? (7u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v11)) > _g4_s1 ? (12u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v12)) > _g4_s2 ? (16u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v13)) > _g4_s3 ? (20u + sizeof(_g4_t_v13)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v14)) > _g4_s4 ? (32u + sizeof(_g4_t_v14)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v15)) > _g4_s5 ? (40u + sizeof(_g4_t_v15)) : _g4_s5
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s6];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 7u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 16u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 20u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 32u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 40u);
+  char allocTmp;
+  int indentStr;
+  JsonStyledStreamWriterRaw writer;
 
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v11), "\t", (int)(uintptr_t)(&v10));
-  Json::StyledStreamWriter::Construct((uint32_t *)(&v12), (int)(uintptr_t)(&v11));
-  v3 = (void *)(v11 - 12);
-  if ( (uint32_t *)(v11 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v11 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v3);
-  }
-  Json::StyledStreamWriter::write(a1, (Json::StyledStreamWriter::Self *)&v12, a2, a3);
-  v4 = (void *)(v15 - 12);
-  if ( (uint32_t *)(v15 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v15 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v4);
-  }
-  v5 = (void *)(v14 - 12);
-  if ( (uint32_t *)(v14 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v14 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v5);
-  }
-  v6 = v13;
-  v7 = (uint32_t *)(v12);
-  if ( v13 != v12 )
-  {
-    do
-    {
-      v8 = (uint32_t *)(*v7 - 12);
-      if ( v8 != dword_213B808 && __sync_fetch_and_add((volatile int32_t *)(*v7 - 4), 0xFFFFFFFF) <= 0 )
-        g4_std::string::Rep::M_destroy(v8);
-      ++v7;
-    }
-    while ( v6 != v7 );
-    v7 = (uint32_t *)(v12);
-  }
-  if ( v7 != nullptr )
-    opDelete(v7);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&indentStr), "\t", (int)(uintptr_t)(&allocTmp));
+  Json::StyledStreamWriter::Construct(reinterpret_cast<uint32_t *>(&writer), (int)(uintptr_t)(&indentStr));
+  destroyCowStringSlot(indentStr);
+  Json::StyledStreamWriter::write(a1, reinterpret_cast<Json::StyledStreamWriter::Self *>(&writer), a2, a3);
+  destroyCowStringSlot(writer.indentation);
+  destroyCowStringSlot(writer.indentString);
+  destroyCowStringVector(writer.childValuesBegin, writer.childValuesEnd);
   return a2;
 }
 
@@ -7171,335 +6913,187 @@ int Json::opShl(long double a1, int a2, Json::Value::Self *a3)
 // ----------------------------------------------------------------------------
 void Json::StyledWriter::writeValue(Json::StyledWriter::Self *self, const Json::Value::Self *a3)
 {
-  long double a1 = 0.0L;
-  void **v3;
-  char *v4;
-  char v5;
-  int *v6;
-  void *v7;
-  void *v8;
-  const char **v9;
-  const Json::Value::Self *v10;
-  void *v11;
-  void *v12;
-  uint32_t *v13;
-  uint32_t *v14;
-  uint32_t *v15;
-  void *v16;
-  uint8_t *v17;
-  int v18;
-  unsigned int v19;
-  char *v20;
-  void *v21;
-  char *v22;
-  unsigned int v23;
-  char *v24;
-  void *v25;
-  unsigned int v26;
-  const char *v27;
-  void *v28;
-  char v29;
-  char *v30;
-  void *v31;
-  char *v32;
-  void *v33;
-  typedef char *_g4_t_v34;
-  typedef char *_g4_t_v35;
-  typedef int _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef int _g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef int _g4_t_v41;
-  typedef int _g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef int _g4_t_v44;
-  typedef int _g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef int _g4_t_v47;
-  typedef int _g4_t_v48;
-  typedef int _g4_t_v49;
-  typedef int _g4_t_v50;
-  typedef void *_g4_t_s;
-  typedef uint32_t *_g4_t_v52;
-  typedef uint8_t _g4_t_v53[29];
-  enum : size_t {
-    _g4_s0 = 256u,
-    _g4_s1 = (12u + sizeof(_g4_t_v34)) > _g4_s0 ? (12u + sizeof(_g4_t_v34)) : _g4_s0,
-    _g4_s2 = (48u + sizeof(_g4_t_v35)) > _g4_s1 ? (48u + sizeof(_g4_t_v35)) : _g4_s1,
-    _g4_s3 = (66u + sizeof(_g4_t_v36)) > _g4_s2 ? (66u + sizeof(_g4_t_v36)) : _g4_s2,
-    _g4_s4 = (70u + sizeof(_g4_t_v37)) > _g4_s3 ? (70u + sizeof(_g4_t_v37)) : _g4_s3,
-    _g4_s5 = (72u + sizeof(_g4_t_v38)) > _g4_s4 ? (72u + sizeof(_g4_t_v38)) : _g4_s4,
-    _g4_s6 = (78u + sizeof(_g4_t_v39)) > _g4_s5 ? (78u + sizeof(_g4_t_v39)) : _g4_s5,
-    _g4_s7 = (80u + sizeof(_g4_t_v40)) > _g4_s6 ? (80u + sizeof(_g4_t_v40)) : _g4_s6,
-    _g4_s8 = (88u + sizeof(_g4_t_v41)) > _g4_s7 ? (88u + sizeof(_g4_t_v41)) : _g4_s7,
-    _g4_s9 = (92u + sizeof(_g4_t_v42)) > _g4_s8 ? (92u + sizeof(_g4_t_v42)) : _g4_s8,
-    _g4_s10 = (96u + sizeof(_g4_t_v43)) > _g4_s9 ? (96u + sizeof(_g4_t_v43)) : _g4_s9,
-    _g4_s11 = (100u + sizeof(_g4_t_v44)) > _g4_s10 ? (100u + sizeof(_g4_t_v44)) : _g4_s10,
-    _g4_s12 = (104u + sizeof(_g4_t_v45)) > _g4_s11 ? (104u + sizeof(_g4_t_v45)) : _g4_s11,
-    _g4_s13 = (108u + sizeof(_g4_t_v46)) > _g4_s12 ? (108u + sizeof(_g4_t_v46)) : _g4_s12,
-    _g4_s14 = (112u + sizeof(_g4_t_v47)) > _g4_s13 ? (112u + sizeof(_g4_t_v47)) : _g4_s13,
-    _g4_s15 = (116u + sizeof(_g4_t_v48)) > _g4_s14 ? (116u + sizeof(_g4_t_v48)) : _g4_s14,
-    _g4_s16 = (120u + sizeof(_g4_t_v49)) > _g4_s15 ? (120u + sizeof(_g4_t_v49)) : _g4_s15,
-    _g4_s17 = (124u + sizeof(_g4_t_v50)) > _g4_s16 ? (124u + sizeof(_g4_t_v50)) : _g4_s16,
-    _g4_s18 = (128u + sizeof(_g4_t_s)) > _g4_s17 ? (128u + sizeof(_g4_t_s)) : _g4_s17,
-    _g4_s19 = (132u + sizeof(_g4_t_v52)) > _g4_s18 ? (132u + sizeof(_g4_t_v52)) : _g4_s18,
-    _g4_s20 = (159u + sizeof(_g4_t_v53)) > _g4_s19 ? (159u + sizeof(_g4_t_v53)) : _g4_s19
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s20];
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 12u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 48u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 66u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 70u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 72u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 78u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 80u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 88u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 92u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 96u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 100u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 104u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 108u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 112u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 116u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 120u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 124u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 128u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 132u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 159u);
-
   switch ( Json::Value::type(a3) )
   {
     case 0:
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v41), "null", (int)(uintptr_t)(&v36));
-      Json::StyledWriter::pushValue((int)(uintptr_t)(self), (int)(uintptr_t)(&v41));
-      v16 = (void *)(v41 - 12);
-      if ( (uint32_t *)(v41 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v41 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v16);
-      }
+    {
+      int strVal;
+      char allocTmp;
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&strVal), "null", (int)(uintptr_t)(&allocTmp));
+      Json::StyledWriter::pushValue((int)(uintptr_t)(self), (int)(uintptr_t)(&strVal));
+      destroyCowStringSlot(strVal);
       return;
+    }
     case 1:
-      v17 = v53;
-      v18 = Json::Value::asInt((Json::Value::Self *)(a3));
-      v53[0] = 0;
-      v19 = -v18;
-      if ( v18 >= 0 )
-        v19 = v18;
+    {
+      char numBuf[32];
+      char *cur = &numBuf[31];
+      int val = Json::Value::asInt((Json::Value::Self *)(a3));
+      numBuf[31] = 0;
+      unsigned int mag = (val >= 0) ? (unsigned int)val : (unsigned int)(0u - (unsigned int)val);
       while ( 1 )
       {
-        *(v17 - 1) = v19 % 0xA + 48;
-        v19 /= 0xAu;
-        if ( v19 == 0 )
+        *(cur - 1) = (char)(mag % 0xAu + 48);
+        mag /= 0xAu;
+        if ( mag == 0 )
           break;
-        --v17;
+        --cur;
       }
-      v20 = (char *)(v17 - 1);
-      if ( v18 < 0 )
+      --cur;
+      if ( val < 0 )
       {
-        v20 = (char *)(v17 - 2);
-        *(v17 - 2) = 45;
+        --cur;
+        *cur = 45;
       }
-      if ( v20 < (char *)&s )
-      {
-        v34 = v20;
+      if ( cur < numBuf )
         __assert2(
           "../../../../../lib/jsoncpp/include/json/writer.h",
           235,
           "std::string Json::valueToString(Json::Int)",
           "current >= buffer");
-        v20 = v34;
-      }
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v42), v20, (int)(uintptr_t)(&v36) + 2);
-      Json::StyledWriter::pushValue((int)(uintptr_t)(self), (int)(uintptr_t)(&v42));
-      v21 = (void *)(v42 - 12);
-      if ( (uint32_t *)(v42 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v42 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v21);
-      }
+      int strVal;
+      char allocTmp;
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&strVal), cur, (int)(uintptr_t)(&allocTmp));
+      Json::StyledWriter::pushValue((int)(uintptr_t)(self), (int)(uintptr_t)(&strVal));
+      destroyCowStringSlot(strVal);
       return;
+    }
     case 2:
-      v22 = (char *)(v53);
-      v23 = Json::Value::asUInt((Json::Value::Self *)(a3));
-      v53[0] = 0;
+    {
+      char numBuf[32];
+      char *cur = &numBuf[31];
+      unsigned int val = Json::Value::asUInt((Json::Value::Self *)(a3));
+      numBuf[31] = 0;
       do
       {
-        v24 = v22 - 1;
-        v22 = v24;
-        *v24 = v23 % 0xA + 48;
-        v23 /= 0xAu;
+        --cur;
+        *cur = (char)(val % 0xAu + 48);
+        val /= 0xAu;
       }
-      while ( v23 != 0 );
-      if ( v24 < (char *)&s )
+      while ( val != 0 );
+      if ( cur < numBuf )
         __assert2(
           "../../../../../lib/jsoncpp/include/json/writer.h",
           247,
           "std::string Json::valueToString(Json::UInt)",
           "current >= buffer");
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v43), v24, (int)(uintptr_t)(&v37));
-      Json::StyledWriter::pushValue((int)(uintptr_t)(self), (int)(uintptr_t)(&v43));
-      v25 = (void *)(v43 - 12);
-      if ( (uint32_t *)(v43 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v43 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v25);
-      }
+      int strVal;
+      char allocTmp;
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&strVal), cur, (int)(uintptr_t)(&allocTmp));
+      Json::StyledWriter::pushValue((int)(uintptr_t)(self), (int)(uintptr_t)(&strVal));
+      destroyCowStringSlot(strVal);
       return;
+    }
     case 3:
-      a1 = Json::Value::asDouble((Json::Value::Self *)(a3));
-      sprintf((char *)&s, "%#.16g", (double)a1);
-      v26 = strlen((const char *)&s) - 1;
-      if ( *((uint8_t *)&s + v26) == 48 )
+    {
+      char doubleBuf[32];
+      long double val = Json::Value::asDouble((Json::Value::Self *)(a3));
+      sprintf(doubleBuf, "%#.16g", (double)val);
+      unsigned int lastIdx = strlen(doubleBuf) - 1;
+      if ( doubleBuf[lastIdx] == 48 )
       {
-        v3 = (void **)((char *)&s + v26);
-        if ( v3 > &s )
+        char *endPtr = doubleBuf + lastIdx;
+        if ( endPtr > doubleBuf )
         {
           do
-            v3 = (void **)((char *)v3 - 1);
-          while ( v3 != &s && *(uint8_t *)v3 == 48 );
+            --endPtr;
+          while ( endPtr != doubleBuf && *endPtr == 48 );
         }
-        else if ( v3 < &s )
+        if ( endPtr >= doubleBuf )
         {
-LABEL_9:
-          v6 = &v38;
-LABEL_10:
-          g4_std::string::construct_from_cstr((int)(uintptr_t)(&v44), (char *)&s, (int)(uintptr_t)(v6));
-          goto LABEL_11;
-        }
-        v4 = (char *)v3;
-        while ( 1 )
-        {
-          v5 = *v4;
-          if ( *v4 == 46 )
-            break;
-          if ( v5 < 46 || (uint8_t)(v5 - 48) > 9u )
+          char *scan = endPtr;
+          while ( 1 )
           {
-            v32 = (char *)&v38 + 1;
-            goto LABEL_64;
+            char ch = *scan;
+            if ( ch == 46 )
+            {
+              endPtr[2] = 0;
+              break;
+            }
+            if ( ch < 46 || (uint8_t)(ch - 48) > 9u )
+              break;
+            if ( --scan < doubleBuf )
+              break;
           }
-          if ( --v4 < (char *)&s )
-            goto LABEL_9;
         }
-        *((uint8_t *)v3 + 2) = 0;
-        v6 = (int *)((char *)&v38 + 2);
-        goto LABEL_10;
       }
-      v32 = (char *)&v38 + 3;
-LABEL_64:
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v44), (char *)&s, (int)(uintptr_t)(v32));
-LABEL_11:
-      Json::StyledWriter::pushValue((int)(uintptr_t)(self), (int)(uintptr_t)(&v44));
-      v7 = (void *)(v44 - 12);
-      if ( (uint32_t *)(v44 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v44 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v7);
-      }
+      int strVal;
+      char allocTmp;
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&strVal), doubleBuf, (int)(uintptr_t)(&allocTmp));
+      Json::StyledWriter::pushValue((int)(uintptr_t)(self), (int)(uintptr_t)(&strVal));
+      destroyCowStringSlot(strVal);
       return;
+    }
     case 4:
-      v27 = (const char *)Json::Value::asCString((Json::Value::Self *)(a3));
-      Json::valueToQuotedString((Json::Self *)&v45, v27);
-      Json::StyledWriter::pushValue((int)(uintptr_t)(self), (int)(uintptr_t)(&v45));
-      v28 = (void *)(v45 - 12);
-      if ( (uint32_t *)(v45 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v45 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v28);
-      }
+    {
+      int strVal;
+      const char *cstr = (const char *)Json::Value::asCString((Json::Value::Self *)(a3));
+      Json::valueToQuotedString((Json::Self *)&strVal, cstr);
+      Json::StyledWriter::pushValue((int)(uintptr_t)(self), (int)(uintptr_t)(&strVal));
+      destroyCowStringSlot(strVal);
       return;
+    }
     case 5:
-      v29 = Json::Value::asBool((Json::Value::Self *)(a3));
-      v30 = "true";
-      if ( v29 == 0 )
-        v30 = "false";
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v46), v30, (int)(uintptr_t)(&v39));
-      Json::StyledWriter::pushValue((int)(uintptr_t)(self), (int)(uintptr_t)(&v46));
-      v31 = (void *)(v46 - 12);
-      if ( (uint32_t *)(v46 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v46 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v31);
-      }
+    {
+      int strVal;
+      char allocTmp;
+      char flag = Json::Value::asBool((Json::Value::Self *)(a3));
+      const char *lit = (flag != 0) ? "true" : "false";
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&strVal), (char *)lit, (int)(uintptr_t)(&allocTmp));
+      Json::StyledWriter::pushValue((int)(uintptr_t)(self), (int)(uintptr_t)(&strVal));
+      destroyCowStringSlot(strVal);
       return;
+    }
     case 6:
       Json::StyledWriter::writeArrayValue(self, a3);
       return;
     case 7:
-      Json::Value::getMemberNames(0, (Json::Value::Self *)(&s), (uint8_t *)(a3)); // x86: s = a3->getMemberNames()
-      if ( v52 == s )
+    {
+      JsonMemberNamesVectorRaw members;
+      char allocTmp;
+      Json::Value::getMemberNames(0, reinterpret_cast<Json::Value::Self *>(&members), (uint8_t *)(a3)); // x86: members = a3->getMemberNames()
+      if ( members.end == members.begin )
       {
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(&v47), "{}", (int)(uintptr_t)(&v40));
-        Json::StyledWriter::pushValue((int)(uintptr_t)(self), (int)(uintptr_t)(&v47));
-        v33 = (void *)(v47 - 12);
-        if ( (uint32_t *)(v47 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v47 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v33);
-        }
+        int strVal;
+        g4_std::string::construct_from_cstr((int)(uintptr_t)(&strVal), "{}", (int)(uintptr_t)(&allocTmp));
+        Json::StyledWriter::pushValue((int)(uintptr_t)(self), (int)(uintptr_t)(&strVal));
+        destroyCowStringSlot(strVal);
       }
       else
       {
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(&v48), "{", (int)(uintptr_t)(&v40) + 1);
-        Json::StyledWriter::writeWithIndent(self, (int)(uintptr_t)(&v48));
-        v8 = (void *)(v48 - 12);
-        if ( (uint32_t *)(v48 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v48 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v8);
-        }
+        int braceStr;
+        g4_std::string::construct_from_cstr((int)(uintptr_t)(&braceStr), "{", (int)(uintptr_t)(&allocTmp));
+        Json::StyledWriter::writeWithIndent(self, (int)(uintptr_t)(&braceStr));
+        destroyCowStringSlot(braceStr);
         Json::StyledWriter::indent(self);
-        v35 = (char *)self + 16;
-        v9 = (const char **)s;
+        char *docPtr = (char *)self + 16;
+        const char **it = reinterpret_cast<const char **>(members.begin);
+        const Json::Value::Self *child;
         while ( 1 )
         {
-          v10 = (const Json::Value::Self *)Json::Value::opIndex(a3, (int)(uintptr_t)(v9));
-          Json::StyledWriter::writeCommentBeforeValue(self, v10);
-          Json::valueToQuotedString((Json::Self *)&v49, *v9);
-          Json::StyledWriter::writeWithIndent(self, (int)(uintptr_t)(&v49));
-          v11 = (void *)(v49 - 12);
-          if ( (uint32_t *)(v49 - 12) != dword_213B808
-            && __sync_fetch_and_add((volatile int32_t *)(v49 - 4), 0xFFFFFFFF) <= 0 )
-          {
-            g4_std::string::Rep::M_destroy(v11);
-          }
-          ++v9;
-          g4_std::string::append((int)(uintptr_t)(v35), " : ", 3u);
-          Json::StyledWriter::writeValue(self, v10);
-          if ( v52 == (uint32_t *)(uintptr_t)(v9) )
+          int quotedName;
+          child = (const Json::Value::Self *)Json::Value::opIndex(a3, (int)(uintptr_t)(it));
+          Json::StyledWriter::writeCommentBeforeValue(self, child);
+          Json::valueToQuotedString((Json::Self *)&quotedName, *it);
+          Json::StyledWriter::writeWithIndent(self, (int)(uintptr_t)(&quotedName));
+          destroyCowStringSlot(quotedName);
+          ++it;
+          g4_std::string::append((int)(uintptr_t)(docPtr), " : ", 3u);
+          Json::StyledWriter::writeValue(self, child);
+          if ( members.end == reinterpret_cast<uint32_t *>(it) )
             break;
-          g4_std::string::append((int)(uintptr_t)(v35), ",", 1u);
-          Json::StyledWriter::writeCommentAfterValueOnSameLine(self, v10);
+          g4_std::string::append((int)(uintptr_t)(docPtr), ",", 1u);
+          Json::StyledWriter::writeCommentAfterValueOnSameLine(self, child);
         }
-        Json::StyledWriter::writeCommentAfterValueOnSameLine(self, v10);
+        Json::StyledWriter::writeCommentAfterValueOnSameLine(self, child);
         Json::StyledWriter::unindent(self);
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(&v50), "}", (int)(uintptr_t)(&v40) + 2);
-        Json::StyledWriter::writeWithIndent(self, (int)(uintptr_t)(&v50));
-        v12 = (void *)(v50 - 12);
-        if ( (uint32_t *)(v50 - 12) != dword_213B808
-          && __sync_fetch_and_add((volatile int32_t *)(v50 - 4), 0xFFFFFFFF) <= 0 )
-        {
-          g4_std::string::Rep::M_destroy(v12);
-        }
+        g4_std::string::construct_from_cstr((int)(uintptr_t)(&braceStr), "}", (int)(uintptr_t)(&allocTmp));
+        Json::StyledWriter::writeWithIndent(self, (int)(uintptr_t)(&braceStr));
+        destroyCowStringSlot(braceStr);
       }
-      v13 = v52;
-      v14 = (uint32_t *)(s);
-      if ( v52 != s )
-      {
-        do
-        {
-          v15 = (uint32_t *)(*v14 - 12);
-          if ( v15 != dword_213B808 && __sync_fetch_and_add((volatile int32_t *)(*v14 - 4), 0xFFFFFFFF) <= 0 )
-            g4_std::string::Rep::M_destroy(v15);
-          ++v14;
-        }
-        while ( v13 != v14 );
-        v14 = (uint32_t *)(s);
-      }
-      if ( v14 != nullptr )
-        opDelete(v14);
+      destroyCowStringVector(members.begin, members.end);
       return;
+    }
     default:
       return;
   }
@@ -7659,249 +7253,156 @@ Json::FastWriter::Self * Json::FastWriter::write(Json::FastWriter::Self *self, c
 // ----------------------------------------------------------------------------
 void Json::GLOTWriter::writeValue(Json::GLOTWriter::Self *self, const Json::Value::Self *a2, unsigned int a3)
 {
-  uint32_t *v3;
-  uint32_t *v4;
-  uint32_t *v5;
-  signed int v6;
-  int v7;
-  const Json::Value::Self *v8;
-  char *v9;
-  const char **v10;
-  void *v11;
-  size_t v12;
-  char *v13;
-  const Json::Value::Self *v14;
-  uint8_t *v15;
-  int v16;
-  unsigned int v17;
-  char *v18;
-  void *v19;
-  unsigned int v20;
-  char *v21;
-  char *v22;
-  void *v23;
-  long double v24; // fst7
-  void *v25;
-  const char *v26;
-  void *v27;
-  char v28;
-  char *v29;
-  void *v30;
-  typedef char *_g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef int _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef int _g4_t_v39;
-  typedef void *_g4_t_v40;
-  typedef uint32_t *_g4_t_v41;
-  typedef uint8_t _g4_t_v42[29];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (8u + sizeof(_g4_t_v31)) > _g4_s0 ? (8u + sizeof(_g4_t_v31)) : _g4_s0,
-    _g4_s2 = (30u + sizeof(_g4_t_v32)) > _g4_s1 ? (30u + sizeof(_g4_t_v32)) : _g4_s1,
-    _g4_s3 = (36u + sizeof(_g4_t_v33)) > _g4_s2 ? (36u + sizeof(_g4_t_v33)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v34)) > _g4_s3 ? (40u + sizeof(_g4_t_v34)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v35)) > _g4_s4 ? (44u + sizeof(_g4_t_v35)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v36)) > _g4_s5 ? (48u + sizeof(_g4_t_v36)) : _g4_s5,
-    _g4_s7 = (52u + sizeof(_g4_t_v37)) > _g4_s6 ? (52u + sizeof(_g4_t_v37)) : _g4_s6,
-    _g4_s8 = (56u + sizeof(_g4_t_v38)) > _g4_s7 ? (56u + sizeof(_g4_t_v38)) : _g4_s7,
-    _g4_s9 = (60u + sizeof(_g4_t_v39)) > _g4_s8 ? (60u + sizeof(_g4_t_v39)) : _g4_s8,
-    _g4_s10 = (64u + sizeof(_g4_t_v40)) > _g4_s9 ? (64u + sizeof(_g4_t_v40)) : _g4_s9,
-    _g4_s11 = (68u + sizeof(_g4_t_v41)) > _g4_s10 ? (68u + sizeof(_g4_t_v41)) : _g4_s10,
-    _g4_s12 = (95u + sizeof(_g4_t_v42)) > _g4_s11 ? (95u + sizeof(_g4_t_v42)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 8u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 30u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 36u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 40u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 44u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 48u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 52u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 56u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 60u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 64u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 68u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 95u);
-
   switch ( Json::Value::type(a2) )
   {
     case 0:
       g4_std::string::append((int)(uintptr_t)(self) + 4, "null", 4u);
       break;
     case 1:
-      v15 = v42;
-      v16 = Json::Value::asInt((Json::Value::Self *)(a2));
-      v42[0] = 0;
-      v17 = -v16;
-      if ( v16 >= 0 )
-        v17 = v16;
+    {
+      char numBuf[32];
+      char *cur = &numBuf[31];
+      int val = Json::Value::asInt((Json::Value::Self *)(a2));
+      numBuf[31] = 0;
+      unsigned int mag = (val >= 0) ? (unsigned int)val : (unsigned int)(0u - (unsigned int)val);
       while ( 1 )
       {
-        v18 = (char *)(v15 - 1);
-        *(v15 - 1) = v17 % 0xA + 48;
-        v17 /= 0xAu;
-        if ( v17 == 0 )
+        *(cur - 1) = (char)(mag % 0xAu + 48);
+        mag /= 0xAu;
+        if ( mag == 0 )
           break;
-        --v15;
+        --cur;
       }
-      if ( v16 < 0 )
+      --cur;
+      if ( val < 0 )
       {
-        v18 = (char *)(v15 - 2);
-        *(v15 - 2) = 45;
+        --cur;
+        *cur = 45;
       }
-      if ( v18 < (char *)&v40 )
+      if ( cur < numBuf )
         __assert2(
           "../../../../../lib/jsoncpp/include/json/writer.h",
           235,
           "std::string Json::valueToString(Json::Int)",
           "current >= buffer");
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v34), v18, (int)(uintptr_t)(&v32));
-      g4_std::string::append_str((char *)self + 4, &v34);
-      v19 = (void *)(v34 - 12);
-      if ( (uint32_t *)(v34 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v34 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v19);
-      }
+      int strVal;
+      char allocTmp;
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&strVal), cur, (int)(uintptr_t)(&allocTmp));
+      g4_std::string::append_str((char *)self + 4, &strVal);
+      destroyCowStringSlot(strVal);
       break;
+    }
     case 2:
-      v20 = Json::Value::asUInt((Json::Value::Self *)(a2));
-      v42[0] = 0;
-      v21 = (char *)(v42);
+    {
+      char numBuf[32];
+      char *cur = &numBuf[31];
+      unsigned int val = Json::Value::asUInt((Json::Value::Self *)(a2));
+      numBuf[31] = 0;
       do
       {
-        v22 = v21 - 1;
-        v21 = v22;
-        *v22 = v20 % 0xA + 48;
-        v20 /= 0xAu;
+        --cur;
+        *cur = (char)(val % 0xAu + 48);
+        val /= 0xAu;
       }
-      while ( v20 != 0 );
-      if ( v22 < (char *)&v40 )
+      while ( val != 0 );
+      if ( cur < numBuf )
         __assert2(
           "../../../../../lib/jsoncpp/include/json/writer.h",
           247,
           "std::string Json::valueToString(Json::UInt)",
           "current >= buffer");
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v35), v22, (int)(uintptr_t)(&v32) + 2);
-      g4_std::string::append_str((char *)self + 4, &v35);
-      v23 = (void *)(v35 - 12);
-      if ( (uint32_t *)(v35 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v35 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v23);
-      }
+      int strVal;
+      char allocTmp;
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&strVal), cur, (int)(uintptr_t)(&allocTmp));
+      g4_std::string::append_str((char *)self + 4, &strVal);
+      destroyCowStringSlot(strVal);
       break;
+    }
     case 3:
-      v24 = Json::Value::asDouble((Json::Value::Self *)(a2));
-      Json::valueToString((Json::Self *)&v36, v24, a3);
-      g4_std::string::append_str((char *)self + 4, &v36);
-      v25 = (void *)(v36 - 12);
-      if ( (uint32_t *)(v36 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v36 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v25);
-      }
+    {
+      int strVal;
+      long double val = Json::Value::asDouble((Json::Value::Self *)(a2));
+      Json::valueToString((Json::Self *)&strVal, val, a3);
+      g4_std::string::append_str((char *)self + 4, &strVal);
+      destroyCowStringSlot(strVal);
       break;
+    }
     case 4:
-      v26 = (const char *)Json::Value::asCString((Json::Value::Self *)(a2));
-      Json::valueToQuotedString((Json::Self *)&v37, v26);
-      g4_std::string::append_str((char *)self + 4, &v37);
-      v27 = (void *)(v37 - 12);
-      if ( (uint32_t *)(v37 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v37 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v27);
-      }
+    {
+      int strVal;
+      const char *cstr = (const char *)Json::Value::asCString((Json::Value::Self *)(a2));
+      Json::valueToQuotedString((Json::Self *)&strVal, cstr);
+      g4_std::string::append_str((char *)self + 4, &strVal);
+      destroyCowStringSlot(strVal);
       break;
+    }
     case 5:
-      v28 = Json::Value::asBool((Json::Value::Self *)(a2));
-      v29 = "true";
-      if ( v28 == 0 )
-        v29 = "false";
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v38), v29, (int)(uintptr_t)(&v33));
-      g4_std::string::append_str((char *)self + 4, &v38);
-      v30 = (void *)(v38 - 12);
-      if ( (uint32_t *)(v38 - 12) != dword_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v38 - 4), 0xFFFFFFFF) <= 0 )
-      {
-        g4_std::string::Rep::M_destroy(v30);
-      }
+    {
+      int strVal;
+      char allocTmp;
+      char flag = Json::Value::asBool((Json::Value::Self *)(a2));
+      const char *lit = (flag != 0) ? "true" : "false";
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&strVal), (char *)lit, (int)(uintptr_t)(&allocTmp));
+      g4_std::string::append_str((char *)self + 4, &strVal);
+      destroyCowStringSlot(strVal);
       break;
+    }
     case 6:
-      v31 = (char *)self + 4;
-      v6 = 0;
-      g4_std::string::append((int)(uintptr_t)(self) + 4, "[", 1u);
-      v7 = Json::Value::size(a2);
-      if ( v7 > 0 )
+    {
+      char *docPtr = (char *)self + 4;
+      signed int idx = 0;
+      g4_std::string::append((int)(uintptr_t)(docPtr), "[", 1u);
+      int count = Json::Value::size(a2);
+      if ( count > 0 )
       {
         while ( 1 )
         {
-          v8 = (const Json::Value::Self *)Json::Value::opIndex(a2, v6++);
-          Json::GLOTWriter::writeValue(self, v8, a3);
-          if ( v7 == v6 )
+          const Json::Value::Self *elem = (const Json::Value::Self *)Json::Value::opIndex(a2, idx++);
+          Json::GLOTWriter::writeValue(self, elem, a3);
+          if ( count == idx )
             break;
-          if ( v6 > 0 )
-            g4_std::string::append((int)(uintptr_t)(v31), ",", 1u);
+          if ( idx > 0 )
+            g4_std::string::append((int)(uintptr_t)(docPtr), ",", 1u);
         }
       }
-      g4_std::string::append((int)(uintptr_t)(v31), "]", 1u);
+      g4_std::string::append((int)(uintptr_t)(docPtr), "]", 1u);
       break;
+    }
     case 7:
-      Json::Value::getMemberNames((int)(uintptr_t)(&v40), (Json::Value::Self *)&v40, a2);
-      v9 = (char *)self + 4;
-      g4_std::string::append((int)(uintptr_t)(self) + 4, "{", 1u);
-      v10 = (const char **)v40;
-      if ( v40 != v41 )
+    {
+      JsonMemberNamesVectorRaw members;
+      Json::Value::getMemberNames(0, reinterpret_cast<Json::Value::Self *>(&members), (uint8_t *)(a2));
+      char *docPtr = (char *)self + 4;
+      g4_std::string::append((int)(uintptr_t)(docPtr), "{", 1u);
+      const char **it = reinterpret_cast<const char **>(members.begin);
+      if ( members.begin != members.end )
       {
         while ( 1 )
         {
-          Json::valueToQuotedString((Json::Self *)&v39, *v10);
-          g4_std::string::append_str(v9, &v39);
-          v11 = (void *)(v39 - 12);
-          if ( (uint32_t *)(v39 - 12) != dword_213B808
-            && __sync_fetch_and_add((volatile int32_t *)(v39 - 4), 0xFFFFFFFF) <= 0 )
-          {
-            g4_std::string::Rep::M_destroy(v11);
-          }
-          v12 = 1;
-          v13 = ":";
+          int quotedName;
+          Json::valueToQuotedString((Json::Self *)&quotedName, *it);
+          g4_std::string::append_str(docPtr, &quotedName);
+          destroyCowStringSlot(quotedName);
+          size_t sepLen = 1;
+          char *sepStr = ":";
           if ( *((uint8_t *)self + 8) != 0 )
           {
-            LOBYTE(v12) = 2;
-            v13 = (char *)&unk_1B152C0;
+            sepLen = 2;
+            sepStr = (char *)&unk_1B152C0;
           }
-          g4_std::string::append((int)(uintptr_t)(v9), v13, v12);
-          v14 = (const Json::Value::Self *)Json::Value::opIndex(a2, v10++);
-          Json::GLOTWriter::writeValue(self, v14, a3);
-          if ( v10 == (const char **)(uintptr_t)(v41) )
+          g4_std::string::append((int)(uintptr_t)(docPtr), sepStr, sepLen);
+          const Json::Value::Self *child = (const Json::Value::Self *)Json::Value::opIndex(a2, it++);
+          Json::GLOTWriter::writeValue(self, child, a3);
+          if ( reinterpret_cast<uint32_t *>(it) == members.end )
             break;
-          if ( v40 != v10 )
-            g4_std::string::append((int)(uintptr_t)(v9), ",", 1u);
+          if ( reinterpret_cast<uint32_t *>(it) != members.begin )
+            g4_std::string::append((int)(uintptr_t)(docPtr), ",", 1u);
         }
       }
-      g4_std::string::append((int)(uintptr_t)(v9), "}", 1u);
-      v3 = v41;
-      v4 = (uint32_t *)(v40);
-      if ( v41 != v40 )
-      {
-        do
-        {
-          v5 = (uint32_t *)(*v4 - 12);
-          if ( v5 != dword_213B808 && __sync_fetch_and_add((volatile int32_t *)(*v4 - 4), 0xFFFFFFFF) <= 0 )
-            g4_std::string::Rep::M_destroy(v5);
-          ++v4;
-        }
-        while ( v3 != v4 );
-        v4 = (uint32_t *)(v40);
-      }
-      if ( v4 != nullptr )
-        opDelete(v4);
+      g4_std::string::append((int)(uintptr_t)(docPtr), "}", 1u);
+      destroyCowStringVector(members.begin, members.end);
       break;
+    }
     default:
       return;
   }
@@ -8107,115 +7608,12 @@ Json::Self * Json::valueToQuotedString(Json::Self *self, char *s)
   char v4;
   bool v5; // cc
   int (**v6)(int);
-  char *v7;
   int v8;
   char v9;
-  uint32_t *v10;
-  uint32_t *v11;
-  void *v12;
   char *i;
   int v15;
   int v16;
-  size_t v17;
-  void *v18;
-  void *v19;
-  typedef int _g4_t_v20;
-  typedef char *_g4_t_v21;
-  typedef char _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef char _g4_t_v24;
-  typedef void *_g4_t_v25;
-  typedef uint8_t *_g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef uint32_t *_g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef int (**_g4_t_v34)(int);
-  typedef int (**_g4_t_v35)(int);
-  typedef uint32_t _g4_t_v36[2];
-  typedef int _g4_t_v37;
-  typedef void *_g4_t_v38;
-  typedef int _g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef uint8_t _g4_t_v41[4];
-  typedef int _g4_t_v42;
-  typedef uint32_t *_g4_t_v43;
-  typedef uint32_t _g4_t_v44[29];
-  typedef char _g4_t_v45;
-  typedef char _g4_t_v46;
-  typedef int _g4_t_v47;
-  typedef int _g4_t_v48;
-  typedef int _g4_t_v49;
-  typedef int _g4_t_v50;
-  enum : size_t {
-    _g4_s0 = 352u,
-    _g4_s1 = (12u + sizeof(_g4_t_v20)) > _g4_s0 ? (12u + sizeof(_g4_t_v20)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v21)) > _g4_s1 ? (16u + sizeof(_g4_t_v21)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v22)) > _g4_s2 ? (20u + sizeof(_g4_t_v22)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v23)) > _g4_s3 ? (20u + sizeof(_g4_t_v23)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v24)) > _g4_s4 ? (24u + sizeof(_g4_t_v24)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v25)) > _g4_s5 ? (24u + sizeof(_g4_t_v25)) : _g4_s5,
-    _g4_s7 = (24u + sizeof(_g4_t_v26)) > _g4_s6 ? (24u + sizeof(_g4_t_v26)) : _g4_s6,
-    _g4_s8 = (42u + sizeof(_g4_t_v27)) > _g4_s7 ? (42u + sizeof(_g4_t_v27)) : _g4_s7,
-    _g4_s9 = (52u + sizeof(_g4_t_v28)) > _g4_s8 ? (52u + sizeof(_g4_t_v28)) : _g4_s8,
-    _g4_s10 = (56u + sizeof(_g4_t_v29)) > _g4_s9 ? (56u + sizeof(_g4_t_v29)) : _g4_s9,
-    _g4_s11 = (60u + sizeof(_g4_t_v30)) > _g4_s10 ? (60u + sizeof(_g4_t_v30)) : _g4_s10,
-    _g4_s12 = (64u + sizeof(_g4_t_v31)) > _g4_s11 ? (64u + sizeof(_g4_t_v31)) : _g4_s11,
-    _g4_s13 = (68u + sizeof(_g4_t_v32)) > _g4_s12 ? (68u + sizeof(_g4_t_v32)) : _g4_s12,
-    _g4_s14 = (72u + sizeof(_g4_t_v33)) > _g4_s13 ? (72u + sizeof(_g4_t_v33)) : _g4_s13,
-    _g4_s15 = (76u + sizeof(_g4_t_v34)) > _g4_s14 ? (76u + sizeof(_g4_t_v34)) : _g4_s14,
-    _g4_s16 = (80u + sizeof(_g4_t_v35)) > _g4_s15 ? (80u + sizeof(_g4_t_v35)) : _g4_s15,
-    _g4_s17 = (84u + sizeof(_g4_t_v36)) > _g4_s16 ? (84u + sizeof(_g4_t_v36)) : _g4_s16,
-    _g4_s18 = (92u + sizeof(_g4_t_v37)) > _g4_s17 ? (92u + sizeof(_g4_t_v37)) : _g4_s17,
-    _g4_s19 = (96u + sizeof(_g4_t_v38)) > _g4_s18 ? (96u + sizeof(_g4_t_v38)) : _g4_s18,
-    _g4_s20 = (100u + sizeof(_g4_t_v39)) > _g4_s19 ? (100u + sizeof(_g4_t_v39)) : _g4_s19,
-    _g4_s21 = (104u + sizeof(_g4_t_v40)) > _g4_s20 ? (104u + sizeof(_g4_t_v40)) : _g4_s20,
-    _g4_s22 = (108u + sizeof(_g4_t_v41)) > _g4_s21 ? (108u + sizeof(_g4_t_v41)) : _g4_s21,
-    _g4_s23 = (112u + sizeof(_g4_t_v42)) > _g4_s22 ? (112u + sizeof(_g4_t_v42)) : _g4_s22,
-    _g4_s24 = (116u + sizeof(_g4_t_v43)) > _g4_s23 ? (116u + sizeof(_g4_t_v43)) : _g4_s23,
-    _g4_s25 = (120u + sizeof(_g4_t_v44)) > _g4_s24 ? (120u + sizeof(_g4_t_v44)) : _g4_s24,
-    _g4_s26 = (236u + sizeof(_g4_t_v45)) > _g4_s25 ? (236u + sizeof(_g4_t_v45)) : _g4_s25,
-    _g4_s27 = (237u + sizeof(_g4_t_v46)) > _g4_s26 ? (237u + sizeof(_g4_t_v46)) : _g4_s26,
-    _g4_s28 = (240u + sizeof(_g4_t_v47)) > _g4_s27 ? (240u + sizeof(_g4_t_v47)) : _g4_s27,
-    _g4_s29 = (244u + sizeof(_g4_t_v48)) > _g4_s28 ? (244u + sizeof(_g4_t_v48)) : _g4_s28,
-    _g4_s30 = (248u + sizeof(_g4_t_v49)) > _g4_s29 ? (248u + sizeof(_g4_t_v49)) : _g4_s29,
-    _g4_s31 = (252u + sizeof(_g4_t_v50)) > _g4_s30 ? (252u + sizeof(_g4_t_v50)) : _g4_s30
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s31];
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 12u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 16u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 20u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 20u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 24u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 24u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 24u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 42u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 52u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 56u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 60u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 64u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 68u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 72u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 76u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 80u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 84u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 92u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 96u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 100u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 104u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 108u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 112u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 116u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 120u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 236u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 237u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 240u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 244u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 248u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 252u);
+  int resultStr;
 
   v2 = s;
   if ( strpbrk(s, (const char *)asc_1B69B5E) == nullptr )
@@ -8226,24 +7624,17 @@ Json::Self * Json::valueToQuotedString(Json::Self *self, char *s)
       {
         if ( *i == 0 )
         {
-          g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), "\"", (int)(uintptr_t)(&v27));
-          g4_std::string::construct_copy(&v29, &v28);
-          v17 = strlen(s);
-          g4_std::string::append((int)(uintptr_t)(&v29), s, v17);
-          g4_std::string::construct_copy(self, &v29);
+          char allocTmp;
+          int quoteStr;
+          int tmpStr;
+          g4_std::string::construct_from_cstr((int)(uintptr_t)(&quoteStr), "\"", (int)(uintptr_t)(&allocTmp));
+          g4_std::string::construct_copy(&tmpStr, &quoteStr);
+          size_t len = strlen(s);
+          g4_std::string::append((int)(uintptr_t)(&tmpStr), s, len);
+          g4_std::string::construct_copy(self, &tmpStr);
           g4_std::string::append((int)(uintptr_t)(self), "\"", 1u);
-          v18 = (void *)(v29 - 12);
-          if ( (uint32_t *)(v29 - 12) != dword_213B808
-            && __sync_fetch_and_add((volatile int32_t *)(v29 - 4), 0xFFFFFFFF) <= 0 )
-          {
-            g4_std::string::Rep::M_destroy(v18);
-          }
-          v19 = (void *)(v28 - 12);
-          if ( (uint32_t *)(v28 - 12) != dword_213B808
-            && __sync_fetch_and_add((volatile int32_t *)(v28 - 4), 0xFFFFFFFF) <= 0 )
-          {
-            g4_std::string::Rep::M_destroy(v19);
-          }
+          destroyCowStringSlot(tmpStr);
+          destroyCowStringSlot(quoteStr);
           return self;
         }
         if ( *i > 0 )
@@ -8255,9 +7646,9 @@ Json::Self * Json::valueToQuotedString(Json::Self *self, char *s)
     }
   }
   v3 = strlen(s);
-  v30 = (int)(uintptr_t)(&dword_213B814);
-  sub_1939B80(&v30, 2 * v3 + 3);
-  g4_std::string::append((int)(uintptr_t)(&v30), "\"", 1u);
+  resultStr = (int)(uintptr_t)(&dword_213B814);
+  sub_1939B80(&resultStr, 2 * v3 + 3);
+  g4_std::string::append((int)(uintptr_t)(&resultStr), "\"", 1u);
   v4 = *s;
   if ( *s == 0 )
     goto LABEL_20;
@@ -8272,13 +7663,13 @@ LABEL_4:
       switch ( v4 )
       {
         case 9:
-          g4_std::string::append((int)(uintptr_t)(&v30), &unk_1B69B78, 2u);
+          g4_std::string::append((int)(uintptr_t)(&resultStr), &unk_1B69B78, 2u);
           goto LABEL_26;
         case 10:
-          g4_std::string::append((int)(uintptr_t)(&v30), &unk_1B69B72, 2u);
+          g4_std::string::append((int)(uintptr_t)(&resultStr), &unk_1B69B72, 2u);
           goto LABEL_26;
         case 8:
-          g4_std::string::append((int)(uintptr_t)(&v30), &unk_1B69B6C, 2u);
+          g4_std::string::append((int)(uintptr_t)(&resultStr), &unk_1B69B6C, 2u);
           goto LABEL_26;
         default:
           break;
@@ -8289,13 +7680,13 @@ LABEL_4:
       switch ( v4 )
       {
         case 34:
-          g4_std::string::append((int)(uintptr_t)(&v30), &unk_1B69B66, 2u);
+          g4_std::string::append((int)(uintptr_t)(&resultStr), &unk_1B69B66, 2u);
           goto LABEL_26;
         case 92:
-          g4_std::string::append((int)(uintptr_t)(&v30), &unk_1B69B69, 2u);
+          g4_std::string::append((int)(uintptr_t)(&resultStr), &unk_1B69B69, 2u);
           goto LABEL_26;
         case 13:
-          g4_std::string::append((int)(uintptr_t)(&v30), &unk_1B69B75, 2u);
+          g4_std::string::append((int)(uintptr_t)(&resultStr), &unk_1B69B75, 2u);
           goto LABEL_26;
         default:
           break;
@@ -8303,142 +7694,117 @@ LABEL_4:
     }
     if ( (uint8_t)(v4 - 1) > 0x1Eu )
     {
-      v15 = v30;
-      v20 = *(uint32_t *)(v30 - 12);
-      v26 = (uint8_t *)(v20 + 1);
-      if ( (unsigned int)(v20 + 1) > *(uint32_t *)(v30 - 8) || *(int *)(v30 - 4) > 0 )
+      v15 = resultStr;
+      uint32_t curLen = *(uint32_t *)(resultStr - 12);
+      uint32_t newLen = curLen + 1;
+      if ( newLen > *(uint32_t *)(resultStr - 8) || *(int *)(resultStr - 4) > 0 )
       {
-        v22 = v4;
-        sub_1939B80(&v30, v26);
-        v15 = v30;
-        v4 = v22;
-        v20 = *(uint32_t *)(v30 - 12);
+        sub_1939B80(&resultStr, newLen);
+        v15 = resultStr;
+        curLen = *(uint32_t *)(resultStr - 12);
       }
-      *(uint8_t *)(v15 + v20) = v4;
-      v16 = v30;
-      if ( (uint32_t *)(v30 - 12) != dword_213B808 )
+      *(uint8_t *)(v15 + curLen) = v4;
+      v16 = resultStr;
+      if ( (uint32_t *)(resultStr - 12) != dword_213B808 )
       {
-        *(uint32_t *)(v30 - 4) = 0;
-        *(uint32_t *)(v16 - 12) = (uint32_t)(uintptr_t)(v26);
-        v26[v16] = 0;
+        *(uint32_t *)(resultStr - 4) = 0;
+        *(uint32_t *)(v16 - 12) = newLen;
+        *(uint8_t *)(v16 + newLen) = 0;
       }
       goto LABEL_26;
     }
-    sub_1900810(v44);
-    v44[28] = 0;
-    v45 = 0;
-    v46 = 0;
-    v47 = 0;
-    v48 = 0;
-    v49 = 0;
-    v44[0] = (uint32_t)(uintptr_t)(&off_20AA2C0);
-    v50 = 0;
-    v34 = (int (**)(int))(uintptr_t)(&off_20AAE6C);
-    *(int (***)(int))((char *)&v34 + (uint32_t)*(&off_20AAE6C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAE80);
-    sub_19119D0((char *)&v34 + (uint32_t)(uintptr_t)(*(v34 - 3)), 0);
-    v36[0] = 0;
-    v36[1] = 0;
-    v37 = 0;
-    v38 = nullptr;
-    v39 = 0;
-    v40 = 0;
-    v34 = (int (**)(int))(uintptr_t)(&off_20AAEAC);
-    v44[0] = (uint32_t)(uintptr_t)(&off_20AAEC0);
-    v35 = (int (**)(int))(uintptr_t)(&off_20AB2C8);
-    sub_1903A70(v41);
-    v42 = 16;
-    v35 = (int (**)(int))(uintptr_t)(&off_20AADA8);
-    v43 = &dword_213B814;
-    sub_19119D0(v44, &v35);
-    v24 = *v2;
-    g4_std_compat::ostream_write(&v34, &unk_1B69B7B, 2);
-    v6 = v34;
-    *(int (***)(int))((char *)&v34 + (uint32_t)(uintptr_t)(*(v34 - 3)) + 12) = (int (**)(int))(*(int *)((uint8_t *)&v34 + (uint32_t)(uintptr_t)(*(v34 - 3)) + 12)
-                                                                                              & 0xFFFFFFB5
-                                                                                              | 8);
-    *(int (***)(int))((char *)&v34 + (uint32_t)(uintptr_t)(*(v6 - 3)) + 12) = (int (**)(int))(*(int *)((char *)&v34 + (uint32_t)(uintptr_t)(*(v6 - 3)) + 12)
-                                                                                             | 0x4000);
-    v7 = (char *)&v34 + (uint32_t)(uintptr_t)(*(v6 - 3));
-    if ( v7[117] == 0 )
     {
-      v8 = *((uint32_t *)v7 + 31);
-      if ( v8 == 0 )
-        sub_18FFF30(v7);
-      if ( *(uint8_t *)(v8 + 28) != 0 )
+      GnuOStringStreamRaw oss;
+      uint32_t *ossStr;
+      sub_1900810(&oss.ios);
+      oss.ios.tie = 0;
+      oss.ios.fill = 0;
+      oss.ios.fillInit = 0;
+      oss.ios.streambuf = 0;
+      oss.ios.ctype = 0;
+      oss.ios.numPut = 0;
+      oss.ios.numGet = 0;
+      oss.ios.base.vptr = (uint32_t)(uintptr_t)(&off_20AA2C0);
+      oss.ostreamVptr = (int (**)(int))(uintptr_t)(&off_20AAE6C);
+      *(int (***)(int))((char *)&oss + (uint32_t)*(&off_20AAE6C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAE80);
+      sub_19119D0((char *)&oss + (uint32_t)(uintptr_t)(*(oss.ostreamVptr - 3)), 0);
+      oss.stringBuf.inBeg = 0;
+      oss.stringBuf.inCur = 0;
+      oss.stringBuf.inEnd = 0;
+      oss.stringBuf.outBeg = nullptr;
+      oss.stringBuf.outCur = 0;
+      oss.stringBuf.outEnd = 0;
+      oss.ostreamVptr = (int (**)(int))(uintptr_t)(&off_20AAEAC);
+      oss.ios.base.vptr = (uint32_t)(uintptr_t)(&off_20AAEC0);
+      oss.stringBuf.vptr = (int (**)(int))(uintptr_t)(&off_20AB2C8);
+      sub_1903A70(oss.stringBuf.bufLocale);
+      oss.stringBuf.mode = 16;
+      oss.stringBuf.vptr = (int (**)(int))(uintptr_t)(&off_20AADA8);
+      oss.stringBuf.str = &dword_213B814;
+      sub_19119D0(&oss.ios, &oss.stringBuf);
+      char ch = *v2;
+      g4_std_compat::ostream_write(&oss, &unk_1B69B7B, 2);
+      v6 = oss.ostreamVptr;
+      GnuBasicIosRaw *iosSub = reinterpret_cast<GnuBasicIosRaw *>((char *)&oss + (uint32_t)(uintptr_t)(*(v6 - 3)));
+      iosSub->base.flags = (iosSub->base.flags & 0xFFFFFFB5u) | 8u;
+      iosSub->base.flags |= 0x4000u;
+      if ( iosSub->fillInit == 0 )
       {
-        v9 = *(uint8_t *)(v8 + 61);
+        v8 = iosSub->ctype;
+        if ( v8 == 0 )
+          sub_18FFF30();
+        if ( *(uint8_t *)(v8 + 28) != 0 )
+        {
+          v9 = *(uint8_t *)(v8 + 61);
+        }
+        else
+        {
+          sub_18FFC70(v8);
+          v9 = G4_VCALL<int>(v8, 24, 32);
+          v6 = oss.ostreamVptr;
+        }
+        iosSub->fill = v9;
+        iosSub->fillInit = 1;
+      }
+      iosSub->fill = 48;
+      reinterpret_cast<GnuBasicIosRaw *>((char *)&oss + (uint32_t)(uintptr_t)(*(v6 - 3)))->base.width = 4;
+      g4_std::ostream::op_shl_int(&oss, ch);
+      ossStr = &dword_213B814;
+      if ( oss.stringBuf.outCur != 0 )
+      {
+        int subStr;
+        uint8_t *endPtr = (oss.stringBuf.outCur > (unsigned int)oss.stringBuf.inEnd)
+                            ? reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(static_cast<uint32_t>(oss.stringBuf.outCur)))
+                            : reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(static_cast<uint32_t>(oss.stringBuf.inEnd)));
+        sub_11A9950(&subStr, oss.stringBuf.outBeg, endPtr);
+        g4_std::string::assign_str(&ossStr, &subStr);
+        destroyCowStringSlot(subStr);
       }
       else
       {
-        v21 = (char *)&v34 + (uint32_t)(uintptr_t)(*(v6 - 3));
-        v23 = *((uint32_t *)v7 + 31);
-        sub_18FFC70(v8);
-        v9 = G4_VCALL<int>(v23, 24, 32);
-        v7 = v21;
-        v6 = v34;
+        g4_std::string::assign_str(&ossStr, &oss.stringBuf.str);
       }
-      v7[116] = v9;
-      v7[117] = 1;
+      g4_std::string::append_str(&resultStr, &ossStr);
+      destroyCowStringPtr(reinterpret_cast<char *>(ossStr));
+      oss.ostreamVptr = (int (**)(int))(uintptr_t)(&off_20AAEAC);
+      oss.ios.base.vptr = (uint32_t)(uintptr_t)(&off_20AAEC0);
+      oss.stringBuf.vptr = (int (**)(int))(uintptr_t)(&off_20AADA8);
+      destroyCowStringPtr(reinterpret_cast<char *>(oss.stringBuf.str));
+      ++v2;
+      oss.stringBuf.vptr = (int (**)(int))(uintptr_t)(&off_20AB2C8);
+      sub_1902180(oss.stringBuf.bufLocale);
+      oss.ostreamVptr = (int (**)(int))(uintptr_t)(&off_20AAE6C);
+      *(int (***)(int))((char *)&oss + (uint32_t)*(&off_20AAE6C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAE80);
+      oss.ios.base.vptr = (uint32_t)(uintptr_t)(&off_20AA2C0);
+      sub_1900B90(&oss.ios);
     }
-    v7[116] = 48;
-    *(uint32_t *)((char *)v36 + (uint32_t)(uintptr_t)(*(v6 - 3))) = 4;
-    g4_std::ostream::op_shl_int(&v34, v24);
-    v31 = &dword_213B814;
-    if ( v39 != 0 )
-    {
-      if ( v39 <= (unsigned int)v37 )
-      {
-        sub_11A9950(&v32, v38, (uint8_t *)v37);
-        g4_std::string::assign_str(&v31, &v32);
-        v25 = (void *)(v32 - 12);
-        if ( (uint32_t *)(v32 - 12) == dword_213B808
-          || __sync_fetch_and_add((volatile int32_t *)(v32 - 4), 0xFFFFFFFF) > 0 )
-        {
-          goto LABEL_17;
-        }
-      }
-      else
-      {
-        sub_11A9950(&v33, v38, (uint8_t *)v39);
-        g4_std::string::assign_str(&v31, &v33);
-        v25 = (void *)(v33 - 12);
-        if ( (uint32_t *)(v33 - 12) == dword_213B808
-          || __sync_fetch_and_add((volatile int32_t *)(v33 - 4), 0xFFFFFFFF) > 0 )
-        {
-          goto LABEL_17;
-        }
-      }
-      g4_std::string::Rep::M_destroy(v25);
-    }
-    else
-    {
-      g4_std::string::assign_str(&v31, &v43);
-    }
-LABEL_17:
-    g4_std::string::append_str(&v30, &v31);
-    v10 = v31 - 3;
-    if ( v31 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v31 - 1, 0xFFFFFFFF) <= 0 )
-      g4_std::string::Rep::M_destroy(v10);
-    v34 = (int (**)(int))(uintptr_t)(&off_20AAEAC);
-    v44[0] = (uint32_t)(uintptr_t)(&off_20AAEC0);
-    v35 = (int (**)(int))(uintptr_t)(&off_20AADA8);
-    v11 = v43 - 3;
-    if ( v43 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v43 - 1, 0xFFFFFFFF) <= 0 )
-      g4_std::string::Rep::M_destroy(v11);
-    ++v2;
-    v35 = (int (**)(int))(uintptr_t)(&off_20AB2C8);
-    sub_1902180(v41);
-    v34 = (int (**)(int))(uintptr_t)(&off_20AAE6C);
-    *(int (***)(int))((char *)&v34 + (uint32_t)*(&off_20AAE6C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAE80);
-    v44[0] = (uint32_t)(uintptr_t)(&off_20AA2C0);
-    sub_1900B90(v44);
     v4 = *v2;
     if ( *v2 == 0 )
       goto LABEL_20;
   }
   while ( 1 )
   {
-    g4_std::string::append((int)(uintptr_t)(&v30), &unk_1B69B6F, 2u);
+    g4_std::string::append((int)(uintptr_t)(&resultStr), &unk_1B69B6F, 2u);
 LABEL_26:
     v4 = *++v2;
     if ( *v2 == 0 )
@@ -8448,14 +7814,9 @@ LABEL_26:
       goto LABEL_4;
   }
 LABEL_20:
-  g4_std::string::append((int)(uintptr_t)(&v30), "\"", 1u);
-  g4_std::string::construct_copy(self, &v30);
-  v12 = (void *)(v30 - 12);
-  if ( (uint32_t *)(v30 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v30 - 4), 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v12);
-  }
+  g4_std::string::append((int)(uintptr_t)(&resultStr), "\"", 1u);
+  g4_std::string::construct_copy(self, &resultStr);
+  destroyCowStringSlot(resultStr);
   return self;
 }
 
@@ -8466,168 +7827,71 @@ LABEL_20:
 Json::Self * Json::valueToString(Json::Self *self, double a2, unsigned int a3)
 {
   int v3;
-  void *v4;
-  char *v5;
-  char *v6; // kr00_4
-  int *v7;
+  char *v6;
   int v8;
   char *v9;
   char *v10;
   char v11;
-  bool v12; // cc
-  uint32_t *v13;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef char *_g4_t_format;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef char _g4_t_s[32];
-  typedef int (**_g4_t_v21)(int);
-  typedef int _g4_t_v22;
-  typedef int (**_g4_t_v23)(int);
-  typedef uint32_t _g4_t_v24[3];
-  typedef int _g4_t_v25;
-  typedef void *_g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef uint8_t _g4_t_v29[4];
-  typedef int _g4_t_v30;
-  typedef uint32_t *_g4_t_v31;
-  typedef uint32_t _g4_t_v32[29];
-  typedef char _g4_t_v33;
-  typedef char _g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef int _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef int _g4_t_v38;
-  enum : size_t {
-    _g4_s0 = 352u,
-    _g4_s1 = (14u + sizeof(_g4_t_v15)) > _g4_s0 ? (14u + sizeof(_g4_t_v15)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v16)) > _g4_s1 ? (16u + sizeof(_g4_t_v16)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_format)) > _g4_s2 ? (24u + sizeof(_g4_t_format)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v18)) > _g4_s3 ? (28u + sizeof(_g4_t_v18)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v19)) > _g4_s4 ? (32u + sizeof(_g4_t_v19)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_s)) > _g4_s5 ? (36u + sizeof(_g4_t_s)) : _g4_s5,
-    _g4_s7 = (68u + sizeof(_g4_t_v21)) > _g4_s6 ? (68u + sizeof(_g4_t_v21)) : _g4_s6,
-    _g4_s8 = (72u + sizeof(_g4_t_v22)) > _g4_s7 ? (72u + sizeof(_g4_t_v22)) : _g4_s7,
-    _g4_s9 = (76u + sizeof(_g4_t_v23)) > _g4_s8 ? (76u + sizeof(_g4_t_v23)) : _g4_s8,
-    _g4_s10 = (80u + sizeof(_g4_t_v24)) > _g4_s9 ? (80u + sizeof(_g4_t_v24)) : _g4_s9,
-    _g4_s11 = (92u + sizeof(_g4_t_v25)) > _g4_s10 ? (92u + sizeof(_g4_t_v25)) : _g4_s10,
-    _g4_s12 = (96u + sizeof(_g4_t_v26)) > _g4_s11 ? (96u + sizeof(_g4_t_v26)) : _g4_s11,
-    _g4_s13 = (100u + sizeof(_g4_t_v27)) > _g4_s12 ? (100u + sizeof(_g4_t_v27)) : _g4_s12,
-    _g4_s14 = (104u + sizeof(_g4_t_v28)) > _g4_s13 ? (104u + sizeof(_g4_t_v28)) : _g4_s13,
-    _g4_s15 = (108u + sizeof(_g4_t_v29)) > _g4_s14 ? (108u + sizeof(_g4_t_v29)) : _g4_s14,
-    _g4_s16 = (112u + sizeof(_g4_t_v30)) > _g4_s15 ? (112u + sizeof(_g4_t_v30)) : _g4_s15,
-    _g4_s17 = (116u + sizeof(_g4_t_v31)) > _g4_s16 ? (116u + sizeof(_g4_t_v31)) : _g4_s16,
-    _g4_s18 = (120u + sizeof(_g4_t_v32)) > _g4_s17 ? (120u + sizeof(_g4_t_v32)) : _g4_s17,
-    _g4_s19 = (236u + sizeof(_g4_t_v33)) > _g4_s18 ? (236u + sizeof(_g4_t_v33)) : _g4_s18,
-    _g4_s20 = (237u + sizeof(_g4_t_v34)) > _g4_s19 ? (237u + sizeof(_g4_t_v34)) : _g4_s19,
-    _g4_s21 = (240u + sizeof(_g4_t_v35)) > _g4_s20 ? (240u + sizeof(_g4_t_v35)) : _g4_s20,
-    _g4_s22 = (244u + sizeof(_g4_t_v36)) > _g4_s21 ? (244u + sizeof(_g4_t_v36)) : _g4_s21,
-    _g4_s23 = (248u + sizeof(_g4_t_v37)) > _g4_s22 ? (248u + sizeof(_g4_t_v37)) : _g4_s22,
-    _g4_s24 = (252u + sizeof(_g4_t_v38)) > _g4_s23 ? (252u + sizeof(_g4_t_v38)) : _g4_s23
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s24];
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 14u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 16u);
-  _g4_t_format &format = *reinterpret_cast<_g4_t_format *>(_g4_sf + 24u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 28u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 32u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 36u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 68u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 72u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 76u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 80u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 92u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 96u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 100u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 104u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 108u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 112u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 116u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 120u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 236u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 237u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 240u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 244u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 248u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 252u);
+  bool v12;
+  char allocTmp;
+  char *format;
+  char s[32];
+  GnuStringStreamRaw ss;
 
-  sub_1900810(v32);
-  v32[28] = 0;
-  v33 = 0;
-  v34 = 0;
-  v35 = 0;
-  v36 = 0;
-  v37 = 0;
-  v32[0] = (uint32_t)(uintptr_t)(&off_20AA2C0);
-  v38 = 0;
-  v21 = (int (**)(int))(uintptr_t)(&off_20AAF2C);
-  *(int (***)(int))((char *)&v21 + (uint32_t)*(&off_20AAF2C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF40);
-  v22 = 0;
-  sub_19119D0((char *)&v21 + (uint32_t)(uintptr_t)(*(v21 - 3)), 0);
-  v23 = (int (**)(int))(uintptr_t)(&off_20AAEEC);
-  *(uint32_t *)((char *)&v24[-1] + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
-  sub_19119D0((char *)&v24[-1] + (uint32_t)(uintptr_t)(*(v23 - 3)), 0);
-  v21 = (int (**)(int))(uintptr_t)(&off_20AAF6C);
-  *(int (***)(int))((char *)&v21 + (uint32_t)*(&off_20AAF6C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF94);
-  v24[1] = 0;
-  v21 = (int (**)(int))(uintptr_t)(&off_20AAFEC);
-  v24[2] = 0;
-  v25 = 0;
-  v32[0] = (uint32_t)(uintptr_t)(&off_20AB014);
-  v26 = nullptr;
-  v27 = 0;
-  v23 = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
-  v28 = 0;
-  v24[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
-  sub_1903A70(v29);
-  v30 = 24;
-  v24[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-  v31 = &dword_213B814;
-  sub_19119D0(v32, v24);
-  g4_std_compat::ostream_write(&v23, "%#.", 3);
-  v3 = (int)(uintptr_t)(sub_192D8B0(&v23, a3));
+  sub_1900810(&ss.ios);
+  ss.ios.tie = 0;
+  ss.ios.fill = 0;
+  ss.ios.fillInit = 0;
+  ss.ios.streambuf = 0;
+  ss.ios.ctype = 0;
+  ss.ios.numPut = 0;
+  ss.ios.numGet = 0;
+  ss.ios.base.vptr = (uint32_t)(uintptr_t)(&off_20AA2C0);
+  ss.istreamVptr = (int (**)(int))(uintptr_t)(&off_20AAF2C);
+  *(int (***)(int))((char *)&ss + (uint32_t)*(&off_20AAF2C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF40);
+  ss.gcount = 0;
+  sub_19119D0((char *)&ss + (uint32_t)(uintptr_t)(*(ss.istreamVptr - 3)), 0);
+  ss.ostreamVptr = (int (**)(int))(uintptr_t)(&off_20AAEEC);
+  *(uint32_t *)((char *)&ss.ostreamVptr + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
+  sub_19119D0((char *)&ss.ostreamVptr + (uint32_t)(uintptr_t)(*(ss.ostreamVptr - 3)), 0);
+  ss.istreamVptr = (int (**)(int))(uintptr_t)(&off_20AAF6C);
+  *(int (***)(int))((char *)&ss + (uint32_t)*(&off_20AAF6C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF94);
+  ss.stringBuf.inBeg = 0;
+  ss.stringBuf.inCur = 0;
+  ss.stringBuf.inEnd = 0;
+  ss.stringBuf.outBeg = nullptr;
+  ss.stringBuf.outCur = 0;
+  ss.stringBuf.outEnd = 0;
+  ss.istreamVptr = (int (**)(int))(uintptr_t)(&off_20AAFEC);
+  ss.ios.base.vptr = (uint32_t)(uintptr_t)(&off_20AB014);
+  ss.ostreamVptr = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
+  ss.stringBuf.vptr = (int (**)(int))(uintptr_t)(&off_20AB2C8);
+  sub_1903A70(ss.stringBuf.bufLocale);
+  ss.stringBuf.mode = 24;
+  ss.stringBuf.vptr = (int (**)(int))(uintptr_t)(&off_20AADA8);
+  ss.stringBuf.str = &dword_213B814;
+  sub_19119D0(&ss.ios, &ss.stringBuf);
+  g4_std_compat::ostream_write(&ss.ostreamVptr, "%#.", 3);
+  v3 = (int)(uintptr_t)(sub_192D8B0(&ss.ostreamVptr, a3));
   g4_std_compat::ostream_write(v3, "f", 1);
   format = (char *)&dword_213B814;
-  if ( v27 == 0 )
+  if ( ss.stringBuf.outCur == 0 )
   {
-    g4_std::string::assign_str(&format, &v31);
-    goto LABEL_4;
-  }
-  if ( v27 > (unsigned int)v25 )
-  {
-    sub_11A9950(&v19, v26, (uint8_t *)v27);
-    g4_std::string::assign_str(&format, &v19);
-    v4 = (void *)(v19 - 12);
-    if ( (uint32_t *)(v19 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v19 - 4), 0xFFFFFFFF) <= 0 )
-    {
-      goto LABEL_11;
-    }
+    g4_std::string::assign_str(&format, &ss.stringBuf.str);
   }
   else
   {
-    sub_11A9950(&v18, v26, (uint8_t *)v25);
-    g4_std::string::assign_str(&format, &v18);
-    v4 = (void *)(v18 - 12);
-    if ( (uint32_t *)(v18 - 12) != dword_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v18 - 4), 0xFFFFFFFF) <= 0 )
-    {
-LABEL_11:
-      g4_std::string::Rep::M_destroy(v4);
-    }
+    int subStr;
+    uint8_t *endPtr = (ss.stringBuf.outCur > (unsigned int)ss.stringBuf.inEnd)
+                        ? reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(static_cast<uint32_t>(ss.stringBuf.outCur)))
+                        : reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(static_cast<uint32_t>(ss.stringBuf.inEnd)));
+    sub_11A9950(&subStr, ss.stringBuf.outBeg, endPtr);
+    g4_std::string::assign_str(&format, &subStr);
+    destroyCowStringSlot(subStr);
   }
-LABEL_4:
   sprintf(s, format, a2);
-  v5 = format - 12;
-  if ( format - 12 != (char *)dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)format - 1, 0xFFFFFFFF) <= 0 )
-  {
-    g4_std::string::Rep::M_destroy(v5);
-  }
+  destroyCowStringPtr(format);
   v6 = &s[strlen(s)];
-  v7 = &v15;
   v8 = v6 - s - 1;
   if ( s[v8] == 48 )
   {
@@ -8638,55 +7902,49 @@ LABEL_4:
         --v9;
       while ( v9 != s && *v9 == 48 );
     }
-    else if ( v9 < s )
+    if ( v9 >= s )
     {
-LABEL_8:
-      v7 = (int *)((char *)&v16 + 1);
-      goto LABEL_18;
-    }
-    v10 = v9;
-    v11 = *v9;
-    v12 = *v9 < 46;
-    if ( *v9 == 46 )
-    {
-LABEL_22:
-      v9[2] = 0;
-      v7 = (int *)((char *)&v15 + 1);
-    }
-    else
-    {
-      while ( !v12 && (uint8_t)(v11 - 48) <= 9u )
+      v10 = v9;
+      v11 = *v9;
+      v12 = *v9 < 46;
+      if ( *v9 == 46 )
       {
-        if ( --v10 < s )
-          goto LABEL_8;
-        v11 = *v10;
-        v12 = *v10 < 46;
-        if ( *v10 == 46 )
-          goto LABEL_22;
+        v9[2] = 0;
       }
-      v7 = &v16;
+      else
+      {
+        while ( !v12 && (uint8_t)(v11 - 48) <= 9u )
+        {
+          if ( --v10 < s )
+            break;
+          v11 = *v10;
+          v12 = *v10 < 46;
+          if ( *v10 == 46 )
+          {
+            v9[2] = 0;
+            break;
+          }
+        }
+      }
     }
   }
-LABEL_18:
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(self), s, (int)(uintptr_t)(v7));
-  v21 = (int (**)(int))(uintptr_t)(&off_20AAFEC);
-  v32[0] = (uint32_t)(uintptr_t)(&off_20AB014);
-  v23 = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
-  v24[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-  v13 = v31 - 3;
-  if ( v31 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v31 - 1, 0xFFFFFFFF) <= 0 )
-    g4_std::string::Rep::M_destroy(v13);
-  v24[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
-  sub_1902180(v29);
-  v21 = (int (**)(int))(uintptr_t)(&off_20AAF6C);
-  *(int (***)(int))((char *)&v21 + (uint32_t)*(&off_20AAF6C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF94);
-  v23 = (int (**)(int))(uintptr_t)(&off_20AAEEC);
-  *(uint32_t *)((char *)&v24[-1] + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
-  v21 = (int (**)(int))(uintptr_t)(&off_20AAF2C);
-  *(int (***)(int))((char *)&v21 + (uint32_t)*(&off_20AAF2C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF40);
-  v22 = 0;
-  v32[0] = (uint32_t)(uintptr_t)(&off_20AA2C0);
-  sub_1900B90(v32);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(self), s, (int)(uintptr_t)(&allocTmp));
+  ss.istreamVptr = (int (**)(int))(uintptr_t)(&off_20AAFEC);
+  ss.ios.base.vptr = (uint32_t)(uintptr_t)(&off_20AB014);
+  ss.ostreamVptr = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
+  ss.stringBuf.vptr = (int (**)(int))(uintptr_t)(&off_20AADA8);
+  destroyCowStringPtr(reinterpret_cast<char *>(ss.stringBuf.str));
+  ss.stringBuf.vptr = (int (**)(int))(uintptr_t)(&off_20AB2C8);
+  sub_1902180(ss.stringBuf.bufLocale);
+  ss.istreamVptr = (int (**)(int))(uintptr_t)(&off_20AAF6C);
+  *(int (***)(int))((char *)&ss + (uint32_t)*(&off_20AAF6C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF94);
+  ss.ostreamVptr = (int (**)(int))(uintptr_t)(&off_20AAEEC);
+  *(uint32_t *)((char *)&ss.ostreamVptr + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
+  ss.istreamVptr = (int (**)(int))(uintptr_t)(&off_20AAF2C);
+  *(int (***)(int))((char *)&ss + (uint32_t)*(&off_20AAF2C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF40);
+  ss.gcount = 0;
+  ss.ios.base.vptr = (uint32_t)(uintptr_t)(&off_20AA2C0);
+  sub_1900B90(&ss.ios);
   return self;
 }
 

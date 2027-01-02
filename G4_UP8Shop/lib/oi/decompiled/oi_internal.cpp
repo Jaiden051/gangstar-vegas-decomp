@@ -6,6 +6,80 @@
 // recovered bodies (sources/Recovered)
 extern "C" void g4r_152c7b0(void);
 
+namespace {
+
+struct BillingMethodAndroidRaw {
+  void                      *vptr;       // +0x00
+  g4_mw_abi::JsonFieldStr    m_str04;    // +0x04..+0x0b
+  g4_mw_abi::JsonFieldStr    m_str0C;    // +0x0c..+0x13
+  g4_mw_abi::JsonFieldStr    m_str14;    // +0x14..+0x1b
+  g4_mw_abi::JsonFieldStr    m_str1C;    // +0x1c..+0x23
+  g4_mw_abi::JsonFieldDouble m_price24;  // +0x24..+0x2f
+  g4_mw_abi::JsonFieldStr    m_str30;    // +0x30..+0x37
+  g4_mw_abi::JsonFieldDouble m_price38;  // +0x38..+0x43
+  g4_mw_abi::JsonFieldStr    m_str44;    // +0x44..+0x4b
+  g4_mw_abi::CowStringSlot   m_str4C;    // +0x4c..+0x4f
+  g4_mw_abi::CowStringSlot   m_str50;    // +0x50..+0x53
+  g4_mw_abi::RbTreeRaw       m_attrs;    // +0x54..+0x6b (24 B)
+  g4_mw_abi::JsonFieldStr    m_str6C;    // +0x6c..+0x73
+  g4_mw_abi::JsonFieldStr    m_str74;    // +0x74..+0x7b
+  g4_mw_abi::JsonObjectRaw   m_json;     // +0x7c..+0x87 (12 B)
+};
+static_assert(sizeof(BillingMethodAndroidRaw) == 0x88, "BillingMethodAndroidRaw size mismatch");
+static_assert(offsetof(BillingMethodAndroidRaw, m_attrs) == 0x54, "m_attrs offset mismatch");
+static_assert(offsetof(BillingMethodAndroidRaw, m_str6C) == 0x6c, "m_str6C offset mismatch");
+static_assert(offsetof(BillingMethodAndroidRaw, m_str74) == 0x74, "m_str74 offset mismatch");
+
+struct PairStringBillingMethodRaw {
+  const void             *first;  // +0x00 (std::string)
+  BillingMethodAndroidRaw second; // +0x04..+0x8b (136 B)
+};
+static_assert(sizeof(PairStringBillingMethodRaw) == 0x8c, "PairStringBillingMethodRaw size mismatch");
+
+struct IABAndroidItemV1Raw {
+  void                   *vptr;         // +0x00
+  g4_mw_abi::JsonFieldStr m_fields[8];  // +0x04..+0x43 (64 B)
+  uint32_t                m_pad44[6];   // +0x44..+0x5b (24 B)
+  g4_mw_abi::VectorRaw    m_kvVec;      // +0x5c..+0x67 (12 B)
+  g4_mw_abi::RbTreeRaw    m_billingMap; // +0x68..+0x7f (24 B)
+};
+static_assert(sizeof(IABAndroidItemV1Raw) == 0x80, "IABAndroidItemV1Raw size mismatch");
+static_assert(offsetof(IABAndroidItemV1Raw, m_kvVec) == 0x5c, "m_kvVec offset mismatch");
+static_assert(offsetof(IABAndroidItemV1Raw, m_billingMap) == 0x68, "m_billingMap offset mismatch");
+
+struct PairStringIABAndroidItemRaw {
+  const void         *first;  // +0x00 (std::string)
+  IABAndroidItemV1Raw second; // +0x04..+0x83 (128 B)
+};
+static_assert(sizeof(PairStringIABAndroidItemRaw) == 0x84, "PairStringIABAndroidItemRaw size mismatch");
+
+static inline void destroyIABAndroidItemV1(IABAndroidItemV1Raw &item)
+{
+  item.vptr = (void *)&off_2096648;
+  g4_std::Rb_tree_string_pair_string_const_4216e3::M_erase(
+    (int)(uintptr_t)(&item.m_billingMap),
+    (uint32_t *)item.m_billingMap.m_parent);
+  char *cur = (char *)item.m_kvVec.m_start;
+  char *end = (char *)item.m_kvVec.m_finish;
+  if ( end != cur )
+  {
+    do
+    {
+      g4_std::string::Destroy(cur + 4);
+      char *firstStr = cur;
+      cur += 8;
+      g4_std::string::Destroy(firstStr);
+    }
+    while ( end != cur );
+  }
+  if ( item.m_kvVec.m_start != nullptr )
+    opDelete(item.m_kvVec.m_start);
+  for ( int i = 7; i >= 0; --i )
+    g4_std::string::Destroy(&item.m_fields[i].m_val);
+}
+
+} // namespace
+
 // ----------------------------------------------------------------------------
 // Function: g4_std::vector_pair_string_glwebtools_J_91bc19::opAssign  (binary VA: 0x151e340)
 // Original: std::vector<std::pair<std::string,glwebtools::JSONValue>>::operator=
@@ -3225,128 +3299,79 @@ LABEL_17:
 // ----------------------------------------------------------------------------
 int g4_std::map_string_iap_BillingMethod_5b0621::opIndex(uint32_t *a1, void **a2)
 {
-  int v2;
-  size_t v3;
-  size_t v4;
-  size_t v5;
-  int v6;
-  int v7;
-  size_t v8;
-  size_t v9;
-  int v10;
-  typedef size_t _g4_t_n;
-  typedef void **_g4_t_v13;
-  typedef uint32_t *_g4_t_v14;
-  typedef uint32_t *_g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef void *_g4_t_s2;
-  typedef int _g4_t_v18;
-  typedef uint32_t _g4_t_v19[37];
-  typedef const void *_g4_t_v20;
-  typedef uint32_t _g4_t_v21[40];
-  enum : size_t {
-    _g4_s0 = 416u,
-    _g4_s1 = (0u + sizeof(_g4_t_n)) > _g4_s0 ? (0u + sizeof(_g4_t_n)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v13)) > _g4_s1 ? (4u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v14)) > _g4_s2 ? (8u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v15)) > _g4_s3 ? (12u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v16)) > _g4_s4 ? (16u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_s2)) > _g4_s5 ? (20u + sizeof(_g4_t_s2)) : _g4_s5,
-    _g4_s7 = (24u + sizeof(_g4_t_v18)) > _g4_s6 ? (24u + sizeof(_g4_t_v18)) : _g4_s6,
-    _g4_s8 = (28u + sizeof(_g4_t_v19)) > _g4_s7 ? (28u + sizeof(_g4_t_v19)) : _g4_s7,
-    _g4_s9 = (176u + sizeof(_g4_t_v20)) > _g4_s8 ? (176u + sizeof(_g4_t_v20)) : _g4_s8,
-    _g4_s10 = (180u + sizeof(_g4_t_v21)) > _g4_s9 ? (180u + sizeof(_g4_t_v21)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_n &n = *reinterpret_cast<_g4_t_n *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 4u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 16u);
-  _g4_t_s2 &s2 = *reinterpret_cast<_g4_t_s2 *>(_g4_sf + 20u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 24u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 28u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 176u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 180u);
+  uint32_t *header = a1 + 1;
+  int node = a1[2];
+  int lowerBound = (int)(uintptr_t)(header);
 
-  v21[36] = (uint32_t)(uintptr_t)(&a1);
-  v15 = a1;
-  v14 = a1 + 1;
-  v13 = a2;
-  v2 = a1[2];
-  if ( v2 == 0 )
+  if ( node != 0 )
   {
-    v16 = (int)(uintptr_t)(a1 + 1);
-LABEL_16:
-    memset(v19, 0, 0x88u);
-    v19[24] = (uint32_t)(uintptr_t)(&v19[22]);
-    v19[25] = (uint32_t)(uintptr_t)(&v19[22]);
-    v19[0] = ((uint32_t)(uintptr_t)&off_20966C8);
-    v19[1] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v19[3] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v19[5] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v19[7] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v19[12] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v19[17] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v19[19] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v19[20] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v19[27] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v19[29] = (uint32_t)(uintptr_t)(&dword_213B814);
-    g4_std::string::construct_copy(&v20, v13);
-    iap::BillingMethodAndroid::Construct(
-      (iap::BillingMethodAndroid::Self *)v21,
-      (const iap::BillingMethodAndroid::Self *)v19);
-    g4_std::Rb_tree_string_pair_string_const_4216e3::M_insert_unique(
-      &v18,
-      v15,
-      v16,
-      &v20);
-    v16 = v18;
-    iap::BillingMethodAndroid::Destroy((iap::BillingMethodAndroid::Self *)v21);
-    g4_std::string::Destroy(&v20);
-    iap::BillingMethodAndroid::Destroy((iap::BillingMethodAndroid::Self *)v19);
-    return v16 + 20;
-  }
-  s2 = *a2;
-  v3 = *((uint32_t *)*a2 - 3);
-  v16 = (int)(uintptr_t)(a1 + 1);
-  do
-  {
-    while ( 1 )
+    void *keyData = *a2;
+    size_t keyLen = *((uint32_t *)keyData - 3);
+    do
     {
-      v4 = *(uint32_t *)(*(uint32_t *)(v2 + 16) - 12);
-      v5 = v4;
-      n = v3;
-      if ( v3 <= v4 )
-        v5 = v3;
-      v6 = memcmp(*(const void **)(v2 + 16), s2, v5);
-      v3 = n;
-      v7 = v4 - n;
-      if ( v6 != 0 )
-        v7 = v6;
-      if ( v7 < 0 )
-        break;
-      v16 = v2;
-      v2 = *(uint32_t *)(v2 + 8);
-      if ( v2 == 0 )
-        goto LABEL_10;
+      while ( 1 )
+      {
+        size_t nodeLen = *(uint32_t *)(*(uint32_t *)(node + 16) - 12);
+        size_t minLen = keyLen <= nodeLen ? keyLen : nodeLen;
+        int cmp = memcmp(*(const void **)(node + 16), keyData, minLen);
+        int diff = cmp != 0 ? cmp : (int)(nodeLen - keyLen);
+        if ( diff < 0 )
+          break;
+        lowerBound = node;
+        node = *(uint32_t *)(node + 8);
+        if ( node == 0 )
+          goto LABEL_CHECK_FOUND;
+      }
+      node = *(uint32_t *)(node + 12);
     }
-    v2 = *(uint32_t *)(v2 + 12);
+    while ( node != 0 );
+
+LABEL_CHECK_FOUND:
+    if ( (uint32_t *)lowerBound != header )
+    {
+      size_t lbLen = *(uint32_t *)(*(uint32_t *)(lowerBound + 16) - 12);
+      size_t minLen = keyLen <= lbLen ? keyLen : lbLen;
+      int cmp = memcmp(keyData, *(const void **)(lowerBound + 16), minLen);
+      if ( cmp == 0 )
+        cmp = (int)(keyLen - lbLen);
+      if ( cmp >= 0 )
+        return lowerBound + 20;
+    }
   }
-  while ( v2 != 0 );
-LABEL_10:
-  if ( (uint32_t *)v16 == v14 )
-    goto LABEL_16;
-  v8 = *(uint32_t *)(*(uint32_t *)(v16 + 16) - 12);
-  v9 = v8;
-  if ( n <= v8 )
-    v9 = n;
-  v10 = memcmp(s2, *(const void **)(v16 + 16), v9);
-  if ( v10 == 0 )
-    v10 = n - v8;
-  if ( v10 < 0 )
-    goto LABEL_16;
-  return v16 + 20;
+
+  BillingMethodAndroidRaw defaultVal;
+  memset(&defaultVal, 0, sizeof(defaultVal));
+  defaultVal.m_attrs.m_left = &defaultVal.m_attrs.m_headerColor;
+  defaultVal.m_attrs.m_right = &defaultVal.m_attrs.m_headerColor;
+  defaultVal.vptr = (void *)&off_20966C8;
+  char *emptyStr = (char *)&dword_213B814;
+  defaultVal.m_str04.m_val.m_data = emptyStr;
+  defaultVal.m_str0C.m_val.m_data = emptyStr;
+  defaultVal.m_str14.m_val.m_data = emptyStr;
+  defaultVal.m_str1C.m_val.m_data = emptyStr;
+  defaultVal.m_str30.m_val.m_data = emptyStr;
+  defaultVal.m_str44.m_val.m_data = emptyStr;
+  defaultVal.m_str4C.m_data = emptyStr;
+  defaultVal.m_str50.m_data = emptyStr;
+  defaultVal.m_str6C.m_val.m_data = emptyStr;
+  defaultVal.m_str74.m_val.m_data = emptyStr;
+
+  PairStringBillingMethodRaw entry;
+  g4_std::string::construct_copy(&entry.first, a2);
+  iap::BillingMethodAndroid::Construct(
+    (iap::BillingMethodAndroid::Self *)&entry.second,
+    (const iap::BillingMethodAndroid::Self *)&defaultVal);
+  int insertedNode = 0;
+  g4_std::Rb_tree_string_pair_string_const_4216e3::M_insert_unique(
+    &insertedNode,
+    a1,
+    lowerBound,
+    (const void **)&entry);
+  lowerBound = insertedNode;
+  iap::BillingMethodAndroid::Destroy((iap::BillingMethodAndroid::Self *)&entry.second);
+  g4_std::string::Destroy(&entry.first);
+  iap::BillingMethodAndroid::Destroy((iap::BillingMethodAndroid::Self *)&defaultVal);
+  return lowerBound + 20;
 }
 
 // ----------------------------------------------------------------------------
@@ -3936,221 +3961,72 @@ LABEL_17:
 // ----------------------------------------------------------------------------
 int g4_std::map_string_iap_iABAndroidIte_35eed1::opIndex(uint32_t *a1, void **a2)
 {
-  int v2;
-  size_t v3;
-  size_t v4;
-  size_t v5;
-  int v6;
-  int v7;
-  size_t v8;
-  size_t v9;
-  int v10;
-  char *v11;
-  char *v12;
-  char *v13;
-  char *v14;
-  typedef char *_g4_t_v16;
-  typedef char *_g4_t_v17;
-  typedef size_t _g4_t_n;
-  typedef void **_g4_t_v19;
-  typedef uint32_t *_g4_t_v20;
-  typedef uint32_t *_g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef void *_g4_t_s2;
-  typedef int _g4_t_v24;
-  typedef uint32_t _g4_t_v25[32];
-  typedef const void *_g4_t_v26;
-  typedef uint32_t (**_g4_t_v27)(iap::iABAndroidItemV1::Self *, const glwebtools::JsonReader::Self *);
-  typedef char _g4_t_v28[8];
-  typedef char _g4_t_v29[8];
-  typedef char _g4_t_v30[8];
-  typedef char _g4_t_v31[8];
-  typedef char _g4_t_v32[8];
-  typedef char _g4_t_v33[8];
-  typedef char _g4_t_v34[8];
-  typedef char _g4_t_v35[32];
-  typedef void *_g4_t_v36;
-  typedef char *_g4_t_v37;
-  typedef int _g4_t_v38[15];
-  enum : size_t {
-    _g4_s0 = 432u,
-    _g4_s1 = (12u + sizeof(_g4_t_v16)) > _g4_s0 ? (12u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v17)) > _g4_s1 ? (12u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_n)) > _g4_s2 ? (32u + sizeof(_g4_t_n)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v19)) > _g4_s3 ? (36u + sizeof(_g4_t_v19)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v20)) > _g4_s4 ? (40u + sizeof(_g4_t_v20)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v21)) > _g4_s5 ? (44u + sizeof(_g4_t_v21)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v22)) > _g4_s6 ? (48u + sizeof(_g4_t_v22)) : _g4_s6,
-    _g4_s8 = (52u + sizeof(_g4_t_s2)) > _g4_s7 ? (52u + sizeof(_g4_t_s2)) : _g4_s7,
-    _g4_s9 = (56u + sizeof(_g4_t_v24)) > _g4_s8 ? (56u + sizeof(_g4_t_v24)) : _g4_s8,
-    _g4_s10 = (60u + sizeof(_g4_t_v25)) > _g4_s9 ? (60u + sizeof(_g4_t_v25)) : _g4_s9,
-    _g4_s11 = (188u + sizeof(_g4_t_v26)) > _g4_s10 ? (188u + sizeof(_g4_t_v26)) : _g4_s10,
-    _g4_s12 = (192u + sizeof(_g4_t_v27)) > _g4_s11 ? (192u + sizeof(_g4_t_v27)) : _g4_s11,
-    _g4_s13 = (196u + sizeof(_g4_t_v28)) > _g4_s12 ? (196u + sizeof(_g4_t_v28)) : _g4_s12,
-    _g4_s14 = (204u + sizeof(_g4_t_v29)) > _g4_s13 ? (204u + sizeof(_g4_t_v29)) : _g4_s13,
-    _g4_s15 = (212u + sizeof(_g4_t_v30)) > _g4_s14 ? (212u + sizeof(_g4_t_v30)) : _g4_s14,
-    _g4_s16 = (220u + sizeof(_g4_t_v31)) > _g4_s15 ? (220u + sizeof(_g4_t_v31)) : _g4_s15,
-    _g4_s17 = (228u + sizeof(_g4_t_v32)) > _g4_s16 ? (228u + sizeof(_g4_t_v32)) : _g4_s16,
-    _g4_s18 = (236u + sizeof(_g4_t_v33)) > _g4_s17 ? (236u + sizeof(_g4_t_v33)) : _g4_s17,
-    _g4_s19 = (244u + sizeof(_g4_t_v34)) > _g4_s18 ? (244u + sizeof(_g4_t_v34)) : _g4_s18,
-    _g4_s20 = (252u + sizeof(_g4_t_v35)) > _g4_s19 ? (252u + sizeof(_g4_t_v35)) : _g4_s19,
-    _g4_s21 = (284u + sizeof(_g4_t_v36)) > _g4_s20 ? (284u + sizeof(_g4_t_v36)) : _g4_s20,
-    _g4_s22 = (288u + sizeof(_g4_t_v37)) > _g4_s21 ? (288u + sizeof(_g4_t_v37)) : _g4_s21,
-    _g4_s23 = (296u + sizeof(_g4_t_v38)) > _g4_s22 ? (296u + sizeof(_g4_t_v38)) : _g4_s22
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s23];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 12u);
-  _g4_t_n &n = *reinterpret_cast<_g4_t_n *>(_g4_sf + 32u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 36u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 40u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 44u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 48u);
-  _g4_t_s2 &s2 = *reinterpret_cast<_g4_t_s2 *>(_g4_sf + 52u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 56u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 60u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 188u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 192u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 196u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 204u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 212u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 220u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 228u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 236u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 244u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 252u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 284u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 288u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 296u);
+  uint32_t *header = a1 + 1;
+  int node = a1[2];
+  int lowerBound = (int)(uintptr_t)(header);
 
-  v38[11] = (int)(uintptr_t)(&a1);
-  v21 = a1;
-  v20 = a1 + 1;
-  v19 = a2;
-  v2 = a1[2];
-  if ( v2 == 0 )
+  if ( node != 0 )
   {
-    v22 = (int)(uintptr_t)(a1 + 1);
-LABEL_16:
-    memset(v25, 0, sizeof(v25));
-    v25[1] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v25[3] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v25[5] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v25[7] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v25[0] = (uint32_t)(uintptr_t)(&off_2096648);
-    v25[9] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v25[11] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v25[13] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v25[15] = (uint32_t)(uintptr_t)(&dword_213B814);
-    v25[29] = (uint32_t)(uintptr_t)(&v25[27]);
-    v25[30] = (uint32_t)(uintptr_t)(&v25[27]);
-    g4_std::string::construct_copy(&v26, v19);
-    iap::iABAndroidItemV1::Construct((iap::iABAndroidItemV1::Self *)&v27, (const iap::iABAndroidItemV1::Self *)v25);
-    g4_std::Rb_tree_string_pair_string_const_39d424::M_insert_unique(
-      &v24,
-      v21,
-      v22,
-      &v26);
-    v27 = (uint32_t (**)(iap::iABAndroidItemV1::Self *, const glwebtools::JsonReader::Self *))(uintptr_t)(&off_2096648);
-    v22 = v24;
-    g4_std::Rb_tree_string_pair_string_const_4216e3::M_erase(
-      (int)(uintptr_t)(v38),
-      (uint32_t *)v38[2]);
-    v11 = v37;
-    v12 = (char *)v36;
-    if ( v37 != v36 )
+    void *keyData = *a2;
+    size_t keyLen = *((uint32_t *)keyData - 3);
+    do
     {
-      do
+      while ( 1 )
       {
-        g4_std::string::Destroy(v12 + 4);
-        v16 = v12;
-        v12 += 8;
-        g4_std::string::Destroy(v16);
+        size_t nodeLen = *(uint32_t *)(*(uint32_t *)(node + 16) - 12);
+        size_t minLen = keyLen <= nodeLen ? keyLen : nodeLen;
+        int cmp = memcmp(*(const void **)(node + 16), keyData, minLen);
+        if ( cmp == 0 )
+          cmp = (int)(nodeLen - keyLen);
+        if ( cmp < 0 )
+          break;
+        lowerBound = node;
+        node = *(uint32_t *)(node + 8);
+        if ( node == 0 )
+          goto LABEL_CHECK_FOUND;
       }
-      while ( v11 != v12 );
-      v12 = (char *)v36;
+      node = *(uint32_t *)(node + 12);
     }
-    if ( v12 != nullptr )
-      opDelete(v12);
-    g4_std::string::Destroy(v35);
-    g4_std::string::Destroy(v34);
-    g4_std::string::Destroy(v33);
-    g4_std::string::Destroy(v32);
-    g4_std::string::Destroy(v31);
-    g4_std::string::Destroy(v30);
-    g4_std::string::Destroy(v29);
-    g4_std::string::Destroy(v28);
-    g4_std::string::Destroy(&v26);
-    v25[0] = (uint32_t)(uintptr_t)(&off_2096648);
-    g4_std::Rb_tree_string_pair_string_const_4216e3::M_erase(
-      (int)(uintptr_t)(&v25[26]),
-      (uint32_t *)v25[28]);
-    v13 = (char *)v25[24];
-    v14 = (char *)v25[23];
-    if ( v25[24] != v25[23] )
+    while ( node != 0 );
+
+LABEL_CHECK_FOUND:
+    if ( header != (uint32_t *)lowerBound )
     {
-      do
-      {
-        g4_std::string::Destroy(v14 + 4);
-        v17 = v14;
-        v14 += 8;
-        g4_std::string::Destroy(v17);
-      }
-      while ( v13 != v14 );
-      v14 = (char *)v25[23];
+      size_t lbLen = *(uint32_t *)(*(uint32_t *)(lowerBound + 16) - 12);
+      size_t minLen = keyLen <= lbLen ? keyLen : lbLen;
+      int cmp = memcmp(keyData, *(const void **)(lowerBound + 16), minLen);
+      if ( cmp == 0 )
+        cmp = (int)(keyLen - lbLen);
+      if ( cmp >= 0 )
+        return lowerBound + 20;
     }
-    if ( v14 != nullptr )
-      opDelete(v14);
-    g4_std::string::Destroy(&v25[15]);
-    g4_std::string::Destroy(&v25[13]);
-    g4_std::string::Destroy(&v25[11]);
-    g4_std::string::Destroy(&v25[9]);
-    g4_std::string::Destroy(&v25[7]);
-    g4_std::string::Destroy(&v25[5]);
-    g4_std::string::Destroy(&v25[3]);
-    g4_std::string::Destroy(&v25[1]);
-    return v22 + 20;
   }
-  s2 = *a2;
-  v3 = *((uint32_t *)*a2 - 3);
-  v22 = (int)(uintptr_t)(a1 + 1);
-  do
-  {
-    while ( 1 )
-    {
-      v4 = *(uint32_t *)(*(uint32_t *)(v2 + 16) - 12);
-      v5 = v4;
-      n = v3;
-      if ( v3 <= v4 )
-        v5 = v3;
-      v6 = memcmp(*(const void **)(v2 + 16), s2, v5);
-      v3 = n;
-      v7 = v4 - n;
-      if ( v6 == 0 )
-        v6 = v7;
-      if ( v6 < 0 )
-        break;
-      v22 = v2;
-      v2 = *(uint32_t *)(v2 + 8);
-      if ( v2 == 0 )
-        goto LABEL_10;
-    }
-    v2 = *(uint32_t *)(v2 + 12);
-  }
-  while ( v2 != 0 );
-LABEL_10:
-  if ( v20 == (uint32_t *)v22 )
-    goto LABEL_16;
-  v8 = *(uint32_t *)(*(uint32_t *)(v22 + 16) - 12);
-  v9 = v8;
-  if ( n <= v8 )
-    v9 = n;
-  v10 = memcmp(s2, *(const void **)(v22 + 16), v9);
-  if ( v10 == 0 )
-    v10 = n - v8;
-  if ( v10 < 0 )
-    goto LABEL_16;
-  return v22 + 20;
+
+  IABAndroidItemV1Raw defaultVal;
+  memset(&defaultVal, 0, sizeof(defaultVal));
+  defaultVal.vptr = (void *)&off_2096648;
+  char *emptyStr = (char *)&dword_213B814;
+  for ( int i = 0; i < 8; ++i )
+    defaultVal.m_fields[i].m_val.m_data = emptyStr;
+  defaultVal.m_billingMap.m_left = &defaultVal.m_billingMap.m_headerColor;
+  defaultVal.m_billingMap.m_right = &defaultVal.m_billingMap.m_headerColor;
+
+  PairStringIABAndroidItemRaw entry;
+  g4_std::string::construct_copy(&entry.first, a2);
+  iap::iABAndroidItemV1::Construct(
+    (iap::iABAndroidItemV1::Self *)&entry.second,
+    (const iap::iABAndroidItemV1::Self *)&defaultVal);
+  int insertedNode = 0;
+  g4_std::Rb_tree_string_pair_string_const_39d424::M_insert_unique(
+    &insertedNode,
+    a1,
+    lowerBound,
+    (const void **)&entry);
+  lowerBound = insertedNode;
+  destroyIABAndroidItemV1(entry.second);
+  g4_std::string::Destroy(&entry.first);
+  destroyIABAndroidItemV1(defaultVal);
+  return lowerBound + 20;
 }
 
 // ----------------------------------------------------------------------------

@@ -471,144 +471,52 @@ LABEL_22:
 // ----------------------------------------------------------------------------
 int sub_1047250(int result, int a2, int a3, int a4, int a5, int a6, int a7)
 {
-  unsigned int v7;
-  int v8;
-  int v9;
-  int v10;
-  int v11;
-  unsigned int v12;
-  int v13;
-  int i;
-  int v15;
-  typedef char *_g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef unsigned int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef uint8_t _g4_t_v27[140];
-  enum : size_t {
-    _g4_s0 = 272u,
-    _g4_s1 = (0u + sizeof(_g4_t_v16)) > _g4_s0 ? (0u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v17)) > _g4_s1 ? (12u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v18)) > _g4_s2 ? (16u + sizeof(_g4_t_v18)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v19)) > _g4_s3 ? (24u + sizeof(_g4_t_v19)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v20)) > _g4_s4 ? (28u + sizeof(_g4_t_v20)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v21)) > _g4_s5 ? (32u + sizeof(_g4_t_v21)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v22)) > _g4_s6 ? (36u + sizeof(_g4_t_v22)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v23)) > _g4_s7 ? (44u + sizeof(_g4_t_v23)) : _g4_s7,
-    _g4_s9 = (52u + sizeof(_g4_t_v24)) > _g4_s8 ? (52u + sizeof(_g4_t_v24)) : _g4_s8,
-    _g4_s10 = (56u + sizeof(_g4_t_v25)) > _g4_s9 ? (56u + sizeof(_g4_t_v25)) : _g4_s9,
-    _g4_s11 = (60u + sizeof(_g4_t_v26)) > _g4_s10 ? (60u + sizeof(_g4_t_v26)) : _g4_s10,
-    _g4_s12 = (64u + sizeof(_g4_t_v27)) > _g4_s11 ? (64u + sizeof(_g4_t_v27)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 0u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 12u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 16u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 24u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 28u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 32u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 36u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 44u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 52u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 56u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 60u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 64u);
-
-  v17 = result;
-  if ( result > 0 )
+  int numOutCh = result;
+  if ( numOutCh > 0 )
   {
-    v18 = 0;
-    v16 = (char *)&unk_1CC20DC + 8 * result;
-    while ( 1 )
+    const char *maskTable = (const char *)&unk_1CC20DC + 8 * numOutCh;
+    for ( int outCh = 0; outCh != numOutCh; ++outCh )
     {
-      v23 = *(uint32_t *)&v16[4 * v18];
-      if ( a7 > 0 )
-        break;
-LABEL_24:
-      ++v18;
-      result = v17;
-      if ( v18 == v17 )
-        return result;
-    }
-    v19 = *(uint32_t *)(a2 + 4 * v18) + 2 * a3;
-    v26 = 32;
-    v21 = 4 * a6;
-    v22 = 0;
-    while ( 1 )
-    {
-      memset(v27, 0, 0x80u);
-      v7 = a7 - v22;
-      if ( v26 + v22 <= a7 )
-        v7 = v26;
-      v26 = v7;
-      if ( a4 > 0 )
-        break;
-LABEL_18:
-      if ( v26 > 0 )
+      int channelMask = *(const uint32_t *)&maskTable[4 * outCh];
+      if ( a7 <= 0 )
+        continue;
+
+      uint16_t *outPtr = (uint16_t *)(*(uint32_t *)(a2 + 4 * outCh) + 2 * a3);
+      int inByteOff = 4 * a6;
+      int chunk = 32;
+      int done = 0;
+      float mixBuf[32];
+      while ( done < a7 )
       {
-        for ( i = 0; i != v26; ++i )
+        memset(mixBuf, 0, sizeof(mixBuf));
+        int count = a7 - done;
+        if ( chunk + done <= a7 )
+          count = chunk;
+        chunk = count;
+
+        for ( int inCh = 0; inCh < a4; ++inCh )
         {
-          v15 = (int)(float)(*(float *)&v27[4 * i] * 32768.0);
-          if ( (unsigned int)(v15 + 0x8000) > 0xFFFF )
-            LOWORD(v15) = ((v15 >> 31) & 1) + 0x7FFF;
-          *(uint16_t *)(v19 + 2 * i) = v15;
+          if ( (byte_1CC2100[6 * a4 + inCh] & channelMask) == 0 || count <= 0 )
+            continue;
+          const float *src = (const float *)(*(uint32_t *)(a5 + 4 * inCh) + inByteOff);
+          for ( int k = 0; k < count; ++k )
+            mixBuf[k] += src[k];
         }
-      }
-      v22 += 32;
-      v19 += 64;
-      v21 += 128;
-      if ( a7 <= v22 )
-        goto LABEL_24;
-    }
-    v25 = 0;
-    v20 = v7 >> 2;
-    v8 = v7;
-    v24 = 4 * (v7 >> 2);
-    while ( 1 )
-    {
-      if ( (byte_1CC2100[6 * a4 + v25] & v23) == 0 || v8 <= 0 )
-        goto LABEL_17;
-      v9 = *(uint32_t *)(a5 + 4 * v25);
-      if ( (unsigned int)v8 > 3 && v24 != 0 )
-      {
-        v10 = v21 + v9;
-        v11 = 0;
-        v12 = 0;
-        do
+
+        for ( int i = 0; i < count; ++i )
         {
-          ++v12;
-          *(__m128 *)&v27[v11] = _mm_add_ps(_mm_loadh_ps((const double *)(v10 + v11 + 8)), *(__m128 *)&v27[v11]);
-          v11 += 16;
+          int sample = (int)(float)(mixBuf[i] * 32768.0f);
+          if ( (unsigned int)(sample + 0x8000) > 0xFFFF )
+            LOWORD(sample) = ((sample >> 31) & 1) + 0x7FFF;
+          outPtr[i] = (uint16_t)sample;
         }
-        while ( v20 > v12 );
-        v13 = v24;
-        if ( v8 == v24 )
-          goto LABEL_17;
+        done += 32;
+        outPtr += 32;
+        inByteOff += 128;
       }
-      else
-      {
-        v13 = 0;
-        v10 = v21 + v9;
-      }
-      do
-      {
-        *(float *)&v27[4 * v13] = *(float *)&v27[4 * v13] + *(float *)(v10 + 4 * v13);
-        ++v13;
-      }
-      while ( v8 > v13 );
-LABEL_17:
-      if ( ++v25 == a4 )
-        goto LABEL_18;
     }
   }
-  return result;
+  return numOutCh;
 }
 
 // ----------------------------------------------------------------------------
@@ -617,188 +525,67 @@ LABEL_17:
 // ----------------------------------------------------------------------------
 int sub_1047480(int result, int a2, int a3, int a4, int a5, int a6)
 {
-  int v6;
-  unsigned int v7;
-  int v8;
-  int v9;
-  int v10;
-  unsigned int v11;
-  int v12;
-  __m128 v13;
-  __m128 v14;
-  __m128 v15;
-  int v16;
-  float v17; // xmm0_4
-  int v18;
-  int v19;
-  int v20;
-  int i;
-  int v22;
-  int j;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef unsigned int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef uint16_t _g4_t_v35[70];
-  enum : size_t {
-    _g4_s0 = 272u,
-    _g4_s1 = (8u + sizeof(_g4_t_v24)) > _g4_s0 ? (8u + sizeof(_g4_t_v24)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v25)) > _g4_s1 ? (12u + sizeof(_g4_t_v25)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v26)) > _g4_s2 ? (24u + sizeof(_g4_t_v26)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v27)) > _g4_s3 ? (28u + sizeof(_g4_t_v27)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v28)) > _g4_s4 ? (32u + sizeof(_g4_t_v28)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v29)) > _g4_s5 ? (36u + sizeof(_g4_t_v29)) : _g4_s5,
-    _g4_s7 = (40u + sizeof(_g4_t_v30)) > _g4_s6 ? (40u + sizeof(_g4_t_v30)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v31)) > _g4_s7 ? (44u + sizeof(_g4_t_v31)) : _g4_s7,
-    _g4_s9 = (48u + sizeof(_g4_t_v32)) > _g4_s8 ? (48u + sizeof(_g4_t_v32)) : _g4_s8,
-    _g4_s10 = (56u + sizeof(_g4_t_v33)) > _g4_s9 ? (56u + sizeof(_g4_t_v33)) : _g4_s9,
-    _g4_s11 = (60u + sizeof(_g4_t_v34)) > _g4_s10 ? (60u + sizeof(_g4_t_v34)) : _g4_s10,
-    _g4_s12 = (64u + sizeof(_g4_t_v35)) > _g4_s11 ? (64u + sizeof(_g4_t_v35)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 8u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 12u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 24u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 28u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 32u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 36u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 40u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 44u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 48u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 56u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 60u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 64u);
-
-  v24 = result;
-  v25 = 0;
-  if ( result > 0 )
+  int numPasses = result;
+  if ( numPasses > 0 )
   {
-    while ( a6 <= 0 )
+    for ( int pass = 0; pass != numPasses; ++pass )
     {
-LABEL_27:
-      ++v25;
-      result = v24;
-      if ( v25 == v24 )
-        return result;
-    }
-    v32 = 0;
-    v31 = 16;
-    v33 = 4 * a5;
-    v6 = 0;
-    while ( 1 )
-    {
-      memset(v35, 0, 0x80u);
-      v26 = 2 * v6;
-      v7 = a6 - v32;
-      if ( v31 + v32 <= a6 )
-        v7 = v31;
-      v31 = v7;
-      if ( a3 > 0 )
-        break;
-LABEL_21:
-      if ( 2 * v31 > 0 )
+      if ( a6 <= 0 )
+        continue;
+
+      int done = 0;
+      int chunk = 16;
+      int inByteOff = 4 * a5;
+      float mixBuf[32];
+      while ( done < a6 )
       {
-        v18 = 0;
-        do
+        memset(mixBuf, 0, sizeof(mixBuf));
+        int outSampleIdx = 2 * done;
+        int count = a6 - done;
+        if ( chunk + done <= a6 )
+          count = chunk;
+        chunk = count;
+
+        for ( int inCh = 0; inCh < a3; ++inCh )
         {
-          v19 = (int)(float)(*(float *)&v35[2 * v18] * 32768.0);
-          if ( (unsigned int)(v19 + 0x8000) > 0xFFFF )
-            LOWORD(v19) = ((v19 >> 31) & 1) + 0x7FFF;
-          *(uint16_t *)(a2 + 2 * v26 + 2 * v18++) = v19;
-        }
-        while ( v18 != 2 * v31 );
-      }
-      v32 += 16;
-      v33 += 64;
-      v6 = v32;
-      if ( a6 <= v32 )
-        goto LABEL_27;
-    }
-    v34 = 0;
-    v28 = v7 >> 2;
-    v8 = v7;
-    v30 = 4 * (v7 >> 2);
-    while ( 1 )
-    {
-      while ( 1 )
-      {
-        v9 = byte_1CC2100[6 * a3 + v34] & 6;
-        if ( v9 != 6 )
-        {
-          if ( v9 == 2 )
+          int mask = byte_1CC2100[6 * a3 + inCh] & 6;
+          if ( mask == 0 || count <= 0 )
+            continue;
+          const float *src = (const float *)(*(uint32_t *)(a4 + 4 * inCh) + inByteOff);
+          if ( mask == 6 )
           {
-            if ( v8 > 0 )
+            for ( int k = 0; k < count; ++k )
             {
-              v20 = *(uint32_t *)(a4 + 4 * v34) + v33;
-              for ( i = 0; i != v8; ++i )
-                *(float *)&v35[4 * i] = *(float *)(v20 + 4 * i) + *(float *)&v35[4 * i];
+              mixBuf[2 * k] += src[k];
+              mixBuf[2 * k + 1] += src[k];
             }
           }
-          else if ( v9 == 4 && v8 > 0 )
+          else if ( mask == 2 )
           {
-            v22 = *(uint32_t *)(a4 + 4 * v34) + v33;
-            for ( j = 0; j != v8; ++j )
-              *(float *)&v35[4 * j + 2] = *(float *)(v22 + 4 * j) + *(float *)&v35[4 * j + 2];
+            for ( int k = 0; k < count; ++k )
+              mixBuf[2 * k] += src[k];
           }
-          goto LABEL_10;
+          else if ( mask == 4 )
+          {
+            for ( int k = 0; k < count; ++k )
+              mixBuf[2 * k + 1] += src[k];
+          }
         }
-        if ( v8 > 0 )
-          break;
-LABEL_10:
-        if ( ++v34 == a3 )
-          goto LABEL_21;
-      }
-      v29 = *(uint32_t *)(a4 + 4 * v34);
-      if ( v30 != 0 && (unsigned int)v8 > 3 )
-      {
-        v10 = *(uint32_t *)(a4 + 4 * v34) + v33;
-        v11 = 0;
-        v12 = 0;
-        do
+
+        int totalSamples = 2 * count;
+        for ( int i = 0; i < totalSamples; ++i )
         {
-          v13 = *(__m128 *)&v35[v12 + 8];
-          v14 = _mm_add_ps(
-                  _mm_shuffle_ps(*(__m128 *)&v35[v12], v13, 136),
-                  _mm_loadh_ps((const double *)(v10 + v12 + 8)));
-          ++v11;
-          v15 = _mm_add_ps(
-                  _mm_shuffle_ps(*(__m128 *)&v35[v12], v13, 221),
-                  _mm_loadh_ps((const double *)(v10 + v12 + 8)));
-          *(__m128 *)&v35[v12] = _mm_unpacklo_ps(v14, v15);
-          *(__m128 *)&v35[v12 + 8] = _mm_unpackhi_ps(v14, v15);
-          v12 += 16;
+          int sample = (int)(float)(mixBuf[i] * 32768.0f);
+          if ( (unsigned int)(sample + 0x8000) > 0xFFFF )
+            LOWORD(sample) = ((sample >> 31) & 1) + 0x7FFF;
+          *(uint16_t *)(a2 + 2 * outSampleIdx + 2 * i) = (uint16_t)sample;
         }
-        while ( v28 > v11 );
-        v27 = v30;
-        if ( v8 != v30 )
-          goto LABEL_18;
-        goto LABEL_10;
+        done += 16;
+        inByteOff += 64;
       }
-      v27 = 0;
-      v10 = v29 + v33;
-LABEL_18:
-      v16 = v27;
-      do
-      {
-        v17 = *(float *)(v10 + 4 * v16);
-        v10 = v33 + v29;
-        *(float *)&v35[4 * v16] = v17 + *(float *)&v35[4 * v16];
-        *(float *)&v35[4 * v16 + 2] = *(float *)&v35[4 * v16 + 2] + *(float *)(v33 + v29 + 4 * v16);
-        ++v16;
-      }
-      while ( v8 > v16 );
-      if ( ++v34 == a3 )
-        goto LABEL_21;
     }
   }
-  return result;
+  return numPasses;
 }
 
 // ----------------------------------------------------------------------------
@@ -2813,57 +2600,33 @@ void * stb_vorbis_copy(void *a1, const void *a2)
 // ----------------------------------------------------------------------------
 int dct_iv_slow(float *src, int a2)
 {
-  int v2;
-  float v3; // xmm0_4
-  float *v4;
-  int v5;
-  float v6; // xmm1_4
-  int v7;
-  float v8; // xmm0_4
-  typedef int _g4_t_v10;
-  typedef uint32_t _g4_t_dest[18435];
-  enum : size_t {
-    _g4_s0 = 73824u,
-    _g4_s1 = (0u + sizeof(_g4_t_v10)) > _g4_s0 ? (0u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_dest)) > _g4_s1 ? (16u + sizeof(_g4_t_dest)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 0u);
-  _g4_t_dest &dest = *reinterpret_cast<_g4_t_dest *>(_g4_sf + 16u);
+  float buf[2048];
+  float cosTable[16384];
 
-  memcpy(dest, src, 4 * a2);
+  memcpy(buf, src, 4 * a2);
   if ( 8 * a2 > 0 )
   {
-    v2 = 0;
-    do
-    {
-      v3 = cos((double)v2 * (1.0 / (double)a2 * 0.7853981633974483));
-      *(float *)&dest[v2++ + 2048] = v3;
-    }
-    while ( v2 != 8 * a2 );
+    double scale = (1.0 / (double)a2) * 0.7853981633974483;
+    for ( int i = 0; i != 8 * a2; ++i )
+      cosTable[i] = (float)cos((double)i * scale);
   }
   if ( a2 > 0 )
   {
-    v10 = 1;
-    do
+    int mask = 8 * a2 - 1;
+    for ( int k = 0; k < a2; ++k )
     {
-      v4 = (float *)dest;
-      v5 = v10;
-      v6 = 0.0;
-      do
+      int step = 2 * k + 1;
+      int idx = step;
+      float sum = 0.0f;
+      for ( int j = 0; j < a2; ++j )
       {
-        v7 = v5 & (8 * a2 - 1);
-        v5 += 2 * v10;
-        v8 = *(float *)&dest[v7 + 2048] * *v4++;
-        v6 = v6 + v8;
+        sum += cosTable[idx & mask] * buf[j];
+        idx += 2 * step;
       }
-      while ( v4 != (float *)&dest[a2] );
-      *(float *)((char *)src + 2 * v10 - 2) = v6;
-      v10 += 2;
+      src[k] = sum;
     }
-    while ( v10 != 2 * a2 + 1 );
   }
-  return sub_4EC120((int)(uintptr_t)(dest));
+  return sub_4EC120((int)(uintptr_t)(buf));
 }
 
 // ----------------------------------------------------------------------------
@@ -2958,107 +2721,22 @@ int stb_vorbis_get_file_offset(int a1)
 // ----------------------------------------------------------------------------
 int sub_104EB90(int a1, int *a2, uint32_t *a3)
 {
-  int v3;
-  int v4;
-  uint8_t *v5;
-  int v6;
-  int v7;
-  int v9;
-  unsigned int v10;
-  unsigned int v11;
-  uint8_t *v12;
-  int v13;
-  uint8_t *v14;
-  int v15;
-  uint8_t *v16;
-  int v17;
-  int v18;
-  int v19;
-  unsigned int i;
-  int v21;
-  uint8_t *v22;
-  int j;
-  int v24;
-  unsigned int v25;
-  uint8_t v26;
-  int v27;
-  uint8_t *v28;
-  int v29;
-  int v30;
-  int v31;
-  int v32;
-  uint8_t *v33;
-  int v34;
-  int v35;
-  unsigned int v36;
-  int v37;
-  int v38;
-  unsigned int v39;
-  unsigned int v40;
-  int v41;
-  typedef int _g4_t_v42;
-  typedef unsigned int _g4_t_v43;
-  typedef int _g4_t_v44;
-  typedef uint8_t _g4_t_v46;
-  typedef uint8_t _g4_t_v47;
-  typedef uint8_t _g4_t_v48;
-  typedef uint8_t _g4_t_v49;
-  typedef int _g4_t_file_offset;
-  typedef int _g4_t_v51;
-  typedef uint8_t _g4_t_v52[22];
-  typedef uint8_t _g4_t_v53;
-  typedef uint8_t _g4_t_v54;
-  typedef uint8_t _g4_t_v55;
-  typedef uint8_t _g4_t_v56;
-  typedef uint8_t _g4_t_v57;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v42)) > _g4_s0 ? (4u + sizeof(_g4_t_v42)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v43)) > _g4_s1 ? (8u + sizeof(_g4_t_v43)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v44)) > _g4_s2 ? (8u + sizeof(_g4_t_v44)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v46)) > _g4_s3 ? (16u + sizeof(_g4_t_v46)) : _g4_s3,
-    _g4_s5 = (33u + sizeof(_g4_t_v47)) > _g4_s4 ? (33u + sizeof(_g4_t_v47)) : _g4_s4,
-    _g4_s6 = (34u + sizeof(_g4_t_v48)) > _g4_s5 ? (34u + sizeof(_g4_t_v48)) : _g4_s5,
-    _g4_s7 = (35u + sizeof(_g4_t_v49)) > _g4_s6 ? (35u + sizeof(_g4_t_v49)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_file_offset)) > _g4_s7 ? (36u + sizeof(_g4_t_file_offset)) : _g4_s7,
-    _g4_s9 = (44u + sizeof(_g4_t_v51)) > _g4_s8 ? (44u + sizeof(_g4_t_v51)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v52)) > _g4_s9 ? (48u + sizeof(_g4_t_v52)) : _g4_s9,
-    _g4_s11 = (70u + sizeof(_g4_t_v53)) > _g4_s10 ? (70u + sizeof(_g4_t_v53)) : _g4_s10,
-    _g4_s12 = (71u + sizeof(_g4_t_v54)) > _g4_s11 ? (71u + sizeof(_g4_t_v54)) : _g4_s11,
-    _g4_s13 = (72u + sizeof(_g4_t_v55)) > _g4_s12 ? (72u + sizeof(_g4_t_v55)) : _g4_s12,
-    _g4_s14 = (73u + sizeof(_g4_t_v56)) > _g4_s13 ? (73u + sizeof(_g4_t_v56)) : _g4_s13,
-    _g4_s15 = (74u + sizeof(_g4_t_v57)) > _g4_s14 ? (74u + sizeof(_g4_t_v57)) : _g4_s14
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 4u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 8u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 8u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 16u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 33u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 34u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 35u);
-  _g4_t_file_offset &file_offset = *reinterpret_cast<_g4_t_file_offset *>(_g4_sf + 36u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 44u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 48u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 70u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 71u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 72u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 73u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 74u);
+  int v3 = a1;
+  int file_offset = 0;
+  uint8_t header[27];
 
-  v3 = a1;
-  v4 = *(uint32_t *)(a1 + 112);
-LABEL_2:
-  if ( v4 != 0 )
-    return 0;
-  while ( 2 )
+  while ( *(uint32_t *)(v3 + 112) == 0 )
   {
-    v5 = *(uint8_t **)(v3 + 32);
+    uint8_t *v5 = *(uint8_t **)(v3 + 32);
+    int v6;
     if ( v5 != nullptr )
     {
       if ( (unsigned int)(uintptr_t)(v5) >= *(uint32_t *)(v3 + 40) )
-        goto LABEL_16;
-      LOBYTE(v6) = *v5;
+      {
+        *(uint32_t *)(v3 + 112) = 1;
+        return 0;
+      }
+      v6 = *v5;
       *(uint32_t *)(v3 + 32) = (uint32_t)(uintptr_t)(v5 + 1);
     }
     else
@@ -3067,304 +2745,257 @@ LABEL_2:
       if ( v6 == -1 )
       {
         *(uint32_t *)(v3 + 112) = 1;
-        goto LABEL_7;
+        return 0;
       }
     }
     if ( (uint8_t)v6 != 79 )
-      goto LABEL_7;
+      continue;
+
     file_offset = stb_vorbis_get_file_offset(v3);
     if ( (unsigned int)(file_offset - 25) > *(uint32_t *)(v3 + 44) )
       return 0;
-    v12 = *(uint8_t **)(v3 + 32);
-    if ( v12 != nullptr )
+
+    bool pageFound = false;
+    do
     {
-      if ( (unsigned int)(uintptr_t)(v12) >= *(uint32_t *)(v3 + 40) )
-        goto LABEL_51;
-      LOBYTE(v13) = *v12;
-      *(uint32_t *)(v3 + 32) = (uint32_t)(uintptr_t)(v12 + 1);
-    }
-    else
-    {
-      v13 = fgetc(*(vox::StreamCursorInterface::Self **)(v3 + 20));
-      if ( v13 == -1 )
+      // Match remaining "ggS" capture pattern bytes (0x104ec80..0x104ed02)
+      static const uint8_t kMagicRest[3] = { 103, 103, 83 };
+      bool magicOk = true;
+      for ( int m = 0; m < 3; ++m )
       {
-        *(uint32_t *)(v3 + 112) = 1;
-        goto LABEL_76;
-      }
-    }
-    if ( (uint8_t)v13 != 103 )
-    {
-LABEL_76:
-      v18 = *(uint32_t *)(v3 + 112);
-      v19 = 1;
-      goto LABEL_31;
-    }
-    v14 = *(uint8_t **)(v3 + 32);
-    if ( v14 != nullptr )
-    {
-      if ( (unsigned int)(uintptr_t)(v14) >= *(uint32_t *)(v3 + 40) )
-        goto LABEL_51;
-      LOBYTE(v15) = *v14;
-      *(uint32_t *)(v3 + 32) = (uint32_t)(uintptr_t)(v14 + 1);
-    }
-    else
-    {
-      v15 = fgetc(*(vox::StreamCursorInterface::Self **)(v3 + 20));
-      if ( v15 == -1 )
-      {
-        *(uint32_t *)(v3 + 112) = 1;
-        goto LABEL_79;
-      }
-    }
-    if ( (uint8_t)v15 != 103 )
-    {
-LABEL_79:
-      v18 = *(uint32_t *)(v3 + 112);
-      v19 = 2;
-      goto LABEL_31;
-    }
-    v16 = *(uint8_t **)(v3 + 32);
-    if ( v16 != nullptr )
-    {
-      if ( (unsigned int)(uintptr_t)(v16) >= *(uint32_t *)(v3 + 40) )
-      {
-LABEL_51:
-        *(uint32_t *)(v3 + 112) = 1;
-        return 0;
-      }
-      LOBYTE(v17) = *v16;
-      *(uint32_t *)(v3 + 32) = (uint32_t)(uintptr_t)(v16 + 1);
-    }
-    else
-    {
-      v17 = fgetc(*(vox::StreamCursorInterface::Self **)(v3 + 20));
-      if ( v17 == -1 )
-      {
-        *(uint32_t *)(v3 + 112) = 1;
-        v18 = 1;
-        goto LABEL_82;
-      }
-    }
-    v18 = *(uint32_t *)(v3 + 112);
-    if ( (uint8_t)v17 != 83 )
-    {
-LABEL_82:
-      v19 = 3;
-      goto LABEL_31;
-    }
-    v19 = 4;
-LABEL_31:
-    if ( v18 != 0 )
-      return 0;
-    if ( v19 != 4 )
-      goto LABEL_12;
-    std::memcpy(v52, "OggS", 4);
-    for ( i = 4; i != 27; ++i )
-    {
-      while ( 1 )
-      {
-        v22 = *(uint8_t **)(v3 + 32);
-        if ( v22 == nullptr )
-          break;
-        if ( (unsigned int)(uintptr_t)(v22) >= *(uint32_t *)(v3 + 40) )
+        uint8_t *p = *(uint8_t **)(v3 + 32);
+        int ch;
+        if ( p != nullptr )
         {
-          *(uint32_t *)(v3 + 112) = 1;
-          goto LABEL_39;
-        }
-        LOBYTE(v21) = *v22;
-        *(uint32_t *)(v3 + 32) = (uint32_t)(uintptr_t)(v22 + 1);
-LABEL_35:
-        v52[i++] = v21;
-        if ( i == 27 )
-          goto LABEL_40;
-      }
-      v21 = fgetc(*(vox::StreamCursorInterface::Self **)(v3 + 20));
-      if ( v21 != -1 )
-        goto LABEL_35;
-      *(uint32_t *)(v3 + 112) = 1;
-LABEL_39:
-      v52[i] = 0;
-    }
-LABEL_40:
-    if ( *(uint32_t *)(v3 + 112) != 0 )
-      return 0;
-    if ( v52[4] != 0 )
-      goto LABEL_12;
-    LOWORD(i) = 0;
-    v49 = v53;
-    v48 = v54;
-    v53 = 0;
-    v54 = 0;
-    v47 = v55;
-    v46 = v56;
-    v55 = 0;
-    v56 = 0;
-    for ( j = 0; j != 27; ++j )
-    {
-      v24 = (uint8_t)v52[j];
-      i = (i << 8) ^ dword_20E28C0[HIBYTE(i) ^ v24];
-    }
-    if ( v57 == 0 )
-      goto LABEL_11;
-    v51 = 0;
-    v25 = 0;
-    while ( 2 )
-    {
-      v28 = *(uint8_t **)(v3 + 32);
-      if ( v28 != nullptr )
-      {
-        if ( (unsigned int)(uintptr_t)(v28) >= *(uint32_t *)(v3 + 40) )
-          goto LABEL_50;
-        v26 = *v28;
-        *(uint32_t *)(v3 + 32) = (uint32_t)(uintptr_t)(v28 + 1);
-        v27 = v26;
-        v42 = v26;
-      }
-      else
-      {
-        v43 = v25;
-        v34 = fgetc(*(vox::StreamCursorInterface::Self **)(v3 + 20));
-        v25 = v43;
-        v27 = (uint8_t)v34;
-        v42 = (uint8_t)v34;
-        if ( v34 == -1 )
-        {
-LABEL_50:
-          *(uint32_t *)(v3 + 112) = 1;
-          v42 = 0;
-          v27 = 0;
-        }
-      }
-      v51 += v27;
-      ++v25;
-      i = (i << 8) ^ dword_20E28C0[v42 ^ HIBYTE(i)];
-      if ( v57 > v25 )
-        continue;
-      break;
-    }
-    if ( v51 != 0 )
-    {
-      if ( *(uint32_t *)(v3 + 112) != 0 )
-        return 0;
-      v29 = v3;
-      v30 = 0;
-      v31 = v29;
-      while ( 2 )
-      {
-        v33 = *(uint8_t **)(v31 + 32);
-        if ( v33 != nullptr )
-        {
-          if ( (unsigned int)(uintptr_t)(v33) >= *(uint32_t *)(v31 + 40) )
-            goto LABEL_64;
-          LOBYTE(v32) = *v33;
-          *(uint32_t *)(v31 + 32) = (uint32_t)(uintptr_t)(v33 + 1);
-          v32 = (uint8_t)v32;
+          if ( (unsigned int)(uintptr_t)(p) >= *(uint32_t *)(v3 + 40) )
+          {
+            *(uint32_t *)(v3 + 112) = 1;
+            return 0;
+          }
+          ch = *p;
+          *(uint32_t *)(v3 + 32) = (uint32_t)(uintptr_t)(p + 1);
         }
         else
         {
-          v44 = v31;
-          v35 = fgetc(*(vox::StreamCursorInterface::Self **)(v31 + 20));
-          v31 = v44;
-          v32 = (uint8_t)v35;
-          if ( v35 == -1 )
+          ch = fgetc(*(vox::StreamCursorInterface::Self **)(v3 + 20));
+          if ( ch == -1 )
           {
-LABEL_64:
-            *(uint32_t *)(v31 + 112) = 1;
-            v32 = 0;
+            *(uint32_t *)(v3 + 112) = 1;
+            return 0;
           }
         }
-        ++v30;
-        i = (i << 8) ^ dword_20E28C0[v32 ^ HIBYTE(i)];
-        if ( v30 == v51 )
+        if ( *(uint32_t *)(v3 + 112) != 0 )
+          return 0;
+        if ( (uint8_t)ch != kMagicRest[m] )
         {
-          v3 = v31;
+          magicOk = false;
           break;
         }
-        continue;
       }
-    }
-LABEL_11:
-    if ( i != (v46 << 24) + (v48 << 8) + v49 + (v47 << 16) )
-    {
-LABEL_12:
-      v9 = *(uint32_t *)(v3 + 32);
-      *(uint32_t *)(v3 + 112) = 0;
-      if ( v9 != 0 )
+      if ( !magicOk )
+        break;
+
+      std::memcpy(header, "OggS", 4);
+      for ( unsigned int i = 4; i != 27; ++i )
       {
-        v10 = *(uint32_t *)(v3 + 36) + file_offset;
-        v11 = *(uint32_t *)(v3 + 40);
-        if ( file_offset < 0 || v10 >= v11 )
+        uint8_t *v22 = *(uint8_t **)(v3 + 32);
+        if ( v22 != nullptr )
         {
-          *(uint32_t *)(v3 + 32) = v11;
-LABEL_16:
-          *(uint32_t *)(v3 + 112) = 1;
-          return 0;
+          if ( (unsigned int)(uintptr_t)(v22) >= *(uint32_t *)(v3 + 40) )
+          {
+            *(uint32_t *)(v3 + 112) = 1;
+            header[i] = 0;
+          }
+          else
+          {
+            header[i] = *v22;
+            *(uint32_t *)(v3 + 32) = (uint32_t)(uintptr_t)(v22 + 1);
+          }
         }
-        *(uint32_t *)(v3 + 32) = v10;
-        continue;
+        else
+        {
+          int ch = fgetc(*(vox::StreamCursorInterface::Self **)(v3 + 20));
+          if ( ch == -1 )
+          {
+            *(uint32_t *)(v3 + 112) = 1;
+            header[i] = 0;
+          }
+          else
+          {
+            header[i] = (uint8_t)ch;
+          }
+        }
       }
-      v36 = *(uint32_t *)(v3 + 24) + file_offset;
-      if ( file_offset < 0 || file_offset > v36 )
-      {
-        *(uint32_t *)(v3 + 112) = 1;
-        v36 = 0x7FFFFFFF;
-      }
-      if ( fseek(*(vox::StreamCursorInterface::Self **)(v3 + 20), v36, 0) != 0 )
-      {
-        *(uint32_t *)(v3 + 112) = 1;
-        fseek(*(vox::StreamCursorInterface::Self **)(v3 + 20), *(uint32_t *)(v3 + 24), 2);
-        v4 = *(uint32_t *)(v3 + 112);
-        goto LABEL_2;
-      }
-LABEL_7:
       if ( *(uint32_t *)(v3 + 112) != 0 )
         return 0;
+      if ( header[4] != 0 )
+        break;
+
+      uint8_t crcByte0 = header[22];
+      uint8_t crcByte1 = header[23];
+      uint8_t crcByte2 = header[24];
+      uint8_t crcByte3 = header[25];
+      header[22] = 0;
+      header[23] = 0;
+      header[24] = 0;
+      header[25] = 0;
+
+      unsigned int crc = 0;
+      for ( int j = 0; j != 27; ++j )
+        crc = (crc << 8) ^ dword_20E28C0[HIBYTE(crc) ^ header[j]];
+
+      if ( header[26] != 0 )
+      {
+        int totalSegBytes = 0;
+        for ( unsigned int seg = 0; seg < header[26]; ++seg )
+        {
+          uint8_t *v28 = *(uint8_t **)(v3 + 32);
+          int segLen;
+          if ( v28 != nullptr )
+          {
+            if ( (unsigned int)(uintptr_t)(v28) >= *(uint32_t *)(v3 + 40) )
+            {
+              *(uint32_t *)(v3 + 112) = 1;
+              segLen = 0;
+            }
+            else
+            {
+              segLen = *v28;
+              *(uint32_t *)(v3 + 32) = (uint32_t)(uintptr_t)(v28 + 1);
+            }
+          }
+          else
+          {
+            int ch = fgetc(*(vox::StreamCursorInterface::Self **)(v3 + 20));
+            if ( ch == -1 )
+            {
+              *(uint32_t *)(v3 + 112) = 1;
+              segLen = 0;
+            }
+            else
+            {
+              segLen = (uint8_t)ch;
+            }
+          }
+          totalSegBytes += segLen;
+          crc = (crc << 8) ^ dword_20E28C0[segLen ^ HIBYTE(crc)];
+        }
+
+        if ( totalSegBytes != 0 )
+        {
+          if ( *(uint32_t *)(v3 + 112) != 0 )
+            return 0;
+          for ( int byteIdx = 0; byteIdx != totalSegBytes; ++byteIdx )
+          {
+            uint8_t *v33 = *(uint8_t **)(v3 + 32);
+            int b;
+            if ( v33 != nullptr )
+            {
+              if ( (unsigned int)(uintptr_t)(v33) >= *(uint32_t *)(v3 + 40) )
+              {
+                *(uint32_t *)(v3 + 112) = 1;
+                b = 0;
+              }
+              else
+              {
+                b = *v33;
+                *(uint32_t *)(v3 + 32) = (uint32_t)(uintptr_t)(v33 + 1);
+              }
+            }
+            else
+            {
+              int ch = fgetc(*(vox::StreamCursorInterface::Self **)(v3 + 20));
+              if ( ch == -1 )
+              {
+                *(uint32_t *)(v3 + 112) = 1;
+                b = 0;
+              }
+              else
+              {
+                b = (uint8_t)ch;
+              }
+            }
+            crc = (crc << 8) ^ dword_20E28C0[b ^ HIBYTE(crc)];
+          }
+        }
+      }
+
+      if ( crc == ((unsigned int)crcByte3 << 24) + ((unsigned int)crcByte1 << 8) + crcByte0 + ((unsigned int)crcByte2 << 16) )
+        pageFound = true;
+    }
+    while ( false );
+
+    if ( pageFound )
+      break;
+
+    int v9 = *(uint32_t *)(v3 + 32);
+    *(uint32_t *)(v3 + 112) = 0;
+    if ( v9 != 0 )
+    {
+      unsigned int v10 = *(uint32_t *)(v3 + 36) + file_offset;
+      unsigned int v11 = *(uint32_t *)(v3 + 40);
+      if ( file_offset < 0 || v10 >= v11 )
+      {
+        *(uint32_t *)(v3 + 32) = v11;
+        *(uint32_t *)(v3 + 112) = 1;
+        return 0;
+      }
+      *(uint32_t *)(v3 + 32) = v10;
       continue;
     }
-    break;
+    unsigned int v36 = *(uint32_t *)(v3 + 24) + file_offset;
+    if ( file_offset < 0 || (unsigned int)file_offset > v36 )
+    {
+      *(uint32_t *)(v3 + 112) = 1;
+      v36 = 0x7FFFFFFF;
+    }
+    if ( fseek(*(vox::StreamCursorInterface::Self **)(v3 + 20), v36, 0) != 0 )
+    {
+      *(uint32_t *)(v3 + 112) = 1;
+      fseek(*(vox::StreamCursorInterface::Self **)(v3 + 20), *(uint32_t *)(v3 + 24), 2);
+      continue;
+    }
   }
+  if ( *(uint32_t *)(v3 + 112) != 0 )
+    return 0;
+
   if ( a2 != nullptr )
     *a2 = stb_vorbis_get_file_offset(v3);
   if ( a3 != nullptr )
-    *a3 = (v52[5] & 4) != 0;
-  v37 = *(uint32_t *)(v3 + 32);
-  v38 = file_offset - 1;
+    *a3 = (header[5] & 4) != 0;
+
+  int v37 = *(uint32_t *)(v3 + 32);
+  int v38 = file_offset - 1;
   *(uint32_t *)(v3 + 112) = 0;
   if ( v37 != 0 )
   {
-    v39 = *(uint32_t *)(v3 + 36) + v38;
-    v40 = *(uint32_t *)(v3 + 40);
+    unsigned int v39 = *(uint32_t *)(v3 + 36) + v38;
+    unsigned int v40 = *(uint32_t *)(v3 + 40);
     if ( v38 < 0 || v39 >= v40 )
     {
       *(uint32_t *)(v3 + 32) = v40;
       *(uint32_t *)(v3 + 112) = 1;
       return 1;
     }
-    else
-    {
-      *(uint32_t *)(v3 + 32) = v39;
-      return 1;
-    }
+    *(uint32_t *)(v3 + 32) = v39;
+    return 1;
+  }
+  unsigned int v41;
+  if ( v38 < 0 || (unsigned int)v38 > (unsigned int)(*(uint32_t *)(v3 + 24) + v38) )
+  {
+    *(uint32_t *)(v3 + 112) = 1;
+    v41 = 0x7FFFFFFF;
   }
   else
   {
-    if ( v38 < 0 || v38 > (unsigned int)(*(uint32_t *)(v3 + 24) + v38) )
-    {
-      *(uint32_t *)(v3 + 112) = 1;
-      v41 = 0x7FFFFFFF;
-    }
-    else
-    {
-      v41 = *(uint32_t *)(v3 + 24) + v38;
-    }
-    v7 = 1;
-    if ( fseek(*(vox::StreamCursorInterface::Self **)(v3 + 20), v41, 0) != 0 )
-    {
-      *(uint32_t *)(v3 + 112) = 1;
-      fseek(*(vox::StreamCursorInterface::Self **)(v3 + 20), *(uint32_t *)(v3 + 24), 2);
-    }
+    v41 = *(uint32_t *)(v3 + 24) + v38;
   }
-  return v7;
+  if ( fseek(*(vox::StreamCursorInterface::Self **)(v3 + 20), v41, 0) != 0 )
+  {
+    *(uint32_t *)(v3 + 112) = 1;
+    fseek(*(vox::StreamCursorInterface::Self **)(v3 + 20), *(uint32_t *)(v3 + 24), 2);
+  }
+  return 1;
 }
 
 // ----------------------------------------------------------------------------

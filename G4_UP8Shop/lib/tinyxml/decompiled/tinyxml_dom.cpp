@@ -3912,115 +3912,82 @@ char TiXmlBase::StringEqual(uint8_t *a1, char *a2, char a3, int a4)
 // ----------------------------------------------------------------------------
 char * TiXmlBase::ReadText(char *a1, TiXmlString::Self *a2, char a3, char *s, char a5, int a6)
 {
-  char *Entity;
-  char j;
-  signed int v9;
-  char v10;
-  int v11;
-  int v12;
-  char *v13;
-  char v14; // di
-  char i;
-  int v16;
-  char *v17;
-  uint8_t v18;
-  char v19;
-  int v20;
-  int v21;
-  typedef size_t _g4_t_v22;
-  typedef char _g4_t_v23;
-  typedef char _g4_t_v24[16];
-  typedef char _g4_t_v25[28];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (8u + sizeof(_g4_t_v22)) > _g4_s0 ? (8u + sizeof(_g4_t_v22)) : _g4_s0,
-    _g4_s2 = (47u + sizeof(_g4_t_v23)) > _g4_s1 ? (47u + sizeof(_g4_t_v23)) : _g4_s1,
-    _g4_s3 = (48u + sizeof(_g4_t_v24)) > _g4_s2 ? (48u + sizeof(_g4_t_v24)) : _g4_s2,
-    _g4_s4 = (64u + sizeof(_g4_t_v25)) > _g4_s3 ? (64u + sizeof(_g4_t_v25)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 8u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 47u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 48u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 64u);
+  char *Entity = a1;
+  char singleChar;
+  int charLen;
+  char buf[4];
 
-  Entity = a1;
   TiXmlString::assign(a2, (const char *)&unk_1B15112, 0);
   if ( a3 != 0 && TiXmlBase::condenseWhiteSpace != 0 )
   {
-    v13 = (char *)TiXmlBase::SkipWhiteSpace((uint8_t *)(a1), a6);
+    char *v13 = (char *)TiXmlBase::SkipWhiteSpace((uint8_t *)(a1), a6);
     Entity = v13;
     if ( v13 == nullptr )
       return Entity;
     if ( *v13 == 0 )
-    {
-LABEL_5:
-      if ( Entity != nullptr )
-        Entity += strlen(s);
-      return Entity;
-    }
-    v14 = 0;
+      goto LABEL_5;
+    char whitespace = 0;
+    char i;
+    uint8_t ch;
     for ( i = TiXmlBase::StringEqual((uint8_t *)(v13), s, a5, a6); ; i = TiXmlBase::StringEqual((uint8_t *)(Entity), s, a5, a6) )
     {
       if ( i != 0 )
         goto LABEL_5;
-      v18 = *Entity;
-      if ( *Entity != 10 && v18 != 13 && isspace(v18) == 0 )
+      ch = *Entity;
+      if ( *Entity != 10 && ch != 13 && isspace(ch) == 0 )
         break;
       ++Entity;
-      v14 = 1;
+      whitespace = 1;
 LABEL_42:
       if ( Entity == nullptr )
         return Entity;
       if ( *Entity == 0 )
         goto LABEL_5;
     }
-    if ( v14 != 0 )
+    if ( whitespace != 0 )
     {
-      v23 = 32;
-      TiXmlString::append(a2, &v23, 1u);
+      singleChar = 32;
+      TiXmlString::append(a2, &singleChar, 1u);
     }
-    v25[0] = 0;
-    v25[1] = 0;
-    v25[2] = 0;
-    v25[3] = 0;
+    buf[0] = 0;
+    buf[1] = 0;
+    buf[2] = 0;
+    buf[3] = 0;
+    size_t appendLen;
+    char *appendPtr;
     if ( a6 == 1 )
     {
-      *(uint32_t *)v24 = TiXmlBase::utf8ByteTable[(uint8_t)*Entity];
-      v16 = *(uint32_t *)v24;
-      if ( *(uint32_t *)v24 > 4u )
+      charLen = TiXmlBase::utf8ByteTable[(uint8_t)*Entity];
+      if ( (unsigned int)charLen > 4u )
       {
         __assert2(
           "F:/G4/G4_UP8Shop/lib/tinyxml/tinyxml.h",
           334,
           "static char const* TiXmlBase::GetChar(char const*, char*, int*, TiXmlEncoding)",
           "*length >= 0 && *length < 5");
-        v16 = *(uint32_t *)v24;
       }
-      if ( v16 != 1 )
+      if ( charLen != 1 )
       {
-        if ( v16 != 0 )
+        if ( charLen != 0 )
         {
-          v19 = *Entity;
-          if ( *Entity != 0 )
+          char c = *Entity;
+          if ( c != 0 )
           {
-            v20 = 0;
-            v21 = 0;
-            if ( v16 > 0 )
+            int k = 0;
+            if ( charLen > 0 )
             {
               do
               {
-                ++v21;
-                v25[v20] = v19;
-                v19 = Entity[v21];
-                v20 = v21;
+                buf[k] = c;
+                ++k;
+                c = Entity[k];
               }
-              while ( v19 != 0 && v21 != v16 );
+              while ( c != 0 && k != charLen );
             }
           }
-          Entity += v16;
-          v22 = v16;
-          v17 = v25;
+          Entity += charLen;
+          appendLen = charLen;
+          appendPtr = buf;
           goto LABEL_41;
         }
         Entity = nullptr;
@@ -4029,94 +3996,94 @@ LABEL_42:
     }
     else
     {
-      *(uint32_t *)v24 = 1;
+      charLen = 1;
     }
     if ( *Entity == 38 )
-      Entity = (char *)TiXmlBase::GetEntity(Entity, (uint8_t *)(uintptr_t)((unsigned int)(uintptr_t)(v25)), v24, a6);
+      Entity = (char *)TiXmlBase::GetEntity(Entity, (uint8_t *)buf, (char *)&charLen, a6);
     else
-      v25[0] = *Entity++;
-    v16 = *(uint32_t *)v24;
-    if ( *(uint32_t *)v24 == 1 )
+      buf[0] = *Entity++;
+    if ( charLen == 1 )
     {
-      v22 = 1;
-      v23 = v25[0];
-      v17 = &v23;
+      appendLen = 1;
+      singleChar = buf[0];
+      appendPtr = &singleChar;
 LABEL_41:
-      v14 = 0;
-      TiXmlString::append(a2, v17, v22);
+      whitespace = 0;
+      TiXmlString::append(a2, appendPtr, appendLen);
       goto LABEL_42;
     }
 LABEL_51:
-    v22 = v16;
-    v17 = v25;
+    appendLen = charLen;
+    appendPtr = buf;
     goto LABEL_41;
   }
   if ( a1 != nullptr )
   {
     if ( *a1 == 0 )
       goto LABEL_5;
+    char j;
+    char c;
     for ( j = TiXmlBase::StringEqual(a1, s, a5, a6); ; j = TiXmlBase::StringEqual(Entity, s, a5, a6) )
     {
       if ( j != 0 )
         goto LABEL_5;
-      v25[0] = 0;
-      v25[1] = 0;
-      v25[2] = 0;
-      v25[3] = 0;
+      buf[0] = 0;
+      buf[1] = 0;
+      buf[2] = 0;
+      buf[3] = 0;
       if ( a6 != 1 )
         break;
-      *(uint32_t *)v24 = TiXmlBase::utf8ByteTable[(uint8_t)*Entity];
-      v9 = *(uint32_t *)v24;
-      if ( *(uint32_t *)v24 > 4u )
+      charLen = TiXmlBase::utf8ByteTable[(uint8_t)*Entity];
+      if ( (unsigned int)charLen > 4u )
       {
         __assert2(
           "F:/G4/G4_UP8Shop/lib/tinyxml/tinyxml.h",
           334,
           "static char const* TiXmlBase::GetChar(char const*, char*, int*, TiXmlEncoding)",
           "*length >= 0 && *length < 5");
-        v9 = *(uint32_t *)v24;
       }
-      if ( v9 == 1 )
+      if ( charLen == 1 )
         goto LABEL_14;
-      if ( v9 == 0 )
+      if ( charLen == 0 )
       {
-        TiXmlString::append(a2, v25, 0);
+        TiXmlString::append(a2, buf, 0);
         return nullptr;
       }
-      v10 = *Entity;
-      if ( *Entity != 0 )
+      c = *Entity;
+      if ( c != 0 )
       {
-        v11 = 0;
-        v12 = 0;
-        if ( v9 > 0 )
+        int k = 0;
+        if ( charLen > 0 )
         {
           do
           {
-            ++v12;
-            v25[v11] = v10;
-            v10 = Entity[v12];
-            v11 = v12;
+            buf[k] = c;
+            ++k;
+            c = Entity[k];
           }
-          while ( v10 != 0 && v12 != v9 );
+          while ( c != 0 && k != charLen );
         }
       }
-      Entity += v9;
+      Entity += charLen;
 LABEL_17:
-      TiXmlString::append(a2, v25, v9);
+      TiXmlString::append(a2, buf, charLen);
       if ( Entity == nullptr )
         return nullptr;
       if ( *Entity == 0 )
         goto LABEL_5;
     }
-    *(uint32_t *)v24 = 1;
+    charLen = 1;
 LABEL_14:
     if ( *Entity == 38 )
-      Entity = (char *)TiXmlBase::GetEntity(Entity, (unsigned int)(uintptr_t)(v25), v24, a6);
+      Entity = (char *)TiXmlBase::GetEntity(Entity, (uint8_t *)buf, (char *)&charLen, a6);
     else
-      v25[0] = *Entity++;
-    v9 = *(uint32_t *)v24;
+      buf[0] = *Entity++;
     goto LABEL_17;
   }
+  return Entity;
+LABEL_5:
+  if ( Entity != nullptr )
+    Entity += strlen(s);
   return Entity;
 }
 
