@@ -5799,13 +5799,13 @@ G4_BIND_VTABLE(off_2067AB0, _ZTV26CharacterAnimEventUserData, 8); // [ZTV_PRIMAR
 // Binary VA: 0x9652b0
 void sub_9652B0(uint32_t *a1)
 {
-    reinterpret_cast<Character *>(a1)->resetCollisions();
+    reinterpret_cast<Character *>(a1)->Character::resetCollisions();
 }
 
 // Binary VA: 0x9659f0
 long double sub_9659F0(int a1, int a2, int a3, float a4)
 {
-    return reinterpret_cast<Character *>(static_cast<uintptr_t>(a1))->GetWaypointCostToNeighbor(
+    return reinterpret_cast<Character *>(static_cast<uintptr_t>(a1))->Character::GetWaypointCostToNeighbor(
         reinterpret_cast<WaypointPathFindingEdge *>(static_cast<uintptr_t>(a2)), a3, a4, 0);
 }
 
@@ -5824,7 +5824,7 @@ int sub_997090(uint32_t *a1, uint32_t *a2)
 // Binary VA: 0x997260
 int sub_997260(int a1, int a2, float *a3, int a4, float a5)
 {
-    return reinterpret_cast<Character *>(static_cast<uintptr_t>(a1))->PhysicsExplosionCallback(
+    return reinterpret_cast<Character *>(static_cast<uintptr_t>(a1))->Character::PhysicsExplosionCallback(
         *reinterpret_cast<const PhysicsExplosionCInfo *>(static_cast<uintptr_t>(a2)),
         *reinterpret_cast<const G4Vec3f *>(a3),
         *reinterpret_cast<const G4Vec3f *>(static_cast<uintptr_t>(a4)),
@@ -5858,13 +5858,13 @@ int sub_998030(char *a1, char *a2, char *a3, int a4, int a5, int a6, uint32_t *a
 // Binary VA: 0x99e870
 int sub_99E870(int a1, int a2)
 {
-    return reinterpret_cast<const Character *>(static_cast<uintptr_t>(a1))->getProperty(a2);
+    return reinterpret_cast<const Character *>(static_cast<uintptr_t>(a1))->Character::getProperty(a2);
 }
 
 // Binary VA: 0x9a8b80
 void sub_9A8B80(int a1, int a2)
 {
-    reinterpret_cast<Character *>(static_cast<uintptr_t>(a1))->notifyAttacked(
+    reinterpret_cast<Character *>(static_cast<uintptr_t>(a1))->Character::notifyAttacked(
         reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)));
 }
 
@@ -5877,31 +5877,31 @@ int sub_9ACE60(int a1, char a2, char a3)
 // Binary VA: 0x9affd0
 void sub_9AFFD0(uint32_t *a1, int a2, int a3, uint32_t *a4)
 {
-    reinterpret_cast<Character *>(a1)->vslot84_v182_added(a2, a3, a4);
+    reinterpret_cast<Character *>(a1)->Character::vslot84_v182_added(a2, a3, a4);
 }
 
 // Binary VA: 0x9b1bb0
 void sub_9B1BB0(int *a1)
 {
-    reinterpret_cast<Character *>(a1)->initPhysic();
+    reinterpret_cast<Character *>(a1)->Character::initPhysic();
 }
 
 // Binary VA: 0x9b7d50
 void sub_9B7D50(int a1, int a2, int a3)
 {
-    reinterpret_cast<Character *>(static_cast<uintptr_t>(a1))->setProperty(a2, a3);
+    reinterpret_cast<Character *>(static_cast<uintptr_t>(a1))->Character::setProperty(a2, a3);
 }
 
 // Binary VA: 0x9d5700
 void sub_9D5700(uint8_t *a1, uint32_t *a2, uint8_t a3)
 {
-    reinterpret_cast<Character *>(a1)->moveToVehicle(reinterpret_cast<Vehicle *>(a2), a3 != 0);
+    reinterpret_cast<Character *>(a1)->Character::moveToVehicle(reinterpret_cast<Vehicle *>(a2), a3 != 0);
 }
 
 // Binary VA: 0x9dcd00
 void sub_9DCD00(int a1, int a2_lo, uint32_t a2_hi)
 {
-    reinterpret_cast<Character *>(static_cast<uintptr_t>(a1))->move(
+    reinterpret_cast<Character *>(static_cast<uintptr_t>(a1))->Character::move(
         BitsToFloat(static_cast<uint32_t>(a2_lo)),
         BitsToFloat(a2_hi));
 }
@@ -5909,7 +5909,7 @@ void sub_9DCD00(int a1, int a2_lo, uint32_t a2_hi)
 // Binary VA: 0x9e28d0
 int sub_9E28D0(g4_cxa_guard_t *a1, int a2, int a3, g4_cxa_guard_t a4, g4_cxa_guard_t *a5)
 {
-    return reinterpret_cast<Character *>(a1)->applyDamage(
+    return reinterpret_cast<Character *>(a1)->Character::applyDamage(
         a2,
         a3,
         static_cast<int32_t>(a4),
@@ -5925,7 +5925,7 @@ int sub_9E7C40(int a1, int a2)
 // Binary VA: 0x9e99d0
 void sub_9E99D0(int a1)
 {
-    reinterpret_cast<Character *>(static_cast<uintptr_t>(a1))->startThrowOutOfVehicle();
+    reinterpret_cast<Character *>(static_cast<uintptr_t>(a1))->Character::startThrowOutOfVehicle();
 }
 
 // Binary VA: 0x9ea830
@@ -5938,7 +5938,7 @@ int sub_9EA830(int a1)
 void sub_9FC930(int a1, int a2, int a3, int a4)
 {
     (void)a3; (void)a4;
-    reinterpret_cast<Character *>(static_cast<uintptr_t>(a1))->Update(a2);
+    reinterpret_cast<Character *>(static_cast<uintptr_t>(a1))->Character::Update(a2);
 }
 
 // Binary VA: 0xa01190
@@ -5967,7 +5967,7 @@ uint32_t *g4w3d2_9e54b0(void *g4p_a1)
 // Binary VA: 0x9fc930 (Character::Update)
 void g4w3d2_9fc930(int32_t g4p_a1, int32_t g4p_a2)
 {
-    reinterpret_cast<Character *>(static_cast<uintptr_t>(g4p_a1))->Update(g4p_a2);
+    reinterpret_cast<Character *>(static_cast<uintptr_t>(g4p_a1))->Character::Update(g4p_a2);
 }
 
 // Binary VA: 0xa02540 (Character::init)
