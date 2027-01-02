@@ -49,7 +49,7 @@ void WantedMeter::VerifyLayout()
     static_assert(sizeof(WantedMeter) == 0x70, "WantedMeter size mismatch");
     static_assert(alignof(WantedMeter) == 4, "WantedMeter align mismatch");
     static_assert(offsetof(WantedMeter, m_warningGlowName) == 0x68, "m_warningGlowName offset");
-    static_assert(offsetof(WantedMeter, m_maxWantedLevel) == 0x6c, "m_maxWantedLevel offset");
+    static_assert(offsetof(WantedMeter, m_wantedLevelCount) == 0x6c, "m_wantedLevelCount offset");
 }
 
 // Binary VA: 0x801520
@@ -59,7 +59,7 @@ WantedMeter::WantedMeter(GraphicHUD *hud, const char *name)
     g4_std::string::construct_from_cstr(
         reinterpret_cast<uint32_t *>(&m_warningGlowName),
         const_cast<char *>("WarningBloodyInnerGlow_mc"));
-    m_maxWantedLevel = static_cast<int32_t>(xmldata::WantedLevelTable::Count());
+    m_wantedLevelCount = static_cast<int32_t>(xmldata::WantedLevelTable::Count());
 }
 
 // Binary VA: 0x80d8f0 (D1) / 0x80df10 (D0)
@@ -95,60 +95,45 @@ void WantedMeter::Poke()
     const int32_t wantedLevel = WantedLevelManager::GetInstance()->GetWantedLevel();
 
     IGraphicHUD *ig = AsGraphicHud(getIGraphicHud());
-    bool glowVisible = false;
-    if (ig != nullptr)
-    {
-        glowVisible = ig->IsVisible(m_name, m_warningGlowName.m_data);
-        ig = AsGraphicHud(getIGraphicHud());
-    }
+    const bool glowVisible = (ig != nullptr) && ig->IsVisible(m_name, m_warningGlowName.m_data);
 
     if (wantedLevel > 0)
     {
         if (ig == nullptr || !ig->IsVisible(m_name, nullptr))
+        {
             show();
+            ig = AsGraphicHud(getIGraphicHud());
+        }
+        if (ig == nullptr)
+            return;
 
         if (!glowVisible)
-        {
-            ig = AsGraphicHud(getIGraphicHud());
-            if (ig == nullptr)
-                return;
             ig->SetVisible(m_name, true, m_warningGlowName.m_data);
-        }
 
-        ig = AsGraphicHud(getIGraphicHud());
-        if (ig == nullptr)
-            return;
-
-        // Scale the bloody inner-glow alpha linearly with wanted stars / max level count.
-        const float glowAlpha = static_cast<float>(wantedLevel) / static_cast<float>(m_maxWantedLevel);
+        // Scale the bloody inner-glow opacity linearly with wanted stars / total level count.
+        const float glowAlpha = static_cast<float>(wantedLevel) / static_cast<float>(m_wantedLevelCount);
         ig->SetTransparency(m_name, glowAlpha, m_warningGlowName.m_data);
-
-        if (IGraphicHUD *igValue = AsGraphicHud(getIGraphicHud()))
-            igValue->SetValue("value", static_cast<float>(wantedLevel), m_name, nullptr);
+        ig->SetValue("value", static_cast<float>(wantedLevel), m_name, nullptr);
         return;
-    }
-
-    if (glowVisible)
-    {
-        if (ig == nullptr)
-            return;
-        ig->SetVisible(m_name, false, m_warningGlowName.m_data);
-
-        ig = AsGraphicHud(getIGraphicHud());
-        if (ig == nullptr)
-            return;
-        ig->SetValue("frozen", 0.0f, m_name, nullptr);
-        ig = AsGraphicHud(getIGraphicHud());
     }
 
     if (ig == nullptr)
         return;
 
-    if (ig->IsVisible(m_name, nullptr))
-        hide();
+    if (glowVisible)
+    {
+        ig->SetVisible(m_name, false, m_warningGlowName.m_data);
+        ig->SetValue("frozen", 0.0f, m_name, nullptr);
+    }
 
-    if (IGraphicHUD *igValue = AsGraphicHud(getIGraphicHud()))
-        igValue->SetValue("value", static_cast<float>(wantedLevel), m_name, nullptr);
+    if (ig->IsVisible(m_name, nullptr))
+    {
+        hide();
+        ig = AsGraphicHud(getIGraphicHud());
+    }
+
+    if (ig != nullptr)
+        ig->SetValue("value", static_cast<float>(wantedLevel), m_name, nullptr);
 }
 
 // Binary VA: 0x7f3f50

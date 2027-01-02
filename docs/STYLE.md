@@ -61,6 +61,9 @@ understand what it does on first read, and safely modify it.
 ### 3.3 Fields, Parameters, Locals, Globals, and Constants
 - **Member fields**: `m_camelCase` (matching Phase 2 recovered class headers:
   `m_currentStarLevel`, `m_crimeHeat`, `m_evasionTimerMs`, `m_policeConnectionsMod`).
+  - **Verify inherited Phase 2 field names against actual usage.** Never keep a misleading Phase 2
+    name (e.g., `m_wantedPoints` when the field stores an obfuscated star level -> `m_secureStarLevel`,
+    or `m_maxWantedLevel` when it stores `Count()` instead of `Count() - 1` -> `m_wantedLevelCount`).
   - Include units in the field name when non-obvious: `*Ms` (milliseconds), `*Sec` (seconds),
     `*Cm` (centimeters — Gangstar Vegas world units), `*Meters`, `*Rad`, `*Deg`.
   - Unknown fields whose type/size is proven but purpose is not yet confirmed keep
@@ -259,8 +262,24 @@ x86_va,old_name,new_name,evidence,confidence
   - Local temporary buffers that never escape into binary-layout structs.
 
 ### 7.5 Removing Dead Code & Decompiler Artifacts
-- Remove unused Hex-Rays locals, dead redundant assignments (`v3 = v17;`), useless self-casts,
+- Remove unused Hex-Rays locals, dead redundant assignments (`v3 = v17;`), redundant control-flow
+  flags, redundant identical getter reloads left over from Hex-Rays inlining (e.g., repeatedly
+  re-fetching `getIGraphicHud()` on every line when nothing can rebind it), useless self-casts,
   and synthetic Hex-Rays local unions (`_g4_u0` overlapping 3 floats -> `G4Vec3f`).
+- **Isolate uncleaned external calls in file-local helpers.** When a cleaned subsystem must still
+  call into an uncleaned `sub_*`, `dword_*`, or Hex-Rays packing macro (`__SPAIR64__`), wrap that
+  boundary call in a small named helper inside `namespace { ... }` at the top of the `.cpp`
+  (e.g., `GetPlayerCharacter()`, `PokeHudElement()`, `AddPlayerStatCounter()`, `GetGameTimeMs()`).
+  Keep `__SPAIR64__` and legacy pointer-to-`int` narrowing casts strictly inside those boundary
+  helpers (never inline in cleaned method bodies) so each method reads like pure C++ and future
+  waves only touch one wrapper per dependency.
+- **Standardize `g4_std::string` stack locals.** Always declare stack COW strings as
+  `G4CowStringRaw` and construct/destroy them with the 2-arg `g4_std::string::construct_from_cstr`
+  + `g4_std::string::Destroy` — never use raw `const char *buf[4]` arrays or uninitialized dummy
+  `int allocatorTag` locals.
+- **Standardize `glf::Singleton` `GetInstance()`.** When reading the singleton's `+0x04` destroyed
+  flag, prefer accessing `instance->m_isDestroyed` (or commenting the backing `byte_XXXX` offset)
+  rather than forcing readers to subtract hex addresses to tell what `byte_XXXX` checks.
 - Replace `COERCE_FLOAT` / integer float bit-patterns (`1065353216` -> `1.0f`) with real `float`
   literals.
 - Replace raw vtable pointer casts `(*(void (**)(...))(*(uint32_t *)obj + 52))(...)` with typed
@@ -278,8 +297,12 @@ x86_va,old_name,new_name,evidence,confidence
 - **Explain WHY, not WHAT.** Good comments state units, invariants, game-design rules, or
   preserved original quirks:
   - Good: `// XML Radius is authored in meters; world coordinates are in centimeters.`
-  - Good: `// Preserves original v1.8.2f behavior: intentionally truncates float ms to int before comparison.`
+  - Good: `// Original v1.8.2f behavior: validates m_currentStarLevel (not targetLevel) before updating.`
   - Bad: `// Multiply by 100.0f` or `// Increment m_currentStarLevel by 1`.
+- **Flag every intentionally preserved quirk with `// Original v1.8.2f behavior:`** whenever the
+  x86 binary does something surprising or asymmetric (such as truncating `float` to `int`,
+  allowing negative timer values, validating the old value instead of the new one, or leaving a
+  timer untouched on unlock) so a future reader never mistakes it for a decompilation bug.
 - Document non-obvious constants, bitmasks, and cross-system event IDs (e.g., `CHudManager` event `37`).
 - Keep file headers brief (1–3 lines describing the subsystem's role; no multi-paragraph boilerplate).
 

@@ -13,8 +13,8 @@ x86_va,old_name,new_name,evidence,confidence
 0x971d40,sub_971D40,WantedLevelManager::WantedLevelManager,"C1/C2 constructor taking this; sets vtables off_2066928/off_206693C, zeroes 0x70-byte fields, loads Wanted_PoliceConnections",high
 0x971ee0,sub_971EE0,WantedLevelManager::IsValidLevel,"Instance method checking 0 <= level < g_wantedLevelCount (giv_wanted_level.xml.bin)",high
 0x971f10,sub_971F10,WantedLevelManager::IsMaxLevel,"Instance method checking level == g_wantedLevelCount - 1",high
-0x971f30,sub_971F30,WantedLevelManager::GetWantedLevel,"Reads obfuscated m_wantedPoints G4SecureInt32 with bounds check; 46 callers including WantedMeter",high
-0x971f80,sub_971F80,WantedLevelManager::SetWantedLevel,"Updates m_currentStarLevel/m_wantedPoints/anchor pos, pokes CHudManager slot 37 (WantedMeter), records stat 116 and OnlineTrackingPayload peak level",high
+0x971f30,sub_971F30,WantedLevelManager::GetWantedLevel,"Reads obfuscated m_secureStarLevel G4SecureInt32 with bounds check; 46 callers including WantedMeter",high
+0x971f80,sub_971F80,WantedLevelManager::SetWantedLevel,"Updates m_currentStarLevel/m_secureStarLevel/anchor pos, pokes CHudManager slot 37 (WantedMeter), records stat 116 and OnlineTrackingPayload peak level",high
 0x9722f0,sub_9722F0,WantedLevelManager::update,"Non-virtual thunk -8 to IUpdatable::update at off_206693C +0x08",high
 0x972300,sub_972300,WantedLevelManager::update,"IUpdatable::update vtable slot +0x08 (off_2066928); runs lock timer, search radius check, evasion/decay state machine, and auto-escalation",high
 0x972630,sub_972630,WantedLevelManager::ForceWantedLevel,"Bounds-checks level, clears m_isEvading, sets m_crimeHeat to level MayhemPoints, calls SetWantedLevel",high

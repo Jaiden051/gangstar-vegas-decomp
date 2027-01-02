@@ -20,8 +20,8 @@ public:
     static void VerifyLayout();
 
 protected:
-    G4CowStringRaw m_warningGlowName; // +0x68 ("WarningBloodyInnerGlow_mc")
-    int32_t        m_maxWantedLevel;  // +0x6c (from dword_20D94A0)
+    G4CowStringRaw m_warningGlowName;  // +0x68 ("WarningBloodyInnerGlow_mc")
+    int32_t        m_wantedLevelCount; // +0x6c (xmldata::WantedLevelTable::Count(), e.g. 6 for levels 0..5)
 };
 
 // Sniper scope HUD overlay base (original: SniperHUD.cpp / TU11,

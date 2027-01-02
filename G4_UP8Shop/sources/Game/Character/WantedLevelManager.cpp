@@ -25,18 +25,88 @@ constexpr int32_t  kHudElementIdWantedMeter          = 37;
 constexpr int32_t  kStatCounterMaxWantedLevelReached = 116;
 constexpr int32_t  kOnlineFeatureTracking            = 1;
 
-// spawn_groups.xml.bin entries (12-byte stride; +0x08 holds the group name string).
-struct SpawnGroupNameEntry {
-    uint32_t    vptr;
-    uint32_t    loadedFlags;
-    const char *name;
-};
-static_assert(sizeof(SpawnGroupNameEntry) == 12, "SpawnGroupNameEntry stride mismatch");
+// ----------------------------------------------------------------------------
+// Boundary helpers isolating external subsystems not yet cleaned in Stage 1.
+// ----------------------------------------------------------------------------
 
 Character *GetPlayerCharacter()
 {
     return reinterpret_cast<Character *>(static_cast<uintptr_t>(sub_8F0680()));
 }
+
+void InitSecureInt32(G4SecureInt32 &slot, int32_t value)
+{
+    sub_BDECE0(reinterpret_cast<uint32_t *>(&slot), value);
+}
+
+int32_t ReadSecureInt32(const G4SecureInt32 &slot)
+{
+    return sub_BDEDA0(const_cast<G4SecureInt32 *>(&slot));
+}
+
+void WriteSecureInt32(G4SecureInt32 &slot, int32_t value)
+{
+    sub_BDEE30(&slot, value);
+}
+
+void PokeHudElement(CHudManager *hudManager, int32_t elementId)
+{
+    sub_82A560(static_cast<int>(reinterpret_cast<uintptr_t>(hudManager)), elementId);
+}
+
+void AddPlayerStatCounter(Character *player, int32_t statCounterId, int32_t delta)
+{
+    sub_8F3C20(static_cast<int>(reinterpret_cast<uintptr_t>(player)), statCounterId, delta);
+}
+
+void ReportOnlinePeakWantedLevel(int32_t starLevel)
+{
+    online::OnlineServiceManager *onlineMgr = online::OnlineServiceManager::GetInstance();
+    // OnlineServiceManager::m_fieldsA4[1] (+0xa8) holds OnlineTrackingPayload*.
+    if (sub_557AC0(kOnlineFeatureTracking) != 0 && onlineMgr->m_fieldsA4[1] != 0)
+    {
+        const uint32_t trackingPayload = onlineMgr->m_fieldsA4[1];
+        // sub_515770 takes (OnlineTrackingPayload*, int32_t starLevel, bool) packed in a 64-bit pair by Hex-Rays.
+        sub_515770(__SPAIR64__(static_cast<uint32_t>(starLevel), trackingPayload), 0);
+    }
+}
+
+bool IsMissionOrAliasedObject(const LevelObject *actor)
+{
+    return sub_C16830(static_cast<int>(reinterpret_cast<uintptr_t>(actor))) != 0;
+}
+
+float GetAbilityModifier(AbilityManager *abilityMgr, const char *modifierName)
+{
+    return static_cast<float>(sub_8182E0(
+        static_cast<int>(reinterpret_cast<uintptr_t>(abilityMgr)),
+        const_cast<char *>(modifierName),
+        0));
+}
+
+void *PickWeightedSpawnEntry(SpawnGroupManager *groupMgr, const G4CowStringRaw &groupName)
+{
+    return sub_8F7270(
+        static_cast<int>(reinterpret_cast<uintptr_t>(groupMgr)),
+        const_cast<G4CowStringRaw *>(&groupName));
+}
+
+// spawn_groups.xml.bin array (dword_20D8F70): xmldata::structures::SpawnGroupName (+0x08 = const char *Name).
+const char *LookupSpawnGroupName(int32_t spawnGroupNameId)
+{
+    const auto *entries = reinterpret_cast<const xmldata::structures::SpawnGroupName *>(
+        static_cast<uintptr_t>(dword_20D8F70));
+    return reinterpret_cast<const char *>(static_cast<uintptr_t>(entries[spawnGroupNameId].m_fields08[0]));
+}
+
+uint32_t GetGameTimeMs()
+{
+    return static_cast<uint32_t>(dword_20DDD80);
+}
+
+// ----------------------------------------------------------------------------
+// Math & table helpers
+// ----------------------------------------------------------------------------
 
 float DistanceSquared3D(const G4Vec3f &a, const G4Vec3f &b)
 {
@@ -64,18 +134,6 @@ int32_t ClampToValidWantedIndex(int32_t level)
     return 0;
 }
 
-const char *LookupSpawnGroupName(int32_t spawnGroupNameId)
-{
-    const auto *entries = reinterpret_cast<const SpawnGroupNameEntry *>(
-        static_cast<uintptr_t>(dword_20D8F70));
-    return entries[spawnGroupNameId].name;
-}
-
-uint32_t GetGameTimeMs()
-{
-    return static_cast<uint32_t>(dword_20DDD80);
-}
-
 } // namespace
 
 void WantedLevelManager::DestroyAtExit(void *p)
@@ -88,7 +146,7 @@ void WantedLevelManager::VerifyLayout()
     static_assert(sizeof(WantedLevelManager) == 0x70, "WantedLevelManager size mismatch");
     static_assert(alignof(WantedLevelManager) == 4, "WantedLevelManager align mismatch");
     static_assert(offsetof(WantedLevelManager, m_currentStarLevel) == 0x0c, "WantedLevelManager::m_currentStarLevel");
-    static_assert(offsetof(WantedLevelManager, m_wantedPoints) == 0x10, "WantedLevelManager::m_wantedPoints");
+    static_assert(offsetof(WantedLevelManager, m_secureStarLevel) == 0x10, "WantedLevelManager::m_secureStarLevel");
     static_assert(offsetof(WantedLevelManager, m_previousStarLevel) == 0x18, "WantedLevelManager::m_previousStarLevel");
     static_assert(offsetof(WantedLevelManager, m_activePursuerCount) == 0x1c, "WantedLevelManager::m_activePursuerCount");
     static_assert(offsetof(WantedLevelManager, m_escalationTimerMs) == 0x20, "WantedLevelManager::m_escalationTimerMs");
@@ -118,7 +176,7 @@ WantedLevelManager::WantedLevelManager()
     : glf::Singleton<WantedLevelManager>()
     , IUpdatable()
     , m_currentStarLevel(0)
-    , m_wantedPoints{0, 0}
+    , m_secureStarLevel{0, 0}
     , m_previousStarLevel(0)
     , m_activePursuerCount(0)
     , m_escalationTimerMs(0)
@@ -142,7 +200,7 @@ WantedLevelManager::WantedLevelManager()
     , m_crimeAlertPos{0.0f, 0.0f, 0.0f}
     , m_crimeAlertTimestampMs(0)
 {
-    sub_BDECE0(reinterpret_cast<uint32_t *>(&m_wantedPoints), 0);
+    InitSecureInt32(m_secureStarLevel, 0);
     RefreshPoliceConnectionsModifier();
 }
 
@@ -165,6 +223,7 @@ WantedLevelManager *WantedLevelManager::GetInstance()
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D3BA0));
         __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
     }
+    // byte_20D3BC4 is glf::Singleton<WantedLevelManager>::m_isDestroyed (+0x04 inside dword_20D3BC0).
     return (byte_20D3BC4 == 0) ? reinterpret_cast<WantedLevelManager *>(&dword_20D3BC0) : nullptr;
 }
 
@@ -183,9 +242,10 @@ bool WantedLevelManager::IsMaxLevel(int32_t level) const
 // Binary VA: 0x971f30
 int32_t WantedLevelManager::GetWantedLevel() const
 {
-    const int32_t storedLevel = sub_BDEDA0(const_cast<G4SecureInt32 *>(&m_wantedPoints));
+    // Original v1.8.2f behavior: decodes G4SecureInt32 a second time after bounds validation.
+    const int32_t storedLevel = ReadSecureInt32(m_secureStarLevel);
     if (IsValidLevel(storedLevel))
-        return sub_BDEDA0(const_cast<G4SecureInt32 *>(&m_wantedPoints));
+        return ReadSecureInt32(m_secureStarLevel);
     return 0;
 }
 
@@ -207,6 +267,7 @@ void WantedLevelManager::SetWantedLevel(int32_t targetLevel)
             m_crimeHeat = targetMinMayhem;
     }
 
+    // Original v1.8.2f behavior: validates m_currentStarLevel (not targetLevel) before applying.
     if (!IsValidLevel(m_currentStarLevel))
         return;
 
@@ -217,33 +278,22 @@ void WantedLevelManager::SetWantedLevel(int32_t targetLevel)
     if (targetLevel == m_currentStarLevel)
         return;
 
-    sub_BDEE30(&m_wantedPoints, targetLevel);
+    WriteSecureInt32(m_secureStarLevel, targetLevel);
     m_currentStarLevel = targetLevel;
     m_escalationTimerMs = 0;
 
-    // Notify the HUD WantedMeter widget (slot 37) to refresh stars and warning glow.
-    CHudManager *hudManager = CHudManager::GetInstance();
-    sub_82A560(static_cast<int>(reinterpret_cast<uintptr_t>(hudManager)), kHudElementIdWantedMeter);
+    PokeHudElement(CHudManager::GetInstance(), kHudElementIdWantedMeter);
 
     if (IsMaxLevel(targetLevel))
-    {
-        Character *player = GetPlayerCharacter();
-        sub_8F3C20(static_cast<int>(reinterpret_cast<uintptr_t>(player)), kStatCounterMaxWantedLevelReached, 1);
-    }
+        AddPlayerStatCounter(GetPlayerCharacter(), kStatCounterMaxWantedLevelReached, 1);
 
-    // Report new wanted level to online telemetry when tracking is enabled.
-    online::OnlineServiceManager *onlineMgr = online::OnlineServiceManager::GetInstance();
-    if (sub_557AC0(kOnlineFeatureTracking) != 0 && onlineMgr->m_fieldsA4[1] != 0)
-    {
-        const uint32_t trackingPayload = onlineMgr->m_fieldsA4[1];
-        sub_515770(__SPAIR64__(static_cast<uint32_t>(m_currentStarLevel), trackingPayload), 0);
-    }
+    ReportOnlinePeakWantedLevel(m_currentStarLevel);
 }
 
 // Binary VA: 0x972300, thunk -8: 0x9722f0
 void WantedLevelManager::update(int deltaMs)
 {
-    // Count down any scripted wanted-level lock before normal pursuit logic runs.
+    // Timed wanted-level lock pauses all pursuit timers using unscaled deltaMs until expiry.
     if (m_lockTimerMs > 0)
     {
         m_lockTimerMs -= deltaMs;
@@ -267,7 +317,6 @@ void WantedLevelManager::update(int deltaMs)
         static_cast<float>(xmldata::WantedLevelTable::Get(activeIndex).Radius) * kMetersToCentimeters;
     const float scaledDeltaMs = static_cast<float>(deltaMs) * m_timeScale;
 
-    bool skipZeroLevelGuard = false;
     if (distanceFromAnchorCm <= searchRadiusCm)
     {
         // Still inside the police search radius: reset evasion and idle decay timers.
@@ -277,6 +326,8 @@ void WantedLevelManager::update(int deltaMs)
     }
     else
     {
+        // Original v1.8.2f behavior: an indefinite lock (m_isLevelLocked with m_lockTimerMs <= 0)
+        // skips evasion/decay and auto-escalation once outside the search radius.
         if (m_isLevelLocked)
             return;
 
@@ -291,8 +342,7 @@ void WantedLevelManager::update(int deltaMs)
                 if (escapedLevel > 0)
                 {
                     const int32_t statId = xmldata::WantedLevelTable::Get(escapedLevel).StatCounter_Escape;
-                    Character *player = GetPlayerCharacter();
-                    sub_8F3C20(static_cast<int>(reinterpret_cast<uintptr_t>(player)), statId, 1);
+                    AddPlayerStatCounter(GetPlayerCharacter(), statId, 1);
                 }
                 m_crimeHeat = 0;
                 SetWantedLevel(0);
@@ -310,7 +360,6 @@ void WantedLevelManager::update(int deltaMs)
             // Left search radius with no active pursuers: enter evasion mode.
             m_isEvading = true;
             m_evasionTimerMs = 0.0f;
-            skipZeroLevelGuard = true;
         }
         else
         {
@@ -328,8 +377,8 @@ void WantedLevelManager::update(int deltaMs)
         }
     }
 
-    // Advance auto-escalation timer while wanted; promote star level at AutoIncreaseTimer.
-    if (!skipZeroLevelGuard && m_currentStarLevel <= 0)
+    // Original v1.8.2f behavior: auto-escalation keeps advancing while wanted (including during evasion).
+    if (m_currentStarLevel <= 0)
     {
         m_escalationTimerMs = 0;
     }
@@ -340,6 +389,7 @@ void WantedLevelManager::update(int deltaMs)
             m_escalationTimerMs = 0;
     }
 
+    // Original v1.8.2f behavior: indexes WantedLevelTable directly with m_currentStarLevel.
     const int32_t autoIncreaseMs = xmldata::WantedLevelTable::Get(m_currentStarLevel).AutoIncreaseTimer;
     if (autoIncreaseMs != 0 && m_escalationTimerMs >= autoIncreaseMs)
         SetWantedLevel(m_currentStarLevel + 1);
@@ -367,6 +417,7 @@ void WantedLevelManager::DecreaseWantedLevel(int32_t levelsToDrop)
     m_crimeHeat = xmldata::WantedLevelTable::Get(targetLevel).MayhemPoints;
     SetWantedLevel(targetLevel);
 
+    // Original v1.8.2f behavior: subtracts timeout delta without clamping m_evasionTimerMs at 0.0f.
     const float nextTimeoutMs = static_cast<float>(GetEscapeTimeoutMs(m_currentStarLevel));
     m_evasionTimerMs -= std::fmax(prevTimeoutMs - nextTimeoutMs, 0.0f);
 }
@@ -374,6 +425,7 @@ void WantedLevelManager::DecreaseWantedLevel(int32_t levelsToDrop)
 // Binary VA: 0x9727c0
 void WantedLevelManager::ResetWantedLevel()
 {
+    // Original v1.8.2f behavior: clears m_isLevelLocked but leaves m_lockTimerMs untouched.
     m_isLevelLocked = false;
     SetWantedLevel(0);
     m_previousStarLevel = 0;
@@ -424,6 +476,7 @@ void WantedLevelManager::ForceAndLockWantedLevel(int32_t level, int32_t lockDura
 // Binary VA: 0x9729a0
 void WantedLevelManager::UnlockWantedLevel()
 {
+    // Original v1.8.2f behavior: clears m_isLevelLocked without resetting m_lockTimerMs.
     m_isLevelLocked = false;
 }
 
@@ -432,7 +485,7 @@ bool WantedLevelManager::CanActorTriggerWanted(const LevelObject *actor) const
 {
     if (m_allowMissionActorsCrime)
         return true;
-    return sub_C16830(static_cast<int>(reinterpret_cast<uintptr_t>(actor))) == 0;
+    return !IsMissionOrAliasedObject(actor);
 }
 
 // Binary VA: 0x972a00
@@ -448,7 +501,7 @@ bool WantedLevelManager::IsEscapeTimerActive() const
 {
     if (xmldata::WantedLevelTable::Count() == 0)
         return false;
-    // Preserves original v1.8.2f truncation before comparison (drives WantedMeter "frozen" state).
+    // Original v1.8.2f behavior: truncates float ms to int before comparison (drives WantedMeter "frozen").
     return static_cast<int32_t>(m_evasionTimerMs) > 0;
 }
 
@@ -480,11 +533,7 @@ bool WantedLevelManager::DoesLevelRamTarget(int32_t level) const
 // Binary VA: 0x972c70
 void WantedLevelManager::RefreshPoliceConnectionsModifier()
 {
-    AbilityManager *abilityMgr = AbilityManager::GetInstance();
-    m_policeConnectionsMod = static_cast<float>(sub_8182E0(
-        static_cast<int>(reinterpret_cast<uintptr_t>(abilityMgr)),
-        const_cast<char *>("Wanted_PoliceConnections"),
-        0));
+    m_policeConnectionsMod = GetAbilityModifier(AbilityManager::GetInstance(), "Wanted_PoliceConnections");
 }
 
 // Binary VA: 0x972d30
@@ -496,14 +545,12 @@ void WantedLevelManager::NotifyPlayerSpotted(const Character *spotter)
 }
 
 // Binary VA: 0x972d40
-// TODO(va:0x972d40): 0-caller SysV sret stub returning empty string (likely compiled-out debug info getter).
+// TODO(va:0x972d40): 0-caller SysV sret stub initializing an empty COW string (unk_1B15112 is "").
 void WantedLevelManager::Unknown_972D40(void *outString) const
 {
-    int allocatorTag;
     g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(outString)),
-        reinterpret_cast<char *>(&unk_1B15112),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&allocatorTag)));
+        reinterpret_cast<uint32_t *>(outString),
+        const_cast<char *>(""));
 }
 
 // Binary VA: 0x972da0
@@ -597,16 +644,13 @@ int32_t WantedLevelManager::GetMaxWantedLevel() const
 // Binary VA: 0x973720
 void *WantedLevelManager::PickRandomSpawnFromGroupId(int32_t spawnGroupNameId) const
 {
-    int allocatorTag;
-    const char *groupNameStr[4];
+    G4CowStringRaw groupName{};
     g4_std::string::construct_from_cstr(
-        static_cast<int>(reinterpret_cast<uintptr_t>(groupNameStr)),
-        const_cast<char *>(LookupSpawnGroupName(spawnGroupNameId)),
-        static_cast<int>(reinterpret_cast<uintptr_t>(&allocatorTag)));
+        reinterpret_cast<uint32_t *>(&groupName),
+        const_cast<char *>(LookupSpawnGroupName(spawnGroupNameId)));
 
-    SpawnGroupManager *groupMgr = SpawnGroupManager::GetInstance();
-    void *pickedSpawn = sub_8F7270(static_cast<int>(reinterpret_cast<uintptr_t>(groupMgr)), groupNameStr);
-    g4_std::string::Destroy(groupNameStr);
+    void *pickedSpawn = PickWeightedSpawnEntry(SpawnGroupManager::GetInstance(), groupName);
+    g4_std::string::Destroy(&groupName);
     return pickedSpawn;
 }
 

@@ -70,7 +70,7 @@ public:
     bool IsWithinRecentCrimeAlert(const GameObjectInterface *entity) const;  // 0x973cf0
 
     int32_t       m_currentStarLevel;        // +0x0c (init 0)
-    G4SecureInt32 m_wantedPoints;            // +0x10..+0x17 (obfuscated star level)
+    G4SecureInt32 m_secureStarLevel;         // +0x10..+0x17 (obfuscated mirror of star level 0..Count()-1)
     int32_t       m_previousStarLevel;       // +0x18 (init 0)
     int32_t       m_activePursuerCount;      // +0x1c (init 0)
     int32_t       m_escalationTimerMs;       // +0x20 (init 0)
@@ -85,8 +85,8 @@ public:
     bool          m_unknown44;               // +0x44 (init false; no xrefs in v1.8.2f)
     bool          m_isEvading;               // +0x45 (init false)
     bool          m_isLevelLocked;           // +0x46 (init false)
-    bool          m_needsAnchorPos;          // +0x47 (init false)
-    bool          m_hasActiveAlert;          // +0x48 (init false)
+    bool          m_needsAnchorPos;          // +0x47 (init false; next update() snaps m_lastKnownPlayerPos)
+    bool          m_hasActiveAlert;          // +0x48 (init false; police-spotted flag read by map UI, distinct from RecordCrimeAlert)
     bool          m_allowMissionActorsCrime; // +0x49 (init false)
     float         m_policeConnectionsMod;    // +0x4c (init 1.0f -> "Wanted_PoliceConnections")
     G4Vec3f       m_lastKnownPlayerPos;      // +0x50..+0x5b (init 0,0,0)
