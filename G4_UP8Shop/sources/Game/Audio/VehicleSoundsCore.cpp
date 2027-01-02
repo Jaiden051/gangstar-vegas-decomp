@@ -80,26 +80,6 @@ vox::DecoderMSWav::Self * sub_B83B50(uint32_t *a1);
 
 // Moved verbatim from TU20_GLAdsPugixmlAndActorRegistry.cpp (Stage 1 Wave 2C-1 Move)
 // ----------------------------------------------------------------------------
-// Function: sub_B65DE0  (binary VA: 0xb65de0)
-// Original: sub_B65DE0
-// ----------------------------------------------------------------------------
-uint32_t * sub_B65DE0(uint32_t *a1)
-{
-  reinterpret_cast<vox::vs::VSDataGeneratorBase *>(a1)->vox::vs::VSDataGeneratorBase::~VSDataGeneratorBase();
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B65E00  (binary VA: 0xb65e00)
-// Original: sub_B65E00
-// ----------------------------------------------------------------------------
-uint32_t * sub_B65E00(uint32_t *a1)
-{
-  reinterpret_cast<vox::vs::VehicleSounds3DBase *>(a1)->vox::vs::VehicleSounds3DBase::~VehicleSounds3DBase();
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_B65E20  (binary VA: 0xb65e20)
 // Original: sub_B65E20
 // ----------------------------------------------------------------------------
@@ -314,26 +294,6 @@ int sub_B66290(const void *a1_raw, void *a2)
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_B669A0  (binary VA: 0xb669a0)
-// Original: sub_B669A0
-// ----------------------------------------------------------------------------
-void sub_B669A0(uint32_t *a1)
-{
-  reinterpret_cast<vox::vs::VehicleSounds3DBase *>(a1)->vox::vs::VehicleSounds3DBase::~VehicleSounds3DBase();
-  opDelete(a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B669D0  (binary VA: 0xb669d0)
-// Original: sub_B669D0
-// ----------------------------------------------------------------------------
-void sub_B669D0(uint32_t *a1)
-{
-  reinterpret_cast<vox::vs::VSDataGeneratorBase *>(a1)->vox::vs::VSDataGeneratorBase::~VSDataGeneratorBase();
-  opDelete(a1);
-}
-
 // Address:   0xb66ab0 (size: 88 bytes)
 // Symbol:    sub_B66AB0
 // Demangled: sub_B66AB0
@@ -354,70 +314,6 @@ int (**sub_B66AB0(void *a1_ptr))(int)
   *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_206AF10);
   return (int (**)(int))(uintptr_t)(&off_206AF10);
 }
-// ----------------------------------------------------------------------------
-// Function: sub_B67690  (binary VA: 0xb67690)
-// Original: sub_B67690
-// ----------------------------------------------------------------------------
-int sub_B67690(uint32_t *a1, uint32_t *a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b67690)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B67720  (binary VA: 0xb67720)
-// Original: sub_B67720
-// ----------------------------------------------------------------------------
-int sub_B67720(uint32_t *a1, uint32_t *a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b67720)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B677C0  (binary VA: 0xb677c0)
-// Original: sub_B677C0
-// ----------------------------------------------------------------------------
-int sub_B677C0(uint32_t *a1, uint32_t *a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b677c0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B67840  (binary VA: 0xb67840)
-// Original: sub_B67840
-// ----------------------------------------------------------------------------
-int sub_B67840(uint32_t *a1, uint32_t *a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b67840)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B678D0  (binary VA: 0xb678d0)
-// Original: sub_B678D0
-// ----------------------------------------------------------------------------
-int sub_B678D0(uint32_t *a1, uint32_t *a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b678d0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B67970  (binary VA: 0xb67970)
-// Original: sub_B67970
-// ----------------------------------------------------------------------------
-int sub_B67970(uint32_t *a1, uint32_t *a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b67970)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B68F30  (binary VA: 0xb68f30)
-// Original: sub_B68F30
-// ----------------------------------------------------------------------------
-void sub_B68F30(void *a1)
-{
-  reinterpret_cast<vox::vs::VehicleSounds *>(a1)->vox::vs::VehicleSounds::~VehicleSounds();
-  opDelete(a1);
-}
-
 // ----------------------------------------------------------------------------
 // Function: sub_B82140  (binary VA: 0xb82140)
 // Original: sub_B82140
@@ -465,42 +361,6 @@ struct vox::VoxFilter::Self *sub_B82180(uint32_t *a1)
   vox::VoxFilter::VoxFilter((vox::VoxFilter::Self *)(a1 + 49));
   return vox::VoxFilter::VoxFilter((vox::VoxFilter::Self *)(a1 + 59));
 }
-// ----------------------------------------------------------------------------
-// Function: sub_B82230  (binary VA: 0xb82230)
-// Original: sub_B82230
-// ----------------------------------------------------------------------------
-int sub_B82230(int a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b82230)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B82460  (binary VA: 0xb82460)
-// Original: sub_B82460
-// ----------------------------------------------------------------------------
-int sub_B82460(int a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b82460)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B82640  (binary VA: 0xb82640)
-// Original: sub_B82640
-// ----------------------------------------------------------------------------
-int sub_B82640(int a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b82640)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B82790  (binary VA: 0xb82790)
-// Original: sub_B82790
-// ----------------------------------------------------------------------------
-int * sub_B82790(int a1, int *a2, int *a3)
-{
-  return (int *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_b82790)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3);
-}
-
 // ----------------------------------------------------------------------------
 // Function: sub_B829E0  (binary VA: 0xb829e0)
 // Original: sub_B829E0
@@ -719,24 +579,6 @@ unsigned int sub_B833C0(int a1, char *s1, char *s2)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_B83440  (binary VA: 0xb83440)
-// Original: sub_B83440
-// ----------------------------------------------------------------------------
-int sub_B83440(int a1, char *src)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b83440)((uint32_t)a1, (uint32_t)(uintptr_t)src);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B83680  (binary VA: 0xb83680)
-// Original: sub_B83680
-// ----------------------------------------------------------------------------
-signed int sub_B83680(int a1, uint32_t *a2)
-{
-  return (signed int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b83680)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_B837D0  (binary VA: 0xb837d0)
 // Original: sub_B837D0
 // ----------------------------------------------------------------------------
@@ -796,15 +638,6 @@ uint32_t ** sub_B837D0(int a1, uint32_t **a2, int a3, int a4, int *a5, int *a6, 
     }
   }
   return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B83910  (binary VA: 0xb83910)
-// Original: sub_B83910
-// ----------------------------------------------------------------------------
-int sub_B83910(int a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b83910)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -890,15 +723,6 @@ vox::DecoderMSWav::Self * sub_B83B50(uint32_t *a1)
       break;
   }
   return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B83D30  (binary VA: 0xb83d30)
-// Original: sub_B83D30
-// ----------------------------------------------------------------------------
-int sub_B83D30(int a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b83d30)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -1310,15 +1134,6 @@ int sub_B85330()
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_B85380  (binary VA: 0xb85380)
-// Original: sub_B85380
-// ----------------------------------------------------------------------------
-int sub_B85380(int a1, int a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b85380)((uint32_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_B853E0  (binary VA: 0xb853e0)
 // Original: sub_B853E0
 // ----------------------------------------------------------------------------
@@ -1326,15 +1141,6 @@ extern "C" void g4r_b853e0(void);
 int sub_B853E0(int a1, char *src)
 {
   return reinterpret_cast<int32_t (*)(int32_t, char *)>(&g4r_b853e0)(a1, src);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B856C0  (binary VA: 0xb856c0)
-// Original: sub_B856C0
-// ----------------------------------------------------------------------------
-bool sub_B856C0(int a1, int a2)
-{
-  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b856c0)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2009,15 +1815,6 @@ LABEL_21:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_B86AC0  (binary VA: 0xb86ac0)
-// Original: sub_B86AC0
-// ----------------------------------------------------------------------------
-char * sub_B86AC0(int a1, int a2)
-{
-  return (char *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b86ac0)((uint32_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_B86B50  (binary VA: 0xb86b50)
 // Original: sub_B86B50
 // ----------------------------------------------------------------------------
@@ -2429,51 +2226,6 @@ unsigned int sub_B87230(int a1, int a2)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_B873D0  (binary VA: 0xb873d0)
-// Original: sub_B873D0
-// ----------------------------------------------------------------------------
-int sub_B873D0(int a1, int a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b873d0)((uint32_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B87460  (binary VA: 0xb87460)
-// Original: sub_B87460
-// ----------------------------------------------------------------------------
-int sub_B87460(int a1, int a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b87460)((uint32_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B87500  (binary VA: 0xb87500)
-// Original: sub_B87500
-// ----------------------------------------------------------------------------
-char * sub_B87500(char *a1, char *src)
-{
-  return (char *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b87500)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)src);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B87570  (binary VA: 0xb87570)
-// Original: sub_B87570
-// ----------------------------------------------------------------------------
-unsigned int sub_B87570(char *a1, int src)
-{
-  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b87570)((uint32_t)(uintptr_t)a1, (uint32_t)src);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B87830  (binary VA: 0xb87830)
-// Original: sub_B87830
-// ----------------------------------------------------------------------------
-void * sub_B87830(int a1)
-{
-  return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b87830)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_B87890  (binary VA: 0xb87890)
 // Original: sub_B87890
 // ----------------------------------------------------------------------------
@@ -2652,51 +2404,6 @@ g4_m128_lane<int32_t>(v3, 0) = *(uint32_t *)(v1 + 8);
     while ( v6 != v2 );
   }
   return g4_m128_lane<float>(v4, 0);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B87D20  (binary VA: 0xb87d20)
-// Original: sub_B87D20
-// ----------------------------------------------------------------------------
-char * sub_B87D20(char *a1, int a2)
-{
-  return (char *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b87d20)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B87DA0  (binary VA: 0xb87da0)
-// Original: sub_B87DA0
-// ----------------------------------------------------------------------------
-int sub_B87DA0(int a1, int a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b87da0)((uint32_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B87E40  (binary VA: 0xb87e40)
-// Original: sub_B87E40
-// ----------------------------------------------------------------------------
-int sub_B87E40(int a1, char *src)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b87e40)((uint32_t)a1, (uint32_t)(uintptr_t)src);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B87EE0  (binary VA: 0xb87ee0)
-// Original: sub_B87EE0
-// ----------------------------------------------------------------------------
-int sub_B87EE0(int a1, int a2, int a3)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_b87ee0)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B87F70  (binary VA: 0xb87f70)
-// Original: sub_B87F70
-// ----------------------------------------------------------------------------
-int sub_B87F70(int a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b87f70)((uint32_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -3080,54 +2787,6 @@ vox::Mutex::Self * sub_B88540(int a1)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_B88920  (binary VA: 0xb88920)
-// Original: sub_B88920
-// ----------------------------------------------------------------------------
-int sub_B88920(int a1)
-{
-  int v1;
-
-  v1 = -1;
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 1496));
-  if ( *(uint8_t *)(a1 + 1060) != 0 && *(uint8_t *)(a1 + 1061) != 0 )
-    v1 = *(uint32_t *)(a1 + 1248);
-  vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 1496));
-  return v1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B88990  (binary VA: 0xb88990)
-// Original: sub_B88990
-// ----------------------------------------------------------------------------
-int sub_B88990(int a1)
-{
-  int v1;
-
-  v1 = -1;
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 1496));
-  if ( *(uint8_t *)(a1 + 1060) != 0 && *(uint8_t *)(a1 + 1061) != 0 )
-    v1 = *(uint32_t *)(a1 + 1240);
-  vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 1496));
-  return v1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B88A00  (binary VA: 0xb88a00)
-// Original: sub_B88A00
-// ----------------------------------------------------------------------------
-int sub_B88A00(int a1)
-{
-  int v1;
-
-  v1 = -1;
-  vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 1496));
-  if ( *(uint8_t *)(a1 + 1060) != 0 && *(uint8_t *)(a1 + 1061) != 0 )
-    v1 = *(uint32_t *)(a1 + 1244);
-  vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 1496));
-  return v1;
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_B88A70  (binary VA: 0xb88a70)
 // Original: sub_B88A70
 // ----------------------------------------------------------------------------
@@ -3149,183 +2808,12 @@ long double sub_B88A70(int a1)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_B88B10  (binary VA: 0xb88b10)
-// Original: sub_B88B10
-// ----------------------------------------------------------------------------
-int sub_B88B10(int a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b88b10)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B88BF0  (binary VA: 0xb88bf0)
-// Original: sub_B88BF0
-// ----------------------------------------------------------------------------
-char sub_B88BF0(int a1)
-{
-  return (char)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b88bf0)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B88CB0  (binary VA: 0xb88cb0)
-// Original: sub_B88CB0
-// ----------------------------------------------------------------------------
-uint32_t * sub_B88CB0(int a1, int a2, uint32_t *a3)
-{
-  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_b88cb0)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B88D30  (binary VA: 0xb88d30)
-// Original: sub_B88D30
-// ----------------------------------------------------------------------------
-int sub_B88D30(int a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b88d30)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_B88E00  (binary VA: 0xb88e00)
 // Original: sub_B88E00
 // ----------------------------------------------------------------------------
 int sub_B88E00(int a1)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b88e00)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B89560  (binary VA: 0xb89560)
-// Original: sub_B89560
-// ----------------------------------------------------------------------------
-int sub_B89560(int a1, int a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b89560)((uint32_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B895B0  (binary VA: 0xb895b0)
-// Original: sub_B895B0
-// ----------------------------------------------------------------------------
-int sub_B895B0(int a1, int a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b895b0)((uint32_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B89600  (binary VA: 0xb89600)
-// Original: sub_B89600
-// ----------------------------------------------------------------------------
-int sub_B89600(int a1, unsigned int a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b89600)((uint32_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B89640  (binary VA: 0xb89640)
-// Original: sub_B89640
-// ----------------------------------------------------------------------------
-int sub_B89640(int a1, unsigned int a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b89640)((uint32_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B89680  (binary VA: 0xb89680)
-// Original: sub_B89680
-// ----------------------------------------------------------------------------
-int sub_B89680(int a1, unsigned int a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b89680)((uint32_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B896C0  (binary VA: 0xb896c0)
-// Original: sub_B896C0
-// ----------------------------------------------------------------------------
-int sub_B896C0(int a1, unsigned int a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b896c0)((uint32_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B89700  (binary VA: 0xb89700)
-// Original: sub_B89700
-// ----------------------------------------------------------------------------
-int sub_B89700(int a1, unsigned int a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b89700)((uint32_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B89740  (binary VA: 0xb89740)
-// Original: sub_B89740
-// ----------------------------------------------------------------------------
-int sub_B89740(int a1, unsigned int a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b89740)((uint32_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B89780  (binary VA: 0xb89780)
-// Original: sub_B89780
-// ----------------------------------------------------------------------------
-int sub_B89780(int a1, unsigned int a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b89780)((uint32_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B897C0  (binary VA: 0xb897c0)
-// Original: sub_B897C0
-// ----------------------------------------------------------------------------
-int sub_B897C0(int a1, char a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b897c0)((uint32_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B89880  (binary VA: 0xb89880)
-// Original: sub_B89880
-// ----------------------------------------------------------------------------
-int sub_B89880(uint32_t *a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b89880)((uint32_t)(uintptr_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B89900  (binary VA: 0xb89900)
-// Original: sub_B89900
-// ----------------------------------------------------------------------------
-int sub_B89900(uint32_t *a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b89900)((uint32_t)(uintptr_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B89980  (binary VA: 0xb89980)
-// Original: sub_B89980
-// ----------------------------------------------------------------------------
-int sub_B89980(uint32_t *a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b89980)((uint32_t)(uintptr_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B89A00  (binary VA: 0xb89a00)
-// Original: sub_B89A00
-// ----------------------------------------------------------------------------
-int sub_B89A00(int a1, float a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b89a00)((uint32_t)a1, COERCE_UNSIGNED_INT(a2));
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B89A90  (binary VA: 0xb89a90)
-// Original: sub_B89A90
-// ----------------------------------------------------------------------------
-int sub_B89A90(int a1, float a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b89a90)((uint32_t)a1, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------

@@ -156,14 +156,9 @@ extern "C" void g4r_ada7f0(void);
 void sub_A9EEB0(vox::EmitterHandle::Self *a1, char *s, int a3);
 int sub_AB0960(int a1, vox::EmitterHandle::Self *a2, float a3);
 int sub_AB09B0(int a1, vox::EmitterHandle::Self *a2, float a3, float a4);
-int sub_AB0A00(int a1, vox::EmitterHandle::Self *a2, char a3);
-int sub_AB0A50(int a1, vox::EmitterHandle::Self *a2, float *a3);
-int sub_AB0AB0(int a1, vox::EmitterHandle::Self *a2, float a3);
 int sub_AB0B00(int a1, vox::EmitterHandle::Self *a2, float a3);
 int sub_AB0B50(int a1, vox::EmitterHandle::Self *a2, float a3);
 float * sub_AB0BA0(float *a1, int a2, vox::EmitterHandle::Self *a3);
-long double sub_AB0C50(int a1, vox::EmitterHandle::Self *a2);
-long double sub_AB0C90(int a1, vox::EmitterHandle::Self *a2);
 int sub_AB0CD0(int a1, vox::EmitterHandle::Self *a2);
 long double sub_AB0D10(int a1, vox::EmitterHandle::Self *a2);
 long double sub_AB0D50(int a1, vox::EmitterHandle::Self *a2);
@@ -179,7 +174,6 @@ vox::EmitterHandle::Self * sub_AB2AC0(vox::EmitterHandle::Self *a1, int a2, int 
 vox::EmitterHandle::Self * sub_AB2D70(vox::EmitterHandle::Self *a1, int a2, int a3, int a4);
 vox::EmitterHandle::Self * sub_AB2E90(vox::EmitterHandle::Self *a1, int a2, int a3, int *a4);
 int sub_AB2FA0(int a1, int a2, vox::EmitterHandle::Self *a3, int a4);
-void sub_AB46B0(int a1, vox::EmitterHandle::Self *a2, int a3, char a4);
 long double sub_AB48A0(int a1, vox::EmitterHandle::Self *a2);
 void sub_AB4920(int a2, vox::EmitterHandle::Self *a3, int a4, int a5);
 void sub_AB4ED0(int a1, vox::EmitterHandle::Self *a2, char *s);
@@ -746,57 +740,6 @@ int sub_AB09B0(int a1, vox::EmitterHandle::Self *a2, float a3, float a4)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_AB0A00  (binary VA: 0xab0a00)
-// Original: sub_AB0A00
-// ----------------------------------------------------------------------------
-int sub_AB0A00(int a1, vox::EmitterHandle::Self *a2, char a3)
-{
-  int result;
-
-  result = 0;
-  if ( *(uint8_t *)(a1 + 72) != 0 )
-  {
-    vox::VoxEngine::SetLoop(*(vox::VoxEngine::Self **)(a1 + 8), a2, a3);
-    return 1;
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_AB0A50  (binary VA: 0xab0a50)
-// Original: sub_AB0A50
-// ----------------------------------------------------------------------------
-int sub_AB0A50(int a1, vox::EmitterHandle::Self *a2, float *a3)
-{
-  int result;
-
-  result = 0;
-  if ( *(uint8_t *)(a1 + 72) != 0 )
-  {
-    vox::VoxEngine::Set3DEmitterVelocity(*(vox::VoxEngine::Self **)(a1 + 8), a2, *a3, a3[1], a3[2]);
-    return 1;
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_AB0AB0  (binary VA: 0xab0ab0)
-// Original: sub_AB0AB0
-// ----------------------------------------------------------------------------
-int sub_AB0AB0(int a1, vox::EmitterHandle::Self *a2, float a3)
-{
-  int result;
-
-  result = 0;
-  if ( *(uint8_t *)(a1 + 72) != 0 )
-  {
-    vox::VoxEngine::SetPlayCursor(*(vox::VoxEngine::Self **)(a1 + 8), a2, a3);
-    return 1;
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_AB0B00  (binary VA: 0xab0b00)
 // Original: sub_AB0B00
 // ----------------------------------------------------------------------------
@@ -861,34 +804,6 @@ float * sub_AB0BA0(float *a1, int a2, vox::EmitterHandle::Self *a3)
     a1[1] = 0.0;
     a1[2] = 0.0;
   }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_AB0C50  (binary VA: 0xab0c50)
-// Original: sub_AB0C50
-// ----------------------------------------------------------------------------
-long double sub_AB0C50(int a1, vox::EmitterHandle::Self *a2)
-{
-  long double result; // fst7
-
-  result = 0.0;
-  if ( *(uint8_t *)(a1 + 72) != 0 )
-    result = vox::VoxEngine::GetPitch(*(vox::VoxEngine::Self **)(a1 + 8), a2);
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_AB0C90  (binary VA: 0xab0c90)
-// Original: sub_AB0C90
-// ----------------------------------------------------------------------------
-long double sub_AB0C90(int a1, vox::EmitterHandle::Self *a2)
-{
-  long double result; // fst7
-
-  result = 0.0;
-  if ( *(uint8_t *)(a1 + 72) != 0 )
-    result = vox::VoxEngine::GetGain(*(vox::VoxEngine::Self **)(a1 + 8), a2);
   return result;
 }
 
@@ -1100,15 +1015,6 @@ int sub_AB1060(int a1, float a2)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_AB10A0  (binary VA: 0xab10a0)
-// Original: sub_AB10A0
-// ----------------------------------------------------------------------------
-int sub_AB10A0(int a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_ab10a0)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_AB1180  (binary VA: 0xab1180)
 // Original: sub_AB1180
 // ----------------------------------------------------------------------------
@@ -1119,29 +1025,6 @@ int sub_AB1180(int a1, float a2, char *a3)
   result = a1;
   if ( *(uint8_t *)(a1 + 72) != 0 )
     return ((vox::VoxEngine::SetGroupPitch(*(vox::VoxEngine::Self **)(a1 + 8), a3, a2)), (int)0);
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_AB11C0  (binary VA: 0xab11c0)
-// Original: sub_AB11C0
-// ----------------------------------------------------------------------------
-int sub_AB11C0(int a1, char *a2, float a3)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_ab11c0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, COERCE_UNSIGNED_INT(a3));
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_AB1220  (binary VA: 0xab1220)
-// Original: sub_AB1220
-// ----------------------------------------------------------------------------
-int sub_AB1220(int a1, int a2, vox::emitter::CreationSettings::Self *a3)
-{
-  int result;
-
-  result = 0;
-  if ( *(uint8_t *)(a1 + 72) != 0 )
-    return vox::VoxSoundPackXML::GetEmitterInfo((vox::VoxSoundPackXML::Self *)(a1 + 12), a2, a3);
   return result;
 }
 
@@ -1287,22 +1170,6 @@ int sub_AB15B0(const void *a1_raw, const void *a2_ptr)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_AB15F0  (binary VA: 0xab15f0)
-// Original: sub_AB15F0
-// ----------------------------------------------------------------------------
-vox::VoxEngine::Self * sub_AB15F0(int a1, uint8_t a2)
-{
-  vox::VoxEngine::Self *result;
-
-  result = *(vox::VoxEngine::Self **)(a1 + 8);
-  if ( result != nullptr )
-    return (vox::VoxEngine::Set3DGeneralParameteri(result, 3, a2), (vox::VoxEngine::Self *)0);
-  return result;
-}
-
-// [Deduplicated EA block removed; canonical definition kept in dedicated module]
-
-// ----------------------------------------------------------------------------
 // Function: sub_AB16A0  (binary VA: 0xab16a0)
 // Original: sub_AB16A0
 // ----------------------------------------------------------------------------
@@ -1319,20 +1186,6 @@ vox::VoxEngine::Self * sub_AB16A0(int a1, char a2)
       v3 = 1.0;
     return (vox::VoxEngine::Set3DGeneralParameterf(result, 0, v3), (vox::VoxEngine::Self *)0);
   }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_AB16F0  (binary VA: 0xab16f0)
-// Original: sub_AB16F0
-// ----------------------------------------------------------------------------
-vox::VoxEngine::Self * sub_AB16F0(int a1, int a2)
-{
-  vox::VoxEngine::Self *result;
-
-  result = *(vox::VoxEngine::Self **)(a1 + 8);
-  if ( result != nullptr )
-    return (vox::VoxEngine::Set3DGeneralParameteri(result, 2, a2), (vox::VoxEngine::Self *)0);
   return result;
 }
 
@@ -2936,20 +2789,6 @@ void sub_AB4310(long double a1, int a2, int a3, int *a4)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_AB4360  (binary VA: 0xab4360)
-// Original: sub_AB4360
-// ----------------------------------------------------------------------------
-int sub_AB4360(int a1, char *a2)
-{
-  int result;
-
-  result = 0;
-  if ( *(uint8_t *)(a1 + 72) != 0 )
-    return vox::VoxSoundPackXML::GetGroupUid((vox::VoxSoundPackXML::Self *)(a1 + 12), a2);
-  return result;
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_AB43A0  (binary VA: 0xab43a0)
 // Original: sub_AB43A0
 // ----------------------------------------------------------------------------
@@ -3026,15 +2865,6 @@ int sub_AB44F0(int a1, char *a2)
 long double sub_AB4650(float a1, float a2, float a3)
 {
   return (float)((float)((float)(lrand48() % ((int)(float)((float)(a2 - a1) * a3) + 1)) / a3) + a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_AB46B0  (binary VA: 0xab46b0)
-// Original: sub_AB46B0
-// ----------------------------------------------------------------------------
-void sub_AB46B0(int a1, vox::EmitterHandle::Self *a2, int a3, char a4)
-{
-  reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_ab46b0)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -3119,15 +2949,6 @@ LABEL_8:
     }
   }
   return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_AB4A50  (binary VA: 0xab4a50)
-// Original: sub_AB4A50
-// ----------------------------------------------------------------------------
-uint32_t * sub_AB4A50(int a1, int a2)
-{
-  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_ab4a50)((uint32_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -3821,24 +3642,6 @@ void sub_AB57C0(int a1)
       v2 = (uint8_t)vox::VoxEngine::DetachDSP(*(vox::VoxEngine::Self **)(a1 + 8), "AUX2") == 0;
     *(uint8_t *)(a1 + 73) = v2;
   }
-}
-
-// ----------------------------------------------------------------------------
-// Function: nullsub_457  (binary VA: 0xab5858)
-// Original: nullsub_457
-// ----------------------------------------------------------------------------
-void nullsub_457()
-{
-  ;
-}
-
-// ----------------------------------------------------------------------------
-// Function: nullsub_458  (binary VA: 0xab5868)
-// Original: nullsub_458
-// ----------------------------------------------------------------------------
-void nullsub_458()
-{
-  ;
 }
 
 // ----------------------------------------------------------------------------
@@ -4762,25 +4565,6 @@ vox::EmitterHandle::Self * sub_AC50D0(vox::EmitterHandle::Self *a1, int a2, glf:
 
 // [Deduplicated EA block removed; canonical definition kept in dedicated module]
 
-// ----------------------------------------------------------------------------
-// Function: sub_ADA180  (binary VA: 0xada180)
-// Original: sub_ADA180
-// ----------------------------------------------------------------------------
-int sub_ADA180(int a1)
-{
-  g4_std::Rb_tree_int_pair_int_const_vox_D_4823e3::M_erase(
-    a1 + 16,
-    *(void **)(a1 + 24));
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = a1 + 20;
-  *(uint32_t *)(a1 + 32) = a1 + 20;
-  *(uint32_t *)(a1 + 36) = 0;
-  return a1 + 20;
-}
-
-
-
-// ============================================================================
 // Address:   0xada1e0 (size: 204 bytes)
 // Symbol:    sub_ADA1E0
 // Demangled: sub_ADA1E0
@@ -4948,67 +4732,6 @@ LABEL_20:
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_ADA580  (binary VA: 0xada580)
-// Original: sub_ADA580
-// ----------------------------------------------------------------------------
-int sub_ADA580(int a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_ada580)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_ADA6C0  (binary VA: 0xada6c0)
-// Original: sub_ADA6C0
-// ----------------------------------------------------------------------------
-void sub_ADA6C0(long double a1, int a2, char *a3)
-{
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_ada6c0)((uint32_t)a2, (uint32_t)(uintptr_t)a3);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_ADA7F0  (binary VA: 0xada7f0)
-// Original: sub_ADA7F0
-// ----------------------------------------------------------------------------
-void sub_ADA7F0(int a1)
-{
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_ada7f0)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_ADAB10  (binary VA: 0xadab10)
-// Original: sub_ADAB10
-// ----------------------------------------------------------------------------
-void sub_ADAB10(char *a1)
-{
-  auto *self = reinterpret_cast<SoundManager *>(a1);
-  self->SoundManager::~SoundManager();
-  opDelete(self);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_ADABF0  (binary VA: 0xadabf0)
-// Original: sub_ADABF0
-// ----------------------------------------------------------------------------
-int sub_ADABF0(int a1)
-{
-  reinterpret_cast<StringManager *>(static_cast<uintptr_t>(a1))->StringManager::~StringManager();
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_ADAF00  (binary VA: 0xadaf00)
-// Original: sub_ADAF00
-// ----------------------------------------------------------------------------
-void sub_ADAF00(void *a1)
-{
-  reinterpret_cast<StringManager *>(a1)->StringManager::~StringManager();
-  opDelete(a1);
-}
-
-
-
-// ============================================================================
 // Address:   0xadaf40 (size: 234 bytes)
 // Symbol:    sub_ADAF40
 // Demangled: TemplateManager::~TemplateManager() [D1]
@@ -5018,17 +4741,6 @@ int (**sub_ADAF40(int a1))(int)
   reinterpret_cast<TemplateManager *>(static_cast<uintptr_t>(a1))->TemplateManager::~TemplateManager();
   return (int (**)(int))(uintptr_t)(&off_2048CA0);
 }
-// ----------------------------------------------------------------------------
-// Function: sub_ADB030  (binary VA: 0xadb030)
-// Original: TemplateManager::~TemplateManager() [D0]
-// ----------------------------------------------------------------------------
-void sub_ADB030(char *a1)
-{
-  auto *self = reinterpret_cast<TemplateManager *>(a1);
-  self->TemplateManager::~TemplateManager();
-  opDelete(self);
-}
-
 // ----------------------------------------------------------------------------
 // Function: sub_ADB130  (binary VA: 0xadb130)
 // Original: sub_ADB130

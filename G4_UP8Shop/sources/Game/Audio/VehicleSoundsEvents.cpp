@@ -144,15 +144,6 @@ int sub_B67640(void *a1)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_B679F0  (binary VA: 0xb679f0)
-// Original: sub_B679F0
-// ----------------------------------------------------------------------------
-int sub_B679F0(int a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b679f0)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_B68140  (binary VA: 0xb68140)
 // Original: sub_B68140
 // ----------------------------------------------------------------------------
@@ -268,69 +259,6 @@ int sub_B6FBE0(void *a1)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_B720C0  (binary VA: 0xb720c0)
-// Original: sub_B720C0
-// ----------------------------------------------------------------------------
-void sub_B720C0(char *a1)
-{
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_b720c0)((uint32_t)(uintptr_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B72320  (binary VA: 0xb72320)
-// Original: sub_B72320
-// ----------------------------------------------------------------------------
-void sub_B72320(char *a1)
-{
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_b72320)((uint32_t)(uintptr_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B72410  (binary VA: 0xb72410)
-// Original: sub_B72410
-// ----------------------------------------------------------------------------
-int sub_B72410(int a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b72410)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B72500  (binary VA: 0xb72500)
-// Original: sub_B72500
-// ----------------------------------------------------------------------------
-int sub_B72500(int a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b72500)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B725F0  (binary VA: 0xb725f0)
-// Original: sub_B725F0
-// ----------------------------------------------------------------------------
-void sub_B725F0(char *a1)
-{
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_b725f0)((uint32_t)(uintptr_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B8A050  (binary VA: 0xb8a050)
-// Original: sub_B8A050
-// ----------------------------------------------------------------------------
-int sub_B8A050(long double a1, int a2, int *a3)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b8a050)((uint32_t)a2, (uint32_t)(uintptr_t)a3);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B8A210  (binary VA: 0xb8a210)
-// Original: sub_B8A210
-// ----------------------------------------------------------------------------
-int sub_B8A210(int a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b8a210)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_B8A380  (binary VA: 0xb8a380)
 // Original: sub_B8A380
 // ----------------------------------------------------------------------------
@@ -359,25 +287,6 @@ int sub_B8A380(int a1)
 int sub_B8A3F0(long double a1, int a2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b8a3f0)((uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B8A870  (binary VA: 0xb8a870)
-// Original: sub_B8A870
-// ----------------------------------------------------------------------------
-void sub_B8A870(vox::VoxThread::Self *a1, int a2, int a3, int a4)
-{
-  extern void g4r_b8a870(uint32_t *, int32_t, int32_t, int32_t) __asm__("g4r_b8a870");
-  g4r_b8a870((uint32_t *)a1, (int32_t)a2, (int32_t)a3, (int32_t)a4);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B8B430  (binary VA: 0xb8b430)
-// Original: sub_B8B430
-// ----------------------------------------------------------------------------
-int sub_B8B430(int a1, unsigned int a2, int a3)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_b8b430)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -1088,16 +997,6 @@ LABEL_40:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_B8DAB0  (binary VA: 0xb8dab0)
-// Original: sub_B8DAB0
-// ----------------------------------------------------------------------------
-int sub_B8DAB0(vox::VoxThread::Self *a1, uint32_t *a2, int a3, int a4)
-{
-  extern int32_t g4r_b8dab0(uint32_t *, uint32_t *, int32_t, int32_t) __asm__("g4r_b8dab0");
-  return (int)g4r_b8dab0((uint32_t *)a1, a2, (int32_t)a3, (int32_t)a4);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_B8DC70  (binary VA: 0xb8dc70)
 // Original: sub_B8DC70
 // ----------------------------------------------------------------------------
@@ -1402,24 +1301,6 @@ int sub_B8E3A0(int a1)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_B8E420  (binary VA: 0xb8e420)
-// Original: sub_B8E420
-// ----------------------------------------------------------------------------
-int sub_B8E420(int a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b8e420)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B8E510  (binary VA: 0xb8e510)
-// Original: sub_B8E510
-// ----------------------------------------------------------------------------
-int sub_B8E510(int a1, char a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b8e510)((uint32_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_B8E5E0  (binary VA: 0xb8e5e0)
 // Original: sub_B8E5E0
 // ----------------------------------------------------------------------------
@@ -1453,15 +1334,6 @@ int sub_B8E6E0(int a1)
 int sub_B8E760(int a1, float a2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b8e760)((uint32_t)a1, COERCE_UNSIGNED_INT(a2));
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B8E800  (binary VA: 0xb8e800)
-// Original: sub_B8E800
-// ----------------------------------------------------------------------------
-int sub_B8E800(int a1, float a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b8e800)((uint32_t)a1, COERCE_UNSIGNED_INT(a2));
 }
 
 // ----------------------------------------------------------------------------
@@ -1504,15 +1376,6 @@ vox::Mutex::Self * sub_B8E8D0(int a1)
   *(uint32_t *)(a1 + 64) = a1 + 60;
   vox::Mutex::Construct((vox::Mutex::Self *)(a1 + 92));
   return vox::Mutex::Construct((vox::Mutex::Self *)(a1 + 96));
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B8E980  (binary VA: 0xb8e980)
-// Original: sub_B8E980
-// ----------------------------------------------------------------------------
-int sub_B8E980()
-{
-  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_b8e980)();
 }
 
 // ----------------------------------------------------------------------------
@@ -1628,18 +1491,6 @@ void sub_B8EE00(void *a1)
   opDelete(a1);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_B8EE40  (binary VA: 0xb8ee40)
-// Original: sub_B8EE40
-// ----------------------------------------------------------------------------
-uint32_t * sub_B8EE40(uint32_t *a1)
-{
-  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b8ee40)((uint32_t)(uintptr_t)a1);
-}
-
-
-
-// ============================================================================
 // Address:   0xb8f050 (size: 1342 bytes)
 // Symbol:    sub_B8F050
 // Demangled: sub_B8F050
@@ -1947,49 +1798,12 @@ int (**sub_B8F050(int a1))(int)
   return (int (**)(int))(uintptr_t)(&off_206AF10);
 }
 // ----------------------------------------------------------------------------
-// Function: sub_B8F590  (binary VA: 0xb8f590)
-// Original: sub_B8F590
-// ----------------------------------------------------------------------------
-void sub_B8F590(void *a1)
-{
-  reinterpret_cast<vox::vs::VehicleSoundsInternal *>(a1)->vox::vs::VehicleSoundsInternal::~VehicleSoundsInternal();
-  opDelete(a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B8F5D0  (binary VA: 0xb8f5d0)
-// Original: sub_B8F5D0
-// ----------------------------------------------------------------------------
-void * sub_B8F5D0(uint32_t *a1)
-{
-  return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b8f5d0)((uint32_t)(uintptr_t)a1);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_B8F730  (binary VA: 0xb8f730)
 // Original: sub_B8F730
 // ----------------------------------------------------------------------------
 int sub_B8F730(void *a1, int a2)
 {
   return (int)g4_recovered_call<uint32_t, 2>(&g4r_b8f730, a1, a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B8FD30  (binary VA: 0xb8fd30)
-// Original: sub_B8FD30
-// ----------------------------------------------------------------------------
-void sub_B8FD30(uint32_t *a1)
-{
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_b8fd30)((uint32_t)(uintptr_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B8FE90  (binary VA: 0xb8fe90)
-// Original: sub_B8FE90
-// ----------------------------------------------------------------------------
-int sub_B8FE90(uint32_t *a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b8fe90)((uint32_t)(uintptr_t)a1);
 }
 
 // ----------------------------------------------------------------------------
@@ -2009,62 +1823,6 @@ vox::vs::VSStream::Self * sub_B90080(int a1, int a2)
                               6181);
   vox::vs::VSStream::Construct(v2, a2);
   return v2;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B900F0  (binary VA: 0xb900f0)
-// Original: sub_B900F0
-// ----------------------------------------------------------------------------
-void sub_B900F0(int a1, int a2)
-{
-  int v2;
-
-  if ( a2 != 0 )
-  {
-    vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 96));
-    v2 = VoxAllocInternal(0xCu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-    if ( v2 != -8 )
-      *(uint32_t *)(v2 + 8) = a2;
-    sub_1901920(v2, a1 + 52);
-    vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 96));
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B90190  (binary VA: 0xb90190)
-// Original: sub_B90190
-// ----------------------------------------------------------------------------
-void sub_B90190(int a1, int a2)
-{
-  int v2;
-
-  if ( a2 != 0 )
-  {
-    vox::Mutex::Lock((vox::Mutex::Self *)(a1 + 96));
-    v2 = VoxAllocInternal(0xCu, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
-    if ( v2 != -8 )
-      *(uint32_t *)(v2 + 8) = a2;
-    sub_1901920(v2, a1 + 60);
-    vox::Mutex::Unlock((vox::Mutex::Self *)(a1 + 96));
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B90230  (binary VA: 0xb90230)
-// Original: sub_B90230
-// ----------------------------------------------------------------------------
-int sub_B90230(uint32_t *a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b90230)((uint32_t)(uintptr_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B902C0  (binary VA: 0xb902c0)
-// Original: sub_B902C0
-// ----------------------------------------------------------------------------
-int sub_B902C0(uint32_t *a1, char a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b902c0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2346,33 +2104,6 @@ LABEL_10:
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_B90CF0  (binary VA: 0xb90cf0)
-// Original: sub_B90CF0
-// ----------------------------------------------------------------------------
-int sub_B90CF0(vox::VoxThread::Self **a1, char *src)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b90cf0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)src);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B91010  (binary VA: 0xb91010)
-// Original: sub_B91010
-// ----------------------------------------------------------------------------
-vox::Mutex::Self * sub_B91010(int a1, char *a2)
-{
-  return (vox::Mutex::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b91010)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B91140  (binary VA: 0xb91140)
-// Original: sub_B91140
-// ----------------------------------------------------------------------------
-int sub_B91140(int a1, int a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_b91140)((uint32_t)a1, (uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_B911E0  (binary VA: 0xb911e0)
 // Original: sub_B911E0
 // ----------------------------------------------------------------------------
@@ -2382,117 +2113,11 @@ int sub_B911E0(void *a1, int a2)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_B91500  (binary VA: 0xb91500)
-// Original: sub_B91500
-// ----------------------------------------------------------------------------
-int sub_B91500(vox::VoxThread::Self *a1, int a2, int a3)
-{
-  int result;
-
-  result = vox::VoxThread::GetCurThreadId(a1);
-  if ( a3 > 0 && *(uint32_t *)(a2 + 76) == 10 )
-    *(uint32_t *)(a2 + 76) = a3;
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B91550  (binary VA: 0xb91550)
-// Original: sub_B91550
-// ----------------------------------------------------------------------------
-int sub_B91550(uint32_t *a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b91550)((uint32_t)(uintptr_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B91680  (binary VA: 0xb91680)
-// Original: sub_B91680
-// ----------------------------------------------------------------------------
-uint32_t * sub_B91680(int a1)
-{
-  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b91680)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B91810  (binary VA: 0xb91810)
-// Original: sub_B91810
-// ----------------------------------------------------------------------------
-int sub_B91810()
-{
-  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_b91810)();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B91860  (binary VA: 0xb91860)
-// Original: sub_B91860
-// ----------------------------------------------------------------------------
-int sub_B91860()
-{
-  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_b91860)();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B91970  (binary VA: 0xb91970)
-// Original: sub_B91970
-// ----------------------------------------------------------------------------
-int sub_B91970()
-{
-  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_b91970)();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B91A80  (binary VA: 0xb91a80)
-// Original: sub_B91A80
-// ----------------------------------------------------------------------------
-int sub_B91A80(char *a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b91a80)((uint32_t)(uintptr_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B91B50  (binary VA: 0xb91b50)
-// Original: sub_B91B50
-// ----------------------------------------------------------------------------
-int sub_B91B50(int a1)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b91b50)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_B91BC0  (binary VA: 0xb91bc0)
 // Original: sub_B91BC0
 // ----------------------------------------------------------------------------
 int sub_B91BC0(long double a1, int a2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b91bc0)((uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_B924A0  (binary VA: 0xb924a0)
-// Original: sub_B924A0
-// ----------------------------------------------------------------------------
-int sub_B924A0(long double a1, int a2)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_b924a0)((uint32_t)a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BC2730  (binary VA: 0xbc2730)
-// Original: sub_BC2730
-// ----------------------------------------------------------------------------
-void * sub_BC2730(uint32_t *a1)
-{
-  reinterpret_cast<vox::vs::VSEvent *>(a1)->vox::vs::VSEvent::~VSEvent();
-  return nullptr;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_BCFDB0  (binary VA: 0xbcfdb0)
-// Original: sub_BCFDB0
-// ----------------------------------------------------------------------------
-void sub_BCFDB0(void **a1)
-{
-  reinterpret_cast<vox::vs::VSEvent *>(a1)->vox::vs::VSEvent::~VSEvent();
-  opDelete(a1);
 }
 
