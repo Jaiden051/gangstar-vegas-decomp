@@ -44,8 +44,7 @@ static_assert(sizeof(Vox3DGeneralParametersLayout) == 0x6c, "size mismatch");
 // Function: vox::Vox3DGeneralParameters::Construct  (binary VA: 0xfdab30)
 // Original: vox::Vox3DGeneralParameters::Vox3DGeneralParameters
 // ----------------------------------------------------------------------------
-extern "C" vox::Vox3DGeneralParameters *Vox3DGeneralParameters_Construct(
-    vox::Vox3DGeneralParameters *self)
+extern "C" void *Vox3DGeneralParameters_Construct(void *self)
 {
   auto *params = reinterpret_cast<Vox3DGeneralParametersLayout *>(self);
   params->dopplerFactor = 1.0f;
@@ -81,5 +80,5 @@ extern "C" vox::Vox3DGeneralParameters *Vox3DGeneralParameters_Construct(
 static struct vox::Vox3DGeneralParameters *g4_struct_ctor_1(
     vox::Vox3DGeneralParameters *self)
 {
-  return Vox3DGeneralParameters_Construct(self);
+  return reinterpret_cast<vox::Vox3DGeneralParameters *>(Vox3DGeneralParameters_Construct(self));
 }

@@ -6,8 +6,6 @@
 #include <cstdint>
 #include <cstring>
 
-extern "C" vox::Vox3DGeneralParameters *Vox3DGeneralParameters_Construct(vox::Vox3DGeneralParameters *self);
-
 namespace {
 
 struct SourceListNode {
@@ -284,8 +282,7 @@ vox::DriverCallbackInterface::Self *vox::DriverCallbackInterface::Construct(vox:
     driver->sourceListSentinel.prev = &driver->sourceListSentinel;
     driver->nextSourceId            = 1;
 
-    Vox3DGeneralParameters_Construct(
-        reinterpret_cast<vox::Vox3DGeneralParameters *>(driver->general3d));
+    vox::Vox3DGeneralParameters::Construct(driver->general3d);
 
     std::memset(driver->listenerPos, 0, sizeof(driver->listenerPos));
     std::memset(driver->listenerVel, 0, sizeof(driver->listenerVel));
