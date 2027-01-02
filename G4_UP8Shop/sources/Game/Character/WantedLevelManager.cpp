@@ -1,17 +1,14 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Character/WantedLevelManager.h"
 #include "Game/Character/Character.h"
+#include "Core/XmlData/XmlDataSchemas.h"
 
 #include <new>
 
-namespace {
-
-static void DestroyWantedLevelManagerAtExit(void *p)
+void WantedLevelManager::DestroyAtExit(void *p)
 {
     static_cast<WantedLevelManager *>(p)->~WantedLevelManager();
 }
-
-} // namespace
 
 void WantedLevelManager::VerifyLayout()
 {
@@ -19,50 +16,58 @@ void WantedLevelManager::VerifyLayout()
     static_assert(alignof(WantedLevelManager) == 4, "WantedLevelManager align mismatch");
     static_assert(offsetof(WantedLevelManager, m_currentStarLevel) == 0x0c, "WantedLevelManager::m_currentStarLevel");
     static_assert(offsetof(WantedLevelManager, m_wantedPoints) == 0x10, "WantedLevelManager::m_wantedPoints");
+    static_assert(offsetof(WantedLevelManager, m_previousStarLevel) == 0x18, "WantedLevelManager::m_previousStarLevel");
     static_assert(offsetof(WantedLevelManager, m_activePursuerCount) == 0x1c, "WantedLevelManager::m_activePursuerCount");
     static_assert(offsetof(WantedLevelManager, m_escalationTimerMs) == 0x20, "WantedLevelManager::m_escalationTimerMs");
     static_assert(offsetof(WantedLevelManager, m_timeScale) == 0x24, "WantedLevelManager::m_timeScale");
+    static_assert(offsetof(WantedLevelManager, m_mayhemGainReductionPct) == 0x28, "WantedLevelManager::m_mayhemGainReductionPct");
     static_assert(offsetof(WantedLevelManager, m_crimeHeat) == 0x2c, "WantedLevelManager::m_crimeHeat");
-    static_assert(offsetof(WantedLevelManager, m_cooldownTimer) == 0x34, "WantedLevelManager::m_cooldownTimer");
+    static_assert(offsetof(WantedLevelManager, m_savedCrimeHeat) == 0x30, "WantedLevelManager::m_savedCrimeHeat");
+    static_assert(offsetof(WantedLevelManager, m_lockTimerMs) == 0x34, "WantedLevelManager::m_lockTimerMs");
     static_assert(offsetof(WantedLevelManager, m_decayTimeoutMs) == 0x38, "WantedLevelManager::m_decayTimeoutMs");
     static_assert(offsetof(WantedLevelManager, m_decayTimerMs) == 0x3c, "WantedLevelManager::m_decayTimerMs");
     static_assert(offsetof(WantedLevelManager, m_evasionTimerMs) == 0x40, "WantedLevelManager::m_evasionTimerMs");
-    static_assert(offsetof(WantedLevelManager, m_flag44) == 0x44, "WantedLevelManager::m_flag44");
+    static_assert(offsetof(WantedLevelManager, m_unknown44) == 0x44, "WantedLevelManager::m_unknown44");
     static_assert(offsetof(WantedLevelManager, m_isEvading) == 0x45, "WantedLevelManager::m_isEvading");
-    static_assert(offsetof(WantedLevelManager, m_isCoolingDown) == 0x46, "WantedLevelManager::m_isCoolingDown");
+    static_assert(offsetof(WantedLevelManager, m_isLevelLocked) == 0x46, "WantedLevelManager::m_isLevelLocked");
     static_assert(offsetof(WantedLevelManager, m_needsAnchorPos) == 0x47, "WantedLevelManager::m_needsAnchorPos");
     static_assert(offsetof(WantedLevelManager, m_hasActiveAlert) == 0x48, "WantedLevelManager::m_hasActiveAlert");
+    static_assert(offsetof(WantedLevelManager, m_allowMissionActorsCrime) == 0x49, "WantedLevelManager::m_allowMissionActorsCrime");
     static_assert(offsetof(WantedLevelManager, m_policeConnectionsMod) == 0x4c, "WantedLevelManager::m_policeConnectionsMod");
     static_assert(offsetof(WantedLevelManager, m_lastKnownPlayerPos) == 0x50, "WantedLevelManager::m_lastKnownPlayerPos");
-    static_assert(offsetof(WantedLevelManager, m_field5C) == 0x5c, "WantedLevelManager::m_field5C");
+    static_assert(offsetof(WantedLevelManager, m_vehicleCopRatioBias) == 0x5c, "WantedLevelManager::m_vehicleCopRatioBias");
+    static_assert(offsetof(WantedLevelManager, m_crimeAlertPos) == 0x60, "WantedLevelManager::m_crimeAlertPos");
+    static_assert(offsetof(WantedLevelManager, m_crimeAlertTimestampMs) == 0x6c, "WantedLevelManager::m_crimeAlertTimestampMs");
 }
 
-// Binary VA: 0x968680
+// Binary VA: 0x971d40
 WantedLevelManager::WantedLevelManager()
     : glf::Singleton<WantedLevelManager>()
     , IUpdatable()
     , m_currentStarLevel(0)
     , m_wantedPoints{0, 0}
-    , m_field18(0)
+    , m_previousStarLevel(0)
     , m_activePursuerCount(0)
     , m_escalationTimerMs(0)
     , m_timeScale(1.0f)
-    , m_field28(0)
+    , m_mayhemGainReductionPct(0)
     , m_crimeHeat(0)
-    , m_field30(0)
-    , m_cooldownTimer(-1)
+    , m_savedCrimeHeat(0)
+    , m_lockTimerMs(-1)
     , m_decayTimeoutMs(30000.0f)
     , m_decayTimerMs(0.0f)
     , m_evasionTimerMs(0.0f)
-    , m_flag44(false)
+    , m_unknown44(false)
     , m_isEvading(false)
-    , m_isCoolingDown(false)
+    , m_isLevelLocked(false)
     , m_needsAnchorPos(false)
     , m_hasActiveAlert(false)
-    , m_flag49(false)
+    , m_allowMissionActorsCrime(false)
     , m_policeConnectionsMod(1.0f)
     , m_lastKnownPlayerPos{0.0f, 0.0f, 0.0f}
-    , m_field5C{0, 0, 0, 0, 0}
+    , m_vehicleCopRatioBias(0.0f)
+    , m_crimeAlertPos{0.0f, 0.0f, 0.0f}
+    , m_crimeAlertTimestampMs(0)
 {
     sub_BDECE0(reinterpret_cast<uint32_t *>(&m_wantedPoints), 0);
 
@@ -79,15 +84,15 @@ WantedLevelManager::WantedLevelManager()
         0));
 }
 
+// Binary VA: 0x968680
+void WantedLevelManager::ConstructSingleton()
+{
+    new (reinterpret_cast<WantedLevelManager *>(&dword_20D3BC0)) WantedLevelManager();
+}
+
 // Binary VA: 0x964d30 (D1) / 0x9657b0 (D0), thunks -8: 0x964d20 / 0x9657a0
 WantedLevelManager::~WantedLevelManager()
 {
-}
-
-// Binary VA: 0x972300, thunk -8: 0x9722f0
-void WantedLevelManager::update(int dt)
-{
-    sub_972300(this, dt);
 }
 
 WantedLevelManager *WantedLevelManager::GetInstance()
@@ -96,117 +101,13 @@ WantedLevelManager *WantedLevelManager::GetInstance()
     {
         new (&dword_20D3BC0) WantedLevelManager();
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D3BA0));
-        __cxa_atexit(&DestroyWantedLevelManagerAtExit, &dword_20D3BC0, &unk_20D1280);
+        __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
     }
     return (byte_20D3BC4 == 0) ? reinterpret_cast<WantedLevelManager *>(&dword_20D3BC0) : nullptr;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_964D20  (binary VA: 0x964d20)
-// Original: sub_964D20
-// ----------------------------------------------------------------------------
-int sub_964D20(int a1)
-{
-  return sub_964D30(a1 - 8);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_964D30  (binary VA: 0x964d30)
-// Original: sub_964D30
-// ----------------------------------------------------------------------------
-int sub_964D30(int a1)
-{
-  reinterpret_cast<WantedLevelManager *>(static_cast<uintptr_t>(a1))->WantedLevelManager::~WantedLevelManager();
-  return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_9657A0  (binary VA: 0x9657a0)
-// Original: sub_9657A0
-// ----------------------------------------------------------------------------
-int sub_9657A0(int a1)
-{
-  { sub_9657B0((void *)(a1 - 8)); return 0; }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_9657B0  (binary VA: 0x9657b0)
-// Original: sub_9657B0
-// ----------------------------------------------------------------------------
-void sub_9657B0(uint32_t *a1)
-{
-  auto *self = reinterpret_cast<WantedLevelManager *>(a1);
-  self->WantedLevelManager::~WantedLevelManager();
-  opDelete(self);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_968680  (binary VA: 0x968680)
-// Original: sub_968680
-// ----------------------------------------------------------------------------
-void sub_968680()
-{
-  new (reinterpret_cast<WantedLevelManager *>(&dword_20D3BC0)) WantedLevelManager();
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_971D40  (binary VA: 0x971d40)
-// Original: sub_971D40
-// ----------------------------------------------------------------------------
-void sub_971D40(int a1)
-{
-  bool v1;
-  void *v2;
-
-  *(uint32_t *)a1 = (uint32_t)(uintptr_t)(&off_2066928);
-  *(uint32_t *)(a1 + 8) = ((uint32_t)(uintptr_t)&off_206693C);
-  *(uint8_t *)(a1 + 4) = 0;
-  *(uint32_t *)(a1 + 12) = 0;
-  sub_BDECE0(a1 + 16, 0);
-  v1 = byte_20D4D00 == 0;
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 36) = 1065353216;
-  *(uint32_t *)(a1 + 40) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint32_t *)(a1 + 48) = 0;
-  *(uint32_t *)(a1 + 52) = -1;
-  *(uint32_t *)(a1 + 56) = 1189765120;
-  *(uint32_t *)(a1 + 60) = 0;
-  *(uint32_t *)(a1 + 64) = 0;
-  *(uint8_t *)(a1 + 68) = 0;
-  *(uint8_t *)(a1 + 69) = 0;
-  *(uint8_t *)(a1 + 70) = 0;
-  *(uint8_t *)(a1 + 71) = 0;
-  *(uint8_t *)(a1 + 72) = 0;
-  *(uint8_t *)(a1 + 73) = 0;
-  *(uint32_t *)(a1 + 76) = 1065353216;
-  *(uint32_t *)(a1 + 80) = 0;
-  *(uint32_t *)(a1 + 84) = 0;
-  *(uint32_t *)(a1 + 88) = 0;
-  *(uint32_t *)(a1 + 92) = 0;
-  *(uint32_t *)(a1 + 96) = 0;
-  *(uint32_t *)(a1 + 100) = 0;
-  *(uint32_t *)(a1 + 104) = 0;
-  *(uint32_t *)(a1 + 108) = 0;
-  if ( v1 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D00) != 0 )
-  {
-    sub_8155A0(&unk_20D4D20);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D00);
-    __cxa_atexit((void (*)(void *))sub_7F9D00, &unk_20D4D20, &unk_20D1280);
-  }
-  v2 = nullptr;
-  if ( byte_20D4D24 == 0 )
-    v2 = &unk_20D4D20;
-  *(float *)(a1 + 76) = sub_8182E0((int)(uintptr_t)(v2), "Wanted_PoliceConnections", 0);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_971EE0  (binary VA: 0x971ee0)
-// Original: sub_971EE0
-// ----------------------------------------------------------------------------
-bool sub_971EE0(int a1, int a2)
+// Binary VA: 0x971ee0
+bool WantedLevelManager::IsValidLevel(int32_t a2) const
 {
   bool result;
 
@@ -216,21 +117,16 @@ bool sub_971EE0(int a1, int a2)
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_971F10  (binary VA: 0x971f10)
-// Original: sub_971F10
-// ----------------------------------------------------------------------------
-bool sub_971F10(int a1, int a2)
+// Binary VA: 0x971f10
+bool WantedLevelManager::IsMaxLevel(int32_t a2) const
 {
   return a2 == dword_20D94A0 - 1;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_971F30  (binary VA: 0x971f30)
-// Original: sub_971F30
-// ----------------------------------------------------------------------------
-int sub_971F30(int a1)
+// Binary VA: 0x971f30
+int32_t WantedLevelManager::GetWantedLevel() const
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int v1;
   int result;
 
@@ -241,12 +137,10 @@ int sub_971F30(int a1)
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_971F80  (binary VA: 0x971f80)
-// Original: sub_971F80
-// ----------------------------------------------------------------------------
-char sub_971F80(uint32_t *a1, int a2)
+// Binary VA: 0x971f80
+void WantedLevelManager::SetWantedLevel(int32_t a2)
 {
+  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
   int v2;
   int v3;
   int v4;
@@ -359,36 +253,25 @@ LABEL_8:
       }
     }
   }
-  return v4;
+  return;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9722F0  (binary VA: 0x9722f0)
-// Original: sub_9722F0
-// ----------------------------------------------------------------------------
-int sub_9722F0(int a1, int a2)
+// Binary VA: 0x972300, thunk -8: 0x9722f0
+void WantedLevelManager::update(int a2)
 {
-  return sub_972300((const void *)(uintptr_t)(a1 - 8), a2);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_972300  (binary VA: 0x972300)
-// Original: sub_972300
-// ----------------------------------------------------------------------------
-char sub_972300(const void *a1_ptr, int a2)
-{
+  const void *a1_ptr = this;
   auto *mgr = const_cast<WantedLevelManager *>(reinterpret_cast<const WantedLevelManager *>(a1_ptr));
   const int dt = a2;
 
   int ret = 0;
-  int32_t cooldown = mgr->m_cooldownTimer;
+  int32_t cooldown = mgr->m_lockTimerMs;
   if ( cooldown > 0 )
   {
     ret = cooldown - dt;
-    mgr->m_cooldownTimer = ret;
+    mgr->m_lockTimerMs = ret;
     if ( ret > 0 )
-      return static_cast<char>(ret);
-    mgr->m_isCoolingDown = false;
+      return;
+    mgr->m_isLevelLocked = false;
   }
 
   if ( mgr->m_needsAnchorPos )
@@ -425,8 +308,8 @@ char sub_972300(const void *a1_ptr, int a2)
     goto LABEL_12;
   }
 
-  if ( mgr->m_isCoolingDown )
-    return static_cast<char>(ret);
+  if ( mgr->m_isLevelLocked )
+    return;
 
   starLevel = mgr->m_currentStarLevel;
   if ( starLevel > 0 )
@@ -458,7 +341,7 @@ LABEL_21:
     if ( decayTimer >= mgr->m_decayTimeoutMs )
     {
       mgr->m_crimeHeat = 0;
-      sub_971F80(reinterpret_cast<uint32_t *>(mgr), 0);
+      mgr->SetWantedLevel( 0);
       mgr->m_decayTimerMs = 0.0f;
       starLevel = mgr->m_currentStarLevel;
     }
@@ -495,7 +378,7 @@ LABEL_EVADED:
       }
     }
     mgr->m_crimeHeat = 0;
-    sub_971F80(reinterpret_cast<uint32_t *>(mgr), 0);
+    mgr->SetWantedLevel( 0);
     mgr->m_isEvading = false;
     mgr->m_hasActiveAlert = false;
     mgr->m_evasionTimerMs = 0.0f;
@@ -519,16 +402,14 @@ LABEL_13:
 LABEL_14:
   ret = *reinterpret_cast<const int *>(dword_20D9490 + 60 * starLevel + 20);
   if ( ret != 0 && escalationTimer >= ret )
-    ret = sub_971F80(reinterpret_cast<uint32_t *>(mgr), starLevel + 1);
-  return static_cast<char>(ret);
+    mgr->SetWantedLevel(starLevel + 1);
+  return;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_972630  (binary VA: 0x972630)
-// Original: sub_972630
-// ----------------------------------------------------------------------------
-char sub_972630(uint32_t *a1, int a2)
+// Binary VA: 0x972630
+void WantedLevelManager::ForceWantedLevel(int32_t a2)
 {
+  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
   char result;
   int v3;
 
@@ -538,17 +419,15 @@ char sub_972630(uint32_t *a1, int a2)
     v3 = *(uint32_t *)(dword_20D9490 + 60 * a2 + 8);
     *((uint8_t *)a1 + 69) = 0;
     a1[11] = v3;
-    return sub_971F80(a1, a2);
+    return;
   }
-  return result;
+  return;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9726A0  (binary VA: 0x9726a0)
-// Original: sub_9726A0
-// ----------------------------------------------------------------------------
-int sub_9726A0(int a1, int a2)
+// Binary VA: 0x9726a0
+void WantedLevelManager::DecreaseWantedLevel(int32_t a2)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int result;
   unsigned int v3;
   int v4;
@@ -573,7 +452,7 @@ int sub_9726A0(int a1, int a2)
         v5 = 0.0;
     }
     *(uint32_t *)(a1 + 44) = *(uint32_t *)(v4 + 60 * v3 + 8);
-    sub_971F80((uint32_t *)a1, v3);
+    this->SetWantedLevel( v3);
     result = *(uint32_t *)(a1 + 12);
     v6 = 0.0;
     if ( result >= 0 && result < (unsigned int)dword_20D94A0 )
@@ -583,33 +462,29 @@ int sub_9726A0(int a1, int a2)
     }
     *(float *)(a1 + 64) = *(float *)(a1 + 64) - fmaxf(v5 - v6, 0.0);
   }
-  return result;
+  return;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9727C0  (binary VA: 0x9727c0)
-// Original: sub_9727C0
-// ----------------------------------------------------------------------------
-char sub_9727C0(int a1)
+// Binary VA: 0x9727c0
+void WantedLevelManager::ResetWantedLevel()
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   char result;
 
   *(uint8_t *)(a1 + 70) = 0;
-  result = sub_971F80((uint32_t *)a1, 0);
+  this->SetWantedLevel(0);
   *(uint32_t *)(a1 + 24) = 0;
   *(uint32_t *)(a1 + 28) = 0;
   *(uint32_t *)(a1 + 32) = 0;
   *(uint32_t *)(a1 + 44) = 0;
   *(uint8_t *)(a1 + 72) = 0;
-  return result;
+  return;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_972810  (binary VA: 0x972810)
-// Original: sub_972810
-// ----------------------------------------------------------------------------
-char sub_972810(uint32_t *a1)
+// Binary VA: 0x972810
+void WantedLevelManager::RestoreSavedCrimeHeat()
 {
+  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
   int v1;
   unsigned int v2;
   int *i;
@@ -618,7 +493,7 @@ char sub_972810(uint32_t *a1)
   v1 = a1[12];
   a1[11] = v1;
   if ( v1 <= 0 )
-    sub_971F80(a1, 0);
+    this->SetWantedLevel( 0);
   v2 = dword_20D94A0 - 1;
   if ( (int32_t)(dword_20D94A0 - 1) >= 0 )
   {
@@ -630,25 +505,23 @@ char sub_972810(uint32_t *a1)
       if ( (int32_t)a1[11] >= v4 )
         break;
       if ( (--v2 & 0x80000000) != 0 )
-        return v2;
+        return;
     }
-    v2 = sub_971F80(a1, v2);
+    this->SetWantedLevel(v2);
   }
-  return v2;
+  return;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9728A0  (binary VA: 0x9728a0)
-// Original: sub_9728A0
-// ----------------------------------------------------------------------------
-char sub_9728A0(uint32_t *a1)
+// Binary VA: 0x9728a0
+void WantedLevelManager::UpdateLevelFromCrimeHeat()
 {
+  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
   unsigned int v1;
   int *i;
   int v3;
 
   if ( (int)a1[11] <= 0 )
-    sub_971F80(a1, 0);
+    this->SetWantedLevel( 0);
   v1 = dword_20D94A0 - 1;
   if ( (int32_t)(dword_20D94A0 - 1) >= 0 )
   {
@@ -660,19 +533,17 @@ char sub_9728A0(uint32_t *a1)
       if ( (int32_t)a1[11] >= v3 )
         break;
       if ( (--v1 & 0x80000000) != 0 )
-        return v1;
+        return;
     }
-    v1 = sub_971F80(a1, v1);
+    this->SetWantedLevel(v1);
   }
-  return v1;
+  return;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_972930  (binary VA: 0x972930)
-// Original: sub_972930
-// ----------------------------------------------------------------------------
-int sub_972930(int a1, int a2, int a3)
+// Binary VA: 0x972930
+void WantedLevelManager::ForceAndLockWantedLevel(int32_t a2, int32_t a3)
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int result;
   int v4;
 
@@ -683,44 +554,39 @@ int sub_972930(int a1, int a2, int a3)
     v4 = *(uint32_t *)(dword_20D9490 + 60 * a2 + 8);
     *(uint8_t *)(a1 + 69) = 0;
     *(uint32_t *)(a1 + 44) = v4;
-    sub_971F80((uint32_t *)a1, a2);
+    this->SetWantedLevel( a2);
     *(uint8_t *)(a1 + 70) = 1;
     *(uint32_t *)(a1 + 52) = a3;
-    return a3;
+    return;
   }
-  return result;
+  return;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9729A0  (binary VA: 0x9729a0)
-// Original: sub_9729A0
-// ----------------------------------------------------------------------------
-int sub_9729A0(int a1)
+// Binary VA: 0x9729a0
+void WantedLevelManager::UnlockWantedLevel()
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   *(uint8_t *)(a1 + 70) = 0;
-  return a1;
+  return;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9729B0  (binary VA: 0x9729b0)
-// Original: sub_9729B0
-// ----------------------------------------------------------------------------
-int sub_9729B0(int a1, int a2)
+// Binary VA: 0x9729b0
+bool WantedLevelManager::CanActorTriggerWanted(const LevelObject *actor) const
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
+  int a2 = static_cast<int>(reinterpret_cast<uintptr_t>(actor));
   int result;
 
   result = 1;
   if ( *(uint8_t *)(a1 + 73) == 0 )
-    return sub_C16830(a2) ^ 1;
+    return (sub_C16830(a2) ^ 1) != 0;
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_972A00  (binary VA: 0x972a00)
-// Original: sub_972A00
-// ----------------------------------------------------------------------------
-int sub_972A00(int a1)
+// Binary VA: 0x972a00
+int32_t WantedLevelManager::GetCurrentEscapeTimeoutMs() const
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int v1;
   int v2;
   unsigned int v3;
@@ -753,12 +619,10 @@ int sub_972A00(int a1)
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_972AB0  (binary VA: 0x972ab0)
-// Original: sub_972AB0
-// ----------------------------------------------------------------------------
-bool sub_972AB0(int a1)
+// Binary VA: 0x972ab0
+bool WantedLevelManager::IsEscapeTimerActive() const
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int v1;
   int v2;
   unsigned int v3;
@@ -790,12 +654,10 @@ bool sub_972AB0(int a1)
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_972B50  (binary VA: 0x972b50)
-// Original: sub_972B50
-// ----------------------------------------------------------------------------
-int sub_972B50(int a1, int a2)
+// Binary VA: 0x972b50
+int32_t WantedLevelManager::GetEscapeTimeoutMs(int32_t a2) const
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int result;
 
   result = 0;
@@ -804,12 +666,10 @@ int sub_972B50(int a1, int a2)
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_972B90  (binary VA: 0x972b90)
-// Original: sub_972B90
-// ----------------------------------------------------------------------------
-int sub_972B90(int a1)
+// Binary VA: 0x972b90
+bool WantedLevelManager::DoesCurrentLevelRamTarget() const
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int v1;
   int v2;
   unsigned int v3;
@@ -821,7 +681,7 @@ int sub_972B90(int a1)
     v2 = 0;
     result = 0;
     if ( dword_20D94A0 != 0 )
-      return *(uint8_t *)(dword_20D9490 + 60 * v2 + 52);
+      return 0 != *(uint8_t *)(dword_20D9490 + 60 * v2 + 52);
   }
   else
   {
@@ -837,31 +697,27 @@ int sub_972B90(int a1)
     }
     result = 0;
     if ( v3 > v2 )
-      return *(uint8_t *)(dword_20D9490 + 60 * v2 + 52);
+      return 0 != *(uint8_t *)(dword_20D9490 + 60 * v2 + 52);
   }
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_972C30  (binary VA: 0x972c30)
-// Original: sub_972C30
-// ----------------------------------------------------------------------------
-int sub_972C30(int a1, int a2)
+// Binary VA: 0x972c30
+bool WantedLevelManager::DoesLevelRamTarget(int32_t a2) const
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int result;
 
   result = 0;
   if ( a2 >= 0 && a2 < (unsigned int)dword_20D94A0 )
-    return *(uint8_t *)(dword_20D9490 + 60 * a2 + 52);
+    return 0 != *(uint8_t *)(dword_20D9490 + 60 * a2 + 52);
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_972C70  (binary VA: 0x972c70)
-// Original: sub_972C70
-// ----------------------------------------------------------------------------
-int sub_972C70(int a1)
+// Binary VA: 0x972c70
+void WantedLevelManager::RefreshPoliceConnectionsModifier()
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   void *v1;
 
   if ( byte_20D4D00 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D00) != 0 )
@@ -874,47 +730,33 @@ int sub_972C70(int a1)
   if ( byte_20D4D24 == 0 )
     v1 = &unk_20D4D20;
   *(float *)(a1 + 76) = sub_8182E0((int)(uintptr_t)(v1), "Wanted_PoliceConnections", 0);
-  return a1;
+  return;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_972D30  (binary VA: 0x972d30)
-// Original: sub_972D30
-// ----------------------------------------------------------------------------
-int sub_972D30(int a1)
+// Binary VA: 0x972d30
+void WantedLevelManager::NotifyPlayerSpotted(const Character *spotter)
 {
+  (void)spotter;
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   *(uint8_t *)(a1 + 71) = 1;
   *(uint8_t *)(a1 + 72) = 1;
-  return a1;
+  return;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_972D40  (binary VA: 0x972d40)
-// Original: sub_972D40
-// ----------------------------------------------------------------------------
-int sub_972D40(int a1)
+// Binary VA: 0x972d40
+void WantedLevelManager::Unknown_972D40(void *outString) const
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(outString));
   int v2;
 
   g4_std::string::construct_from_cstr(a1, (char *)&unk_1B15112, (int)(uintptr_t)(&v2));
-  return a1;
+  return;
 }
 
-// ----------------------------------------------------------------------------
-// Function: nullsub_391  (binary VA: 0x972d98)
-// Original: nullsub_391
-// ----------------------------------------------------------------------------
-void nullsub_391()
+// Binary VA: 0x972da0
+int32_t WantedLevelManager::GetCurrentMaxCops() const
 {
-  ;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_972DA0  (binary VA: 0x972da0)
-// Original: sub_972DA0
-// ----------------------------------------------------------------------------
-int sub_972DA0(int a1)
-{
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int v1;
   int v2;
   int v3;
@@ -927,12 +769,10 @@ int sub_972DA0(int a1)
   return *(uint32_t *)(v1 + v3 + 32);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_972E10  (binary VA: 0x972e10)
-// Original: sub_972E10
-// ----------------------------------------------------------------------------
-long double sub_972E10(int a1)
+// Binary VA: 0x972e10
+float WantedLevelManager::GetCurrentVehicleCopRatio() const
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   uint8_t *v1;
   float v2; // xmm0_4
   int v4;
@@ -986,14 +826,12 @@ long double sub_972E10(int a1)
   return v2;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_972F80  (binary VA: 0x972f80)
-// Original: sub_972F80
-// ----------------------------------------------------------------------------
-long double sub_972F80(int a1)
+// Binary VA: 0x972f80
+float WantedLevelManager::GetCurrentOnFootCopRatio() const
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   uint8_t *v1;
-  long double result; // fst7
+  float result; // fst7
   int v3;
   int v4;
   int v5;
@@ -1011,12 +849,12 @@ long double sub_972F80(int a1)
     __cxa_atexit((void (*)(void *))sub_5BEE10, &unk_20D4D80, &unk_20D1280);
   }
   v1 = nullptr;
-  result = 1.0;
+  result = 1.0f;
   if ( byte_20D4D84 == 0 )
     v1 = (uint8_t *)(&unk_20D4D80);
   if ( v1[184] != 0 )
   {
-    result = (float)1.0;
+    result = 1.0f;
     if ( sub_8F0680() != 0 )
     {
       v3 = sub_8F0680();
@@ -1045,12 +883,10 @@ long double sub_972F80(int a1)
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_973100  (binary VA: 0x973100)
-// Original: sub_973100
-// ----------------------------------------------------------------------------
-int sub_973100(int a1)
+// Binary VA: 0x973100
+int32_t WantedLevelManager::GetTargetOnFootCopCount() const
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int v1;
   int v2;
   int v3;
@@ -1136,12 +972,10 @@ LABEL_4:
   return v7;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_973370  (binary VA: 0x973370)
-// Original: sub_973370
-// ----------------------------------------------------------------------------
-int sub_973370(int a1)
+// Binary VA: 0x973370
+int32_t WantedLevelManager::GetTargetVehicleCopCount() const
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int v1;
   int v2;
   int v3;
@@ -1254,11 +1088,8 @@ LABEL_9:
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_973650  (binary VA: 0x973650)
-// Original: sub_973650
-// ----------------------------------------------------------------------------
-int sub_973650(int a1, int a2)
+// Binary VA: 0x973650
+int32_t WantedLevelManager::GetMinMayhemPointsForLevel(int32_t a2) const
 {
   int result;
 
@@ -1268,11 +1099,8 @@ int sub_973650(int a1, int a2)
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_973680  (binary VA: 0x973680)
-// Original: sub_973680
-// ----------------------------------------------------------------------------
-int sub_973680()
+// Binary VA: 0x973680
+int32_t WantedLevelManager::GetMinMayhemPoints() const
 {
   int result;
 
@@ -1282,11 +1110,8 @@ int sub_973680()
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_9736B0  (binary VA: 0x9736b0)
-// Original: sub_9736B0
-// ----------------------------------------------------------------------------
-int sub_9736B0()
+// Binary VA: 0x9736b0
+int32_t WantedLevelManager::GetMaxMayhemPoints() const
 {
   int result;
   unsigned int v1;
@@ -1298,20 +1123,14 @@ int sub_9736B0()
   return result;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_973700  (binary VA: 0x973700)
-// Original: sub_973700
-// ----------------------------------------------------------------------------
-int sub_973700()
+// Binary VA: 0x973700
+int32_t WantedLevelManager::GetMaxWantedLevel() const
 {
   return dword_20D94A0 - 1;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_973720  (binary VA: 0x973720)
-// Original: sub_973720
-// ----------------------------------------------------------------------------
-void * sub_973720(int a1, int a2)
+// Binary VA: 0x973720
+void *WantedLevelManager::PickRandomSpawnFromGroupId(int32_t a2) const
 {
   void *v2;
   void *v3;
@@ -1333,12 +1152,10 @@ void * sub_973720(int a1, int a2)
   return v3;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_973810  (binary VA: 0x973810)
-// Original: sub_973810
-// ----------------------------------------------------------------------------
-void * sub_973810(int a1)
+// Binary VA: 0x973810
+void *WantedLevelManager::PickRandomOnFootCopSpawn() const
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int v1;
   int v2;
   int v3;
@@ -1367,12 +1184,10 @@ void * sub_973810(int a1)
   return v5;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_973930  (binary VA: 0x973930)
-// Original: sub_973930
-// ----------------------------------------------------------------------------
-void * sub_973930(int a1)
+// Binary VA: 0x973930
+void *WantedLevelManager::PickRandomVehicleCopSpawn() const
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int v1;
   int v2;
   int v3;
@@ -1401,21 +1216,16 @@ void * sub_973930(int a1)
   return v5;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_973A50  (binary VA: 0x973a50)
-// Original: sub_973A50
-// ----------------------------------------------------------------------------
-int sub_973A50(int a1, int a2)
+// Binary VA: 0x973a50
+const char *WantedLevelManager::GetSpawnGroupName(int32_t a2) const
 {
-  return *(uint32_t *)(dword_20D8F70 + 12 * a2 + 8);
+  return *reinterpret_cast<const char *const *>(dword_20D8F70 + 12 * a2 + 8);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_973A80  (binary VA: 0x973a80)
-// Original: sub_973A80
-// ----------------------------------------------------------------------------
-long double sub_973A80(int a1)
+// Binary VA: 0x973a80
+float WantedLevelManager::GetCurrentSearchRadiusMeters() const
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int v1;
   int v2;
   int v3;
@@ -1428,30 +1238,22 @@ long double sub_973A80(int a1)
   return (float)*(int *)(v1 + v3 + 12);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_973AF0  (binary VA: 0x973af0)
-// Original: sub_973AF0
-// ----------------------------------------------------------------------------
-int sub_973AF0()
+// Binary VA: 0x973af0
+int32_t WantedLevelManager::GetStuckDespawnTimeoutMs() const
 {
   return 15000;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_973B00  (binary VA: 0x973b00)
-// Original: sub_973B00
-// ----------------------------------------------------------------------------
-long double sub_973B00()
+// Binary VA: 0x973b00
+float WantedLevelManager::GetStuckDespawnMoveThresholdSqCm() const
 {
-  return 25.0;
+  return 25.0f;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_973B20  (binary VA: 0x973b20)
-// Original: sub_973B20
-// ----------------------------------------------------------------------------
-long double sub_973B20(int a1)
+// Binary VA: 0x973b20
+float WantedLevelManager::GetCurrentStuckDespawnRadiusSqCm() const
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int v1;
   int v2;
   int v3;
@@ -1466,12 +1268,10 @@ long double sub_973B20(int a1)
   return (float)(v4 * v4);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_973BA0  (binary VA: 0x973ba0)
-// Original: sub_973BA0
-// ----------------------------------------------------------------------------
-int sub_973BA0(int a1)
+// Binary VA: 0x973ba0
+bool WantedLevelManager::ShouldCurrentLevelSpawnRoadBlocks() const
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   int v1;
   int v2;
   int v3;
@@ -1481,33 +1281,25 @@ int sub_973BA0(int a1)
   v3 = 0;
   if ( v2 >= 0 && v2 < (unsigned int)dword_20D94A0 )
     v3 = 60 * sub_BDEDA0(a1 + 16);
-  return *(uint8_t *)(v1 + v3 + 53);
+  return 0 != *(uint8_t *)(v1 + v3 + 53);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_973C10  (binary VA: 0x973c10)
-// Original: sub_973C10
-// ----------------------------------------------------------------------------
-long double sub_973C10(float a1)
+// Binary VA: 0x973c10
+float WantedLevelManager::MetersToSquaredCentimeters(float a1)
 {
   return (float)((float)(100.0 * a1) * (float)(100.0 * a1));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_973C40  (binary VA: 0x973c40)
-// Original: sub_973C40
-// ----------------------------------------------------------------------------
-long double sub_973C40(float a1)
+// Binary VA: 0x973c40
+float WantedLevelManager::SquaredCentimetersToMeters(float a1)
 {
   return (float)(fsqrt(a1) * 0.01f);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_973C70  (binary VA: 0x973c70)
-// Original: sub_973C70
-// ----------------------------------------------------------------------------
-int sub_973C70(uint32_t *a1)
+// Binary VA: 0x973c70
+void WantedLevelManager::RecordCrimeAlert()
 {
+  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
   int result;
   int v2;
   uint32_t v3[4];
@@ -1519,25 +1311,22 @@ int sub_973C70(uint32_t *a1)
   a1[26] = v3[2];
   result = dword_20DDD80;
   a1[27] = dword_20DDD80;
-  return result;
+  return;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_973CE0  (binary VA: 0x973ce0)
-// Original: sub_973CE0
-// ----------------------------------------------------------------------------
-int sub_973CE0(int a1)
+// Binary VA: 0x973ce0
+void WantedLevelManager::ClearCrimeAlert()
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
   *(uint32_t *)(a1 + 108) = 0;
-  return a1;
+  return;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_973CF0  (binary VA: 0x973cf0)
-// Original: sub_973CF0
-// ----------------------------------------------------------------------------
-bool sub_973CF0(int a1, int a2)
+// Binary VA: 0x973cf0
+bool WantedLevelManager::IsWithinRecentCrimeAlert(const GameObjectInterface *entity) const
 {
+  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
+  int a2 = static_cast<int>(reinterpret_cast<uintptr_t>(entity));
   bool result;
   int v3;
   union {

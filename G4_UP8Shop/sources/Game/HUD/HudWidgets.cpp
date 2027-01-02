@@ -1,4 +1,6 @@
 #include "Core/Utils/DecompTypes.h"
+#include <new>
+#include "Game/Character/WantedLevelManager.h"
 #include "Game/HUD/HudWidgets.h"
 
 #include <cstring>
@@ -13,9 +15,9 @@ inline int *GetWantedManagerSingleton()
 {
     if (byte_20D3BA0 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D3BA0)) != 0)
     {
-        sub_971D40(&dword_20D3BC0);
+        new (&dword_20D3BC0) WantedLevelManager();
         _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D3BA0));
-        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_964D30), &dword_20D3BC0, &unk_20D1280);
+        __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
     }
     return (byte_20D3BC4 == 0) ? reinterpret_cast<int *>(&dword_20D3BC0) : nullptr;
 }
@@ -75,7 +77,7 @@ void WantedMeter::update(int dt)
 {
     (void)dt;
     int *wantedMgr = GetWantedManagerSingleton();
-    if (sub_971F30(wantedMgr) <= 0)
+    if (reinterpret_cast<WantedLevelManager *>(wantedMgr)->GetWantedLevel() <= 0)
         return;
 
     bool isFrozenOnHud = false;
@@ -84,7 +86,7 @@ void WantedMeter::update(int dt)
         isFrozenOnHud = (G4_VCALL<int>(ig, 76, "frozen", m_name, 0, 0) > 0);
 
     int *wantedMgr2 = GetWantedManagerSingleton();
-    bool isFrozenNow = (static_cast<uint8_t>(sub_972AB0(wantedMgr2)) != 0);
+    bool isFrozenNow = (static_cast<uint8_t>(reinterpret_cast<WantedLevelManager *>(wantedMgr2)->IsEscapeTimerActive()) != 0);
     if (isFrozenNow)
     {
         if (!isFrozenOnHud)
@@ -106,7 +108,7 @@ void WantedMeter::update(int dt)
 void WantedMeter::Poke()
 {
     int *wantedMgr = GetWantedManagerSingleton();
-    int wantedLevel = sub_971F30(wantedMgr);
+    int wantedLevel = reinterpret_cast<WantedLevelManager *>(wantedMgr)->GetWantedLevel();
 
     bool glowVisible = false;
     uint32_t ig = getIGraphicHud();

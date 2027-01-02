@@ -1,5 +1,7 @@
 #include "Game/Grapher/GameActorLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
+#include <new>
+#include "Game/Character/WantedLevelManager.h"
 #include "GlitchColladaLegacyDecls.h"
 #include "GlitchSceneLegacyDecls.h"
 #include "GlitchVideoLegacyDecls.h"
@@ -4668,14 +4670,14 @@ int sub_846140_ea845ea0(grapher::ActorContext::Self *a1, grapher::ActorBase::Sel
       if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
       {
         v19 = (int *)(&dword_20D3BC0);
-        sub_971D40(&dword_20D3BC0);
+        new (&dword_20D3BC0) WantedLevelManager();
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-        __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+        __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
       }
       v11 = nullptr;
       if ( byte_20D3BC4 == 0 )
         v11 = (int *)(&dword_20D3BC0);
-      v23 = (g4_cxa_guard_t *)sub_971F30(v11);
+      v23 = (g4_cxa_guard_t *)reinterpret_cast<WantedLevelManager *>(v11)->GetWantedLevel();
       Variable = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a2, 0);
       v13 = sub_837200((int)(uintptr_t)(a2), Variable, a4, v17, v18, (int)(uintptr_t)(v19), (int)(uintptr_t)(v23), (int)(uintptr_t)(v25), v26, v27, v28, a1);
       v14 = (grapher::ActorContext::Self *)((char *)v24 + (uint32_t)(uintptr_t)(v13));
@@ -4686,9 +4688,9 @@ int sub_846140_ea845ea0(grapher::ActorContext::Self *a1, grapher::ActorBase::Sel
         v14 = v20;
         if ( v15 != 0 )
         {
-          sub_971D40(&dword_20D3BC0);
+          new (&dword_20D3BC0) WantedLevelManager();
           _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-          __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+          __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
           v14 = v20;
         }
       }
@@ -4701,14 +4703,14 @@ int sub_846140_ea845ea0(grapher::ActorContext::Self *a1, grapher::ActorBase::Sel
       if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
       {
         v19 = (int *)(&dword_20D3BC0);
-        sub_971D40(&dword_20D3BC0);
+        new (&dword_20D3BC0) WantedLevelManager();
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-        __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+        __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
       }
       v8 = nullptr;
       if ( byte_20D3BC4 == 0 )
         v8 = (int *)(&dword_20D3BC0);
-      v9 = sub_971F30(v8);
+      v9 = reinterpret_cast<WantedLevelManager *>(v8)->GetWantedLevel();
       v10 = (grapher::ActorVariable::Self *)grapher::ActorBase::GetVariable(a2, 0);
       v5 = (grapher::ActorContext::Self *)(v9
                                    - (uint32_t)(uintptr_t)sub_837200(
@@ -4726,9 +4728,9 @@ int sub_846140_ea845ea0(grapher::ActorContext::Self *a1, grapher::ActorBase::Sel
                                                a1));
       if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
       {
-        sub_971D40(v22);
+        new (reinterpret_cast<void *>(v22)) WantedLevelManager();
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-        __cxa_atexit((void (*)(void *))sub_964D30, v22, &unk_20D1280);
+        __cxa_atexit(&WantedLevelManager::DestroyAtExit, v22, &unk_20D1280);
       }
       goto LABEL_5;
     case 0:
@@ -4736,9 +4738,9 @@ int sub_846140_ea845ea0(grapher::ActorContext::Self *a1, grapher::ActorBase::Sel
       v5 = sub_837200((int)(uintptr_t)(a2), v4, a4, v17, v18, (int)(uintptr_t)(v19), (int)(uintptr_t)(v21), (int)(uintptr_t)(v25), v26, v27, v28, a1);
       if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
       {
-        sub_971D40(&dword_20D3BC0);
+        new (&dword_20D3BC0) WantedLevelManager();
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-        __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+        __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
       }
 LABEL_5:
       v6 = nullptr;
@@ -4746,7 +4748,7 @@ LABEL_5:
       if ( byte_20D3BC4 == 0 )
         v6 = (int *)(&dword_20D3BC0);
 LABEL_7:
-      sub_972630(v6, obj);
+      reinterpret_cast<WantedLevelManager *>(v6)->ForceWantedLevel(static_cast<int32_t>(reinterpret_cast<uintptr_t>(obj)));
       break;
     default:
       break;

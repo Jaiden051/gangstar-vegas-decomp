@@ -1098,14 +1098,68 @@ void VFXInfo::Unload() {
     sub_A34780(this);
 }
 
+void WantedLevel::VerifyLayout() {
+    static_assert(sizeof(WantedLevel) == 60, "xmldata::structures::WantedLevel size mismatch");
+    static_assert(alignof(WantedLevel) == 4, "xmldata::structures::WantedLevel align mismatch");
+    static_assert(offsetof(WantedLevel, MayhemPoints) == 0x08, "WantedLevel::MayhemPoints");
+    static_assert(offsetof(WantedLevel, Radius) == 0x0c, "WantedLevel::Radius");
+    static_assert(offsetof(WantedLevel, StuckDespawnRadius) == 0x10, "WantedLevel::StuckDespawnRadius");
+    static_assert(offsetof(WantedLevel, AutoIncreaseTimer) == 0x14, "WantedLevel::AutoIncreaseTimer");
+    static_assert(offsetof(WantedLevel, EscapeTimeout) == 0x18, "WantedLevel::EscapeTimeout");
+    static_assert(offsetof(WantedLevel, FrozenEscapedTime) == 0x1c, "WantedLevel::FrozenEscapedTime");
+    static_assert(offsetof(WantedLevel, NumCops) == 0x20, "WantedLevel::NumCops");
+    static_assert(offsetof(WantedLevel, RatioInVehicleIfOnFoot) == 0x24, "WantedLevel::RatioInVehicleIfOnFoot");
+    static_assert(offsetof(WantedLevel, RatioInVehicleIfInVehicle) == 0x28, "WantedLevel::RatioInVehicleIfInVehicle");
+    static_assert(offsetof(WantedLevel, OnFootSpawns) == 0x2c, "WantedLevel::OnFootSpawns");
+    static_assert(offsetof(WantedLevel, VehicleSpawns) == 0x30, "WantedLevel::VehicleSpawns");
+    static_assert(offsetof(WantedLevel, WantsToRamTarget) == 0x34, "WantedLevel::WantsToRamTarget");
+    static_assert(offsetof(WantedLevel, SpawnRoadBlocks) == 0x35, "WantedLevel::SpawnRoadBlocks");
+    static_assert(offsetof(WantedLevel, StatCounter_Escape) == 0x38, "WantedLevel::StatCounter_Escape");
+}
+
+// Binary VA: 0xa21680
 void WantedLevel::Init() {
     g4r_a21680(this);
 }
+
+// Binary VA: 0xa216f0
 void WantedLevel::Load(StreamBase *stream) {
-    sub_A216F0(reinterpret_cast<uint8_t *>(this), stream);
+    uint8_t *a1 = reinterpret_cast<uint8_t *>(this);
+    void *a2 = stream;
+    uint8_t v3[13];
+
+    if ( a1[4] != 0 )
+        G4_VCALL<void>(a1, 8);
+    a1[4] = 1;
+    G4_VCALL<void>(a2, 40, a1 + 8, 4);
+    G4_VCALL<void>(a2, 40, a1 + 12, 4);
+    G4_VCALL<void>(a2, 40, a1 + 16, 4);
+    G4_VCALL<void>(a2, 40, a1 + 20, 4);
+    G4_VCALL<void>(a2, 40, a1 + 24, 4);
+    G4_VCALL<void>(a2, 40, a1 + 28, 4);
+    G4_VCALL<void>(a2, 40, a1 + 32, 4);
+    G4_VCALL<void>(a2, 40, a1 + 36, 4);
+    G4_VCALL<void>(a2, 40, a1 + 40, 4);
+    G4_VCALL<void>(a2, 40, a1 + 44, 4);
+    G4_VCALL<void>(a2, 40, a1 + 48, 4);
+    G4_VCALL<void>(a2, 40, v3, 1);
+    a1[52] = v3[0] != 0;
+    G4_VCALL<void>(a2, 40, v3, 1);
+    a1[53] = v3[0] != 0;
+    G4_VCALL<int>(a2, 40, a1 + 56, 4);
 }
+
+// Binary VA: 0xa34760
 void WantedLevel::Unload() {
-    sub_A34760(this);
+    uint8_t *a1 = reinterpret_cast<uint8_t *>(this);
+    void *(**v2)(void *);
+
+    if ( *(uint8_t *)(a1 + 4) != 0 )
+    {
+        v2 = *(void *(***)(void *))a1;
+        *(uint8_t *)(a1 + 4) = 0;
+        (*v2)(a1);
+    }
 }
 
 void MayhemAction::Init() {
@@ -1880,100 +1934,56 @@ void VerifyXmlDataSchemaLayouts() {
 }
 
 } // namespace structures
-} // namespace xmldata
 
-// ----------------------------------------------------------------------------
-// Function: sub_A216F0  (binary VA: 0xa216f0)
-// Original: sub_A216F0
-// ----------------------------------------------------------------------------
-int sub_A216F0(uint8_t *a1, void *a2)
-{
-  uint8_t v3[13];
-
-  if ( a1[4] != 0 )
-    G4_VCALL<void>(a1, 8);
-  a1[4] = 1;
-  G4_VCALL<void>(a2, 40, a1 + 8, 4);
-  G4_VCALL<void>(a2, 40, a1 + 12, 4);
-  G4_VCALL<void>(a2, 40, a1 + 16, 4);
-  G4_VCALL<void>(a2, 40, a1 + 20, 4);
-  G4_VCALL<void>(a2, 40, a1 + 24, 4);
-  G4_VCALL<void>(a2, 40, a1 + 28, 4);
-  G4_VCALL<void>(a2, 40, a1 + 32, 4);
-  G4_VCALL<void>(a2, 40, a1 + 36, 4);
-  G4_VCALL<void>(a2, 40, a1 + 40, 4);
-  G4_VCALL<void>(a2, 40, a1 + 44, 4);
-  G4_VCALL<void>(a2, 40, a1 + 48, 4);
-  G4_VCALL<void>(a2, 40, v3, 1);
-  a1[52] = v3[0] != 0;
-  G4_VCALL<void>(a2, 40, v3, 1);
-  a1[53] = v3[0] != 0;
-  return G4_VCALL<int>(a2, 40, a1 + 56, 4);
+// Binary VA: 0xa54de0
+void WantedLevelTable::Load(StreamBase *stream) {
+    reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_a54de0)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(stream)));
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_A34760  (binary VA: 0xa34760)
-// Original: sub_A34760
-// ----------------------------------------------------------------------------
-void *sub_A34760(void *a1_raw)
-{
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  void *result;
-  void *(**v2)(void *);
+// Binary VA: 0xa54f30
+void WantedLevelTable::Unload() {
+    char *v0;
+    int v1;
+    unsigned int v2;
+    char *v3;
 
-  result = a1;
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    v2 = *(void *(***)(void *))a1;
-    *(uint8_t *)(a1 + 4) = 0;
-    return (*v2)(a1);
-  }
-  return result;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_A54DE0  (binary VA: 0xa54de0)
-// Original: sub_A54DE0
-// ----------------------------------------------------------------------------
-int sub_A54DE0(int a1, int a2, int a3, int a4)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_a54de0)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_A54F30  (binary VA: 0xa54f30)
-// Original: sub_A54F30
-// ----------------------------------------------------------------------------
-void sub_A54F30()
-{
-  char *v0;
-  int v1;
-  unsigned int v2;
-  char *v3;
-
-  v0 = (char *)dword_20D9490;
-  if ( dword_20D9490 != 0 )
-  {
-    if ( dword_20D94A0 == 0 )
-      goto LABEL_6;
-    v1 = 0;
-    v2 = 0;
-    do
-    {
-      v3 = &v0[v1];
-      ++v2;
-      v1 += 60;
-      G4_VCALL<void>(v3, 8);
-      v0 = (char *)dword_20D9490;
-    }
-    while ( dword_20D94A0 > v2 );
+    v0 = (char *)dword_20D9490;
     if ( dword_20D9490 != 0 )
+    {
+        if ( dword_20D94A0 == 0 )
+            goto LABEL_6;
+        v1 = 0;
+        v2 = 0;
+        do
+        {
+            v3 = &v0[v1];
+            ++v2;
+            v1 += 60;
+            G4_VCALL<void>(v3, 8);
+            v0 = (char *)dword_20D9490;
+        }
+        while ( dword_20D94A0 > v2 );
+        if ( dword_20D9490 != 0 )
 LABEL_6:
-      opDeleteArray(v0);
-    dword_20D9490 = 0;
-    dword_20D94A0 = 0;
-  }
+            opDeleteArray(v0);
+        dword_20D9490 = 0;
+        dword_20D94A0 = 0;
+    }
 }
+
+structures::WantedLevel *WantedLevelTable::Entries() {
+    return reinterpret_cast<structures::WantedLevel *>(static_cast<uintptr_t>(dword_20D9490));
+}
+
+uint32_t WantedLevelTable::Count() {
+    return static_cast<uint32_t>(dword_20D94A0);
+}
+
+const structures::WantedLevel &WantedLevelTable::Get(int32_t level) {
+    return Entries()[level];
+}
+
+} // namespace xmldata
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-3: XmlDataSchemas) ===
 #include "Core/Utils/G4VtableBind.h"

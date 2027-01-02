@@ -1,4 +1,5 @@
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Character/WantedLevelManager.h"
 #include "GlitchCoreLegacyDecls.h"
 #include "GlitchSceneLegacyDecls.h"
 #include "GlitchVideoLegacyDecls.h"
@@ -3889,14 +3890,14 @@ int sub_C16F50(const void *a1_ptr, int a2)
       {
         if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
         {
-          sub_971D40((int)(uintptr_t)(&dword_20D3BC0));
+          new (&dword_20D3BC0) WantedLevelManager();
           _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-          __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+          __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
         }
         v4 = nullptr;
         if ( byte_20D3BC4 == 0 )
           v4 = (int *)(&dword_20D3BC0);
-        v5 = sub_971F30((int)(uintptr_t)(v4));
+        v5 = reinterpret_cast<WantedLevelManager *>(v4)->GetWantedLevel();
         if ( *(uint32_t *)(a1 + 140) != 0 )
           sub_78C580(*(uint32_t *)(a1 + 140), v5 > 0);
       }
@@ -4780,11 +4781,11 @@ int sub_C18D50(float *a1)
   v2 = dword_20DDD80 - v1;
   if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
   {
-    sub_971D40((int)(uintptr_t)(&dword_20D3BC0));
+    new (&dword_20D3BC0) WantedLevelManager();
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-    __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+    __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
   }
-  v3 = sub_973AF0();
+  v3 = WantedLevelManager::GetInstance()->GetStuckDespawnTimeoutMs();
   v4 = 0;
   if ( v2 >= v3 )
   {
@@ -4796,11 +4797,11 @@ int sub_C18D50(float *a1)
        + (float)((float)(a1[110] - v13) * (float)(a1[110] - v13));
     if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
     {
-      sub_971D40((int)(uintptr_t)(&dword_20D3BC0));
+      new (&dword_20D3BC0) WantedLevelManager();
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-      __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+      __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
     }
-    v8 = sub_973B00();
+    v8 = WantedLevelManager::GetInstance()->GetStuckDespawnMoveThresholdSqCm();
     v4 = 1;
     if ( v8 < v7 )
     {

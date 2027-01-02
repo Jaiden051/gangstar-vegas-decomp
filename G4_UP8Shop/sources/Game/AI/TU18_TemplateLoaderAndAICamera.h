@@ -303,8 +303,6 @@
 // int sub_A215C0(int a1);
 // [0xa215e0] (148 bytes) sub_A215E0
 // int sub_A215E0(int a1);
-// [0xa216f0] (379 bytes) sub_A216F0
-// int sub_A216F0(uint8_t *a1, int a2);
 // [0xa21870] (23 bytes) sub_A21870
 // int sub_A21870(int a1);
 // [0xa21890] (23 bytes) sub_A21890
@@ -809,8 +807,6 @@
 // int sub_A346E0(int a1);
 // [0xa34700] (86 bytes) sub_A34700
 // void sub_A34700(int a1);
-// [0xa34760] (30 bytes) sub_A34760
-// int sub_A34760(int a1);
 // [0xa34780] (261 bytes) sub_A34780
 // void sub_A34780(int a1);
 // [0xa34890] (86 bytes) sub_A34890
@@ -1865,10 +1861,6 @@
 // int sub_A54C30(int a1, int a2, int a3, int a4);
 // [0xa54d70] (110 bytes) sub_A54D70
 // void sub_A54D70();
-// [0xa54de0] (323 bytes) sub_A54DE0
-// int sub_A54DE0(int a1, int a2, int a3, int a4);
-// [0xa54f30] (119 bytes) sub_A54F30
-// void sub_A54F30();
 // [0xa54fb0] (317 bytes) sub_A54FB0
 // int sub_A54FB0(int a1, int a2, int a3, int a4);
 // [0xa550f0] (112 bytes) sub_A550F0

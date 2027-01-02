@@ -1,6 +1,7 @@
 #include "Game/CoreStates/PropertyAndPhysicsQuery.h"
 #include "GrapherLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Character/WantedLevelManager.h"
 #include "GlfLegacyDecls.h"
 #include "GlitchColladaLegacyDecls.h"
 #include "Game/Rendering/GameColladaFactories.h"
@@ -7416,9 +7417,9 @@ int sub_630780()
 
   if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
   {
-    sub_971D40(&dword_20D3BC0);
+    new (&dword_20D3BC0) WantedLevelManager();
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-    __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+    __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
   }
   v0 = nullptr;
   if ( byte_20D3BC4 == 0 )

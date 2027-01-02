@@ -2126,7 +2126,7 @@ extern char g4sym_960fa0[] __asm__("_Z10sub_960FA0i");
 extern char g4sym_961140[] __asm__("_ZN6g4_std35vector_PhysicsCollisionInput_0c5c6a9ConstructEPNSt6__ndk16vectorIP21PhysicsCollisionInputNS1_9allocatorIS4_EEEEPKS7_");
 extern char g4sym_961310[] __asm__("_ZN6g4_std20vector_int_id_9b89039ConstructEPNSt6__ndk16vectorIiNS1_9allocatorIiEEEEPKS5_");
 extern char g4sym_9626e0[] __asm__("_Z10sub_9626E0PjS_");
-extern char g4sym_964d30[] __asm__("_Z10sub_964D30i");
+extern char g4sym_964d30[] __asm__("_ZN18WantedLevelManagerD1Ev");
 extern char g4sym_9657f0[] __asm__("_Z10sub_9657F0i");
 extern char g4sym_966b60[] __asm__("_Z10sub_966B60iPcPi");
 extern char g4sym_9672d0[] __asm__("_Z10sub_9672D0Piiiii");
@@ -2140,12 +2140,12 @@ extern char g4sym_96bd30[] __asm__("_Z10sub_96BD30Pii");
 extern char g4sym_96c170[] __asm__("_Z10sub_96C170PPj");
 extern char g4sym_96c600[] __asm__("_Z10sub_96C600v");
 extern char g4sym_96df10[] __asm__("_Z10sub_96DF10PPv");
-extern char g4sym_971d40[] __asm__("_Z10sub_971D40i");
-extern char g4sym_971f30[] __asm__("_Z10sub_971F30i");
-extern char g4sym_9727c0[] __asm__("_Z10sub_9727C0i");
-extern char g4sym_972b90[] __asm__("_Z10sub_972B90i");
-extern char g4sym_972d30[] __asm__("_Z10sub_972D30i");
-extern char g4sym_973a80[] __asm__("_Z10sub_973A80i");
+extern char g4sym_971d40[] __asm__("_ZN18WantedLevelManagerC1Ev");
+extern char g4sym_971f30[] __asm__("_ZNK18WantedLevelManager14GetWantedLevelEv");
+extern char g4sym_9727c0[] __asm__("_ZN18WantedLevelManager16ResetWantedLevelEv");
+extern char g4sym_972b90[] __asm__("_ZNK18WantedLevelManager25DoesCurrentLevelRamTargetEv");
+extern char g4sym_972d30[] __asm__("_ZN18WantedLevelManager19NotifyPlayerSpottedEPK9Character");
+extern char g4sym_973a80[] __asm__("_ZNK18WantedLevelManager28GetCurrentSearchRadiusMetersEv");
 extern char g4sym_973dd0[] __asm__("_Z10sub_973DD0PKv");
 extern char g4sym_974130[] __asm__("_Z10sub_974130ii");
 extern char g4sym_974210[] __asm__("_Z10sub_974210Pji");
@@ -6339,7 +6339,7 @@ extern char g4rx_96d3d0[] __asm__("g4r_96d3d0");
 #define G4C_9727c0 ((char (*)(int32_t))((void *)g4sym_9727c0))
 #define G4C_972b90 ((int32_t (*)(int32_t))((void *)g4sym_972b90))
 #define G4C_972d30 ((int32_t (*)(int32_t, int32_t))((void *)g4sym_972d30))
-#define G4C_973a80 ((double (*)(int32_t))((void *)g4sym_973a80))
+#define G4C_973a80 ((float (*)(int32_t))((void *)g4sym_973a80))
 #define G4C_973dd0 ((int32_t (*)(int32_t))((void *)g4sym_973dd0))
 #define G4C_974130 ((int32_t (*)(int32_t, int32_t))((void *)g4sym_974130))
 #define G4C_974210 ((uint32_t * (*)(uint32_t *, int32_t))((void *)g4sym_974210))

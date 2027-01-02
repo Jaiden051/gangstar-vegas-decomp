@@ -1,5 +1,6 @@
 #include "Game/CoreStates/PropertyAndPhysicsQuery.h"
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Character/WantedLevelManager.h"
 #include "GlitchColladaLegacyDecls.h"
 #include "Game/Rendering/GameColladaFactories.h"
 #include "GlitchCoreLegacyDecls.h"
@@ -11860,14 +11861,14 @@ int sub_8EDFB0(uint8_t *a1)
 
   if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
   {
-    sub_971D40(&dword_20D3BC0);
+    new (&dword_20D3BC0) WantedLevelManager();
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-    __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+    __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
   }
   v1 = nullptr;
   if ( byte_20D3BC4 == 0 )
     v1 = (int *)(&dword_20D3BC0);
-  result = sub_971F30(v1);
+  result = reinterpret_cast<WantedLevelManager *>(v1)->GetWantedLevel();
   if ( result != 0 && a1[189] != 0 )
   {
     result = sub_C16830(a1);
@@ -11875,14 +11876,14 @@ int sub_8EDFB0(uint8_t *a1)
     {
       if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
       {
-        sub_971D40(&dword_20D3BC0);
+        new (&dword_20D3BC0) WantedLevelManager();
         _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-        __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+        __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
       }
       v3 = nullptr;
       if ( byte_20D3BC4 == 0 )
         v3 = (int *)(&dword_20D3BC0);
-      return sub_972D30(v3);
+      { reinterpret_cast<WantedLevelManager *>(v3)->NotifyPlayerSpotted(reinterpret_cast<const Character *>(a1)); return 0; }
     }
   }
   return result;
@@ -11936,14 +11937,14 @@ int sub_8EE8F0(const void *a1_ptr, char a2)
   }
   if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
   {
-    sub_971D40(&dword_20D3BC0);
+    new (&dword_20D3BC0) WantedLevelManager();
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-    __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+    __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
   }
   v5 = nullptr;
   if ( byte_20D3BC4 == 0 )
     v5 = (int *)(&dword_20D3BC0);
-  result = sub_971F30(v5);
+  result = reinterpret_cast<WantedLevelManager *>(v5)->GetWantedLevel();
   if ( result > 0 )
   {
     G4_VCALL<void>(a1, 356);
@@ -11951,9 +11952,9 @@ int sub_8EE8F0(const void *a1_ptr, char a2)
     G4_VCALL<void>(a1, 120, 189, 1);
     if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
     {
-      sub_971D40(&dword_20D3BC0);
+      new (&dword_20D3BC0) WantedLevelManager();
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-      __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+      __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
     }
     v6 = nullptr;
     if ( byte_20D3BC4 == 0 )
@@ -12922,14 +12923,14 @@ int sub_8F1100(int a1, int a2)
 
   if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
   {
-    sub_971D40(&dword_20D3BC0);
+    new (&dword_20D3BC0) WantedLevelManager();
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-    __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+    __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
   }
   v2 = nullptr;
   if ( byte_20D3BC4 == 0 )
     v2 = (int *)(&dword_20D3BC0);
-  if ( (uint8_t)sub_9729B0(v2, a2) != 0 && a2 != 0 && *(uint32_t *)(*(uint32_t *)(a2 + 408) - 12) != 0 )
+  if ( (uint8_t)reinterpret_cast<WantedLevelManager *>(v2)->CanActorTriggerWanted(reinterpret_cast<const LevelObject *>(static_cast<uintptr_t>(a2))) != 0 && a2 != 0 && *(uint32_t *)(*(uint32_t *)(a2 + 408) - 12) != 0 )
   {
     v4 = *(uint32_t *)(a2 + 404);
     if ( v4 != 0 )
@@ -12940,9 +12941,9 @@ int sub_8F1100(int a1, int a2)
         {
           if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
           {
-            sub_971D40(&dword_20D3BC0);
+            new (&dword_20D3BC0) WantedLevelManager();
             _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-            __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+            __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
           }
           v5 = nullptr;
           obj = byte_9 + 2;
@@ -12953,9 +12954,9 @@ int sub_8F1100(int a1, int a2)
         {
           if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
           {
-            sub_971D40(&dword_20D3BC0);
+            new (&dword_20D3BC0) WantedLevelManager();
             _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-            __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+            __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
           }
           v5 = nullptr;
           obj = byte_9 + 1;
@@ -12966,14 +12967,14 @@ int sub_8F1100(int a1, int a2)
         {
           if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
           {
-            sub_971D40(&dword_20D3BC0);
+            new (&dword_20D3BC0) WantedLevelManager();
             _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-            __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+            __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
           }
           v6 = nullptr;
           if ( byte_20D3BC4 == 0 )
             v6 = (int *)(&dword_20D3BC0);
-          if ( sub_971F30(v6) == 0 && (unsigned int)dword_20D95C0 > 0x71 )
+          if ( reinterpret_cast<WantedLevelManager *>(v6)->GetWantedLevel() == 0 && (unsigned int)dword_20D95C0 > 0x71 )
           {
             v7 = *(uint32_t **)(a1 + 5484);
             if ( v7 != nullptr
@@ -12994,9 +12995,9 @@ int sub_8F1100(int a1, int a2)
           {
             if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
             {
-              sub_971D40(&dword_20D3BC0);
+              new (&dword_20D3BC0) WantedLevelManager();
               _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-              __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+              __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
             }
             v9 = nullptr;
             obja = &loc_6 + 1;
@@ -13007,9 +13008,9 @@ int sub_8F1100(int a1, int a2)
           {
             if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
             {
-              sub_971D40(&dword_20D3BC0);
+              new (&dword_20D3BC0) WantedLevelManager();
               _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-              __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+              __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
             }
             v9 = nullptr;
             obja = &loc_6;
@@ -13051,14 +13052,14 @@ int sub_8F15B0(int a1, int a2)
 
   if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
   {
-    sub_971D40(&dword_20D3BC0);
+    new (&dword_20D3BC0) WantedLevelManager();
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-    __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+    __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
   }
   v2 = nullptr;
   if ( byte_20D3BC4 == 0 )
     v2 = (int *)(&dword_20D3BC0);
-  result = sub_9729B0(v2, a2);
+  result = reinterpret_cast<WantedLevelManager *>(v2)->CanActorTriggerWanted(reinterpret_cast<const LevelObject *>(static_cast<uintptr_t>(a2)));
   if ( (uint8_t)result != 0 && a2 != 0 )
   {
     result = *(uint32_t *)(*(uint32_t *)(a2 + 408) - 12);
@@ -13074,9 +13075,9 @@ int sub_8F15B0(int a1, int a2)
           {
             if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
             {
-              sub_971D40(&dword_20D3BC0);
+              new (&dword_20D3BC0) WantedLevelManager();
               _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-              __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+              __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
             }
             v4 = nullptr;
             obj = &dword_0 + 3;
@@ -13087,9 +13088,9 @@ int sub_8F15B0(int a1, int a2)
           {
             if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
             {
-              sub_971D40(&dword_20D3BC0);
+              new (&dword_20D3BC0) WantedLevelManager();
               _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-              __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+              __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
             }
             v4 = nullptr;
             obj = &dword_0 + 2;
@@ -13120,22 +13121,22 @@ void sub_8F1790(int a1, uint8_t *a2)
     v2 = G4_VCALL<int>(a2, 456);
     if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
     {
-      sub_971D40(&dword_20D3BC0);
+      new (&dword_20D3BC0) WantedLevelManager();
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-      __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+      __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
     }
     v3 = nullptr;
     if ( byte_20D3BC4 == 0 )
       v3 = (int *)(&dword_20D3BC0);
-    if ( (uint8_t)sub_9729B0(v3, a2) != 0 )
+    if ( (uint8_t)reinterpret_cast<WantedLevelManager *>(v3)->CanActorTriggerWanted(reinterpret_cast<const LevelObject *>(a2)) != 0 )
     {
       if ( a2[189] != 0 )
       {
         if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
         {
-          sub_971D40(&dword_20D3BC0);
+          new (&dword_20D3BC0) WantedLevelManager();
           _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-          __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+          __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
         }
         v4 = nullptr;
         obj = &dword_0 + 1;
@@ -13146,9 +13147,9 @@ void sub_8F1790(int a1, uint8_t *a2)
       {
         if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
         {
-          sub_971D40(&dword_20D3BC0);
+          new (&dword_20D3BC0) WantedLevelManager();
           _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-          __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+          __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
         }
         v4 = nullptr;
         obj = nullptr;
@@ -13176,14 +13177,14 @@ int sub_8F1990(int a1, int a2)
 
   if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
   {
-    sub_971D40(&dword_20D3BC0);
+    new (&dword_20D3BC0) WantedLevelManager();
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-    __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+    __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
   }
   v2 = nullptr;
   if ( byte_20D3BC4 == 0 )
     v2 = (int *)(&dword_20D3BC0);
-  result = sub_9729B0(v2, a2);
+  result = reinterpret_cast<WantedLevelManager *>(v2)->CanActorTriggerWanted(reinterpret_cast<const LevelObject *>(static_cast<uintptr_t>(a2)));
   if ( (uint8_t)result != 0 && a2 != 0 )
   {
     result = *(uint32_t *)(*(uint32_t *)(a2 + 408) - 12);
@@ -13198,9 +13199,9 @@ int sub_8F1990(int a1, int a2)
           {
             if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
             {
-              sub_971D40(&dword_20D3BC0);
+              new (&dword_20D3BC0) WantedLevelManager();
               _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-              __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+              __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
             }
             v4 = nullptr;
             obj = byte_9;
@@ -13211,9 +13212,9 @@ int sub_8F1990(int a1, int a2)
           {
             if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
             {
-              sub_971D40(&dword_20D3BC0);
+              new (&dword_20D3BC0) WantedLevelManager();
               _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-              __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+              __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
             }
             v4 = nullptr;
             obj = &byte_8;
@@ -13274,14 +13275,14 @@ int sub_8F1C00(int a1, int a2, float a3)
 
   if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
   {
-    sub_971D40(&dword_20D3BC0);
+    new (&dword_20D3BC0) WantedLevelManager();
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-    __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+    __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
   }
   v3 = nullptr;
   if ( byte_20D3BC4 == 0 )
     v3 = (int *)(&dword_20D3BC0);
-  result = sub_9729B0(v3, a2);
+  result = reinterpret_cast<WantedLevelManager *>(v3)->CanActorTriggerWanted(reinterpret_cast<const LevelObject *>(static_cast<uintptr_t>(a2)));
   if ( (uint8_t)result != 0 && a2 != 0 )
   {
     result = *(uint32_t *)(*(uint32_t *)(a2 + 408) - 12);
@@ -13299,9 +13300,9 @@ int sub_8F1C00(int a1, int a2, float a3)
             {
               if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
               {
-                sub_971D40(&dword_20D3BC0);
+                new (&dword_20D3BC0) WantedLevelManager();
                 _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-                __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+                __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
               }
               v5 = nullptr;
               obj = &loc_4 + 1;
@@ -13314,9 +13315,9 @@ int sub_8F1C00(int a1, int a2, float a3)
           {
             if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
             {
-              sub_971D40(&dword_20D3BC0);
+              new (&dword_20D3BC0) WantedLevelManager();
               _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-              __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+              __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
             }
             v5 = nullptr;
             obj = &loc_4;
@@ -42474,14 +42475,14 @@ LABEL_40:
   G4_VCALL<void>(v66, 20);
   if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
   {
-    sub_971D40(&dword_20D3BC0);
+    new (&dword_20D3BC0) WantedLevelManager();
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-    __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+    __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
   }
   v67 = nullptr;
   if ( byte_20D3BC4 == 0 )
     v67 = (int *)(&dword_20D3BC0);
-  result = sub_973CF0(v67, a1);
+  result = reinterpret_cast<WantedLevelManager *>(v67)->IsWithinRecentCrimeAlert(reinterpret_cast<const GameObjectInterface *>(a1));
   if ( (uint8_t)result != 0 )
     return sub_9845E0(a1);
   return result;

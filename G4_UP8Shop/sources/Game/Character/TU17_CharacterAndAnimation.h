@@ -11,10 +11,6 @@
 // Function Table in Translation Unit:
 // [0x963a10] (4874 bytes) sub_963A10
 // const char *sub_963A10();
-// [0x964d20] (7 bytes) sub_964D20
-// int sub_964D20(int a1);
-// [0x964d30] (37 bytes) sub_964D30
-// int sub_964D30(int a1);
 // [0x964d60] (26 bytes) sub_964D60
 // uint32_t *sub_964D60(uint32_t *a1, uint32_t *a2);
 // [0x964d80] (12 bytes) sub_964D80
@@ -119,10 +115,6 @@
 // int sub_9656D0(int a1);
 // [0x965730] (102 bytes) sub_965730
 // int sub_965730(int a1, int a2, uint8_t a3, int a4);
-// [0x9657a0] (7 bytes) sub_9657A0
-// int sub_9657A0(int a1);
-// [0x9657b0] (55 bytes) sub_9657B0
-// void sub_9657B0(uint32_t *a1);
 // [0x9657f0] (75 bytes) sub_9657F0
 // int (**sub_9657F0(int a1))(int);
 // [0x965840] (124 bytes) sub_965840
@@ -223,8 +215,6 @@
 // float *sub_968570(float *a1, float *a2);
 // [0x9685e0] (150 bytes) sub_9685E0
 // unsigned int sub_9685E0(int a1);
-// [0x968680] (465 bytes) sub_968680
-// void sub_968680();
 // [0x968860] (200 bytes) sub_968860
 // int sub_968860(int a1, float a2);
 // [0x968930] (1862 bytes) sub_968930
@@ -401,100 +391,6 @@
 // int sub_971920(int a1);
 // [0x971990] (943 bytes) sub_971990
 // long double sub_971990(int a1, int a2);
-// [0x971d40] (401 bytes) sub_971D40
-// void sub_971D40(int a1);
-// [0x971ee0] (33 bytes) sub_971EE0
-// bool sub_971EE0(int a1, int a2);
-// [0x971f10] (30 bytes) sub_971F10
-// bool sub_971F10(int a1, int a2);
-// [0x971f30] (77 bytes) sub_971F30
-// int sub_971F30(int a1);
-// [0x971f80] (866 bytes) sub_971F80
-// char sub_971F80(uint32_t *a1, int a2);
-// [0x9722f0] (7 bytes) sub_9722F0
-// int sub_9722F0(int a1, int a2);
-// [0x972300] (807 bytes) sub_972300
-// char sub_972300(int a1, int a2);
-// [0x972630] (100 bytes) sub_972630
-// char sub_972630(uint32_t *a1, int a2);
-// [0x9726a0] (270 bytes) sub_9726A0
-// int sub_9726A0(int a1, int a2);
-// [0x9727c0] (67 bytes) sub_9727C0
-// char sub_9727C0(int a1);
-// [0x972810] (138 bytes) sub_972810
-// char sub_972810(uint32_t *a1);
-// [0x9728a0] (130 bytes) sub_9728A0
-// char sub_9728A0(uint32_t *a1);
-// [0x972930] (108 bytes) sub_972930
-// int sub_972930(int a1, int a2, int a3);
-// [0x9729a0] (13 bytes) sub_9729A0
-// int sub_9729A0(int a1);
-// [0x9729b0] (52 bytes) sub_9729B0
-// int sub_9729B0(int a1, int a2);
-// [0x972a00] (162 bytes) sub_972A00
-// int sub_972A00(int a1);
-// [0x972ab0] (146 bytes) sub_972AB0
-// bool sub_972AB0(int a1);
-// [0x972b50] (63 bytes) sub_972B50
-// int sub_972B50(int a1, int a2);
-// [0x972b90] (146 bytes) sub_972B90
-// int sub_972B90(int a1);
-// [0x972c30] (49 bytes) sub_972C30
-// int sub_972C30(int a1, int a2);
-// [0x972c70] (177 bytes) sub_972C70
-// int sub_972C70(int a1);
-// [0x972d30] (15 bytes) sub_972D30
-// int sub_972D30(int a1);
-// [0x972d40] (70 bytes) sub_972D40
-// int sub_972D40(int a1);
-// [0x972d98] (1 bytes) nullsub_391
-// void nullsub_391();
-// [0x972da0] (98 bytes) sub_972DA0
-// int sub_972DA0(int a1);
-// [0x972e10] (363 bytes) sub_972E10
-// long double sub_972E10(int a1);
-// [0x972f80] (371 bytes) sub_972F80
-// long double sub_972F80(int a1);
-// [0x973100] (615 bytes) sub_973100
-// int sub_973100(int a1);
-// [0x973370] (733 bytes) sub_973370
-// int sub_973370(int a1);
-// [0x973650] (48 bytes) sub_973650
-// int sub_973650(int a1, int a2);
-// [0x973680] (37 bytes) sub_973680
-// int sub_973680();
-// [0x9736b0] (49 bytes) sub_9736B0
-// int sub_9736B0();
-// [0x973700] (23 bytes) sub_973700
-// int sub_973700();
-// [0x973720] (225 bytes) sub_973720
-// void *sub_973720(int a1, int a2);
-// [0x973810] (281 bytes) sub_973810
-// void *sub_973810(int a1);
-// [0x973930] (281 bytes) sub_973930
-// void *sub_973930(int a1);
-// [0x973a50] (33 bytes) sub_973A50
-// int sub_973A50(int a1, int a2);
-// [0x973a80] (110 bytes) sub_973A80
-// long double sub_973A80(int a1);
-// [0x973af0] (12 bytes) sub_973AF0
-// int sub_973AF0();
-// [0x973b00] (22 bytes) sub_973B00
-// long double sub_973B00();
-// [0x973b20] (122 bytes) sub_973B20
-// long double sub_973B20(int a1);
-// [0x973ba0] (99 bytes) sub_973BA0
-// int sub_973BA0(int a1);
-// [0x973c10] (46 bytes) sub_973C10
-// long double sub_973C10(float a1);
-// [0x973c40] (42 bytes) sub_973C40
-// long double sub_973C40(float a1);
-// [0x973c70] (97 bytes) sub_973C70
-// int sub_973C70(uint32_t *a1);
-// [0x973ce0] (16 bytes) sub_973CE0
-// int sub_973CE0(int a1);
-// [0x973cf0] (160 bytes) sub_973CF0
-// bool sub_973CF0(int a1, int a2);
 // [0x973d98] (1 bytes) nullsub_392
 // void nullsub_392();
 // [0x973da8] (1 bytes) nullsub_393

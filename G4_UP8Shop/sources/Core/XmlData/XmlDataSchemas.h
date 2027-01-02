@@ -865,7 +865,23 @@ struct WantedLevel : public ::xmldata::base_struct {
     void Init() override;                   // [0] 0xa21680
     void Load(StreamBase *stream) override; // [1] 0xa216f0
     void Unload() override;                 // [2] 0xa34760
-    uint32_t m_fields08[13];              // +0x08..+0x3b
+
+    static void VerifyLayout();
+
+    int32_t MayhemPoints;              // +0x08 (init 0)
+    int32_t Radius;                    // +0x0c (meters, init 0)
+    int32_t StuckDespawnRadius;        // +0x10 (meters, init 999999)
+    int32_t AutoIncreaseTimer;         // +0x14 (ms, init 0)
+    int32_t EscapeTimeout;             // +0x18 (ms, init 0)
+    int32_t FrozenEscapedTime;         // +0x1c (ms, init 7500)
+    int32_t NumCops;                   // +0x20 (init 0)
+    float   RatioInVehicleIfOnFoot;    // +0x24 (init 0.9f)
+    float   RatioInVehicleIfInVehicle; // +0x28 (init 1.0f)
+    int32_t OnFootSpawns;              // +0x2c (index into SpawnGroupName table, init -1)
+    int32_t VehicleSpawns;             // +0x30 (index into SpawnGroupName table, init -1)
+    bool    WantsToRamTarget;          // +0x34 (init false)
+    bool    SpawnRoadBlocks;           // +0x35 (init true, +2B pad)
+    int32_t StatCounter_Escape;        // +0x38 (init -1)
 };
 
 // [106] off_2068720 (v1.0.0_MM, giv_wanted_level.xml.bin) sizeof==16, dsize==16, align==4
@@ -1341,4 +1357,15 @@ struct StructExample : public ::xmldata::base_struct {
 void VerifyXmlDataSchemaLayouts();
 
 } // namespace structures
+
+// Typed accessor and lifecycle for giv_wanted_level.xml.bin
+// (backing globals: dword_20D9490 entries ptr, dword_20D94A0 count).
+struct WantedLevelTable {
+    static void Load(StreamBase *stream);                      // 0xa54de0
+    static void Unload();                                      // 0xa54f30
+    static structures::WantedLevel *Entries();
+    static uint32_t Count();
+    static const structures::WantedLevel &Get(int32_t level);
+};
+
 } // namespace xmldata

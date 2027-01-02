@@ -2,6 +2,7 @@
 #include "Game/CoreStates/Wave24GameManagerDecls.h"
 #include "Game/Grapher/GameActorLegacyDecls.h"
 #include "Core/Utils/DecompTypes.h"
+#include "Game/Character/WantedLevelManager.h"
 #include "Game/CoreStates/Wave30GlfSubclasses.h"
 #include "GlitchCoreLegacyDecls.h"
 #include "GlitchVideoLegacyDecls.h"
@@ -3939,24 +3940,24 @@ char sub_B6A540()
 
   if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
   {
-    sub_971D40((int)(uintptr_t)(&dword_20D3BC0));
+    new (&dword_20D3BC0) WantedLevelManager();
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-    __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+    __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
   }
   v0 = nullptr;
   if ( byte_20D3BC4 == 0 )
     v0 = (int *)(&dword_20D3BC0);
-  v1 = sub_971F30((int)(uintptr_t)(v0)) - 1;
+  v1 = reinterpret_cast<WantedLevelManager *>(v0)->GetWantedLevel() - 1;
   if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
   {
-    sub_971D40((int)(uintptr_t)(&dword_20D3BC0));
+    new (&dword_20D3BC0) WantedLevelManager();
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-    __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+    __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
   }
   v2 = nullptr;
   if ( byte_20D3BC4 == 0 )
     v2 = (int *)(&dword_20D3BC0);
-  return sub_972630(v2, v1);
+  { reinterpret_cast<WantedLevelManager *>(v2)->ForceWantedLevel(v1); return 0; }
 }
 
 // ----------------------------------------------------------------------------
@@ -3971,24 +3972,24 @@ char sub_B6A660()
 
   if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
   {
-    sub_971D40((int)(uintptr_t)(&dword_20D3BC0));
+    new (&dword_20D3BC0) WantedLevelManager();
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-    __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+    __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
   }
   v0 = nullptr;
   if ( byte_20D3BC4 == 0 )
     v0 = (int *)(&dword_20D3BC0);
-  v1 = sub_971F30((int)(uintptr_t)(v0)) + 1;
+  v1 = reinterpret_cast<WantedLevelManager *>(v0)->GetWantedLevel() + 1;
   if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
   {
-    sub_971D40((int)(uintptr_t)(&dword_20D3BC0));
+    new (&dword_20D3BC0) WantedLevelManager();
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-    __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+    __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
   }
   v2 = nullptr;
   if ( byte_20D3BC4 == 0 )
     v2 = (int *)(&dword_20D3BC0);
-  return sub_972630(v2, v1);
+  { reinterpret_cast<WantedLevelManager *>(v2)->ForceWantedLevel(v1); return 0; }
 }
 
 // ----------------------------------------------------------------------------

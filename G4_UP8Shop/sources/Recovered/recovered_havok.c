@@ -4044,7 +4044,7 @@ extern char g4sym_960fa0[] __asm__("_Z10sub_960FA0i");
 extern char g4sym_962000[] __asm__("_Z10sub_962000Pji");
 extern char g4sym_962680[] __asm__("_ZN6g4_std38vector_Gangstar_Handle_VFX_fals_20ea5b7DestroyEPNSt6__ndk16vectorIN8Gangstar6HandleI3VFXLb0EEENS1_9allocatorIS6_EEEE");
 extern char g4sym_963670[] __asm__("_ZN6g4_std28vector_AmmoDefinition_4ffde813M_fill_insertEiPcjPj");
-extern char g4sym_964d30[] __asm__("_Z10sub_964D30i");
+extern char g4sym_964d30[] __asm__("_ZN18WantedLevelManagerD1Ev");
 extern char g4sym_9655c0[] __asm__("_Z10sub_9655C0ic");
 extern char g4sym_9657f0[] __asm__("_Z10sub_9657F0i");
 extern char g4sym_967b50[] __asm__("_Z10sub_967B50iPj");
@@ -4053,14 +4053,14 @@ extern char g4sym_96aa40[] __asm__("_Z10sub_96AA40ijPi");
 extern char g4sym_96aec0[] __asm__("_Z10sub_96AEC0v");
 extern char g4sym_96c600[] __asm__("_Z10sub_96C600v");
 extern char g4sym_96df10[] __asm__("_Z10sub_96DF10PPv");
-extern char g4sym_971d40[] __asm__("_Z10sub_971D40i");
-extern char g4sym_971f30[] __asm__("_Z10sub_971F30i");
-extern char g4sym_972630[] __asm__("_Z10sub_972630Pji");
-extern char g4sym_9729a0[] __asm__("_Z10sub_9729A0i");
-extern char g4sym_973810[] __asm__("_Z10sub_973810i");
-extern char g4sym_973930[] __asm__("_Z10sub_973930i");
-extern char g4sym_973b20[] __asm__("_Z10sub_973B20i");
-extern char g4sym_973ba0[] __asm__("_Z10sub_973BA0i");
+extern char g4sym_971d40[] __asm__("_ZN18WantedLevelManagerC1Ev");
+extern char g4sym_971f30[] __asm__("_ZNK18WantedLevelManager14GetWantedLevelEv");
+extern char g4sym_972630[] __asm__("_ZN18WantedLevelManager16ForceWantedLevelEi");
+extern char g4sym_9729a0[] __asm__("_ZN18WantedLevelManager17UnlockWantedLevelEv");
+extern char g4sym_973810[] __asm__("_ZNK18WantedLevelManager24PickRandomOnFootCopSpawnEv");
+extern char g4sym_973930[] __asm__("_ZNK18WantedLevelManager25PickRandomVehicleCopSpawnEv");
+extern char g4sym_973b20[] __asm__("_ZNK18WantedLevelManager32GetCurrentStuckDespawnRadiusSqCmEv");
+extern char g4sym_973ba0[] __asm__("_ZNK18WantedLevelManager33ShouldCurrentLevelSpawnRoadBlocksEv");
 extern char g4sym_973dd0[] __asm__("_Z10sub_973DD0PKv");
 extern char g4sym_974130[] __asm__("_Z10sub_974130ii");
 extern char g4sym_974210[] __asm__("_Z10sub_974210Pji");
@@ -12240,7 +12240,7 @@ extern char g4rx_9626e0[] __asm__("g4r_9626e0");
 #define G4C_9729a0 ((int32_t (*)(int32_t))((void *)g4sym_9729a0))
 #define G4C_973810 ((void * (*)(int32_t))((void *)g4sym_973810))
 #define G4C_973930 ((void * (*)(int32_t))((void *)g4sym_973930))
-#define G4C_973b20 ((double (*)(int32_t))((void *)g4sym_973b20))
+#define G4C_973b20 ((float (*)(int32_t))((void *)g4sym_973b20))
 #define G4C_973ba0 ((int32_t (*)(int32_t))((void *)g4sym_973ba0))
 #define G4C_973dd0 ((int32_t (*)(int32_t))((void *)g4sym_973dd0))
 #define G4C_974130 ((int32_t (*)(int32_t, int32_t))((void *)g4sym_974130))

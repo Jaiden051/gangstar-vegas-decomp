@@ -29667,7 +29667,7 @@ LABEL_3:
       if ( sub_8F0680() == v1 )
       {
         v5 = sub_548DD0();
-        if ( (uint8_t)sub_972B90((int)(uintptr_t)(v5)) != 0 )
+        if ( (uint8_t)reinterpret_cast<WantedLevelManager *>(v5)->DoesCurrentLevelRamTarget() != 0 )
           goto LABEL_9;
       }
       v2 = sub_5ECA00(*(uint32_t *)(a1 + 2296));
@@ -33138,7 +33138,7 @@ LABEL_9:
   v25 = v13;
   if ( v12 <= 0 )
   {
-    sub_971F80((uint32_t *)a1, 0);
+    reinterpret_cast<WantedLevelManager *>(a1)->SetWantedLevel(0);
     v7 = dword_20D94A0;
   }
   v14 = v7 - 1;
@@ -33156,7 +33156,7 @@ LABEL_9:
       if ( (--v14 & 0x80000000) != 0 )
         goto LABEL_29;
     }
-    sub_971F80((uint32_t *)a1, v14);
+    reinterpret_cast<WantedLevelManager *>(a1)->SetWantedLevel(v14);
   }
 LABEL_29:
   v17 = *(uint32_t *)(a1 + 12);
@@ -33227,9 +33227,9 @@ LABEL_4:
       return;
     if ( byte_20D3BA0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3BA0) != 0 )
     {
-      sub_968680();
+      WantedLevelManager::ConstructSingleton();
       _cxa_guard_release((g4_cxa_guard_t *)&byte_20D3BA0);
-      __cxa_atexit((void (*)(void *))sub_964D30, &dword_20D3BC0, &unk_20D1280);
+      __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
     }
     v2 = nullptr;
     if ( byte_20D3BC4 == 0 )
@@ -33309,7 +33309,7 @@ LABEL_26:
     v23 = v12;
     if ( v11 <= 0 )
     {
-      sub_971F80(v2, 0);
+      reinterpret_cast<WantedLevelManager *>(v2)->SetWantedLevel(0);
       v6 = dword_20D94A0;
     }
     v13 = v6 - 1;
@@ -33327,7 +33327,7 @@ LABEL_26:
         if ( (--v13 & 0x80000000) != 0 )
           goto LABEL_46;
       }
-      sub_971F80(v2, v13);
+      reinterpret_cast<WantedLevelManager *>(v2)->SetWantedLevel(v13);
     }
 LABEL_46:
     v16 = v2[3];

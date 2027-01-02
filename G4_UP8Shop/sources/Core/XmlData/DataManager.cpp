@@ -1,4 +1,5 @@
 #include "Game/CoreStates/Wave24GameManagerDecls.h"
+#include "Core/XmlData/XmlDataSchemas.h"
 #include "VoxLegacyDecls.h"
 #include "gameswf/GameSwfLegacyDecls.h"
 #include "jsoncpp/JsonLegacyDecls.h"
@@ -9598,7 +9599,7 @@ int xmldata::DataManager::Load(int *a1, const char *, int)
     v209 = v208;
     if ( v208 != 0 && G4_VCALL<int>(v208, 20) != 0 )
     {
-      sub_A54DE0(v209, 0, 0, 0);
+      xmldata::WantedLevelTable::Load(reinterpret_cast<StreamBase *>(static_cast<uintptr_t>(v209)));
       v1300 = reinterpret_cast<uint32_t *>(sub_B110B0(0x2D347453u));
       sub_AFC4B0(v1300, const_cast<char *>("WantedLevelZero"));
       sub_AFC4B0(v1300, const_cast<char *>("WantedLevelOne"));
