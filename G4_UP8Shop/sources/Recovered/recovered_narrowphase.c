@@ -3161,7 +3161,7 @@ int32_t g4r_1aa11e0(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3, int32_
       _mm_storel_ps(&v102, _mm_unpacklo_ps(*(__m128 *)v42, *(__m128 *)v43));
     }
     v52 = v112;
-    *((__m128 *)a1 + 6) = _mm_loadh_ps(&v103);
+    *((__m128 *)a1 + 6) = _mm_loadh_pi(_mm_loadl_ps(&v102), &v103);
     if ( G4C_165cca0(
            G4R_WORD(a1),
            (int *)&v116,
