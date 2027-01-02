@@ -9011,18 +9011,18 @@ char sub_5B57D0(int a1, int a2)
 // Function: sub_5B5800  (binary VA: 0x5b5800)
 // Original: sub_5B5800
 // ----------------------------------------------------------------------------
-int sub_5B5800(const void *a1_raw, int a2)
+uint8_t * sub_5B5800(const void *a1_raw, int a2)
 {
   const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
-  int result;
-  int v3;
+  uint8_t *result;
+  uint8_t * const *v3;
 
-  result = 0;
+  result = nullptr;
   if ( a2 >= 0 )
   {
-    v3 = *(uint32_t *)(a1 + 16);
-    if ( a2 < (unsigned int)(((int32_t)(*(uint32_t *)(a1 + 20) - v3)) >> 2) )
-      return *(uint32_t *)(v3 + 4 * a2);
+    v3 = *reinterpret_cast<uint8_t * const * const *>(a1 + 16);
+    if ( a2 < (unsigned int)(((int32_t)(*(uint32_t *)(a1 + 20) - (uint32_t)(uintptr_t)v3)) >> 2) )
+      return v3[a2];
   }
   return result;
 }
@@ -13336,12 +13336,12 @@ uint32_t * sub_5BC910(uint32_t *a1, int a2, int a3, const void *a4_ptr, const vo
 // Function: sub_5BC940  (binary VA: 0x5bc940)
 // Original: sub_5BC940
 // ----------------------------------------------------------------------------
-int sub_5BC940()
+uint8_t * sub_5BC940()
 {
-  int result;
+  uint8_t *result;
 
   result = dword_20D42D0;
-  if ( dword_20D42D0 == 0 )
+  if ( dword_20D42D0 == nullptr )
   {
     sub_C1D440();
     return dword_20D42D0;
@@ -14835,7 +14835,7 @@ const void *sub_5C1250(uint32_t *a1, uint32_t *a2, uint8_t a3)
 // ----------------------------------------------------------------------------
 int sub_5C12C0(uint8_t (***a1)(uint32_t, int, int), int a2, int *a3)
 {
-  int v3;
+  uint8_t *v3;
   int v5;
   int v6;
   int v7;
@@ -14851,14 +14851,14 @@ int sub_5C12C0(uint8_t (***a1)(uint32_t, int, int), int a2, int *a3)
         break;
       v5 = *(uint32_t *)(v5 + 48);
       if ( v5 == 0 )
-        return v3;
+        return (int)(uintptr_t)v3;
     }
     while ( 1 )
     {
       v6 = 0;
       if ( a3 != nullptr )
         v6 = *a3;
-      if ( (**a1)((uint32_t)(uintptr_t)(a1), v3, v6) != 0 )
+      if ( (**a1)((uint32_t)(uintptr_t)(a1), (int)(uintptr_t)v3, v6) != 0 )
         break;
       v7 = *(uint32_t *)(v3 + 48);
       if ( v7 == 0 )
@@ -14870,11 +14870,11 @@ int sub_5C12C0(uint8_t (***a1)(uint32_t, int, int), int a2, int *a3)
           break;
         v7 = *(uint32_t *)(v7 + 48);
         if ( v7 == 0 )
-          return v3;
+          return (int)(uintptr_t)v3;
       }
     }
   }
-  return v3;
+  return (int)(uintptr_t)v3;
 }
 
 // ----------------------------------------------------------------------------
@@ -15000,7 +15000,7 @@ int sub_5C1540(int a1, char **a2, int a3, int a4, int a5, int a6)
   int v9;
   int (*v10)(char *, int, int);
   int v11;
-  int v12;
+  uint8_t *v12;
   int v13;
   int v14;
   int v15;
@@ -15102,10 +15102,10 @@ int sub_5C1820(int a1, int (***a2)(uint32_t, int, uint32_t), uint8_t (***a3)(uin
   int v3;
   int result;
   int v5;
-  int v6;
+  uint8_t *v6;
   int v7;
   int v8;
-  int v9;
+  uint8_t *v9;
   int i;
 
   for ( i = 0; i != 96; i += 24 )
@@ -15115,7 +15115,7 @@ int sub_5C1820(int a1, int (***a2)(uint32_t, int, uint32_t), uint8_t (***a3)(uin
     if ( result != 0 )
     {
       if ( (v9 = sub_5EE7E0(*(uint32_t *)(v3 + 8))) != 0 && (**a3)((uint32_t)(uintptr_t)(a3), *(uint32_t *)(v3 + 8), 0) != 0
-        || (result = sub_5C12C0(a3, *(uint32_t *)(v3 + 8), nullptr), v9 = result, result != 0) )
+        || (result = sub_5C12C0(a3, *(uint32_t *)(v3 + 8), nullptr), v9 = (uint8_t *)(uintptr_t)result, result != 0) )
       {
         while ( 1 )
         {
@@ -15133,8 +15133,8 @@ int sub_5C1820(int a1, int (***a2)(uint32_t, int, uint32_t), uint8_t (***a3)(uin
             }
             while ( 1 )
             {
-              v7 = v6;
-              if ( (**a3)((uint32_t)(uintptr_t)(a3), v6, 0) != 0 )
+              v7 = (int)(uintptr_t)v6;
+              if ( (**a3)((uint32_t)(uintptr_t)(a3), (int)(uintptr_t)v6, 0) != 0 )
                 break;
               v8 = *(uint32_t *)(v7 + 48);
               if ( v8 == 0 )
@@ -15155,10 +15155,10 @@ int sub_5C1820(int a1, int (***a2)(uint32_t, int, uint32_t), uint8_t (***a3)(uin
 LABEL_14:
             v7 = 0;
           }
-          result = (**a2)((uint32_t)(uintptr_t)(a2), v9, 0);
+          result = (**a2)((uint32_t)(uintptr_t)(a2), (int)(uintptr_t)v9, 0);
           if ( (uint8_t)result == 0 || v7 == 0 )
             break;
-          v9 = v7;
+          v9 = (uint8_t *)(uintptr_t)v7;
         }
       }
     }
@@ -15174,15 +15174,15 @@ int sub_5C1940(int a1, int (***a2)(uint32_t, int, uint32_t), uint8_t (***a3)(uin
 {
   int result;
   int v4;
-  int v5;
+  uint8_t *v5;
   int v6;
-  int v7;
+  uint8_t *v7;
 
   result = *(uint32_t *)(a1 + 8);
   if ( result != 0 )
   {
     if ( (v7 = sub_5EE7E0(*(uint32_t *)(a1 + 8))) != 0 && (**a3)((uint32_t)(uintptr_t)(a3), *(uint32_t *)(a1 + 8), 0) != 0
-      || (result = sub_5C12C0(a3, *(uint32_t *)(a1 + 8), nullptr), v7 = result, result != 0) )
+      || (result = sub_5C12C0(a3, *(uint32_t *)(a1 + 8), nullptr), v7 = (uint8_t *)(uintptr_t)result, result != 0) )
     {
       while ( 1 )
       {
@@ -15198,7 +15198,7 @@ int sub_5C1940(int a1, int (***a2)(uint32_t, int, uint32_t), uint8_t (***a3)(uin
             if ( v4 == 0 )
               goto LABEL_12;
           }
-          while ( (**a3)((uint32_t)(uintptr_t)(a3), v5, 0) == 0 )
+          while ( (**a3)((uint32_t)(uintptr_t)(a3), (int)(uintptr_t)v5, 0) == 0 )
           {
             v6 = *(uint32_t *)(v5 + 48);
             if ( v6 == 0 )
@@ -15219,7 +15219,7 @@ int sub_5C1940(int a1, int (***a2)(uint32_t, int, uint32_t), uint8_t (***a3)(uin
 LABEL_12:
           v5 = 0;
         }
-        result = (**a2)((uint32_t)(uintptr_t)(a2), v7, 0);
+        result = (**a2)((uint32_t)(uintptr_t)(a2), (int)(uintptr_t)v7, 0);
         if ( (uint8_t)result == 0 || v5 == 0 )
           break;
         v7 = v5;
@@ -15236,14 +15236,14 @@ LABEL_12:
 int sub_5C1A50(int a1, uint8_t (***a2)(uint32_t, int, int), int a3, int a4, int *a5)
 {
   int result;
-  int v6;
+  uint8_t *v6;
   uint8_t v7;
   int v8;
   int v9;
   int v10;
   int v11;
   int v12;
-  int v13;
+  uint8_t *v13;
   int v14;
   int v15;
   int v16[4];
@@ -15253,7 +15253,7 @@ int sub_5C1A50(int a1, uint8_t (***a2)(uint32_t, int, int), int a3, int a4, int 
   if ( *(uint32_t *)(a1 + 8) != 0 )
   {
     if ( (v6 = sub_5EE7E0(*(uint32_t *)(a1 + 8))) != 0
-      && (v15 = v6, v7 = (**a2)((uint32_t)(uintptr_t)(a2), *(uint32_t *)(a1 + 8), v16[0]), v8 = v15, v7 != 0)
+      && (v15 = (int)(uintptr_t)v6, v7 = (**a2)((uint32_t)(uintptr_t)(a2), *(uint32_t *)(a1 + 8), v16[0]), v8 = v15, v7 != 0)
       || (v8 = sub_5C12C0(a2, *(uint32_t *)(a1 + 8), v16), result = 1, v8 != 0) )
     {
       v9 = *a5;
@@ -15284,8 +15284,8 @@ int sub_5C1A50(int a1, uint8_t (***a2)(uint32_t, int, int), int a3, int a4, int 
           }
           while ( 1 )
           {
-            v11 = v13;
-            if ( (**a2)((uint32_t)(uintptr_t)(a2), v13, v16[0]) != 0 )
+            v11 = (int)(uintptr_t)v13;
+            if ( (**a2)((uint32_t)(uintptr_t)(a2), (int)(uintptr_t)v13, v16[0]) != 0 )
               break;
             v14 = *(uint32_t *)(v11 + 48);
             if ( v14 == 0 )
@@ -18782,7 +18782,7 @@ int sub_5C8C20(int a1, int a2, uint8_t a3)
   int v5;
   int *v6;
   int v7;
-  int v8;
+  uint8_t *v8;
   int v10;
 
   v3 = 0;
@@ -18808,7 +18808,7 @@ int sub_5C8C20(int a1, int a2, uint8_t a3)
     if ( v5 != 0 )
       v7 = sub_5C87B0((int)(uintptr_t)(v6), v4);
     v8 = sub_5EE7E0(v7);
-    v3 = v8;
+    v3 = (int)(uintptr_t)v8;
     if ( v8 != 0 )
     {
       G4_VCALL<void>(v8, 60, a3);
@@ -18928,7 +18928,7 @@ int sub_5CB280(const void *a1_ptr, const void *a2_raw)
   int *v6;
   uint32_t *v7;
   int *v8;
-  int v9;
+  uint8_t *v9;
   char *v10;
   int *v11;
   int v13;
@@ -19018,7 +19018,7 @@ LABEL_19:
       v9 = sub_5EE7E0(v5);
       if ( v9 != 0 )
       {
-        v13 = v9;
+        v13 = (int)(uintptr_t)v9;
         if ( G4_VCALL<uint8_t>(v9, 244) == 0 )
         {
 LABEL_20:
@@ -19499,7 +19499,7 @@ int sub_5CEF10(int a1, int a2, int a3)
   int v5;
   int *v6;
   int v7;
-  int v8;
+  uint8_t *v8;
   int v9;
   int *v10;
   int v11;
@@ -19527,7 +19527,7 @@ int sub_5CEF10(int a1, int a2, int a3)
   if ( v5 != 0 )
     v7 = sub_5C87B0((int)(uintptr_t)(v6), v4);
   v8 = sub_5EE7E0(v7);
-  v9 = v8;
+  v9 = (int)(uintptr_t)v8;
   if ( v8 == 0 )
     return 0;
   v10 = (int *)G4_VCALL<int>(v8, 16);
@@ -31597,13 +31597,13 @@ int * sub_5EE750()
 // Function: sub_5EE7E0  (binary VA: 0x5ee7e0)
 // Original: sub_5EE7E0
 // ----------------------------------------------------------------------------
-int sub_5EE7E0(int a1)
+uint8_t * sub_5EE7E0(void *a1)
 {
-  int v1;
+  uint8_t *v1;
   int *v2;
 
-  v1 = a1;
-  if ( a1 != 0 )
+  v1 = static_cast<uint8_t *>(a1);
+  if ( a1 != nullptr )
   {
     v2 = (int *)G4_VCALL<int>(a1, 16);
     if ( v2 != nullptr )
@@ -31619,7 +31619,7 @@ int sub_5EE7E0(int a1)
           return v1;
       }
     }
-    return 0;
+    return nullptr;
   }
   return v1;
 }
@@ -31633,7 +31633,7 @@ int sub_5EE830(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -31696,7 +31696,7 @@ int sub_5EE9A0(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -31759,7 +31759,7 @@ int sub_5EEB10(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -31822,7 +31822,7 @@ int sub_5EEC80(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -31885,7 +31885,7 @@ int sub_5EEDF0(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -31948,7 +31948,7 @@ int sub_5EEF60(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[24];
     int _m0[2];
@@ -32015,7 +32015,7 @@ int sub_5EF0D0(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[24];
     int _m0[2];
@@ -32082,7 +32082,7 @@ int sub_5EF240(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -32145,7 +32145,7 @@ int sub_5EF3B0(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -32208,7 +32208,7 @@ int sub_5EF520(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -32271,7 +32271,7 @@ int sub_5EF690(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -32334,7 +32334,7 @@ int sub_5EF800(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -32398,7 +32398,7 @@ uint32_t * sub_5EF970(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   int v4;
   glf::Self *v5;
   int v6;
-  int v8;
+  uint8_t *v8;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -32464,7 +32464,7 @@ int sub_5EFAF0(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -32527,7 +32527,7 @@ int sub_5EFC60(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -32590,7 +32590,7 @@ int sub_5EFDD0(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -32653,7 +32653,7 @@ int sub_5EFF40(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -32716,7 +32716,7 @@ int sub_5F00B0(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -32779,7 +32779,7 @@ int sub_5F0220(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -32842,7 +32842,7 @@ int sub_5F0390(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -32905,7 +32905,7 @@ int sub_5F0500(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -32968,7 +32968,7 @@ int sub_5F0670(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -33031,7 +33031,7 @@ int sub_5F07E0(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -33094,7 +33094,7 @@ int sub_5F0950(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -33157,7 +33157,7 @@ int sub_5F0AC0(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -33220,7 +33220,7 @@ int sub_5F0C30(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -33283,7 +33283,7 @@ int sub_5F0DA0(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -33346,7 +33346,7 @@ int sub_5F0F10(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -33409,7 +33409,7 @@ int sub_5F1080(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -33472,7 +33472,7 @@ int sub_5F11F0(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];
@@ -33535,7 +33535,7 @@ int sub_5F1360(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   int result;
   int v4;
   int v5;
-  int v6;
+  uint8_t *v6;
   int v7;
   typedef int _g4_t_v8;
   typedef uint8_t _g4_t_v9[8];
@@ -33609,7 +33609,7 @@ int sub_5F1640(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   int v5;
   int v6;
   int v7;
-  typedef int _g4_t_v9;
+  typedef uint8_t *_g4_t_v9;
   typedef int _g4_t_v10;
   typedef uint8_t _g4_t_v11[8];
   typedef uint8_t _g4_t_v12[32];
@@ -33677,7 +33677,7 @@ int sub_5F18D0(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   int result;
   int v4;
   int v5;
-  int v6;
+  uint8_t *v6;
   int v7;
   typedef int _g4_t_v8;
   typedef uint8_t _g4_t_v9[8];
@@ -36756,7 +36756,7 @@ int sub_5F6BC0(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   int *v14;
   int v15;
   int v16;
-  int v18;
+  uint8_t *v18;
   union {
     alignas(16) uint8_t _g4_raw[44];
     struct { uint8_t _p[3]; uint8_t _m[8]; } _s0;
@@ -37017,7 +37017,7 @@ int sub_5F72A0(glf::Self *a1, uint32_t *a2, uint8_t *a3)
   glf::Self *v3;
   int v4;
   int v5;
-  int v7;
+  uint8_t *v7;
   union {
     alignas(4) uint8_t _g4_raw[40];
     int _m0[2];

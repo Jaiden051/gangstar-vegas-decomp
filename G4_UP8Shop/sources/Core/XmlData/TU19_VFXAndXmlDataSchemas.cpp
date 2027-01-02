@@ -37914,8 +37914,9 @@ LABEL_10:
 // Function: sub_AFC4B0  (binary VA: 0xafc4b0)
 // Original: sub_AFC4B0
 // ----------------------------------------------------------------------------
-int sub_AFC4B0(uint32_t *a1, const char *s)
+int sub_AFC4B0(void *a1_raw, const char *s)
 {
+  uint32_t *a1 = static_cast<uint32_t *>(a1_raw);
   const char *v2;
   size_t v3;
   const char *v4;
@@ -61601,9 +61602,9 @@ int sub_B40AB0(unsigned int a1)
 // ----------------------------------------------------------------------------
 int sub_B40F40(int a1)
 {
-  int v1;
+  int *v1;
 
-  v1 = (int)(uintptr_t)(sub_B110B0(a1));
+  v1 = sub_B110B0(a1);
   sub_AFC4B0(v1, "SandBuggy1");
   sub_AFC4B0(v1, "SandBuggy2");
   sub_AFC4B0(v1, "SandBuggy3");
@@ -63191,9 +63192,9 @@ int sub_B47510(unsigned int a1)
 // ----------------------------------------------------------------------------
 int sub_B478F0(int a1)
 {
-  int v1;
+  int *v1;
 
-  v1 = (int)(uintptr_t)(sub_B110B0(a1));
+  v1 = sub_B110B0(a1);
   sub_AFC4B0(v1, "EmptyFx");
   sub_AFC4B0(v1, "HandGunMuzzleFlash");
   sub_AFC4B0(v1, "FlareProMuzzleFlash");

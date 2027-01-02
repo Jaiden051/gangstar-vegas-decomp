@@ -1866,8 +1866,11 @@ int BN_BLINDING_invert(int a1, int *a2, int a3)
 // Function: BN_div  (binary VA: 0x19fed80)
 // Original: BN_div
 // ----------------------------------------------------------------------------
-int BN_div(uint32_t *a1, uint32_t *a2, int64_t a3, int *a4)
+int BN_div(uint32_t *a1, uint32_t *a2, uint32_t *a3_m, uint32_t *a4_d, int *a5_ctx)
 {
+  uint8_t *a3 = reinterpret_cast<uint8_t *>(a3_m);
+  uint8_t *a4_hi = reinterpret_cast<uint8_t *>(a4_d);
+  int *a4 = a5_ctx;
   int v4;
   int *v5;
   int v6;
@@ -1940,19 +1943,19 @@ int BN_div(uint32_t *a1, uint32_t *a2, int64_t a3, int *a4)
   unsigned int v85;
   uint32_t *v86[8];
 
-  v4 = a3;
+  v4 = (int)(uintptr_t)a3;
   v5 = a4;
   v6 = *(uint32_t *)(a3 + 4);
-  v7 = HIDWORD(a3);
+  v7 = (int)(uintptr_t)a4_hi;
   if ( v6 > 0 && *(uint32_t *)(*(uint32_t *)a3 + 4 * v6 - 4) == 0 )
   {
     v10 = 0;
     ERR_put_error(3, 107, 107, (int)(uintptr_t)(&unk_1B15112), 0);
     return v10;
   }
-  if ( (*(uint8_t *)(a3 + 16) & 4) != 0 || (*(uint8_t *)(HIDWORD(a3) + 16) & 4) != 0 )
+  if ( (*(uint8_t *)(a3 + 16) & 4) != 0 || (*(uint8_t *)(a4_hi + 16) & 4) != 0 )
   {
-    if ( *(uint32_t *)(HIDWORD(a3) + 4) == 0 )
+    if ( *(uint32_t *)(a4_hi + 4) == 0 )
     {
       v10 = 0;
       ERR_put_error(3, 138, 103, (int)(uintptr_t)(&unk_1B15112), 0);
@@ -1968,12 +1971,12 @@ int BN_div(uint32_t *a1, uint32_t *a2, int64_t a3, int *a4)
       goto LABEL_12;
     if ( v58 == nullptr )
       goto LABEL_12;
-    v46 = BN_num_bits((uint32_t *)HIDWORD(a3)) % 32;
-    if ( BN_lshift(v58, HIDWORD(a3), 32 - v46) == 0 )
+    v46 = BN_num_bits(a4_d) % 32;
+    if ( BN_lshift(v58, (int)(uintptr_t)a4_d, 32 - v46) == 0 )
       goto LABEL_12;
     v68 = 64 - v46;
     *((uint32_t *)v58 + 3) = 0;
-    if ( BN_lshift(v67, a3, 64 - v46) == 0 )
+    if ( BN_lshift(v67, (int)(uintptr_t)a3_m, 64 - v46) == 0 )
       goto LABEL_12;
     v12 = v67[1];
     v67[3] = 0;
@@ -2010,7 +2013,7 @@ LABEL_23:
           v13 += 4;
         }
         while ( v12 <= v14 + 1 );
-        v7 = HIDWORD(a3);
+        v7 = (int)(uintptr_t)a4_hi;
         v5 = a4;
       }
       v53 = v14 + 2;
@@ -2088,7 +2091,7 @@ LABEL_31:
             *v78-- = v18;
           }
           while ( v84 > v80 );
-          v4 = a3;
+          v4 = (int)(uintptr_t)a3;
         }
         v34 = v67[1];
         if ( v34 > 0 )
@@ -2139,13 +2142,13 @@ LABEL_12:
     BN_CTX_end(v5);
     return v10;
   }
-  if ( *(uint32_t *)(HIDWORD(a3) + 4) == 0 )
+  if ( *(uint32_t *)(a4_hi + 4) == 0 )
   {
     v10 = 0;
     ERR_put_error(3, 107, 103, (int)(uintptr_t)(&unk_1B15112), 0);
     return v10;
   }
-  if ( BN_ucmp((uint32_t *)a3, (uint32_t *)HIDWORD(a3)) >= 0 )
+  if ( BN_ucmp((uint32_t *)a3, a4_d) >= 0 )
   {
     BN_CTX_start((int)(uintptr_t)(a4));
     v66 = (uint32_t **)BN_CTX_get(a4);
@@ -2158,11 +2161,11 @@ LABEL_12:
     if ( v9 != nullptr && v82 != nullptr && v57 != nullptr && v66 != nullptr )
     {
       v47 = (int)(uintptr_t)(v9);
-      v51 = BN_num_bits((uint32_t *)HIDWORD(a3)) % 32;
-      if ( BN_lshift(v82, HIDWORD(a3), 32 - v51) != 0 )
+      v51 = BN_num_bits(a4_d) % 32;
+      if ( BN_lshift(v82, (int)(uintptr_t)a4_d, 32 - v51) != 0 )
       {
         v82[3] = nullptr;
-        v24 = BN_lshift(v57, a3, 64 - v51);
+        v24 = BN_lshift(v57, (int)(uintptr_t)a3_m, 64 - v51);
         v25 = (uint32_t *)v47;
         if ( v24 != 0 )
         {
@@ -2181,7 +2184,7 @@ LABEL_12:
             v79 = (*v82)[v65 - 2];
           v69 = *v57;
           v16 = v55 < (int32_t)*(uint32_t *)(v47 + 8);
-          *(uint32_t *)(v47 + 12) = *(uint32_t *)(a3 + 12) ^ *(uint32_t *)(HIDWORD(a3) + 12);
+          *(uint32_t *)(v47 + 12) = *(uint32_t *)(a3 + 12) ^ *(uint32_t *)(a4_hi + 12);
           if ( v16
             || (v40 = bn_expand2(v47, (__PAIR64__(v55, v47) + 0x100000000LL) >> 32), v25 = (uint32_t *)v47, v40 != 0) )
           {
@@ -2255,7 +2258,7 @@ LABEL_12:
                   *v73-- = v29;
                 }
                 while ( v75 < v81 );
-                v4 = a3;
+                v4 = (int)(uintptr_t)a3;
                 v5 = a4;
               }
               v42 = v57[1];
@@ -2469,7 +2472,7 @@ int BN_mod_exp_recp(uint32_t *a1, int a2, int a3, uint32_t *a4, int *a5)
       goto LABEL_21;
     }
     v6 = 0;
-    if ( BN_nnmod(v15, a2, a4, a5) != 0 )
+    if ( BN_nnmod((uint32_t *)(uintptr_t)(v15), (uint32_t *)(uintptr_t)(a2), (uint32_t *)(uintptr_t)(a4), (int *)(uintptr_t)(a5)) != 0 )
     {
       if ( *((uint32_t *)v15 + 1) != 0 )
       {
@@ -2738,7 +2741,7 @@ LABEL_5:
         if ( a2[3] != 0 || (v17 = BN_ucmp(a2, a4), v11 = (uint8_t *)s, v17 >= 0) )
         {
           v33 = v11;
-          v18 = BN_div(nullptr, v42, __SPAIR64__((unsigned int)(uintptr_t)(a4), (unsigned int)(uintptr_t)(a2)), a5);
+          v18 = BN_div(nullptr, (uint32_t *)(uintptr_t)(v42), (uint32_t *)(uintptr_t)(a2), (uint32_t *)(uintptr_t)(a4), (int *)(uintptr_t)(a5));
           v12 = 0;
           v11 = v33;
           if ( v18 == 0 )
@@ -2951,7 +2954,7 @@ LABEL_10:
       if ( a2[3] != 0 || (v29 = v9, v10 = BN_ucmp(a2, a4), v9 = v29, v10 >= 0) )
       {
         v32 = v9;
-        v13 = BN_nnmod(v9, a2, a4, a5);
+        v13 = BN_nnmod((uint32_t *)(uintptr_t)(v9), (uint32_t *)(uintptr_t)(a2), (uint32_t *)(uintptr_t)(a4), (int *)(uintptr_t)(a5));
         v12 = false;
         v11 = (uint32_t *)(v32);
         if ( v13 == 0 )
@@ -3195,7 +3198,7 @@ LABEL_43:
               else
               {
                 if ( BN_mul_word(v10, v13) == 0
-                  || BN_div(nullptr, v24, __SPAIR64__((unsigned int)(uintptr_t)(a4), (unsigned int)(uintptr_t)(v10)), a5) == 0 )
+                  || BN_div(nullptr, v24, (uint32_t *)(uintptr_t)(v10), (uint32_t *)(uintptr_t)(a4), a5) == 0 )
                 {
                   goto LABEL_43;
                 }
@@ -3227,7 +3230,7 @@ LABEL_19:
               else
               {
                 if ( BN_mul_word(v10, v14) == 0
-                  || BN_div(nullptr, v24, __SPAIR64__((unsigned int)(uintptr_t)(a4), (unsigned int)(uintptr_t)(v10)), a5) == 0 )
+                  || BN_div(nullptr, v24, (uint32_t *)(uintptr_t)(v10), (uint32_t *)(uintptr_t)(a4), a5) == 0 )
                 {
                   goto LABEL_43;
                 }
@@ -3262,7 +3265,7 @@ LABEL_50:
           v19 = false;
           if ( BN_mul_word(v10, v13) != 0 )
           {
-            v21 = BN_div(nullptr, v24, __SPAIR64__((unsigned int)(uintptr_t)(a4), (unsigned int)(uintptr_t)(v10)), a5);
+            v21 = BN_div(nullptr, v24, (uint32_t *)(uintptr_t)(v10), (uint32_t *)(uintptr_t)(a4), a5);
             v19 = false;
             v10 = (uint8_t *)(v24);
             if ( v21 != 0 )
@@ -3348,7 +3351,7 @@ int BN_mod_exp_simple(uint32_t *a1, int a2, int a3, int a4, int *a5)
   v8 = 0;
   if ( v25 != nullptr && v7 != nullptr )
   {
-    v9 = BN_nnmod(v7, a2, a4, a5);
+    v9 = BN_nnmod((uint32_t *)(uintptr_t)(v7), (uint32_t *)(uintptr_t)(a2), (uint32_t *)(uintptr_t)(a4), (int *)(uintptr_t)(a5));
     v8 = 0;
     if ( v9 != 0 )
     {
@@ -3595,7 +3598,7 @@ LABEL_8:
       {
         v35 = v11;
         v13 = 0;
-        v14 = BN_div(nullptr, v11, __SPAIR64__((unsigned int)(uintptr_t)(a6), (unsigned int)(uintptr_t)(a2)), a7);
+        v14 = BN_div(nullptr, v11, (uint32_t *)(uintptr_t)(a2), (uint32_t *)(uintptr_t)(a6), a7);
         v15 = v35;
         if ( v14 == 0 )
           goto LABEL_29;
@@ -3634,7 +3637,7 @@ LABEL_8:
         if ( a4[3] != 0 || BN_ucmp(a4, v8) >= 0 )
         {
           v36 = v56[0];
-          v18 = BN_div(nullptr, v56[0], __SPAIR64__((unsigned int)(uintptr_t)(v8), (unsigned int)(uintptr_t)(a4)), a7);
+          v18 = BN_div(nullptr, v56[0], (uint32_t *)(uintptr_t)(a4), (uint32_t *)(uintptr_t)(v8), a7);
           v13 = 0;
           v19 = v36;
           if ( v18 == 0 )
@@ -4062,7 +4065,7 @@ LABEL_11:
             v61 = v17 & 0xFFFFFFFE | v61 & 1 | 6;
             LODWORD(v39) = (uint32_t)(uintptr_t)(&v60);
             HIDWORD(v39) = (uint32_t)(uintptr_t)(v14);
-            if ( BN_div(v51, v6, v39, a4) == 0 || BN_mul(v5, v51, v44, a4) == 0 || BN_add((int)(uintptr_t)(v5), v5, v46) == 0 )
+            if ( BN_div((uint32_t *)(uintptr_t)(v51), (uint32_t *)(uintptr_t)(v6), (uint32_t *)(uintptr_t)LODWORD(v39), (uint32_t *)(uintptr_t)HIDWORD(v39), (int *)(uintptr_t)(a4)) == 0 || BN_mul(v5, v51, v44, a4) == 0 || BN_add((int)(uintptr_t)(v5), v5, v46) == 0 )
             {
               v4 = a4;
               goto LABEL_19;
@@ -4090,7 +4093,7 @@ LABEL_64:
             }
             if ( v44[3] != 0 || BN_ucmp(v44, (uint32_t *)a3) >= 0 )
             {
-              if ( BN_nnmod(v56, v44, a3, v4) == 0 )
+              if ( BN_nnmod((uint32_t *)(uintptr_t)(v56), (uint32_t *)(uintptr_t)(v44), (uint32_t *)(uintptr_t)(a3), (int *)(uintptr_t)(v4)) == 0 )
                 goto LABEL_19;
             }
             else if ( BN_copy(v56, v44) == nullptr )
@@ -4128,7 +4131,7 @@ LABEL_31:
     v62[3] = v11;
     v42 = v10;
     v63 = v10[4] & 0xFFFFFFFE | v63 & 1 | 6;
-    v13 = BN_nnmod(v10, v62, v5, a4);
+    v13 = BN_nnmod((uint32_t *)(uintptr_t)(v10), (uint32_t *)(uintptr_t)(v62), (uint32_t *)(uintptr_t)(v5), (int *)(uintptr_t)(a4));
     v10 = v42;
     if ( v13 == 0 )
       goto LABEL_19;
@@ -4159,7 +4162,7 @@ LABEL_31:
   if ( BN_copy(v21, (uint32_t *)a2) == nullptr || BN_copy(v20, (uint32_t *)a3) == nullptr )
     goto LABEL_28;
   v20[3] = nullptr;
-  if ( (v21[3] != 0 || BN_ucmp(v21, v20) >= 0) && BN_nnmod(v21, v21, v20, a4) == 0 )
+  if ( (v21[3] != 0 || BN_ucmp(v21, v20) >= 0) && BN_nnmod((uint32_t *)(uintptr_t)(v21), (uint32_t *)(uintptr_t)(v21), (uint32_t *)(uintptr_t)(v20), (int *)(uintptr_t)(a4)) == 0 )
     goto LABEL_28;
   if ( *(int *)(a3 + 4) > 0 && (**(uint8_t **)a3 & 1) != 0 && BN_num_bits((uint32_t *)a3) <= 2048 )
   {
@@ -4230,7 +4233,7 @@ LABEL_105:
     v49 = BN_num_bits(v20);
     if ( v49 != BN_num_bits(v21) + 1 )
     {
-      if ( BN_div(v45, v24, __SPAIR64__((unsigned int)(uintptr_t)(v21), (unsigned int)(uintptr_t)(v20)), a4) == 0 )
+      if ( BN_div((uint32_t *)(uintptr_t)(v45), (uint32_t *)(uintptr_t)(v24), (uint32_t *)(uintptr_t)(v20), (uint32_t *)(uintptr_t)(v21), (int *)(uintptr_t)(a4)) == 0 )
         goto LABEL_84;
       goto LABEL_48;
     }
@@ -4335,7 +4338,7 @@ LABEL_101:
   }
   if ( v47[3] != 0 || BN_ucmp(v47, (uint32_t *)a3) >= 0 )
   {
-    if ( BN_nnmod(v58, v47, a3, v4) != 0 )
+    if ( BN_nnmod((uint32_t *)(uintptr_t)(v58), (uint32_t *)(uintptr_t)(v47), (uint32_t *)(uintptr_t)(a3), (int *)(uintptr_t)(v4)) != 0 )
       goto LABEL_120;
 LABEL_28:
     v18 = nullptr;
@@ -4466,7 +4469,7 @@ LABEL_45:
           }
           if ( v10 != nullptr && (**v15 & v11 & 2) != 0 )
             v17 = -v17;
-          if ( BN_nnmod(v15, v15, v3, a3) == 0 )
+          if ( BN_nnmod((uint32_t *)(uintptr_t)(v15), (uint32_t *)(uintptr_t)(v15), (uint32_t *)(uintptr_t)(v3), (int *)(uintptr_t)(a3)) == 0 )
             goto LABEL_3;
           v3[3] = nullptr;
           if ( v15[1] == nullptr )
@@ -4499,13 +4502,13 @@ LABEL_3:
 // Function: BN_nnmod  (binary VA: 0x1a031d0)
 // Original: BN_nnmod
 // ----------------------------------------------------------------------------
-int BN_nnmod(uint32_t *a1, int64_t a2, int *a3)
+int BN_nnmod(uint32_t *a1, uint32_t *a2, uint32_t *a3, int *a4)
 {
   int v3;
   int v4;
   void *v5;
 
-  v3 = BN_div(nullptr, a1, a2, a3);
+  v3 = BN_div(nullptr, a1, a2, a3, a4);
   v4 = 0;
   if ( v3 != 0 )
   {
@@ -4513,9 +4516,9 @@ int BN_nnmod(uint32_t *a1, int64_t a2, int *a3)
     if ( a1[3] != 0 )
     {
       v5 = (void *)(((int (*)(int, int *, int *))BN_add));
-      if ( *(uint32_t *)(HIDWORD(a2) + 12) != 0 )
+      if ( a3[3] != 0 )
         v5 = (void *)(((char (*)(int, int *, int *))BN_sub));
-      return ((int (*)(uint32_t *, uint32_t *, uint32_t))v5)(a1, a1, HIDWORD(a2));
+      return ((int (*)(uint32_t *, uint32_t *, uint32_t *))v5)(a1, a1, a3);
     }
   }
   return v4;
@@ -4533,7 +4536,7 @@ int BN_mod_add(uint32_t *a1, int *a2, int *a3, unsigned int a4, int *a5)
   v5 = BN_add((int)(uintptr_t)(a1), a2, a3);
   v6 = 0;
   if ( v5 != 0 )
-    return BN_nnmod(a1, __SPAIR64__(a4, (unsigned int)(uintptr_t)(a1)), a5);
+    return BN_nnmod(a1, (uint32_t *)(uintptr_t)(a1), (uint32_t *)(uintptr_t)(a4), a5);
   return v6;
 }
 
@@ -4571,7 +4574,7 @@ int BN_mod_sub(uint32_t *a1, int *a2, int *a3, unsigned int a4, int *a5)
   v5 = BN_sub((int)(uintptr_t)(a1), a2, a3);
   v6 = 0;
   if ( v5 != 0 )
-    return BN_nnmod(a1, __SPAIR64__(a4, (unsigned int)(uintptr_t)(a1)), a5);
+    return BN_nnmod(a1, (uint32_t *)(uintptr_t)(a1), (uint32_t *)(uintptr_t)(a4), a5);
   return v6;
 }
 
@@ -4616,7 +4619,7 @@ bool BN_mod_mul(uint32_t *a1, int a2, int a3, unsigned int a4, int *a5)
     }
     if ( BN_mul(v5, a2, a3, a5) != 0 )
 LABEL_4:
-      v8 = BN_nnmod(a1, __SPAIR64__(a4, (unsigned int)(uintptr_t)(v6)), a5) != 0;
+      v8 = BN_nnmod(a1, (uint32_t *)(uintptr_t)(v6), (uint32_t *)(uintptr_t)(a4), a5) != 0;
   }
 LABEL_5:
   BN_CTX_end(a5);
@@ -4635,7 +4638,7 @@ int BN_mod_sqr(uint32_t *a1, int a2, unsigned int a3, int *a4)
   v4 = BN_sqr(a1, a2, a4);
   v5 = 0;
   if ( v4 != 0 )
-    return BN_div(nullptr, a1, __SPAIR64__(a3, (unsigned int)(uintptr_t)(a1)), a4);
+    return BN_div(nullptr, a1, (uint32_t *)(uintptr_t)(a1), (uint32_t *)(uintptr_t)(a3), a4);
   return v5;
 }
 
@@ -4651,7 +4654,7 @@ int BN_mod_lshift1(uint32_t *a1, int a2, unsigned int a3, int *a4)
   v4 = BN_lshift1(a1, a2);
   v5 = 0;
   if ( v4 != 0 )
-    return BN_nnmod(a1, __SPAIR64__(a3, (unsigned int)(uintptr_t)(a1)), a4);
+    return BN_nnmod(a1, (uint32_t *)(uintptr_t)(a1), (uint32_t *)(uintptr_t)(a3), a4);
   return v5;
 }
 
@@ -4738,7 +4741,7 @@ int BN_mod_lshift(int *a1, unsigned int a2, int a3, int *a4, int *a5)
   void **v8;
 
   v5 = 0;
-  if ( BN_nnmod(a1, __SPAIR64__((unsigned int)(uintptr_t)(a4), a2), a5) != 0 )
+  if ( BN_nnmod((uint32_t *)(uintptr_t)(a1), (uint32_t *)(uintptr_t)(a2), (uint32_t *)(uintptr_t)(a4), (int *)(uintptr_t)(a5)) != 0 )
   {
     if ( a4[3] != 0 )
     {
@@ -4926,7 +4929,7 @@ bool BN_MONT_CTX_set(unsigned int *a1, int **a2, int *a3)
           goto LABEL_6;
         }
         v11 = false;
-        if ( BN_div(v3, nullptr, __SPAIR64__(v13, (unsigned int)(uintptr_t)(v3)), a3) != 0 )
+        if ( BN_div((uint32_t *)(uintptr_t)(v3), nullptr, (uint32_t *)(uintptr_t)(v3), (uint32_t *)(uintptr_t)(v13), (int *)(uintptr_t)(a3)) != 0 )
         {
           v9 = 0;
           if ( (int)(uintptr_t)(v3[1]) > 0 )
@@ -4936,7 +4939,7 @@ bool BN_MONT_CTX_set(unsigned int *a1, int **a2, int *a3)
           BN_set_word(v10, 0);
           v11 = false;
           if ( BN_set_bit(v10, 2 * *a1) != 0 )
-            v11 = BN_div(nullptr, v10, __SPAIR64__((unsigned int)(uintptr_t)(a1 + 6), (unsigned int)(uintptr_t)(v10)), a3) != 0;
+            v11 = BN_div(nullptr, v10, (uint32_t *)(uintptr_t)(v10), (uint32_t *)(uintptr_t)(a1 + 6), a3) != 0;
         }
       }
     }
@@ -5298,11 +5301,11 @@ int BN_nist_mod_192(unsigned int **a1, unsigned int **a2, int a3, int *a4)
   v5 = a2[1];
   v6 = *a2;
   if ( a2[3] != nullptr )
-    return BN_nnmod(a1, __SPAIR64__(&off_2045C38, (unsigned int)(uintptr_t)(v4)), a4);
+    return BN_nnmod((uint32_t *)(uintptr_t)(a1), (uint32_t *)(uintptr_t)(v4), (uint32_t *)(uintptr_t)(&off_2045C38), (int *)(uintptr_t)(a4));
   v7 = BN_ucmp(a2, &off_2045C9C);
   v4 = a2;
   if ( v7 >= 0 )
-    return BN_nnmod(a1, __SPAIR64__(&off_2045C38, (unsigned int)(uintptr_t)(v4)), a4);
+    return BN_nnmod((uint32_t *)(uintptr_t)(a1), (uint32_t *)(uintptr_t)(v4), (uint32_t *)(uintptr_t)(&off_2045C38), (int *)(uintptr_t)(a4));
   v9 = BN_ucmp(&off_2045C38, a2);
   if ( v9 == 0 )
   {
@@ -5529,11 +5532,11 @@ int BN_nist_mod_224(unsigned int **a1, unsigned int **a2, int a3, int *a4)
   v5 = a2[1];
   v6 = *a2;
   if ( a2[3] != nullptr )
-    return BN_nnmod(a1, __SPAIR64__(&off_2045C4C, (unsigned int)(uintptr_t)(v4)), a4);
+    return BN_nnmod((uint32_t *)(uintptr_t)(a1), (uint32_t *)(uintptr_t)(v4), (uint32_t *)(uintptr_t)(&off_2045C4C), (int *)(uintptr_t)(a4));
   v7 = BN_ucmp(a2, &off_2045CB0);
   v4 = a2;
   if ( v7 >= 0 )
-    return BN_nnmod(a1, __SPAIR64__(&off_2045C4C, (unsigned int)(uintptr_t)(v4)), a4);
+    return BN_nnmod((uint32_t *)(uintptr_t)(a1), (uint32_t *)(uintptr_t)(v4), (uint32_t *)(uintptr_t)(&off_2045C4C), (int *)(uintptr_t)(a4));
   v9 = BN_ucmp(&off_2045C4C, a2);
   if ( v9 == 0 )
   {
@@ -5819,11 +5822,11 @@ int BN_nist_mod_256(unsigned int **a1, unsigned int **a2, int a3, int *a4)
   v5 = a2[1];
   v6 = *a2;
   if ( a2[3] != nullptr )
-    return BN_nnmod(a1, __SPAIR64__(&off_2045C60, (unsigned int)(uintptr_t)(v4)), a4);
+    return BN_nnmod((uint32_t *)(uintptr_t)(a1), (uint32_t *)(uintptr_t)(v4), (uint32_t *)(uintptr_t)(&off_2045C60), (int *)(uintptr_t)(a4));
   v7 = BN_ucmp(a2, &off_2045CC4);
   v4 = a2;
   if ( v7 >= 0 )
-    return BN_nnmod(a1, __SPAIR64__(&off_2045C60, (unsigned int)(uintptr_t)(v4)), a4);
+    return BN_nnmod((uint32_t *)(uintptr_t)(a1), (uint32_t *)(uintptr_t)(v4), (uint32_t *)(uintptr_t)(&off_2045C60), (int *)(uintptr_t)(a4));
   v9 = BN_ucmp(&off_2045C60, a2);
   if ( v9 == 0 )
   {
@@ -6148,11 +6151,11 @@ int BN_nist_mod_384(unsigned int **a1, unsigned int **a2, int a3, int *a4)
   v5 = a2[1];
   v6 = *a2;
   if ( a2[3] != nullptr )
-    return BN_nnmod(a1, __SPAIR64__(&off_2045C74, (unsigned int)(uintptr_t)(v4)), a4);
+    return BN_nnmod((uint32_t *)(uintptr_t)(a1), (uint32_t *)(uintptr_t)(v4), (uint32_t *)(uintptr_t)(&off_2045C74), (int *)(uintptr_t)(a4));
   v7 = BN_ucmp(a2, &off_2045CD8);
   v4 = a2;
   if ( v7 >= 0 )
-    return BN_nnmod(a1, __SPAIR64__(&off_2045C74, (unsigned int)(uintptr_t)(v4)), a4);
+    return BN_nnmod((uint32_t *)(uintptr_t)(a1), (uint32_t *)(uintptr_t)(v4), (uint32_t *)(uintptr_t)(&off_2045C74), (int *)(uintptr_t)(a4));
   v9 = BN_ucmp(&off_2045C74, a2);
   if ( v9 == 0 )
   {
@@ -6404,7 +6407,7 @@ int BN_nist_mod_521(unsigned int **a1, unsigned int **a2, int a3, int *a4)
   v20 = a2[1];
   v4 = *a2;
   if ( a2[3] != nullptr || BN_ucmp(a2, &off_2045CEC) >= 0 )
-    return BN_nnmod(a1, __SPAIR64__(&off_2045C88, (unsigned int)(uintptr_t)(a2)), a4);
+    return BN_nnmod((uint32_t *)(uintptr_t)(a1), (uint32_t *)(uintptr_t)(a2), (uint32_t *)(uintptr_t)(&off_2045C88), (int *)(uintptr_t)(a4));
   v6 = BN_ucmp(&off_2045C88, a2);
   if ( v6 == 0 )
   {
@@ -7163,7 +7166,7 @@ int BN_reciprocal(uint32_t *a1, unsigned int a2, int a3, int *a4)
   if ( v4 != nullptr )
   {
     v5 = -1;
-    if ( BN_set_bit(v4, a3) != 0 && BN_div(a1, nullptr, __SPAIR64__(a2, (unsigned int)(uintptr_t)(v4)), a4) != 0 )
+    if ( BN_set_bit(v4, a3) != 0 && BN_div(a1, nullptr, (uint32_t *)(uintptr_t)(v4), (uint32_t *)(uintptr_t)(a2), a4) != 0 )
       v5 = a3;
   }
   else
@@ -7810,7 +7813,7 @@ LABEL_34:
       if ( v9 == nullptr )
         goto LABEL_41;
     }
-    if ( BN_nnmod(v28, __SPAIR64__((unsigned int)(uintptr_t)(a3), v13), a4) == 0 )
+    if ( BN_nnmod((uint32_t *)(uintptr_t)(v28), (uint32_t *)(uintptr_t)(v13), (uint32_t *)(uintptr_t)(a3), (int *)(uintptr_t)(a4)) == 0 )
       goto LABEL_31;
     v14 = v9;
     for ( i = 1; BN_is_bit_set(a3, i) == 0; ++i )
@@ -7927,7 +7930,7 @@ LABEL_42:
     }
     else
     {
-      if ( BN_nnmod(v31, __SPAIR64__((unsigned int)(uintptr_t)(a3), (unsigned int)(uintptr_t)(v28)), a4) == 0 )
+      if ( BN_nnmod((uint32_t *)(uintptr_t)(v31), (uint32_t *)(uintptr_t)(v28), (uint32_t *)(uintptr_t)(a3), (int *)(uintptr_t)(a4)) == 0 )
         goto LABEL_31;
       if ( v31[1] != 0 )
       {
@@ -10537,7 +10540,7 @@ int CONF_dump_fp(int a1, int a2)
 // Function: DES_ede3_cfb64_encrypt  (binary VA: 0x1a12290)
 // Original: DES_ede3_cfb64_encrypt
 // ----------------------------------------------------------------------------
-uint8_t * DES_ede3_cfb64_encrypt(uint8_t *a1, int64_t a2, int a3, int a4, int a5, uint8_t *a6, int *a7, int a8)
+uint8_t * DES_ede3_cfb64_encrypt(uint8_t *a1, uint8_t *a2, int a3_len, int a3, int a4, int a5, uint8_t *a6, int *a7, int a8)
 {
   uint8_t *result;
   int v10;
@@ -10568,13 +10571,13 @@ uint8_t * DES_ede3_cfb64_encrypt(uint8_t *a1, int64_t a2, int a3, int a4, int a5
   int &v32 = _g4_u0._m0;
   unsigned int &v33 = _g4_u0._s1._m;
 
-  result = (uint8_t *)a2;
+  result = a2;
   v10 = *a7;
   if ( a8 != 0 )
   {
-    if ( HIDWORD(a2) != 0 )
+    if ( a3_len != 0 )
     {
-      v31 = HIDWORD(a2);
+      v31 = a3_len;
       do
       {
         if ( v10 == 0 )
@@ -10613,10 +10616,10 @@ uint8_t * DES_ede3_cfb64_encrypt(uint8_t *a1, int64_t a2, int a3, int a4, int a5
   }
   else
   {
-    v30 = HIDWORD(a2);
-    if ( HIDWORD(a2) != 0 )
+    v30 = a3_len;
+    if ( a3_len != 0 )
     {
-      v28 = (uint8_t *)a2;
+      v28 = a2;
       do
       {
         if ( v10 == 0 )
@@ -18112,8 +18115,8 @@ LABEL_48:
       v55 = *v34;
       v56 = v34[1] & 0xFFFFFFFE | v56 & 1 | 6;
     }
-    if ( BN_div(nullptr, *(uint32_t **)(a1 + 36), __SPAIR64__((unsigned int)(uintptr_t)(v51), (unsigned int)(uintptr_t)(v35)), v50) != 0
-      && BN_div(nullptr, *(uint32_t **)(a1 + 40), __SPAIR64__((unsigned int)(uintptr_t)(v48), (unsigned int)(uintptr_t)(v35)), v50) != 0
+    if ( BN_div(nullptr, *(uint32_t **)(a1 + 36), (uint32_t *)(uintptr_t)(v35), (uint32_t *)(uintptr_t)(v51), v50) != 0
+      && BN_div(nullptr, *(uint32_t **)(a1 + 40), (uint32_t *)(uintptr_t)(v35), (uint32_t *)(uintptr_t)(v48), v50) != 0
       && ((*(uint8_t *)(a1 + 61) & 1) != 0
         ? (v37 = *(g4_int128_t **)(a1 + 28))
         : (v36 = *(g4_int128_t **)(a1 + 28), v57 = *v36, v58 = v36[1] & 0xFFFFFFFE | v58 & 1 | 6, v37 = &v57),

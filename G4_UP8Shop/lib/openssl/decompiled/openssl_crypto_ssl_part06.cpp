@@ -3577,7 +3577,7 @@ LABEL_10:
       {
         v28 = v12;
         if ( BN_rand((void **)a1, a2, 0, 1) != 0
-          && BN_div(nullptr, v28, __SPAIR64__((unsigned int)(uintptr_t)(a4), (unsigned int)(uintptr_t)(a1)), v9) != 0 )
+          && BN_div(nullptr, (uint32_t *)v28, (uint32_t *)a1, (uint32_t *)a4, (int *)v9) != 0 )
         {
           v13 = BN_sub((int)(uintptr_t)(a1), (int *)a1, v28);
           if ( v13 != 0 )
@@ -3629,7 +3629,7 @@ LABEL_9:
       goto LABEL_9;
     if ( BN_rand(v33, a2 - 1, 0, 1) == 0 )
       goto LABEL_9;
-    if ( BN_div(nullptr, v36, __SPAIR64__((unsigned int)(uintptr_t)(v27), (unsigned int)(uintptr_t)(v33)), v9) == 0 )
+    if ( BN_div(nullptr, (uint32_t *)v36, (uint32_t *)v33, (uint32_t *)v27, (int *)v9) == 0 )
       goto LABEL_9;
     v16 = BN_sub((int)(uintptr_t)(v33), (int *)v33, v36);
     if ( v16 == 0 )

@@ -126,7 +126,7 @@ int sub_824880(grapher::ActorBase::Self *a1)
   v5 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v5, &v13, 11, (char *)&v9 + 4);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), "Throwable Type", (int)(uintptr_t)(&v7) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v14), v5, 1, 1, (int)(uintptr_t)(&v15), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v14, v5, 1, 1, &v15, 3);
   g4_std::string::Destroy(&v14);
   if ( DWORD1(v9) != 0 )
     G4_VCALL<void>(DWORD1(v9), 44);
@@ -138,7 +138,7 @@ int sub_824880(grapher::ActorBase::Self *a1)
   v3 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v3, &v16, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "Quantity", (int)(uintptr_t)(&v8) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v17), v3, 1, 1, (int)(uintptr_t)(&v18), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v17, v3, 1, 1, &v18, 3);
   g4_std::string::Destroy(&v17);
   g4_std::string::Destroy(&v16);
   { g4_std::string::Destroy(&v18); return 0; }

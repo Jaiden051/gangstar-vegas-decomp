@@ -165,7 +165,7 @@ int sub_8400C0(grapher::ActorBase::Self *a1)
   v8 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v8, &v36, 9, &v29[4]);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v37), "Speaker", (int)(uintptr_t)(&v22) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v37), v8, 1, 1, (int)(uintptr_t)(&v38), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v37, v8, 1, 1, &v38, 3);
   g4_std::string::Destroy(&v37);
   if ( *(uint32_t *)&v29[4] != 0 )
     (*(void (**)(uint32_t))(**(uint32_t **)&v29[4] + 44))(*(uint32_t *)&v29[4]);
@@ -182,7 +182,7 @@ int sub_8400C0(grapher::ActorBase::Self *a1)
   v10 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v10, &v39, 4, &v30);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v40), "Text", (int)(uintptr_t)(&v23) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v40), v10, 1, 1, (int)(uintptr_t)(&v41), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v40, v10, 1, 1, &v41, 3);
   g4_std::string::Destroy(&v40);
   if ( v30 != nullptr )
     G4_VCALL<void>(v30, 44);
@@ -193,7 +193,7 @@ int sub_8400C0(grapher::ActorBase::Self *a1)
   v20 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v20, &v42, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v43), "Time", (int)(uintptr_t)(&v24));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 2, (int)(uintptr_t)(&v43), v20, 1, 0, (int)(uintptr_t)(&v44), 3);
+  grapher::ActorBase::AddProperty(a1, 2, &v43, v20, 1, 0, &v44, 3);
   g4_std::string::Destroy(&v43);
   g4_std::string::Destroy(&v42);
   g4_std::string::Destroy(&v44);
@@ -208,7 +208,7 @@ int sub_8400C0(grapher::ActorBase::Self *a1)
   v12 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v12, &v45, 4, &v31);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v46), "Talk Animation", (int)(uintptr_t)(&v24) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 4, (int)(uintptr_t)(&v46), v12, 1, 1, (int)(uintptr_t)(&v47), 3);
+  grapher::ActorBase::AddProperty(a1, 4, &v46, v12, 1, 1, &v47, 3);
   g4_std::string::Destroy(&v46);
   if ( v31 != nullptr )
     G4_VCALL<void>(v31, 44);
@@ -219,7 +219,7 @@ int sub_8400C0(grapher::ActorBase::Self *a1)
   v13 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v13, &v48, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v49), "T.Anim Random", (int)(uintptr_t)(&v25) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 5, (int)(uintptr_t)(&v49), v13, 1, 0, (int)(uintptr_t)(&v50), 3);
+  grapher::ActorBase::AddProperty(a1, 5, &v49, v13, 1, 0, &v50, 3);
   g4_std::string::Destroy(&v49);
   g4_std::string::Destroy(&v48);
   g4_std::string::Destroy(&v50);
@@ -234,7 +234,7 @@ int sub_8400C0(grapher::ActorBase::Self *a1)
   v15 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v15, &v51, 4, &v32);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v52), "Listen Animation", (int)(uintptr_t)(&v26) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 6, (int)(uintptr_t)(&v52), v15, 1, 1, (int)(uintptr_t)(&v53), 3);
+  grapher::ActorBase::AddProperty(a1, 6, &v52, v15, 1, 1, &v53, 3);
   g4_std::string::Destroy(&v52);
   if ( v32 != nullptr )
     G4_VCALL<void>(v32, 44);
@@ -245,7 +245,7 @@ int sub_8400C0(grapher::ActorBase::Self *a1)
   v16 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v16, &v54, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v55), "L.Anim Random", (int)(uintptr_t)(&v27));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 7, (int)(uintptr_t)(&v55), v16, 1, 0, (int)(uintptr_t)(&v56), 3);
+  grapher::ActorBase::AddProperty(a1, 7, &v55, v16, 1, 0, &v56, 3);
   g4_std::string::Destroy(&v55);
   g4_std::string::Destroy(&v54);
   g4_std::string::Destroy(&v56);
@@ -261,7 +261,7 @@ int sub_8400C0(grapher::ActorBase::Self *a1)
   v18 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v18, &v58, 11, &v33);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v59), "Dialog Type", (int)(uintptr_t)(&v28));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 8, (int)(uintptr_t)(&v59), v18, 1, 1, (int)(uintptr_t)(&v60), 3);
+  grapher::ActorBase::AddProperty(a1, 8, &v59, v18, 1, 1, &v60, 3);
   g4_std::string::Destroy(&v59);
   if ( v33 != nullptr )
     G4_VCALL<void>(v33, 44);
@@ -273,7 +273,7 @@ int sub_8400C0(grapher::ActorBase::Self *a1)
   v19 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v19, &v61, 1, -1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v62), "% After Sound", (int)(uintptr_t)(&v28) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 3, (int)(uintptr_t)(&v62), v19, 1, 0, (int)(uintptr_t)(&v63), 3);
+  grapher::ActorBase::AddProperty(a1, 3, &v62, v19, 1, 0, &v63, 3);
   g4_std::string::Destroy(&v62);
   g4_std::string::Destroy(&v61);
   return ((g4_std::string::Destroy(&v63)), (int)0);

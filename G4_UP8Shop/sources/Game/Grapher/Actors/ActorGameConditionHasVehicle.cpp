@@ -145,7 +145,7 @@ int sub_C42AF0(grapher::ActorBase::Self *a1)
   v7 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v7, &v22, 9, &v17);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), "Subject", (int)(uintptr_t)(&v12) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v23), v7, 1, 1, (int)(uintptr_t)(&v24), 1);
+  grapher::ActorBase::AddProperty(a1, 0, &v23, v7, 1, 1, &v24, 1);
   g4_std::string::Destroy(&v23);
   if ( v17 != nullptr )
     G4_VCALL<void>(v17, 44);
@@ -156,7 +156,7 @@ int sub_C42AF0(grapher::ActorBase::Self *a1)
   v5 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v5, &v25, 0, 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), "Immediate", (int)(uintptr_t)(&v13) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v26), v5, 1, 1, (int)(uintptr_t)(&v27), 1);
+  grapher::ActorBase::AddProperty(a1, 1, &v26, v5, 1, 1, &v27, 1);
   g4_std::string::Destroy(&v26);
   g4_std::string::Destroy(&v25);
   g4_std::string::Destroy(&v27);
@@ -171,7 +171,7 @@ int sub_C42AF0(grapher::ActorBase::Self *a1)
   v9 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v9, &v28, 9, &v18);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v29), "Vehicle", (int)(uintptr_t)(&v14) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 2, (int)(uintptr_t)(&v29), v9, 1, 1, (int)(uintptr_t)(&v30), 2);
+  grapher::ActorBase::AddProperty(a1, 2, &v29, v9, 1, 1, &v30, 2);
   g4_std::string::Destroy(&v29);
   if ( v18 != nullptr )
     G4_VCALL<void>(v18, 44);
@@ -189,7 +189,7 @@ int sub_C42AF0(grapher::ActorBase::Self *a1)
   v11 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v11, &v32, 11, &v19);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v33), "Vehicle Filter", (int)(uintptr_t)(&v15) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 3, (int)(uintptr_t)(&v33), v11, 1, 1, (int)(uintptr_t)(&v34), 3);
+  grapher::ActorBase::AddProperty(a1, 3, &v33, v11, 1, 1, &v34, 3);
   g4_std::string::Destroy(&v33);
   if ( v19 != nullptr )
     G4_VCALL<void>(v19, 44);

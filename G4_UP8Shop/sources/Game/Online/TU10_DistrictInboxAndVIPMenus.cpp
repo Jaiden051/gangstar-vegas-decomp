@@ -6011,7 +6011,7 @@ void sub_783180(int a1)
 // ----------------------------------------------------------------------------
 int sub_783330(const char *a1, int a2)
 {
-  int v2;
+  uint8_t *v2;
   gameswf::Self *v3;
   unsigned int v6;
   const gameswf::String::Self **v7;
@@ -6078,7 +6078,7 @@ int sub_783330(const char *a1, int a2)
   gameswf::ASValue::opAssign((gameswf::ASValue::Self *)v22, (const gameswf::ASValue::Self *)v10);
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v10);
   v2 = sub_732CE0();
-  v7 = (const gameswf::String::Self **)sub_733A80(v2);
+  v7 = (const gameswf::String::Self **)sub_733A80((int)(uintptr_t)v2);
   sub_776320((gameswf::String::Self *)v18, (gameswf::Self *)"pushMenu");
   sub_776320((gameswf::String::Self *)v17, (gameswf::Self *)"Menus");
   sub_776320((gameswf::String::Self *)v16, (gameswf::Self *)"core");
@@ -7796,7 +7796,7 @@ void sub_785BE0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_785C40(int a1, char a2, char *a3)
 {
-  int v2;
+  uint8_t *v2;
   uint32_t *v3;
   alignas(8) uint8_t v4[12];
   alignas(4) uint8_t v5[20];
@@ -7834,7 +7834,7 @@ void sub_785C40(int a1, char a2, char *a3)
 int sub_785D70(int a1, int a2)
 {
   int v2;
-  int v3;
+  uint8_t *v3;
   int v4;
   int result;
   gameswf::Self *v6;
@@ -15050,7 +15050,7 @@ int sub_7948F0()
 // ----------------------------------------------------------------------------
 void * sub_794990()
 {
-  int v0;
+  uint8_t *v0;
   bool v1;
   void *result;
   void *v3;
@@ -15333,13 +15333,13 @@ int sub_794FF0(int a1, int a2)
 uint32_t * sub_7950C0(int a1)
 {
   uint32_t *result;
-  int v2;
+  uint8_t *v2;
 
   result = *(uint32_t **)(a1 + 36);
   if ( result == nullptr )
   {
     v2 = sub_732CE0();
-    result = (uint32_t *)sub_733A80(v2);
+    result = (uint32_t *)sub_733A80((int)(uintptr_t)v2);
     if ( result != nullptr )
     {
       result = (uint32_t *)*result;
@@ -17394,7 +17394,7 @@ int sub_7998B0(int a1, int a2)
 int sub_7998C0(int a1, const char *a2, gameswf::ASValue::Self *a3, int a4)
 {
   int v4;
-  int v5;
+  uint8_t *v5;
   gameswf::Self *v6;
   unsigned int v9;
   union { gameswf::ASValue::Self *v10; const gameswf::String::Self **v11; };
@@ -17463,7 +17463,7 @@ int sub_7998C0(int a1, const char *a2, gameswf::ASValue::Self *a3, int a4)
   gameswf::ASValue::opAssign((gameswf::ASValue::Self *)v26, (const gameswf::ASValue::Self *)v18);
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v18);
   v5 = sub_732CE0();
-  v11 = (const gameswf::String::Self **)sub_733A80(v5);
+  v11 = (const gameswf::String::Self **)sub_733A80((int)(uintptr_t)v5);
   sub_776320((gameswf::String::Self *)v22, (gameswf::Self *)"pushMenu");
   sub_776320((gameswf::String::Self *)v21, (gameswf::Self *)"Menus");
   sub_776320((gameswf::String::Self *)v20, (gameswf::Self *)"core");
@@ -17493,7 +17493,7 @@ int sub_7998C0(int a1, const char *a2, gameswf::ASValue::Self *a3, int a4)
 // ----------------------------------------------------------------------------
 int sub_799C70(int a1, const char *a2)
 {
-  int v2;
+  uint8_t *v2;
   gameswf::Self *v3;
   unsigned int v6;
   const gameswf::String::Self **v7;
@@ -17508,7 +17508,7 @@ int sub_799C70(int a1, const char *a2)
   v9[0] = 0;
   gameswf::ASValue::setString((gameswf::ASValue::Self *)v9, a2);
   v2 = sub_732CE0();
-  v7 = (const gameswf::String::Self **)sub_733A80(v2);
+  v7 = (const gameswf::String::Self **)sub_733A80((int)(uintptr_t)v2);
   sub_776320((gameswf::String::Self *)v13, (gameswf::Self *)"popAllAbove");
   sub_776320((gameswf::String::Self *)v12, (gameswf::Self *)"Menus");
   sub_776320((gameswf::String::Self *)v11, (gameswf::Self *)"core");
@@ -17588,7 +17588,7 @@ int sub_79A450(int a1, const char **a2, int a3, gameswf::ASValue::Self *a4)
 // ----------------------------------------------------------------------------
 int sub_79AA40(int a1, const char **a2, gameswf::ASValue::Self *a3, int a4, gameswf::Self *a5, gameswf::Self *a6, int a7, gameswf::ASValue::Self *a8, int a9)
 {
-  int v9;
+  uint8_t *v9;
   int result;
   gameswf::Player::Self *v11;
   gameswf::ASObject::Self *v12;
@@ -17821,7 +17821,7 @@ int sub_79AA40(int a1, const char **a2, gameswf::ASValue::Self *a3, int a4, game
   v42 = a8;
   v38 = a9;
   v9 = sub_732CE0();
-  result = sub_733A80(v9);
+  result = sub_733A80((int)(uintptr_t)v9);
   v45 = (const gameswf::String::Self **)result;
   if ( result == 0 )
     return result;
@@ -18088,7 +18088,7 @@ LABEL_5:
 const gameswf::String::Self ** sub_79B8C0(int a1, gameswf::Self **a2, char a3, gameswf::Self **a4)
 {
   gameswf::Self **v4;
-  int v5;
+  uint8_t *v5;
   const gameswf::String::Self **result;
   const gameswf::String::Self **v7;
   gameswf::Self *v8;
@@ -18134,7 +18134,7 @@ const gameswf::String::Self ** sub_79B8C0(int a1, gameswf::Self **a2, char a3, g
   v13 = a3;
   v12 = a4;
   v5 = sub_732CE0();
-  result = (const gameswf::String::Self **)sub_733A80(v5);
+  result = (const gameswf::String::Self **)sub_733A80((int)(uintptr_t)v5);
   v7 = result;
   if ( result != nullptr && *result != nullptr )
   {
@@ -19035,7 +19035,7 @@ size_t sub_79E600(int a1)
   int *v1;
   int v2;
   size_t result;
-  int v4;
+  uint8_t *v4;
   uint32_t *v5;
   int v6;
   int v7;
@@ -19049,7 +19049,7 @@ size_t sub_79E600(int a1)
   v1 = sub_59D770();
   v2 = 164 * a1;
   *(uint32_t *)(v1[7] + 28) = *(uint32_t *)(v1[7] + 24);
-  result = dword_20D9970;
+  result = (size_t)(uintptr_t)dword_20D9970;
   v4 = dword_20D9970 + 164 * a1;
   v5 = *(uint32_t **)(v4 + 148);
   if ( *v5 != -1 )
@@ -19089,7 +19089,7 @@ LABEL_11:
         if ( v6 == v12 )
           return result;
 LABEL_10:
-        result = dword_20D9970;
+        result = (size_t)(uintptr_t)dword_20D9970;
         v5 = *(uint32_t **)(dword_20D9970 + v2 + 148);
       }
       while ( ++result != v8 )
@@ -21887,7 +21887,7 @@ int sub_7A4200(long double a1, int a2)
   gameswf::ASValue::Self *v2;
   int v3;
   int *v4;
-  int v5;
+  uint8_t *v5;
   int result;
   int v7;
   iap::StoreItemLegacyArray::Self *v8;
@@ -21897,7 +21897,7 @@ int sub_7A4200(long double a1, int a2)
   int v12;
   int v13;
   int *v14;
-  int v15;
+  uint8_t *v15;
   uint32_t *v16;
   int v17;
   g4_cxa_guard_t *v18;
@@ -22011,7 +22011,7 @@ int sub_7A4200(long double a1, int a2)
   v5 = sub_5B5800((int)(uintptr_t)(v4), v3);
   if ( *(uint8_t *)(v5 + 65) != 0 )
   {
-    result = sub_8F8230(v5);
+    result = sub_8F8230((int)(uintptr_t)v5);
     v7 = result;
     if ( result != 0 )
     {
@@ -22120,7 +22120,7 @@ int sub_7A4200(long double a1, int a2)
           v21 = 0;
           if ( v20 )
             v21 = v19[42];
-          sub_518DE0(v15, v21, (int)(uintptr_t)(v29), v18, v34, v38, v36, 0, 0, 0, 0, 0, 0, 0, v32, v33);
+          sub_518DE0((int)(uintptr_t)v15, v21, (int)(uintptr_t)(v29), v18, v34, v38, v36, 0, 0, 0, 0, 0, 0, 0, v32, v33);
         }
         v22 = *(uint32_t *)(v15 + 4);
         v23 = sub_548500();
@@ -24209,7 +24209,7 @@ unsigned int sub_7A9A00(uint32_t *a1)
   uint32_t *v1;
   int v2;
   unsigned int result;
-  int v4;
+  uint8_t *v4;
   g4_cxa_guard_t *v5;
   g4_cxa_guard_t *v6;
   int v7;
@@ -24287,7 +24287,7 @@ LABEL_34:
     return result;
 LABEL_16:
   v4 = sub_732CE0();
-  if ( sub_733A80(v4) != 0 && (byte_20D186E != 0 || byte_20D186A != 0) )
+  if ( sub_733A80((int)(uintptr_t)v4) != 0 && (byte_20D186E != 0 || byte_20D186A != 0) )
   {
     v5 = (g4_cxa_guard_t *)a1[3];
     v6 = (g4_cxa_guard_t *)a1[2];
@@ -25640,7 +25640,7 @@ void sub_7AC130(int a1, unsigned int a2, int a3, char a4)
 {
   int v4;
   int v5;
-  int v6;
+  uint8_t *v6;
   uint32_t *v7;
   alignas(8) uint8_t v8[12];
   alignas(4) uint8_t v9[20];
@@ -26432,7 +26432,7 @@ void sub_7AD3F0(int a1, int a2, int a3, int a4, char a5)
   int v11;
   int v12;
   int *v13;
-  int v14;
+  uint8_t *v14;
   uint32_t *v15;
   int *v16;
   int v17;
@@ -26547,8 +26547,8 @@ void sub_7AD720()
   int v5;
   uint8_t *v6;
   int *v7;
-  int v8;
-  int v9;
+  uint8_t *v8;
+  uint8_t *v9;
   uint32_t *v10;
   uint32_t *v11;
   bool v12;
@@ -26839,7 +26839,7 @@ void sub_7AE080(uint32_t *a1, int a2)
   int v5;
   int v6;
   int v7;
-  int v8;
+  uint8_t *v8;
   int v9;
   int *v10;
   int v11;
@@ -29086,7 +29086,7 @@ uint32_t * sub_7B20B0(int a1, int a2)
   uint16_t *v2;
   char v3;
   uint32_t *result;
-  int v5;
+  uint8_t *v5;
 
   *(uint32_t *)a1 = *(uint32_t *)a2;
   v2 = *(uint16_t **)(a2 + 4);
@@ -29119,7 +29119,7 @@ uint32_t * sub_7B20B0(int a1, int a2)
   if ( result == nullptr )
   {
     v5 = sub_732CE0();
-    result = (uint32_t *)sub_733A80(v5);
+    result = (uint32_t *)sub_733A80((int)(uintptr_t)v5);
     if ( result != nullptr )
     {
       result = (uint32_t *)*result;
@@ -29378,7 +29378,7 @@ void sub_7B2600(int a1, int a2)
   uint16_t *v4;
   char v5;
   int v6;
-  int v7;
+  uint8_t *v7;
   uint32_t *v8;
 
   *(uint32_t *)a1 = *(uint32_t *)a2;
@@ -29412,7 +29412,7 @@ void sub_7B2600(int a1, int a2)
   if ( v6 == 0 )
   {
     v7 = sub_732CE0();
-    v8 = (uint32_t *)sub_733A80(v7);
+    v8 = (uint32_t *)sub_733A80((int)(uintptr_t)v7);
     if ( v8 != nullptr )
       *(uint32_t *)(a1 + 36) = *v8;
   }
@@ -31594,7 +31594,7 @@ void sub_7B84B0(int a1, unsigned int a2, gameswf::Self *a3, int a4, char a5)
   int v16;
   int v17;
   gameswf::Self *v18;
-  int v19;
+  uint8_t *v19;
   uint32_t *v20;
   int v21;
   uint32_t *v22;
@@ -32654,7 +32654,7 @@ int sub_7BAAA0(int a1, gameswf::Self *a2, int a3, char *s, char a5, char a6)
   gameswf::Self *v9;
   const char *v10;
   char **v11;
-  int v12;
+  uint8_t *v12;
   unsigned int v13;
   int result;
   typedef const char *_g4_t_v15;
@@ -32808,7 +32808,7 @@ int sub_7BAAA0(int a1, gameswf::Self *a2, int a3, char *s, char a5, char a6)
   else
   {
     v12 = sub_732CE0();
-    v13 = sub_733AA0(v12);
+    v13 = sub_733AA0((int)(uintptr_t)v12);
     sub_7B84B0(a1, v13, a2, (int)(uintptr_t)(&v19), a6);
   }
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v35);
@@ -32966,7 +32966,7 @@ uint8_t * sub_7BB2D0(int a1)
   int *v27;
   int v28;
   int *v29;
-  int v30;
+  uint8_t *v30;
   char *v31;
   unsigned int v32;
   Json::Value::Self **v33;
@@ -40714,11 +40714,11 @@ void sub_7CAE30(int a1, int a2)
   unsigned int v37;
   int v38;
   unsigned int v39;
-  int v40;
+  uint8_t *v40;
   int v41;
   gameswf::Self *v42;
   void *v43;
-  int v44;
+  uint8_t *v44;
   int *v45;
   int v46;
   gameswf::Player::Self *v47;
@@ -41579,7 +41579,7 @@ void sub_7CAE30(int a1, int a2)
       v39 = *(uint32_t *)(v2 + 44);
       v40 = sub_732CE0();
       if ( v39 > 4 )
-        v41 = sub_733A80(v40);
+        v41 = sub_733A80((int)(uintptr_t)v40);
       else
         v41 = sub_733A60(v40, v39);
       if ( v41 != 0 )

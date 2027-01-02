@@ -150,7 +150,7 @@ int sub_C2EEE0(grapher::ActorBase::Self *a1)
   v7 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v7, &v29, 4, &v23[4]);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v30), "Mission ID", (int)(uintptr_t)(&v18));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v30), v7, 1, 1, (int)(uintptr_t)(&v31), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v30, v7, 1, 1, &v31, 3);
   g4_std::string::Destroy(&v30);
   if ( *(uint32_t *)&v23[4] != 0 )
     (*(void (**)(uint32_t))(**(uint32_t **)&v23[4] + 44))(*(uint32_t *)&v23[4]);
@@ -161,7 +161,7 @@ int sub_C2EEE0(grapher::ActorBase::Self *a1)
   v8 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v8, &v32, 0, 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v33), "Show Screen", (int)(uintptr_t)(&v18) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v33), v8, 1, 0, (int)(uintptr_t)(&v34), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v33, v8, 1, 0, &v34, 3);
   g4_std::string::Destroy(&v33);
   g4_std::string::Destroy(&v32);
   g4_std::string::Destroy(&v34);
@@ -177,7 +177,7 @@ int sub_C2EEE0(grapher::ActorBase::Self *a1)
   v10 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v10, &v36, 11, &v24);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v37), "Fail Type", (int)(uintptr_t)(&v19) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 2, (int)(uintptr_t)(&v37), v10, 1, 0, (int)(uintptr_t)(&v38), 3);
+  grapher::ActorBase::AddProperty(a1, 2, &v37, v10, 1, 0, &v38, 3);
   g4_std::string::Destroy(&v37);
   if ( v24 != nullptr )
     G4_VCALL<void>(v24, 44);
@@ -195,7 +195,7 @@ int sub_C2EEE0(grapher::ActorBase::Self *a1)
   v12 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v12, &v39, 11, &v25);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v40), "Fail Text ID", (int)(uintptr_t)(&v20) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 3, (int)(uintptr_t)(&v40), v12, 1, 0, (int)(uintptr_t)(&v41), 3);
+  grapher::ActorBase::AddProperty(a1, 3, &v40, v12, 1, 0, &v41, 3);
   g4_std::string::Destroy(&v40);
   if ( v25 != nullptr )
     G4_VCALL<void>(v25, 44);
@@ -212,7 +212,7 @@ int sub_C2EEE0(grapher::ActorBase::Self *a1)
   v14 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v14, &v42, 11, &v26);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v43), "Fail Hint ID", (int)(uintptr_t)(&v21) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 4, (int)(uintptr_t)(&v43), v14, 1, 0, (int)(uintptr_t)(&v44), 3);
+  grapher::ActorBase::AddProperty(a1, 4, &v43, v14, 1, 0, &v44, 3);
   g4_std::string::Destroy(&v43);
   if ( v26 != nullptr )
     G4_VCALL<void>(v26, 44);
@@ -223,7 +223,7 @@ int sub_C2EEE0(grapher::ActorBase::Self *a1)
   v15 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v15, &v45, 1, -1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v46), "Score", (int)(uintptr_t)(&v22));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 5, (int)(uintptr_t)(&v46), v15, 1, 0, (int)(uintptr_t)(&v47), 3);
+  grapher::ActorBase::AddProperty(a1, 5, &v46, v15, 1, 0, &v47, 3);
   g4_std::string::Destroy(&v46);
   g4_std::string::Destroy(&v45);
   g4_std::string::Destroy(&v47);
@@ -232,7 +232,7 @@ int sub_C2EEE0(grapher::ActorBase::Self *a1)
   v16 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v16, &v48, 0, 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v49), "Reset Camera", (int)(uintptr_t)(&v22) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 6, (int)(uintptr_t)(&v49), v16, 1, 0, (int)(uintptr_t)(&v50), 3);
+  grapher::ActorBase::AddProperty(a1, 6, &v49, v16, 1, 0, &v50, 3);
   g4_std::string::Destroy(&v49);
   g4_std::string::Destroy(&v48);
   return ((g4_std::string::Destroy(&v50)), (int)0);

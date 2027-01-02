@@ -244,7 +244,7 @@ void GSMain::ctor(const StateMachine * /*sm*/)
 void GSMain::dtor(const StateMachine * /*sm*/)
 {
     sub_82DD80(getHudManagerSingleton(), 0);
-    int app = sub_732CE0();
+    uint8_t *app = sub_732CE0();
     sub_733930(app, 0);
     if (m_intraState != nullptr)
     {
@@ -275,7 +275,7 @@ void GSMain::update(StateMachine * /*sm*/)
         unk_20DDDCD[0] != 0 &&
         *reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(dword_20DDDC0) + 904u) == 0) // G4_PTR32
     {
-        int app = sub_732CE0();
+        uint8_t *app = sub_732CE0();
         if (static_cast<uint8_t>(sub_733A40(app, 0)) != 0 && byte_20D186E != 0)
             unk_20DDDCD[0] = 0;
     }
@@ -321,7 +321,7 @@ void GSMain::GetAvailablePopups(void *listHead)
         appendPopupNode(listHead, 1);
 
     uint8_t *flow = getMainMenuFlowSingleton();
-    if (flow[51] == 0 && *reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(sub_5BC940()) + 4u) == 0) // G4_PTR32
+    if (flow[51] == 0 && *(sub_5BC940() + 4u) == 0)
         appendPopupNode(listHead, 0);
 
     if (byte_20D2BC0 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2BC0)) != 0)

@@ -114,7 +114,7 @@ int sub_C2F920(grapher::ActorBase::Self *a1)
   v4 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v4, &v12, 4, (char *)&v8 + 4);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), "Script Name", (int)(uintptr_t)(&v7) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v13), v4, 1, 0, (int)(uintptr_t)(&v14), 1);
+  grapher::ActorBase::AddProperty(a1, 0, &v13, v4, 1, 0, &v14, 1);
   g4_std::string::Destroy(&v13);
   if ( HIDWORD(v8) != 0 )
     G4_VCALL<void>(HIDWORD(v8), 44);
@@ -126,7 +126,7 @@ int sub_C2F920(grapher::ActorBase::Self *a1)
   v5 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v5, &v15, 0, 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), "Use Respawn Fade", (int)(uintptr_t)(&v8));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v16), v5, 1, 0, (int)(uintptr_t)(&v17), 1);
+  grapher::ActorBase::AddProperty(a1, 1, &v16, v5, 1, 0, &v17, 1);
   g4_std::string::Destroy(&v16);
   g4_std::string::Destroy(&v15);
   { g4_std::string::Destroy(&v17); return 0; }

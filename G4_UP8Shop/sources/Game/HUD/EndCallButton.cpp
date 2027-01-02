@@ -56,8 +56,7 @@ void EndCallButton::update(int /*dt*/)
         return;
     }
 
-    uint8_t canHangUp = *reinterpret_cast<const uint8_t *>(
-        static_cast<uintptr_t>(dword_20D9970) + 164u * static_cast<uint32_t>(missionIdx) + 144u); // G4_PTR32
+    uint8_t canHangUp = *(dword_20D9970 + 164u * static_cast<uint32_t>(missionIdx) + 144u);
     missionMgr = getMissionManager();
     bool callActive = sub_631070(missionMgr);
     if (canHangUp != 0 && callActive)

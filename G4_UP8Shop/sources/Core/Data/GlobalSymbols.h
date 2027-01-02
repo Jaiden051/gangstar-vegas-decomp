@@ -2153,7 +2153,7 @@ extern uint32_t dword_20D4288; // 0x20d4288
 extern uint32_t dword_20D428C; // 0x20d428c
 extern uint32_t dword_20D4290; // 0x20d4290
 extern void *dword_20D42C0; // 0x20d42c0
-extern uint32_t dword_20D42D0; // 0x20d42d0
+extern uint8_t *dword_20D42D0; // 0x20d42d0
 extern void *dword_20D42D4; // 0x20d42d4
 extern uint32_t dword_20D42D8; // 0x20d42d8
 extern uint32_t dword_20D42DC; // 0x20d42dc
@@ -3822,7 +3822,7 @@ extern uint32_t dword_20D9930; // 0x20d9930
 extern uint32_t dword_20D9940; // 0x20d9940
 extern uint32_t dword_20D9950; // 0x20d9950
 extern uint32_t dword_20D9960; // 0x20d9960
-extern uint32_t dword_20D9970; // 0x20d9970
+extern uint8_t *dword_20D9970; // 0x20d9970
 extern uint32_t dword_20D9980; // 0x20d9980
 extern uint32_t dword_20D9990; // 0x20d9990
 extern uint32_t dword_20D99A0; // 0x20d99a0

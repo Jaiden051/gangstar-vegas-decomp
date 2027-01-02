@@ -114,7 +114,7 @@ int sub_840D90(grapher::ActorBase::Self *a1)
   v3 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v3, &v12, 1, 150);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), "Transition Time", (int)(uintptr_t)(&v6) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v13), v3, 1, 0, (int)(uintptr_t)(&v14), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v13, v3, 1, 0, &v14, 3);
   g4_std::string::Destroy(&v13);
   g4_std::string::Destroy(&v12);
   g4_std::string::Destroy(&v14);
@@ -130,7 +130,7 @@ int sub_840D90(grapher::ActorBase::Self *a1)
   v5 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v5, &v16, 11, &v9);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "FadeInfo", (int)(uintptr_t)(&v7) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v17), v5, 1, 0, (int)(uintptr_t)(&v18), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v17, v5, 1, 0, &v18, 3);
   g4_std::string::Destroy(&v17);
   if ( v9 != nullptr )
     G4_VCALL<void>(v9, 44);

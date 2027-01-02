@@ -122,7 +122,7 @@ int sub_C2EA10(grapher::ActorBase::Self *a1)
   v6 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v6, &v13, 4, (char *)&v10 + 4);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), "Mission ID", (int)(uintptr_t)(&v8) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v14), v6, 1, 1, (int)(uintptr_t)(&v15), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v14, v6, 1, 1, &v15, 3);
   g4_std::string::Destroy(&v14);
   if ( DWORD1(v10) != 0 )
     G4_VCALL<void>(DWORD1(v10), 44);
@@ -133,7 +133,7 @@ int sub_C2EA10(grapher::ActorBase::Self *a1)
   v3 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v3, &v16, 0, 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "Show Screen", (int)(uintptr_t)(&v9));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v17), v3, 1, 0, (int)(uintptr_t)(&v18), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v17, v3, 1, 0, &v18, 3);
   g4_std::string::Destroy(&v17);
   g4_std::string::Destroy(&v16);
   g4_std::string::Destroy(&v18);
@@ -142,7 +142,7 @@ int sub_C2EA10(grapher::ActorBase::Self *a1)
   v4 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v4, &v19, 0, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v20), "Use Fades", (int)(uintptr_t)(&v9) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 2, (int)(uintptr_t)(&v20), v4, 1, 1, (int)(uintptr_t)(&v21), 3);
+  grapher::ActorBase::AddProperty(a1, 2, &v20, v4, 1, 1, &v21, 3);
   g4_std::string::Destroy(&v20);
   g4_std::string::Destroy(&v19);
   { g4_std::string::Destroy(&v21); return 0; }

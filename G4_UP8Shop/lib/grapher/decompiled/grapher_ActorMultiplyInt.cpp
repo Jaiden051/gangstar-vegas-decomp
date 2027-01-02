@@ -100,7 +100,7 @@ int grapher::ActorMultiplyInt::Init(grapher::ActorMultiplyInt::Self *self)
   v17 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorMath.cpp"), 37);
   grapher::ActorVariable::Construct(v17, v26, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v37), "A", (int)(uintptr_t)(&v22) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 0, (int)(uintptr_t)(&v37), v17, 1, 1, (int)(uintptr_t)(v27), 1);
+  grapher::ActorBase::AddProperty(self, 0, &v37, v17, 1, 1, v27, 1);
   v4 = (void *)(v37 - 12);
   if ( (uint32_t *)(v37 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v37 - 4), 0xFFFFFFFF) <= 0 )
@@ -124,7 +124,7 @@ int grapher::ActorMultiplyInt::Init(grapher::ActorMultiplyInt::Self *self)
   v18 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorMath.cpp"), 38);
   grapher::ActorVariable::Construct(v18, v28, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v38), "B", (int)(uintptr_t)(&v23) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 1, (int)(uintptr_t)(&v38), v18, 1, 1, (int)(uintptr_t)(v29), 1);
+  grapher::ActorBase::AddProperty(self, 1, &v38, v18, 1, 1, v29, 1);
   v7 = (void *)(v38 - 12);
   if ( (uint32_t *)(v38 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v38 - 4), 0xFFFFFFFF) <= 0 )
@@ -148,7 +148,7 @@ int grapher::ActorMultiplyInt::Init(grapher::ActorMultiplyInt::Self *self)
   v19 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorMath.cpp"), 39);
   grapher::ActorVariable::Construct(v19, v30, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v39), "Int Result", (int)(uintptr_t)(&v24));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 2, (int)(uintptr_t)(&v39), v19, 1, 1, (int)(uintptr_t)(v31), 2);
+  grapher::ActorBase::AddProperty(self, 2, &v39, v19, 1, 1, v31, 2);
   v10 = (void *)(v39 - 12);
   if ( (uint32_t *)(v39 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v39 - 4), 0xFFFFFFFF) <= 0 )
@@ -170,9 +170,9 @@ int grapher::ActorMultiplyInt::Init(grapher::ActorMultiplyInt::Self *self)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v33), "Result in FLOAT", (int)(uintptr_t)(&v25));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v32), "Float Result", (int)(uintptr_t)(&v24) + 2);
   v20 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorMath.cpp"), 40);
-  grapher::ActorVariable::Construct((int)(uintptr_t)(v20), (int)(uintptr_t)(v32), 2, 0.0);
+  grapher::ActorVariable::Construct(v20, v32, 2, 0.0f);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v40), "Float Result", (int)(uintptr_t)(&v24) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 3, (int)(uintptr_t)(v40), v20, 1, 0, (int)(uintptr_t)(&v33), 2);
+  grapher::ActorBase::AddProperty(self, 3, v40, v20, 1, 0, &v33, 2);
   v13 = (void *)(v40[0] - 12);
   if ( (uint32_t *)(v40[0] - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v40[0] - 4), 0xFFFFFFFF) <= 0 )

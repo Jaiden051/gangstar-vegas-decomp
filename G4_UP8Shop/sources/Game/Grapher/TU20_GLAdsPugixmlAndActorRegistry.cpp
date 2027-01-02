@@ -1582,7 +1582,7 @@ int sub_B67050()
 // ----------------------------------------------------------------------------
 void sub_B67150()
 {
-  int v0;
+  uint8_t *v0;
   uint32_t *v1;
   alignas(16) uint8_t v2[36];
   alignas(4) uint8_t v3[36];
@@ -7709,7 +7709,7 @@ int sub_B708C0()
       v2 = nullptr;
       if ( byte_20D34C4 == 0 )
         v2 = (int *)(&dword_20D34C0);
-      result = sub_5B5800((int)(uintptr_t)(v2), v1);
+      result = (int)(uintptr_t)sub_5B5800((int)(uintptr_t)(v2), v1);
       v3 = (uint32_t *)result;
       if ( result != 0 )
       {
@@ -9104,7 +9104,7 @@ int sub_B732F0()
   int *v2;
   char v3; // di
   int v4;
-  int v5;
+  uint8_t *v5;
   int result;
   int v7;
   CGameConfig::Self *v8;
@@ -9141,7 +9141,7 @@ LABEL_12:
   {
     v5 = sub_5BC940();
     LOBYTE(v5) = *(uint8_t *)(v5 + 4) != 0;
-    v4 = v5;
+    v4 = (int)(uintptr_t)v5;
   }
   if ( v3 == 0 )
     return v4 ^ 1;
@@ -9314,7 +9314,7 @@ void sub_B741B0()
   unsigned int v0;
   unsigned int v1;
   unsigned int v2;
-  int v3;
+  uint8_t *v3;
   int v4;
   int *v5;
   int v6;
@@ -10484,7 +10484,7 @@ void sub_B777D0()
   unsigned int v0;
   unsigned int v1;
   unsigned int v2;
-  int v3;
+  uint8_t *v3;
   int v4;
   int *v5;
   int v6;
@@ -10542,7 +10542,7 @@ void sub_B778F0()
   unsigned int v0;
   unsigned int v1;
   unsigned int v2;
-  int v3;
+  uint8_t *v3;
   int v4;
   int *v5;
   int v6;
@@ -10600,7 +10600,7 @@ void sub_B77A10()
   unsigned int v0;
   unsigned int v1;
   unsigned int v2;
-  int v3;
+  uint8_t *v3;
   int v4;
   int *v5;
   int v6;
@@ -10658,7 +10658,7 @@ void sub_B77B30()
   unsigned int v0;
   unsigned int v1;
   unsigned int v2;
-  int v3;
+  uint8_t *v3;
   int v4;
   int *v5;
   int v6;
@@ -26402,7 +26402,7 @@ int sub_B9ACB0(int a1)
   int *v26;
   bool v27;
   void *v28;
-  int v29;
+  uint8_t *v29;
   int *v30;
   int *v31;
   void *v32;
@@ -26671,7 +26671,7 @@ LABEL_105:
       if ( (*(uint8_t *)unk_20D6255) != 0 )
       {
         v29 = sub_732CE0();
-        sub_733860(v29);
+        sub_733860((int)(uintptr_t)v29);
       }
       if ( byte_20D3530 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D3530) != 0 )
       {
@@ -30520,7 +30520,7 @@ void sub_BA2600(int a1)
   unsigned int v1;
   unsigned int v2;
   unsigned int v3;
-  int v4;
+  uint8_t *v4;
   int v5;
   int *v6;
   int v7;

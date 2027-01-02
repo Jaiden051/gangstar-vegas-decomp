@@ -142,7 +142,7 @@ int sub_C60230(grapher::ActorBase::Self *a1)
   v9 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v9, &v26, 9, &v21[4]);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), "Target", (int)(uintptr_t)(&v16) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v27), v9, 1, 1, (int)(uintptr_t)(&v28), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v27, v9, 1, 1, &v28, 3);
   g4_std::string::Destroy(&v27);
   if ( *(uint32_t *)&v21[4] != 0 )
     (*(void (**)(uint32_t))(**(uint32_t **)&v21[4] + 44))(*(uint32_t *)&v21[4]);
@@ -159,7 +159,7 @@ int sub_C60230(grapher::ActorBase::Self *a1)
   v11 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v11, &v29, 4, &v22);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v30), "Animation", (int)(uintptr_t)(&v17) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v30), v11, 1, 1, (int)(uintptr_t)(&v31), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v30, v11, 1, 1, &v31, 3);
   g4_std::string::Destroy(&v30);
   if ( v22 != nullptr )
     G4_VCALL<void>(v22, 44);
@@ -170,7 +170,7 @@ int sub_C60230(grapher::ActorBase::Self *a1)
   v5 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v5, &v32, 1, -1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v33), "Animation id", (int)(uintptr_t)(&v18));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 2, (int)(uintptr_t)(&v33), v5, 1, 0, (int)(uintptr_t)(&v34), 3);
+  grapher::ActorBase::AddProperty(a1, 2, &v33, v5, 1, 0, &v34, 3);
   g4_std::string::Destroy(&v33);
   g4_std::string::Destroy(&v32);
   g4_std::string::Destroy(&v34);
@@ -179,16 +179,16 @@ int sub_C60230(grapher::ActorBase::Self *a1)
   v6 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v6, &v35, 0, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v36), "Random", (int)(uintptr_t)(&v18) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 3, (int)(uintptr_t)(&v36), v6, 1, 0, (int)(uintptr_t)(&v37), 3);
+  grapher::ActorBase::AddProperty(a1, 3, &v36, v6, 1, 0, &v37, 3);
   g4_std::string::Destroy(&v36);
   g4_std::string::Destroy(&v35);
   g4_std::string::Destroy(&v37);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v40), "Speed of the animation", (int)(uintptr_t)(&v19) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v38), "Speed", (int)(uintptr_t)(&v19) + 1);
   v7 = (void *)sub_4EBBF0(0x10u, 1);
-  grapher::ActorVariable::Construct((int)(uintptr_t)(v7), (int)(uintptr_t)(&v38), 2, 1.0);
+  grapher::ActorVariable::Construct(v7, &v38, 2, 1.0f);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v39), "Speed", (int)(uintptr_t)(&v19) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 4, (int)(uintptr_t)(&v39), v7, 1, 0, (int)(uintptr_t)(&v40), 3);
+  grapher::ActorBase::AddProperty(a1, 4, &v39, v7, 1, 0, &v40, 3);
   g4_std::string::Destroy(&v39);
   g4_std::string::Destroy(&v38);
   g4_std::string::Destroy(&v40);
@@ -203,7 +203,7 @@ int sub_C60230(grapher::ActorBase::Self *a1)
   v13 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v13, &v41, 4, &v23);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v42), "Generic", (int)(uintptr_t)(&v20) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 5, (int)(uintptr_t)(&v42), v13, 1, 0, (int)(uintptr_t)(&v43), 3);
+  grapher::ActorBase::AddProperty(a1, 5, &v42, v13, 1, 0, &v43, 3);
   g4_std::string::Destroy(&v42);
   if ( v23 != nullptr )
     G4_VCALL<void>(v23, 44);
@@ -214,7 +214,7 @@ int sub_C60230(grapher::ActorBase::Self *a1)
   v14 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v14, &v44, 1, 500);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v45), "Transition", (int)(uintptr_t)(v21));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 6, (int)(uintptr_t)(&v45), v14, 1, 0, (int)(uintptr_t)(&v46), 3);
+  grapher::ActorBase::AddProperty(a1, 6, &v45, v14, 1, 0, &v46, 3);
   g4_std::string::Destroy(&v45);
   g4_std::string::Destroy(&v44);
   return ((g4_std::string::Destroy(&v46)), (int)0);

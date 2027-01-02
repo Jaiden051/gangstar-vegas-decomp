@@ -107,7 +107,7 @@ int sub_C46AA0(grapher::ActorBase::Self *a1)
   v4 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v4, &v9, 11, (char *)&v6 + 4);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10), "Clan type", (int)(uintptr_t)(&v6));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v10), v4, 1, 1, (int)(uintptr_t)(&v11), 1);
+  grapher::ActorBase::AddProperty(a1, 0, &v10, v4, 1, 1, &v11, 1);
   g4_std::string::Destroy(&v10);
   if ( HIDWORD(v6) != 0 )
     G4_VCALL<void>(HIDWORD(v6), 44);

@@ -346,7 +346,7 @@ void HudElement::hide()
 void HudElement::show()
 {
     m_flags |= FLAG_VISIBLE;
-    if (*reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(sub_5BC940()) + 4u) != 0 && m_featureId != -1) // G4_PTR32
+    if (*(sub_5BC940() + 4u) != 0 && m_featureId != -1)
     {
         if (!IsFeatureEnabled())
             return;

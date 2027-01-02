@@ -158,7 +158,7 @@ int sub_C43290(grapher::ActorBase::Self *a1)
   v5 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v5, &v19, 9, &v15);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v20), "Reference", (int)(uintptr_t)(&v10) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v20), v5, 1, 1, (int)(uintptr_t)(&v21), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v20, v5, 1, 1, &v21, 3);
   g4_std::string::Destroy(&v20);
   if ( v15 != nullptr )
     G4_VCALL<void>(v15, 44);
@@ -175,7 +175,7 @@ int sub_C43290(grapher::ActorBase::Self *a1)
   v7 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v7, &v22, 9, &v16);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), "Targets", (int)(uintptr_t)(&v11) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v23), v7, 1, 1, (int)(uintptr_t)(&v24), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v23, v7, 1, 1, &v24, 3);
   g4_std::string::Destroy(&v23);
   if ( v16 != nullptr )
     G4_VCALL<void>(v16, 44);
@@ -184,9 +184,9 @@ int sub_C43290(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), "Range to test", (int)(uintptr_t)(&v12) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), "Range", (int)(uintptr_t)(&v12));
   v8 = (void *)sub_4EBBF0(0x10u, 1);
-  grapher::ActorVariable::Construct((int)(uintptr_t)(v8), (int)(uintptr_t)(&v25), 2, 0.0);
+  grapher::ActorVariable::Construct(v8, &v25, 2, 0.0f);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), "Range", (int)(uintptr_t)(&v12) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 2, (int)(uintptr_t)(&v26), v8, 1, 1, (int)(uintptr_t)(&v27), 3);
+  grapher::ActorBase::AddProperty(a1, 2, &v26, v8, 1, 1, &v27, 3);
   g4_std::string::Destroy(&v26);
   g4_std::string::Destroy(&v25);
   g4_std::string::Destroy(&v27);
@@ -195,7 +195,7 @@ int sub_C43290(grapher::ActorBase::Self *a1)
   v9 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v9, &v28, 0, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v29), "Immediate", (int)(uintptr_t)(&v13));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 3, (int)(uintptr_t)(&v29), v9, 1, 0, (int)(uintptr_t)(&v30), 3);
+  grapher::ActorBase::AddProperty(a1, 3, &v29, v9, 1, 0, &v30, 3);
   g4_std::string::Destroy(&v29);
   g4_std::string::Destroy(&v28);
   { g4_std::string::Destroy(&v30); return 0; }

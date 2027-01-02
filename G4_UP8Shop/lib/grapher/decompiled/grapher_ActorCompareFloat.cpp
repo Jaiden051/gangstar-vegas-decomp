@@ -135,9 +135,9 @@ int grapher::ActorCompareFloat::Init(grapher::ActorCompareFloat::Self *self)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v23), (char *)&unk_1B15112, (int)(uintptr_t)(&v20) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v22), "A", (int)(uintptr_t)(&v20));
   v16 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorCompare.cpp"), 99);
-  grapher::ActorVariable::Construct((int)(uintptr_t)(v16), (int)(uintptr_t)(v22), 2, 0.0);
+  grapher::ActorVariable::Construct(v16, v22, 2, 0.0f);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v34), "A", (int)(uintptr_t)(&v20) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 0, (int)(uintptr_t)(&v34), v16, 1, 1, (int)(uintptr_t)(v23), 1);
+  grapher::ActorBase::AddProperty(self, 0, &v34, v16, 1, 1, v23, 1);
   v9 = (void *)(v34 - 12);
   if ( (uint32_t *)(v34 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v34 - 4), 0xFFFFFFFF) <= 0 )
@@ -159,9 +159,9 @@ int grapher::ActorCompareFloat::Init(grapher::ActorCompareFloat::Self *self)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v25), (char *)&unk_1B15112, (int)(uintptr_t)(v21) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v24), "B", (int)(uintptr_t)(&v20) + 3);
   v17 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorCompare.cpp"), 100);
-  grapher::ActorVariable::Construct((int)(uintptr_t)(v17), (int)(uintptr_t)(v24), 2, 0.0);
+  grapher::ActorVariable::Construct(v17, v24, 2, 0.0f);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v35), "B", (int)(uintptr_t)(v21));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 1, (int)(uintptr_t)(v35), v17, 1, 1, (int)(uintptr_t)(v25), 1);
+  grapher::ActorBase::AddProperty(self, 1, v35, v17, 1, 1, v25, 1);
   v12 = (void *)(v35[0] - 12);
   if ( (uint32_t *)(v35[0] - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v35[0] - 4), 0xFFFFFFFF) <= 0 )

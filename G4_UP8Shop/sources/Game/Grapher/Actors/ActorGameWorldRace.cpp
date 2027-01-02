@@ -220,7 +220,7 @@ int sub_8277B0(grapher::ActorBase::Self *a1)
   v11 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v11, &v27, 11, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), "Race Type", (int)(uintptr_t)(&v16) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v28), v11, 1, 1, (int)(uintptr_t)(&v29), 1);
+  grapher::ActorBase::AddProperty(a1, 0, &v28, v11, 1, 1, &v29, 1);
   g4_std::string::Destroy(&v28);
   g4_std::string::Destroy(&v27);
   g4_std::string::Destroy(&v29);
@@ -238,7 +238,7 @@ int sub_8277B0(grapher::ActorBase::Self *a1)
   v6 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v6, &v30, 9, &v22[4]);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v31), "Delimiter paths", (int)(uintptr_t)(&v17) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v31), v6, 1, 1, (int)(uintptr_t)(&v32), 1);
+  grapher::ActorBase::AddProperty(a1, 1, &v31, v6, 1, 1, &v32, 1);
   g4_std::string::Destroy(&v31);
   if ( *(uint32_t *)&v22[4] != 0 )
     (*(void (**)(uint32_t))(**(uint32_t **)&v22[4] + 44))(*(uint32_t *)&v22[4]);
@@ -255,7 +255,7 @@ int sub_8277B0(grapher::ActorBase::Self *a1)
   v8 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v8, &v33, 9, &v23);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v34), "Racers", (int)(uintptr_t)(&v18));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 2, (int)(uintptr_t)(&v34), v8, 1, 1, (int)(uintptr_t)(&v35), 1);
+  grapher::ActorBase::AddProperty(a1, 2, &v34, v8, 1, 1, &v35, 1);
   g4_std::string::Destroy(&v34);
   if ( v23 != nullptr )
     G4_VCALL<void>(v23, 44);
@@ -272,7 +272,7 @@ int sub_8277B0(grapher::ActorBase::Self *a1)
   v10 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v10, &v36, 9, &v24);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v37), "Visual Path", (int)(uintptr_t)(&v18) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 3, (int)(uintptr_t)(&v37), v10, 1, 1, (int)(uintptr_t)(&v38), 1);
+  grapher::ActorBase::AddProperty(a1, 3, &v37, v10, 1, 1, &v38, 1);
   g4_std::string::Destroy(&v37);
   if ( v24 != nullptr )
     G4_VCALL<void>(v24, 44);
@@ -283,7 +283,7 @@ int sub_8277B0(grapher::ActorBase::Self *a1)
   v12 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v12, &v39, 1, 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v40), "Laps", (int)(uintptr_t)(&v19) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 4, (int)(uintptr_t)(&v40), v12, 1, 1, (int)(uintptr_t)(&v41), 1);
+  grapher::ActorBase::AddProperty(a1, 4, &v40, v12, 1, 1, &v41, 1);
   g4_std::string::Destroy(&v40);
   g4_std::string::Destroy(&v39);
   g4_std::string::Destroy(&v41);
@@ -292,7 +292,7 @@ int sub_8277B0(grapher::ActorBase::Self *a1)
   v13 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v13, &v42, 0, 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v43), "Snap Waypoints", (int)(uintptr_t)(&v20) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 5, (int)(uintptr_t)(&v43), v13, 1, 1, (int)(uintptr_t)(&v44), 1);
+  grapher::ActorBase::AddProperty(a1, 5, &v43, v13, 1, 1, &v44, 1);
   g4_std::string::Destroy(&v43);
   g4_std::string::Destroy(&v42);
   g4_std::string::Destroy(&v44);
@@ -301,7 +301,7 @@ int sub_8277B0(grapher::ActorBase::Self *a1)
   v14 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v14, &v45, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v46), "Player Position", (int)(uintptr_t)(&v21));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 6, (int)(uintptr_t)(&v46), v14, 1, 1, (int)(uintptr_t)(&v47), 2);
+  grapher::ActorBase::AddProperty(a1, 6, &v46, v14, 1, 1, &v47, 2);
   g4_std::string::Destroy(&v46);
   g4_std::string::Destroy(&v45);
   return ((g4_std::string::Destroy(&v47)), (int)0);

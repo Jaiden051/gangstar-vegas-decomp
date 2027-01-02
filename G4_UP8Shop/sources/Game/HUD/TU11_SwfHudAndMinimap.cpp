@@ -5638,7 +5638,7 @@ int sub_801230(int a1, uint32_t *a2)
   int v2;
   int v3;
   int v5;
-  int v6;
+  uint8_t *v6;
   int v7;
 
   v2 = -1;
@@ -9857,7 +9857,7 @@ void sub_808BB0(const void *a1_ptr, unsigned int a2)
   int16_t *v6;
   char v7;
   int v8;
-  int v9;
+  uint8_t *v9;
   int16_t *v10;
   uint32_t *v11;
   int *v12;
@@ -10158,7 +10158,7 @@ void sub_8096B0(int a1)
 {
   int v1;
   uint32_t *v2;
-  int v3;
+  uint8_t *v3;
   int v4;
   typedef unsigned int _g4_t_v5;
   typedef unsigned int _g4_t_v6;
@@ -10229,7 +10229,7 @@ void sub_8096B0(int a1)
   v1 = a1;
   v2 = *(uint32_t **)(a1 + 44);
   v3 = sub_732CE0();
-  v4 = sub_733A80(v3);
+  v4 = sub_733A80((int)(uintptr_t)v3);
   if ( v2 != nullptr && v4 != 0 && *(uint32_t *)(v4 + 4) == 1 )
   {
     sub_776320((gameswf::String::Self *)v11, (gameswf::Self *)"controllerID");

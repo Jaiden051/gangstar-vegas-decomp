@@ -188,8 +188,8 @@ void sub_C22EE0(uint32_t *a1)
 // ----------------------------------------------------------------------------
 void sub_C22FD0(unsigned int a1, char *a2, int a3)
 {
-  int v4;
-  int v5;
+  uint8_t *v4;
+  uint8_t *v5;
   char *v6;
   gameswf::Self *v7;
   char *v8;
@@ -469,7 +469,7 @@ void sub_C234B0(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_C23610(uint32_t *a1, int a2)
 {
-  int v2;
+  uint8_t *v2;
   alignas(8) uint8_t v3[36];
   alignas(4) uint8_t v4[48];
 
@@ -500,7 +500,7 @@ void sub_C23700(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 void sub_C23850(uint32_t *a1, int a2)
 {
-  int v2;
+  uint8_t *v2;
   alignas(8) uint8_t v3[36];
   alignas(4) uint8_t v4[48];
 
@@ -942,7 +942,7 @@ int sub_C285A0(const void *a1_ptr)
   glf::InputManager::Self *v2;
   int Gamepad;
   uint32_t *v4;
-  int v5;
+  uint8_t *v5;
   uint32_t *v6;
   int v7;
   int v8;
@@ -956,7 +956,7 @@ int sub_C285A0(const void *a1_ptr)
   unsigned int v16;
   void *v18;
   int v19;
-  int v20;
+  uint8_t *v20;
   uint32_t *v21;
   bool v22;
   void *v23;

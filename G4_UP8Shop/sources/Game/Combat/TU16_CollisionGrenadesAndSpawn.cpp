@@ -20783,7 +20783,7 @@ int sub_901910(uint32_t *a1)
   float v25; // xmm3_4
   float v26; // xmm5_4
   int v27;
-  int v28;
+  uint8_t *v28;
   int v29;
   void *v30;
   int v31;
@@ -20976,7 +20976,7 @@ int sub_901910(uint32_t *a1)
         (*(void (**)(uint32_t *, uint32_t *))(v27 + 176))(v44, v61);
       }
       v28 = sub_520290((int)(uintptr_t)(a1 + 142));
-      v29 = v28;
+      v29 = (int)(uintptr_t)v28;
       if ( v28 != 0 )
       {
         v45 = *(void (**)(int, uint32_t **))(*(uint32_t *)v28 + 116);
@@ -21476,7 +21476,7 @@ char sub_905E00(int a1, char a2)
   char v8;
   int v9;
   int *v10;
-  int v11;
+  uint8_t *v11;
 
   if ( *(uint8_t *)(a1 + 61) != 0 )
     return *(uint8_t *)(a1 + 62);
@@ -21554,9 +21554,9 @@ int sub_905FA0()
   int *v5;
   int *v6;
   int *v7;
-  int v8;
+  uint8_t *v8;
   int *v9;
-  int v10;
+  uint8_t *v10;
   int *v11;
   int result;
 
@@ -21580,7 +21580,7 @@ int sub_905FA0()
   if ( v10 != 0 )
     G4_VCALL<void>(v10, 48, 8);
   v11 = sub_59D770();
-  result = sub_5B5800((int)(uintptr_t)(v11), 8);
+  result = (int)(uintptr_t)sub_5B5800((int)(uintptr_t)(v11), 8);
   if ( result != 0 )
     return G4_VCALL<int>(result, 48, 1);
   return result;
@@ -21763,7 +21763,7 @@ void sub_906410()
 {
   int v0;
   int *v1;
-  int v2;
+  uint8_t *v2;
   int v3;
   int v4;
   int v5;
@@ -21771,7 +21771,7 @@ void sub_906410()
   int v7;
   int v8;
   int *v9;
-  int v10;
+  uint8_t *v10;
   uint32_t *v11;
   int v12;
   int *v13;
@@ -21783,10 +21783,10 @@ void sub_906410()
     v0 = *(uint32_t *)(*(uint32_t *)(dword_20D97D0 + 24) + 4);
     v1 = sub_59D770();
     v2 = sub_5B5800((int)(uintptr_t)(v1), v0);
-    v15 = v2;
+    v15 = (int)(uintptr_t)v2;
     if ( v2 != 0 )
     {
-      v3 = v2;
+      v3 = (int)(uintptr_t)v2;
       v4 = *(uint32_t *)(v2 + 136);
       v14 = ((int32_t)(*(uint32_t *)(v3 + 140) - v4)) >> 3;
       if ( v14 > 0 )
@@ -21828,10 +21828,10 @@ int sub_9064E0(int a1, int a2)
   int *v6;
   int v7;
   int *v8;
-  int v9;
+  uint8_t *v9;
   int v11;
   int v12;
-  int v13;
+  uint8_t *v13;
 
   v2 = 1;
   v3 = sub_59D770();
@@ -21913,7 +21913,7 @@ LABEL_9:
       v7 = *(uint32_t *)(*v4 + 492);
     }
     v8 = sub_59D770();
-    v2 = sub_5B5800((int)(uintptr_t)(v8), v7);
+    v2 = (int)(uintptr_t)sub_5B5800((int)(uintptr_t)(v8), v7);
     v9 = v2;
     if ( v2 != 0 )
     {
@@ -24473,7 +24473,7 @@ int sub_90AB90(int a1)
   int result;
   int v3;
   int *v4;
-  int v5;
+  uint8_t *v5;
   int v6;
   int *v7;
   int v8;
@@ -33945,7 +33945,7 @@ int sub_921B00(int a1, unsigned int a2)
   int v7;
   int v8;
   int *v9;
-  int v10;
+  uint8_t *v10;
   int result;
   int v12;
   int v13;
@@ -33986,7 +33986,7 @@ int sub_921B00(int a1, unsigned int a2)
   };
   union { int v47; int v48; int v49; };
   union { int v50; int v51; unsigned int v52; };
-  int v53;
+  uint8_t *v53;
   int v54;
   int v55;
   int v56;
@@ -34000,7 +34000,7 @@ int sub_921B00(int a1, unsigned int a2)
   v2 = sub_59D770();
   v53 = sub_5B5800((int)(uintptr_t)(v2), a2);
   v3 = sub_59D770();
-  v50 = sub_5B5800((int)(uintptr_t)(v3), a2);
+  v50 = (int)(uintptr_t)sub_5B5800((int)(uintptr_t)(v3), a2);
   v4 = *(uint32_t *)(v50 + 136);
   v47 = ((int32_t)(*(uint32_t *)(v50 + 140) - v4)) >> 3;
   if ( v47 <= 0 )
@@ -34063,7 +34063,7 @@ LABEL_8:
       }
       while ( v13 != v48 );
     }
-    v49 = v53 + 4;
+    v49 = (int)(uintptr_t)(v53 + 4);
     v18 = (uint32_t *)(sub_548500());
     if ( sub_557AC0(1) && v18[42] != 0 )
     {
@@ -34189,7 +34189,7 @@ bool sub_922190(int a1, int a2, int a3, int a4, char a5)
   int v11;
   int *v12;
   int *v13;
-  int v14;
+  uint8_t *v14;
   int v15;
   int *v16;
   int *v17;
@@ -34896,7 +34896,7 @@ void sub_923770(int a1, uint32_t *a2)
   uint8_t *v5;
   int v6;
   int *v7;
-  int v8;
+  uint8_t *v8;
   int v9;
   int v10;
   int v11;
@@ -36501,7 +36501,7 @@ int sub_92A570(const void *a1_ptr)
   int v14;
   int v15;
   glitch::scene::ISceneNode::Self *v16;
-  int v17;
+  uint8_t *v17;
   int v18;
   int v19;
   int v20;

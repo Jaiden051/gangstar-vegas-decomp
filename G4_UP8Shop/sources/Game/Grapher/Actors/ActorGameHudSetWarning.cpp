@@ -140,7 +140,7 @@ int sub_C4AAD0(grapher::ActorBase::Self *a1)
   v6 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v6, &v22, 11, &v16[4]);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), "Title", (int)(uintptr_t)(&v13) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v23), v6, 1, 1, (int)(uintptr_t)(&v24), 1);
+  grapher::ActorBase::AddProperty(a1, 0, &v23, v6, 1, 1, &v24, 1);
   g4_std::string::Destroy(&v23);
   if ( *(uint32_t *)&v16[4] != 0 )
     (*(void (**)(uint32_t))(**(uint32_t **)&v16[4] + 44))(*(uint32_t *)&v16[4]);
@@ -159,7 +159,7 @@ int sub_C4AAD0(grapher::ActorBase::Self *a1)
   v8 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v8, &v26, 11, &v17);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), "Text", (int)(uintptr_t)(&v14) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v27), v8, 1, 1, (int)(uintptr_t)(&v28), 1);
+  grapher::ActorBase::AddProperty(a1, 1, &v27, v8, 1, 1, &v28, 1);
   g4_std::string::Destroy(&v27);
   if ( v17 != nullptr )
     G4_VCALL<void>(v17, 44);
@@ -171,7 +171,7 @@ int sub_C4AAD0(grapher::ActorBase::Self *a1)
   v9 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v9, &v29, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v30), "Timer", (int)(uintptr_t)(&v15));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 2, (int)(uintptr_t)(&v30), v9, 1, 1, (int)(uintptr_t)(&v31), 1);
+  grapher::ActorBase::AddProperty(a1, 2, &v30, v9, 1, 1, &v31, 1);
   g4_std::string::Destroy(&v30);
   g4_std::string::Destroy(&v29);
   g4_std::string::Destroy(&v31);
@@ -186,7 +186,7 @@ int sub_C4AAD0(grapher::ActorBase::Self *a1)
   v11 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v11, &v32, 11, &v18);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v33), "IconType", (int)(uintptr_t)(&v15) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 3, (int)(uintptr_t)(&v33), v11, 1, 1, (int)(uintptr_t)(&v34), 1);
+  grapher::ActorBase::AddProperty(a1, 3, &v33, v11, 1, 1, &v34, 1);
   g4_std::string::Destroy(&v33);
   if ( v18 != nullptr )
     G4_VCALL<void>(v18, 44);

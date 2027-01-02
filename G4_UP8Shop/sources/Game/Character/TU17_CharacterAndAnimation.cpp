@@ -18127,8 +18127,8 @@ int sub_984A10(int a1, int a2)
   glitch::scene::ISceneNode::Self *v7;
   int *v8;
   int v9;
-  int v10;
-  int v11;
+  uint8_t *v10;
+  uint8_t *v11;
   int v12;
   float v13; // xmm1_4
   float v14; // xmm2_4
@@ -18287,7 +18287,7 @@ LABEL_40:
   *(uint32_t *)(a1 + 3844) = 0;
   *(uint32_t *)(a1 + 3848) = 1065353216;
 LABEL_11:
-  result = sub_520290(a1 + 532);
+  result = (int)(uintptr_t)sub_520290(a1 + 532);
   if ( result == 0 )
     return result;
   if ( *(uint8_t *)(a1 + 3808) == 0 )
@@ -20511,7 +20511,7 @@ bool sub_9881A0(int a1)
 // ----------------------------------------------------------------------------
 int sub_9881D0(int a1)
 {
-  return sub_520290(a1 + 12);
+  return (int)(uintptr_t)sub_520290(a1 + 12);
 }
 
 // ----------------------------------------------------------------------------
@@ -23099,7 +23099,7 @@ uint32_t * sub_993B70(int a1)
   int v10;
   int *v11;
   int v12;
-  int v13;
+  uint8_t *v13;
   union { const char *v15; const char *v16; const char *v17; };
   void (*v18)(void *, uint32_t **);
   void *v19;
@@ -23252,7 +23252,7 @@ uint32_t * sub_993B70(int a1)
     (*(void (**)(int *, uint32_t *))(v12 + 168))(v11, v39);
   }
   v13 = sub_520290(a1 + 532);
-  sub_873680(&v35, v13);
+  sub_873680(&v35, (int)(uintptr_t)v13);
   if ( v35 != 0 )
     G4_VCALL<void>(v35, 12);
   *(uint32_t *)(a1 + 600) = a1 + 3016;
@@ -24641,7 +24641,7 @@ int sub_99A610(int a1)
   int v2;
   int v3;
   int *v4;
-  int v5;
+  uint8_t *v5;
   int v6;
   int v7;
   int v8;
@@ -24672,7 +24672,7 @@ int sub_99A610(int a1)
     if ( byte_20D34C4 == 0 )
       v4 = (int *)(&dword_20D34C0);
     v5 = sub_5B5800((int)(uintptr_t)(v4), 739);
-    v6 = sub_8F81D0(v5 + 4);
+    v6 = sub_8F81D0((int)(uintptr_t)(v5 + 4));
     v7 = (int32_t)(sub_BDEDA0(a1 + 288) * v6) / 100;
     if ( v7 <= 0 )
       v7 = 1;
@@ -40893,12 +40893,12 @@ void sub_9D6090(int a1)
   int v5;
   int v6;
   int v7;
-  int v8;
-  int v9;
+  uint8_t *v8;
+  uint8_t *v9;
   int v10;
   int v11;
   int v12;
-  int v13;
+  uint8_t *v13;
   int v14;
   int v15;
 
@@ -41762,7 +41762,7 @@ int sub_9D78D0(int a1, uint32_t *a2, float a3, float a4, uint8_t a5)
   int v11;
   int v12;
   int v13;
-  int v14;
+  uint8_t *v14;
   long double v15; // fst7
   int v16;
   char v17; // si
@@ -43279,10 +43279,10 @@ int sub_9DC080(int a1, int a2, char a3)
   glitch::scene::ISceneNode::Self *v49;
   uint32_t *v50;
   uint32_t *v51;
-  int v52;
+  uint8_t *v52;
   void (*v53)(int, float *);
   float *v54;
-  int v55;
+  uint8_t *v55;
   float *v56;
   float v57; // xmm1_4
   float v58; // xmm0_4
@@ -43482,7 +43482,7 @@ LABEL_5:
       v77[0] = v67 + *v56;
       v77[1] = v57;
       v77[2] = v58;
-      v53(v52, v77);
+      v53((int)(uintptr_t)v52, v77);
       v14 = *(uint32_t *)(a1 + 20);
     }
     else
@@ -43660,7 +43660,7 @@ int sub_9DC990(int a1)
 // ----------------------------------------------------------------------------
 int sub_9DCB80(int a1)
 {
-  int v1;
+  uint8_t *v1;
   int v2;
   int v3;
   uint32_t *v5;
@@ -44985,7 +44985,7 @@ int sub_9E28D0(g4_cxa_guard_t *a1, int a2, int a3, g4_cxa_guard_t a4, g4_cxa_gua
 // ----------------------------------------------------------------------------
 int sub_9E4EF0(int a1)
 {
-  int v2;
+  uint8_t *v2;
   int v3;
   float v4; // xmm0_4
   int v5;

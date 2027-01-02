@@ -5310,7 +5310,7 @@ int sub_861270(uint32_t *a1)
 {
   int v1;
   int result;
-  int v3;
+  uint8_t *v3;
 
   if ( G4_VCALL<int>(a1, 168) != 0 )
   {
@@ -11471,17 +11471,14 @@ int sub_86F300(int a1, int a2)
 // Function: sub_86F550  (binary VA: 0x86f550)
 // Original: sub_86F550
 // ----------------------------------------------------------------------------
-int64_t sub_86F550(int64_t a1, char a2)
+int64_t sub_86F550(int a1, int a2, char a3)
 {
-  int64_t result; // rax
-
-  result = a1;
-  if ( (*(uint8_t *)(a1 + 1019) & 0x20) == 0 || a2 != 0 )
+  if ( (*(uint8_t *)(a1 + 1019) & 0x20) == 0 || a3 != 0 )
   {
-    *(uint32_t *)(a1 + 844) = HIDWORD(a1);
-    *(uint32_t *)(a1 + 848) = HIDWORD(a1);
+    *(uint32_t *)(a1 + 844) = a2;
+    *(uint32_t *)(a1 + 848) = a2;
   }
-  return result;
+  return (uint32_t)a1;
 }
 
 // ----------------------------------------------------------------------------
@@ -11907,7 +11904,7 @@ void sub_86FF10(int a1, int a2, float a3)
   float v10; // xmm0_4
   int v11;
   int *v12;
-  int v13;
+  uint8_t *v13;
   float v14; // xmm0_4
   float v15; // xmm0_4
   float v16; // xmm0_4
@@ -18249,9 +18246,9 @@ int sub_87C3F0(int a1)
   int v1;
   int v3;
   uint32_t *v4;
-  int v5;
+  uint8_t *v5;
   float *v6;
-  int v7;
+  uint8_t *v7;
   float *v8;
   typedef void (*_g4_t_v10)(int, uint32_t **);
   typedef int (*_g4_t_v11)(int, float *);
@@ -18294,7 +18291,7 @@ int sub_87C3F0(int a1)
   v13 = v13 / *v6;
   v14 = v14 / v6[1];
   v15 = v15 / v6[2];
-  return v11(v5, &v13);
+  return v11((int)(uintptr_t)v5, &v13);
 }
 
 // ----------------------------------------------------------------------------
@@ -18694,7 +18691,7 @@ int sub_87D260(const void *a1_ptr)
   int v3;
   uint32_t *v4;
   glitch::scene::ISceneNode::Self *v5;
-  int v6;
+  uint8_t *v6;
   void (*v7)(int, uint32_t **);
   uint32_t *v8[4];
 
@@ -22844,7 +22841,7 @@ int sub_88E9D0(uint32_t *a1, uint8_t a2)
   int result;
   int v3;
   int v4;
-  int v5;
+  uint8_t *v5;
   int v6;
   int v7;
   glitch::core::CMatrix4<float> *v8;
@@ -28024,7 +28021,7 @@ unsigned int sub_8A06B0(const void *a1_ptr)
   g4_cxa_guard_t *v1;
   int v2;
   int v3;
-  int v4;
+  uint8_t *v4;
   int v5;
   int v6;
   int v7;

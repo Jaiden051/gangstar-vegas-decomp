@@ -9460,7 +9460,7 @@ LABEL_44:
                   goto LABEL_66;
                 if ( BN_lshift1((int **)v51, (int **)v38) == 0 )
                   goto LABEL_66;
-                if ( BN_div(nullptr, v54, __SPAIR64__((unsigned int)(uintptr_t)(v51), (unsigned int)(uintptr_t)(v52)), v44) == 0 )
+                if ( BN_div(nullptr, (uint32_t *)v54, (uint32_t *)v52, (uint32_t *)v51, (int *)v44) == 0 )
                   goto LABEL_66;
                 v28 = (int *)BN_value_one();
                 v29 = BN_sub((int)(uintptr_t)(v51), v54, v28);
@@ -9479,7 +9479,7 @@ LABEL_44:
                       v32 = (int *)BN_value_one();
                       v33 = BN_sub((int)(uintptr_t)(v49), v39, v32);
                       if ( v33 != 0
-                        && BN_div(v51, nullptr, __SPAIR64__((unsigned int)(uintptr_t)(v38), (unsigned int)(uintptr_t)(v49)), v44) != 0
+                        && BN_div((uint32_t *)v51, nullptr, (uint32_t *)v49, (uint32_t *)v38, (int *)v44) != 0
                         && BN_set_word(v49, 2) != 0
                         && BN_MONT_CTX_set((unsigned int *)v47, (int **)v39, v44) )
                       {

@@ -179,11 +179,11 @@ void sub_C10F80()
 // Function: sub_C10F90  (binary VA: 0xc10f90)
 // Original: LevelObject::SetFlag(int, bool)
 // ----------------------------------------------------------------------------
-int sub_C10F90(int64_t a1, char a2)
+int sub_C10F90(int a1, int a2, char a3)
 {
-  reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(LODWORD(a1)))->LevelObject::SetFlag(
-      static_cast<int32_t>(HIDWORD(a1)), a2 != 0);
-  return static_cast<int>(LODWORD(a1));
+  reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(static_cast<uint32_t>(a1)))->LevelObject::SetFlag(
+      static_cast<int32_t>(a2), a3 != 0);
+  return a1;
 }
 
 // ----------------------------------------------------------------------------

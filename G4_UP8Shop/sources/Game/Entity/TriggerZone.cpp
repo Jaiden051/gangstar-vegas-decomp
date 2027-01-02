@@ -573,7 +573,7 @@ void MissionZone::PostLoadProperties()
     m_missionOid = oid;
     if (oid >= 0 && static_cast<uint32_t>(oid) < static_cast<uint32_t>(dword_20D9980))
     {
-        int32_t cat = *reinterpret_cast<int32_t *>(static_cast<uintptr_t>(dword_20D9970 + 164 * oid + 8)); // G4_PTR32
+        int32_t cat = *reinterpret_cast<int32_t *>(dword_20D9970 + 164 * oid + 8);
         if (cat >= 0 && static_cast<uint32_t>(cat) < static_cast<uint32_t>(dword_20D9A20))
         {
             uint32_t off = static_cast<uint32_t>(32 * cat);
@@ -629,7 +629,7 @@ int32_t MissionZone::GetMapIdx() const
 bool MissionZone::IsSubMapId() const
 {
     if (m_missionOid >= 0 && static_cast<uint32_t>(m_missionOid) < static_cast<uint32_t>(dword_20D9980))
-        return *reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(dword_20D9970 + 164 * m_missionOid + 67)) != 0; // G4_PTR32
+        return *reinterpret_cast<uint8_t *>(dword_20D9970 + 164 * m_missionOid + 67) != 0;
     return false;
 }
 

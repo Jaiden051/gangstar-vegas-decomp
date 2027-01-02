@@ -134,7 +134,7 @@ int sub_83E4C0(grapher::ActorBase::Self *a1)
   v5 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v5, &v20, 9, &v16);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), "Target", (int)(uintptr_t)(&v11) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v21), v5, 1, 1, (int)(uintptr_t)(&v22), 1);
+  grapher::ActorBase::AddProperty(a1, 0, &v21, v5, 1, 1, &v22, 1);
   g4_std::string::Destroy(&v21);
   if ( v16 != nullptr )
     G4_VCALL<void>(v16, 44);
@@ -151,7 +151,7 @@ int sub_83E4C0(grapher::ActorBase::Self *a1)
   v7 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v7, &v23, 9, &v17);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), "Pursuers", (int)(uintptr_t)(&v12) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v24), v7, 1, 1, (int)(uintptr_t)(&v25), 1);
+  grapher::ActorBase::AddProperty(a1, 1, &v24, v7, 1, 1, &v25, 1);
   g4_std::string::Destroy(&v24);
   if ( v17 != nullptr )
     G4_VCALL<void>(v17, 44);
@@ -163,9 +163,9 @@ int sub_83E4C0(grapher::ActorBase::Self *a1)
     (int)(uintptr_t)(&v13) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), "Distance", (int)(uintptr_t)(&v13));
   v10 = (void *)sub_4EBBF0(0x10u, 1);
-  grapher::ActorVariable::Construct((int)(uintptr_t)(v10), (int)(uintptr_t)(&v26), 2, 1.0);
+  grapher::ActorVariable::Construct(v10, &v26, 2, 1.0f);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), "Distance", (int)(uintptr_t)(&v13) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 2, (int)(uintptr_t)(&v27), v10, 1, 1, (int)(uintptr_t)(&v28), 1);
+  grapher::ActorBase::AddProperty(a1, 2, &v27, v10, 1, 1, &v28, 1);
   g4_std::string::Destroy(&v27);
   g4_std::string::Destroy(&v26);
   g4_std::string::Destroy(&v28);
@@ -175,9 +175,9 @@ int sub_83E4C0(grapher::ActorBase::Self *a1)
     (int)(uintptr_t)(&v14) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v29), "Max Speed Modifier", (int)(uintptr_t)(&v13) + 3);
   v8 = (void *)sub_4EBBF0(0x10u, 1);
-  grapher::ActorVariable::Construct((int)(uintptr_t)(v8), (int)(uintptr_t)(&v29), 2, 1.0);
+  grapher::ActorVariable::Construct(v8, &v29, 2, 1.0f);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v30), "Max speed modifier", (int)(uintptr_t)(&v14));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 3, (int)(uintptr_t)(&v30), v8, 1, 1, (int)(uintptr_t)(&v31), 1);
+  grapher::ActorBase::AddProperty(a1, 3, &v30, v8, 1, 1, &v31, 1);
   g4_std::string::Destroy(&v30);
   g4_std::string::Destroy(&v29);
   g4_std::string::Destroy(&v31);
@@ -188,9 +188,9 @@ int sub_83E4C0(grapher::ActorBase::Self *a1)
     (int)(uintptr_t)(&v15));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v32), "Speed Update Radius", (int)(uintptr_t)(&v14) + 2);
   v9 = (void *)sub_4EBBF0(0x10u, 1);
-  grapher::ActorVariable::Construct((int)(uintptr_t)(v9), (int)(uintptr_t)(&v32), 2, 1.0);
+  grapher::ActorVariable::Construct(v9, &v32, 2, 1.0f);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v33), "Speed update radius", (int)(uintptr_t)(&v14) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 4, (int)(uintptr_t)(&v33), v9, 1, 1, (int)(uintptr_t)(&v34), 1);
+  grapher::ActorBase::AddProperty(a1, 4, &v33, v9, 1, 1, &v34, 1);
   g4_std::string::Destroy(&v33);
   g4_std::string::Destroy(&v32);
   return ((g4_std::string::Destroy(&v34)), (int)0);

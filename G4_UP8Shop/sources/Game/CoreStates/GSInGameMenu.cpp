@@ -37,13 +37,13 @@ GSInGameMenu::GSInGameMenu()
     , m_menuParamsEnd(nullptr)
     , m_menuParamsCap(nullptr)
 {
-    int app = sub_732CE0();
+    uint8_t *app = sub_732CE0();
     sub_733C70(app);
 
     if (*reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(dword_20D90F0) + 540u * dword_20BAD70 + 149u) != 0)
         swapTexturesToSaveSpace();
 
-    int app2 = sub_732CE0();
+    uint8_t *app2 = sub_732CE0();
     uint32_t *menuObj = reinterpret_cast<uint32_t *>(sub_767E40(app2, 2u, 0, 0));
 
     if (byte_20D2B90 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2B90)) != 0)
@@ -131,7 +131,7 @@ void GSInGameMenu::ctor(const StateMachine * /*sm*/)
     int *sndMgr = (byte_20D5C24 == 0) ? reinterpret_cast<int *>(&dword_20D5C20) : nullptr;
     *(reinterpret_cast<uint8_t *>(sndMgr) + 92) = 1;
 
-    int app = sub_732CE0();
+    uint8_t *app = sub_732CE0();
     int ctx = sub_733A60(app, 1);
     guard = (byte_20D4980 == 0);
     *reinterpret_cast<uint8_t *>(static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(ctx))) + 312u) = 0;

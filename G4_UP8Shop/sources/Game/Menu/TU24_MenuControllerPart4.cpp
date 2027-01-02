@@ -53,7 +53,7 @@ void *sub_BF9FC0(uint32_t *a1, int a2, int a3, int a4, int a5, int a6, int a7, i
 void sub_BFA060(int a1, char a2)
 {
   int v2;
-  int v3;
+  uint8_t *v3;
   uint32_t *v4;
   gameswf::Self *v5;
   unsigned int *v6;
@@ -211,7 +211,7 @@ int sub_BFA330(int a1, char a2)
 {
   uint8_t *v2;
   int v3;
-  int v4;
+  uint8_t *v4;
   uint32_t *v5;
   union { int v7; int v8; };
   union {

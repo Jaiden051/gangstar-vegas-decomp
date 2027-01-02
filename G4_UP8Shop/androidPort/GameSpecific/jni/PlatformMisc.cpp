@@ -9128,7 +9128,7 @@ int appControllerConnected(int a1)
 
   if ( dword_20DDDC0 != 0 )
     sub_B9D3B0(dword_20DDDC0, 1, a1);
-  result = sub_5BC940();
+  result = (int)(uintptr_t)sub_5BC940();
   if ( result != 0 )
     return sub_C1FB80(result, a1, 0);
   return result;
@@ -9144,7 +9144,7 @@ int appControllerDisconnected(int a1)
 
   if ( dword_20DDDC0 != 0 )
     sub_B9D3B0(dword_20DDDC0, 2, a1);
-  result = sub_5BC940();
+  result = (int)(uintptr_t)sub_5BC940();
   if ( result != 0 )
   {
     sub_C1FA10(result, a1);
@@ -9159,7 +9159,7 @@ int appControllerDisconnected(int a1)
 // ----------------------------------------------------------------------------
 int appControllerConflict(int a1)
 {
-  int v1;
+  uint8_t *v1;
   int v2;
 
   v1 = sub_5BC940();
@@ -9177,7 +9177,7 @@ int appCheckisGamePadConnected(int a1)
 {
   int result;
 
-  result = sub_5BC940();
+  result = (int)(uintptr_t)sub_5BC940();
   if ( result != 0 )
   {
     sub_C1DED0();
@@ -9225,7 +9225,7 @@ int readyToReadInput()
 int appNativeJoyPadMove(int a1, int a2, int a3, int a4)
 {
   int result;
-  int v5;
+  uint8_t *v5;
   int v6;
   int v7;
 
@@ -9234,7 +9234,7 @@ int appNativeJoyPadMove(int a1, int a2, int a3, int a4)
   {
     v5 = sub_5BC940();
     if ( v5 != 0 )
-      sub_C1DC10(v5, COERCE_INT((float)((float)a1 * 0.003921569f)), COERCE_INT((float)((float)a2 * 0.003921569f)), a3, a4);
+      sub_C1DC10((int)(uintptr_t)v5, COERCE_INT((float)((float)a1 * 0.003921569f)), COERCE_INT((float)((float)a2 * 0.003921569f)), a3, a4);
     result = sub_B9EDF0(dword_20DDDC0);
     if ( (uint8_t)result == 0 )
     {
@@ -9328,7 +9328,7 @@ int appOnKeyDown(int a1, int a2)
   result = readyToReadInput();
   if ( (uint8_t)result != 0 && a2 == 1 )
   {
-    result = sub_5BC940();
+    result = (int)(uintptr_t)sub_5BC940();
     if ( result != 0 )
     {
       sub_C1F070(result, a1);
@@ -9350,7 +9350,7 @@ int appOnKeyUp(int a1, int a2)
   result = readyToReadInput();
   if ( (uint8_t)result != 0 && a2 == 1 )
   {
-    result = sub_5BC940();
+    result = (int)(uintptr_t)sub_5BC940();
     if ( result != 0 )
       return (int)(uintptr_t)sub_C1DAD0(result, a1);
   }

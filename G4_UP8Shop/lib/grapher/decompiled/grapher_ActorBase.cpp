@@ -149,27 +149,27 @@ int grapher::ActorBase::GetTemplateName(grapher::ActorBase::Self *self)
 // Function: grapher::ActorBase::SetTemplateName  (binary VA: 0x13b56f0)
 // Original: grapher::ActorBase::SetTemplateName
 // ----------------------------------------------------------------------------
-int grapher::ActorBase::SetTemplateName(int a1, int a2)
+int grapher::ActorBase::SetTemplateName(void *a1, const void *a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_13b56f0)((uint32_t)a1, (uint32_t)a2);
+  return g4_recovered_call<int, 2>(&g4r_13b56f0, a1, a2);
 }
 
 // ----------------------------------------------------------------------------
 // Function: grapher::ActorBase::SetDisplayName  (binary VA: 0x13b5760)
 // Original: grapher::ActorBase::SetDisplayName
 // ----------------------------------------------------------------------------
-int grapher::ActorBase::SetDisplayName(int a1, int a2)
+int grapher::ActorBase::SetDisplayName(void *a1, const void *a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_13b5760)((uint32_t)a1, (uint32_t)a2);
+  return g4_recovered_call<int, 2>(&g4r_13b5760, a1, a2);
 }
 
 // ----------------------------------------------------------------------------
 // Function: grapher::ActorBase::SetCategoryName  (binary VA: 0x13b57d0)
 // Original: grapher::ActorBase::SetCategoryName
 // ----------------------------------------------------------------------------
-void grapher::ActorBase::SetCategoryName(int a1, int a2)
+void grapher::ActorBase::SetCategoryName(void *a1, const void *a2)
 {
-  reinterpret_cast<void (*)(uint32_t, uint32_t)>(&g4r_13b57d0)((uint32_t)a1, (uint32_t)a2);
+  g4_recovered_call<void, 2>(&g4r_13b57d0, a1, a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -235,7 +235,7 @@ grapher::ActorBase::Self * grapher::ActorBase::Construct(grapher::ActorBase::Sel
     *((uint32_t *)self + 12) = (uint32_t)(uintptr_t)(v4);
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v7), (char *)&unk_1B15112, (int)(uintptr_t)(&v6));
-  grapher::ActorBase::SetCategoryName((int)(uintptr_t)(self), (int)(uintptr_t)(v7));
+  grapher::ActorBase::SetCategoryName(self, v7);
   v2 = (void *)(v7[0] - 12);
   if ( (uint32_t *)(v7[0] - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v7[0] - 4), 0xFFFFFFFF) <= 0 )
@@ -540,8 +540,9 @@ int grapher::ActorBase::GetVariable(grapher::ActorBase::Self *self, int a2)
 // Function: grapher::ActorBase::ParseAttributes  (binary VA: 0x13b5e10)
 // Original: grapher::ActorBase::ParseAttributes
 // ----------------------------------------------------------------------------
-void grapher::ActorBase::ParseAttributes(grapher::ActorBase::Self *a1, int a2)
+void grapher::ActorBase::ParseAttributes(void *a1_raw, int a2)
 {
+  grapher::ActorBase::Self *a1 = static_cast<grapher::ActorBase::Self *>(a1_raw);
   char *v2;
   size_t v3;
   char *v4;
@@ -2154,8 +2155,9 @@ uint32_t * grapher::ActorBase::FlushStringTables(grapher::ActorBase::Self *self)
 // Function: grapher::ActorBase::Destroy  (binary VA: 0x13b97e0)
 // Original: grapher::ActorBase::~ActorBase
 // ----------------------------------------------------------------------------
-void grapher::ActorBase::Destroy(grapher::ActorBase::Self *self)
+void grapher::ActorBase::Destroy(void *self_raw)
 {
+  grapher::ActorBase::Self *self = static_cast<grapher::ActorBase::Self *>(self_raw);
   uint32_t *v1;
   int v2;
   int v3;
@@ -2480,8 +2482,9 @@ grapher::ActorBase::Self * grapher::ActorBase::opAssign(grapher::ActorBase::Self
 // Function: grapher::ActorBase::SetArraySize  (binary VA: 0x13b9f00)
 // Original: grapher::ActorBase::SetArraySize
 // ----------------------------------------------------------------------------
-unsigned int grapher::ActorBase::SetArraySize(grapher::ActorBase::Self *self, int a2, unsigned int a3)
+unsigned int grapher::ActorBase::SetArraySize(void *self_raw, int a2, int a3)
 {
+  grapher::ActorBase::Self *self = static_cast<grapher::ActorBase::Self *>(self_raw);
   void *v3;
   int v4;
   unsigned int result;
@@ -2490,20 +2493,20 @@ unsigned int grapher::ActorBase::SetArraySize(grapher::ActorBase::Self *self, in
   v3 = *((void **)self + 9);
   v4 = *((uint32_t *)self + 8);
   result = ((int)(uintptr_t)(v3) - v4) >> 2;
-  if ( (int)a3 >= (int)result )
+  if ( a3 >= (int)result )
   {
     v6[0] = 0;
-    if ( a3 > result )
+    if ( static_cast<unsigned int>(a3) > result )
     {
       return ((g4_std::vector_grapher_ActorProperty_gr_41e2c5::M_fill_insert(
                (int)(uintptr_t)(self) + 32,
                v3,
-               a3 - result,
+               static_cast<unsigned int>(a3) - result,
                (int)(uintptr_t)(v6))), (unsigned int)0);
     }
-    else if ( a3 < result )
+    else if ( static_cast<unsigned int>(a3) < result )
     {
-      result = v4 + 4 * a3;
+      result = v4 + 4 * static_cast<unsigned int>(a3);
       *((uint32_t *)self + 9) = result;
     }
   }
@@ -2731,8 +2734,10 @@ LABEL_16:
 // Function: grapher::ActorBase::AddPin  (binary VA: 0x13ba360)
 // Original: grapher::ActorBase::AddPin
 // ----------------------------------------------------------------------------
-int grapher::ActorBase::AddPin(int a1, int a2, int a3, char a4, int a5)
+int grapher::ActorBase::AddPin(void *a1_raw, int a2, const void *a3_raw, char a4, int a5)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
+  void *a3 = const_cast<void *>(a3_raw);
   int v5;
   grapher::PinInfo::Self *v7;
   int v8;
@@ -2752,7 +2757,7 @@ int grapher::ActorBase::AddPin(int a1, int a2, int a3, char a4, int a5)
   v16 = a4;
   if ( *(uint32_t *)(a1 + 48) == 0 || (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)((char *)&loc_4 + 1), v15) != 0 )
     return v5;
-  grapher::PinInfo::Construct(v18, a3, a2, v16, a5);
+  grapher::PinInfo::Construct(v18, (int)(uintptr_t)a3, a2, v16, a5);
   if ( v16 != 0 )
   {
     v7 = (grapher::PinInfo::Self *)g4_std::map_string_grapher_PinInfo_l_f79ad6::opIndex(
@@ -2813,8 +2818,12 @@ LABEL_12:
 // Function: grapher::ActorBase::AddProperty  (binary VA: 0x13ba510)
 // Original: grapher::ActorBase::AddProperty
 // ----------------------------------------------------------------------------
-void grapher::ActorBase::AddProperty(int a1, int a2, void **a3, grapher::ActorVariable::Self *a4, char a5, char a6, int a7, int a8)
+void grapher::ActorBase::AddProperty(void *a1_raw, int a2, const void *a3_raw, void *a4_raw, char a5, char a6, const void *a7_raw, int a8)
 {
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
+  void *const *a3 = static_cast<void *const *>(a3_raw);
+  grapher::ActorVariable::Self *a4 = static_cast<grapher::ActorVariable::Self *>(a4_raw);
+  void *a7 = const_cast<void *>(a7_raw);
   int v8;
   int v9;
   size_t v10;
@@ -2906,8 +2915,8 @@ LABEL_18:
       *(uint32_t *)(v23 + 20) = a2;
     }
     v20 = (grapher::ActorProperty::Self *)gll_operator_new(0x18u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorBase.cpp"), 403);
-    grapher::ActorProperty::Construct((int)(uintptr_t)(v20), a5, a6, a7, a8);
-    *(uint32_t *)v20 = a1;
+    grapher::ActorProperty::Construct((int)(uintptr_t)(v20), a5, a6, (int)(uintptr_t)a7, a8);
+    *(void **)v20 = a1;
     grapher::ActorProperty::AddVariable(v20, a4);
     *(uint32_t *)(*(uint32_t *)(a1 + 32) + 4 * a2) = (uint32_t)(uintptr_t)(v20);
     if ( byte_20D5B50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5B50) != 0 )

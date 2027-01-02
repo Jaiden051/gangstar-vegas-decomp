@@ -632,7 +632,7 @@ int * sub_C1D440()
     _cxa_guard_release((g4_cxa_guard_t *)&byte_20DE880);
     __cxa_atexit((void (*)(void *))sub_C20180, &dword_20DE8A0, &unk_20D1280);
   }
-  dword_20D42D0 = (int)(uintptr_t)(&dword_20DE8A0);
+  dword_20D42D0 = reinterpret_cast<uint8_t *>(&dword_20DE8A0);
   return (int *)(&dword_20D42D0);
 }
 
@@ -965,7 +965,7 @@ void sub_C1DF60(int a1, char a2)
 {
   int v2;
   int v3;
-  int v4;
+  uint8_t *v4;
   const gameswf::String::Self **v5;
   gameswf::Self *v6;
   gameswf::Self *v7;
@@ -1568,9 +1568,9 @@ void sub_C1ECB0(int a1)
 // ----------------------------------------------------------------------------
 int sub_C1F020()
 {
-  int v0;
+  uint8_t *v0;
   int result;
-  int v2;
+  uint8_t *v2;
 
   v0 = sub_732CE0();
   result = sub_733A60(v0, 0);

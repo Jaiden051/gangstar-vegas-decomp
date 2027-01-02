@@ -107,7 +107,7 @@ int sub_823BB0(grapher::ActorBase::Self *a1)
   v3 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v3, &v11, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), "Amount", (int)(uintptr_t)(&v7));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v12), v3, 1, 1, (int)(uintptr_t)(&v13), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v12, v3, 1, 1, &v13, 3);
   g4_std::string::Destroy(&v12);
   g4_std::string::Destroy(&v11);
   g4_std::string::Destroy(&v13);
@@ -123,7 +123,7 @@ int sub_823BB0(grapher::ActorBase::Self *a1)
   v5 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v5, &v15, 11, (char *)&v8 + 4);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), "Currency", (int)(uintptr_t)(&v8));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v16), v5, 1, 1, (int)(uintptr_t)(&v17), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v16, v5, 1, 1, &v17, 3);
   g4_std::string::Destroy(&v16);
   if ( HIDWORD(v8) != 0 )
     G4_VCALL<void>(HIDWORD(v8), 44);

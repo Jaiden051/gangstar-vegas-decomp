@@ -99,7 +99,7 @@ int sub_C42180(grapher::ActorBase::Self *a1)
   v2 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v2, &v7, 1, -1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v8), "Group", (int)(uintptr_t)(&v4));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v8), v2, 1, 1, (int)(uintptr_t)(&v9), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v8, v2, 1, 1, &v9, 3);
   g4_std::string::Destroy(&v8);
   g4_std::string::Destroy(&v7);
   { g4_std::string::Destroy(&v9); return 0; }

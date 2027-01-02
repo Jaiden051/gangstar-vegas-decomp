@@ -19974,7 +19974,7 @@ uint32_t * sub_A3B2F0(uint32_t *a1, int a2)
 // ----------------------------------------------------------------------------
 const gameswf::String::Self ** sub_A3BB70(int a1)
 {
-  int v1;
+  uint8_t *v1;
   const gameswf::String::Self **result;
   const gameswf::String::Self **v3;
   gameswf::Self *v4;

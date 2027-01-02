@@ -112,7 +112,7 @@ int sub_823F60(grapher::ActorBase::Self *a1)
   v3 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v3, &v13, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), "Amount", (int)(uintptr_t)(&v8) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v14), v3, 1, 1, (int)(uintptr_t)(&v15), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v14, v3, 1, 1, &v15, 3);
   g4_std::string::Destroy(&v14);
   g4_std::string::Destroy(&v13);
   g4_std::string::Destroy(&v15);
@@ -128,7 +128,7 @@ int sub_823F60(grapher::ActorBase::Self *a1)
   v6 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v6, &v17, 11, (char *)&v10 + 4);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18), "Item", (int)(uintptr_t)(&v9) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v18), v6, 1, 1, (int)(uintptr_t)(&v19), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v18, v6, 1, 1, &v19, 3);
   g4_std::string::Destroy(&v18);
   if ( DWORD1(v10) != 0 )
     G4_VCALL<void>(DWORD1(v10), 44);
@@ -140,7 +140,7 @@ int sub_823F60(grapher::ActorBase::Self *a1)
   v4 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v4, &v20, 0, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), "Unlimited", (int)(uintptr_t)(&v10));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 2, (int)(uintptr_t)(&v21), v4, 1, 0, (int)(uintptr_t)(&v22), 3);
+  grapher::ActorBase::AddProperty(a1, 2, &v21, v4, 1, 0, &v22, 3);
   g4_std::string::Destroy(&v21);
   g4_std::string::Destroy(&v20);
   { g4_std::string::Destroy(&v22); return 0; }

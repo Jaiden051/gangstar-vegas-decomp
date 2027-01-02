@@ -92,7 +92,7 @@ int grapher::ActorConvertorIntFloat::Init(grapher::ActorConvertorIntFloat::Self 
   v14 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorConvertor.cpp"), 32);
   grapher::ActorVariable::Construct(v14, v20, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v29), "In", (int)(uintptr_t)(&v18));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 0, (int)(uintptr_t)(&v29), v14, 1, 1, (int)(uintptr_t)(v21), 1);
+  grapher::ActorBase::AddProperty(self, 0, &v29, v14, 1, 1, v21, 1);
   v4 = (void *)(v29 - 12);
   if ( (uint32_t *)(v29 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v29 - 4), 0xFFFFFFFF) <= 0 )
@@ -114,9 +114,9 @@ int grapher::ActorConvertorIntFloat::Init(grapher::ActorConvertorIntFloat::Self 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v23), "Converted variable", (int)(uintptr_t)(&v19));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v22), "Float Result", (int)(uintptr_t)(&v18) + 2);
   v15 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorConvertor.cpp"), 33);
-  grapher::ActorVariable::Construct((int)(uintptr_t)(v15), (int)(uintptr_t)(v22), 2, 0.0);
+  grapher::ActorVariable::Construct(v15, v22, 2, 0.0f);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v30), "Float Result", (int)(uintptr_t)(&v18) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 1, (int)(uintptr_t)(&v30), v15, 1, 1, (int)(uintptr_t)(v23), 2);
+  grapher::ActorBase::AddProperty(self, 1, &v30, v15, 1, 1, v23, 2);
   v7 = (void *)(v30 - 12);
   if ( (uint32_t *)(v30 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v30 - 4), 0xFFFFFFFF) <= 0 )
@@ -138,9 +138,9 @@ int grapher::ActorConvertorIntFloat::Init(grapher::ActorConvertorIntFloat::Self 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v25), "Converted variable", (int)(uintptr_t)(&v19) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v24), "Double Result", (int)(uintptr_t)(&v19) + 1);
   v16 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorConvertor.cpp"), 34);
-  grapher::ActorVariable::Construct((int *)(uintptr_t)(v16), (int)(uintptr_t)(v24), 3, 0.0);  // double overload (x86 passes the double as two dwords)
+  grapher::ActorVariable::Construct(v16, v24, 3, 0.0);  // double overload (x86 passes the double as two dwords)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v31), "Double Result", (int)(uintptr_t)(&v19) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 2, (int)(uintptr_t)(v31), v16, 1, 0, (int)(uintptr_t)(v25), 2);
+  grapher::ActorBase::AddProperty(self, 2, v31, v16, 1, 0, v25, 2);
   v10 = (void *)(v31[0] - 12);
   if ( (uint32_t *)(v31[0] - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v31[0] - 4), 0xFFFFFFFF) <= 0 )

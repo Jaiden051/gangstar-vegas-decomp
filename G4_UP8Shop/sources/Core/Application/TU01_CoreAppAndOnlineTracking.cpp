@@ -10199,7 +10199,7 @@ int sub_502D40(int a1, int a2, uint32_t *a3, uint32_t *a4, uint32_t *a5, int *a6
 {
   int result;
   int v7;
-  int v8;
+  uint8_t *v8;
   int v9;
   int v10;
 
@@ -21778,31 +21778,31 @@ int sub_520270(int a1, int a2, int a3)
 // Function: sub_520290  (binary VA: 0x520290)
 // Original: sub_520290
 // ----------------------------------------------------------------------------
-int sub_520290(void *a1_raw)
+uint8_t * sub_520290(void *a1_raw)
 {
   uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  int result;
+  uint8_t *result;
   int v2;
-  int v3;
+  uint8_t *v3;
 
-  result = *(uint32_t *)(a1 + 8);
-  if ( result != 0 )
+  result = *reinterpret_cast<uint8_t **>(a1 + 8);
+  if ( result != nullptr )
   {
     v2 = *(uint32_t *)(a1 + 4);
     if ( v2 != 0 )
     {
       if ( (*(int (**)(uint32_t))(*(uint32_t *)v2 + 168))(*(uint32_t *)(a1 + 4)) == 0 )
-        return *(uint32_t *)(a1 + 8);
-      v3 = *(uint32_t *)(a1 + 8);
-      if ( v3 == (*(int (**)(uint32_t))(**(uint32_t **)(a1 + 4) + 168))(*(uint32_t *)(a1 + 4))
+        return *reinterpret_cast<uint8_t **>(a1 + 8);
+      v3 = *reinterpret_cast<uint8_t **>(a1 + 8);
+      if ( v3 == (*(uint8_t *(**)(uint32_t))(**(uint32_t **)(a1 + 4) + 168))(*(uint32_t *)(a1 + 4))
         || (*(int (**)(uint32_t))(**(uint32_t **)(a1 + 4) + 168))(*(uint32_t *)(a1 + 4)) != 0 )
       {
-        return *(uint32_t *)(a1 + 8);
+        return *reinterpret_cast<uint8_t **>(a1 + 8);
       }
       else
       {
-        *(uint32_t *)(a1 + 8) = 0;
-        return 0;
+        *reinterpret_cast<uint8_t **>(a1 + 8) = nullptr;
+        return nullptr;
       }
     }
   }

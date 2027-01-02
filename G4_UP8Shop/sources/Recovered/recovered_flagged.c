@@ -906,15 +906,15 @@ extern char g4sym_1381330[] __asm__("_ZN11savemanager15SaveGameManager16RestoreC
 extern char g4sym_13b4390[] __asm__("_ZN7grapher9ActorBase6CancelEPNS0_4SelfEPNS_12ActorContext4SelfE");
 extern char g4sym_13b50a0[] __asm__("_ZN7grapher9ActorBase12SetNewFileIdEPNS0_4SelfE");
 extern char g4sym_13b5590[] __asm__("_ZN7grapher9ActorBase7GetNameEPNS0_4SelfE");
-extern char g4sym_13b5760[] __asm__("_ZN7grapher9ActorBase14SetDisplayNameEii");
-extern char g4sym_13b57d0[] __asm__("_ZN7grapher9ActorBase15SetCategoryNameEii");
+extern char g4sym_13b5760[] __asm__("_ZN7grapher9ActorBase14SetDisplayNameEPvPKv");
+extern char g4sym_13b57d0[] __asm__("_ZN7grapher9ActorBase15SetCategoryNameEPvPKv");
 extern char g4sym_13b5d40[] __asm__("_ZN7grapher9ActorBase16GetNumPropertiesEPNS0_4SelfE");
 extern char g4sym_13b5dc0[] __asm__("_ZN7grapher9ActorBase11GetVariableEPNS0_4SelfEi");
 extern char g4sym_13b6270[] __asm__("_ZN7grapher9ActorBase12GetVariablesEPNS0_4SelfEii");
 extern char g4sym_13b6420[] __asm__("_ZN7grapher9ActorBase19GenerateXMLTemplateEPNS0_4SelfEPj");
-extern char g4sym_13b9f00[] __asm__("_ZN7grapher9ActorBase12SetArraySizeEPNS0_4SelfEij");
-extern char g4sym_13ba360[] __asm__("_ZN7grapher9ActorBase6AddPinEiiici");
-extern char g4sym_13ba510[] __asm__("_ZN7grapher9ActorBase11AddPropertyEiiPPvPNS_13ActorVariable4SelfEccii");
+extern char g4sym_13b9f00[] __asm__("_ZN7grapher9ActorBase12SetArraySizeEPvii");
+extern char g4sym_13ba360[] __asm__("_ZN7grapher9ActorBase6AddPinEPviPKvci");
+extern char g4sym_13ba510[] __asm__("_ZN7grapher9ActorBase11AddPropertyEPviPKvS1_ccS3_i");
 extern char g4sym_13bfe30[] __asm__("_ZN7grapher12ActorContext9ConstructEPNS0_4SelfEPc");
 extern char g4sym_13c06e0[] __asm__("_ZN7grapher12ActorContext8SaveAVarEPNS0_4SelfEPNS_13ActorVariable4SelfE");
 extern char g4sym_13c0830[] __asm__("_ZN7grapher12ActorContext14UnRegisterAVarEPNS0_4SelfE");
@@ -1870,7 +1870,7 @@ extern char g4sym_5ed4f0[] __asm__("_Z10sub_5ED4F0PPN6glitch5video9CMaterial4Sel
 extern char g4sym_5edfe0[] __asm__("_Z10sub_5EDFE0PPj");
 extern char g4sym_5ee000[] __asm__("_Z10sub_5EE000i");
 extern char g4sym_5ee750[] __asm__("_Z10sub_5EE750v");
-extern char g4sym_5ee7e0[] __asm__("_Z10sub_5EE7E0i");
+extern char g4sym_5ee7e0[] __asm__("_Z10sub_5EE7E0Pv");
 extern char g4sym_5f28e0[] __asm__("_Z10sub_5F28E0v");
 extern char g4sym_5f2a60[] __asm__("_Z10sub_5F2A60v");
 extern char g4sym_5f2af0[] __asm__("_Z10sub_5F2AF0Pj");
@@ -2084,7 +2084,7 @@ extern char g4sym_7201f0[] __asm__("_Z10sub_7201F0i");
 extern char g4sym_723050[] __asm__("_Z10sub_723050iPN7gameswf7ASArray4SelfEPf");
 extern char g4sym_732ce0[] __asm__("_Z10sub_732CE0v");
 extern char g4sym_733680[] __asm__("_Z10sub_733680eii");
-extern char g4sym_733a60[] __asm__("_Z10sub_733A60ij");
+extern char g4sym_733a60[] __asm__("_Z10sub_733A60Pvj");
 extern char g4sym_735730[] __asm__("_Z10sub_735730v");
 extern char g4sym_736fe0[] __asm__("_Z10sub_736FE0i");
 extern char g4sym_768bb0[] __asm__("_Z10sub_768BB0ii");
@@ -2695,7 +2695,7 @@ extern char g4sym_c056b0[] __asm__("_Z10sub_C056B0iPj");
 extern char g4sym_c0b5a0[] __asm__("_Z10sub_C0B5A0j");
 extern char g4sym_c0bdd0[] __asm__("_Z10sub_C0BDD0v");
 extern char g4sym_c10450[] __asm__("_Z10sub_C10450Pj");
-extern char g4sym_c10f90[] __asm__("_Z10sub_C10F90xc");
+extern char g4sym_c10f90[] __asm__("_Z10sub_C10F90iic");
 extern char g4sym_c11040[] __asm__("_Z10sub_C11040PKv");
 extern char g4sym_c126e0[] __asm__("_Z10sub_C126E0PfS_");
 extern char g4sym_c15d00[] __asm__("_Z10sub_C15D00Pv");
@@ -6304,7 +6304,7 @@ extern char g4rx_c05270[] __asm__("g4r_c05270");
 #define G4C_c0b5a0 ((int32_t (*)(uint32_t))((void *)g4sym_c0b5a0))
 #define G4C_c0bdd0 ((int32_t (*)(void))((void *)g4sym_c0bdd0))
 #define G4C_c10450 ((int32_t (*)(uint32_t *))((void *)g4sym_c10450))
-#define G4C_c10f90 ((int32_t (*)(int64_t, char))((void *)g4sym_c10f90))
+#define G4C_c10f90 ((int32_t (*)(int32_t, int32_t, char))((void *)g4sym_c10f90))
 #define G4C_c11040 ((int32_t (*)(int32_t))((void *)g4sym_c11040))
 #define G4C_c126e0 ((float * (*)(float *, float *))((void *)g4sym_c126e0))
 #define G4C_c15d00 ((uint32_t * (*)(int32_t))((void *)g4sym_c15d00))
@@ -68449,7 +68449,7 @@ LABEL_3:
   G4C_621930(&v20, v14);
   v18(v13, (int)&v20);
   G4C_5edfe0(&v20);
-  result = G4C_c10f90((unsigned int)v16 | 0x300000000LL, 1);
+  result = G4C_c10f90((int32_t)(uint32_t)v16, 3, 1);
   *(_DWORD *)(v16 + 1172) = 0;
   return result;
 }

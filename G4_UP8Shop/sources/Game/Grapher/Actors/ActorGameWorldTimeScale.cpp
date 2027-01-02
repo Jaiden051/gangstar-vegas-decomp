@@ -97,9 +97,9 @@ int sub_8201D0(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v9), "Factor at which the game time is scaled", (int)(uintptr_t)(&v4) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v7), "Scale Factor", (int)(uintptr_t)(&v3) + 2);
   v2 = (void *)sub_4EBBF0(0x10u, 1);
-  grapher::ActorVariable::Construct((int)(uintptr_t)(v2), (int)(uintptr_t)(&v7), 2, 1.0);
+  grapher::ActorVariable::Construct(v2, &v7, 2, 1.0f);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v8), "Scale Factor", (int)(uintptr_t)(&v4));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v8), v2, 1, 1, (int)(uintptr_t)(&v9), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v8, v2, 1, 1, &v9, 3);
   g4_std::string::Destroy(&v8);
   g4_std::string::Destroy(&v7);
   { g4_std::string::Destroy(&v9); return 0; }

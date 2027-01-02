@@ -3942,8 +3942,8 @@ int sub_6249C0(int a1, int a2)
   int *v2;
   int v3;
   void *v4;
-  int v5;
-  int v6;
+  uint8_t *v5;
+  uint8_t *v6;
   char *s;
   size_t v8;
   char v9;
@@ -9012,7 +9012,7 @@ int sub_6329F0(int a1, int a2)
       v18 = (int *)(v2 + 8 * a2);
       if ( v18 != nullptr )
       {
-        result = dword_20D9970 + 164 * a2;
+        result = (int)(uintptr_t)(dword_20D9970 + 164 * a2);
         v19 = *v18;
         v20 = *(uint32_t *)(result + 48);
         if ( *v18 != 4 )
@@ -9020,7 +9020,7 @@ int sub_6329F0(int a1, int a2)
       }
       else
       {
-        result = dword_20D9970 + 164 * a2;
+        result = (int)(uintptr_t)(dword_20D9970 + 164 * a2);
         v20 = *(uint32_t *)(result + 48);
       }
       v19 = v20;
@@ -9050,7 +9050,7 @@ LABEL_24:
       }
     }
   }
-  result = 164 * a2 + dword_20D9970;
+  result = (int)(uintptr_t)(164 * a2 + dword_20D9970);
   v32 = result;
   v4 = *(uint32_t *)(result + 40);
   if ( v4 <= 0 )
@@ -10173,7 +10173,7 @@ int sub_6344E0(int a1)
   int v4;
   int v5;
   int *v7;
-  int v8;
+  uint8_t *v8;
   int v9;
   int v10;
   int v11;
@@ -10251,7 +10251,7 @@ void sub_634620(int a1)
 {
   int v1;
   int i;
-  int v3;
+  uint8_t *v3;
   int v4;
   int v5;
   int v6;
@@ -12215,10 +12215,10 @@ void sub_638050(int a1)
 {
   int v1;
   int *v2;
-  int v3;
+  uint8_t *v3;
   glitch::video::CMaterial::Self *v4;
   int *v5;
-  int v6;
+  uint8_t *v6;
   float v7;
   float v8;
   alignas(16) int v9;
@@ -12278,7 +12278,7 @@ LABEL_4:
 // ----------------------------------------------------------------------------
 void sub_638290(int a1)
 {
-  int v1;
+  uint8_t *v1;
 
   if ( sub_732CE0() != 0 )
   {
@@ -12885,7 +12885,7 @@ int sub_63CE70(long double a1, int a2)
   void *v10;
   int v11;
   int v12;
-  int v13;
+  uint8_t *v13;
   int *v14;
   int *v15;
   int v16;
@@ -16284,14 +16284,14 @@ int sub_64C270(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_64C700()
 {
-  int v0;
+  uint8_t *v0;
   int v1;
   int *v2;
   int *v3;
   int v4;
 
   v0 = sub_5BC940();
-  v1 = v0;
+  v1 = (int)(uintptr_t)v0;
   if ( v0 != 0 )
   {
     g4_std::Rb_tree_int_pair_int_const_bool_c1a45c::M_erase(
@@ -16934,7 +16934,7 @@ int sub_650260(long double a1, int a2)
 void sub_651820(int a1)
 {
   int v1;
-  int v2;
+  uint8_t *v2;
   int v3;
   int *v4;
   int v5;

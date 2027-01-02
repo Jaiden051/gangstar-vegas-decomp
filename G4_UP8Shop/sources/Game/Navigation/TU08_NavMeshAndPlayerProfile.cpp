@@ -5977,7 +5977,7 @@ int sub_6E0180(int a1, int a2, int a3)
 // Function: sub_6E0320  (binary VA: 0x6e0320)
 // Original: sub_6E0320
 // ----------------------------------------------------------------------------
-int sub_6E0320(int a1, int a2, uint8_t *a3, int a4, uint32_t *a5, uint32_t *a6, int *a7, float *a8, int64_t a9)
+int sub_6E0320(int a1, int a2, uint8_t *a3, int a4, uint32_t *a5, uint32_t *a6, int *a7, float *a8, float a9, int a10)
 {
   int v9;
   uint16_t v10; // si
@@ -6150,14 +6150,14 @@ int sub_6E0320(int a1, int a2, uint8_t *a3, int a4, uint32_t *a5, uint32_t *a6, 
         }
       }
       v33 = fsqrt((float)((float)(v56 + v48) * (float)(v56 + v48)) + (float)(v31 * v31));
-      if ( *(float *)&a9 > v33 )
+      if ( a9 > v33 )
       {
         if ( v17 == 0
           || (v39 = G4_VCALL<int>(v17, 32),
               G4_VCALL<uint8_t>(v17, 64) != 0)
           || (v50 = *(float *)(G4_VCALL<int>(v17, 8) + 8)) > *(float *)(G4_VCALL<int>(a3, 8) + 8)
           && (v39 & 3) != 0
-          && (v39 & 3 & BYTE4(a9)) == 0 )
+          && (v39 & 3 & (uint8_t)a10) == 0 )
         {
           if ( (float)((float)((float)(v23 + v48) * (float)(v23 + v48))
                      + (float)((float)(v58 - v22) * (float)(v58 - v22))) < 0.01f )
@@ -6202,7 +6202,7 @@ int sub_6E0320(int a1, int a2, uint8_t *a3, int a4, uint32_t *a5, uint32_t *a6, 
           v60[0] = *(uint32_t *)a2;
           v60[1] = *(uint32_t *)(a2 + 4);
           v60[2] = *(uint32_t *)(a2 + 8);
-          v55 |= sub_6E0320(a1, v60, v17, a4, a5, a6, a7, a8, a9, HIDWORD(a9));
+          v55 |= sub_6E0320(a1, (int)(uintptr_t)v60, (uint8_t *)v17, a4, a5, a6, a7, a8, a9, a10);
         }
       }
     }
@@ -13953,7 +13953,7 @@ int sub_6F5DF0(int a1, char *a2)
   void *v30;
   int v31;
   int *v32;
-  int v33;
+  uint8_t *v33;
   uint32_t *v34;
   char v35;
   int *v36;
@@ -19980,7 +19980,7 @@ int sub_7084B0(int a1, int a2, float a3, uint8_t *a4, unsigned int a5)
   v72[0] = *(uint32_t *)a2;
   v72[1] = *(uint32_t *)(a2 + 4);
   v72[2] = *(uint32_t *)(a2 + 8);
-  v7 = sub_6E0320(a1, (int)(uintptr_t)(v72), v6, (int)(uintptr_t)(v75), &v67, &v74, &v68, &v69, __SPAIR64__(a5, LODWORD(a3)));
+  v7 = sub_6E0320(a1, (int)(uintptr_t)(v72), v6, (int)(uintptr_t)(v75), (uint32_t *)&v67, (uint32_t *)&v74, (int *)&v68, (float *)&v69, a3, a5);
   v8 = v67;
   if ( v7 != 0 || (result = 0, v67 > 0) )
   {

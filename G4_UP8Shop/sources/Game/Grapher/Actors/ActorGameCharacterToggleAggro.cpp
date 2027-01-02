@@ -130,7 +130,7 @@ int sub_83D5D0(grapher::ActorBase::Self *a1)
   v6 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v6, &v15, 9, (char *)&v12 + 4);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), "Target", (int)(uintptr_t)(&v9) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v16), v6, 1, 1, (int)(uintptr_t)(&v17), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v16, v6, 1, 1, &v17, 3);
   g4_std::string::Destroy(&v16);
   if ( DWORD1(v12) != 0 )
     G4_VCALL<void>(DWORD1(v12), 44);
@@ -139,18 +139,18 @@ int sub_83D5D0(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v20), "The range of the target awarness", (int)(uintptr_t)(&v10) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18), "Range", (int)(uintptr_t)(&v9) + 3);
   v3 = (void *)sub_4EBBF0(0x10u, 1);
-  grapher::ActorVariable::Construct((int)(uintptr_t)(v3), (int)(uintptr_t)(&v18), 2, 0.0);
+  grapher::ActorVariable::Construct(v3, &v18, 2, 0.0f);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v19), "Range", (int)(uintptr_t)(&v10));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v19), v3, 1, 1, (int)(uintptr_t)(&v20), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v19, v3, 1, 1, &v20, 3);
   g4_std::string::Destroy(&v19);
   g4_std::string::Destroy(&v18);
   g4_std::string::Destroy(&v20);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), "The angle of wich the character will be aware (in degree)", (int)(uintptr_t)(&v11));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), "Angle", (int)(uintptr_t)(&v10) + 2);
   v4 = (void *)sub_4EBBF0(0x10u, 1);
-  grapher::ActorVariable::Construct((int)(uintptr_t)(v4), (int)(uintptr_t)(&v21), 2, -1.0);
+  grapher::ActorVariable::Construct(v4, &v21, 2, -1.0f);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), "Angle", (int)(uintptr_t)(&v10) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 2, (int)(uintptr_t)(&v22), v4, 0, 1, (int)(uintptr_t)(&v23), 3);
+  grapher::ActorBase::AddProperty(a1, 2, &v22, v4, 0, 1, &v23, 3);
   g4_std::string::Destroy(&v22);
   g4_std::string::Destroy(&v21);
   g4_std::string::Destroy(&v23);
@@ -159,7 +159,7 @@ int sub_83D5D0(grapher::ActorBase::Self *a1)
   v7 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v7, &v24, 0, 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), "Stay Within", (int)(uintptr_t)(&v11) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 3, (int)(uintptr_t)(&v25), v7, 1, 0, (int)(uintptr_t)(&v26), 3);
+  grapher::ActorBase::AddProperty(a1, 3, &v25, v7, 1, 0, &v26, 3);
   g4_std::string::Destroy(&v25);
   g4_std::string::Destroy(&v24);
   return ((g4_std::string::Destroy(&v26)), (int)0);

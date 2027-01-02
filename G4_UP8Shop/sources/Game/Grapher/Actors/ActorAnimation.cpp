@@ -101,7 +101,7 @@ int sub_84CB30(grapher::ActorBase::Self *a1)
   v2 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v2, &v9, 0, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10), "Sub anim", (int)(uintptr_t)(&v4) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v10), v2, 1, 0, (int)(uintptr_t)(v11), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v10, v2, 1, 0, v11, 3);
   g4_std::string::Destroy(&v10);
   g4_std::string::Destroy(&v9);
   { g4_std::string::Destroy(v11); return 0; }

@@ -136,7 +136,7 @@ int sub_C439E0(grapher::ActorBase::Self *a1)
   v5 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v5, &v17, 9, &v13[4]);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18), "Target", (int)(uintptr_t)(&v10) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v18), v5, 1, 1, (int)(uintptr_t)(&v19), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v18, v5, 1, 1, &v19, 3);
   g4_std::string::Destroy(&v18);
   if ( *(uint32_t *)&v13[4] != 0 )
     (*(void (**)(uint32_t))(**(uint32_t **)&v13[4] + 44))(*(uint32_t *)&v13[4]);
@@ -154,7 +154,7 @@ int sub_C439E0(grapher::ActorBase::Self *a1)
   v7 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v7, &v21, 11, &v14);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), "Damage Filter", (int)(uintptr_t)(&v11) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v22), v7, 1, 1, (int)(uintptr_t)(&v23), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v22, v7, 1, 1, &v23, 3);
   g4_std::string::Destroy(&v22);
   if ( v14 != nullptr )
     G4_VCALL<void>(v14, 44);
@@ -166,7 +166,7 @@ int sub_C439E0(grapher::ActorBase::Self *a1)
   v8 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v8, &v24, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), "Damage Health Threshold", (int)(uintptr_t)(&v12) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 2, (int)(uintptr_t)(&v25), v8, 1, 1, (int)(uintptr_t)(&v26), 3);
+  grapher::ActorBase::AddProperty(a1, 2, &v25, v8, 1, 1, &v26, 3);
   g4_std::string::Destroy(&v25);
   g4_std::string::Destroy(&v24);
   return ((g4_std::string::Destroy(&v26)), (int)0);

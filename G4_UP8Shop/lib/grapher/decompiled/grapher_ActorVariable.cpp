@@ -193,17 +193,18 @@ int grapher::ActorVariable::Init(int *a1, int a2, int a3, uint32_t *a4)
 // Function: grapher::ActorVariable::Construct  (binary VA: 0x13cd810)
 // Original: grapher::ActorVariable::ActorVariable
 // ----------------------------------------------------------------------------
-int grapher::ActorVariable::Construct(int *a1, int a2, int a3, uint32_t *a4)
+int grapher::ActorVariable::Construct(void *a1, const void *a2, int a3, const void *a4)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_13cd810)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4);
+  return g4_recovered_call<int, 4>(&g4r_13cd810, a1, a2, a3, a4);
 }
 
 // ----------------------------------------------------------------------------
 // Function: grapher::ActorVariable::Construct  (binary VA: 0x13cd950)
 // Original: grapher::ActorVariable::ActorVariable
 // ----------------------------------------------------------------------------
-int grapher::ActorVariable::Construct(int *a1, int a2, int a3, double a4)
+int grapher::ActorVariable::Construct(void *a1_raw, const void *a2, int a3, double a4)
 {
+  int *a1 = static_cast<int *>(a1_raw);
   bool v4;
   grapher::HolderT<double> *v5;
   int result;
@@ -239,7 +240,7 @@ LABEL_3:
   *(uint32_t *)v5 = (uint32_t)(uintptr_t)(&off_205C488);
   grapher::HolderT_double_id_90764b::From(v5, v8);
   v9 = v5;
-  grapher::ActorVariable::Init(a1, a2, a3, (uint32_t *)(&v9));
+  grapher::ActorVariable::Init(a1, (int)(uintptr_t)a2, a3, (uint32_t *)(&v9));
   result = (int)(uintptr_t)(v9);
   if ( v9 != nullptr )
     return G4_VCALL<int>(v9, 44);
@@ -250,8 +251,9 @@ LABEL_3:
 // Function: grapher::ActorVariable::Construct  (binary VA: 0x13cdad0)
 // Original: grapher::ActorVariable::ActorVariable
 // ----------------------------------------------------------------------------
-int grapher::ActorVariable::Construct(int *a1, int a2, int a3, float a4)
+int grapher::ActorVariable::Construct(void *a1_raw, const void *a2, int a3, float a4)
 {
+  int *a1 = static_cast<int *>(a1_raw);
   bool v4;
   grapher::HolderT<float> *v5;
   int result;
@@ -285,7 +287,7 @@ LABEL_3:
   *(uint32_t *)v5 = (uint32_t)(uintptr_t)(&off_205C4C8);
   grapher::HolderT_float_id_458ea9::From(v5, &a4);
   v8[0] = (int)(uintptr_t)(v5);
-  grapher::ActorVariable::Init(a1, a2, a3, (uint32_t *)(v8));
+  grapher::ActorVariable::Init(a1, (int)(uintptr_t)a2, a3, (uint32_t *)(v8));
   result = v8[0];
   if ( v8[0] != 0 )
     return G4_VCALL<int>(v8[0], 44);
@@ -296,9 +298,9 @@ LABEL_3:
 // Function: grapher::ActorVariable::Construct  (binary VA: 0x13cdc40)
 // Original: grapher::ActorVariable::ActorVariable
 // ----------------------------------------------------------------------------
-int grapher::ActorVariable::Construct(int *a1, int a2, unsigned int a3, int a4)
+int grapher::ActorVariable::Construct(void *a1, const void *a2, int a3, int a4)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_13cdc40)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4);
+  return g4_recovered_call<int, 4>(&g4r_13cdc40, a1, a2, a3, a4);
 }
 
 // ----------------------------------------------------------------------------
@@ -611,8 +613,9 @@ LABEL_4:
 // Function: grapher::ActorVariable::Construct  (binary VA: 0x13ce710)
 // Original: grapher::ActorVariable::ActorVariable
 // ----------------------------------------------------------------------------
-int grapher::ActorVariable::Construct(grapher::Self *a1, int a2, int a3, int a4)
+int grapher::ActorVariable::Construct(void *a1_raw, const void *a2, const void *a3, int a4)
 {
+  grapher::Self *a1 = static_cast<grapher::Self *>(a1_raw);
   bool v4;
   int *v5;
   char *v6;

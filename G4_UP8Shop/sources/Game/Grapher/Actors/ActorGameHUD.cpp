@@ -141,7 +141,7 @@ int sub_C470C0(grapher::ActorBase::Self *a1)
   v7 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v7, &v26, 11, &v19[4]);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), "Hud Group", (int)(uintptr_t)(&v15) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v27), v7, 1, 1, (int)(uintptr_t)(&v28), 1);
+  grapher::ActorBase::AddProperty(a1, 0, &v27, v7, 1, 1, &v28, 1);
   g4_std::string::Destroy(&v27);
   if ( *(uint32_t *)&v19[4] != 0 )
     (*(void (**)(uint32_t))(**(uint32_t **)&v19[4] + 44))(*(uint32_t *)&v19[4]);
@@ -163,7 +163,7 @@ int sub_C470C0(grapher::ActorBase::Self *a1)
   v9 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v9, &v30, 11, &v20);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v31), "Enable", (int)(uintptr_t)(&v16) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v31), v9, 1, 1, (int)(uintptr_t)(&v32), 1);
+  grapher::ActorBase::AddProperty(a1, 1, &v31, v9, 1, 1, &v32, 1);
   g4_std::string::Destroy(&v31);
   if ( v20 != nullptr )
     G4_VCALL<void>(v20, 44);
@@ -182,7 +182,7 @@ int sub_C470C0(grapher::ActorBase::Self *a1)
   v11 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v11, &v34, 11, &v21);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v35), "Show", (int)(uintptr_t)(&v17) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 2, (int)(uintptr_t)(&v35), v11, 1, 1, (int)(uintptr_t)(&v36), 1);
+  grapher::ActorBase::AddProperty(a1, 2, &v35, v11, 1, 1, &v36, 1);
   g4_std::string::Destroy(&v35);
   if ( v21 != nullptr )
     G4_VCALL<void>(v21, 44);
@@ -201,7 +201,7 @@ int sub_C470C0(grapher::ActorBase::Self *a1)
   v13 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v13, &v38, 11, &v22);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v39), "Highlight", (int)(uintptr_t)(&v18) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 3, (int)(uintptr_t)(&v39), v13, 1, 1, (int)(uintptr_t)(&v40), 1);
+  grapher::ActorBase::AddProperty(a1, 3, &v39, v13, 1, 1, &v40, 1);
   g4_std::string::Destroy(&v39);
   if ( v22 != nullptr )
     G4_VCALL<void>(v22, 44);

@@ -134,7 +134,7 @@ int grapher::ActorDelay::Init(grapher::ActorDelay::Self *self)
   v18 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorDelay.cpp"), 40);
   grapher::ActorVariable::Construct(v18, v25, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v38), "Delay", (int)(uintptr_t)(&v23));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 0, (int)(uintptr_t)(&v38), v18, 1, 1, (int)(uintptr_t)(v26), 1);
+  grapher::ActorBase::AddProperty(self, 0, &v38, v18, 1, 1, v26, 1);
   v8 = (void *)(v38 - 12);
   if ( (uint32_t *)(v38 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v38 - 4), 0xFFFFFFFF) <= 0 )
@@ -158,7 +158,7 @@ int grapher::ActorDelay::Init(grapher::ActorDelay::Self *self)
   v19 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorDelay.cpp"), 41);
   grapher::ActorVariable::Construct(v19, v27, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v39), "Elapsed", (int)(uintptr_t)(&v23) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 1, (int)(uintptr_t)(&v39), v19, 1, 0, (int)(uintptr_t)(v28), 2);
+  grapher::ActorBase::AddProperty(self, 1, &v39, v19, 1, 0, v28, 2);
   v11 = (void *)(v39 - 12);
   if ( (uint32_t *)(v39 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v39 - 4), 0xFFFFFFFF) <= 0 )
@@ -182,7 +182,7 @@ int grapher::ActorDelay::Init(grapher::ActorDelay::Self *self)
   v20 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorDelay.cpp"), 42);
   grapher::ActorVariable::Construct(v20, v29, 0, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v40), "Start will restart", (int)(uintptr_t)(&v24) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 2, (int)(uintptr_t)(v40), v20, 0, 0, (int)(uintptr_t)(v30), 1);
+  grapher::ActorBase::AddProperty(self, 2, v40, v20, 0, 0, v30, 1);
   v14 = (void *)(v40[0] - 12);
   if ( (uint32_t *)(v40[0] - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v40[0] - 4), 0xFFFFFFFF) <= 0 )

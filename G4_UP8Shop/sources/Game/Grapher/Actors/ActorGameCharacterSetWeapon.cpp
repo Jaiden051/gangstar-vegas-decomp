@@ -129,7 +129,7 @@ int sub_C64A20(grapher::ActorBase::Self *a1)
   v5 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v5, &v16, 9, &v12[4]);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "Target", (int)(uintptr_t)(&v10));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v17), v5, 1, 1, (int)(uintptr_t)(&v18), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v17, v5, 1, 1, &v18, 3);
   g4_std::string::Destroy(&v17);
   if ( *(uint32_t *)&v12[4] != 0 )
     (*(void (**)(uint32_t))(**(uint32_t **)&v12[4] + 44))(*(uint32_t *)&v12[4]);
@@ -147,7 +147,7 @@ int sub_C64A20(grapher::ActorBase::Self *a1)
   v7 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v7, &v20, 11, &v13);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), "Weapon Oid", (int)(uintptr_t)(&v11));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v21), v7, 1, 1, (int)(uintptr_t)(&v22), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v21, v7, 1, 1, &v22, 3);
   g4_std::string::Destroy(&v21);
   if ( v13 != nullptr )
     G4_VCALL<void>(v13, 44);
@@ -159,7 +159,7 @@ int sub_C64A20(grapher::ActorBase::Self *a1)
   v8 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v8, &v23, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), "Clips", (int)(uintptr_t)(&v11) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 2, (int)(uintptr_t)(&v24), v8, 1, 1, (int)(uintptr_t)(&v25), 3);
+  grapher::ActorBase::AddProperty(a1, 2, &v24, v8, 1, 1, &v25, 3);
   g4_std::string::Destroy(&v24);
   g4_std::string::Destroy(&v23);
   return ((g4_std::string::Destroy(&v25)), (int)0);

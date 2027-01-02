@@ -98,7 +98,7 @@ int grapher::ActorSetterCst::Init(grapher::ActorSetterCst::Self *self)
   v11 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorSetter.cpp"), 67);
   grapher::ActorVariable::Construct(v11, v16, 11, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), "Value", (int)(uintptr_t)(&v14) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 0, (int)(uintptr_t)(&v23), v11, 1, 1, (int)(uintptr_t)(v17), 1);
+  grapher::ActorBase::AddProperty(self, 0, &v23, v11, 1, 1, v17, 1);
   v4 = (void *)(v23 - 12);
   if ( (uint32_t *)(v23 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v23 - 4), 0xFFFFFFFF) <= 0 )
@@ -122,7 +122,7 @@ int grapher::ActorSetterCst::Init(grapher::ActorSetterCst::Self *self)
   v12 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorSetter.cpp"), 68);
   grapher::ActorVariable::Construct(v12, v18, 11, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v24), "Target", (int)(uintptr_t)(&v15) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 1, (int)(uintptr_t)(v24), v12, 1, 1, (int)(uintptr_t)(v19), 2);
+  grapher::ActorBase::AddProperty(self, 1, v24, v12, 1, 1, v19, 2);
   v7 = (void *)(v24[0] - 12);
   if ( (uint32_t *)(v24[0] - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v24[0] - 4), 0xFFFFFFFF) <= 0 )

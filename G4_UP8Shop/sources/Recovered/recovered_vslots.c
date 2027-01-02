@@ -1461,7 +1461,7 @@ extern char g4sym_5ed4f0[] __asm__("_Z10sub_5ED4F0PPN6glitch5video9CMaterial4Sel
 extern char g4sym_5ed570[] __asm__("_Z10sub_5ED570PPVi");
 extern char g4sym_5edfe0[] __asm__("_Z10sub_5EDFE0PPj");
 extern char g4sym_5ee6f0[] __asm__("_Z10sub_5EE6F0PPVi");
-extern char g4sym_5ee7e0[] __asm__("_Z10sub_5EE7E0i");
+extern char g4sym_5ee7e0[] __asm__("_Z10sub_5EE7E0Pv");
 extern char g4sym_5f28e0[] __asm__("_Z10sub_5F28E0v");
 extern char g4sym_5f2a60[] __asm__("_Z10sub_5F2A60v");
 extern char g4sym_5f2d20[] __asm__("_Z10sub_5F2D20Pj");
@@ -1668,7 +1668,7 @@ extern char g4sym_862340[] __asm__("_Z10sub_862340PjPKc");
 extern char g4sym_863520[] __asm__("_Z10sub_863520PjPPKv");
 extern char g4sym_866f00[] __asm__("_Z10sub_866F00PjS_");
 extern char g4sym_869980[] __asm__("_Z10sub_869980iPiPfiiS0_i");
-extern char g4sym_86f550[] __asm__("_Z10sub_86F550xc");
+extern char g4sym_86f550[] __asm__("_Z10sub_86F550iic");
 extern char g4sym_8706a0[] __asm__("_Z10sub_8706A0ii");
 extern char g4sym_8707f0[] __asm__("_Z10sub_8707F0i");
 extern char g4sym_870cb0[] __asm__("_Z10sub_870CB0Pf");
@@ -4530,7 +4530,7 @@ extern char g4rx_8560a0[] __asm__("g4r_8560a0");
 #define G4C_866f00 ((int32_t * (*)(int32_t *, uint32_t *))((void *)g4sym_866f00))
 extern char g4rx_869980[] __asm__("g4r_869980");
 #define G4C_869980 ((int32_t (*)(float *, int32_t, float *, int32_t, int32_t, float *, int32_t))((void *)g4rx_869980))
-#define G4C_86f550 ((int64_t (*)(int64_t, char))((void *)g4sym_86f550))
+#define G4C_86f550 ((int64_t (*)(int32_t, int32_t, char))((void *)g4sym_86f550))
 #define G4C_8706a0 ((int32_t (*)(int32_t, int32_t))((void *)g4sym_8706a0))
 #define G4C_8707f0 ((int32_t (*)(int32_t))((void *)g4sym_8707f0))
 extern char g4rx_870cb0[] __asm__("g4r_870cb0");

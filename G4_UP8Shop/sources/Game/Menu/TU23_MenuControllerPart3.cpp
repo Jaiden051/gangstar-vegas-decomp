@@ -66,7 +66,7 @@ int sub_BE0250()
 // ----------------------------------------------------------------------------
 int sub_BE0350(int a1, unsigned int a2)
 {
-  int v3;
+  uint8_t *v3;
   uint32_t *v4;
   int v5;
   alignas(8) uint8_t v7[36];
@@ -697,7 +697,7 @@ LABEL_60:
 // ----------------------------------------------------------------------------
 int sub_BE12A0(int a1)
 {
-  int v1;
+  uint8_t *v1;
   int v2;
   gameswf::CharacterHandle::Self *v3;
   int v4;
@@ -759,7 +759,7 @@ int sub_BE12A0(int a1)
   _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 80u);
 
   v1 = sub_5BC940();
-  v2 = v1;
+  v2 = (int)(uintptr_t)v1;
   v3 = (gameswf::CharacterHandle::Self *)(a1 + 40);
   if ( v1 != 0 )
   {
@@ -1209,9 +1209,9 @@ int sub_BE35A0(int a1, uint8_t a2, int a3)
 void sub_BE37B0(int a1, const char *a2)
 {
   unsigned int v2;
-  int v3;
+  uint8_t *v3;
   uint32_t *v4;
-  int v5;
+  uint8_t *v5;
   uint32_t *v6;
   alignas(4) uint8_t v7[36];
   alignas(8) uint8_t v8[36];
@@ -1339,7 +1339,7 @@ int sub_BE4940(uint32_t *a1)
 int sub_BE4BB0(int a1)
 {
   unsigned int v1;
-  int v2;
+  uint8_t *v2;
   uint32_t *v3;
   int result;
   alignas(8) uint8_t v5[36];
@@ -1402,7 +1402,7 @@ int sub_BE6540(uint32_t *a1, char a2)
 // ----------------------------------------------------------------------------
 int sub_BE7480(int a1, int a2, unsigned int a3)
 {
-  int v3;
+  uint8_t *v3;
   int v4;
   uint32_t *v5;
   alignas(8) uint8_t v7[36];
@@ -1436,7 +1436,7 @@ int sub_BE7480(int a1, int a2, unsigned int a3)
 int sub_BE7560(int a1, int a2)
 {
   unsigned int v2;
-  int v3;
+  uint8_t *v3;
   uint32_t *v4;
   int result = -1;
   alignas(8) uint8_t v6[36];

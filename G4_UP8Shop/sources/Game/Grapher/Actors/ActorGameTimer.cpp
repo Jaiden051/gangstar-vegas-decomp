@@ -144,7 +144,7 @@ int sub_C4CC70(grapher::ActorBase::Self *a1)
   v3 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v3, &v22, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), "Delay", (int)(uintptr_t)(&v11) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v23), v3, 1, 1, (int)(uintptr_t)(&v24), 1);
+  grapher::ActorBase::AddProperty(a1, 0, &v23, v3, 1, 1, &v24, 1);
   g4_std::string::Destroy(&v23);
   g4_std::string::Destroy(&v22);
   g4_std::string::Destroy(&v24);
@@ -153,7 +153,7 @@ int sub_C4CC70(grapher::ActorBase::Self *a1)
   v5 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v5, &v25, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), "Elapsed", (int)(uintptr_t)(&v12));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v26), v5, 1, 0, (int)(uintptr_t)(&v27), 2);
+  grapher::ActorBase::AddProperty(a1, 1, &v26, v5, 1, 0, &v27, 2);
   g4_std::string::Destroy(&v26);
   g4_std::string::Destroy(&v25);
   g4_std::string::Destroy(&v27);
@@ -162,7 +162,7 @@ int sub_C4CC70(grapher::ActorBase::Self *a1)
   v6 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v6, &v28, 0, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v29), "Start will restart", (int)(uintptr_t)(&v12) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 2, (int)(uintptr_t)(&v29), v6, 0, 0, (int)(uintptr_t)(&v30), 1);
+  grapher::ActorBase::AddProperty(a1, 2, &v29, v6, 0, 0, &v30, 1);
   g4_std::string::Destroy(&v29);
   g4_std::string::Destroy(&v28);
   g4_std::string::Destroy(&v30);
@@ -178,7 +178,7 @@ int sub_C4CC70(grapher::ActorBase::Self *a1)
   v8 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v8, &v32, 11, (char *)&v14 + 4);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v33), "Dialog type", (int)(uintptr_t)(&v13) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 3, (int)(uintptr_t)(&v33), v8, 1, 0, (int)(uintptr_t)(&v34), 1);
+  grapher::ActorBase::AddProperty(a1, 3, &v33, v8, 1, 0, &v34, 1);
   g4_std::string::Destroy(&v33);
   if ( HIDWORD(v14) != 0 )
     G4_VCALL<void>(HIDWORD(v14), 44);
@@ -190,7 +190,7 @@ int sub_C4CC70(grapher::ActorBase::Self *a1)
   v4 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v4, &v35, 0, 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v36), "Decreasing", (int)(uintptr_t)(&v14) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 4, (int)(uintptr_t)(&v36), v4, 1, 0, (int)(uintptr_t)(v37), 1);
+  grapher::ActorBase::AddProperty(a1, 4, &v36, v4, 1, 0, v37, 1);
   g4_std::string::Destroy(&v36);
   g4_std::string::Destroy(&v35);
   return ((g4_std::string::Destroy(v37)), (int)0);

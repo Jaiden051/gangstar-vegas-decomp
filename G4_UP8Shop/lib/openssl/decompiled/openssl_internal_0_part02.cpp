@@ -8383,7 +8383,7 @@ int sub_199AB70(uint8_t *a1, int a2, uint32_t **a3, int a4)
                     v6,
                     v10);
             v13 = -1;
-            if ( v12 != 0 && BN_div(0, v14, v16, *(uint32_t *)(a4 + 16), v6) != 0 )
+            if ( v12 != 0 && BN_div(nullptr, (uint32_t *)v14, (uint32_t *)v16, (uint32_t *)(uintptr_t)*(uint32_t *)(a4 + 16), (int *)v6) != 0 )
             {
               if ( BN_ucmp(v14, *a3) != 0 )
               {
@@ -8609,7 +8609,7 @@ LABEL_12:
             v7 = v6(a1, v12, a1[5], v5, a1[3], v13, a1[11]);
           else
             v7 = BN_mod_exp_mont(v12, a1[5], v5, a1[3], v13, a1[11]);
-          if ( v7 != 0 && BN_div(0, v12, v12, a1[4], v13) != 0 )
+          if ( v7 != 0 && BN_div(nullptr, (uint32_t *)v12, (uint32_t *)v12, (uint32_t *)(uintptr_t)a1[4], (int *)v13) != 0 )
           {
             v10 = (uint8_t **)BN_mod_inverse(0, v15, a1[4], v13);
             if ( v10 != nullptr )
@@ -13312,12 +13312,12 @@ int ec_GFp_simple_set_Jprojective_coordinates_GFp(int a1, int a2, int a3, int a4
     v6 = v20;
   }
   if ( a3 == 0
-    || (v8 = BN_nnmod(a2 + 4, a3, a1 + 72, v6), v9 = 0, v8 != 0)
+    || (v8 = BN_nnmod((uint32_t *)(uintptr_t)(a2 + 4), (uint32_t *)(uintptr_t)(a3), (uint32_t *)(uintptr_t)(a1 + 72), (int *)(uintptr_t)(v6)), v9 = 0, v8 != 0)
     && ((v11 = *(int (**)(int, int, int, void **))(*(uint32_t *)a1 + 140)) == nullptr
      || (v12 = v11(a1, a2 + 4, a2 + 4, v6), v9 = 0, v12 != 0)) )
   {
     if ( a4 == 0
-      || (v13 = BN_nnmod(a2 + 24, a4, a1 + 72, v6), v9 = 0, v13 != 0)
+      || (v13 = BN_nnmod((uint32_t *)(uintptr_t)(a2 + 24), (uint32_t *)(uintptr_t)(a4), (uint32_t *)(uintptr_t)(a1 + 72), (int *)(uintptr_t)(v6)), v9 = 0, v13 != 0)
       && ((v14 = *(int (**)(int, int, int, void **))(*(uint32_t *)a1 + 140)) == nullptr
        || (v15 = v14(a1, a2 + 24, a2 + 24, v6), v9 = 0, v15 != 0)) )
     {
@@ -13325,7 +13325,7 @@ int ec_GFp_simple_set_Jprojective_coordinates_GFp(int a1, int a2, int a3, int a4
       if ( a5 != 0 )
       {
         v23 = a2 + 44;
-        v16 = BN_nnmod(a2 + 44, a5, a1 + 72, v6);
+        v16 = BN_nnmod((uint32_t *)(uintptr_t)(a2 + 44), (uint32_t *)(uintptr_t)(a5), (uint32_t *)(uintptr_t)(a1 + 72), (int *)(uintptr_t)(v6));
         v9 = 0;
         if ( v16 != 0 )
         {
@@ -13416,7 +13416,7 @@ bool ec_GFp_simple_set_compressed_coordinates(int a1, int a2, uint32_t *a3, uint
   if ( v22 != nullptr )
   {
     v23 = (int)(uintptr_t)(a3 + 18);
-    if ( BN_nnmod(v24, a5, a3 + 18, v7) != 0 )
+    if ( BN_nnmod((uint32_t *)(uintptr_t)(v24), (uint32_t *)(uintptr_t)(a5), (uint32_t *)(uintptr_t)(a3 + 18), (int *)(uintptr_t)(v7)) != 0 )
     {
       if ( *(uint32_t *)(*a3 + 144) != 0 )
       {
@@ -14352,7 +14352,7 @@ int ec_GFp_simple_group_set_curve(uint32_t *a1, uint32_t *a2, int a3, int a4, in
     if ( BN_copy(a1 + 18, a2) != nullptr )
     {
       BN_set_negative((unsigned int)(uintptr_t)(v13), 0);
-      if ( BN_nnmod(v12, a3, a2, v5) != 0 )
+      if ( BN_nnmod((uint32_t *)(uintptr_t)(v12), (uint32_t *)(uintptr_t)(a3), (uint32_t *)(uintptr_t)(a2), (int *)(uintptr_t)(v5)) != 0 )
       {
         v7 = *(int (**)(uint32_t *, uint32_t *, int *, int *))(*a1 + 140);
         if ( v7 != nullptr )
@@ -14361,7 +14361,7 @@ int ec_GFp_simple_group_set_curve(uint32_t *a1, uint32_t *a2, int a3, int a4, in
             goto LABEL_10;
 LABEL_15:
           v6 = 0;
-          if ( BN_nnmod(a1 + 34, a4, a2, v5) != 0 )
+          if ( BN_nnmod((uint32_t *)(uintptr_t)(a1 + 34), (uint32_t *)(uintptr_t)(a4), (uint32_t *)(uintptr_t)(a2), (int *)(uintptr_t)(v5)) != 0 )
           {
             v9 = *(int (**)(uint32_t *, uint32_t *, uint32_t *, int *))(*a1 + 140);
             if ( v9 == nullptr || v9(a1, a1 + 34, a1 + 34, v5) != 0 )
@@ -14813,7 +14813,7 @@ LABEL_33:
                   if ( EC_POINT_get_affine_coordinates_GFp((int)(uintptr_t)(v4), v17, (int)(uintptr_t)(v13), 0, (int)(uintptr_t)(v7)) != 0 )
                   {
 LABEL_30:
-                    if ( BN_nnmod(v19, v13, v16, v7) != 0 )
+                    if ( BN_nnmod((uint32_t *)(uintptr_t)(v19), (uint32_t *)(uintptr_t)(v13), (uint32_t *)(uintptr_t)(v16), (int *)(uintptr_t)(v7)) != 0 )
                     {
                       v12 = BN_ucmp(v19, *a3) == 0;
                     }
@@ -14926,7 +14926,7 @@ int sub_19ACB00(int a1, void **a2, uint8_t ***a3, uint8_t ***a4)
             {
               goto LABEL_41;
             }
-            if ( BN_nnmod(v11, v6, v5, v13) == 0 )
+            if ( BN_nnmod((uint32_t *)(uintptr_t)(v11), (uint32_t *)(uintptr_t)(v6), (uint32_t *)(uintptr_t)(v5), (int *)(uintptr_t)(v13)) == 0 )
               goto LABEL_43;
           }
           while ( v11[1] == nullptr );
@@ -18415,14 +18415,14 @@ int sub_19B5550(int a1, int a2, int a3, unsigned int a4)
   if ( a4 > 0x3FFFFFFF )
   {
     DES_ede3_cfb64_encrypt(
-      a3,
-      a2,
+      (uint8_t *)(uintptr_t)a3,
+      (uint8_t *)(uintptr_t)a2,
       0x40000000,
       *(uint32_t *)(a1 + 96),
       *(uint32_t *)(a1 + 96) + 128,
       *(uint32_t *)(a1 + 96) + 256,
-      a1 + 32,
-      a1 + 80,
+      (uint8_t *)(uintptr_t)(a1 + 32),
+      (int *)(uintptr_t)(a1 + 80),
       *(uint32_t *)(a1 + 8));
     v4 = a4 - 0x40000000;
     v6 = a3 + 0x40000000;
@@ -18430,14 +18430,14 @@ int sub_19B5550(int a1, int a2, int a3, unsigned int a4)
   }
   if ( v4 != 0 )
     DES_ede3_cfb64_encrypt(
-      v6,
-      v5,
+      (uint8_t *)(uintptr_t)v6,
+      (uint8_t *)(uintptr_t)v5,
       v4,
       *(uint32_t *)(a1 + 96),
       *(uint32_t *)(a1 + 96) + 128,
       *(uint32_t *)(a1 + 96) + 256,
-      a1 + 32,
-      a1 + 80,
+      (uint8_t *)(uintptr_t)(a1 + 32),
+      (int *)(uintptr_t)(a1 + 80),
       *(uint32_t *)(a1 + 8));
   return 1;
 }

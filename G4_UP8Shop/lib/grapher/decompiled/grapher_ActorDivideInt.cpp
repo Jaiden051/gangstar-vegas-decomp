@@ -112,7 +112,7 @@ int grapher::ActorDivideInt::Init(grapher::ActorDivideInt::Self *self)
   v20 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorMath.cpp"), 111);
   grapher::ActorVariable::Construct(v20, v30, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v43), "A", (int)(uintptr_t)(&v26));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 0, (int)(uintptr_t)(&v43), v20, 1, 1, (int)(uintptr_t)(v31), 1);
+  grapher::ActorBase::AddProperty(self, 0, &v43, v20, 1, 1, v31, 1);
   v4 = (void *)(v43 - 12);
   if ( (uint32_t *)(v43 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v43 - 4), 0xFFFFFFFF) <= 0 )
@@ -136,7 +136,7 @@ int grapher::ActorDivideInt::Init(grapher::ActorDivideInt::Self *self)
   v21 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorMath.cpp"), 112);
   grapher::ActorVariable::Construct(v21, v32, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v44), "B", (int)(uintptr_t)(&v26) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 1, (int)(uintptr_t)(&v44), v21, 1, 1, (int)(uintptr_t)(v33), 1);
+  grapher::ActorBase::AddProperty(self, 1, &v44, v21, 1, 1, v33, 1);
   v7 = (void *)(v44 - 12);
   if ( (uint32_t *)(v44 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v44 - 4), 0xFFFFFFFF) <= 0 )
@@ -160,7 +160,7 @@ int grapher::ActorDivideInt::Init(grapher::ActorDivideInt::Self *self)
   v22 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorMath.cpp"), 113);
   grapher::ActorVariable::Construct(v22, v34, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v45), "Int Result", (int)(uintptr_t)(&v27) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 2, (int)(uintptr_t)(&v45), v22, 1, 1, (int)(uintptr_t)(v35), 2);
+  grapher::ActorBase::AddProperty(self, 2, &v45, v22, 1, 1, v35, 2);
   v10 = (void *)(v45 - 12);
   if ( (uint32_t *)(v45 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v45 - 4), 0xFFFFFFFF) <= 0 )
@@ -182,9 +182,9 @@ int grapher::ActorDivideInt::Init(grapher::ActorDivideInt::Self *self)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v37), "Result in FLOAT", (int)(uintptr_t)(&v28) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v36), "Float Result", (int)(uintptr_t)(&v28));
   v23 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorMath.cpp"), 114);
-  grapher::ActorVariable::Construct((int)(uintptr_t)(v23), (int)(uintptr_t)(v36), 2, 0.0);
+  grapher::ActorVariable::Construct(v23, v36, 2, 0.0f);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v46), "Float Result", (int)(uintptr_t)(&v28) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 3, (int)(uintptr_t)(&v46), v23, 1, 0, (int)(uintptr_t)(v37), 2);
+  grapher::ActorBase::AddProperty(self, 3, &v46, v23, 1, 0, v37, 2);
   v13 = (void *)(v46 - 12);
   if ( (uint32_t *)(v46 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v46 - 4), 0xFFFFFFFF) <= 0 )
@@ -208,7 +208,7 @@ int grapher::ActorDivideInt::Init(grapher::ActorDivideInt::Self *self)
   v24 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorMath.cpp"), 115);
   grapher::ActorVariable::Construct(v24, v38, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v47), "Remainder Result", (int)(uintptr_t)(v29));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 4, (int)(uintptr_t)(v47), v24, 1, 0, (int)(uintptr_t)(v39), 2);
+  grapher::ActorBase::AddProperty(self, 4, v47, v24, 1, 0, v39, 2);
   v16 = (void *)(v47[0] - 12);
   if ( (uint32_t *)(v47[0] - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v47[0] - 4), 0xFFFFFFFF) <= 0 )

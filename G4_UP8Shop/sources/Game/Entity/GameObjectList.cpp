@@ -76,8 +76,7 @@ GameObjectInterface *GameObjectList::Add(GameObjectInterface *obj, bool atFront)
     }
 
     obj->m_ownerList = this;
-    LevelObject *lo = reinterpret_cast<LevelObject *>(
-        static_cast<uintptr_t>(sub_5EE7E0(reinterpret_cast<uint32_t *>(obj)))); // G4_PTR32
+    LevelObject *lo = reinterpret_cast<LevelObject *>(sub_5EE7E0(obj));
     if (lo != nullptr)
         return reinterpret_cast<GameObjectInterface *>(AddLo(lo, atFront));
     return nullptr;
@@ -101,8 +100,7 @@ GameObjectInterface *GameObjectList::Remove(GameObjectInterface *obj)
     obj->m_next = nullptr;
     obj->m_ownerList = nullptr;
 
-    LevelObject *lo = reinterpret_cast<LevelObject *>(
-        static_cast<uintptr_t>(sub_5EE7E0(reinterpret_cast<uint32_t *>(obj)))); // G4_PTR32
+    LevelObject *lo = reinterpret_cast<LevelObject *>(sub_5EE7E0(obj));
     if (lo != nullptr)
         RemoveLo(lo);
     return next;

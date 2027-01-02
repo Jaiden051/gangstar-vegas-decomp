@@ -24611,7 +24611,7 @@ LABEL_5:
     LODWORD(v23) = (uint32_t)(uintptr_t)(&v36);
   }
   v28 = false;
-  if ( BN_div(nullptr, v29, v23, a4) != 0 )
+  if ( BN_div(nullptr, (uint32_t *)v29, (uint32_t *)(uintptr_t)LODWORD(v23), (uint32_t *)(uintptr_t)HIDWORD(v23), a4) != 0 )
   {
     v7 = *(g4_int128_t **)(a3 + 40);
     if ( (*(uint8_t *)(a3 + 61) & 1) == 0 )
@@ -24646,7 +24646,7 @@ LABEL_5:
         HIDWORD(v24) = *(uint32_t *)(a3 + 28);
         LODWORD(v24) = (uint32_t)(uintptr_t)(&v36);
       }
-      if ( BN_div(nullptr, v29, v24, a4) != 0 )
+      if ( BN_div(nullptr, (uint32_t *)v29, (uint32_t *)(uintptr_t)LODWORD(v24), (uint32_t *)(uintptr_t)HIDWORD(v24), a4) != 0 )
       {
         v9 = *(g4_int128_t **)(a3 + 36);
         if ( (*(uint8_t *)(a3 + 61) & 1) == 0 )
@@ -24681,7 +24681,7 @@ LABEL_5:
               HIDWORD(v25) = *(uint32_t *)(a3 + 28);
               LODWORD(v25) = (uint32_t)(uintptr_t)(v12);
               v28 = false;
-              if ( BN_div(nullptr, a1, v25, a4) != 0 && (a1[3] == 0 || BN_add((int)(uintptr_t)(a1), a1, *(int **)(a3 + 28)) != 0) )
+              if ( BN_div(nullptr, (uint32_t *)a1, (uint32_t *)(uintptr_t)LODWORD(v25), (uint32_t *)(uintptr_t)HIDWORD(v25), a4) != 0 && (a1[3] == 0 || BN_add((int)(uintptr_t)(a1), a1, *(int **)(a3 + 28)) != 0) )
               {
                 v28 = false;
                 if ( BN_mul(v29, (int)(uintptr_t)(a1), *(uint32_t *)(a3 + 32), a4) != 0 && BN_add((int)(uintptr_t)(a1), (int *)v29, v30) != 0 )
@@ -24704,7 +24704,7 @@ LABEL_5:
                       {
                         HIDWORD(v26) = *(uint32_t *)(a3 + 16);
                         LODWORD(v26) = (uint32_t)(uintptr_t)(v31);
-                        if ( BN_div(nullptr, v31, v26, a4) != 0
+                        if ( BN_div(nullptr, (uint32_t *)v31, (uint32_t *)(uintptr_t)LODWORD(v26), (uint32_t *)(uintptr_t)HIDWORD(v26), a4) != 0
                           && (v31[3] == 0 || BN_add((int)(uintptr_t)(v31), v31, *(int **)(a3 + 16)) != 0) )
                         {
                           v28 = true;

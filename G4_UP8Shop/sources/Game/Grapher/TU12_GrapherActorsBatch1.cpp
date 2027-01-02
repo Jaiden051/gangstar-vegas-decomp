@@ -852,9 +852,9 @@ int sub_8201D0_ea8201d0(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v9), "Factor at which the game time is scaled", (int)(uintptr_t)(&v4) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v7), "Scale Factor", (int)(uintptr_t)(&v3) + 2);
   v2 = (void *)sub_4EBBF0(0x10u, 1);
-  grapher::ActorVariable::Construct((int)(uintptr_t)(v2), (int)(uintptr_t)(&v7), 2, 1.0);
+  grapher::ActorVariable::Construct(v2, &v7, 2, 1.0f);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v8), "Scale Factor", (int)(uintptr_t)(&v4));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v8), v2, 1, 1, (int)(uintptr_t)(&v9), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v8, v2, 1, 1, &v9, 3);
   g4_std::string::Destroy(&v8);
   g4_std::string::Destroy(&v7);
   return ((g4_std::string::Destroy(&v9)), (int)0);
@@ -2023,7 +2023,7 @@ int sub_823150_ea823150(grapher::ActorBase::Self *a1)
   v7 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v7, &v20, 9, &v16);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), "Object", (int)(uintptr_t)(&v11) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v21), v7, 1, 1, (int)(uintptr_t)(&v22), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v21, v7, 1, 1, &v22, 3);
   g4_std::string::Destroy(&v21);
   if ( v16 != nullptr )
     G4_VCALL<void>(v16, 44);
@@ -2034,7 +2034,7 @@ int sub_823150_ea823150(grapher::ActorBase::Self *a1)
   v4 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v4, &v23, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), "Force", (int)(uintptr_t)(&v12) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v24), v4, 1, 1, (int)(uintptr_t)(&v25), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v24, v4, 1, 1, &v25, 3);
   g4_std::string::Destroy(&v24);
   g4_std::string::Destroy(&v23);
   g4_std::string::Destroy(&v25);
@@ -2043,7 +2043,7 @@ int sub_823150_ea823150(grapher::ActorBase::Self *a1)
   v5 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v5, &v26, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), "Radius", (int)(uintptr_t)(&v13) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 2, (int)(uintptr_t)(&v27), v5, 1, 1, (int)(uintptr_t)(&v28), 3);
+  grapher::ActorBase::AddProperty(a1, 2, &v27, v5, 1, 1, &v28, 3);
   g4_std::string::Destroy(&v27);
   g4_std::string::Destroy(&v26);
   g4_std::string::Destroy(&v28);
@@ -2059,7 +2059,7 @@ int sub_823150_ea823150(grapher::ActorBase::Self *a1)
   v9 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v9, &v30, 11, &v17);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v31), "VFX", (int)(uintptr_t)(&v14) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 3, (int)(uintptr_t)(&v31), v9, 1, 1, (int)(uintptr_t)(&v32), 3);
+  grapher::ActorBase::AddProperty(a1, 3, &v31, v9, 1, 1, &v32, 3);
   g4_std::string::Destroy(&v31);
   if ( v17 != nullptr )
     G4_VCALL<void>(v17, 44);
@@ -2071,7 +2071,7 @@ int sub_823150_ea823150(grapher::ActorBase::Self *a1)
   v10 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v10, &v33, 1, 1000);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v34), "Damage", (int)(uintptr_t)(&v15));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 4, (int)(uintptr_t)(&v34), v10, 1, 0, (int)(uintptr_t)(&v35), 3);
+  grapher::ActorBase::AddProperty(a1, 4, &v34, v10, 1, 0, &v35, 3);
   g4_std::string::Destroy(&v34);
   g4_std::string::Destroy(&v33);
   return ((g4_std::string::Destroy(&v35)), (int)0);
@@ -2132,7 +2132,7 @@ int sub_8238A0_ea8238a0(grapher::ActorBase::Self *a1)
   v4 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v4, &v11, 11, (char *)&v7 + 4);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), "GearID", (int)(uintptr_t)(&v6) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v12), v4, 1, 1, (int)(uintptr_t)(&v13), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v12, v4, 1, 1, &v13, 3);
   g4_std::string::Destroy(&v12);
   if ( DWORD1(v7) != 0 )
     G4_VCALL<void>(DWORD1(v7), 44);
@@ -2189,7 +2189,7 @@ int sub_823BB0_ea823bb0(grapher::ActorBase::Self *a1)
   v3 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v3, &v11, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), "Amount", (int)(uintptr_t)(&v7));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v12), v3, 1, 1, (int)(uintptr_t)(&v13), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v12, v3, 1, 1, &v13, 3);
   g4_std::string::Destroy(&v12);
   g4_std::string::Destroy(&v11);
   g4_std::string::Destroy(&v13);
@@ -2205,7 +2205,7 @@ int sub_823BB0_ea823bb0(grapher::ActorBase::Self *a1)
   v5 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v5, &v15, 11, (char *)&v8 + 4);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), "Currency", (int)(uintptr_t)(&v8));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v16), v5, 1, 1, (int)(uintptr_t)(&v17), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v16, v5, 1, 1, &v17, 3);
   g4_std::string::Destroy(&v16);
   if ( HIDWORD(v8) != 0 )
     G4_VCALL<void>(HIDWORD(v8), 44);
@@ -2311,7 +2311,7 @@ int sub_823F60_ea823f60(grapher::ActorBase::Self *a1)
   v3 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v3, &v13, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), "Amount", (int)(uintptr_t)(&v8) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v14), v3, 1, 1, (int)(uintptr_t)(&v15), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v14, v3, 1, 1, &v15, 3);
   g4_std::string::Destroy(&v14);
   g4_std::string::Destroy(&v13);
   g4_std::string::Destroy(&v15);
@@ -2327,7 +2327,7 @@ int sub_823F60_ea823f60(grapher::ActorBase::Self *a1)
   v6 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v6, &v17, 11, (char *)&v10 + 4);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18), "Item", (int)(uintptr_t)(&v9) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v18), v6, 1, 1, (int)(uintptr_t)(&v19), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v18, v6, 1, 1, &v19, 3);
   g4_std::string::Destroy(&v18);
   if ( DWORD1(v10) != 0 )
     G4_VCALL<void>(DWORD1(v10), 44);
@@ -2339,7 +2339,7 @@ int sub_823F60_ea823f60(grapher::ActorBase::Self *a1)
   v4 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v4, &v20, 0, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), "Unlimited", (int)(uintptr_t)(&v10));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 2, (int)(uintptr_t)(&v21), v4, 1, 0, (int)(uintptr_t)(&v22), 3);
+  grapher::ActorBase::AddProperty(a1, 2, &v21, v4, 1, 0, &v22, 3);
   g4_std::string::Destroy(&v21);
   g4_std::string::Destroy(&v20);
   return ((g4_std::string::Destroy(&v22)), (int)0);
@@ -2406,7 +2406,7 @@ int sub_824410(grapher::ActorBase::Self *a1)
   v5 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v5, &v16, 11, &v11);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "Item OID", (int)(uintptr_t)(&v9));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v17), v5, 1, 1, (int)(uintptr_t)(&v18), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v17, v5, 1, 1, &v18, 3);
   g4_std::string::Destroy(&v17);
   if ( v11 != nullptr )
     G4_VCALL<void>(v11, 44);
@@ -2424,7 +2424,7 @@ int sub_824410(grapher::ActorBase::Self *a1)
   v7 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v7, &v19, 9, &v12);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v20), "Item Name", (int)(uintptr_t)(&v9) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v20), v7, 1, 1, (int)(uintptr_t)(&v21), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v20, v7, 1, 1, &v21, 3);
   g4_std::string::Destroy(&v20);
   if ( v12 != nullptr )
     G4_VCALL<void>(v12, 44);
@@ -2499,7 +2499,7 @@ int sub_824880_ea824880(grapher::ActorBase::Self *a1)
   v5 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v5, &v13, 11, (char *)&v9 + 4);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), "Throwable Type", (int)(uintptr_t)(&v7) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v14), v5, 1, 1, (int)(uintptr_t)(&v15), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v14, v5, 1, 1, &v15, 3);
   g4_std::string::Destroy(&v14);
   if ( DWORD1(v9) != 0 )
     G4_VCALL<void>(DWORD1(v9), 44);
@@ -2511,7 +2511,7 @@ int sub_824880_ea824880(grapher::ActorBase::Self *a1)
   v3 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v3, &v16, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "Quantity", (int)(uintptr_t)(&v8) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v17), v3, 1, 1, (int)(uintptr_t)(&v18), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v17, v3, 1, 1, &v18, 3);
   g4_std::string::Destroy(&v17);
   g4_std::string::Destroy(&v16);
   return ((g4_std::string::Destroy(&v18)), (int)0);
@@ -2565,7 +2565,7 @@ int sub_824CD0_ea824cd0(grapher::ActorBase::Self *a1)
   v4 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v4, &v10, 4, &v7);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v11), "Script name", (int)(uintptr_t)(&v5) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v11), v4, 1, 1, (int)(uintptr_t)(&v12), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v11, v4, 1, 1, &v12, 3);
   g4_std::string::Destroy(&v11);
   if ( v7 != nullptr )
     G4_VCALL<void>(v7, 44);
@@ -2621,7 +2621,7 @@ int sub_824FB0_ea824fb0(grapher::ActorBase::Self *a1)
   v4 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v4, &v10, 4, &v7);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v11), "FX", (int)(uintptr_t)(&v5) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v11), v4, 1, 1, (int)(uintptr_t)(&v12), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v11, v4, 1, 1, &v12, 3);
   g4_std::string::Destroy(&v11);
   if ( v7 != nullptr )
     G4_VCALL<void>(v7, 44);
@@ -2681,7 +2681,7 @@ int sub_825290_ea825290(grapher::ActorBase::Self *a1)
   v5 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v5, &v11, 4, (char *)&v8 + 4);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), "Song", (int)(uintptr_t)(&v7));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v12), v5, 1, 1, (int)(uintptr_t)(&v13), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v12, v5, 1, 1, &v13, 3);
   g4_std::string::Destroy(&v12);
   if ( HIDWORD(v8) != 0 )
     G4_VCALL<void>(HIDWORD(v8), 44);
@@ -2692,7 +2692,7 @@ int sub_825290_ea825290(grapher::ActorBase::Self *a1)
   v3 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v3, &v14, 0, 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), "Loop", (int)(uintptr_t)(&v7) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v15), v3, 1, 0, (int)(uintptr_t)(&v16), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v15, v3, 1, 0, &v16, 3);
   g4_std::string::Destroy(&v15);
   g4_std::string::Destroy(&v14);
   return ((g4_std::string::Destroy(&v16)), (int)0);
@@ -2753,7 +2753,7 @@ int sub_825670_ea825670(grapher::ActorBase::Self *a1)
   v5 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v5, &v12, 11, (char *)&v8 + 4);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), "StatCounter", (int)(uintptr_t)(&v7) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v13), v5, 1, 1, (int)(uintptr_t)(&v14), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v13, v5, 1, 1, &v14, 3);
   g4_std::string::Destroy(&v13);
   if ( HIDWORD(v8) != 0 )
     G4_VCALL<void>(HIDWORD(v8), 44);
@@ -2765,7 +2765,7 @@ int sub_825670_ea825670(grapher::ActorBase::Self *a1)
   v3 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v3, &v15, 1, 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), "Amount", (int)(uintptr_t)(&v8));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v16), v3, 1, 1, (int)(uintptr_t)(&v17), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v16, v3, 1, 1, &v17, 3);
   g4_std::string::Destroy(&v16);
   g4_std::string::Destroy(&v15);
   return ((g4_std::string::Destroy(&v17)), (int)0);
@@ -2856,7 +2856,7 @@ int sub_825A20_ea825a20(grapher::ActorBase::Self *a1)
   v5 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v5, &v11, 9, (char *)&v8 + 4);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), "Vehicle", (int)(uintptr_t)(&v7) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v12), v5, 1, 1, (int)(uintptr_t)(&v13), 1);
+  grapher::ActorBase::AddProperty(a1, 0, &v12, v5, 1, 1, &v13, 1);
   g4_std::string::Destroy(&v12);
   if ( DWORD1(v8) != 0 )
     G4_VCALL<void>(DWORD1(v8), 44);
@@ -2867,7 +2867,7 @@ int sub_825A20_ea825a20(grapher::ActorBase::Self *a1)
   v3 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v3, &v14, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), "Sell Price", (int)(uintptr_t)(&v8));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v15), v3, 1, 1, (int)(uintptr_t)(&v16), 1);
+  grapher::ActorBase::AddProperty(a1, 1, &v15, v3, 1, 1, &v16, 1);
   g4_std::string::Destroy(&v15);
   g4_std::string::Destroy(&v14);
   return ((g4_std::string::Destroy(&v16)), (int)0);
@@ -2929,7 +2929,7 @@ int sub_825DB0_ea825db0(grapher::ActorBase::Self *a1)
   v7 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v7, &v15, 9, &v12);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), "Vehicle", (int)(uintptr_t)(&v8) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v16), v7, 1, 1, (int)(uintptr_t)(&v17), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v16, v7, 1, 1, &v17, 3);
   g4_std::string::Destroy(&v16);
   if ( v12 != nullptr )
     G4_VCALL<void>(v12, 44);
@@ -2940,7 +2940,7 @@ int sub_825DB0_ea825db0(grapher::ActorBase::Self *a1)
   v3 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v3, &v18, 0, 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v19), "Sound", (int)(uintptr_t)(&v9) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v19), v3, 1, 0, (int)(uintptr_t)(&v20), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v19, v3, 1, 0, &v20, 3);
   g4_std::string::Destroy(&v19);
   g4_std::string::Destroy(&v18);
   g4_std::string::Destroy(&v20);
@@ -2949,7 +2949,7 @@ int sub_825DB0_ea825db0(grapher::ActorBase::Self *a1)
   v4 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v4, &v21, 0, 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), "Animation", (int)(uintptr_t)(&v10) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 2, (int)(uintptr_t)(&v22), v4, 1, 0, (int)(uintptr_t)(&v23), 3);
+  grapher::ActorBase::AddProperty(a1, 2, &v22, v4, 1, 0, &v23, 3);
   g4_std::string::Destroy(&v22);
   g4_std::string::Destroy(&v21);
   g4_std::string::Destroy(&v23);
@@ -2958,7 +2958,7 @@ int sub_825DB0_ea825db0(grapher::ActorBase::Self *a1)
   v5 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v5, &v24, 0, 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), "Damage", (int)(uintptr_t)(&v11));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 3, (int)(uintptr_t)(&v25), v5, 1, 0, (int)(uintptr_t)(&v26), 3);
+  grapher::ActorBase::AddProperty(a1, 3, &v25, v5, 1, 0, &v26, 3);
   g4_std::string::Destroy(&v25);
   g4_std::string::Destroy(&v24);
   return ((g4_std::string::Destroy(&v26)), (int)0);
@@ -3016,7 +3016,7 @@ int sub_826340_ea826340(grapher::ActorBase::Self *a1)
   v4 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v4, &v10, 9, (char *)&v7 + 4);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v11), "Vehicle", (int)(uintptr_t)(&v6) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v11), v4, 1, 1, (int)(uintptr_t)(&v12), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v11, v4, 1, 1, &v12, 3);
   g4_std::string::Destroy(&v11);
   if ( DWORD1(v7) != 0 )
     G4_VCALL<void>(DWORD1(v7), 44);
@@ -3076,7 +3076,7 @@ int sub_826670_ea826670(grapher::ActorBase::Self *a1)
   v6 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v6, &v13, 9, (char *)&v10 + 4);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), "Vehicle", (int)(uintptr_t)(&v8) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v14), v6, 1, 1, (int)(uintptr_t)(&v15), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v14, v6, 1, 1, &v15, 3);
   g4_std::string::Destroy(&v14);
   if ( DWORD1(v10) != 0 )
     G4_VCALL<void>(DWORD1(v10), 44);
@@ -3087,7 +3087,7 @@ int sub_826670_ea826670(grapher::ActorBase::Self *a1)
   v3 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v3, &v16, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "Speed", (int)(uintptr_t)(&v9) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v17), v3, 1, 1, (int)(uintptr_t)(&v18), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v17, v3, 1, 1, &v18, 3);
   g4_std::string::Destroy(&v17);
   g4_std::string::Destroy(&v16);
   g4_std::string::Destroy(&v18);
@@ -3096,7 +3096,7 @@ int sub_826670_ea826670(grapher::ActorBase::Self *a1)
   v4 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v4, &v19, 0, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v20), "Is Initial Speed", (int)(uintptr_t)(&v10));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 2, (int)(uintptr_t)(&v20), v4, 1, 0, (int)(uintptr_t)(&v21), 3);
+  grapher::ActorBase::AddProperty(a1, 2, &v20, v4, 1, 0, &v21, 3);
   g4_std::string::Destroy(&v20);
   g4_std::string::Destroy(&v19);
   return ((g4_std::string::Destroy(&v21)), (int)0);
@@ -3191,7 +3191,7 @@ int sub_826AF0_ea826af0(grapher::ActorBase::Self *a1)
   v4 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v4, &v11, 11, (char *)&v7 + 4);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), "Station", (int)(uintptr_t)(&v6) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v12), v4, 1, 1, (int)(uintptr_t)(&v13), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v12, v4, 1, 1, &v13, 3);
   g4_std::string::Destroy(&v12);
   if ( DWORD1(v7) != 0 )
     G4_VCALL<void>(DWORD1(v7), 44);
@@ -3270,7 +3270,7 @@ int sub_826E40_ea826e40(grapher::ActorBase::Self *a1)
   v5 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v5, &v17, 11, &v12[4]);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18), "Type", (int)(uintptr_t)(&v10) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v18), v5, 1, 1, (int)(uintptr_t)(&v19), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v18, v5, 1, 1, &v19, 3);
   g4_std::string::Destroy(&v18);
   if ( *(uint32_t *)&v12[4] != 0 )
     (*(void (**)(uint32_t))(**(uint32_t **)&v12[4] + 44))(*(uint32_t *)&v12[4]);
@@ -3288,7 +3288,7 @@ int sub_826E40_ea826e40(grapher::ActorBase::Self *a1)
   v7 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v7, &v20, 9, &v13);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), "Target", (int)(uintptr_t)(&v11));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v21), v7, 1, 1, (int)(uintptr_t)(&v22), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v21, v7, 1, 1, &v22, 3);
   g4_std::string::Destroy(&v21);
   if ( v13 != nullptr )
     G4_VCALL<void>(v13, 44);
@@ -3299,7 +3299,7 @@ int sub_826E40_ea826e40(grapher::ActorBase::Self *a1)
   v8 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v8, &v23, 1, -1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), "Despawn Delay", (int)(uintptr_t)(&v11) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 2, (int)(uintptr_t)(&v24), v8, 1, 0, (int)(uintptr_t)(&v25), 3);
+  grapher::ActorBase::AddProperty(a1, 2, &v24, v8, 1, 0, &v25, 3);
   g4_std::string::Destroy(&v24);
   g4_std::string::Destroy(&v23);
   return ((g4_std::string::Destroy(&v25)), (int)0);
@@ -3365,7 +3365,7 @@ int sub_8273B0_ea8273b0(grapher::ActorBase::Self *a1)
   v5 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v5, &v13, 11, &v9);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), "Location", (int)(uintptr_t)(&v7));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v14), v5, 1, 1, (int)(uintptr_t)(&v15), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v14, v5, 1, 1, &v15, 3);
   g4_std::string::Destroy(&v14);
   if ( v9 != nullptr )
     G4_VCALL<void>(v9, 44);
@@ -3377,7 +3377,7 @@ int sub_8273B0_ea8273b0(grapher::ActorBase::Self *a1)
   v3 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v3, &v16, 0, 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "Use Fades", (int)(uintptr_t)(&v7) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v17), v3, 1, 1, (int)(uintptr_t)(&v18), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v17, v3, 1, 1, &v18, 3);
   g4_std::string::Destroy(&v17);
   g4_std::string::Destroy(&v16);
   return ((g4_std::string::Destroy(&v18)), (int)0);
@@ -3472,7 +3472,7 @@ int sub_8277B0_ea8277b0(grapher::ActorBase::Self *a1)
   v11 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v11, &v27, 11, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), "Race Type", (int)(uintptr_t)(&v16) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v28), v11, 1, 1, (int)(uintptr_t)(&v29), 1);
+  grapher::ActorBase::AddProperty(a1, 0, &v28, v11, 1, 1, &v29, 1);
   g4_std::string::Destroy(&v28);
   g4_std::string::Destroy(&v27);
   g4_std::string::Destroy(&v29);
@@ -3490,7 +3490,7 @@ int sub_8277B0_ea8277b0(grapher::ActorBase::Self *a1)
   v6 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v6, &v30, 9, &v22[4]);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v31), "Delimiter paths", (int)(uintptr_t)(&v17) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v31), v6, 1, 1, (int)(uintptr_t)(&v32), 1);
+  grapher::ActorBase::AddProperty(a1, 1, &v31, v6, 1, 1, &v32, 1);
   g4_std::string::Destroy(&v31);
   if ( *(uint32_t *)&v22[4] != 0 )
     (*(void (**)(uint32_t))(**(uint32_t **)&v22[4] + 44))(*(uint32_t *)&v22[4]);
@@ -3507,7 +3507,7 @@ int sub_8277B0_ea8277b0(grapher::ActorBase::Self *a1)
   v8 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v8, &v33, 9, &v23);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v34), "Racers", (int)(uintptr_t)(&v18));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 2, (int)(uintptr_t)(&v34), v8, 1, 1, (int)(uintptr_t)(&v35), 1);
+  grapher::ActorBase::AddProperty(a1, 2, &v34, v8, 1, 1, &v35, 1);
   g4_std::string::Destroy(&v34);
   if ( v23 != nullptr )
     G4_VCALL<void>(v23, 44);
@@ -3524,7 +3524,7 @@ int sub_8277B0_ea8277b0(grapher::ActorBase::Self *a1)
   v10 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v10, &v36, 9, &v24);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v37), "Visual Path", (int)(uintptr_t)(&v18) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 3, (int)(uintptr_t)(&v37), v10, 1, 1, (int)(uintptr_t)(&v38), 1);
+  grapher::ActorBase::AddProperty(a1, 3, &v37, v10, 1, 1, &v38, 1);
   g4_std::string::Destroy(&v37);
   if ( v24 != nullptr )
     G4_VCALL<void>(v24, 44);
@@ -3535,7 +3535,7 @@ int sub_8277B0_ea8277b0(grapher::ActorBase::Self *a1)
   v12 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v12, &v39, 1, 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v40), "Laps", (int)(uintptr_t)(&v19) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 4, (int)(uintptr_t)(&v40), v12, 1, 1, (int)(uintptr_t)(&v41), 1);
+  grapher::ActorBase::AddProperty(a1, 4, &v40, v12, 1, 1, &v41, 1);
   g4_std::string::Destroy(&v40);
   g4_std::string::Destroy(&v39);
   g4_std::string::Destroy(&v41);
@@ -3544,7 +3544,7 @@ int sub_8277B0_ea8277b0(grapher::ActorBase::Self *a1)
   v13 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v13, &v42, 0, 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v43), "Snap Waypoints", (int)(uintptr_t)(&v20) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 5, (int)(uintptr_t)(&v43), v13, 1, 1, (int)(uintptr_t)(&v44), 1);
+  grapher::ActorBase::AddProperty(a1, 5, &v43, v13, 1, 1, &v44, 1);
   g4_std::string::Destroy(&v43);
   g4_std::string::Destroy(&v42);
   g4_std::string::Destroy(&v44);
@@ -3553,7 +3553,7 @@ int sub_8277B0_ea8277b0(grapher::ActorBase::Self *a1)
   v14 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v14, &v45, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v46), "Player Position", (int)(uintptr_t)(&v21));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 6, (int)(uintptr_t)(&v46), v14, 1, 1, (int)(uintptr_t)(&v47), 2);
+  grapher::ActorBase::AddProperty(a1, 6, &v46, v14, 1, 1, &v47, 2);
   g4_std::string::Destroy(&v46);
   g4_std::string::Destroy(&v45);
   return ((g4_std::string::Destroy(&v47)), (int)0);
@@ -3611,7 +3611,7 @@ int sub_828270_ea828270(grapher::ActorBase::Self *a1)
   v4 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v4, &v10, 9, (char *)&v7 + 4);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v11), "Target", (int)(uintptr_t)(&v6) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v11), v4, 1, 1, (int)(uintptr_t)(&v12), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v11, v4, 1, 1, &v12, 3);
   g4_std::string::Destroy(&v11);
   if ( DWORD1(v7) != 0 )
     G4_VCALL<void>(DWORD1(v7), 44);
@@ -3658,7 +3658,7 @@ int sub_8285A0_ea8285a0(grapher::ActorBase::Self *a1)
   v2 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v2, &v7, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v8), "Amount", (int)(uintptr_t)(&v4));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v8), v2, 1, 1, (int)(uintptr_t)(&v9), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v8, v2, 1, 1, &v9, 3);
   g4_std::string::Destroy(&v8);
   g4_std::string::Destroy(&v7);
   return ((g4_std::string::Destroy(&v9)), (int)0);
@@ -3776,7 +3776,7 @@ int sub_828AD0_ea828ad0(grapher::ActorBase::Self *a1)
   v2 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v2, &v9, 9, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10), "Cover", (int)(uintptr_t)(&v4) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v10), v2, 1, 1, (int)(uintptr_t)(&v11), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v10, v2, 1, 1, &v11, 3);
   g4_std::string::Destroy(&v10);
   g4_std::string::Destroy(&v9);
   g4_std::string::Destroy(&v11);
@@ -3785,7 +3785,7 @@ int sub_828AD0_ea828ad0(grapher::ActorBase::Self *a1)
   v3 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v3, &v12, 9, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), "Target", (int)(uintptr_t)(&v5) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v13), v3, 1, 1, (int)(uintptr_t)(&v14), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v13, v3, 1, 1, &v14, 3);
   g4_std::string::Destroy(&v13);
   g4_std::string::Destroy(&v12);
   return ((g4_std::string::Destroy(&v14)), (int)0);
@@ -3843,7 +3843,7 @@ int sub_828E80_ea828e80(grapher::ActorBase::Self *a1)
   v2 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v2, &v9, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10), "Hour", (int)(uintptr_t)(&v5) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v10), v2, 1, 1, (int)(uintptr_t)(&v11), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v10, v2, 1, 1, &v11, 3);
   g4_std::string::Destroy(&v10);
   g4_std::string::Destroy(&v9);
   g4_std::string::Destroy(&v11);
@@ -3852,7 +3852,7 @@ int sub_828E80_ea828e80(grapher::ActorBase::Self *a1)
   v3 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v3, &v12, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), "Minute", (int)(uintptr_t)(&v6) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v13), v3, 1, 1, (int)(uintptr_t)(&v14), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v13, v3, 1, 1, &v14, 3);
   g4_std::string::Destroy(&v13);
   g4_std::string::Destroy(&v12);
   return ((g4_std::string::Destroy(&v14)), (int)0);
@@ -3905,7 +3905,7 @@ int sub_829280_ea829280(grapher::ActorBase::Self *a1)
   v2 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v2, &v12, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), "Time in", (int)(uintptr_t)(&v6) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v13), v2, 1, 1, (int)(uintptr_t)(&v14), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v13, v2, 1, 1, &v14, 3);
   g4_std::string::Destroy(&v13);
   g4_std::string::Destroy(&v12);
   g4_std::string::Destroy(&v14);
@@ -3914,7 +3914,7 @@ int sub_829280_ea829280(grapher::ActorBase::Self *a1)
   v3 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v3, &v15, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), "Minutes", (int)(uintptr_t)(&v7) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v16), v3, 1, 1, (int)(uintptr_t)(&v17), 2);
+  grapher::ActorBase::AddProperty(a1, 1, &v16, v3, 1, 1, &v17, 2);
   g4_std::string::Destroy(&v16);
   g4_std::string::Destroy(&v15);
   g4_std::string::Destroy(&v17);
@@ -3923,7 +3923,7 @@ int sub_829280_ea829280(grapher::ActorBase::Self *a1)
   v4 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v4, &v18, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v19), "Seconds", (int)(uintptr_t)(&v8) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 2, (int)(uintptr_t)(&v19), v4, 1, 1, (int)(uintptr_t)(&v20), 2);
+  grapher::ActorBase::AddProperty(a1, 2, &v19, v4, 1, 1, &v20, 2);
   g4_std::string::Destroy(&v19);
   g4_std::string::Destroy(&v18);
   g4_std::string::Destroy(&v20);
@@ -3932,7 +3932,7 @@ int sub_829280_ea829280(grapher::ActorBase::Self *a1)
   v5 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v5, &v21, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), "Milliseconds", (int)(uintptr_t)(&v9));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 3, (int)(uintptr_t)(&v22), v5, 1, 1, (int)(uintptr_t)(&v23), 2);
+  grapher::ActorBase::AddProperty(a1, 3, &v22, v5, 1, 1, &v23, 2);
   g4_std::string::Destroy(&v22);
   g4_std::string::Destroy(&v21);
   return ((g4_std::string::Destroy(&v23)), (int)0);
@@ -6093,7 +6093,7 @@ int sub_82DD80(int a1, char a2)
   int v6;
   uint8_t v7;
   int v9;
-  int v10;
+  uint8_t *v10;
   char v11;
   bool v12;
 

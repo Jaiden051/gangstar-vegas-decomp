@@ -112,7 +112,7 @@ int sub_828AD0(grapher::ActorBase::Self *a1)
   v2 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v2, &v9, 9, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10), "Cover", (int)(uintptr_t)(&v4) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 0, (int)(uintptr_t)(&v10), v2, 1, 1, (int)(uintptr_t)(&v11), 3);
+  grapher::ActorBase::AddProperty(a1, 0, &v10, v2, 1, 1, &v11, 3);
   g4_std::string::Destroy(&v10);
   g4_std::string::Destroy(&v9);
   g4_std::string::Destroy(&v11);
@@ -121,7 +121,7 @@ int sub_828AD0(grapher::ActorBase::Self *a1)
   v3 = (void *)sub_4EBBF0(0x10u, 1);
   grapher::ActorVariable::Construct(v3, &v12, 9, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), "Target", (int)(uintptr_t)(&v5) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(a1), 1, (int)(uintptr_t)(&v13), v3, 1, 1, (int)(uintptr_t)(&v14), 3);
+  grapher::ActorBase::AddProperty(a1, 1, &v13, v3, 1, 1, &v14, 3);
   g4_std::string::Destroy(&v13);
   g4_std::string::Destroy(&v12);
   { g4_std::string::Destroy(&v14); return 0; }

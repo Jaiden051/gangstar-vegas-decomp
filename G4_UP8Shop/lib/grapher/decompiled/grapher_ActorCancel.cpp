@@ -99,7 +99,7 @@ int grapher::ActorCancel::Init(grapher::ActorCancel::Self *self)
   v10 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorCancel.cpp"), 36);
   grapher::ActorVariable::Construct(v10, v13, 0, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v20), "Recurse", (int)(uintptr_t)(&v12) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 0, (int)(uintptr_t)(v20), v10, 0, 0, (int)(uintptr_t)(v14), 3);
+  grapher::ActorBase::AddProperty(self, 0, v20, v10, 0, 0, v14, 3);
   v6 = (void *)(v20[0] - 12);
   if ( (uint32_t *)(v20[0] - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v20[0] - 4), 0xFFFFFFFF) <= 0 )

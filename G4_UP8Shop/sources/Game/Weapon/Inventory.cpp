@@ -172,8 +172,7 @@ bool Inventory::InitEquipment()
 {
     m_currentWeaponIdx = 0;
     int *profileMgr = sub_59D770();
-    uint32_t *fistItem = reinterpret_cast<uint32_t *>(
-        static_cast<uintptr_t>(sub_5B5800(profileMgr, 126))); // G4_PTR32
+    uint32_t *fistItem = reinterpret_cast<uint32_t *>(sub_5B5800(profileMgr, 126));
     int *profileMgr2 = sub_59D770();
     sub_5B6CE0(profileMgr2, fistItem, 1);
 
@@ -221,8 +220,8 @@ bool Inventory::Equip(int32_t oid, bool select)
     if (!found)
     {
         int *profileMgr2 = sub_59D770();
-        int item = sub_5B5800(profileMgr2, oid);
-        if (item == 0 || G4_VCALL<int>(item, 44) <= 0)
+        uint8_t *item = sub_5B5800(profileMgr2, oid);
+        if (item == nullptr || G4_VCALL<int>(item, 44) <= 0)
             return false;
 
         WeaponryManager *wm = WeaponryManager::GetInstance();

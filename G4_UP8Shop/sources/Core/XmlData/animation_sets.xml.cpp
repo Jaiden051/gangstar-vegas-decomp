@@ -3686,9 +3686,9 @@ int *sub_B0E610(unsigned int a1);
 // ============================================================================
 int sub_B0E860(int a1)
 {
-  int v1; // esi
+  int *v1; // esi
 
-  v1 = (int)(uintptr_t)(sub_B0E610(a1));
+  v1 = sub_B0E610(a1);
   sub_AFC3F0(v1, "AaGameFirstAnimation");
   sub_AFC3F0(v1, "Aim");
   sub_AFC3F0(v1, "Shoot");

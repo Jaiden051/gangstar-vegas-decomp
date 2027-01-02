@@ -172,7 +172,7 @@ static void DestroyVehicleOwnFields(Vehicle *self)
     uint32_t *a1Timer = arg0 + 168;
     if ((static_cast<uint32_t>(sub_520300(a1Timer)) & 0xFFu) != 0 && arg0[170] != 0)
     {
-        int v23 = sub_520290(a1Timer);
+        uint8_t *v23 = sub_520290(a1Timer);
         G4_VCALL<void>(v23, 132);
         sub_520250(a1Timer);
     }

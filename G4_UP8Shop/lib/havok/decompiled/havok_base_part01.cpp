@@ -4335,7 +4335,7 @@ int hkClassMember::getEnumValue(hkClassMember::Self *self, const void *a2)
 // ----------------------------------------------------------------------------
 int hkClassMember::setEnumValue(hkClassMember::Self *self, void *a2, int a3)
 {
-  return (int)(uintptr_t)(hkVariantDataUtil::setInt(*((uint8_t *)self + 12), *((uint8_t *)self + 13), a2, a3, a3 >> 31));
+  return (int)(uintptr_t)(hkVariantDataUtil::setInt((char *)(uintptr_t)*((uint8_t *)self + 12), (char *)(uintptr_t)*((uint8_t *)self + 13), (bool *)a2, (int64_t)a3));
 }
 
 // ----------------------------------------------------------------------------

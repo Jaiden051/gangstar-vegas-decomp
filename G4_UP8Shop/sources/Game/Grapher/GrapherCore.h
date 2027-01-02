@@ -167,15 +167,15 @@ public:
     static int UpdateDisplay(ActorVariable::Self *self);
     static int *ConvertType(int a1, int a2);
     static int Init(int *a1, int a2, int a3, uint32_t *a4);
-    static int Construct(int *a1, int a2, int a3, uint32_t *a4);
-    static int Construct(int *a1, int a2, int a3, double a4);
-    static int Construct(int *a1, int a2, int a3, float a4);
-    static int Construct(int *a1, int a2, unsigned int a3, int a4);
+    static int Construct(void *a1, const void *a2, int a3, const void *a4);
+    static int Construct(void *a1, const void *a2, int a3, double a4);
+    static int Construct(void *a1, const void *a2, int a3, float a4);
+    static int Construct(void *a1, const void *a2, int a3, int a4);
     static int ConvertType_ea13cdf10(int a1, int a2);
     static char *FromString(char *a1, int a2, const char **a3);
     static int ParseAttributes(int a1, int a2);
     static int Construct(grapher::Self *a1, int a2);
-    static int Construct(grapher::Self *a1, int a2, int a3, int a4);
+    static int Construct(void *a1, const void *a2, const void *a3, int a4);
     static ActorVariable::Self *ToString(ActorVariable::Self *self, int a2);
     static int Serialize(uint32_t *a1, int a2);
     static int UnSerialize(int a1, int a2);
@@ -185,30 +185,6 @@ public:
     static int SetGraphName(int a1, int a2);
     static int SetActorName(int a1, int a2);
 
-    // C++14 SFINAE dispatch replacing legacy C++17 `if constexpr` Construct shims
-    template <typename A1, typename A2, typename A3, typename A4,
-              typename std::enable_if<std::is_floating_point<A4>::value &&
-                  !(std::is_same<A1, int *>::value && std::is_same<A2, int>::value && std::is_same<A3, int>::value &&
-                    (std::is_same<A4, float>::value || std::is_same<A4, double>::value)), int>::type = 0>
-    static inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4) {
-        return Construct(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), static_cast<float>(a4));
-    }
-    template <typename A1, typename A2, typename A3, typename A4,
-              typename std::enable_if<std::is_pointer<A4>::value &&
-                  !(std::is_same<A1, int *>::value && std::is_same<A2, int>::value &&
-                    std::is_same<A3, int>::value && std::is_same<A4, uint32_t *>::value), int>::type = 0>
-    static inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4) {
-        return Construct(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4));
-    }
-    template <typename A1, typename A2, typename A3, typename A4,
-              typename std::enable_if<!std::is_floating_point<A4>::value && !std::is_pointer<A4>::value &&
-                  !(std::is_same<A1, int *>::value && std::is_same<A2, int>::value &&
-                    std::is_same<A3, unsigned int>::value && std::is_same<A4, int>::value) &&
-                  !(std::is_same<A1, grapher::Self *>::value && std::is_same<A2, int>::value &&
-                    std::is_same<A3, int>::value && std::is_same<A4, int>::value), int>::type = 0>
-    static inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4) {
-        return Construct(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<unsigned int>(a3), static_cast<int>(a4));
-    }
     template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, int>::value), int>::type = 0>
     static inline int SetActorName(A1 a1, A2 a2) { return SetActorName(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename std::enable_if<!(g4_can_pass<A1, ActorVariable::Self *>::value), int>::type = 0>
@@ -403,9 +379,9 @@ public:
     static int SetPinOutLogType(ActorBase::Self *self, int a2);
     static int GetName(ActorBase::Self *self);
     static int GetTemplateName(ActorBase::Self *self);
-    static int SetTemplateName(int a1, int a2);
-    static int SetDisplayName(int a1, int a2);
-    static void SetCategoryName(int a1, int a2);
+    static int SetTemplateName(void *a1, const void *a2);
+    static int SetDisplayName(void *a1, const void *a2);
+    static void SetCategoryName(void *a1, const void *a2);
     static ActorBase::Self *Construct(ActorBase::Self *self, unsigned int a2);
     static uint32_t *GetActorInputEventList(ActorBase::Self *self, int a2);
     static int GetPinIndex(int a1, void **a2, char a3);
@@ -415,7 +391,7 @@ public:
     static int GetProperty(ActorBase::Self *self, int a2);
     static ActorProperty::Self *AddVariable(ActorBase::Self *self, int a2, ActorVariable::Self *a3);
     static int GetVariable(ActorBase::Self *self, int a2);
-    static void ParseAttributes(ActorBase::Self *a1, int a2);
+    static void ParseAttributes(void *a1, int a2);
     static ActorBase::Self *GetVariables(ActorBase::Self *self, ActorBase::Self *a2, int a3);
     static void GetVariables(ActorBase::Self *a1, int a2, int a3);
     static ActorBase::Self *GetPropertyName(ActorBase::Self *self, int a2, int a3);
@@ -439,39 +415,22 @@ public:
     static ActorBase::Self **FireEvent(ActorBase::Self *self, ActorBase::Self **a2, ActorContext::Self *a3);
     static ActorBase::Self **FireEvent_ea13b95b0(ActorBase::Self *self, ActorBase::Self **a2, ActorContext::Self *a3);
     static uint32_t *FlushStringTables(ActorBase::Self *self);
-    static void Destroy(ActorBase::Self *self);
+    static void Destroy(void *self);
     static void Destroy_ea13b9a80(ActorBase::Self *self);
     static ActorBase::Self *AddOutputPinConnection(ActorBase::Self *self, int a2, ActorBase::Self *a3, int a4);
     static ActorBase::Self *opAssign(ActorBase::Self *self, const ActorBase::Self *a2);
-    static unsigned int SetArraySize(ActorBase::Self *self, int a2, unsigned int a3);
+    static unsigned int SetArraySize(void *self, int a2, int a3);
     static unsigned int UnSerializeConnections(void **a1, int a2, ActorFile::Self *a3);
     static int HasBreakpoint_ea13ba1f0(ActorBase::Self *a1, int a2);
     static int SwapBreakpoint(int a1, int a2);
-    static int AddPin(int a1, int a2, int a3, char a4, int a5);
-    static void AddProperty(int a1, int a2, void **a3, ActorVariable::Self *a4, char a5, char a6, int a7, int a8);
+    static int AddPin(void *a1, int a2, const void *a3, char a4, int a5);
+    static void AddProperty(void *a1, int a2, const void *a3, void *a4, char a5, char a6, const void *a7, int a8);
     static long double GetFromVar_double_id_76447b(ActorBase::Self *self, ActorVariable::Self *a2, const ActorContext::Self *a3);
 
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, int>::value), int>::type = 0>
-    static inline int SetTemplateName(A1 a1, A2 a2) { return SetTemplateName(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, int>::value), int>::type = 0>
-    static inline int SetDisplayName(A1 a1, A2 a2) { return SetDisplayName(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, int>::value), int>::type = 0>
-    static inline void SetCategoryName(A1 a1, A2 a2) { SetCategoryName(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, ActorBase::Self *>::value && std::is_same<A2, int>::value), int>::type = 0>
-    static inline void ParseAttributes(A1 a1, A2 a2) { ParseAttributes(g4_arg_cast<ActorBase::Self *>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename A3, typename A5,
-              typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, int>::value && std::is_same<A3, int>::value && std::is_same<A5, int>::value), int>::type = 0>
-    static inline int AddPin(A1 a1, A2 a2, A3 a3, char a4, A5 a5) {
-        return AddPin(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), a4, g4_arg_cast<int>(a5));
-    }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8,
-              typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, int>::value && std::is_same<A3, void **>::value &&
-                                        std::is_same<A4, ActorVariable::Self *>::value && std::is_same<A5, char>::value &&
-                                        std::is_same<A6, char>::value && std::is_same<A7, int>::value && std::is_same<A8, int>::value), int>::type = 0>
-    static inline void AddProperty(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) {
-        AddProperty(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<void **>(a3), g4_arg_cast<ActorVariable::Self *>(a4),
-                    g4_arg_cast<char>(a5), g4_arg_cast<char>(a6), g4_arg_cast<int>(a7), g4_arg_cast<int>(a8));
-    }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, void *>::value && g4_can_pass<A2, const void *>::value), int>::type = 0>
+    static inline int SetTemplateName(A1 a1, A2 a2) { return SetTemplateName(g4_arg_cast<void *>(a1), g4_arg_cast<const void *>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, void *>::value && g4_can_pass<A2, int>::value), int>::type = 0>
+    static inline void ParseAttributes(A1 a1, A2 a2) { ParseAttributes(g4_arg_cast<void *>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename A2, typename A3,
               typename std::enable_if<!(std::is_same<A1, ActorBase::Self *>::value && std::is_same<A2, ActorBase::Self **>::value && std::is_same<A3, ActorContext::Self *>::value), int>::type = 0>
     static inline ActorBase::Self **FireEvent(A1 a1, A2 a2, A3 a3) {
@@ -488,12 +447,8 @@ public:
     static inline ActorBase::Self *DBG_IncrementPinConnectionCount(A1 a1, A2 a2, A3 a3) {
         return DBG_IncrementPinConnectionCount(g4_arg_cast<ActorBase::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<bool>(a3));
     }
-    template <typename A1, typename std::enable_if<!(g4_can_pass<A1, ActorBase::Self *>::value), int>::type = 0>
-    static inline void Destroy(A1 a1) { Destroy(g4_arg_cast<ActorBase::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, ActorBase::Self *>::value && g4_can_pass<A2, int>::value), int>::type = 0>
     static inline int GetVariable(A1 a1, A2 a2) { return GetVariable(g4_arg_cast<ActorBase::Self *>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, ActorBase::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, unsigned int>::value), int>::type = 0>
-    static inline unsigned int SetArraySize(A1 a1, A2 a2, A3 a3) { return SetArraySize(g4_arg_cast<ActorBase::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<unsigned int>(a3)); }
 };
 
 // ============================================================================

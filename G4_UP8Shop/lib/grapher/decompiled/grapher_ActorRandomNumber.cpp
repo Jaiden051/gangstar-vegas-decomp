@@ -103,7 +103,7 @@ int grapher::ActorRandomNumber::Init(grapher::ActorRandomNumber::Self *self)
   v15 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorRandomNumber.cpp"), 31);
   grapher::ActorVariable::Construct(v15, v22, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v32), "Min", (int)(uintptr_t)(&v19) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 0, (int)(uintptr_t)(&v32), v15, 1, 1, (int)(uintptr_t)(v23), 1);
+  grapher::ActorBase::AddProperty(self, 0, &v32, v15, 1, 1, v23, 1);
   v5 = (void *)(v32 - 12);
   if ( (uint32_t *)(v32 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v32 - 4), 0xFFFFFFFF) <= 0 )
@@ -127,7 +127,7 @@ int grapher::ActorRandomNumber::Init(grapher::ActorRandomNumber::Self *self)
   v16 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorRandomNumber.cpp"), 32);
   grapher::ActorVariable::Construct(v16, v24, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v33), "Max", (int)(uintptr_t)(&v20) + 2);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 1, (int)(uintptr_t)(&v33), v16, 1, 1, (int)(uintptr_t)(v25), 1);
+  grapher::ActorBase::AddProperty(self, 1, &v33, v16, 1, 1, v25, 1);
   v8 = (void *)(v33 - 12);
   if ( (uint32_t *)(v33 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v33 - 4), 0xFFFFFFFF) <= 0 )
@@ -151,7 +151,7 @@ int grapher::ActorRandomNumber::Init(grapher::ActorRandomNumber::Self *self)
   v17 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorRandomNumber.cpp"), 33);
   grapher::ActorVariable::Construct(v17, v26, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v34), "Result", (int)(uintptr_t)(&v21) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 2, (int)(uintptr_t)(v34), v17, 1, 1, (int)(uintptr_t)(&v27), 2);
+  grapher::ActorBase::AddProperty(self, 2, v34, v17, 1, 1, &v27, 2);
   v11 = (void *)(v34[0] - 12);
   if ( (uint32_t *)(v34[0] - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v34[0] - 4), 0xFFFFFFFF) <= 0 )

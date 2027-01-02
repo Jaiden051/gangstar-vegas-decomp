@@ -95,9 +95,9 @@ int grapher::ActorTrigger::Init(grapher::ActorTrigger::Self *self)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v13), "Key", (int)(uintptr_t)(&v11) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v14), "t", (int)(uintptr_t)(&v11) + 2);
   v9 = (grapher::Self *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorTrigger.cpp"), 32);
-  grapher::ActorVariable::Construct(v9, (int)(uintptr_t)(v13), (int)(uintptr_t)(v14), 4);
+  grapher::ActorVariable::Construct(v9, v13, v14, 4);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v19), "Key", (int)(uintptr_t)(&v11) + 3);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 0, (int)(uintptr_t)(v19), v9, 1, 1, (int)(uintptr_t)(v15), 1);
+  grapher::ActorBase::AddProperty(self, 0, v19, v9, 1, 1, v15, 1);
   v4 = (void *)(v19[0] - 12);
   if ( (uint32_t *)(v19[0] - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v19[0] - 4), 0xFFFFFFFF) <= 0 )

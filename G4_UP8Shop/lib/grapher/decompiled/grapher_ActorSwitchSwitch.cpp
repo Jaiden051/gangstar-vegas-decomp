@@ -174,7 +174,7 @@ int grapher::ActorSwitchSwitch::Init(grapher::ActorSwitchSwitch::Self *self)
   v20 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorSwitch.cpp"), 84);
   grapher::ActorVariable::Construct(v20, v27, 1, 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v43), "Index", (int)(uintptr_t)(&v25) + 1);
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 0, (int)(uintptr_t)(&v43), v20, 1, 1, (int)(uintptr_t)(v28), 1);
+  grapher::ActorBase::AddProperty(self, 0, &v43, v20, 1, 1, v28, 1);
   v13 = (void *)(v43 - 12);
   if ( (uint32_t *)(v43 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v43 - 4), 0xFFFFFFFF) <= 0 )
@@ -198,7 +198,7 @@ int grapher::ActorSwitchSwitch::Init(grapher::ActorSwitchSwitch::Self *self)
   v21 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorSwitch.cpp"), 85);
   grapher::ActorVariable::Construct(v21, v29, 1, 11);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v44), "Max", (int)(uintptr_t)(v26));
-  grapher::ActorBase::AddProperty((int)(uintptr_t)(self), 1, (int)(uintptr_t)(v44), v21, 0, 0, (int)(uintptr_t)(v30), 1);
+  grapher::ActorBase::AddProperty(self, 1, v44, v21, 0, 0, v30, 1);
   v16 = (void *)(v44[0] - 12);
   if ( (uint32_t *)(v44[0] - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v44[0] - 4), 0xFFFFFFFF) <= 0 )
