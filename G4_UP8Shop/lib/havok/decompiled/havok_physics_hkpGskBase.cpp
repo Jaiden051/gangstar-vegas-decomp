@@ -55,9 +55,11 @@ hkpGskBaseAgent::Self * hkpGskBaseAgent::cleanup(hkpGskBaseAgent::Self *self)
 // Function: hkpGskBaseAgent::warpTime  (binary VA: 0x16be8a0)
 // Original: hkpGskBaseAgent::warpTime
 // ----------------------------------------------------------------------------
-int hkpGskBaseAgent::warpTime(int a1, float a2, int a3)
+int hkpGskBaseAgent::warpTime(hkpGskBaseAgent::Self *self, float oldTime, float newTime, const void *input)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_16be8a0)((uint32_t)a1, COERCE_UNSIGNED_INT(a2), (uint32_t)a3);
+  (void)input;
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_16be8a0)(
+    (uint32_t)(uintptr_t)self, COERCE_UNSIGNED_INT(oldTime), COERCE_UNSIGNED_INT(newTime)); // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------

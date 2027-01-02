@@ -174,11 +174,11 @@ int gaia::Gaia_Hestia::ConvertTimeStringToSec(int a1, int *a2)
   if ( *(uint32_t *)(*a2 - 12) != 0 )
   {
     memset(&tp, 0, sizeof(tp));
-    strptime(v2);
+    strptime((const char *)(uintptr_t)v2, "%Y-%m-%d %H:%M:%SZ", &tp);
     time(&timer);
     v4 = localtime(&timer);
     v5 = mktime(v4);
-    v6 = (struct tm *)gaia::utils::gmtimeMx((gaia::utils::Self *)&timer, (const int *)"%Y-%m-%d %H:%M:%SZ");
+    v6 = (struct tm *)gaia::utils::gmtimeMx((gaia::utils::Self *)&timer);
     v7 = v5 - mktime(v6);
     return v7 + mktime(&tp);
   }

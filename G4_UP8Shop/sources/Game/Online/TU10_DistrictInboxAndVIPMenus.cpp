@@ -5931,7 +5931,7 @@ void sub_782FA0(long double a1, int a2)
   v6 = nullptr;
   if ( byte_20D4E64 == 0 )
     v6 = &unk_20D4E60;
-  sub_973EA0(v6, LODWORD(v5), 0);
+  sub_973EA0(v6, LODWORD(v5), 0.0f);
   if ( byte_20D4AB0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4AB0) != 0 )
   {
     sub_ADB4E0(&dword_20D4AC0);
@@ -42070,16 +42070,16 @@ LABEL_19:
 // Function: sub_7CD0C0  (binary VA: 0x7cd0c0)
 // Original: sub_7CD0C0
 // ----------------------------------------------------------------------------
-uint32_t * sub_7CD0C0(uint32_t *a1, int64_t a2, int a3)
+uint32_t * sub_7CD0C0(uint32_t *a1, int a2, int a3, int a4)
 {
   uint32_t *result;
   uint32_t v4[4];
 
-  result = (uint32_t *)a2;
-  if ( (int)a2 >= 0 && (unsigned int)a2 < dword_20DA080 && a2 >= 0 && (unsigned int)dword_20DA080 > HIDWORD(a2) )
+  result = (uint32_t *)(uintptr_t)a2;
+  if ( a2 >= 0 && (unsigned int)a2 < dword_20DA080 && a3 >= 0 && (unsigned int)a3 < dword_20DA080 )
   {
-    result = (uint32_t *)sub_7CCD50(a1, v4, a2, SHIDWORD(a2));
-    *result += a3;
+    result = (uint32_t *)sub_7CCD50(a1, v4, a2, a3);
+    *result += a4;
   }
   return result;
 }

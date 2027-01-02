@@ -292,43 +292,42 @@ void hkpSingleBodyConstraintViewer::Destroy_ea184b9d0(hkpSingleBodyConstraintVie
 // Function: hkpSingleBodyConstraintViewer::pickObject  (binary VA: 0x184ba70)
 // Original: hkpSingleBodyConstraintViewer::pickObject
 // ----------------------------------------------------------------------------
-hkpSingleBodyConstraintViewer::Self * hkpSingleBodyConstraintViewer::pickObject(hkpSingleBodyConstraintViewer::Self *self, uint64_t a2, const hkVector4f::Self *a3)
+uint8_t * hkpSingleBodyConstraintViewer::pickObject(uint8_t *sret, hkpSingleBodyConstraintViewer::Self *self, uint64_t id, const hkVector4f::Self *worldPos)
 {
-  unsigned int v3;
-  hkpSingleBodyConstraintViewer::Self *result;
+  (void)worldPos;
+  uint32_t v3 = (uint32_t)id;
   int v5;
 
-  v3 = HIDWORD(a2);
-  result = self;
-  if ( (BYTE4(a2) & 3) == 3 )
+  if ( (v3 & 3u) == 3u )
   {
-    v3 = HIDWORD(a2) & 0xFFFFFFFC;
-    if ( *(uint8_t *)((HIDWORD(a2) & 0xFFFFFFFC) + 24) != 1 )
-      goto LABEL_4;
-    goto LABEL_7;
+    v3 &= 0xFFFFFFFCu;
+    if ( *(uint8_t *)(uintptr_t)(v3 + 24) != 1 )
+    {
+      *sret = 1;
+      return sret;
+    }
   }
-  if ( (a2 & 0x300000000LL) == 0 )
+  else if ( (v3 & 3u) != 0u )
   {
-    if ( *(uint8_t *)(HIDWORD(a2) + 24) != 1 )
-    {
-LABEL_4:
-      *(uint8_t *)result = 1;
-      return result;
-    }
-LABEL_7:
-    v5 = v3 + *(char *)(v3 + 16);
-    if ( v5 != 0 && *(uint32_t *)(a2 + 52) != v5 )
-    {
-      hkpSingleBodyConstraintViewer::releaseObject((hkpSingleBodyConstraintViewer::Self *)a2);
-      *(uint32_t *)(a2 + 52) = v5;
-      *(uint32_t *)(a2 + 48) = *(uint32_t *)(v5 + 8);
-      hkpEntity::addEntityListener(v5, a2 + 44);
-      result = self;
-    }
-    goto LABEL_4;
+    *sret = 0;
+    return sret;
   }
-  *(uint8_t *)self = 0;
-  return result;
+  else if ( *(uint8_t *)(uintptr_t)(v3 + 24) != 1 )
+  {
+    *sret = 1;
+    return sret;
+  }
+
+  v5 = (int)(v3 + *(int8_t *)(uintptr_t)(v3 + 16));
+  if ( v5 != 0 && *(uint32_t *)((char *)self + 52) != (uint32_t)v5 )
+  {
+    hkpSingleBodyConstraintViewer::releaseObject(self);
+    *(uint32_t *)((char *)self + 52) = (uint32_t)v5;
+    *(uint32_t *)((char *)self + 48) = *(uint32_t *)(uintptr_t)(v5 + 8);
+    hkpEntity::addEntityListener(v5, (int)(uintptr_t)((char *)self + 44)); // G4_PTR32
+  }
+  *sret = 1;
+  return sret;
 }
 
 // ----------------------------------------------------------------------------

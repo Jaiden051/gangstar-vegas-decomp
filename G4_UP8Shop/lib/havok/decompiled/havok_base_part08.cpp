@@ -2292,11 +2292,11 @@ hkRotationd::Self * hkRotationd::set(hkRotationd::Self *self, const hkQuaternion
 // Function: hkRotationd::setAxisAngle  (binary VA: 0x1a8ce20)
 // Original: hkRotationd::setAxisAngle
 // ----------------------------------------------------------------------------
-hkRotationd::Self * hkRotationd::setAxisAngle(hkRotationd::Self *a1, int a2, int64_t a3)
+hkRotationd::Self * hkRotationd::setAxisAngle(hkRotationd::Self *a1, int a2, double a3)
 {
-  uint8_t v4[40];
+  alignas(16) double v4[4];
 
-  hkQuaterniond::setAxisAngle(v4, a2, a3);
+  hkQuaterniond::setAxisAngle(v4, (double *)(uintptr_t)a2, a3);
   return hkRotationd::set(a1, (const hkQuaterniond::Self *)v4);
 }
 

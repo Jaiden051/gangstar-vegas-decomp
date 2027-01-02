@@ -13,7 +13,9 @@
 // ----------------------------------------------------------------------------
 int glwebtools::AttributeFormatter::Assert(const char **a1)
 {
-  return (int)(uintptr_t)(glwebtools::Console::Print((glwebtools::Console::Self *)((char *)&dword_0 + 1), (unsigned int)(uintptr_t)("Assert: %s"), *a1));
+  (void)a1;
+  glwebtools::Console::Print();
+  return 0;
 }
 
 // ----------------------------------------------------------------------------

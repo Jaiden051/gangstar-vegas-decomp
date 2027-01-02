@@ -53,9 +53,13 @@ int hkpCollectionCollectionAgent3::invalidateTim(int a1, int a2, int a3)
 // Function: hkpCollectionCollectionAgent3::warpTime  (binary VA: 0x16ca5c0)
 // Original: hkpCollectionCollectionAgent3::warpTime
 // ----------------------------------------------------------------------------
-int hkpCollectionCollectionAgent3::warpTime(int a1, int a2, int64_t a3, int a4)
+int hkpCollectionCollectionAgent3::warpTime(void *entry, void *agentData, float oldTime, float newTime, const void *input)
 {
-  return hkAgent1nMachine_WarpTime(a2 + 4, a3, HIDWORD(a3), a4);
+  (void)entry;
+  return hkAgent1nMachine_WarpTime(
+    (uint32_t **)((char *)agentData + 4),
+    (int64_t)g4_pack64(oldTime, newTime),
+    (uint32_t *)const_cast<void *>(input));
 }
 
 // ----------------------------------------------------------------------------

@@ -5154,7 +5154,7 @@ LABEL_43:
                       g4_std_compat::ostream_write(&serializer.ostream_vptr, "\":", 2);
                       v56 = *((uint32_t *)v76 + 53);
                     }
-                    vox::PriorityBankManager::Serialize(v56, &serializer.precision, *(uint32_t *)(v75 + 20), *(uint32_t *)(v75 + 24));
+                    vox::PriorityBankManager::Serialize((int *)(uintptr_t)v56, (uint32_t *)&serializer.precision, ((uint64_t)*(uint32_t *)(v75 + 24) << 32) | *(uint32_t *)(v75 + 20));
                   }
                 }
               }
@@ -5174,7 +5174,7 @@ LABEL_43:
                     g4_std_compat::ostream_write(&serializer.ostream_vptr, "\":", 2);
                     v51 = *((uint32_t *)v76 + 54);
                   }
-                  vox::GroupManager::Serialize(v51, &serializer.precision, *(uint32_t *)(v75 + 20), *(uint32_t *)(v75 + 24));
+                  vox::GroupManager::Serialize((int *)(uintptr_t)v51, (int)(uintptr_t)&serializer.precision, ((uint64_t)*(uint32_t *)(v75 + 24) << 32) | *(uint32_t *)(v75 + 20));
                 }
               }
               goto LABEL_66;

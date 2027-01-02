@@ -5793,7 +5793,7 @@ LABEL_6:
 // Function: i2d_ASN1_bio_stream  (binary VA: 0x1a46ba0)
 // Original: i2d_ASN1_bio_stream
 // ----------------------------------------------------------------------------
-int i2d_ASN1_bio_stream(uint32_t *a1, int a2, uint32_t *a3, int16_t a4, int a5)
+int i2d_ASN1_bio_stream(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5)
 {
   uint32_t *v5;
   uint32_t *v6;
@@ -5830,7 +5830,7 @@ int i2d_ASN1_bio_stream(uint32_t *a1, int a2, uint32_t *a3, int16_t a4, int a5)
 // Function: PEM_write_bio_ASN1_stream  (binary VA: 0x1a46da0)
 // Original: PEM_write_bio_ASN1_stream
 // ----------------------------------------------------------------------------
-int PEM_write_bio_ASN1_stream(int a1, int a2, uint32_t *a3, int a4, uint32_t *a5, int16_t a6, const char *a7, int a8)
+int PEM_write_bio_ASN1_stream(int a1, int a2, uint32_t *a3, int a4, uint32_t *a5, int a6, const char *a7, int a8)
 {
   (void)a1;
   (void)a2;

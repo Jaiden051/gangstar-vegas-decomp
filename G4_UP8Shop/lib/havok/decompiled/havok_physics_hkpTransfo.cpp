@@ -66,13 +66,9 @@ int hkpTransformAgent::invalidateTim(int a1, int a2)
 // Function: hkpTransformAgent::warpTime  (binary VA: 0x16cdb80)
 // Original: hkpTransformAgent::warpTime
 // ----------------------------------------------------------------------------
-int hkpTransformAgent::warpTime(int a1, int64_t a2, int a3)
+int hkpTransformAgent::warpTime(hkpTransformAgent::Self *self, float oldTime, float newTime, const void *input)
 {
-  return (*(int (**)(uint32_t, uint32_t, uint32_t, int))(**(uint32_t **)(a1 + 12) + 48))(
-           *(uint32_t *)(a1 + 12),
-           a2,
-           HIDWORD(a2),
-           a3);
+  return G4_VCALL<int>(*(uint32_t *)((char *)self + 12), 48, oldTime, newTime, input);
 }
 
 // ----------------------------------------------------------------------------

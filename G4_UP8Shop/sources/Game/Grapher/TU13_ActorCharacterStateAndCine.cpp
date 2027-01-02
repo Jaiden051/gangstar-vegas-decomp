@@ -4110,7 +4110,7 @@ int sub_844460()
   v0 = nullptr;
   if ( byte_20D4E64 == 0 )
     v0 = &unk_20D4E60;
-  sub_9CE370(v0, 0);
+  sub_9CE370(v0, 0.0f);
   if ( byte_20D5220 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5220) != 0 )
   {
     sub_976230(&dword_20D5240);

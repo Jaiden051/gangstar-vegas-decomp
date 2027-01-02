@@ -267,7 +267,7 @@ public:
     static int * getConsumableCommands(hkpMousePickingViewer::Self *self, uint8_t **a2, int *a3);
     static int registerViewer();
     static uint32_t * create(int a1);
-    static hkpMousePickingViewer::Self * pickObject(hkpMousePickingViewer::Self *self, uint64_t a2, const hkVector4f::Self *a3, hkVector4f::Self *a4);
+    static uint8_t * pickObject(uint8_t *sret, hkpMousePickingViewer::Self *self, uint64_t id, const hkVector4f::Self *worldPos);
     static int dragObject(hkpMousePickingViewer::Self *self, const hkVector4f::Self *a2);
     static hkpWorld::Self * releaseObject(hkpMousePickingViewer::Self *self);
     static hkpWorld::Self * worldRemovedCallback(hkpMousePickingViewer::Self *self, hkpWorld::Self *a2);
@@ -277,7 +277,6 @@ public:
     static void (**ConstructLegacy(uint32_t *a1, int a2))(::hkpMousePickingViewer::Self *) __asm__("_ZN21hkpMousePickingViewer21hkpMousePickingViewerEPji");
     template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**ConstructLegacy(A1 a1, A2 a2))(::hkpMousePickingViewer::Self *) { return ConstructLegacy(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1> static inline int registerViewer(A1) { return hkpMousePickingViewer::registerViewer(); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8> static inline hkpMousePickingViewer::Self * pickObject(A1 a1, A2 a2, A3 a3, A4 a4, A5, A6, A7, A8) { return hkpMousePickingViewer::pickObject(g4_arg_cast<hkpMousePickingViewer::Self *>(a1), g4_arg_cast<uint64_t>(a2), g4_arg_cast<const hkVector4f::Self *>(a3), g4_arg_cast<hkVector4f::Self *>(a4)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpMousePickingViewer::Self *>::value)), int>::type = 0> static inline hkpWorld::Self * releaseObject(A1 a1) { return hkpMousePickingViewer::releaseObject(g4_arg_cast<hkpMousePickingViewer::Self *>(a1)); }
 };
 
@@ -520,11 +519,10 @@ public:
     static hkpSingleBodyConstraintViewer::Self * entityRemovedCallback(hkpSingleBodyConstraintViewer::Self *self, hkpEntity::Self *a2);
     static void Destroy(hkpSingleBodyConstraintViewer::Self *self);
     static void Destroy_ea184b9d0(hkpSingleBodyConstraintViewer::Self *self);
-    static hkpSingleBodyConstraintViewer::Self * pickObject(hkpSingleBodyConstraintViewer::Self *self, uint64_t a2, const hkVector4f::Self *a3);
+    static uint8_t * pickObject(uint8_t *sret, hkpSingleBodyConstraintViewer::Self *self, uint64_t id, const hkVector4f::Self *worldPos);
     static hkpSingleBodyConstraintViewer::Self * consumeCommand(hkDisplaySerializeIStream::Self **self, uint8_t a2);
     template <typename A1> static inline int registerViewer(A1) { return hkpSingleBodyConstraintViewer::registerViewer(); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpSingleBodyConstraintViewer::Self *>::value)), int>::type = 0> static inline void Destroy_ea184b9d0(A1 a1) { hkpSingleBodyConstraintViewer::Destroy_ea184b9d0(g4_arg_cast<hkpSingleBodyConstraintViewer::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpSingleBodyConstraintViewer::Self *>::value && g4_can_pass<A2, uint64_t>::value && g4_can_pass<A3, const hkVector4f::Self *>::value)), int>::type = 0> static inline hkpSingleBodyConstraintViewer::Self * pickObject(A1 a1, A2 a2, A3 a3) { return hkpSingleBodyConstraintViewer::pickObject(g4_arg_cast<hkpSingleBodyConstraintViewer::Self *>(a1), g4_arg_cast<uint64_t>(a2), g4_arg_cast<const hkVector4f::Self *>(a3)); }
 };
 
 // hkpSweptTransformDisplayViewer (32D-4: sizeof=64, dsize=64, align=4; _ZTV30hkpSweptTransformDisplayViewer @ 0x20a3320, 200B, 40 slots, 5 subs)

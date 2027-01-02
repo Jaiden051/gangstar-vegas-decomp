@@ -1195,16 +1195,17 @@ int sub_A95D20(const void *a1_raw)
 int sub_A95D60(const void *a1_raw, const void *a2, void *a3)
 {
   const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
-  union { alignas(16) int64_t v4; int64_t v5; };
+  double v4;
+  double v5;
   alignas(8) uint8_t v6[4];
   alignas(4) uint8_t v7[16];
 
   sub_B7E540(a3, (glf::Self *)"min");
-  *(double *)&v4 = *(float *)(a1 + 60);
+  v4 = *(float *)(a1 + 60);
   sub_B7D5B0((int8_t **)(uintptr_t)(v6), (int *)(uintptr_t)(a3), const_cast<char *>("min"), nullptr);
   sub_B7CC00(v6, v4);
   sub_B7E540(a3, (glf::Self *)"max");
-  *(double *)&v5 = *(float *)(a1 + 64);
+  v5 = *(float *)(a1 + 64);
   sub_B7D5B0((int8_t **)(uintptr_t)(v7), (int *)(uintptr_t)(a3), const_cast<char *>("max"), nullptr);
   return sub_B7CC00(v7, v5);
 }
@@ -9272,7 +9273,7 @@ LABEL_9:
         v9 = nullptr;
         if ( byte_20D2D0C == 0 )
           v9 = (int *)(&dword_20D2D00);
-        sub_6E6AB0(v9, 1);
+        sub_6E6AB0();
       }
       *(uint32_t *)(v1 + 496) = 0;
       sub_AAE910(v1);
@@ -9309,7 +9310,7 @@ int sub_AAF690(int a1)
     sub_6E5770(v1, 0);
   *(uint32_t *)(a1 + 496) = 1;
   *(uint8_t *)(a1 + 33) = 0;
-  sub_6E6AB0(v1, 1);
+  sub_6E6AB0();
   if ( sub_8F0680() != 0 )
   {
     v2 = sub_8F0680();

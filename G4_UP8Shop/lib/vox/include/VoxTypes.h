@@ -270,7 +270,7 @@ public:
     static vox::Group::Self * SetParent(vox::Group::Self *self, unsigned int a2);
     static vox::Group::Self * SetSnapshotControlled(vox::Group::Self *self, bool a2);
     static int IsSnapshotControlled(vox::Group::Self *self);
-    static int Serialize(int a1, int a2, char a3);
+    static int Serialize(int a1, int a2, uint64_t a3);
 };
 
 // [VOX-1] vox::SegmentGroup (0x208d0e8, 7 slots, 4 pure, sizeof=32, dsize=32, align=4)

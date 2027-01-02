@@ -169,7 +169,7 @@ int gaia::DataParser::ConvertDataToSec(gaia::DataParser::Self *self, char *a2, c
   struct tm tp;
 
   memset(&tp, 0, sizeof(tp));
-  if ( strptime(self) == 0 )
+  if ( strptime((const char *)self, a2, &tp) == nullptr )
     return -22;
   time(&timer);
   v3 = localtime(&timer);

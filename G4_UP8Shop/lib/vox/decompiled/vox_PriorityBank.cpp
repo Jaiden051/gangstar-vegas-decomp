@@ -1109,7 +1109,7 @@ unsigned int vox::PriorityBank::Update(vox::PriorityBank::Self *self)
 // Function: vox::PriorityBank::Serialize  (binary VA: 0x1039890)
 // Original: vox::PriorityBank::Serialize
 // ----------------------------------------------------------------------------
-int vox::PriorityBank::Serialize(int a1, uint32_t *a2, char a3)
+int vox::PriorityBank::Serialize(int a1, uint32_t *a2, uint64_t a3)
 {
   uint32_t *v3;
   int v4;

@@ -416,7 +416,7 @@ int vox::Group::IsSnapshotControlled(vox::Group::Self *self)
 // Function: vox::Group::Serialize  (binary VA: 0x1057fb0)
 // Original: vox::Group::Serialize
 // ----------------------------------------------------------------------------
-int vox::Group::Serialize(int a1, int a2, char a3)
+int vox::Group::Serialize(int a1, int a2, uint64_t a3)
 {
   int v3;
   int v4;

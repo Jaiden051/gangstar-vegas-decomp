@@ -45,9 +45,12 @@ int hkpListAgent::invalidateTim(int a1, int a2)
 // Function: hkpListAgent::warpTime  (binary VA: 0x16d1480)
 // Original: hkpListAgent::warpTime
 // ----------------------------------------------------------------------------
-int hkpListAgent::warpTime(int a1, int64_t a2, int a3)
+int hkpListAgent::warpTime(hkpListAgent::Self *self, float oldTime, float newTime, const void *input)
 {
-  return hkAgent1nMachine_WarpTime(a1 + 16, a2, HIDWORD(a2), a3);
+  return hkAgent1nMachine_WarpTime(
+    (uint32_t **)((char *)self + 16),
+    (int64_t)g4_pack64(oldTime, newTime),
+    (uint32_t *)const_cast<void *>(input));
 }
 
 // ----------------------------------------------------------------------------

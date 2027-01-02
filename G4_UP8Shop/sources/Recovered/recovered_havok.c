@@ -2368,7 +2368,7 @@ extern char g4sym_16b9af0[] __asm__("_ZN27hkpStorageExtendedMeshShape16addShapes
 extern char g4sym_16ba4f0[] __asm__("_ZN27hkpStorageExtendedMeshShape19addTrianglesSubpartEPNS_4SelfEPKN20hkpExtendedMeshShape16TrianglesSubpart4SelfE");
 extern char g4sym_16bc0e0[] __asm__("_ZN56hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_5d910116staticLinearCastEiiPfii");
 extern char g4sym_16be850[] __asm__("_ZN15hkpGskBaseAgent13invalidateTimEPj");
-extern char g4sym_16be8a0[] __asm__("_ZN15hkpGskBaseAgent8warpTimeEifi");
+extern char g4sym_16be8a0[] __asm__("_ZN15hkpGskBaseAgent8warpTimeEPNS_4SelfEffPKv");
 extern char g4sym_16c0290[] __asm__("_ZN23hkpShapeCollectionAgent27updateShapeCollectionFilterEPjS0_iii");
 extern char g4sym_16c06c0[] __asm__("_ZN23hkpShapeCollectionAgent21staticGetPenetrationsEPjiii");
 extern char g4sym_16c0a50[] __asm__("_ZN23hkpShapeCollectionAgent16staticLinearCastEPjiiii");
@@ -3048,7 +3048,7 @@ extern char g4sym_1a33340[] __asm__("_Z11sub_1A33340PjPPiiii");
 extern char g4sym_1a378d0[] __asm__("_Z16i2a_ASN1_INTEGERPji");
 extern char g4sym_1a3ee60[] __asm__("_Z11sub_1A3EE60PPc");
 extern char g4sym_1a3ef70[] __asm__("_Z11sub_1A3EF70PPKcS1_");
-extern char g4sym_1a46cb0[] __asm__("_Z11sub_1A46CB0PjiS_si");
+extern char g4sym_1a46cb0[] __asm__("_Z11sub_1A46CB0PjiS_ii");
 extern char g4sym_1a4ace0[] __asm__("_Z15Curl_hash_cleanPj");
 extern char g4sym_1a4ba30[] __asm__("_Z17Curl_llist_removeiPji");
 extern char g4sym_1a4f9d0[] __asm__("_Z11sub_1A4F9D0PcS_i");
@@ -4592,7 +4592,7 @@ extern char g4sym_cfecc0[] __asm__("_Z10sub_CFECC0PiS_");
 extern char g4sym_cff030[] __asm__("_Z10sub_CFF030iPj");
 extern char g4sym_cff380[] __asm__("_Z10sub_CFF380Pi");
 extern char g4sym_d043c0[] __asm__("_Z10sub_D043C0i");
-extern char g4sym_d04910[] __asm__("_ZN6glitch7collada12ISkinnedMesh20releaseProcessBufferEPNS1_4SelfEPNS_5video12IVideoDriver4SelfEci");
+extern char g4sym_d04910[] __asm__("_ZN6glitch7collada12ISkinnedMesh20releaseProcessBufferEPNS1_4SelfEPNS_5video12IVideoDriver4SelfEj");
 extern char g4sym_d04c00[] __asm__("_Z10sub_D04C00PjiS_iiiic");
 extern char g4sym_d087f0[] __asm__("_ZN6glitch7collada19CModularSkinnedMesh13getCategoryIdEPNS1_4SelfEPc");
 extern char g4sym_d08a60[] __asm__("_ZN6glitch7collada19CModularSkinnedMesh18findBiggestModulesEiiPj");
@@ -10442,7 +10442,7 @@ extern char g4rx_1a33830[] __asm__("g4r_1a33830");
 #define G4C_1a378d0 ((int32_t (*)(uint32_t *, int32_t))((void *)g4sym_1a378d0))
 extern char g4rx_1a443c0[] __asm__("g4r_1a443c0");
 #define G4C_1a443c0 ((int32_t (*)(char *, int32_t, int32_t))((void *)g4rx_1a443c0))
-#define G4C_1a46cb0 ((int32_t (*)(uint32_t *, int32_t, uint32_t *, short, int32_t))((void *)g4sym_1a46cb0))
+#define G4C_1a46cb0 ((int32_t (*)(uint32_t *, int32_t, uint32_t *, int32_t, int32_t))((void *)g4sym_1a46cb0))
 #define G4C_1a4ace0 ((int32_t (*)(uint32_t *))((void *)g4sym_1a4ace0))
 #define G4C_1a4ba30 ((int32_t (*)(int32_t, uint32_t *, int32_t))((void *)g4sym_1a4ba30))
 #define G4C_1a4bd80 ((int32_t (*)(int32_t, int32_t, int32_t, ...))((const void *)&g4_p3c6a_1a4bd80))
@@ -12976,7 +12976,7 @@ extern char g4rx_cf83c0[] __asm__("g4r_cf83c0");
 #define G4C_cff380 ((int32_t (*)(int32_t *))((void *)g4sym_cff380))
 #define G4C_d043c0 ((int32_t (*)(int32_t))((void *)g4sym_d043c0))
 extern char g4rx_d04910[] __asm__("g4r_d04910");
-#define G4C_d04910 ((int32_t (*)(int32_t *, int32_t *, char, int32_t))((void *)g4rx_d04910))
+#define G4C_d04910 ((int32_t (*)(uint32_t *, uint32_t *, uint32_t))((void *)g4rx_d04910))
 extern char g4rx_d04c00[] __asm__("g4r_d04c00");
 #define G4C_d04c00 ((int32_t (*)(uint32_t *, int32_t, uint32_t *, int32_t, int32_t, int32_t, int32_t, char))((void *)g4rx_d04c00))
 #define G4C_d087f0 ((int32_t (*)(int32_t *, char *))((void *)g4sym_d087f0))
@@ -484738,11 +484738,7 @@ int16_t g4r_d04a80(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t g4p_a3)
     *(this + 10) = v3;
   }
   if ( (v3 & 4) != 0 )
-    v3 = G4C_d04910(
-                   (void *)this,
-                   (void *)a2,
-                   a3,
-                   v5);
+    v3 = G4C_d04910(this, a2, a3);
   return v3;
 }
 #undef this

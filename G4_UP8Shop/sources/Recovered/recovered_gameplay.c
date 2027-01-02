@@ -1134,7 +1134,7 @@ extern char g4sym_6e54b0[] __asm__("_Z10sub_6E54B0Pj");
 extern char g4sym_6e54f0[] __asm__("_Z10sub_6E54F0v");
 extern char g4sym_6e55d0[] __asm__("_Z10sub_6E55D0Pv");
 extern char g4sym_6e5770[] __asm__("_Z10sub_6E5770ic");
-extern char g4sym_6e6ab0[] __asm__("_Z10sub_6E6AB0e");
+extern char g4sym_6e6ab0[] __asm__("_Z10sub_6E6AB0v");
 extern char g4sym_6eea50[] __asm__("_Z10sub_6EEA50i");
 extern char g4sym_6eebb0[] __asm__("_Z10sub_6EEBB0ii");
 extern char g4sym_6eecc0[] __asm__("_Z10sub_6EECC0i");
@@ -2383,7 +2383,6 @@ static uint32_t g4pad_587cc0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3,
 static uint32_t g4pad_591cb0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_591cb0)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
 static uint32_t g4pad_63b030(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob16 z = {{0}}; return ((uint32_t (*)(g4r_blob16, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_63b030)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
 static uint32_t g4pad_63f280(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_63f280)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
-static uint32_t g4pad_6e6ab0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_6e6ab0)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
 static uint32_t g4pad_782fa0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_782fa0)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
 static uint32_t g4pad_79f8a0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_79f8a0)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
 static uint32_t g4pad_79fbc0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_79fbc0)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
@@ -3638,7 +3637,7 @@ extern char g4rx_6e2450[] __asm__("g4r_6e2450");
 #define G4C_6e54f0 ((char * (*)(void))((void *)g4sym_6e54f0))
 #define G4C_6e55d0 ((int32_t (*)(int32_t))((void *)g4sym_6e55d0))
 #define G4C_6e5770 ((int32_t (*)(int32_t, char))((void *)g4sym_6e5770))
-#define G4C_6e6ab0 ((char * (*)(int32_t, int32_t))((void *)g4pad_6e6ab0))
+#define G4C_6e6ab0 ((char * (*)(void))((void *)g4sym_6e6ab0))
 #define G4C_6eea50 ((int32_t (*)(int32_t))((void *)g4sym_6eea50))
 #define G4C_6eebb0 ((int32_t (*)(int32_t, int32_t))((void *)g4sym_6eebb0))
 #define G4C_6eecc0 ((__typeof__(int32_t (*)(int32_t)) * (*)(int32_t))((void *)g4sym_6eecc0))
@@ -9072,7 +9071,7 @@ extern char g4rx_577e00[] __asm__("g4r_577e00");
 #define G4V_6e54f0 ((void *)g4sym_6e54f0)
 #define G4V_6e55d0 ((void *)g4sym_6e55d0)
 #define G4V_6e5770 ((void *)g4sym_6e5770)
-#define G4V_6e6ab0 ((void *)g4pad_6e6ab0)
+#define G4V_6e6ab0 ((void *)g4sym_6e6ab0)
 #define G4V_6eea50 ((void *)g4sym_6eea50)
 #define G4V_6eebb0 ((void *)g4sym_6eebb0)
 #define G4V_6eecc0 ((void *)g4sym_6eecc0)
@@ -11563,7 +11562,7 @@ int32_t g4r_553a50()
   v0 = ((uint8_t *)0x0ul);
   if ( G4D_20d2d0c == 0 )
     v0 = &G4D_20d2d00;
-  G4C_6e6ab0((__int32)v0, 1);
+  G4C_6e6ab0();
   v1 = G4C_8f0680();
   if ( v1 == 0 )
     goto LABEL_9;
@@ -14754,7 +14753,7 @@ int32_t g4r_5912b0(int32_t g4p__70, int32_t g4p_arg4)
   v2 = ((uint8_t *)0x0ul);
   if ( G4D_20d2d0c == 0 )
     v2 = &G4D_20d2d00;
-  G4C_6e6ab0((__int32)v2, 1);
+  G4C_6e6ab0();
   v3 = G4C_8f0680();
   a2 = v3;
   if ( v3 != 0 )

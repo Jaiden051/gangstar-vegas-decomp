@@ -111,8 +111,11 @@ int hkpWorldAgentUtil::invalidateTim(int a1, uint32_t *a2)
 // Function: hkpWorldAgentUtil::warpTime  (binary VA: 0x175b810)
 // Original: hkpWorldAgentUtil::warpTime
 // ----------------------------------------------------------------------------
-int hkpWorldAgentUtil::warpTime(int a1, int64_t a2, uint32_t *a3)
+int hkpWorldAgentUtil::warpTime(void *island, float oldTime, float newTime, const void *input)
 {
+  int a1 = (int)(uintptr_t)island; // G4_PTR32
+  int64_t a2 = (int64_t)g4_pack64(oldTime, newTime);
+  uint32_t *a3 = (uint32_t *)const_cast<void *>(input);
   int v3;
   int result;
   int v5;

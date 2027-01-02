@@ -9493,7 +9493,7 @@ int sub_6E6780(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int (**a8
 // Function: sub_6E6AB0  (binary VA: 0x6e6ab0)
 // Original: sub_6E6AB0
 // ----------------------------------------------------------------------------
-char * sub_6E6AB0(long double a1)
+char * sub_6E6AB0()
 {
   return (char *)(uintptr_t)reinterpret_cast<uint32_t (*)()>(&g4r_6e6ab0)();
 }

@@ -11101,7 +11101,7 @@ int SMIME_read_ASN1(uint32_t *a1, int *a2, int a3)
 // Function: SMIME_crlf_copy  (binary VA: 0x1a469e0)
 // Original: SMIME_crlf_copy
 // ----------------------------------------------------------------------------
-int SMIME_crlf_copy(uint32_t *a1, uint32_t *a2, char a3)
+int SMIME_crlf_copy(uint32_t *a1, uint32_t *a2, int a3)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1a469e0)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
@@ -11110,7 +11110,7 @@ int SMIME_crlf_copy(uint32_t *a1, uint32_t *a2, char a3)
 // Function: sub_1A46CB0  (binary VA: 0x1a46cb0)
 // Original: sub_1A46CB0
 // ----------------------------------------------------------------------------
-int sub_1A46CB0(uint32_t *a1, int a2, uint32_t *a3, int16_t a4, int a5)
+int sub_1A46CB0(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5)
 {
   int v7;
   uint8_t *v8;
@@ -11141,7 +11141,7 @@ int sub_1A46CB0(uint32_t *a1, int a2, uint32_t *a3, int16_t a4, int a5)
 // Function: SMIME_write_ASN1  (binary VA: 0x1a46e30)
 // Original: SMIME_write_ASN1
 // ----------------------------------------------------------------------------
-int SMIME_write_ASN1(uint32_t *a1, void *a2, uint32_t *a3, int16_t a4, int a5, int a6, int *a7, int a8)
+int SMIME_write_ASN1(uint32_t *a1, void *a2, uint32_t *a3, int a4, int a5, int a6, int *a7, int a8)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1a46e30)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)(uintptr_t)a7, (uint32_t)a8);
 }

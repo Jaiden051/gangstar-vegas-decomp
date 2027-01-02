@@ -671,7 +671,7 @@ void vox::PriorityBankManager::Update(pthread_mutex_t **self)
 // Function: vox::PriorityBankManager::Serialize  (binary VA: 0x103af70)
 // Original: vox::PriorityBankManager::Serialize
 // ----------------------------------------------------------------------------
-int vox::PriorityBankManager::Serialize(int *a1, uint32_t *a2, char a3)
+int vox::PriorityBankManager::Serialize(int *a1, uint32_t *a2, uint64_t a3)
 {
   int v3;
   int v4;

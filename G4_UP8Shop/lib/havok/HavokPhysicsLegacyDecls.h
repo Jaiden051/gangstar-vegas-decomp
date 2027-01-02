@@ -435,7 +435,7 @@ namespace hkBoxBoxAgent3 {
 namespace hkBvTreeAgent3 {
   int updateFilter(int a1, int a2, int a3, uint32_t *a4, int a5, int a6, int a7);
   int invalidateTim(int a1, int a2, int a3);
-  int warpTime(int a1, int a2, int64_t a3, int a4);
+  int warpTime(void *entry, void *agentData, float oldTime, float newTime, const void *input);
   int initAgentFunc(int a1);
   int registerAgent3(hkBvTreeAgent3::Self *self);
   int calcAabbAndQueryTree(uint32_t *a1, uint32_t *a2, int a3, float *a4, int a5, __m128 *a6, float a7, float a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, float *a21, float a22, float a23, int a24, float a25, float a26, float a27, float a28, int a29, int a30, int a31, float a32, float a33, float a34, float a35, float a36, float a37, float a38, float a39);
@@ -455,7 +455,7 @@ namespace hkCapsuleTriangleAgent3 {
 } // namespace hkCapsuleTriangleAgent3
 namespace hkConvexListAgent3 {
   unsigned int invalidateTim(int a1, unsigned int a2, uint32_t *a3);
-  unsigned int warpTime(int a1, unsigned int a2, int64_t a3, uint32_t *a4);
+  unsigned int warpTime(void *entry, void *agentData, float oldTime, float newTime, const void *input);
   int create(hkpConvexShape::Self ***a1, int a2, hkpGskCache::Self *a3);
   uint8_t * destroy(int a1, int a2, int a3, int a4, int a5);
   void * sepNormal(int a1, int a2, int a3, int a4);
@@ -498,7 +498,7 @@ namespace hkListAgent3 {
   int destroy(int a1, int a2, int a3, int a4, int a5);
   int updateFilter(int a1, int a2, int a3, uint32_t *a4, int a5, int a6, int a7);
   int invalidateTim(int a1, int a2, int a3);
-  int warpTime(int a1, int a2, int64_t a3, int a4);
+  int warpTime(void *entry, void *agentData, float oldTime, float newTime, const void *input);
   int process(int a1, int a2, int a3, int a4, int *a5);
   int initAgentFunc(int a1);
   int registerAgent3(hkListAgent3::Self *self);
@@ -734,7 +734,7 @@ namespace hkpCollectionCollectionAgent3 {
   extern uintptr_t g_agentRegistered[64];
   int updateFilter(int a1, int a2, int *a3, int *a4, int a5, int a6, int a7);
   int invalidateTim(int a1, int a2, int a3);
-  int warpTime(int a1, int a2, int64_t a3, int a4);
+  int warpTime(void *entry, void *agentData, float oldTime, float newTime, const void *input);
   int initAgentFunc(int a1);
   uint8_t * registerAgent3(hkpCollectionCollectionAgent3::Self *self);
   int process_gatherShapeKeys(int **a1, int a2, int a3, int a4);
@@ -1560,7 +1560,7 @@ namespace hkpWorldAgentUtil {
   int removeAgentAndItsToiEvents(unsigned int a1);
   int updateEntityShapeCollectionFilter(int a1, uint32_t *a2);
   int invalidateTim(int a1, uint32_t *a2);
-  int warpTime(int a1, int64_t a2, uint32_t *a3);
+  int warpTime(void *island, float oldTime, float newTime, const void *input);
 } // namespace hkpWorldAgentUtil
 namespace hkpWorldCallbackUtil {
   int fireActionAdded(hkpWorldCallbackUtil::Self *self, hkpWorld::Self *a2);
@@ -1911,7 +1911,6 @@ namespace hkpSymmetricAgent_hkpMultiSphereAgent_c244fc {
 namespace hkpWorldAgentUtil {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, unsigned int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int getIslandFromAgentEntry(A1 a1, A2 a2, A3 a3) { return hkpWorldAgentUtil::getIslandFromAgentEntry(g4_arg_cast<unsigned int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline int invalidateTim(A1 a1, A2 a2) { return hkpWorldAgentUtil::invalidateTim(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int64_t>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> inline int warpTime(A1 a1, A2 a2, A3 a3) { return hkpWorldAgentUtil::warpTime(g4_arg_cast<int>(a1), g4_arg_cast<int64_t>(a2), g4_arg_cast<uint32_t *>(a3)); }
 }
 namespace hkpWorldCallbackUtil {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int fireContactProcess(A1 a1, A2 a2) { return hkpWorldCallbackUtil::fireContactProcess(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
@@ -2084,9 +2083,6 @@ namespace hkpTypedBroadPhaseDispatcher {
 }
 namespace hkpWeldingUtility {
   template <typename A1, typename A2> inline int calcEdgeAngleBitcode(A1 a1, A2) { return hkpWeldingUtility::calcEdgeAngleBitcode(g4_arg_cast<hkpWeldingUtility::Self *>(a1)); }
-}
-namespace hkpWorldAgentUtil {
-  template <typename A1, typename A2, typename A3, typename A4> inline int warpTime(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpWorldAgentUtil::warpTime(g4_arg_cast<int>(a1), (int64_t)g4_pack64(a2, a3), g4_arg_cast<uint32_t *>(a4)); }
 }
 namespace hkpWorldCallbackUtil {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline int fireConstraintBroken(A1 a1, A2 a2) { return hkpWorldCallbackUtil::fireConstraintBroken(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
@@ -2355,9 +2351,6 @@ namespace hkpConvexVerticesConnectivityUtil {
 }
 namespace hkBvTreeAgent3 {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value)), int>::type = 0> inline int updateFilter(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return hkBvTreeAgent3::updateFilter(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7)); }
-}
-namespace hkBvTreeAgent3 {
-  template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int64_t>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int warpTime(A1 a1, A2 a2, A3 a3, A4 a4) { return hkBvTreeAgent3::warpTime(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int64_t>(a3), g4_arg_cast<int>(a4)); }
 }
 namespace hkPredGskAgent3 {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int16_t>::value)), int>::type = 0> inline int removePoint(A1 a1, A2 a2, A3 a3) { return hkPredGskAgent3::removePoint(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int16_t>(a3)); }

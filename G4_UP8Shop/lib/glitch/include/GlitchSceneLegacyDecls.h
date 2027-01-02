@@ -579,9 +579,6 @@ namespace g4_std { namespace vector_scene_SAtlasArray_SItem_a60e17 {
 namespace g4_std { namespace vector_scene_SDrawInfo_SAllocat_ddd42a {
   void Destroy(std::vector<glitch::scene::SDrawInfo::Self, glitch::core::SAllocator<glitch::scene::SDrawInfo::Self, (glitch::memory::E_MEMORY_HINT)0>> *self);
 } }
-namespace g4_std { namespace vector_scene_SDrawInfo_SAllocat_ddd42a {
-  inline void Destroy() { g4_std::vector_scene_SDrawInfo_SAllocat_ddd42a::Destroy(g4_arg_cast<std::vector<glitch::scene::SDrawInfo::Self, glitch::core::SAllocator<glitch::scene::SDrawInfo::Self, (glitch::memory::E_MEMORY_HINT)0>> *>(0)); }
-} }
 namespace g4_std {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::scene::STextureAtlasArray::Self *>::value && g4_can_pass<A2, glitch::scene::STextureAtlasArray::Self *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline void introsort_loop_gnu_cxx_normal_iterator_8c9132(A1 a1, A2 a2, A3 a3) { g4_std::introsort_loop_gnu_cxx_normal_iterator_8c9132(g4_arg_cast<glitch::scene::STextureAtlasArray::Self *>(a1), g4_arg_cast<glitch::scene::STextureAtlasArray::Self *>(a2), g4_arg_cast<int>(a3)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::scene::STextureAtlasArray::Self *>::value && g4_can_pass<A2, glitch::scene::STextureAtlasArray::Self *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline void introsort_loop_gnu_cxx_normal_iterator_bd415a(A1 a1, A2 a2, A3 a3) { g4_std::introsort_loop_gnu_cxx_normal_iterator_bd415a(g4_arg_cast<glitch::scene::STextureAtlasArray::Self *>(a1), g4_arg_cast<glitch::scene::STextureAtlasArray::Self *>(a2), g4_arg_cast<int>(a3)); }

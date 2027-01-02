@@ -141,17 +141,17 @@ int hkpShapeCollectionAgent::invalidateTim(int a1, int a2)
 // Function: hkpShapeCollectionAgent::warpTime  (binary VA: 0x16c0230)
 // Original: hkpShapeCollectionAgent::warpTime
 // ----------------------------------------------------------------------------
-int hkpShapeCollectionAgent::warpTime(int a1, int64_t a2, int a3)
+int hkpShapeCollectionAgent::warpTime(hkpShapeCollectionAgent::Self *self, float oldTime, float newTime, const void *input)
 {
   int i;
   int v4;
-  int result;
+  int result = 0;
 
   for ( i = 0;
-        (int32_t)*(uint32_t *)(a1 + 16) > i;
-        result = G4_VCALL<int>(v4, 48, (int)(a2), HIDWORD(a2), a3) )
+        (int32_t)*(uint32_t *)((char *)self + 16) > i;
+        result = G4_VCALL<int>(v4, 48, oldTime, newTime, input) )
   {
-    v4 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 8 * i++ + 4);
+    v4 = *(uint32_t *)(*(uint32_t *)((char *)self + 12) + 8 * i++ + 4);
   }
   return result;
 }

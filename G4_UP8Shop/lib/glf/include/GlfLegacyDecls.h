@@ -290,7 +290,6 @@ void sub_D8AD40(glf::Task::Self *a1);
 void sub_D8C1D0(glf::Task::Self *a1);
 void sub_DAEE50(glf::Task::Self *a1);
 void sub_DB1B90(glf::Task::Self *a1);
-template <typename A1, typename A2> inline int sub_5C6B50(A1 a1, A2 a2) { return ::sub_5C6B50(g4_arg_cast<int>(a1), g4_arg_cast<glf::Gamepad::Self *>(a2), g4_arg_cast<std::map<int,bool> *>(0), g4_arg_cast<std::map<int,AnalogStickMov> *>(0)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, glf::Thread::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int sub_A43A10(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_A43A10(g4_arg_cast<glf::Thread::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char **>::value)), int>::type = 0> inline glf::App::Self * sub_B9E6B0(A1 a1, A2 a2) { return ::sub_B9E6B0(g4_arg_cast<int>(a1), g4_arg_cast<char **>(a2)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glf::Thread::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int sub_A43B00(A1 a1, A2 a2, A3 a3) { return ::sub_A43B00(g4_arg_cast<glf::Thread::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }

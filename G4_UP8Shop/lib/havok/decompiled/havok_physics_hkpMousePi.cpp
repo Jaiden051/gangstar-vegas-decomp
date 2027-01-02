@@ -90,7 +90,7 @@ uint32_t * hkpMousePickingViewer::create(int a1)
 // Function: hkpMousePickingViewer::pickObject  (binary VA: 0x1846160)
 // Original: hkpMousePickingViewer::pickObject
 // ----------------------------------------------------------------------------
-hkpMousePickingViewer::Self * hkpMousePickingViewer::pickObject(hkpMousePickingViewer::Self *self, uint64_t a2, const hkVector4f::Self *a3, hkVector4f::Self *a4)
+uint8_t * hkpMousePickingViewer::pickObject(uint8_t *sret, hkpMousePickingViewer::Self *self, uint64_t id, const hkVector4f::Self *worldPos)
 {
   int v4;
   int v5;
@@ -114,20 +114,21 @@ hkpMousePickingViewer::Self * hkpMousePickingViewer::pickObject(hkpMousePickingV
   union { int *v25; int *v26; };
   union { unsigned int v27; hkpEntity::Self *v28; };
   alignas(16) int v29[7];
+  uint32_t id_hi = (uint32_t)(id >> 32);
 
-  v27 = HIDWORD(a2);
-  v4 = *(uint32_t *)(a2 + 36);
+  v27 = (uint32_t)id;
+  v4 = *(uint32_t *)((char *)self + 36);
   if ( v4 != 0 )
   {
-    if ( (BYTE4(a2) & 3) == 3 )
+    if ( (v27 & 3u) == 3u )
     {
-      v27 = HIDWORD(a2) & 0xFFFFFFFC;
+      v27 &= 0xFFFFFFFCu;
       v20 = *(uint32_t *)(v4 + 112);
       if ( v20 <= 0 )
         goto LABEL_23;
       goto LABEL_5;
     }
-    if ( (a2 & 0x300000000LL) == 0 )
+    if ( (v27 & 3u) == 0u )
     {
       v20 = *(uint32_t *)(v4 + 112);
       if ( v20 <= 0 )
@@ -155,13 +156,13 @@ LABEL_13:
         }
         v25 = *(int **)(v7 + 76);
         v8 = *v25;
-        if ( *v25 + 16 != __PAIR64__((unsigned int)(uintptr_t)(a3), v27) )
+        if ( *v25 + 16 != __PAIR64__(id_hi, v27) )
         {
           v9 = 0;
           while ( ++v9 != *(uint32_t *)(v7 + 80) )
           {
             v8 = v25[v9];
-            if ( v8 + 16 == __PAIR64__((unsigned int)(uintptr_t)(a3), v27) )
+            if ( v8 + 16 == __PAIR64__(id_hi, v27) )
               goto LABEL_25;
           }
           goto LABEL_13;
@@ -177,20 +178,20 @@ LABEL_25:
         {
 LABEL_27:
           v13 = *(uint32_t *)(v8 + 8);
-          *(uint32_t *)(a2 + 40) = v13;
+          *(uint32_t *)((char *)self + 40) = v13;
           if ( *(uint8_t *)(v8 + 232) != 5 && v13 == *(uint32_t *)(v8 + 8) )
           {
             v28 = (hkpEntity::Self *)v8;
-            hkVector4f::setTransformedInversePos((hkVector4f::Self *)v29, (const hkTransformf::Self *)(v8 + 240), a4);
+            hkVector4f::setTransformedInversePos((hkVector4f::Self *)v29, (const hkTransformf::Self *)(v8 + 240), worldPos);
             address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
             v15 = (hkpUnaryAction::Self *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
                                       *(uint32_t *)(*(uint32_t *)address + 44),
                                       96);
-            hkpMouseSpringAction::Construct(v15, v29, a4, 1056964608, 1050253722, 1064514355, v28, nullptr);
-            v16 = *(float *)(a2 + 48);
-            *(uint32_t *)(a2 + 44) = (uint32_t)(uintptr_t)(v15);
+            hkpMouseSpringAction::Construct(v15, v29, const_cast<hkVector4f::Self *>(worldPos), 1056964608, 1050253722, 1064514355, v28, nullptr);
+            v16 = *(float *)((char *)self + 48);
+            *(uint32_t *)((char *)self + 44) = (uint32_t)(uintptr_t)(v15);
             hkpMouseSpringAction::setMaxRelativeForce(v15, v16);
-            hkpWorld::addAction(*(hkpWorld::Self **)(a2 + 40), *(hkpAction::Self **)(a2 + 44));
+            hkpWorld::addAction(*(hkpWorld::Self **)((char *)self + 40), *(hkpAction::Self **)((char *)self + 44));
           }
           goto LABEL_23;
         }
@@ -208,13 +209,13 @@ LABEL_14:
           {
             v26 = *(int **)(v10 + 76);
             v8 = *v26;
-            if ( *v26 + 16 == __PAIR64__((unsigned int)(uintptr_t)(a3), v27) )
+            if ( *v26 + 16 == __PAIR64__(id_hi, v27) )
               goto LABEL_25;
             v11 = 0;
             while ( ++v11 != *(uint32_t *)(v10 + 80) )
             {
               v8 = v26[v11];
-              if ( v8 + 16 == __PAIR64__((unsigned int)(uintptr_t)(a3), v27) )
+              if ( v8 + 16 == __PAIR64__(id_hi, v27) )
                 goto LABEL_25;
             }
           }
@@ -225,12 +226,12 @@ LABEL_14:
       if ( v21 < v20 )
         goto LABEL_34;
 LABEL_23:
-      *(uint8_t *)self = 1;
-      return self;
+      *sret = 1;
+      return sret;
     }
   }
-  *(uint8_t *)self = 0;
-  return self;
+  *sret = 0;
+  return sret;
 }
 
 // ----------------------------------------------------------------------------

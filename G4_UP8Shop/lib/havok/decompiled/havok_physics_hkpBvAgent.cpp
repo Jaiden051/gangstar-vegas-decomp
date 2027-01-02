@@ -60,18 +60,14 @@ int hkpBvAgent::invalidateTim(int a1, int a2)
 // Function: hkpBvAgent::warpTime  (binary VA: 0x1705470)
 // Original: hkpBvAgent::warpTime
 // ----------------------------------------------------------------------------
-int hkpBvAgent::warpTime(int a1, int64_t a2, int a3)
+int hkpBvAgent::warpTime(hkpBvAgent::Self *self, float oldTime, float newTime, const void *input)
 {
   int result;
 
-  (*(void (**)(uint32_t, uint32_t, uint32_t, int))(**(uint32_t **)(a1 + 12) + 48))(
-    *(uint32_t *)(a1 + 12),
-    a2,
-    HIDWORD(a2),
-    a3);
-  result = *(uint32_t *)(a1 + 16);
+  G4_VCALL<void>(*(uint32_t *)((char *)self + 12), 48, oldTime, newTime, input);
+  result = *(uint32_t *)((char *)self + 16);
   if ( result != 0 )
-    return G4_VCALL<int>(result, 48, (int)(a2), HIDWORD(a2), a3);
+    return G4_VCALL<int>(result, 48, oldTime, newTime, input);
   return result;
 }
 

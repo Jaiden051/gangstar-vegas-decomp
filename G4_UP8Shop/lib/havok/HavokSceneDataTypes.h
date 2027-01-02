@@ -435,7 +435,6 @@ public:
     static void getTriangleIndices(hkxMeshSection::Self *self, unsigned int a2, unsigned int *a3, unsigned int *a4, unsigned int *a5);
     static hkxVertexBuffer::Self * collectVertexPositions(hkxMeshSection::Self *self, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *a2);
     static int appendGeometry(hkxMeshSection::Self *self, hkGeometry::Self *a2, int a3);
-    template <typename A1> static inline hkxVertexBuffer::Self * collectVertexPositions(A1 a1) { return hkxMeshSection::collectVertexPositions(g4_arg_cast<hkxMeshSection::Self *>(a1), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(0)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkxMeshSection::Self *>::value && g4_can_pass<A2, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>::value)), int>::type = 0> static inline hkxVertexBuffer::Self * collectVertexPositions(A1 a1, A2 a2) { return hkxMeshSection::collectVertexPositions(g4_arg_cast<hkxMeshSection::Self *>(a1), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(a2)); }
 };
 

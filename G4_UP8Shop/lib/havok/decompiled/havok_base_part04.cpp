@@ -2963,9 +2963,13 @@ int hkBvTreeAgent3::invalidateTim(int a1, int a2, int a3)
 // Function: hkBvTreeAgent3::warpTime  (binary VA: 0x169ec80)
 // Original: hkBvTreeAgent3::warpTime
 // ----------------------------------------------------------------------------
-int hkBvTreeAgent3::warpTime(int a1, int a2, int64_t a3, int a4)
+int hkBvTreeAgent3::warpTime(void *entry, void *agentData, float oldTime, float newTime, const void *input)
 {
-  return hkAgent1nMachine_WarpTime(a2 + 4, a3, HIDWORD(a3), a4);
+  (void)entry;
+  return hkAgent1nMachine_WarpTime(
+    (uint32_t **)((char *)agentData + 4),
+    (int64_t)g4_pack64(oldTime, newTime),
+    (uint32_t *)const_cast<void *>(input));
 }
 
 // ----------------------------------------------------------------------------
@@ -3154,11 +3158,11 @@ int hkNullAgent3::process(int a1, int a2, int a3)
 // Function: hkMoppBvTreeShapeBase::queryObb  (binary VA: 0x16d5a90)
 // Original: hkMoppBvTreeShapeBase::queryObb
 // ----------------------------------------------------------------------------
-int hkMoppBvTreeShapeBase::queryObb(hkMoppBvTreeShapeBase::Self *self, const hkTransformf::Self *a2, const hkVector4f::Self *a3, int64_t a4)
+int hkMoppBvTreeShapeBase::queryObb(hkMoppBvTreeShapeBase::Self *self, const hkTransformf::Self *a2, const hkVector4f::Self *a3, float a4, hkArray<unsigned int, hkContainerHeapAllocator::Self> *a5)
 {
   union { alignas(16) int v5; uint8_t _g4_pad_v5[56]; };
 
-  return hkpMoppObbVirtualMachine::queryObb(&v5, *((uint32_t *)self + 5), a2, a3, a4, HIDWORD(a4));
+  return hkpMoppObbVirtualMachine::queryObb(&v5, *((uint32_t *)self + 5), a2, a3, a4, a5);
 }
 
 // ----------------------------------------------------------------------------
@@ -3283,9 +3287,13 @@ int hkListAgent3::invalidateTim(int a1, int a2, int a3)
 // Function: hkListAgent3::warpTime  (binary VA: 0x16e9500)
 // Original: hkListAgent3::warpTime
 // ----------------------------------------------------------------------------
-int hkListAgent3::warpTime(int a1, int a2, int64_t a3, int a4)
+int hkListAgent3::warpTime(void *entry, void *agentData, float oldTime, float newTime, const void *input)
 {
-  return hkAgent1nMachine_WarpTime(a2 + 4, a3, HIDWORD(a3), a4);
+  (void)entry;
+  return hkAgent1nMachine_WarpTime(
+    (uint32_t **)((char *)agentData + 4),
+    (int64_t)g4_pack64(oldTime, newTime),
+    (uint32_t *)const_cast<void *>(input));
 }
 
 // ----------------------------------------------------------------------------
@@ -3881,9 +3889,10 @@ int hkAgent3Bridge::invalidateTim(int a1, uint32_t *a2, int a3)
 // Function: hkAgent3Bridge::warpTime  (binary VA: 0x16ef940)
 // Original: hkAgent3Bridge::warpTime
 // ----------------------------------------------------------------------------
-int hkAgent3Bridge::warpTime(int a1, uint32_t *a2, int64_t a3, int a4)
+int hkAgent3Bridge::warpTime(void *entry, uint32_t *agentData, float oldTime, float newTime, const void *input)
 {
-  return G4_VCALL<int>(*a2, 48, (int)(a3), HIDWORD(a3), a4);
+  (void)entry;
+  return G4_VCALL<int>(*agentData, 48, oldTime, newTime, input);
 }
 
 // ----------------------------------------------------------------------------
@@ -4224,14 +4233,15 @@ unsigned int hkConvexListAgent3::invalidateTim(int a1, unsigned int a2, uint32_t
 // Function: hkConvexListAgent3::warpTime  (binary VA: 0x17097a0)
 // Original: hkConvexListAgent3::warpTime
 // ----------------------------------------------------------------------------
-unsigned int hkConvexListAgent3::warpTime(int a1, unsigned int a2, int64_t a3, uint32_t *a4)
+unsigned int hkConvexListAgent3::warpTime(void *entry, void *agentData, float oldTime, float newTime, const void *input)
 {
-  unsigned int result;
-
-  result = a2;
-  if ( (*(uint8_t *)(a2 + 11) & 0x20) == 0 )
-    return hkAgent1nMachine_WarpTime((uint32_t **)(a2 + 16), a3, a4);
-  return result;
+  (void)entry;
+  if ( (*((uint8_t *)agentData + 11) & 0x20) == 0 )
+    return hkAgent1nMachine_WarpTime(
+      (uint32_t **)((char *)agentData + 16),
+      (int64_t)g4_pack64(oldTime, newTime),
+      (uint32_t *)const_cast<void *>(input));
+  return (unsigned int)(uintptr_t)agentData; // G4_PTR32
 }
 
 // ----------------------------------------------------------------------------

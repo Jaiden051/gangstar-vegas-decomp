@@ -60,19 +60,19 @@ int hkpBvTreeAgent::invalidateTim(int a1, int a2)
 // Function: hkpBvTreeAgent::warpTime  (binary VA: 0x170bd60)
 // Original: hkpBvTreeAgent::warpTime
 // ----------------------------------------------------------------------------
-int hkpBvTreeAgent::warpTime(int a1, int64_t a2, int a3)
+int hkpBvTreeAgent::warpTime(hkpBvTreeAgent::Self *self, float oldTime, float newTime, const void *input)
 {
   int v3;
   int result;
   int i;
 
-  v3 = *(uint32_t *)(a1 + 12);
-  result = 3 * *(uint32_t *)(a1 + 16);
-  for ( i = v3 + 12 * *(uint32_t *)(a1 + 16); v3 != i; v3 += 12 )
+  v3 = *(uint32_t *)((char *)self + 12);
+  result = 3 * *(uint32_t *)((char *)self + 16);
+  for ( i = v3 + 12 * *(uint32_t *)((char *)self + 16); v3 != i; v3 += 12 )
   {
     result = *(uint32_t *)(v3 + 8);
     if ( result != 0 )
-      result = G4_VCALL<int>(result, 48, (int)(a2), HIDWORD(a2), a3);
+      result = G4_VCALL<int>(result, 48, oldTime, newTime, input);
   }
   return result;
 }

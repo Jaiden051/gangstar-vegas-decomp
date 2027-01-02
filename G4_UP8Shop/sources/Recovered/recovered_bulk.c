@@ -2164,10 +2164,10 @@ extern char g4sym_1831550[] __asm__("_ZN16hkpHavokSnapshot15ConvertListener7Dest
 extern char g4sym_1832150[] __asm__("_ZN16hkpHavokSnapshot4saveEPbPKN8hkpWorld4SelfEicib");
 extern char g4sym_183c8b0[] __asm__("_ZN30hkpSweptTransformDisplayViewer9findWorldEPNS_4SelfEPKN8hkpWorld4SelfE");
 extern char g4sym_183ea70[] __asm__("_ZN21hkpShapeDisplayViewer9findWorldEPNS_4SelfEPKN8hkpWorld4SelfE");
-extern char g4sym_1846160[] __asm__("_ZN21hkpMousePickingViewer10pickObjectEPNS_4SelfEyPKN10hkVector4f4SelfEPS3_");
+extern char g4sym_1846160[] __asm__("_ZN21hkpMousePickingViewer10pickObjectEPhPNS_4SelfEyPKN10hkVector4f4SelfE");
 extern char g4sym_1846460[] __asm__("_ZN21hkpMousePickingViewer10dragObjectEPNS_4SelfEPKN10hkVector4f4SelfE");
 extern char g4sym_18464a0[] __asm__("_ZN21hkpMousePickingViewer13releaseObjectEPNS_4SelfE");
-extern char g4sym_184ba70[] __asm__("_ZN29hkpSingleBodyConstraintViewer10pickObjectEPNS_4SelfEyPKN10hkVector4f4SelfE");
+extern char g4sym_184ba70[] __asm__("_ZN29hkpSingleBodyConstraintViewer10pickObjectEPhPNS_4SelfEyPKN10hkVector4f4SelfE");
 extern char g4sym_184c270[] __asm__("_ZN21hkpConvexRadiusViewer9findWorldEPNS_4SelfEPKN8hkpWorld4SelfE");
 extern char g4sym_1850730[] __asm__("_ZN24hkpSaveContactPointsUtil22getSerializedAgentTypeEPFiiiPN17hkpBoxBoxManifold4SelfEiiE");
 extern char g4sym_1850a40[] __asm__("_ZN24hkpSaveContactPointsUtil16serialize1nTrackEPjS0_S0_Pi");
@@ -2526,8 +2526,8 @@ extern char g4sym_1a2e8a0[] __asm__("_Z24X509_NAME_ENTRY_get_datai");
 extern char g4sym_1a42480[] __asm__("_Z11ENGINE_ctrliijPci");
 extern char g4sym_1a429f0[] __asm__("_Z15ENGINE_ctrl_cmdiPcjS_ii");
 extern char g4sym_1a440f0[] __asm__("_Z11PKCS12_freei");
-extern char g4sym_1a469e0[] __asm__("_Z15SMIME_crlf_copyPjS_c");
-extern char g4sym_1a46cb0[] __asm__("_Z11sub_1A46CB0PjiS_si");
+extern char g4sym_1a469e0[] __asm__("_Z15SMIME_crlf_copyPjS_i");
+extern char g4sym_1a46cb0[] __asm__("_Z11sub_1A46CB0PjiS_ii");
 extern char g4sym_1a497b0[] __asm__("curl_easy_setopt");
 extern char g4sym_1a4b040[] __asm__("_Z22Curl_printable_addressiPci");
 extern char g4sym_1a4b250[] __asm__("_Z11Curl_resolvPPPiPciS_");
@@ -7104,10 +7104,10 @@ extern char g4rx_1829fd0[] __asm__("g4r_1829fd0");
 extern char g4rx_183dd40[] __asm__("g4r_183dd40");
 #define G4C_183dd40 ((int32_t (*)(int32_t, uint8_t *))((void *)g4rx_183dd40))
 #define G4C_183ea70 ((int32_t (*)(int32_t *, int32_t *))((void *)g4sym_183ea70))
-#define G4C_1846160 ((int32_t * (*)(int32_t *, uint64_t, int32_t *, int32_t *))((void *)g4sym_1846160))
+#define G4C_1846160 ((uint8_t * (*)(uint8_t *, void *, uint64_t, const void *))((void *)g4sym_1846160))
 #define G4C_1846460 ((int32_t (*)(int32_t *, int32_t *))((void *)g4sym_1846460))
 #define G4C_18464a0 ((int32_t * (*)(int32_t *))((void *)g4sym_18464a0))
-#define G4C_184ba70 ((int32_t * (*)(int32_t *, uint64_t, int32_t *, int32_t))((void *)g4sym_184ba70))
+#define G4C_184ba70 ((uint8_t * (*)(uint8_t *, void *, uint64_t, const void *))((void *)g4sym_184ba70))
 #define G4C_184c270 ((int32_t (*)(int32_t *, int32_t *))((void *)g4sym_184c270))
 extern char g4rx_184ee60[] __asm__("g4r_184ee60");
 #define G4C_184ee60 ((int32_t (*)())((void *)g4rx_184ee60))
@@ -7752,7 +7752,7 @@ static inline uint64_t g4fix_1a2f570(uint32_t a0, uint32_t a1, uint32_t a2, uint
 #define G4C_1a440f0 ((int32_t (*)(int32_t))((void *)g4sym_1a440f0))
 extern char g4rx_1a469e0[] __asm__("g4r_1a469e0");
 #define G4C_1a469e0 ((int32_t (*)(uint32_t *, uint32_t *, int32_t))((void *)g4rx_1a469e0))
-#define G4C_1a46cb0 ((int32_t (*)(uint32_t *, int32_t, uint32_t *, short, int32_t))((void *)g4sym_1a46cb0))
+#define G4C_1a46cb0 ((int32_t (*)(uint32_t *, int32_t, uint32_t *, int32_t, int32_t))((void *)g4sym_1a46cb0))
 #define G4C_1a497b0 ((int32_t (*)(int32_t, uint32_t, ...))((void *)g4sym_1a497b0))
 #define G4C_1a4b040 ((char * (*)(int32_t, char *, uint32_t))((void *)g4sym_1a4b040))
 #define G4C_1a4b250 ((int32_t (*)(int32_t * * *, char *, int32_t, int32_t *))((void *)g4sym_1a4b250))
@@ -168528,10 +168528,10 @@ uint32_t * g4r_184bb00(uint32_t * g4p_this, int32_t g4p_a2)
     result = (unsigned int *)G4C_1a86650((int32_t *)v6, v2[4]);
     if ( v6[0] != 0 )
       return (unsigned int *)G4C_184ba70(
-                               (int32_t *)v6,
-                               __PAIR64__(v4, (unsigned int)v2),
-                               v5,
-                               (__int32)&v7[8]);
+                               v6,
+                               (void *)v2,
+                               __PAIR64__((uint32_t)(uintptr_t)v5, v4),
+                               (const void *)&v7[8]);
   }
   return result;
 }
@@ -196006,13 +196006,11 @@ uint32_t * g4r_18466a0(uint32_t * g4p_this, int32_t g4p_a2)
       result = (unsigned int *)G4C_1a86650((int32_t *)v5, v2[4]);
       if ( v5[0] != 0 )
       {
-        LODWORD(v8) = v2;
-        HIDWORD(v8) = v4;
         return (unsigned int *)G4C_1846160(
-                                 (int32_t *)v5,
-                                 v8,
-                                 (const int32_t *)HIDWORD(v4),
-                                 (int32_t *)&v6[8]);
+                                 v5,
+                                 (void *)v2,
+                                 v4,
+                                 (const void *)&v6[8]);
       }
       break;
     default:

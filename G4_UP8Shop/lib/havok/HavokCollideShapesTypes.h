@@ -105,7 +105,7 @@ public:
     G4HkPhysVec4Raw m_codeInfoCopy; // +0x20..+0x2f
     // Legacy decompiled static members & shims (zero-mangling-churn)
     static void * staticClass();
-    static int queryObb(hkMoppBvTreeShapeBase::Self *self, const hkTransformf::Self *a2, const hkVector4f::Self *a3, int64_t a4);
+    static int queryObb(hkMoppBvTreeShapeBase::Self *self, const hkTransformf::Self *a2, const hkVector4f::Self *a3, float a4, hkArray<unsigned int, hkContainerHeapAllocator::Self> *a5);
     static int queryAabb(hkMoppBvTreeShapeBase::Self *self, const hkAabb::Self *a2, hkArray<unsigned int, hkContainerHeapAllocator::Self> *a3);
     static int queryAabbImpl(hkMoppBvTreeShapeBase::Self *self, const hkAabb::Self *a2, unsigned int *a3, int a4);
     static void Destroy(hkMoppBvTreeShapeBase::Self *self);
@@ -276,7 +276,6 @@ public:
     static int setConnectivity(hkpConvexVerticesShape::Self *self, const hkpConvexVerticesConnectivity::Self *a2, int a3);
     static hkpConvexVerticesShape::Self * setPlaneEquations(hkpConvexVerticesShape::Self *self, const hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *a2);
     static void Construct(hkpConvexVerticesConnectivity::Self *a1, hkpConvexVerticesConnectivity::Self *a2, int a3);
-    template <typename A1> static inline hkArrayUtil::Self * getOriginalVertices(A1 a1) { return hkpConvexVerticesShape::getOriginalVertices(g4_arg_cast<hkpConvexVerticesShape::Self *>(a1), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(0)); }
     template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, hkpConvexVerticesShape::Self *>::value && std::is_same<A2, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>::value), int>::type = 0> static inline hkArrayUtil::Self * getOriginalVertices(A1 a1, A2 a2) { return hkpConvexVerticesShape::getOriginalVertices(g4_arg_cast<hkpConvexVerticesShape::Self *>(a1), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(a2)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkpConvexVerticesShape::Self *>::value && g4_can_pass<A2, const hkTransformf::Self *>::value && g4_can_pass<A3, float>::value && g4_can_pass<A4, hkAabb::Self *>::value)), int>::type = 0> static inline const hkTransformf::Self * getAabb(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpConvexVerticesShape::getAabb(g4_arg_cast<hkpConvexVerticesShape::Self *>(a1), g4_arg_cast<const hkTransformf::Self *>(a2), g4_arg_cast<float>(a3), g4_arg_cast<hkAabb::Self *>(a4)); }
     template <typename A1, typename A2, typename A3, typename A4> static inline int getSize(A1, A2, A3, A4) { return hkpConvexVerticesShape::getSize(); }

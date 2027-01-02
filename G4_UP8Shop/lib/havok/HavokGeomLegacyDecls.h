@@ -1395,9 +1395,6 @@ namespace hkcdPlanarGeometryPredicates {
   template <typename A1, typename A2, typename A3, typename A4> inline int edgeOnPlane(A1 a1, A2 a2, A3 a3, A4) { return hkcdPlanarGeometryPredicates::edgeOnPlane(g4_arg_cast<hkcdPlanarGeometryPredicates::Self *>(a1), g4_arg_cast<const hkcdPlanarGeometryPrimitives::Plane::Self *>(a2), g4_arg_cast<const hkcdPlanarGeometryPrimitives::Plane::Self *>(a3)); }
   template <typename A1, typename A2, typename A3, typename A4, typename A5> inline int orientation(A1 a1, A2 a2, A3 a3, A4 a4, A5) { return hkcdPlanarGeometryPredicates::orientation(g4_arg_cast<hkcdPlanarGeometryPredicates::Self *>(a1), g4_arg_cast<const hkcdPlanarGeometryPrimitives::Plane::Self *>(a2), g4_arg_cast<const hkcdPlanarGeometryPrimitives::Plane::Self *>(a3), g4_arg_cast<const hkcdPlanarGeometryPrimitives::Plane::Self *>(a4)); }
 }
-namespace hkcdPlanarGeometryPrimitives { namespace Plane {
-  template <typename A1> inline int64_t getExactOffset(A1 a1) { return hkcdPlanarGeometryPrimitives::Plane::getExactOffset(g4_arg_cast<hkcdPlanarGeometryPrimitives::Plane::Self *>(a1), g4_arg_cast<hkSimdInt<128> *>(0)); }
-} }
 namespace hkcdStaticMeshTreeBase {
   template <typename A1, typename A2> inline void Construct(A1, A2) { hkcdStaticMeshTreeBase::Construct(); }
 }

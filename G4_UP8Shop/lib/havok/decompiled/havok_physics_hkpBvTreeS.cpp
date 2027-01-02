@@ -148,9 +148,12 @@ int hkpBvTreeStreamAgent::invalidateTim(int a1, int a2)
 // Function: hkpBvTreeStreamAgent::warpTime  (binary VA: 0x169c5f0)
 // Original: hkpBvTreeStreamAgent::warpTime
 // ----------------------------------------------------------------------------
-int hkpBvTreeStreamAgent::warpTime(int a1, int64_t a2, int a3)
+int hkpBvTreeStreamAgent::warpTime(hkpBvTreeStreamAgent::Self *self, float oldTime, float newTime, const void *input)
 {
-  return hkAgent1nMachine_WarpTime(a1 + 48, a2, HIDWORD(a2), a3);
+  return hkAgent1nMachine_WarpTime(
+    (uint32_t **)((char *)self + 48),
+    (int64_t)g4_pack64(oldTime, newTime),
+    (uint32_t *)const_cast<void *>(input));
 }
 
 // ----------------------------------------------------------------------------

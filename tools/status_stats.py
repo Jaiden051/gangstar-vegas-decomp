@@ -24,7 +24,28 @@ DEFAULT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXTS = (".c", ".cc", ".cpp")
 SCAN_EXTS = (".c", ".cc", ".cpp", ".h", ".hpp", ".inl")
 SF_DECL_RE = re.compile(r"\buint8_t\s+_g4_sf\s*\[")
-ZERO_SHIM_RE = re.compile(r"g4_arg_cast<[^>]+>\s*\(\s*0\s*\)")
+ZERO_SHIM_ARG_RE = re.compile(r"\s*\(\s*(?:0[uUlL]*|nullptr)\s*\)")
+
+
+def has_zero_fill_shim(line):
+    """Return True if line contains g4_arg_cast<...>(0|nullptr) with arbitrary nested <...>."""
+    idx = 0
+    while True:
+        pos = line.find("g4_arg_cast<", idx)
+        if pos == -1:
+            return False
+        i = pos + 12  # len("g4_arg_cast<")
+        depth = 1
+        while i < len(line) and depth > 0:
+            c = line[i]
+            if c == "<":
+                depth += 1
+            elif c == ">":
+                depth -= 1
+            i += 1
+        if depth == 0 and ZERO_SHIM_ARG_RE.match(line, i):
+            return True
+        idx = pos + 12
 
 
 def modules(root):
@@ -217,7 +238,7 @@ def compute_burndown(root, excluded=()):
                 if in_src_or_lib and "_g4_sf[" in text:
                     emulated_stack_frames += len(SF_DECL_RE.findall(text))
                 if is_header and "g4_arg_cast<" in text:
-                    hits = sum(1 for line in text.splitlines() if ZERO_SHIM_RE.search(line))
+                    hits = sum(1 for line in text.splitlines() if has_zero_fill_shim(line))
                     zero_fill_shims += hits
                     if is_dfd:
                         dfd_zero_fill_shims += hits

@@ -27677,7 +27677,7 @@ unsigned int sub_911830(glitch::os::Timer::Self *a1, const void *a2_ptr)
   {
     sub_9C8050(*(uint32_t *)(dword_20DDDC0 + 868), 1, 1, 0);
     v16 = sub_5F2A60();
-    sub_9CE370(v16, 0);
+    sub_9CE370(v16, 0.0f);
     if ( (uint8_t)sub_9878E0(a1) == 0 )
       goto LABEL_3;
   }
@@ -27687,7 +27687,7 @@ unsigned int sub_911830(glitch::os::Timer::Self *a1, const void *a2_ptr)
   }
   G4_VCALL<void>(a1, 720, 1);
   v17 = sub_5F2A60();
-  sub_9CE370(v17, 0);
+  sub_9CE370(v17, 0.0f);
 LABEL_3:
   sub_987370(a1);
   sub_987350(a1, 2);

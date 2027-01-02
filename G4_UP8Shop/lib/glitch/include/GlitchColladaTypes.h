@@ -1863,7 +1863,7 @@ public:
     static void setSkinMaxVertexWeightsCount();
     static int getSkinTechnique();
     static void DestroyDeleting(glitch::collada::ISkinnedMesh::Self *self);
-    static int releaseProcessBuffer( Self *self, glitch::video::IVideoDriver::Self *a2, char a3, int a4);
+    static int releaseProcessBuffer( Self *self, glitch::video::IVideoDriver::Self *a2, unsigned int a3);
     static glitch::collada::ISkinnedMesh::Self *getTransform( Self *self, const glitch::core::CMatrix4<float> *a2, int a3);
     static void Destroy(Self *self);
     static int initIsSkinningDirty(Self *self, bool a2);
@@ -1875,8 +1875,6 @@ public:
     template <typename A1, typename A2, typename A3, typename Extra1, typename... ExtraRest> static inline auto getTransform(A1 a1, A2 a2, A3 a3, Extra1, ExtraRest...) { return ::glitch::collada::ISkinnedMesh::getTransform(g4_arg_cast<glitch::collada::ISkinnedMesh::Self *>(a1), g4_arg_cast<const glitch::core::CMatrix4<float> *>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::ISkinnedMesh::Self *>::value && g4_can_pass<A2, bool>::value)), int>::type = 0> static inline auto initIsSkinningDirty(A1 a1, A2 a2) { return ::glitch::collada::ISkinnedMesh::initIsSkinningDirty(g4_arg_cast<glitch::collada::ISkinnedMesh::Self *>(a1), g4_arg_cast<bool>(a2)); }
     template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto initIsSkinningDirty(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::collada::ISkinnedMesh::initIsSkinningDirty(g4_arg_cast<glitch::collada::ISkinnedMesh::Self *>(a1), g4_arg_cast<bool>(a2)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::ISkinnedMesh::Self *>::value && g4_can_pass<A2, glitch::video::IVideoDriver::Self *>::value && g4_can_pass<A3, char>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline auto releaseProcessBuffer(A1 a1, A2 a2, A3 a3, A4 a4) { return ::glitch::collada::ISkinnedMesh::releaseProcessBuffer(g4_arg_cast<glitch::collada::ISkinnedMesh::Self *>(a1), g4_arg_cast<glitch::video::IVideoDriver::Self *>(a2), g4_arg_cast<char>(a3), g4_arg_cast<int>(a4)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename Extra1, typename... ExtraRest> static inline auto releaseProcessBuffer(A1 a1, A2 a2, A3 a3, A4 a4, Extra1, ExtraRest...) { return ::glitch::collada::ISkinnedMesh::releaseProcessBuffer(g4_arg_cast<glitch::collada::ISkinnedMesh::Self *>(a1), g4_arg_cast<glitch::video::IVideoDriver::Self *>(a2), g4_arg_cast<char>(a3), g4_arg_cast<int>(a4)); }
 };
 
 // glitch::collada::CSkinnedMesh (x86 _ZTV 0x206fda0, 156 B, sizeof=260, dsize=260, nv=260)

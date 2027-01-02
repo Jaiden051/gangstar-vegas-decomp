@@ -5357,10 +5357,9 @@ volatile int32_t *glitch::collada::CSkinnedMesh::skin(int a1, int a2, volatile i
 int glitch::collada::ISkinnedMesh::releaseProcessBuffer(
         glitch::collada::ISkinnedMesh::Self *self,
         glitch::video::IVideoDriver::Self *a2,
-        char a3,
-        int a4)
+        unsigned int a3)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_d04910)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_d04910)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, a3); // G4_PTR32
 }
 
 
@@ -5375,7 +5374,6 @@ int16_t glitch::collada::CSkinnedMesh::releaseProcessBuffer(
         unsigned int a3)
 {
   int v3;
-  int v5;
 
   v3 = *((uint32_t *)self + 10);
   if ( (v3 & 0x800) != 0 )
@@ -5389,7 +5387,7 @@ int16_t glitch::collada::CSkinnedMesh::releaseProcessBuffer(
     *((uint32_t *)self + 10) = v3;
   }
   if ( (v3 & 4) != 0 )
-    v3 = glitch::collada::ISkinnedMesh::releaseProcessBuffer(self, a2, a3, v5);
+    v3 = glitch::collada::ISkinnedMesh::releaseProcessBuffer(reinterpret_cast<glitch::collada::ISkinnedMesh::Self *>(self), a2, a3);
   return v3;
 }
 

@@ -149,7 +149,7 @@ public:
     static void Destroy(hkpBvAgent::Self *self);
     static int cleanup(hkpBvAgent::Self *self, hkpConstraintOwner::Self *a2);
     static int invalidateTim(int a1, int a2);
-    static int warpTime(int a1, int64_t a2, int a3);
+    static int warpTime(hkpBvAgent::Self *self, float oldTime, float newTime, const void *input);
     static int removePoint(hkpBvAgent::Self *self, uint16_t a2);
     static int commitPotential(hkpBvAgent::Self *self, uint16_t a2);
     static int createZombie(hkpBvAgent::Self *self, uint16_t a2);
@@ -216,7 +216,7 @@ public:
     static uint8_t m_useFastUpdate;
     static int cleanup(hkpBvTreeAgent::Self *self, hkpConstraintOwner::Self *a2);
     static int invalidateTim(int a1, int a2);
-    static int warpTime(int a1, int64_t a2, int a3);
+    static int warpTime(hkpBvTreeAgent::Self *self, float oldTime, float newTime, const void *input);
     static uint32_t * updateShapeCollectionFilter(hkpNullAgent::Self *a1, int a2, uint32_t *a3, uint32_t *a4, int a5);
     static void Destroy(hkpBvTreeAgent::Self *self);
     static void Destroy_ea170c410(hkpBvTreeAgent::Self *self);
@@ -238,7 +238,6 @@ public:
     static int getPenetrations(int a1, const hkTransformf::Self **a2, uint32_t *a3, uint32_t *a4, int a5);
     static int processCollision(hkpNullAgent::Self *a1, const hkTransformf::Self **a2, const hkTransformf::Self **a3, int a4, int a5);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpBvTreeAgent::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkpBvTreeAgent::Destroy(g4_arg_cast<hkpBvTreeAgent::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int64_t>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int warpTime(A1 a1, A2 a2, A3 a3) { return hkpBvTreeAgent::warpTime(g4_arg_cast<int>(a1), g4_arg_cast<int64_t>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpBvTreeAgent::Self *>::value && g4_can_pass<A2, hkpContactMgr::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2) { hkpBvTreeAgent::Construct(g4_arg_cast<hkpBvTreeAgent::Self *>(a1), g4_arg_cast<hkpContactMgr::Self *>(a2)); }
     template <typename A1, typename A2> static inline int registerAgent(A1 a1, A2) { return hkpBvTreeAgent::registerAgent(g4_arg_cast<hkpBvTreeAgent::Self *>(a1)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, const hkTransformf::Self **>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline int staticGetClosestPoints(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpBvTreeAgent::staticGetClosestPoints(g4_arg_cast<const hkTransformf::Self **>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4)); }
@@ -291,7 +290,7 @@ public:
     static int cleanup(hkpBvTreeStreamAgent::Self *self, hkpConstraintOwner::Self *a2);
     static int updateShapeCollectionFilter(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5);
     static int invalidateTim(int a1, int a2);
-    static int warpTime(int a1, int64_t a2, int a3);
+    static int warpTime(hkpBvTreeStreamAgent::Self *self, float oldTime, float newTime, const void *input);
     static void Destroy(hkpBvTreeStreamAgent::Self *self);
     static void Destroy_ea169cb30(hkpBvTreeStreamAgent::Self *self);
     static int Construct(uint32_t *a1, int a2, int a3, int *a4, int a5);
@@ -411,14 +410,13 @@ public:
     static void processCollision();
     static uint32_t * invalidateTim(uint32_t *a1);
     static hkpGskBaseAgent::Self * cleanup(hkpGskBaseAgent::Self *self);
-    static int warpTime(int a1, float a2, int a3);
+    static int warpTime(hkpGskBaseAgent::Self *self, float oldTime, float newTime, const void *input);
     static int getClosestPoints(int a1, int *a2, int *a3, int a4, int a5);
     static void Destroy_ea16beb10(hkpGskBaseAgent::Self *self);
     static void Construct(hkpGskBaseAgent::Self *self, const hkTransformf::Self **a2, const hkTransformf::Self **a3, hkpContactMgr::Self *a4);
     static float * calcSeparatingNormal(const hkTransformf::Self **self, const hkTransformf::Self **a2, const hkpCdBody::Self *a3, hkpGsk::Self *a4, hkpGsk::Self *a5);
     static char * getClosestPoint(char *a1, uint8_t *a2, int a3, int a4, int a5, int a6);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> static inline uint32_t * invalidateTim(A1 a1) { return hkpGskBaseAgent::invalidateTim(g4_arg_cast<uint32_t *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, float>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int warpTime(A1 a1, A2 a2, A3 a3) { return hkpGskBaseAgent::warpTime(g4_arg_cast<int>(a1), g4_arg_cast<float>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkpGskBaseAgent::Self *>::value && g4_can_pass<A2, const hkTransformf::Self **>::value && g4_can_pass<A3, const hkTransformf::Self **>::value && g4_can_pass<A4, hkpContactMgr::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2, A3 a3, A4 a4) { hkpGskBaseAgent::Construct(g4_arg_cast<hkpGskBaseAgent::Self *>(a1), g4_arg_cast<const hkTransformf::Self **>(a2), g4_arg_cast<const hkTransformf::Self **>(a3), g4_arg_cast<hkpContactMgr::Self *>(a4)); }
     template <typename... Args> static inline char * _getClosestPoint(Args... a) { return g4_recovered_call<char *, 6>(&g4r_16bef90, a...); }
 };
@@ -487,7 +485,7 @@ public:
     // Legacy decompiled static members & shims (zero-mangling-churn)
     static void Destroy(hkpConvexListAgent::Self *self);
     static uint32_t * invalidateTim(int a1, int a2);
-    static int warpTime(int a1, float a2, int64_t a3);
+    static int warpTime(hkpConvexListAgent::Self *self, float oldTime, float newTime, const void *input);
     static hkpGskfAgent::Self * removePoint(hkpConvexListAgent::Self *self, uint16_t a2);
     static hkpGskfAgent::Self * commitPotential(hkpConvexListAgent::Self *self, uint16_t a2);
     static void createZombie(hkpConvexListAgent::Self *self, uint16_t a2);
@@ -541,7 +539,7 @@ public:
     // Legacy decompiled static members & shims (zero-mangling-churn)
     static int cleanup(hkpListAgent::Self *self, hkpConstraintOwner::Self *a2);
     static int invalidateTim(int a1, int a2);
-    static int warpTime(int a1, int64_t a2, int a3);
+    static int warpTime(hkpListAgent::Self *self, float oldTime, float newTime, const void *input);
     static int updateShapeCollectionFilter(int a1, int a2, int *a3, int a4, int a5);
     static hkLifoAllocator::Self * processCollision(int a1, int a2, int *a3, int a4, int *a5);
     static void Destroy(hkpListAgent::Self *self);
@@ -920,7 +918,7 @@ public:
     // Legacy decompiled static members & shims (zero-mangling-churn)
     static int cleanup(hkpShapeCollectionAgent::Self *self, hkpConstraintOwner::Self *a2);
     static int invalidateTim(int a1, int a2);
-    static int warpTime(int a1, int64_t a2, int a3);
+    static int warpTime(hkpShapeCollectionAgent::Self *self, float oldTime, float newTime, const void *input);
     static int updateShapeCollectionFilter(uint32_t *a1, uint32_t *a2, int a3, int a4, int a5);
     static int staticGetPenetrations(uint32_t *a1, int a2, int a3, int a4);
     static int getPenetrations(int a1, uint32_t *a2, int *a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, uint32_t *a11, int a12, char a13);
@@ -1171,7 +1169,7 @@ public:
     // Legacy decompiled static members & shims (zero-mangling-churn)
     static int cleanup(hkpTransformAgent::Self *self, hkpConstraintOwner::Self *a2);
     static int invalidateTim(int a1, int a2);
-    static int warpTime(int a1, int64_t a2, int a3);
+    static int warpTime(hkpTransformAgent::Self *self, float oldTime, float newTime, const void *input);
     static int removePoint(hkpTransformAgent::Self *self, uint16_t a2);
     static int commitPotential(hkpTransformAgent::Self *self, uint16_t a2);
     static int createZombie(hkpTransformAgent::Self *self, uint16_t a2);

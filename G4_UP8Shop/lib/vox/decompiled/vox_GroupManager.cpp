@@ -638,7 +638,7 @@ int vox::GroupManager::Update(vox::GroupManager::Self *self, float a2)
 // Function: vox::GroupManager::Serialize  (binary VA: 0x10595f0)
 // Original: vox::GroupManager::Serialize
 // ----------------------------------------------------------------------------
-int vox::GroupManager::Serialize(int *a1, int a2, char a3)
+int vox::GroupManager::Serialize(int *a1, int a2, uint64_t a3)
 {
   int v3;
   int v4;

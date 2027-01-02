@@ -49,17 +49,14 @@ void glwebtools::Console::Destroy()
 }
 
 // ----------------------------------------------------------------------------
-// Function: glwebtools::Console::Print  (binary VA: 0x14054b0)
+// Function: glwebtools::Console::_Print  (binary VA: 0x14054b0)
 // Original: glwebtools::Console::_Print
 // ----------------------------------------------------------------------------
-glwebtools::Console::Self * glwebtools::Console::Print(glwebtools::Console::Self *self, unsigned int a2, const char *a3)
+int glwebtools::Console::_Print(unsigned int level, const char *fmt, va_list ap)
 {
-  glwebtools::Console::Self *result;
-
-  result = self;
-  if ( glwebtools::ConsoleImplInterface::s_logLevel >= (void *)(intptr_t)((unsigned int)(uintptr_t)(self)) )
-    return (glwebtools::Console::Self *)__android_log_vprint(7 - (uint32_t)(uintptr_t)(self), "GLWT", a2, a3);
-  return result;
+  if ( (uintptr_t)glwebtools::ConsoleImplInterface::s_logLevel >= level )
+    return __android_log_vprint(7 - (int)level, "GLWT", fmt, ap);
+  return (int)level;
 }
 
 

@@ -410,12 +410,15 @@ uint32_t * hkpConvexListAgent::invalidateTim(int a1, int a2)
 // Function: hkpConvexListAgent::warpTime  (binary VA: 0x16e9d60)
 // Original: hkpConvexListAgent::warpTime
 // ----------------------------------------------------------------------------
-int hkpConvexListAgent::warpTime(int a1, float a2, int64_t a3)
+int hkpConvexListAgent::warpTime(hkpConvexListAgent::Self *self, float oldTime, float newTime, const void *input)
 {
-  if ( *(uint8_t *)(a1 + 120) != 0 )
-    return hkpGskBaseAgent::warpTime(a1, a2, a3);
+  if ( *((uint8_t *)self + 120) != 0 )
+    return hkpGskBaseAgent::warpTime(reinterpret_cast<hkpGskBaseAgent::Self *>(self), oldTime, newTime, input);
   else
-    return hkAgent1nMachine_WarpTime(a1 + 48, LODWORD(a2), a3, HIDWORD(a3));
+    return hkAgent1nMachine_WarpTime(
+      (uint32_t **)((char *)self + 48),
+      (int64_t)g4_pack64(oldTime, newTime),
+      (uint32_t *)const_cast<void *>(input));
 }
 
 // ----------------------------------------------------------------------------

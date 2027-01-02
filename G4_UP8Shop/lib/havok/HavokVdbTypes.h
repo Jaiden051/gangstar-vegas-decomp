@@ -347,7 +347,6 @@ public:
     static int readGeometry(hkDisplaySerializeIStream::Self *self, hkGeometry::Self *a2);
     static int readHash(hkDisplaySerializeIStream::Self *self, uint64_t *a2);
     static int readAabb(hkDisplaySerializeIStream::Self *self, hkAabb::Self *a2);
-    template <typename A1> static inline int readVectorArray(A1 a1) { return hkDisplaySerializeIStream::readVectorArray(g4_arg_cast<hkDisplaySerializeIStream::Self *>(a1), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(0)); }
     template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, hkDisplaySerializeIStream::Self *>::value && std::is_same<A2, hkVector4f::Self *>::value), int>::type = 0> static inline int readQuadVector4(A1 a1, A2 a2) { return hkDisplaySerializeIStream::readQuadVector4(g4_arg_cast<hkDisplaySerializeIStream::Self *>(a1), g4_arg_cast<hkVector4f::Self *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkDisplaySerializeIStream::Self *>::value && g4_can_pass<A2, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>::value)), int>::type = 0> static inline int readVectorArray(A1 a1, A2 a2) { return hkDisplaySerializeIStream::readVectorArray(g4_arg_cast<hkDisplaySerializeIStream::Self *>(a1), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(a2)); }
 };
@@ -374,7 +373,6 @@ public:
     static uint8_t * writeAabb(hkDisplaySerializeOStream::Self *self, const hkAabb::Self *a2);
     static void (**Construct( uint32_t *a1, int a2))(Self * self);
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkDisplaySerializeOStream::Self *>::value && g4_can_pass<A2, hkStreamWriter::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2) { hkDisplaySerializeOStream::Construct(g4_arg_cast<hkDisplaySerializeOStream::Self *>(a1), g4_arg_cast<hkStreamWriter::Self *>(a2)); }
-    template <typename A1> static inline uint8_t * writeVectorArray(A1 a1) { return hkDisplaySerializeOStream::writeVectorArray(g4_arg_cast<hkDisplaySerializeOStream::Self *>(a1), g4_arg_cast<const hkArrayBase<hkVector4f::Self> *>(0)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkDisplaySerializeOStream::Self *>::value && g4_can_pass<A2, const hkArrayBase<hkVector4f::Self> *>::value)), int>::type = 0> static inline uint8_t * writeVectorArray(A1 a1, A2 a2) { return hkDisplaySerializeOStream::writeVectorArray(g4_arg_cast<hkDisplaySerializeOStream::Self *>(a1), g4_arg_cast<const hkArrayBase<hkVector4f::Self> *>(a2)); }
 };
 
