@@ -733,22 +733,16 @@ int chatv2::Connectivity::HTTPRequest::OnHTTPResponseReceivedHandler(int a1, int
   int (*v7)(int, int *);
   volatile int32_t *v8;
   int (*v9)(int, int *);
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef volatile int32_t *_g4_t_v12;
-  typedef int (**_g4_t_v13)(std::exception *);
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (15u + sizeof(_g4_t_v10)) > _g4_s0 ? (15u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v11)) > _g4_s1 ? (20u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v12)) > _g4_s2 ? (24u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v13)) > _g4_s3 ? (28u + sizeof(_g4_t_v13)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 15u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 20u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 24u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 28u);
+  uint8_t alloc_err;
+  int err_str;
+  struct {
+    int px;
+    volatile int32_t *pn;
+  } resp_sp;
+  struct {
+    int (**vtable)(std::exception *);
+    int msg;
+  } exc;
 
   result = a1;
   v3 = *(uint32_t *)(a1 + 204);
@@ -762,29 +756,29 @@ int chatv2::Connectivity::HTTPRequest::OnHTTPResponseReceivedHandler(int a1, int
       v6 = *(uint32_t *)(a1 + 204);
       if ( v6 == 0 )
       {
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10) + 1, "call to empty boost::function", (int)(uintptr_t)(&v10));
-        sub_19042E0(&v13, (char *)&v10 + 1);
-        g4_std::string::Destroy((char *)&v10 + 1);
-        v13 = (int (**)(std::exception *))(uintptr_t)(((uint32_t)(uintptr_t)&off_20495A8));
+        g4_std::string::construct_from_cstr((int)(uintptr_t)(&err_str), "call to empty boost::function", (int)(uintptr_t)(&alloc_err));
+        sub_19042E0(&exc, &err_str);
+        g4_std::string::Destroy(&err_str);
+        exc.vtable = (int (**)(std::exception *))(uintptr_t)(((uint32_t)(uintptr_t)&off_20495A8));
         std::terminate();
       }
-      v11 = v5;
+      resp_sp.px = v5;
       v7 = *(int (**)(int, int *))((v6 & 0xFFFFFFFE) + 4);
-      v12 = v4;
+      resp_sp.pn = v4;
       __sync_add_and_fetch(v4 + 1, 1);
-      result = v7(a1 + 208, &v11);
+      result = v7(a1 + 208, &resp_sp.px);
     }
     else
     {
-      v11 = *a2;
+      resp_sp.px = *a2;
       v9 = *(int (**)(int, int *))((v3 & 0xFFFFFFFE) + 4);
-      v12 = nullptr;
-      result = v9(a1 + 208, &v11);
+      resp_sp.pn = nullptr;
+      result = v9(a1 + 208, &resp_sp.px);
     }
-    v8 = v12;
-    if ( v12 != nullptr )
+    v8 = resp_sp.pn;
+    if ( resp_sp.pn != nullptr )
     {
-      result = __sync_fetch_and_add(v12 + 1, 0xFFFFFFFF);
+      result = __sync_fetch_and_add(v8 + 1, 0xFFFFFFFF);
       if ( result == 1 )
       {
         result = G4_VCALL<int>(v8, 8);
@@ -1739,177 +1733,91 @@ chatv2::Connectivity::HTTPResponse::Self * chatv2::Connectivity::HTTPResponse::T
   char v31;
   int v32;
   int v33;
-  typedef char _g4_t_v34;
-  typedef char _g4_t_v35;
-  typedef chatv2::Connectivity::HTTPResponse::Self *_g4_t_v36;
-  typedef size_t *_g4_t_v37;
-  typedef size_t *_g4_t_v38;
-  typedef size_t _g4_t_v39;
-  typedef const char *_g4_t_v40;
-  typedef const char *_g4_t_v41;
-  typedef const char *_g4_t_v42;
-  typedef const char *_g4_t_v43;
-  typedef const char *_g4_t_v44;
-  typedef const char *_g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef size_t _g4_t_v47;
-  typedef size_t _g4_t_v48;
-  typedef size_t _g4_t_v49;
-  typedef size_t _g4_t_v50;
-  typedef int _g4_t_v51;
-  typedef size_t _g4_t_v52;
-  typedef int _g4_t_v53[3];
-  typedef uint32_t _g4_t_v54[4];
-  typedef int _g4_t_v55[4];
-  typedef int _g4_t_v56[4];
-  typedef uint32_t _g4_t_v57[4];
-  typedef int _g4_t_v58;
-  typedef int _g4_t_v59;
-  typedef volatile int32_t *_g4_t_v60;
-  typedef volatile int32_t *_g4_t_v61;
-  typedef int (**_g4_t_v62)(int);
-  typedef uint32_t _g4_t_v63[3];
-  typedef uint8_t *_g4_t_v64;
-  typedef uint8_t *_g4_t_v65;
-  typedef uint8_t *_g4_t_v66;
-  typedef int _g4_t_v67;
-  typedef uint32_t _g4_t_v68[2];
-  typedef volatile int32_t *_g4_t_v69;
-  typedef uint32_t _g4_t_v70[29];
-  typedef int16_t _g4_t_v71;
-  typedef int _g4_t_v72;
-  typedef int _g4_t_v73;
-  typedef int _g4_t_v74;
-  typedef int _g4_t_v75;
-  enum : size_t {
-    _g4_s0 = 400u,
-    _g4_s1 = (4u + sizeof(_g4_t_v34)) > _g4_s0 ? (4u + sizeof(_g4_t_v34)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v35)) > _g4_s1 ? (4u + sizeof(_g4_t_v35)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v36)) > _g4_s2 ? (4u + sizeof(_g4_t_v36)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v37)) > _g4_s3 ? (8u + sizeof(_g4_t_v37)) : _g4_s3,
-    _g4_s5 = (8u + sizeof(_g4_t_v38)) > _g4_s4 ? (8u + sizeof(_g4_t_v38)) : _g4_s4,
-    _g4_s6 = (8u + sizeof(_g4_t_v39)) > _g4_s5 ? (8u + sizeof(_g4_t_v39)) : _g4_s5,
-    _g4_s7 = (8u + sizeof(_g4_t_v40)) > _g4_s6 ? (8u + sizeof(_g4_t_v40)) : _g4_s6,
-    _g4_s8 = (8u + sizeof(_g4_t_v41)) > _g4_s7 ? (8u + sizeof(_g4_t_v41)) : _g4_s7,
-    _g4_s9 = (8u + sizeof(_g4_t_v42)) > _g4_s8 ? (8u + sizeof(_g4_t_v42)) : _g4_s8,
-    _g4_s10 = (8u + sizeof(_g4_t_v43)) > _g4_s9 ? (8u + sizeof(_g4_t_v43)) : _g4_s9,
-    _g4_s11 = (8u + sizeof(_g4_t_v44)) > _g4_s10 ? (8u + sizeof(_g4_t_v44)) : _g4_s10,
-    _g4_s12 = (12u + sizeof(_g4_t_v45)) > _g4_s11 ? (12u + sizeof(_g4_t_v45)) : _g4_s11,
-    _g4_s13 = (16u + sizeof(_g4_t_v46)) > _g4_s12 ? (16u + sizeof(_g4_t_v46)) : _g4_s12,
-    _g4_s14 = (20u + sizeof(_g4_t_v47)) > _g4_s13 ? (20u + sizeof(_g4_t_v47)) : _g4_s13,
-    _g4_s15 = (20u + sizeof(_g4_t_v48)) > _g4_s14 ? (20u + sizeof(_g4_t_v48)) : _g4_s14,
-    _g4_s16 = (20u + sizeof(_g4_t_v49)) > _g4_s15 ? (20u + sizeof(_g4_t_v49)) : _g4_s15,
-    _g4_s17 = (24u + sizeof(_g4_t_v50)) > _g4_s16 ? (24u + sizeof(_g4_t_v50)) : _g4_s16,
-    _g4_s18 = (24u + sizeof(_g4_t_v51)) > _g4_s17 ? (24u + sizeof(_g4_t_v51)) : _g4_s17,
-    _g4_s19 = (24u + sizeof(_g4_t_v52)) > _g4_s18 ? (24u + sizeof(_g4_t_v52)) : _g4_s18,
-    _g4_s20 = (32u + sizeof(_g4_t_v53)) > _g4_s19 ? (32u + sizeof(_g4_t_v53)) : _g4_s19,
-    _g4_s21 = (44u + sizeof(_g4_t_v54)) > _g4_s20 ? (44u + sizeof(_g4_t_v54)) : _g4_s20,
-    _g4_s22 = (60u + sizeof(_g4_t_v55)) > _g4_s21 ? (60u + sizeof(_g4_t_v55)) : _g4_s21,
-    _g4_s23 = (76u + sizeof(_g4_t_v56)) > _g4_s22 ? (76u + sizeof(_g4_t_v56)) : _g4_s22,
-    _g4_s24 = (92u + sizeof(_g4_t_v57)) > _g4_s23 ? (92u + sizeof(_g4_t_v57)) : _g4_s23,
-    _g4_s25 = (108u + sizeof(_g4_t_v58)) > _g4_s24 ? (108u + sizeof(_g4_t_v58)) : _g4_s24,
-    _g4_s26 = (112u + sizeof(_g4_t_v59)) > _g4_s25 ? (112u + sizeof(_g4_t_v59)) : _g4_s25,
-    _g4_s27 = (116u + sizeof(_g4_t_v60)) > _g4_s26 ? (116u + sizeof(_g4_t_v60)) : _g4_s26,
-    _g4_s28 = (120u + sizeof(_g4_t_v61)) > _g4_s27 ? (120u + sizeof(_g4_t_v61)) : _g4_s27,
-    _g4_s29 = (124u + sizeof(_g4_t_v62)) > _g4_s28 ? (124u + sizeof(_g4_t_v62)) : _g4_s28,
-    _g4_s30 = (128u + sizeof(_g4_t_v63)) > _g4_s29 ? (128u + sizeof(_g4_t_v63)) : _g4_s29,
-    _g4_s31 = (140u + sizeof(_g4_t_v64)) > _g4_s30 ? (140u + sizeof(_g4_t_v64)) : _g4_s30,
-    _g4_s32 = (144u + sizeof(_g4_t_v65)) > _g4_s31 ? (144u + sizeof(_g4_t_v65)) : _g4_s31,
-    _g4_s33 = (148u + sizeof(_g4_t_v66)) > _g4_s32 ? (148u + sizeof(_g4_t_v66)) : _g4_s32,
-    _g4_s34 = (152u + sizeof(_g4_t_v67)) > _g4_s33 ? (152u + sizeof(_g4_t_v67)) : _g4_s33,
-    _g4_s35 = (156u + sizeof(_g4_t_v68)) > _g4_s34 ? (156u + sizeof(_g4_t_v68)) : _g4_s34,
-    _g4_s36 = (164u + sizeof(_g4_t_v69)) > _g4_s35 ? (164u + sizeof(_g4_t_v69)) : _g4_s35,
-    _g4_s37 = (168u + sizeof(_g4_t_v70)) > _g4_s36 ? (168u + sizeof(_g4_t_v70)) : _g4_s36,
-    _g4_s38 = (284u + sizeof(_g4_t_v71)) > _g4_s37 ? (284u + sizeof(_g4_t_v71)) : _g4_s37,
-    _g4_s39 = (288u + sizeof(_g4_t_v72)) > _g4_s38 ? (288u + sizeof(_g4_t_v72)) : _g4_s38,
-    _g4_s40 = (292u + sizeof(_g4_t_v73)) > _g4_s39 ? (292u + sizeof(_g4_t_v73)) : _g4_s39,
-    _g4_s41 = (296u + sizeof(_g4_t_v74)) > _g4_s40 ? (296u + sizeof(_g4_t_v74)) : _g4_s40,
-    _g4_s42 = (300u + sizeof(_g4_t_v75)) > _g4_s41 ? (300u + sizeof(_g4_t_v75)) : _g4_s41
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s42];
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 4u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 4u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 4u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 8u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 8u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 8u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 8u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 8u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 8u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 8u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 8u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 12u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 16u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 20u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 20u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 20u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 24u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 24u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 24u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 32u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 44u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 60u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 76u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 92u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 108u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 112u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 116u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 120u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 124u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 128u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 140u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 144u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 148u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 152u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 156u);
-  _g4_t_v69 &v69 = *reinterpret_cast<_g4_t_v69 *>(_g4_sf + 164u);
-  _g4_t_v70 &v70 = *reinterpret_cast<_g4_t_v70 *>(_g4_sf + 168u);
-  _g4_t_v71 &v71 = *reinterpret_cast<_g4_t_v71 *>(_g4_sf + 284u);
-  _g4_t_v72 &v72 = *reinterpret_cast<_g4_t_v72 *>(_g4_sf + 288u);
-  _g4_t_v73 &v73 = *reinterpret_cast<_g4_t_v73 *>(_g4_sf + 292u);
-  _g4_t_v74 &v74 = *reinterpret_cast<_g4_t_v74 *>(_g4_sf + 296u);
-  _g4_t_v75 &v75 = *reinterpret_cast<_g4_t_v75 *>(_g4_sf + 300u);
+  char v34;
+  char v35;
+  chatv2::Connectivity::HTTPResponse::Self *v36;
+  size_t *v37;
+  size_t *v38;
+  size_t v39;
+  const char *v40;
+  const char *v41;
+  const char *v42;
+  const char *v43;
+  const char *v44;
+  const char *v45;
+  int v46;
+  size_t v47;
+  size_t v48;
+  size_t v49;
+  size_t v50;
+  int v51;
+  size_t v52;
+  uint8_t alloc_tag;
+  uint32_t v54;
+  int v55;
+  int v56;
+  uint32_t v57;
+  int v58;
+  int v59;
+  volatile int32_t *v60;
+  volatile int32_t *v61;
+  struct OStringStreamObj {
+    int (**v62)(int);
+    uint32_t v63[3];
+    uint8_t *v64;
+    uint8_t *v65;
+    uint8_t *v66;
+    int v67;
+    uint32_t v68[2];
+    volatile int32_t *v69;
+    uint32_t v70[29];
+    int16_t v71;
+    int v72;
+    int v73;
+    int v74;
+    int v75;
+  } oss;
 
   v2 = (volatile int32_t *)&dword_213B814;
   *(uint32_t *)self = (uint32_t)(uintptr_t)(&dword_213B814);
-  sub_1900810(v70);
-  v70[28] = 0;
-  v71 = 0;
-  v72 = 0;
-  v73 = 0;
-  v74 = 0;
-  v70[0] = (uint32_t)(uintptr_t)(&off_20AA2C0);
-  v75 = 0;
-  v62 = (int (**)(int))(uintptr_t)(&off_20AAE6C);
-  *(uint32_t *)((char *)&v63[-1] + (uint32_t)*(&off_20AAE6C - 3)) = (uint32_t)(uintptr_t)(&off_20AAE80);
-  sub_19119D0((char *)&v63[-1] + (uint32_t)(uintptr_t)(*(v62 - 3)), 0);
-  v63[1] = 0;
-  v63[2] = 0;
-  v64 = nullptr;
-  v65 = nullptr;
-  v66 = nullptr;
-  v67 = 0;
-  v62 = (int (**)(int))(uintptr_t)(&off_20AAEAC);
-  v70[0] = (uint32_t)(uintptr_t)(&off_20AAEC0);
-  v63[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
-  sub_1903A70(v68);
-  v68[1] = 16;
-  v69 = (volatile int32_t *)&dword_213B814;
-  v63[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-  sub_19119D0(v70, v63);
-  g4_std::ostream::op_shl_int(&v62, *a2);
-  v54[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-  if ( v66 != nullptr )
+  sub_1900810(oss.v70);
+  oss.v70[28] = 0;
+  oss.v71 = 0;
+  oss.v72 = 0;
+  oss.v73 = 0;
+  oss.v74 = 0;
+  oss.v70[0] = (uint32_t)(uintptr_t)(&off_20AA2C0);
+  oss.v75 = 0;
+  oss.v62 = (int (**)(int))(uintptr_t)(&off_20AAE6C);
+  *(uint32_t *)((char *)&oss.v62 + (uint32_t)*(&off_20AAE6C - 3)) = (uint32_t)(uintptr_t)(&off_20AAE80);
+  sub_19119D0((char *)&oss.v62 + (uint32_t)(uintptr_t)(*(oss.v62 - 3)), 0);
+  oss.v63[1] = 0;
+  oss.v63[2] = 0;
+  oss.v64 = nullptr;
+  oss.v65 = nullptr;
+  oss.v66 = nullptr;
+  oss.v67 = 0;
+  oss.v62 = (int (**)(int))(uintptr_t)(&off_20AAEAC);
+  oss.v70[0] = (uint32_t)(uintptr_t)(&off_20AAEC0);
+  oss.v63[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
+  sub_1903A70(oss.v68);
+  oss.v68[1] = 16;
+  oss.v69 = (volatile int32_t *)&dword_213B814;
+  oss.v63[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
+  sub_19119D0(oss.v70, oss.v63);
+  g4_std::ostream::op_shl_int(&oss.v62, *a2);
+  v54 = (uint32_t)(uintptr_t)(&dword_213B814);
+  if ( oss.v66 != nullptr )
   {
-    v3 = v65;
-    if ( v66 > v64 )
+    v3 = oss.v65;
+    if ( oss.v66 > oss.v64 )
     {
-      if ( v66 == v65 )
+      if ( oss.v66 == oss.v65 )
         goto LABEL_9;
-      if ( v65 != nullptr )
+      if ( oss.v65 != nullptr )
       {
-        v47 = v66 - v65;
-        v4 = (uint32_t *)sub_1938930(v66 - v65, 0);
+        v47 = oss.v66 - oss.v65;
+        v4 = (uint32_t *)sub_1938930(oss.v66 - oss.v65, 0);
         v5 = (size_t *)(v4);
         v2 = (volatile int32_t *)(v4 + 3);
         if ( v47 == 1 )
@@ -1930,7 +1838,7 @@ chatv2::Connectivity::HTTPResponse::Self * chatv2::Connectivity::HTTPResponse::T
         }
 LABEL_9:
         v61 = v2;
-        g4_std::string::assign_str(v54, &v61);
+        g4_std::string::assign_str(&v54, &v61);
         v6 = v61 - 3;
         if ( v61 - 3 == (volatile int32_t *)(uintptr_t)(dword_213B808) || __sync_fetch_and_add(v61 - 1, 0xFFFFFFFF) > 0 )
           goto LABEL_19;
@@ -1939,11 +1847,11 @@ LABEL_9:
 LABEL_68:
       sub_18FFFD0("basic_string::_S_construct null not valid");
     }
-    if ( v64 == v65 )
+    if ( oss.v64 == oss.v65 )
     {
 LABEL_18:
       v60 = v2;
-      g4_std::string::assign_str(v54, &v60);
+      g4_std::string::assign_str(&v54, &v60);
       v6 = v60 - 3;
       if ( v60 - 3 == (volatile int32_t *)(uintptr_t)(dword_213B808) || __sync_fetch_and_add(v60 - 1, 0xFFFFFFFF) > 0 )
         goto LABEL_19;
@@ -1951,10 +1859,10 @@ LABEL_11:
       g4_std::string::Rep::M_destroy((void *)v6);
       goto LABEL_19;
     }
-    if ( v65 != nullptr )
+    if ( oss.v65 != nullptr )
     {
-      v48 = v64 - v65;
-      v7 = (size_t *)sub_1938930(v64 - v65, 0);
+      v48 = oss.v64 - oss.v65;
+      v7 = (size_t *)sub_1938930(oss.v64 - oss.v65, 0);
       v2 = (volatile int32_t *)(v7 + 3);
       if ( v48 == 1 )
       {
@@ -1971,7 +1879,7 @@ LABEL_16:
     }
     else
     {
-      if ( v64 != nullptr )
+      if ( oss.v64 != nullptr )
         goto LABEL_68;
       v7 = (size_t *)sub_1938930(0, 0);
       v2 = (volatile int32_t *)(v7 + 3);
@@ -1982,33 +1890,33 @@ LABEL_16:
     v7 = v38;
     goto LABEL_16;
   }
-  g4_std::string::assign_str(v54, &v69);
+  g4_std::string::assign_str(&v54, &oss.v69);
 LABEL_19:
-  v55[0] = (int)(uintptr_t)(&dword_213B814);
-  sub_1939B80(v55, *(uint32_t *)(v54[0] - 12) + 28);
-  g4_std::string::append((int)(uintptr_t)(v55), "HTTP Response: Status code: ", 0x1Cu);
-  g4_std::string::append_str(v55, v54);
-  g4_std::string::assign_str(self, v55);
-  v8 = (void *)(v55[0] - 12);
-  if ( (uint32_t *)(v55[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v55[0] - 4), 0xFFFFFFFF) <= 0 )
+  v55 = (int)(uintptr_t)(&dword_213B814);
+  sub_1939B80(&v55, *(uint32_t *)(v54 - 12) + 28);
+  g4_std::string::append((int)(uintptr_t)(&v55), "HTTP Response: Status code: ", 0x1Cu);
+  g4_std::string::append_str(&v55, &v54);
+  g4_std::string::assign_str(self, &v55);
+  v8 = (void *)(v55 - 12);
+  if ( (uint32_t *)(v55 - 12) != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(v55 - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v8);
   }
-  v9 = (void *)(v54[0] - 12);
-  if ( (uint32_t *)(v54[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v54[0] - 4), 0xFFFFFFFF) <= 0 )
+  v9 = (void *)(v54 - 12);
+  if ( (uint32_t *)(v54 - 12) != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(v54 - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v9);
   }
-  v56[0] = (int)(uintptr_t)(&dword_213B814);
-  sub_1939B80(v56, *(uint32_t *)(a2[2] - 12) + 10);
-  g4_std::string::append((int)(uintptr_t)(v56), "; Content:", 0xAu);
-  g4_std::string::append_str(v56, a2 + 2);
-  g4_std::string::append_str(self, v56);
-  v10 = (void *)(v56[0] - 12);
-  if ( (uint32_t *)(v56[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v56[0] - 4), 0xFFFFFFFF) <= 0 )
+  v56 = (int)(uintptr_t)(&dword_213B814);
+  sub_1939B80(&v56, *(uint32_t *)(a2[2] - 12) + 10);
+  g4_std::string::append((int)(uintptr_t)(&v56), "; Content:", 0xAu);
+  g4_std::string::append_str(&v56, a2 + 2);
+  g4_std::string::append_str(self, &v56);
+  v10 = (void *)(v56 - 12);
+  if ( (uint32_t *)(v56 - 12) != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(v56 - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v10);
   }
@@ -2175,45 +2083,45 @@ LABEL_28:
   sub_1939D80((int)(uintptr_t)(&v58), v11, 0);
 LABEL_40:
   sub_1939D80((int)(uintptr_t)(&v58), v11, 0);
-  g4_std::string::construct_copy(v57, &v58);
+  g4_std::string::construct_copy(&v57, &v58);
   v22 = (void *)(v58 - 12);
   if ( (uint32_t *)(v58 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v58 - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v22);
   }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v59), "ChatLib", (int)(uintptr_t)(v53));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v59), "ChatLib", (int)(uintptr_t)(&alloc_tag));
   chatv2::Utils::Log(
     3,
     0,
     &v59,
     "F:/G4/G4_UP8Shop/lib/ChatLibv2/source/ChatLibv2/Connectivity/HTTPResponse.cpp",
     64,
-    v57);
+    &v57);
   v23 = (void *)(v59 - 12);
   if ( (uint32_t *)(v59 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v59 - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v23);
   }
-  v24 = (void *)(v57[0] - 12);
-  if ( (uint32_t *)(v57[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v57[0] - 4), 0xFFFFFFFF) <= 0 )
+  v24 = (void *)(v57 - 12);
+  if ( (uint32_t *)(v57 - 12) != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(v57 - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v24);
   }
-  v62 = (int (**)(int))(uintptr_t)(&off_20AAEAC);
-  v70[0] = (uint32_t)(uintptr_t)(&off_20AAEC0);
-  v63[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-  v25 = v69 - 3;
-  if ( v69 - 3 != (volatile int32_t *)(uintptr_t)(dword_213B808) && __sync_fetch_and_add(v69 - 1, 0xFFFFFFFF) <= 0 )
+  oss.v62 = (int (**)(int))(uintptr_t)(&off_20AAEAC);
+  oss.v70[0] = (uint32_t)(uintptr_t)(&off_20AAEC0);
+  oss.v63[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
+  v25 = oss.v69 - 3;
+  if ( oss.v69 - 3 != (volatile int32_t *)(uintptr_t)(dword_213B808) && __sync_fetch_and_add(oss.v69 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy((void *)v25);
-  v63[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
-  sub_1902180(v68);
-  v62 = (int (**)(int))(uintptr_t)(&off_20AAE6C);
-  *(uint32_t *)((char *)&v63[-1] + (uint32_t)*(&off_20AAE6C - 3)) = (uint32_t)(uintptr_t)(&off_20AAE80);
-  v70[0] = (uint32_t)(uintptr_t)(&off_20AA2C0);
-  sub_1900B90(v70);
+  oss.v63[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
+  sub_1902180(oss.v68);
+  oss.v62 = (int (**)(int))(uintptr_t)(&off_20AAE6C);
+  *(uint32_t *)((char *)&oss.v62 + (uint32_t)*(&off_20AAE6C - 3)) = (uint32_t)(uintptr_t)(&off_20AAE80);
+  oss.v70[0] = (uint32_t)(uintptr_t)(&off_20AA2C0);
+  sub_1900B90(oss.v70);
   return self;
 }
 
@@ -2997,55 +2905,23 @@ int (*chatv2::Connectivity::TCPClient::DoWrite(
   chatv2::Connectivity::IClient::Self *v13;
   int v14;
   int v15;
-  typedef void *_g4_t_src;
-  typedef int _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef uint8_t *_g4_t_dest;
-  typedef void (*_g4_t_v25)(int, void **, unsigned int *);
-  typedef char *_g4_t_v26;
-  typedef size_t _g4_t_v27;
-  typedef uint32_t _g4_t_v28[3];
-  typedef unsigned int _g4_t_v29;
-  typedef uint32_t _g4_t_v30[10];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (8u + sizeof(_g4_t_src)) > _g4_s0 ? (8u + sizeof(_g4_t_src)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v17)) > _g4_s1 ? (12u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v18)) > _g4_s2 ? (12u + sizeof(_g4_t_v18)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v19)) > _g4_s3 ? (12u + sizeof(_g4_t_v19)) : _g4_s3,
-    _g4_s5 = (12u + sizeof(_g4_t_v20)) > _g4_s4 ? (12u + sizeof(_g4_t_v20)) : _g4_s4,
-    _g4_s6 = (16u + sizeof(_g4_t_v21)) > _g4_s5 ? (16u + sizeof(_g4_t_v21)) : _g4_s5,
-    _g4_s7 = (16u + sizeof(_g4_t_v22)) > _g4_s6 ? (16u + sizeof(_g4_t_v22)) : _g4_s6,
-    _g4_s8 = (16u + sizeof(_g4_t_v23)) > _g4_s7 ? (16u + sizeof(_g4_t_v23)) : _g4_s7,
-    _g4_s9 = (20u + sizeof(_g4_t_dest)) > _g4_s8 ? (20u + sizeof(_g4_t_dest)) : _g4_s8,
-    _g4_s10 = (20u + sizeof(_g4_t_v25)) > _g4_s9 ? (20u + sizeof(_g4_t_v25)) : _g4_s9,
-    _g4_s11 = (24u + sizeof(_g4_t_v26)) > _g4_s10 ? (24u + sizeof(_g4_t_v26)) : _g4_s10,
-    _g4_s12 = (28u + sizeof(_g4_t_v27)) > _g4_s11 ? (28u + sizeof(_g4_t_v27)) : _g4_s11,
-    _g4_s13 = (52u + sizeof(_g4_t_v28)) > _g4_s12 ? (52u + sizeof(_g4_t_v28)) : _g4_s12,
-    _g4_s14 = (64u + sizeof(_g4_t_v29)) > _g4_s13 ? (64u + sizeof(_g4_t_v29)) : _g4_s13,
-    _g4_s15 = (68u + sizeof(_g4_t_v30)) > _g4_s14 ? (68u + sizeof(_g4_t_v30)) : _g4_s14
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_src &src = *reinterpret_cast<_g4_t_src *>(_g4_sf + 8u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 12u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 12u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 12u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 12u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 16u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 16u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 16u);
-  _g4_t_dest &dest = *reinterpret_cast<_g4_t_dest *>(_g4_sf + 20u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 20u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 24u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 28u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 52u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 64u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 68u);
+  void *src;
+  int v17;
+  int v18;
+  int v19;
+  int v20;
+  int v21;
+  int v22;
+  int v23;
+  uint8_t *dest;
+  void (*v25)(int, void **, unsigned int *);
+  char *v26;
+  size_t v27;
+  uint32_t v28[3];
+  struct {
+    unsigned int vtable;
+    uint32_t functor[3];
+  } fn;
 
   result = (int (*)(uint32_t *, uint32_t *, int))chatv2::Connectivity::IClient::GetState(a1);
   if ( result == (int (*)(uint32_t *, uint32_t *, int))((char *)&dword_0 + 1) )
@@ -3142,22 +3018,22 @@ int (*chatv2::Connectivity::TCPClient::DoWrite(
     v15 = v28[1];
     v23 = v28[0];
     v20 = v28[2];
-    v29 = 0;
+    fn.vtable = 0;
     if ( (uint8_t)sub_59D630() == 0 )
     {
-      v30[0] = v23;
-      v30[1] = v15;
-      v30[2] = v20;
-      v29 = (unsigned int)(uintptr_t)(g4_fnstatic_b719f5d536)
+      fn.functor[0] = v23;
+      fn.functor[1] = v15;
+      fn.functor[2] = v20;
+      fn.vtable = (unsigned int)(uintptr_t)(g4_fnstatic_b719f5d536)
           + 1;
     }
-    v25(v14, v3, &v29);
-    result = (int (*)(uint32_t *, uint32_t *, int))v29;
-    if ( v29 != 0 && (v29 & 1) == 0 )
+    v25(v14, v3, &fn.vtable);
+    result = (int (*)(uint32_t *, uint32_t *, int))fn.vtable;
+    if ( fn.vtable != 0 && (fn.vtable & 1) == 0 )
     {
-      result = *(int (**)(uint32_t *, uint32_t *, int))(v29 & 0xFFFFFFFE);
+      result = *(int (**)(uint32_t *, uint32_t *, int))(fn.vtable & 0xFFFFFFFE);
       if ( result != nullptr )
-        return (int (*)(uint32_t *, uint32_t *, int))result(v30, v30, 2);
+        return (int (*)(uint32_t *, uint32_t *, int))result(fn.functor, fn.functor, 2);
     }
   }
   return result;
@@ -3547,100 +3423,38 @@ int chatv2::Connectivity::HTTPClient::SetContent(uint32_t *a1, int a2)
   chatv2::Connectivity::HTTPResponse::Self **v41;
   int v42;
   int v43;
-  typedef size_t _g4_t_v44;
-  typedef chatv2::Connectivity::HTTPResponse::Self *_g4_t_v45;
-  typedef char _g4_t_v46;
-  typedef char _g4_t_v47;
-  typedef chatv2::Connectivity::HTTPResponse::Self *_g4_t_v48;
-  typedef int _g4_t_v49;
-  typedef chatv2::Connectivity::HTTPResponse::Self **_g4_t_v50;
-  typedef int _g4_t_v51;
-  typedef uint32_t *_g4_t_v52;
-  typedef chatv2::Connectivity::HTTPResponse::Self *_g4_t_v53;
-  typedef chatv2::Connectivity::HTTPResponse::Self *_g4_t_v54;
-  typedef uint8_t *_g4_t_v55;
-  typedef size_t _g4_t_v56;
-  typedef unsigned int _g4_t_v57;
-  typedef int _g4_t_v58;
-  typedef int _g4_t_v59;
-  typedef int _g4_t_v60;
-  typedef size_t _g4_t_v61;
-  typedef int _g4_t_v62;
-  typedef const char *_g4_t_v63;
-  typedef size_t _g4_t_v64;
-  typedef int _g4_t_v65;
-  typedef int _g4_t_v66;
-  typedef uint32_t *_g4_t_v67;
-  typedef uint32_t _g4_t_v68[4];
-  typedef int _g4_t_v69[3];
-  typedef int _g4_t_v70;
-  typedef uint32_t _g4_t_v71[2];
-  typedef chatv2::Connectivity::HTTPResponse::Self *_g4_t_v72;
-  typedef int _g4_t_v73[4];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (8u + sizeof(_g4_t_v44)) > _g4_s0 ? (8u + sizeof(_g4_t_v44)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v45)) > _g4_s1 ? (8u + sizeof(_g4_t_v45)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v46)) > _g4_s2 ? (12u + sizeof(_g4_t_v46)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v47)) > _g4_s3 ? (12u + sizeof(_g4_t_v47)) : _g4_s3,
-    _g4_s5 = (12u + sizeof(_g4_t_v48)) > _g4_s4 ? (12u + sizeof(_g4_t_v48)) : _g4_s4,
-    _g4_s6 = (12u + sizeof(_g4_t_v49)) > _g4_s5 ? (12u + sizeof(_g4_t_v49)) : _g4_s5,
-    _g4_s7 = (16u + sizeof(_g4_t_v50)) > _g4_s6 ? (16u + sizeof(_g4_t_v50)) : _g4_s6,
-    _g4_s8 = (24u + sizeof(_g4_t_v51)) > _g4_s7 ? (24u + sizeof(_g4_t_v51)) : _g4_s7,
-    _g4_s9 = (24u + sizeof(_g4_t_v52)) > _g4_s8 ? (24u + sizeof(_g4_t_v52)) : _g4_s8,
-    _g4_s10 = (28u + sizeof(_g4_t_v53)) > _g4_s9 ? (28u + sizeof(_g4_t_v53)) : _g4_s9,
-    _g4_s11 = (28u + sizeof(_g4_t_v54)) > _g4_s10 ? (28u + sizeof(_g4_t_v54)) : _g4_s10,
-    _g4_s12 = (32u + sizeof(_g4_t_v55)) > _g4_s11 ? (32u + sizeof(_g4_t_v55)) : _g4_s11,
-    _g4_s13 = (32u + sizeof(_g4_t_v56)) > _g4_s12 ? (32u + sizeof(_g4_t_v56)) : _g4_s12,
-    _g4_s14 = (32u + sizeof(_g4_t_v57)) > _g4_s13 ? (32u + sizeof(_g4_t_v57)) : _g4_s13,
-    _g4_s15 = (36u + sizeof(_g4_t_v58)) > _g4_s14 ? (36u + sizeof(_g4_t_v58)) : _g4_s14,
-    _g4_s16 = (36u + sizeof(_g4_t_v59)) > _g4_s15 ? (36u + sizeof(_g4_t_v59)) : _g4_s15,
-    _g4_s17 = (36u + sizeof(_g4_t_v60)) > _g4_s16 ? (36u + sizeof(_g4_t_v60)) : _g4_s16,
-    _g4_s18 = (36u + sizeof(_g4_t_v61)) > _g4_s17 ? (36u + sizeof(_g4_t_v61)) : _g4_s17,
-    _g4_s19 = (40u + sizeof(_g4_t_v62)) > _g4_s18 ? (40u + sizeof(_g4_t_v62)) : _g4_s18,
-    _g4_s20 = (40u + sizeof(_g4_t_v63)) > _g4_s19 ? (40u + sizeof(_g4_t_v63)) : _g4_s19,
-    _g4_s21 = (40u + sizeof(_g4_t_v64)) > _g4_s20 ? (40u + sizeof(_g4_t_v64)) : _g4_s20,
-    _g4_s22 = (40u + sizeof(_g4_t_v65)) > _g4_s21 ? (40u + sizeof(_g4_t_v65)) : _g4_s21,
-    _g4_s23 = (63u + sizeof(_g4_t_v66)) > _g4_s22 ? (63u + sizeof(_g4_t_v66)) : _g4_s22,
-    _g4_s24 = (68u + sizeof(_g4_t_v67)) > _g4_s23 ? (68u + sizeof(_g4_t_v67)) : _g4_s23,
-    _g4_s25 = (84u + sizeof(_g4_t_v68)) > _g4_s24 ? (84u + sizeof(_g4_t_v68)) : _g4_s24,
-    _g4_s26 = (100u + sizeof(_g4_t_v69)) > _g4_s25 ? (100u + sizeof(_g4_t_v69)) : _g4_s25,
-    _g4_s27 = (112u + sizeof(_g4_t_v70)) > _g4_s26 ? (112u + sizeof(_g4_t_v70)) : _g4_s26,
-    _g4_s28 = (116u + sizeof(_g4_t_v71)) > _g4_s27 ? (116u + sizeof(_g4_t_v71)) : _g4_s27,
-    _g4_s29 = (124u + sizeof(_g4_t_v72)) > _g4_s28 ? (124u + sizeof(_g4_t_v72)) : _g4_s28,
-    _g4_s30 = (128u + sizeof(_g4_t_v73)) > _g4_s29 ? (128u + sizeof(_g4_t_v73)) : _g4_s29
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s30];
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 8u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 8u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 12u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 12u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 12u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 12u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 16u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 24u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 24u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 28u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 28u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 32u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 32u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 32u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 36u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 36u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 36u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 36u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 40u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 40u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 40u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 40u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 63u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 68u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 84u);
-  _g4_t_v69 &v69 = *reinterpret_cast<_g4_t_v69 *>(_g4_sf + 100u);
-  _g4_t_v70 &v70 = *reinterpret_cast<_g4_t_v70 *>(_g4_sf + 112u);
-  _g4_t_v71 &v71 = *reinterpret_cast<_g4_t_v71 *>(_g4_sf + 116u);
-  _g4_t_v72 &v72 = *reinterpret_cast<_g4_t_v72 *>(_g4_sf + 124u);
-  _g4_t_v73 &v73 = *reinterpret_cast<_g4_t_v73 *>(_g4_sf + 128u);
+  size_t v44;
+  chatv2::Connectivity::HTTPResponse::Self *v45;
+  char v46;
+  char v47;
+  chatv2::Connectivity::HTTPResponse::Self *v48;
+  int v49;
+  chatv2::Connectivity::HTTPResponse::Self **v50;
+  int v51;
+  uint32_t *v52;
+  chatv2::Connectivity::HTTPResponse::Self *v53;
+  chatv2::Connectivity::HTTPResponse::Self *v54;
+  uint8_t *v55;
+  size_t v56;
+  unsigned int v57;
+  int v58;
+  int v59;
+  int v60;
+  size_t v61;
+  int v62;
+  const char *v63;
+  size_t v64;
+  int v65;
+  uint8_t alloc_tag;
+  uint32_t *v67;
+  uint32_t v68;
+  int v69;
+  int v70;
+  uint32_t v71[2];
+  struct {
+    chatv2::Connectivity::HTTPResponse::Self *px;
+    int pn;
+  } resp_sp;
 
   v2 = *(chatv2::Connectivity::HTTPResponse::Self **)a2;
   v3 = *(uint32_t *)a2 == 0;
@@ -3659,10 +3473,11 @@ int chatv2::Connectivity::HTTPClient::SetContent(uint32_t *a1, int a2)
       "px != 0");
     v2 = *(chatv2::Connectivity::HTTPResponse::Self **)a2;
   }
+  chatv2::Connectivity::HTTPResponse::Self **const v71_end = (chatv2::Connectivity::HTTPResponse::Self **)(v71 + 2);
   v5 = (chatv2::Connectivity::HTTPResponse::Self **)v71;
   ContentLength = chatv2::Connectivity::HTTPResponse::GetContentLength(v2);
   if ( v62 == 0 )
-    v5 = &v72;
+    v5 = v71_end;
   if ( ContentLength <= 0 )
   {
     v59 = 0;
@@ -3727,7 +3542,7 @@ int chatv2::Connectivity::HTTPClient::SetContent(uint32_t *a1, int a2)
   }
   else
   {
-    if ( v5 == &v72 )
+    if ( v5 == v71_end )
     {
       v49 = ContentLength;
       __assert2(
@@ -3748,7 +3563,7 @@ LABEL_15:
     {
       ContentLength -= v62;
       v7 = v5 + 2;
-      if ( v5 + 2 == &v72 )
+      if ( v5 + 2 == v71_end )
       {
         v59 = v62;
       }
@@ -3766,7 +3581,7 @@ LABEL_15:
           }
           ContentLength -= v9;
           v8 += v9;
-          if ( v7 + 2 == &v72 )
+          if ( v7 + 2 == v71_end )
             break;
           v5 = v7;
           v7 += 2;
@@ -3786,7 +3601,7 @@ LABEL_15:
 LABEL_16:
   v10 = (chatv2::Connectivity::HTTPResponse::Self **)v71;
   if ( v62 == 0 )
-    v10 = &v72;
+    v10 = v71_end;
   if ( v59 == 0 )
   {
     v55 = (uint8_t *)(&dword_213B814);
@@ -3803,7 +3618,7 @@ LABEL_16:
   {
 LABEL_72:
     v55[v65] = *((uint8_t *)v36 + (uint32_t)(uintptr_t)(v35));
-    if ( v50 == &v72 )
+    if ( v50 == v71_end )
     {
       v48 = v36;
       v45 = v35;
@@ -3820,11 +3635,11 @@ LABEL_72:
     v36 = (chatv2::Connectivity::HTTPResponse::Self *)((char *)v36 + 1);
     if ( v36 == v54 )
     {
-      if ( v50 + 2 != &v72 )
+      if ( v50 + 2 != v71_end )
         break;
       v54 = v36;
       v36 = nullptr;
-      v50 = &v72;
+      v50 = v71_end;
     }
 LABEL_71:
     if ( v65 == v59 )
@@ -3843,7 +3658,7 @@ LABEL_71:
   while ( 1 )
   {
     v38 = v37;
-    if ( v37 == &v72 )
+    if ( v37 == v71_end )
       break;
     v35 = *v37;
     v37 += 2;
@@ -3855,7 +3670,7 @@ LABEL_71:
     }
   }
   v54 = nullptr;
-  v50 = &v72;
+  v50 = v71_end;
   if ( v65 != v59 )
     goto LABEL_72;
 LABEL_81:
@@ -3890,8 +3705,8 @@ LABEL_20:
     v14 = v13;
   a1[38] = v14;
   v15 = 0;
-  v69[0] = (int)(uintptr_t)(&dword_213B814);
-  sub_1939D80((int)(uintptr_t)(v69), 0x80u, 0);
+  v69 = (int)(uintptr_t)(&dword_213B814);
+  sub_1939D80((int)(uintptr_t)(&v69), 0x80u, 0);
   v16 = aHttpSetContent /* " HTTP Set content , content: {0}\n" */[0];
   v63 = " HTTP Set content , content: {0}\n";
   v51 = 0;
@@ -3900,13 +3715,13 @@ LABEL_20:
     v19 = (uint8_t *)(v63 + 1);
     if ( v16 != 123 )
     {
-      v17 = v69[0];
+      v17 = v69;
       v18 = v15 + 1;
-      if ( v15 + 1 > *(uint32_t *)(v69[0] - 12) )
+      if ( v15 + 1 > *(uint32_t *)(v69 - 12) )
       {
         v46 = v16;
-        sub_1939D80((int)(uintptr_t)(v69), v15 + 65, 0);
-        v17 = v69[0];
+        sub_1939D80((int)(uintptr_t)(&v69), v15 + 65, 0);
+        v17 = v69;
         v18 = v15 + 1;
         v16 = v46;
       }
@@ -3914,8 +3729,8 @@ LABEL_20:
       {
         v47 = v16;
         v44 = v18;
-        sub_19397C0(v69);
-        v17 = v69[0];
+        sub_19397C0(&v69);
+        v17 = v69;
         v18 = v44;
         v16 = v47;
       }
@@ -3931,27 +3746,27 @@ LABEL_32:
     v20 = v63[1];
     if ( v20 == 123 )
     {
-      v42 = v69[0];
-      if ( v15 + 2 > *(uint32_t *)(v69[0] - 12) )
+      v42 = v69;
+      if ( v15 + 2 > *(uint32_t *)(v69 - 12) )
       {
-        sub_1939D80((int)(uintptr_t)(v69), v15 + 66, 0);
-        v42 = v69[0];
+        sub_1939D80((int)(uintptr_t)(&v69), v15 + 66, 0);
+        v42 = v69;
         v61 = v15 + 1;
-        if ( *(int *)(v69[0] - 4) < 0 )
+        if ( *(int *)(v69 - 4) < 0 )
           goto LABEL_100;
       }
       else
       {
         v61 = v15 + 1;
-        if ( *(int *)(v69[0] - 4) < 0 )
+        if ( *(int *)(v69 - 4) < 0 )
         {
 LABEL_100:
           *(uint8_t *)(v42 + v15) = 123;
-          v43 = v69[0];
-          if ( *(int *)(v69[0] - 4) >= 0 )
+          v43 = v69;
+          if ( *(int *)(v69 - 4) >= 0 )
           {
-            sub_19397C0(v69);
-            v43 = v69[0];
+            sub_19397C0(&v69);
+            v43 = v69;
           }
           v63 += 2;
           v15 += 2;
@@ -3959,8 +3774,8 @@ LABEL_100:
           goto LABEL_32;
         }
       }
-      sub_19397C0(v69);
-      v42 = v69[0];
+      sub_19397C0(&v69);
+      v42 = v69;
       goto LABEL_100;
     }
     if ( v20 == 0 )
@@ -4012,13 +3827,13 @@ LABEL_40:
       break;
     if ( v24 != 0 )
     {
-      sub_1939D80((int)(uintptr_t)(v69), v15, 0);
+      sub_1939D80((int)(uintptr_t)(&v69), v15, 0);
       goto LABEL_32;
     }
     v60 = *(v67 - 3);
-    if ( v15 + v60 > *(uint32_t *)(v69[0] - 12) )
+    if ( v15 + v60 > *(uint32_t *)(v69 - 12) )
     {
-      sub_1939D80((int)(uintptr_t)(v69), v15 + v60 + 64, 0);
+      sub_1939D80((int)(uintptr_t)(&v69), v15 + v60 + 64, 0);
       v60 = *(v67 - 3);
     }
     if ( v60 == 0 )
@@ -4027,12 +3842,12 @@ LABEL_40:
     v56 = v15;
     do
     {
-      v26 = v69[0];
+      v26 = v69;
       v27 = v25 + v56;
-      if ( *(int *)(v69[0] - 4) >= 0 )
+      if ( *(int *)(v69 - 4) >= 0 )
       {
-        sub_19397C0(v69);
-        v26 = v69[0];
+        sub_19397C0(&v69);
+        v26 = v69;
       }
       v28 = *((uint8_t *)v67 + v25++);
       *(uint8_t *)(v26 + v27) = v28;
@@ -4043,33 +3858,33 @@ LABEL_40:
     if ( *v63 == 0 )
       goto LABEL_51;
   }
-  sub_1939D80((int)(uintptr_t)(v69), v15, 0);
+  sub_1939D80((int)(uintptr_t)(&v69), v15, 0);
 LABEL_51:
-  sub_1939D80((int)(uintptr_t)(v69), v15, 0);
-  g4_std::string::construct_copy(v68, v69);
-  v29 = (void *)(v69[0] - 12);
-  if ( (uint32_t *)(v69[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v69[0] - 4), 0xFFFFFFFF) <= 0 )
+  sub_1939D80((int)(uintptr_t)(&v69), v15, 0);
+  g4_std::string::construct_copy(&v68, &v69);
+  v29 = (void *)(v69 - 12);
+  if ( (uint32_t *)(v69 - 12) != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(v69 - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v29);
   }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v70), "ChatLib", (int)(uintptr_t)(&v66));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v70), "ChatLib", (int)(uintptr_t)(&alloc_tag));
   chatv2::Utils::Log(
     3,
     0,
     &v70,
     "F:/G4/G4_UP8Shop/lib/ChatLibv2/source/ChatLibv2/Connectivity/HTTPClient.cpp",
     200,
-    v68);
+    &v68);
   v30 = (void *)(v70 - 12);
   if ( (uint32_t *)(v70 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v70 - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v30);
   }
-  v31 = (void *)(v68[0] - 12);
-  if ( (uint32_t *)(v68[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v68[0] - 4), 0xFFFFFFFF) <= 0 )
+  v31 = (void *)(v68 - 12);
+  if ( (uint32_t *)(v68 - 12) != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(v68 - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v31);
   }
@@ -4085,12 +3900,12 @@ LABEL_51:
     v32 = *(chatv2::Connectivity::HTTPResponse::Self **)a2;
   }
   chatv2::Connectivity::HTTPResponse::SetContent((int)(uintptr_t)(v32), (int)(uintptr_t)(&v67));
-  v72 = *(chatv2::Connectivity::HTTPResponse::Self **)a2;
-  v73[0] = *(uint32_t *)(a2 + 4);
-  if ( v73[0] != 0 )
-    __sync_add_and_fetch((volatile int32_t *)(v73[0] + 4), 1);
-  chatv2::Connectivity::HTTPClient::OnReadEnded((int)(uintptr_t)(a1), (int *)(&v72));
-  boost::detail::shared_count::Destroy((boost::detail::shared_count::Self *)v73);
+  resp_sp.px = *(chatv2::Connectivity::HTTPResponse::Self **)a2;
+  resp_sp.pn = *(uint32_t *)(a2 + 4);
+  if ( resp_sp.pn != 0 )
+    __sync_add_and_fetch((volatile int32_t *)(resp_sp.pn + 4), 1);
+  chatv2::Connectivity::HTTPClient::OnReadEnded((int)(uintptr_t)(a1), (int *)(&resp_sp));
+  boost::detail::shared_count::Destroy((boost::detail::shared_count::Self *)&resp_sp.pn);
   result = (int)(uintptr_t)(v67);
   v34 = (char *)(v67 - 3);
   if ( v67 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v67 - 1, 0xFFFFFFFF) <= 0 )
@@ -4136,70 +3951,60 @@ int chatv2::Connectivity::HTTPClient::OnStartupCompleted(chatv2::Connectivity::H
   void *v2;
   int result;
   void (*v4)(uint32_t *, uint32_t *, int);
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6[3];
-  typedef int _g4_t_v7[5];
-  typedef unsigned int _g4_t_v8;
-  typedef uint32_t _g4_t_v9[6];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v6)) > _g4_s1 ? (4u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v7)) > _g4_s2 ? (16u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v8)) > _g4_s3 ? (36u + sizeof(_g4_t_v8)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v9)) > _g4_s4 ? (40u + sizeof(_g4_t_v9)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 36u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 40u);
+  uint8_t alloc_tag;
+  uint8_t alloc_msg;
+  int msg_str;
+  int tag_str;
+  int bind_tmp[3];
+  struct {
+    unsigned int vtable;
+    uint32_t functor[3];
+  } fn;
 
   chatv2::Connectivity::IClient::SetState((int)(uintptr_t)(self), 1);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v6), " HTTP StartupCompleted \n", (int)(uintptr_t)(&v5) + 1);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v7), "ChatLib", (int)(uintptr_t)(&v5));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&msg_str), " HTTP StartupCompleted \n", (int)(uintptr_t)(&alloc_msg));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&tag_str), "ChatLib", (int)(uintptr_t)(&alloc_tag));
   chatv2::Utils::Log(
     3u,
     0,
-    (int)(uintptr_t)(v7),
+    (int)(uintptr_t)(&tag_str),
     "F:/G4/G4_UP8Shop/lib/ChatLibv2/source/ChatLibv2/Connectivity/HTTPClient.cpp",
     37,
-    (int)(uintptr_t)(v6));
-  v1 = (void *)(v7[0] - 12);
-  if ( (uint32_t *)(v7[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v7[0] - 4), 0xFFFFFFFF) <= 0 )
+    (int)(uintptr_t)(&msg_str));
+  v1 = (void *)(tag_str - 12);
+  if ( (uint32_t *)(tag_str - 12) != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(tag_str - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v1);
   }
-  v2 = (void *)(v6[0] - 12);
-  if ( (uint32_t *)(v6[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v6[0] - 4), 0xFFFFFFFF) <= 0 )
+  v2 = (void *)(msg_str - 12);
+  if ( (uint32_t *)(msg_str - 12) != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(msg_str - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v2);
   }
-  v8 = 0;
-  v7[1] = (int)(uintptr_t)(chatv2::Connectivity::HTTPClient::DirectWriteRequest);
-  v7[2] = 0;
-  v7[3] = (int)(uintptr_t)(self);
+  fn.vtable = 0;
+  bind_tmp[0] = (int)(uintptr_t)(chatv2::Connectivity::HTTPClient::DirectWriteRequest);
+  bind_tmp[1] = 0;
+  bind_tmp[2] = (int)(uintptr_t)(self);
   if ( (uint8_t)sub_59D630() == 0 )
   {
-    v9[0] = (uint32_t)(uintptr_t)(chatv2::Connectivity::HTTPClient::DirectWriteRequest);
-    v9[1] = 0;
-    v9[2] = (uint32_t)(uintptr_t)(self);
-    v8 = (unsigned int)(uintptr_t)(&g4_fnstatic_46320b0105)
+    fn.functor[0] = (uint32_t)(uintptr_t)(chatv2::Connectivity::HTTPClient::DirectWriteRequest);
+    fn.functor[1] = 0;
+    fn.functor[2] = (uint32_t)(uintptr_t)(self);
+    fn.vtable = (unsigned int)(uintptr_t)(&g4_fnstatic_46320b0105)
        + 1;
   }
-  chatv2::Utils::SyncQueue_shared_ptr_chatv2_Connec_02c069::ForEach((char *)self + 388, &v8);
-  if ( v8 != 0 )
+  chatv2::Utils::SyncQueue_shared_ptr_chatv2_Connec_02c069::ForEach((char *)self + 388, &fn.vtable);
+  if ( fn.vtable != 0 )
   {
-    if ( (v8 & 1) == 0 )
+    if ( (fn.vtable & 1) == 0 )
     {
-      v4 = *(void (**)(uint32_t *, uint32_t *, int))(v8 & 0xFFFFFFFE);
+      v4 = *(void (**)(uint32_t *, uint32_t *, int))(fn.vtable & 0xFFFFFFFE);
       if ( v4 != nullptr )
-        v4(v9, v9, 2);
+        v4(fn.functor, fn.functor, 2);
     }
-    v8 = 0;
+    fn.vtable = 0;
   }
   result = *((uint32_t *)self + 5);
   if ( result != 0 && boost::function0<void>::dummy::nonnull != nullptr )
@@ -4412,50 +4217,33 @@ int chatv2::Connectivity::SimpleSocket::AsyncConnect(void *a1_raw, const void *a
   uint32_t *v5;
   int v6;
   int v7;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10[4];
-  typedef int _g4_t_v11;
-  typedef struct sockaddr _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v9)) > _g4_s0 ? (0u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v10)) > _g4_s1 ? (4u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v11)) > _g4_s2 ? (20u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v12)) > _g4_s3 ? (24u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v13)) > _g4_s4 ? (40u + sizeof(_g4_t_v13)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v14)) > _g4_s5 ? (44u + sizeof(_g4_t_v14)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v15)) > _g4_s6 ? (48u + sizeof(_g4_t_v15)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 0u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 4u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 20u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 24u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 40u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 44u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 48u);
+  uint8_t alloc_tag;
+  uint8_t alloc_msg;
+  int msg_str;
+  int tag_str;
+  struct {
+    struct sockaddr addr;
+    int extra[3];
+  } ep;
 
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v10), " SimpleSocket AsyncConnect \n", (int)(uintptr_t)(&v9) + 1);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v11), "ChatLib", (int)(uintptr_t)(&v9));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&msg_str), " SimpleSocket AsyncConnect \n", (int)(uintptr_t)(&alloc_msg));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&tag_str), "ChatLib", (int)(uintptr_t)(&alloc_tag));
   chatv2::Utils::Log(
     3,
     0,
-    &v11,
+    &tag_str,
     "F:/G4/G4_UP8Shop/lib/ChatLibv2/source/ChatLibv2/Connectivity/SimpleSocket.cpp",
     56,
-    v10);
-  v3 = (void *)(v11 - 12);
-  if ( (uint32_t *)(v11 - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v11 - 4), 0xFFFFFFFF) <= 0 )
+    &msg_str);
+  v3 = (void *)(tag_str - 12);
+  if ( (uint32_t *)(tag_str - 12) != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(tag_str - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v3);
   }
-  v4 = (void *)(v10[0] - 12);
-  if ( (uint32_t *)(v10[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v10[0] - 4), 0xFFFFFFFF) <= 0 )
+  v4 = (void *)(msg_str - 12);
+  if ( (uint32_t *)(msg_str - 12) != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(msg_str - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v4);
   }
@@ -4474,13 +4262,13 @@ int chatv2::Connectivity::SimpleSocket::AsyncConnect(void *a1_raw, const void *a
     v5 = *(uint32_t **)a2;
   }
   v7 = *v5 + 36 * v6;
-  v12 = *(struct sockaddr *)v7;
-  v13 = *(uint32_t *)(v7 + 16);
-  v14 = *(uint32_t *)(v7 + 20);
-  v15 = *(uint32_t *)(v7 + 24);
+  ep.addr = *(struct sockaddr *)v7;
+  ep.extra[0] = *(uint32_t *)(v7 + 16);
+  ep.extra[1] = *(uint32_t *)(v7 + 20);
+  ep.extra[2] = *(uint32_t *)(v7 + 24);
   return boost::asio::basic_socket<boost::asio::ip::tcp,boost::asio::stream_socket_service<boost::asio::ip::tcp>>::AsyncConnect<boost::function<void(boost::system::error_code::Self const&)>>(
            a1 + 4,
-           &v12,
+           &ep.addr,
            a3);
 }
 
@@ -4506,48 +4294,22 @@ int (*chatv2::Connectivity::SimpleSocket::AsyncWrite(
   int v9;
   int (*result)(unsigned int *, unsigned int *, int);
   void (*v11)(uint32_t *, uint32_t *, int);
-  typedef uint32_t _g4_t_v12[2];
-  typedef unsigned int _g4_t_v13;
-  typedef unsigned int _g4_t_v14;
-  typedef unsigned int _g4_t_v15;
-  typedef unsigned int _g4_t_v16;
-  typedef uint32_t *_g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef unsigned int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef unsigned int _g4_t_v21;
-  typedef unsigned int _g4_t_v22;
-  typedef uint32_t _g4_t_v23[9];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (8u + sizeof(_g4_t_v12)) > _g4_s0 ? (8u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v13)) > _g4_s1 ? (16u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v14)) > _g4_s2 ? (20u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v15)) > _g4_s3 ? (24u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v16)) > _g4_s4 ? (28u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v17)) > _g4_s5 ? (48u + sizeof(_g4_t_v17)) : _g4_s5,
-    _g4_s7 = (52u + sizeof(_g4_t_v18)) > _g4_s6 ? (52u + sizeof(_g4_t_v18)) : _g4_s6,
-    _g4_s8 = (56u + sizeof(_g4_t_v19)) > _g4_s7 ? (56u + sizeof(_g4_t_v19)) : _g4_s7,
-    _g4_s9 = (60u + sizeof(_g4_t_v20)) > _g4_s8 ? (60u + sizeof(_g4_t_v20)) : _g4_s8,
-    _g4_s10 = (64u + sizeof(_g4_t_v21)) > _g4_s9 ? (64u + sizeof(_g4_t_v21)) : _g4_s9,
-    _g4_s11 = (68u + sizeof(_g4_t_v22)) > _g4_s10 ? (68u + sizeof(_g4_t_v22)) : _g4_s10,
-    _g4_s12 = (72u + sizeof(_g4_t_v23)) > _g4_s11 ? (72u + sizeof(_g4_t_v23)) : _g4_s11
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s12];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 8u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 16u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 20u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 24u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 28u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 48u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 52u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 56u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 60u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 64u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 68u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 72u);
+  uint32_t v12[2];
+  struct {
+    unsigned int vtable;
+    unsigned int functor[3];
+  } handler_copy;
+  struct {
+    uint32_t *socket;
+    int buf_data;
+    unsigned int buf_size;
+    int start;
+    unsigned int total_transferred;
+    unsigned int handler_vtable;
+    uint32_t handler_functor[3];
+  } op;
 
-  v13 = 0;
+  handler_copy.vtable = 0;
   v3 = *a2;
   v4 = *a3;
   v5 = a2[1] - *a2;
@@ -4555,44 +4317,44 @@ int (*chatv2::Connectivity::SimpleSocket::AsyncWrite(
     v3 = 0;
   if ( v4 != 0 )
   {
-    v13 = *a3;
+    handler_copy.vtable = *a3;
     if ( (v4 & 1) != 0 )
     {
-      v14 = a3[1];
+      handler_copy.functor[0] = a3[1];
       v6 = a3[3];
-      v15 = a3[2];
-      v16 = v6;
+      handler_copy.functor[1] = a3[2];
+      handler_copy.functor[2] = v6;
     }
     else
     {
-      (*(void (**)(unsigned int *, unsigned int *, uint32_t))(v4 & 0xFFFFFFFE))(a3 + 1, &v14, 0);
+      (*(void (**)(unsigned int *, unsigned int *, uint32_t))(v4 & 0xFFFFFFFE))(a3 + 1, handler_copy.functor, 0);
     }
   }
   sub_18F81E0();
-  v18 = v3;
-  v17 = (uint32_t *)(a1 + 4);
-  v19 = v5;
-  v20 = 0;
-  v21 = 0;
-  v22 = 0;
-  if ( v13 == 0 )
+  op.buf_data = v3;
+  op.socket = (uint32_t *)(a1 + 4);
+  op.buf_size = v5;
+  op.start = 0;
+  op.total_transferred = 0;
+  op.handler_vtable = 0;
+  if ( handler_copy.vtable == 0 )
     goto LABEL_9;
-  v22 = v13;
-  if ( (v13 & 1) != 0 )
+  op.handler_vtable = handler_copy.vtable;
+  if ( (handler_copy.vtable & 1) != 0 )
   {
-    v23[0] = v14;
-    v23[1] = v15;
-    v23[2] = v16;
+    op.handler_functor[0] = handler_copy.functor[0];
+    op.handler_functor[1] = handler_copy.functor[1];
+    op.handler_functor[2] = handler_copy.functor[2];
 LABEL_9:
-    v20 = 1;
+    op.start = 1;
     v7 = 0;
     goto LABEL_10;
   }
-  (*(void (**)(unsigned int *, uint32_t *, uint32_t))(v13 & 0xFFFFFFFE))(&v14, v23, 0);
-  v7 = v21;
-  v5 = v19;
-  v20 = 1;
-  if ( v21 > v19 )
+  (*(void (**)(unsigned int *, uint32_t *, uint32_t))(handler_copy.vtable & 0xFFFFFFFE))(handler_copy.functor, op.handler_functor, 0);
+  v7 = op.total_transferred;
+  v5 = op.buf_size;
+  op.start = 1;
+  if ( op.total_transferred > op.buf_size )
   {
     v8 = 0;
     v9 = 0;
@@ -4600,34 +4362,34 @@ LABEL_9:
   }
 LABEL_10:
   v8 = v5 - v7;
-  v9 = v7 + v18;
+  v9 = v7 + op.buf_data;
   if ( v8 > 0x10000 )
     v8 = 0x10000;
 LABEL_12:
   v12[0] = v9;
   v12[1] = v8;
   boost::asio::stream_socket_service<boost::asio::ip::tcp>::async_send<boost::asio::mutable_buffers_1,boost::asio::detail::write_op<boost::asio::basic_stream_socket<boost::asio::ip::tcp,boost::asio::stream_socket_service<boost::asio::ip::tcp>>,boost::asio::mutable_buffers_1,boost::asio::detail::transfer_all_t,boost::function<void(boost::system::error_code::Self const&,unsigned int)>>>(
-    *v17,
-    v17 + 1,
+    *op.socket,
+    op.socket + 1,
     v12,
     0,
-    &v17);
-  if ( v22 != 0 )
+    &op.socket);
+  if ( op.handler_vtable != 0 )
   {
-    if ( (v22 & 1) == 0 )
+    if ( (op.handler_vtable & 1) == 0 )
     {
-      v11 = *(void (**)(uint32_t *, uint32_t *, int))(v22 & 0xFFFFFFFE);
+      v11 = *(void (**)(uint32_t *, uint32_t *, int))(op.handler_vtable & 0xFFFFFFFE);
       if ( v11 != nullptr )
-        v11(v23, v23, 2);
+        v11(op.handler_functor, op.handler_functor, 2);
     }
-    v22 = 0;
+    op.handler_vtable = 0;
   }
-  result = (int (*)(unsigned int *, unsigned int *, int))v13;
-  if ( v13 != 0 && (v13 & 1) == 0 )
+  result = (int (*)(unsigned int *, unsigned int *, int))handler_copy.vtable;
+  if ( handler_copy.vtable != 0 && (handler_copy.vtable & 1) == 0 )
   {
-    result = *(int (**)(unsigned int *, unsigned int *, int))(v13 & 0xFFFFFFFE);
+    result = *(int (**)(unsigned int *, unsigned int *, int))(handler_copy.vtable & 0xFFFFFFFE);
     if ( result != nullptr )
-      return (int (*)(unsigned int *, unsigned int *, int))result(&v14, &v14, 2);
+      return (int (*)(unsigned int *, unsigned int *, int))result(handler_copy.functor, handler_copy.functor, 2);
   }
   return result;
 }
@@ -4649,103 +4411,86 @@ int (*chatv2::Connectivity::SimpleSocket::AsyncReadUntil(
   void *v5;
   int (*result)(unsigned int *, unsigned int *, int);
   void (*v7)(uint32_t *, uint32_t *, int);
-  typedef uint32_t _g4_t_v8[2];
-  typedef unsigned int _g4_t_v9;
-  typedef unsigned int _g4_t_v10;
-  typedef unsigned int _g4_t_v11;
-  typedef unsigned int _g4_t_v12;
-  typedef uint32_t _g4_t_v13[2];
-  typedef uint32_t _g4_t_v14[3];
-  typedef unsigned int _g4_t_v15;
-  typedef uint32_t _g4_t_v16[8];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v9)) > _g4_s1 ? (16u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v10)) > _g4_s2 ? (20u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v11)) > _g4_s3 ? (24u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v12)) > _g4_s4 ? (28u + sizeof(_g4_t_v12)) : _g4_s4,
-    _g4_s6 = (48u + sizeof(_g4_t_v13)) > _g4_s5 ? (48u + sizeof(_g4_t_v13)) : _g4_s5,
-    _g4_s7 = (56u + sizeof(_g4_t_v14)) > _g4_s6 ? (56u + sizeof(_g4_t_v14)) : _g4_s6,
-    _g4_s8 = (68u + sizeof(_g4_t_v15)) > _g4_s7 ? (68u + sizeof(_g4_t_v15)) : _g4_s7,
-    _g4_s9 = (72u + sizeof(_g4_t_v16)) > _g4_s8 ? (72u + sizeof(_g4_t_v16)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 20u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 24u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 28u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 48u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 56u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 68u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 72u);
+  uint32_t v8[2];
+  struct {
+    unsigned int vtable;
+    unsigned int functor[3];
+  } handler_copy;
+  struct {
+    uint32_t socket;
+    uint32_t streambuf;
+    uint32_t delim_str;
+    uint32_t start;
+    uint32_t search_pos;
+    unsigned int handler_vtable;
+    uint32_t handler_functor[3];
+  } op;
 
-  v9 = 0;
+  handler_copy.vtable = 0;
   v4 = *a4;
   if ( *a4 != 0 )
   {
-    v9 = *a4;
+    handler_copy.vtable = *a4;
     if ( (v4 & 1) != 0 )
     {
-      v10 = a4[1];
-      v11 = a4[2];
-      v12 = a4[3];
+      handler_copy.functor[0] = a4[1];
+      handler_copy.functor[1] = a4[2];
+      handler_copy.functor[2] = a4[3];
     }
     else
     {
-      (*(void (**)(unsigned int *, unsigned int *, uint32_t))(v4 & 0xFFFFFFFE))(a4 + 1, &v10, 0);
+      (*(void (**)(unsigned int *, unsigned int *, uint32_t))(v4 & 0xFFFFFFFE))(a4 + 1, handler_copy.functor, 0);
     }
   }
   v8[0] = 0;
   v8[1] = (uint32_t)(uintptr_t)(sub_18F81E0());
-  v13[1] = (uint32_t)(uintptr_t)(a2);
-  v13[0] = (uint32_t)(uintptr_t)(a1 + 4);
-  g4_std::string::construct_copy(v14, a3);
-  v14[1] = 0;
-  v14[2] = 0;
-  v15 = 0;
-  if ( v9 != 0 )
+  op.streambuf = (uint32_t)(uintptr_t)(a2);
+  op.socket = (uint32_t)(uintptr_t)(a1 + 4);
+  g4_std::string::construct_copy(&op.delim_str, a3);
+  op.start = 0;
+  op.search_pos = 0;
+  op.handler_vtable = 0;
+  if ( handler_copy.vtable != 0 )
   {
-    v15 = v9;
-    if ( (v9 & 1) != 0 )
+    op.handler_vtable = handler_copy.vtable;
+    if ( (handler_copy.vtable & 1) != 0 )
     {
-      v16[0] = v10;
-      v16[1] = v11;
-      v16[2] = v12;
+      op.handler_functor[0] = handler_copy.functor[0];
+      op.handler_functor[1] = handler_copy.functor[1];
+      op.handler_functor[2] = handler_copy.functor[2];
     }
     else
     {
-      (*(void (**)(unsigned int *, uint32_t *, uint32_t))(v9 & 0xFFFFFFFE))(&v10, v16, 0);
+      (*(void (**)(unsigned int *, uint32_t *, uint32_t))(handler_copy.vtable & 0xFFFFFFFE))(handler_copy.functor, op.handler_functor, 0);
     }
   }
   boost::asio::detail::read_until_delim_string_op<boost::asio::basic_stream_socket<boost::asio::ip::tcp,boost::asio::stream_socket_service<boost::asio::ip::tcp>>,std::allocator<char>,boost::function<void(boost::system::error_code::Self const&,unsigned int)>>::opCall(
-    v13,
+    &op.socket,
     v8,
     0,
     1);
-  if ( v15 != 0 )
+  if ( op.handler_vtable != 0 )
   {
-    if ( (v15 & 1) == 0 )
+    if ( (op.handler_vtable & 1) == 0 )
     {
-      v7 = *(void (**)(uint32_t *, uint32_t *, int))(v15 & 0xFFFFFFFE);
+      v7 = *(void (**)(uint32_t *, uint32_t *, int))(op.handler_vtable & 0xFFFFFFFE);
       if ( v7 != nullptr )
-        v7(v16, v16, 2);
+        v7(op.handler_functor, op.handler_functor, 2);
     }
-    v15 = 0;
+    op.handler_vtable = 0;
   }
-  v5 = (void *)(v14[0] - 12);
-  if ( (uint32_t *)(v14[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v14[0] - 4), 0xFFFFFFFF) <= 0 )
+  v5 = (void *)(op.delim_str - 12);
+  if ( (uint32_t *)(op.delim_str - 12) != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(op.delim_str - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v5);
   }
-  result = (int (*)(unsigned int *, unsigned int *, int))v9;
-  if ( v9 != 0 && (v9 & 1) == 0 )
+  result = (int (*)(unsigned int *, unsigned int *, int))handler_copy.vtable;
+  if ( handler_copy.vtable != 0 && (handler_copy.vtable & 1) == 0 )
   {
-    result = *(int (**)(unsigned int *, unsigned int *, int))(v9 & 0xFFFFFFFE);
+    result = *(int (**)(unsigned int *, unsigned int *, int))(handler_copy.vtable & 0xFFFFFFFE);
     if ( result != nullptr )
-      return (int (*)(unsigned int *, unsigned int *, int))result(&v10, &v10, 2);
+      return (int (*)(unsigned int *, unsigned int *, int))result(handler_copy.functor, handler_copy.functor, 2);
   }
   return result;
 }
@@ -4984,34 +4729,25 @@ int chatv2::Connectivity::SSLSocket::VerifyCertificate(const void *a1, int a2, u
 {
   int current_cert;
   int subject_name;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  typedef char _g4_t_dest[268];
-  enum : size_t {
-    _g4_s0 = 368u,
-    _g4_s1 = (7u + sizeof(_g4_t_v6)) > _g4_s0 ? (7u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v7)) > _g4_s1 ? (12u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_dest)) > _g4_s2 ? (16u + sizeof(_g4_t_dest)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 7u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_dest &dest = *reinterpret_cast<_g4_t_dest *>(_g4_sf + 16u);
+  uint8_t alloc_tag;
+  uint32_t msg_str;
+  int tag_str;
+  char dest[256];
 
   current_cert = X509_STORE_CTX_get_current_cert(*a3);
   subject_name = X509_get_subject_name(current_cert);
   X509_NAME_oneline(subject_name, dest, 0x100u);
-  jcore::Format_std_string_char_39_char_99f235((uint32_t *)((char *)&v6 + 1), (char *)" SSLSocket verifying certificate: {0}\n", (uint8_t *)dest);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v7), "ChatLib", (int)(uintptr_t)(&v6));
+  jcore::Format_std_string_char_39_char_99f235(&msg_str, (char *)" SSLSocket verifying certificate: {0}\n", (uint8_t *)dest);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&tag_str), "ChatLib", (int)(uintptr_t)(&alloc_tag));
   chatv2::Utils::Log(
     3,
     0,
-    &v7,
+    &tag_str,
     "F:/G4/G4_UP8Shop/lib/ChatLibv2/source/ChatLibv2/Connectivity/SSLSocket.cpp",
     26,
-    (char *)&v6 + 1);
-  g4_std::string::Destroy(&v7);
-  g4_std::string::Destroy((char *)&v6 + 1);
+    &msg_str);
+  g4_std::string::Destroy(&tag_str);
+  g4_std::string::Destroy(&msg_str);
   return a2;
 }
 
@@ -5035,31 +4771,14 @@ int chatv2::Connectivity::SSLSocket::AsyncConnect(const void *a1_raw, const void
   uint32_t *v3;
   int v4;
   int v5;
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef struct sockaddr _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (10u + sizeof(_g4_t_v7)) > _g4_s0 ? (10u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v8)) > _g4_s1 ? (12u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v9)) > _g4_s2 ? (16u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v10)) > _g4_s3 ? (20u + sizeof(_g4_t_v10)) : _g4_s3,
-    _g4_s5 = (36u + sizeof(_g4_t_v11)) > _g4_s4 ? (36u + sizeof(_g4_t_v11)) : _g4_s4,
-    _g4_s6 = (40u + sizeof(_g4_t_v12)) > _g4_s5 ? (40u + sizeof(_g4_t_v12)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v13)) > _g4_s6 ? (44u + sizeof(_g4_t_v13)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 10u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 20u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 36u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 40u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 44u);
+  uint8_t alloc_tag;
+  uint8_t alloc_msg;
+  int msg_str;
+  int tag_str;
+  struct {
+    struct sockaddr addr;
+    int extra[3];
+  } ep;
 
   v3 = *(uint32_t **)a2;
   v4 = *(uint32_t *)(a2 + 8);
@@ -5076,25 +4795,25 @@ int chatv2::Connectivity::SSLSocket::AsyncConnect(const void *a1_raw, const void
     v3 = *(uint32_t **)a2;
   }
   v5 = *v3 + 36 * v4;
-  v10 = *(struct sockaddr *)v5;
-  v11 = *(uint32_t *)(v5 + 16);
-  v12 = *(uint32_t *)(v5 + 20);
-  v13 = *(uint32_t *)(v5 + 24);
+  ep.addr = *(struct sockaddr *)v5;
+  ep.extra[0] = *(uint32_t *)(v5 + 16);
+  ep.extra[1] = *(uint32_t *)(v5 + 20);
+  ep.extra[2] = *(uint32_t *)(v5 + 24);
   boost::asio::basic_socket<boost::asio::ip::tcp,boost::asio::stream_socket_service<boost::asio::ip::tcp>>::AsyncConnect<boost::function<void(boost::system::error_code::Self const&)>>(
     *(int **)(a1 + 156),
-    &v10,
+    &ep.addr,
     a3);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v8), " SSLSocket AsyncConnect \n", (int)(uintptr_t)(&v7) + 1);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v9), "ChatLib", (int)(uintptr_t)(&v7));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&msg_str), " SSLSocket AsyncConnect \n", (int)(uintptr_t)(&alloc_msg));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&tag_str), "ChatLib", (int)(uintptr_t)(&alloc_tag));
   chatv2::Utils::Log(
     3u,
     0,
-    (int)(uintptr_t)(&v9),
+    (int)(uintptr_t)(&tag_str),
     "F:/G4/G4_UP8Shop/lib/ChatLibv2/source/ChatLibv2/Connectivity/SSLSocket.cpp",
     72,
-    (int)(uintptr_t)(&v8));
-  g4_std::string::Destroy(&v9);
-  return ((g4_std::string::Destroy(&v8)), (int)0);
+    (int)(uintptr_t)(&msg_str));
+  g4_std::string::Destroy(&tag_str);
+  return ((g4_std::string::Destroy(&msg_str)), (int)0);
 }
 
 // ----------------------------------------------------------------------------
@@ -5127,186 +4846,149 @@ int (*chatv2::Connectivity::SSLSocket::AsyncRead(
   void (*v9)(unsigned int *, unsigned int *, int);
   void (*v10)(uint32_t *, uint32_t *, int);
   void (*v11)(unsigned int *, unsigned int *, int);
-  typedef uint32_t _g4_t_v12[2];
-  typedef unsigned int _g4_t_v13;
-  typedef unsigned int _g4_t_v14;
-  typedef unsigned int _g4_t_v15;
-  typedef unsigned int _g4_t_v16;
-  typedef unsigned int _g4_t_v17;
-  typedef unsigned int _g4_t_v18;
-  typedef unsigned int _g4_t_v19;
-  typedef unsigned int _g4_t_v20;
-  typedef unsigned int _g4_t_v21;
-  typedef unsigned int _g4_t_v22;
-  typedef unsigned int _g4_t_v23;
-  typedef unsigned int _g4_t_v24;
-  typedef uint8_t _g4_t_v25[20];
-  typedef unsigned int _g4_t_v26;
-  typedef uint32_t _g4_t_v27[7];
-  typedef uint8_t _g4_t_v28[28];
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (12u + sizeof(_g4_t_v12)) > _g4_s0 ? (12u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v13)) > _g4_s1 ? (20u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v14)) > _g4_s2 ? (24u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v15)) > _g4_s3 ? (28u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v16)) > _g4_s4 ? (32u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v17)) > _g4_s5 ? (36u + sizeof(_g4_t_v17)) : _g4_s5,
-    _g4_s7 = (40u + sizeof(_g4_t_v18)) > _g4_s6 ? (40u + sizeof(_g4_t_v18)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v19)) > _g4_s7 ? (44u + sizeof(_g4_t_v19)) : _g4_s7,
-    _g4_s9 = (48u + sizeof(_g4_t_v20)) > _g4_s8 ? (48u + sizeof(_g4_t_v20)) : _g4_s8,
-    _g4_s10 = (52u + sizeof(_g4_t_v21)) > _g4_s9 ? (52u + sizeof(_g4_t_v21)) : _g4_s9,
-    _g4_s11 = (56u + sizeof(_g4_t_v22)) > _g4_s10 ? (56u + sizeof(_g4_t_v22)) : _g4_s10,
-    _g4_s12 = (60u + sizeof(_g4_t_v23)) > _g4_s11 ? (60u + sizeof(_g4_t_v23)) : _g4_s11,
-    _g4_s13 = (64u + sizeof(_g4_t_v24)) > _g4_s12 ? (64u + sizeof(_g4_t_v24)) : _g4_s12,
-    _g4_s14 = (80u + sizeof(_g4_t_v25)) > _g4_s13 ? (80u + sizeof(_g4_t_v25)) : _g4_s13,
-    _g4_s15 = (100u + sizeof(_g4_t_v26)) > _g4_s14 ? (100u + sizeof(_g4_t_v26)) : _g4_s14,
-    _g4_s16 = (104u + sizeof(_g4_t_v27)) > _g4_s15 ? (104u + sizeof(_g4_t_v27)) : _g4_s15,
-    _g4_s17 = (132u + sizeof(_g4_t_v28)) > _g4_s16 ? (132u + sizeof(_g4_t_v28)) : _g4_s16
+  struct BoostFunctionU32 {
+    unsigned int vtable;
+    unsigned int functor[3];
   };
-  alignas(16) uint8_t _g4_sf[_g4_s17];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 20u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 24u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 28u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 32u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 36u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 40u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 44u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 48u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 52u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 56u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 60u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 64u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 80u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 100u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 104u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 132u);
+  uint32_t ec[2];
+  BoostFunctionU32 cond_copy;
+  BoostFunctionU32 cond_tmp2;
+  BoostFunctionU32 cond_tmp1;
+  BoostFunctionU32 handler_copy;
+  struct {
+    unsigned int cond_vtable;
+    uint32_t cond_functor[3];
+    uint32_t stream;
+    uint32_t streambuf;
+    uint32_t start;
+    uint32_t total_transferred;
+    BoostFunctionU32 handler;
+  } op;
 
-  v13 = 0;
+  cond_copy.vtable = 0;
   v4 = *a3;
   if ( *a3 != 0 )
   {
-    v13 = *a3;
+    cond_copy.vtable = *a3;
     if ( (v4 & 1) != 0 )
     {
-      v14 = a3[1];
-      v15 = a3[2];
-      v16 = a3[3];
+      cond_copy.functor[0] = a3[1];
+      cond_copy.functor[1] = a3[2];
+      cond_copy.functor[2] = a3[3];
     }
     else
     {
-      (*(void (**)(unsigned int *, unsigned int *, uint32_t))(v4 & 0xFFFFFFFE))(a3 + 1, &v14, 0);
+      (*(void (**)(unsigned int *, unsigned int *, uint32_t))(v4 & 0xFFFFFFFE))(a3 + 1, cond_copy.functor, 0);
     }
   }
   boost::function_void_system_error_code_c_982356::Construct(
-    (boost::function<void(boost::system::error_code::Self const&, unsigned int)> *)v25,
+    (boost::function<void(boost::system::error_code::Self const&, unsigned int)> *)&handler_copy,
     a4);
-  v12[0] = 0;
-  v12[1] = (uint32_t)(uintptr_t)(sub_18F81E0(v6, v5));
-  v7 = v13;
-  v21 = 0;
-  if ( v13 == 0 )
+  ec[0] = 0;
+  ec[1] = (uint32_t)(uintptr_t)(sub_18F81E0(v6, v5));
+  v7 = cond_copy.vtable;
+  cond_tmp1.vtable = 0;
+  if ( cond_copy.vtable == 0 )
   {
-    v17 = 0;
-    v26 = 0;
+    cond_tmp2.vtable = 0;
+    op.cond_vtable = 0;
     goto LABEL_13;
   }
-  v21 = v13;
-  if ( (v13 & 1) != 0 )
+  cond_tmp1.vtable = cond_copy.vtable;
+  if ( (cond_copy.vtable & 1) != 0 )
   {
-    v22 = v14;
-    v23 = v15;
-    v24 = v16;
+    cond_tmp1.functor[0] = cond_copy.functor[0];
+    cond_tmp1.functor[1] = cond_copy.functor[1];
+    cond_tmp1.functor[2] = cond_copy.functor[2];
   }
   else
   {
-    (*(void (**)(unsigned int *, unsigned int *, uint32_t))(v13 & 0xFFFFFFFE))(&v14, &v22, 0);
-    v7 = v21;
-    v17 = 0;
-    if ( v21 == 0 )
+    (*(void (**)(unsigned int *, unsigned int *, uint32_t))(cond_copy.vtable & 0xFFFFFFFE))(cond_copy.functor, cond_tmp1.functor, 0);
+    v7 = cond_tmp1.vtable;
+    cond_tmp2.vtable = 0;
+    if ( cond_tmp1.vtable == 0 )
     {
-      v26 = 0;
+      op.cond_vtable = 0;
       goto LABEL_13;
     }
   }
-  v17 = v7;
+  cond_tmp2.vtable = v7;
   if ( (v7 & 1) != 0 )
   {
-    v18 = v22;
-    v19 = v23;
-    v20 = v24;
+    cond_tmp2.functor[0] = cond_tmp1.functor[0];
+    cond_tmp2.functor[1] = cond_tmp1.functor[1];
+    cond_tmp2.functor[2] = cond_tmp1.functor[2];
   }
   else
   {
-    (*(void (**)(unsigned int *, unsigned int *, uint32_t))(v7 & 0xFFFFFFFE))(&v22, &v18, 0);
-    v7 = v17;
-    v26 = 0;
-    if ( v17 == 0 )
+    (*(void (**)(unsigned int *, unsigned int *, uint32_t))(v7 & 0xFFFFFFFE))(cond_tmp1.functor, cond_tmp2.functor, 0);
+    v7 = cond_tmp2.vtable;
+    op.cond_vtable = 0;
+    if ( cond_tmp2.vtable == 0 )
       goto LABEL_13;
   }
-  v26 = v7;
+  op.cond_vtable = v7;
   if ( (v7 & 1) != 0 )
   {
-    v27[0] = v18;
-    v27[1] = v19;
-    v27[2] = v20;
+    op.cond_functor[0] = cond_tmp2.functor[0];
+    op.cond_functor[1] = cond_tmp2.functor[1];
+    op.cond_functor[2] = cond_tmp2.functor[2];
   }
   else
   {
-    (*(void (**)(unsigned int *, uint32_t *, uint32_t))(v7 & 0xFFFFFFFE))(&v18, v27, 0);
-    v7 = v17;
-    if ( v17 == 0 )
+    (*(void (**)(unsigned int *, uint32_t *, uint32_t))(v7 & 0xFFFFFFFE))(cond_tmp2.functor, op.cond_functor, 0);
+    v7 = cond_tmp2.vtable;
+    if ( cond_tmp2.vtable == 0 )
       goto LABEL_13;
   }
   if ( (v7 & 1) == 0 )
   {
     v11 = *(void (**)(unsigned int *, unsigned int *, int))(v7 & 0xFFFFFFFE);
     if ( v11 != nullptr )
-      v11(&v18, &v18, 2);
+      v11(cond_tmp2.functor, cond_tmp2.functor, 2);
   }
-  v17 = 0;
+  cond_tmp2.vtable = 0;
 LABEL_13:
-  v27[3] = a1 + 4;
-  v27[4] = a2;
-  v27[5] = 0;
-  v27[6] = 0;
+  op.stream = a1 + 4;
+  op.streambuf = a2;
+  op.start = 0;
+  op.total_transferred = 0;
   boost::function_void_system_error_code_c_982356::Construct(
-    (boost::function<void(boost::system::error_code::Self const&, unsigned int)> *)v28,
-    (const boost::function<void(boost::system::error_code::Self const&, unsigned int)> *)v25);
+    (boost::function<void(boost::system::error_code::Self const&, unsigned int)> *)&op.handler,
+    (const boost::function<void(boost::system::error_code::Self const&, unsigned int)> *)&handler_copy);
   boost::asio::detail::read_streambuf_op<boost::asio::ssl::stream<boost::asio::basic_stream_socket<boost::asio::ip::tcp,boost::asio::stream_socket_service<boost::asio::ip::tcp>>>,std::allocator<char>,boost::function<unsigned int(boost::system::error_code::Self const&,unsigned int)>,boost::function<void(boost::system::error_code::Self const&,unsigned int)>>::opCall(
-    (int *)(uintptr_t)(&v26),
-    (int *)(uintptr_t)(v12),
+    (int *)(uintptr_t)(&op),
+    (int *)(uintptr_t)(ec),
     0,
     1);
-  g4_noop_dtor((boost::function<void(boost::system::error_code::Self const&, unsigned int)> *)v28);
-  if ( v26 != 0 )
+  g4_noop_dtor((boost::function<void(boost::system::error_code::Self const&, unsigned int)> *)&op.handler);
+  if ( op.cond_vtable != 0 )
   {
-    if ( (v26 & 1) == 0 )
+    if ( (op.cond_vtable & 1) == 0 )
     {
-      v10 = *(void (**)(uint32_t *, uint32_t *, int))(v26 & 0xFFFFFFFE);
+      v10 = *(void (**)(uint32_t *, uint32_t *, int))(op.cond_vtable & 0xFFFFFFFE);
       if ( v10 != nullptr )
-        v10(v27, v27, 2);
+        v10(op.cond_functor, op.cond_functor, 2);
     }
-    v26 = 0;
+    op.cond_vtable = 0;
   }
-  if ( v21 != 0 )
+  if ( cond_tmp1.vtable != 0 )
   {
-    if ( (v21 & 1) == 0 )
+    if ( (cond_tmp1.vtable & 1) == 0 )
     {
-      v9 = *(void (**)(unsigned int *, unsigned int *, int))(v21 & 0xFFFFFFFE);
+      v9 = *(void (**)(unsigned int *, unsigned int *, int))(cond_tmp1.vtable & 0xFFFFFFFE);
       if ( v9 != nullptr )
-        v9(&v22, &v22, 2);
+        v9(cond_tmp1.functor, cond_tmp1.functor, 2);
     }
-    v21 = 0;
+    cond_tmp1.vtable = 0;
   }
-  g4_noop_dtor((boost::function<void(boost::system::error_code::Self const&, unsigned int)> *)v25);
-  result = (int (*)(unsigned int *, unsigned int *, int))v13;
-  if ( v13 != 0 && (v13 & 1) == 0 )
+  g4_noop_dtor((boost::function<void(boost::system::error_code::Self const&, unsigned int)> *)&handler_copy);
+  result = (int (*)(unsigned int *, unsigned int *, int))cond_copy.vtable;
+  if ( cond_copy.vtable != 0 && (cond_copy.vtable & 1) == 0 )
   {
-    result = *(int (**)(unsigned int *, unsigned int *, int))(v13 & 0xFFFFFFFE);
+    result = *(int (**)(unsigned int *, unsigned int *, int))(cond_copy.vtable & 0xFFFFFFFE);
     if ( result != nullptr )
-      return (int (*)(unsigned int *, unsigned int *, int))result(&v14, &v14, 2);
+      return (int (*)(unsigned int *, unsigned int *, int))result(cond_copy.functor, cond_copy.functor, 2);
   }
   return result;
 }
@@ -5354,25 +5036,10 @@ void chatv2::Connectivity::SSLSocket::Destroy(int a1, int a2, void **self)
   int v20;
   int v21;
   int v22;
-  typedef void **_g4_t_v23;
-  typedef uint32_t _g4_t_v24[2];
-  typedef bool _g4_t_v25[4];
-  typedef int _g4_t_v26;
-  typedef uint32_t _g4_t_v27[9];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v23)) > _g4_s0 ? (12u + sizeof(_g4_t_v23)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v24)) > _g4_s1 ? (24u + sizeof(_g4_t_v24)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v25)) > _g4_s2 ? (32u + sizeof(_g4_t_v25)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v26)) > _g4_s3 ? (36u + sizeof(_g4_t_v26)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v27)) > _g4_s4 ? (40u + sizeof(_g4_t_v27)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 12u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 24u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 32u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 36u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 40u);
+  void **v23;
+  uint32_t ec1[2];
+  uint32_t ec2[2];
+  uint32_t ec3[2];
 
   v3 = self;
   *self = &off_2092B88;
@@ -5381,9 +5048,9 @@ void chatv2::Connectivity::SSLSocket::Destroy(int a1, int a2, void **self)
   if ( *(self + 26) != nullptr )
     opDelete(*(self + 26));
   v4 = (int)(uintptr_t)(*(self + 17));
-  *(uint32_t *)v25 = 0;
-  v26 = (int)(uintptr_t)(sub_18F81E0(a1, a2));
-  sub_1282480((uint32_t *)(v4 + 20), (int)(uintptr_t)(self + 18), v5, v25);
+  ec2[0] = 0;
+  ec2[1] = (uint32_t)(uintptr_t)(sub_18F81E0(a1, a2));
+  sub_1282480((uint32_t *)(v4 + 20), (int)(uintptr_t)(self + 18), v5, (bool *)ec2);
   v8 = (void **)*(self + 21);
   if ( v8 != nullptr )
   {
@@ -5395,19 +5062,19 @@ void chatv2::Connectivity::SSLSocket::Destroy(int a1, int a2, void **self)
         *(self + 22) = nullptr;
       *v8 = nullptr;
       v9 = (void (*)(uint32_t, uint32_t, uint32_t, uint32_t))v8[1];
-      v24[0] = 0;
-      v24[1] = (uint32_t)(uintptr_t)(sub_18F81E0(v7, v6));
-      v9(0, (uint32_t)(uintptr_t)(v8), (uint32_t)(uintptr_t)(v24), 0);
+      ec1[0] = 0;
+      ec1[1] = (uint32_t)(uintptr_t)(sub_18F81E0(v7, v6));
+      v9(0, (uint32_t)(uintptr_t)(v8), (uint32_t)(uintptr_t)(ec1), 0);
       v8 = (void **)*(self + 21);
     }
     while ( v8 != nullptr );
     v3 = self;
   }
   v11 = (uint32_t *)(v3[8]);
-  *(uint32_t *)v25 = 0;
+  ec2[0] = 0;
   v12 = v3 + 8;
-  v26 = (int)(uintptr_t)(sub_18F81E0(v7, v6));
-  sub_1282480(v11 + 5, (int)(uintptr_t)(v3 + 9), v13, v25);
+  ec2[1] = (uint32_t)(uintptr_t)(sub_18F81E0(v7, v6));
+  sub_1282480(v11 + 5, (int)(uintptr_t)(v3 + 9), v13, (bool *)ec2);
   v16 = (void **)v3[12];
   if ( v16 != nullptr )
   {
@@ -5420,9 +5087,9 @@ void chatv2::Connectivity::SSLSocket::Destroy(int a1, int a2, void **self)
         v12[5] = nullptr;
       *v16 = nullptr;
       v17 = (void (*)(uint32_t, uint32_t, uint32_t, uint32_t))v16[1];
-      v27[0] = 0;
-      v27[1] = (uint32_t)(uintptr_t)(sub_18F81E0(v15, v14));
-      v17(0, (uint32_t)(uintptr_t)(v16), (uint32_t)(uintptr_t)(v27), 0);
+      ec3[0] = 0;
+      ec3[1] = (uint32_t)(uintptr_t)(sub_18F81E0(v15, v14));
+      v17(0, (uint32_t)(uintptr_t)(v16), (uint32_t)(uintptr_t)(ec3), 0);
       v16 = (void **)v12[4];
     }
     while ( v16 != nullptr );
@@ -5444,15 +5111,15 @@ void chatv2::Connectivity::SSLSocket::Destroy(int a1, int a2, void **self)
       (int)(uintptr_t)(v3[2]),
       (void *)((pthread_mutex_t **)v3 + 4),
       ((uint8_t)(uintptr_t)(v3)[3] & 0x40) == 0);
-    *(uint32_t *)v25 = 0;
-    v26 = (int)(uintptr_t)(sub_18F81E0(v20, v19));
+    ec2[0] = 0;
+    ec2[1] = (uint32_t)(uintptr_t)(sub_18F81E0(v20, v19));
     g4_asio_socket_ops_close(
       v22,
       v21,
       v3[2],
       (uint8_t *)v3 + 12,
       (uint8_t *)&dword_0 + 1,
-      (uint32_t *)v25);
+      ec2);
   }
   *v3 = (void *)(uintptr_t)(((uint32_t)(uintptr_t)&off_2092AE8));
 }

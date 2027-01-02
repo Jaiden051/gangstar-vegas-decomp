@@ -188,104 +188,54 @@ chatv2::Core::ArionUser::Self * chatv2::Core::ArionUser::ToJsonStr(chatv2::Core:
   uint32_t *v34;
   uint32_t *v35;
   void *v36;
-  typedef unsigned int _g4_t_v38;
-  typedef int _g4_t_v39;
-  typedef unsigned int _g4_t_v40;
-  typedef int _g4_t_v41;
-  typedef uint8_t _g4_t_v42[19];
-  typedef uint32_t *_g4_t_v43;
-  typedef void *_g4_t_v44;
-  typedef void *_g4_t_v45;
-  typedef char *_g4_t_v46;
-  typedef char *_g4_t_v47;
-  typedef char *_g4_t_v48;
-  typedef size_t _g4_t_v49;
-  typedef uint32_t _g4_t_v50[2];
-  typedef uint32_t **_g4_t_v51;
-  typedef int _g4_t_v52;
-  typedef int _g4_t_v53;
-  typedef int _g4_t_v54;
-  typedef int _g4_t_v55;
-  typedef int64_t _g4_t_v56 __attribute__((aligned(1)));
-  typedef int64_t _g4_t_v57 __attribute__((aligned(1)));
-  typedef unsigned int **_g4_t_v58;
-  typedef uint32_t **_g4_t_v59;
-  typedef int _g4_t_v60;
-  typedef int _g4_t_v61;
-  typedef int _g4_t_v62;
-  typedef int _g4_t_v63;
-  typedef int _g4_t_v64;
-  typedef int _g4_t_v65;
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (0u + sizeof(_g4_t_v38)) > _g4_s0 ? (0u + sizeof(_g4_t_v38)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v39)) > _g4_s1 ? (0u + sizeof(_g4_t_v39)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_v40)) > _g4_s2 ? (0u + sizeof(_g4_t_v40)) : _g4_s2,
-    _g4_s4 = (0u + sizeof(_g4_t_v41)) > _g4_s3 ? (0u + sizeof(_g4_t_v41)) : _g4_s3,
-    _g4_s5 = (17u + sizeof(_g4_t_v42)) > _g4_s4 ? (17u + sizeof(_g4_t_v42)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v43)) > _g4_s5 ? (36u + sizeof(_g4_t_v43)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v44)) > _g4_s6 ? (44u + sizeof(_g4_t_v44)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v45)) > _g4_s7 ? (48u + sizeof(_g4_t_v45)) : _g4_s7,
-    _g4_s9 = (52u + sizeof(_g4_t_v46)) > _g4_s8 ? (52u + sizeof(_g4_t_v46)) : _g4_s8,
-    _g4_s10 = (56u + sizeof(_g4_t_v47)) > _g4_s9 ? (56u + sizeof(_g4_t_v47)) : _g4_s9,
-    _g4_s11 = (60u + sizeof(_g4_t_v48)) > _g4_s10 ? (60u + sizeof(_g4_t_v48)) : _g4_s10,
-    _g4_s12 = (64u + sizeof(_g4_t_v49)) > _g4_s11 ? (64u + sizeof(_g4_t_v49)) : _g4_s11,
-    _g4_s13 = (68u + sizeof(_g4_t_v50)) > _g4_s12 ? (68u + sizeof(_g4_t_v50)) : _g4_s12,
-    _g4_s14 = (76u + sizeof(_g4_t_v51)) > _g4_s13 ? (76u + sizeof(_g4_t_v51)) : _g4_s13,
-    _g4_s15 = (80u + sizeof(_g4_t_v52)) > _g4_s14 ? (80u + sizeof(_g4_t_v52)) : _g4_s14,
-    _g4_s16 = (84u + sizeof(_g4_t_v53)) > _g4_s15 ? (84u + sizeof(_g4_t_v53)) : _g4_s15,
-    _g4_s17 = (88u + sizeof(_g4_t_v54)) > _g4_s16 ? (88u + sizeof(_g4_t_v54)) : _g4_s16,
-    _g4_s18 = (92u + sizeof(_g4_t_v55)) > _g4_s17 ? (92u + sizeof(_g4_t_v55)) : _g4_s17,
-    _g4_s19 = (100u + sizeof(_g4_t_v56)) > _g4_s18 ? (100u + sizeof(_g4_t_v56)) : _g4_s18,
-    _g4_s20 = (108u + sizeof(_g4_t_v57)) > _g4_s19 ? (108u + sizeof(_g4_t_v57)) : _g4_s19,
-    _g4_s21 = (116u + sizeof(_g4_t_v58)) > _g4_s20 ? (116u + sizeof(_g4_t_v58)) : _g4_s20,
-    _g4_s22 = (120u + sizeof(_g4_t_v59)) > _g4_s21 ? (120u + sizeof(_g4_t_v59)) : _g4_s21,
-    _g4_s23 = (124u + sizeof(_g4_t_v60)) > _g4_s22 ? (124u + sizeof(_g4_t_v60)) : _g4_s22,
-    _g4_s24 = (128u + sizeof(_g4_t_v61)) > _g4_s23 ? (128u + sizeof(_g4_t_v61)) : _g4_s23,
-    _g4_s25 = (132u + sizeof(_g4_t_v62)) > _g4_s24 ? (132u + sizeof(_g4_t_v62)) : _g4_s24,
-    _g4_s26 = (136u + sizeof(_g4_t_v63)) > _g4_s25 ? (136u + sizeof(_g4_t_v63)) : _g4_s25,
-    _g4_s27 = (140u + sizeof(_g4_t_v64)) > _g4_s26 ? (140u + sizeof(_g4_t_v64)) : _g4_s26,
-    _g4_s28 = (144u + sizeof(_g4_t_v65)) > _g4_s27 ? (144u + sizeof(_g4_t_v65)) : _g4_s27
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s28];
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 0u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 0u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 0u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 0u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 17u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 36u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 44u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 48u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 52u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 56u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 60u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 64u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 68u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 76u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 80u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 84u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 88u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 92u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 100u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 108u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 116u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 120u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 124u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 128u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 132u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 136u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 140u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 144u);
+  unsigned int v38;
+  int v39;
+  unsigned int v40;
+  int v41;
+  uint8_t alloc_ret;
+  uint32_t enc_nick;
+  uint32_t *v43;
+  struct RapidJsonStringBuffer {
+    void *alloc;
+    void *own_alloc;
+    char *stack;
+    char *stack_top;
+    char *stack_end;
+    size_t initial_size;
+  } str_buf;
+  struct RapidJsonWriter {
+    uint32_t stream;
+    uint32_t alloc;
+    uint32_t **own_alloc;
+    int stack;
+    int stack_top;
+    int stack_end;
+    int initial_size;
+  } writer;
+  struct RapidJsonDocument {
+    uint32_t f0;
+    uint32_t f1;
+    uint32_t f2;
+    uint32_t flags;
+    unsigned int **alloc;
+    uint32_t **own_alloc;
+    int stack;
+    int stack_top;
+    int stack_end;
+    int initial_size;
+    int parse_err;
+    int err_offset;
+  } doc;
 
-  *(uint32_t *)&v42[3] = (uint32_t)(uintptr_t)(&dword_213B814);
-  glwebtools::Codec::EncodeUrlRFC3986(a2 + 4, &v42[3]);
-  HIDWORD(v57) = 0;
-  v58 = nullptr;
-  v59 = nullptr;
-  v60 = 0;
-  v61 = 0;
-  v62 = 0;
-  v63 = 1024;
+  enc_nick = (uint32_t)(uintptr_t)(&dword_213B814);
+  glwebtools::Codec::EncodeUrlRFC3986(a2 + 4, &enc_nick);
+  doc.flags = 0;
+  doc.alloc = nullptr;
+  doc.own_alloc = nullptr;
+  doc.stack = 0;
+  doc.stack_top = 0;
+  doc.stack_end = 0;
+  doc.initial_size = 1024;
   v2 = opNew(0x14u);
   *(uint32_t *)v2 = 0;
   *(uint32_t *)(v2 + 4) = 2048;
@@ -301,16 +251,16 @@ chatv2::Core::ArionUser::Self * chatv2::Core::ArionUser::ToJsonStr(chatv2::Core:
   v5[1] = 0;
   v5[2] = *(uint32_t *)v2;
   *(uint32_t *)v2 = (uint32_t)(uintptr_t)(v5);
-  v58 = (unsigned int **)v2;
-  v59 = (uint32_t **)v2;
+  doc.alloc = (unsigned int **)v2;
+  doc.own_alloc = (uint32_t **)v2;
   v6 = *(unsigned int **)v2;
-  v7 = (v63 + 3) & 0xFFFFFFFC;
+  v7 = (doc.initial_size + 3) & 0xFFFFFFFC;
   v8 = *(uint32_t *)(*(uint32_t *)v2 + 4);
   if ( v7 + v8 > **(uint32_t **)v2 )
   {
     v9 = *(uint32_t *)(v2 + 4);
     if ( v7 >= v9 )
-      v9 = (v63 + 3) & 0xFFFFFFFC;
+      v9 = (doc.initial_size + 3) & 0xFFFFFFFC;
     v38 = v9;
     v6 = (unsigned int *)malloc(v9 + 12);
     v6[1] = 0;
@@ -334,43 +284,45 @@ chatv2::Core::ArionUser::Self * chatv2::Core::ArionUser::ToJsonStr(chatv2::Core:
     v8 = *(uint32_t *)(*(uint32_t *)v2 + 4);
   }
   v6[1] = v8 + v7;
-  v60 = v10;
-  v61 = v10;
-  v62 = v63 + v10;
-  v64 = 0;
-  v65 = 0;
-  v56 = 0;
-  v57 = 0x300000000LL;
-  sub_122F6C0((int *)&v56, "nickname", *(uint8_t **)&v42[3], v58);
+  doc.stack = v10;
+  doc.stack_top = v10;
+  doc.stack_end = doc.initial_size + v10;
+  doc.parse_err = 0;
+  doc.err_offset = 0;
+  doc.f0 = 0;
+  doc.f1 = 0;
+  doc.f2 = 0;
+  doc.flags = 3;
+  sub_122F6C0((int *)&doc, "nickname", (uint8_t *)(uintptr_t)enc_nick, doc.alloc);
   if ( *(uint32_t *)(*(uint32_t *)(a2 + 8) - 12) != 0 )
   {
     v43 = &dword_213B814;
-    sub_122F6C0((int *)&v56, "avatar", &dword_213B814, v58);
+    sub_122F6C0((int *)&doc, "avatar", &dword_213B814, doc.alloc);
     glwebtools::Codec::EncodeUrlRFC3986(a2 + 8, &v43);
     v11 = v43 - 3;
     if ( v43 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v43 - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy(v11);
   }
-  v44 = nullptr;
-  v45 = nullptr;
-  v46 = nullptr;
-  v47 = nullptr;
-  v48 = nullptr;
-  v49 = 256;
+  str_buf.alloc = nullptr;
+  str_buf.own_alloc = nullptr;
+  str_buf.stack = nullptr;
+  str_buf.stack_top = nullptr;
+  str_buf.stack_end = nullptr;
+  str_buf.initial_size = 256;
   v12 = (void *)opNew(1u);
-  v13 = v49;
-  v44 = v12;
-  v45 = v12;
-  v46 = (char *)malloc(v49);
-  v47 = v46;
-  v48 = &v46[v13];
-  v50[1] = 0;
-  v50[0] = (uint32_t)(uintptr_t)(&v44);
-  v51 = nullptr;
-  v52 = 0;
-  v53 = 0;
-  v54 = 0;
-  v55 = 256;
+  v13 = str_buf.initial_size;
+  str_buf.alloc = v12;
+  str_buf.own_alloc = v12;
+  str_buf.stack = (char *)malloc(str_buf.initial_size);
+  str_buf.stack_top = str_buf.stack;
+  str_buf.stack_end = &str_buf.stack[v13];
+  writer.alloc = 0;
+  writer.stream = (uint32_t)(uintptr_t)(&str_buf);
+  writer.own_alloc = nullptr;
+  writer.stack = 0;
+  writer.stack_top = 0;
+  writer.stack_end = 0;
+  writer.initial_size = 256;
   v14 = (uint32_t *)opNew(0x14u);
   *v14 = 0;
   v14[1] = 2048;
@@ -386,16 +338,16 @@ chatv2::Core::ArionUser::Self * chatv2::Core::ArionUser::ToJsonStr(chatv2::Core:
   v17[1] = 0;
   v17[2] = *v14;
   *v14 = (uint32_t)(uintptr_t)(v17);
-  v50[1] = (uint32_t)(uintptr_t)(v14);
-  v51 = (uint32_t **)v14;
+  writer.alloc = (uint32_t)(uintptr_t)(v14);
+  writer.own_alloc = (uint32_t **)v14;
   v18 = (void *)*v14;
-  v19 = (v55 + 3) & 0xFFFFFFFC;
+  v19 = (writer.initial_size + 3) & 0xFFFFFFFC;
   v20 = *(uint8_t **)(*v14 + 4);
   if ( (unsigned int)(uintptr_t)(&v20[v19]) > *(uint32_t *)*v14 )
   {
     v21 = v14[1];
     if ( v19 >= v21 )
-      v21 = (v55 + 3) & 0xFFFFFFFC;
+      v21 = (writer.initial_size + 3) & 0xFFFFFFFC;
     v40 = v21;
     v18 = malloc(v21 + 12);
     *((uint32_t *)v18 + 1) = 0;
@@ -419,46 +371,46 @@ chatv2::Core::ArionUser::Self * chatv2::Core::ArionUser::ToJsonStr(chatv2::Core:
     v20 = *(uint8_t **)(*v14 + 4);
   }
   *((uint32_t *)v18 + 1) = (uint32_t)(uintptr_t)(&v20[v19]);
-  v52 = v22;
-  v53 = v22;
-  v54 = v55 + v22;
-  sub_122FAB0(&v56, (int)(uintptr_t)(v50), v20);
-  v23 = v47;
-  v24 = v47 + 1;
-  if ( v47 + 1 >= v48 )
+  writer.stack = v22;
+  writer.stack_top = v22;
+  writer.stack_end = writer.initial_size + v22;
+  sub_122FAB0((int *)&doc, (int)(uintptr_t)(&writer), v20);
+  v23 = str_buf.stack_top;
+  v24 = str_buf.stack_top + 1;
+  if ( str_buf.stack_top + 1 >= str_buf.stack_end )
   {
-    v25 = v47 - v46;
-    v26 = v47 - v46 + 1;
-    if ( v26 < 2 * v49 )
-      v26 = 2 * v49;
-    v27 = (char *)realloc(v46, v26);
+    v25 = str_buf.stack_top - str_buf.stack;
+    v26 = str_buf.stack_top - str_buf.stack + 1;
+    if ( v26 < 2 * str_buf.initial_size )
+      v26 = 2 * str_buf.initial_size;
+    v27 = (char *)realloc(str_buf.stack, v26);
     v23 = &v27[v25];
-    v46 = v27;
-    v49 = v26;
-    v48 = &v27[v26];
+    str_buf.stack = v27;
+    str_buf.initial_size = v26;
+    str_buf.stack_end = &v27[v26];
     v24 = v23 + 1;
   }
-  v47 = v24;
+  str_buf.stack_top = v24;
   *v23 = 0;
-  v28 = v46;
-  v29 = v47;
-  if ( v46 == v47 )
+  v28 = str_buf.stack;
+  v29 = str_buf.stack_top;
+  if ( str_buf.stack == str_buf.stack_top )
   {
     __assert2(
       "../../../../../lib/rapidjson/internal/stack.h",
       83,
       "T* rapidjson::internal::Stack<Allocator>::Pop(size_t) [with T = char, Allocator = rapidjson::CrtAllocator, size_t = unsigned int]",
       "GetSize () >= count * sizeof (T)");
-    v29 = v47;
-    v28 = v46;
+    v29 = str_buf.stack_top;
+    v28 = str_buf.stack;
   }
-  v47 = v29 - 1;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(self), v28, (int)(uintptr_t)(v42));
-  v30 = v51;
-  if ( v51 != nullptr )
+  str_buf.stack_top = v29 - 1;
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(self), v28, (int)(uintptr_t)(&alloc_ret));
+  v30 = writer.own_alloc;
+  if ( writer.own_alloc != nullptr )
   {
-    v31 = *v51;
-    if ( *v51 != nullptr && v31 != v51[2] )
+    v31 = *writer.own_alloc;
+    if ( *writer.own_alloc != nullptr && v31 != writer.own_alloc[2] )
     {
       while ( 1 )
       {
@@ -473,13 +425,13 @@ chatv2::Core::ArionUser::Self * chatv2::Core::ArionUser::ToJsonStr(chatv2::Core:
     opDelete(*((void **)v30 + 4));
     opDelete(v30);
   }
-  free(v46);
-  opDelete(v45);
-  v33 = v59;
-  if ( v59 != nullptr )
+  free(str_buf.stack);
+  opDelete(str_buf.own_alloc);
+  v33 = doc.own_alloc;
+  if ( doc.own_alloc != nullptr )
   {
-    v34 = *v59;
-    if ( *v59 != nullptr && v34 != v59[2] )
+    v34 = *doc.own_alloc;
+    if ( *doc.own_alloc != nullptr && v34 != doc.own_alloc[2] )
     {
       while ( 1 )
       {
@@ -494,9 +446,9 @@ chatv2::Core::ArionUser::Self * chatv2::Core::ArionUser::ToJsonStr(chatv2::Core:
     opDelete(*((void **)v33 + 4));
     opDelete(v33);
   }
-  v36 = (void *)(*(uint32_t *)&v42[3] - 12);
-  if ( (uint32_t *)(*(uint32_t *)&v42[3] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(*(uint32_t *)&v42[3] - 4), 0xFFFFFFFF) <= 0 )
+  v36 = (void *)(enc_nick - 12);
+  if ( (uint32_t *)(enc_nick - 12) != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(enc_nick - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v36);
   }
@@ -551,93 +503,45 @@ int chatv2::Core::ChatLibEngine::Initialize(uint32_t *a1, int a2, uint32_t *a3)
   void *v42;
   int v43;
   int v44;
-  typedef gaia::Gaia::Self *_g4_t_v45;
-  typedef char _g4_t_v46;
-  typedef char _g4_t_v47;
-  typedef uint32_t *_g4_t_v48;
-  typedef size_t _g4_t_v49;
-  typedef int _g4_t_v50;
-  typedef size_t _g4_t_v51;
-  typedef int _g4_t_v52;
-  typedef size_t _g4_t_v53;
-  typedef const char *_g4_t_v54;
-  typedef size_t _g4_t_v55;
-  typedef int _g4_t_v56;
-  typedef uint32_t _g4_t_v57[4];
-  typedef uint32_t _g4_t_v58[4];
-  typedef int _g4_t_v59[3];
-  typedef int _g4_t_v60;
-  typedef int _g4_t_v61;
-  typedef volatile int32_t *_g4_t_v62;
-  typedef int (**_g4_t_v63)(std::exception *);
-  typedef int (**_g4_t_v64)(std::exception *);
-  typedef int (**_g4_t_v65)(std::exception *);
-  typedef int (**_g4_t_v66)(std::exception *);
-  typedef int (**_g4_t_v67)(std::exception *);
-  typedef int (**_g4_t_v68)(std::exception *);
-  typedef int (**_g4_t_v69)(std::exception *);
-  enum : size_t {
-    _g4_s0 = 368u,
-    _g4_s1 = (4u + sizeof(_g4_t_v45)) > _g4_s0 ? (4u + sizeof(_g4_t_v45)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v46)) > _g4_s1 ? (44u + sizeof(_g4_t_v46)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v47)) > _g4_s2 ? (44u + sizeof(_g4_t_v47)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v48)) > _g4_s3 ? (44u + sizeof(_g4_t_v48)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v49)) > _g4_s4 ? (48u + sizeof(_g4_t_v49)) : _g4_s4,
-    _g4_s6 = (52u + sizeof(_g4_t_v50)) > _g4_s5 ? (52u + sizeof(_g4_t_v50)) : _g4_s5,
-    _g4_s7 = (56u + sizeof(_g4_t_v51)) > _g4_s6 ? (56u + sizeof(_g4_t_v51)) : _g4_s6,
-    _g4_s8 = (60u + sizeof(_g4_t_v52)) > _g4_s7 ? (60u + sizeof(_g4_t_v52)) : _g4_s7,
-    _g4_s9 = (60u + sizeof(_g4_t_v53)) > _g4_s8 ? (60u + sizeof(_g4_t_v53)) : _g4_s8,
-    _g4_s10 = (64u + sizeof(_g4_t_v54)) > _g4_s9 ? (64u + sizeof(_g4_t_v54)) : _g4_s9,
-    _g4_s11 = (64u + sizeof(_g4_t_v55)) > _g4_s10 ? (64u + sizeof(_g4_t_v55)) : _g4_s10,
-    _g4_s12 = (79u + sizeof(_g4_t_v56)) > _g4_s11 ? (79u + sizeof(_g4_t_v56)) : _g4_s11,
-    _g4_s13 = (84u + sizeof(_g4_t_v57)) > _g4_s12 ? (84u + sizeof(_g4_t_v57)) : _g4_s12,
-    _g4_s14 = (100u + sizeof(_g4_t_v58)) > _g4_s13 ? (100u + sizeof(_g4_t_v58)) : _g4_s13,
-    _g4_s15 = (116u + sizeof(_g4_t_v59)) > _g4_s14 ? (116u + sizeof(_g4_t_v59)) : _g4_s14,
-    _g4_s16 = (128u + sizeof(_g4_t_v60)) > _g4_s15 ? (128u + sizeof(_g4_t_v60)) : _g4_s15,
-    _g4_s17 = (132u + sizeof(_g4_t_v61)) > _g4_s16 ? (132u + sizeof(_g4_t_v61)) : _g4_s16,
-    _g4_s18 = (136u + sizeof(_g4_t_v62)) > _g4_s17 ? (136u + sizeof(_g4_t_v62)) : _g4_s17,
-    _g4_s19 = (152u + sizeof(_g4_t_v63)) > _g4_s18 ? (152u + sizeof(_g4_t_v63)) : _g4_s18,
-    _g4_s20 = (172u + sizeof(_g4_t_v64)) > _g4_s19 ? (172u + sizeof(_g4_t_v64)) : _g4_s19,
-    _g4_s21 = (192u + sizeof(_g4_t_v65)) > _g4_s20 ? (192u + sizeof(_g4_t_v65)) : _g4_s20,
-    _g4_s22 = (212u + sizeof(_g4_t_v66)) > _g4_s21 ? (212u + sizeof(_g4_t_v66)) : _g4_s21,
-    _g4_s23 = (232u + sizeof(_g4_t_v67)) > _g4_s22 ? (232u + sizeof(_g4_t_v67)) : _g4_s22,
-    _g4_s24 = (252u + sizeof(_g4_t_v68)) > _g4_s23 ? (252u + sizeof(_g4_t_v68)) : _g4_s23,
-    _g4_s25 = (272u + sizeof(_g4_t_v69)) > _g4_s24 ? (272u + sizeof(_g4_t_v69)) : _g4_s24
+  gaia::Gaia::Self *v45 = nullptr;
+  char v46;
+  char v47;
+  uint32_t *v48;
+  size_t v49;
+  int v50;
+  size_t v51;
+  int v52;
+  size_t v53;
+  const char *v54;
+  size_t v55;
+  uint8_t alloc_tag;
+  uint32_t v57;
+  uint32_t v58;
+  int v59;
+  int v60;
+  struct {
+    int px;
+    volatile int32_t *pn;
+  } thread_obj;
+  struct ThreadResourceErrorSlot {
+    int (**vtable)(std::exception *);
+    uint32_t fields[4];
   };
-  alignas(16) uint8_t _g4_sf[_g4_s25];
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 4u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 44u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 44u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 44u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 48u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 52u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 56u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 60u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 60u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 64u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 64u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 79u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 84u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 100u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 116u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 128u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 132u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 136u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 152u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 172u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 192u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 212u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 232u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 252u);
-  _g4_t_v69 &v69 = *reinterpret_cast<_g4_t_v69 *>(_g4_sf + 272u);
+  ThreadResourceErrorSlot v63;
+  ThreadResourceErrorSlot v64;
+  ThreadResourceErrorSlot v65;
+  ThreadResourceErrorSlot v66;
+  ThreadResourceErrorSlot v67;
+  ThreadResourceErrorSlot v68;
+  ThreadResourceErrorSlot v69;
 
   User = (int)(uintptr_t)(chatv2::Core::ArionExecutor::GetUser((chatv2::Core::ArionExecutor::Self *)(a1 + 5)));
   chatv2::Core::ArionUser::SetNickname(User, (int)(uintptr_t)(a3));
-  v57[0] = (uint32_t)(uintptr_t)(&dword_213B814);
+  v57 = (uint32_t)(uintptr_t)(&dword_213B814);
   Instance = (gaia::Gaia::Self *)gaia::Gaia::GetInstance(v45);
-  gaia::Gaia::GetCredentialDetails(Instance, 19, 2, (gaia::Gaia::Self *)v57);
+  gaia::Gaia::GetCredentialDetails(Instance, 19, 2, (gaia::Gaia::Self *)&v57);
   v5 = (int)(uintptr_t)(chatv2::Core::ArionExecutor::GetUser((chatv2::Core::ArionExecutor::Self *)(a1 + 5)));
-  chatv2::Core::ArionUser::SetCredential(v5, (int)(uintptr_t)(v57));
+  chatv2::Core::ArionUser::SetCredential(v5, (int)(uintptr_t)(&v57));
   chatv2::Core::ArionExecutor::SetClientID(a1 + 5, a2);
   v6 = opNew(0x80u);
   *(uint32_t *)(v6 + 4) = 0;
@@ -650,14 +554,14 @@ int chatv2::Core::ChatLibEngine::Initialize(uint32_t *a1, int a2, uint32_t *a3)
   if ( v7 != 0 )
   {
     sub_1235D60(&v64, v7, "boost:: mutex constructor failed in pthread_mutex_init");
-    v64 = (int (**)(std::exception *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2049568));
+    v64.vtable = (int (**)(std::exception *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2049568));
     std::terminate();
   }
   v8 = pthread_mutex_init((pthread_mutex_t *)(v6 + 28), nullptr);
   if ( v8 != 0 )
   {
     sub_1235D60(&v66, v8, "boost::condition_variable::condition_variable() constructor failed in pthread_mutex_init");
-    v66 = (int (**)(std::exception *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2049568));
+    v66.vtable = (int (**)(std::exception *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2049568));
     std::terminate();
   }
   v9 = pthread_cond_init((pthread_cond_t *)(v6 + 32), nullptr);
@@ -670,21 +574,21 @@ int chatv2::Core::ChatLibEngine::Initialize(uint32_t *a1, int a2, uint32_t *a3)
         "boost::condition_variable::condition_variable()",
         "!pthread_mutex_destroy(&internal_mutex)");
     sub_1235D60(&v65, v9, "boost::condition_variable::condition_variable() constructor failed in pthread_cond_init");
-    v65 = (int (**)(std::exception *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2049568));
+    v65.vtable = (int (**)(std::exception *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2049568));
     std::terminate();
   }
   v10 = pthread_mutex_init((pthread_mutex_t *)(v6 + 36), nullptr);
   if ( v10 != 0 )
   {
     sub_1235D60(&v67, v10, "boost:: mutex constructor failed in pthread_mutex_init");
-    v67 = (int (**)(std::exception *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2049568));
+    v67.vtable = (int (**)(std::exception *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2049568));
     std::terminate();
   }
   v11 = pthread_mutex_init((pthread_mutex_t *)(v6 + 40), nullptr);
   if ( v11 != 0 )
   {
     sub_1235D60(&v69, v11, "boost::condition_variable::condition_variable() constructor failed in pthread_mutex_init");
-    v69 = (int (**)(std::exception *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2049568));
+    v69.vtable = (int (**)(std::exception *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2049568));
     std::terminate();
   }
   v12 = pthread_cond_init((pthread_cond_t *)(v6 + 44), nullptr);
@@ -697,7 +601,7 @@ int chatv2::Core::ChatLibEngine::Initialize(uint32_t *a1, int a2, uint32_t *a3)
         "boost::condition_variable::condition_variable()",
         "!pthread_mutex_destroy(&internal_mutex)");
     sub_1235D60(&v68, v12, "boost::condition_variable::condition_variable() constructor failed in pthread_cond_init");
-    v68 = (int (**)(std::exception *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2049568));
+    v68.vtable = (int (**)(std::exception *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2049568));
     std::terminate();
   }
   *(uint32_t *)(v6 + 68) = v6 + 60;
@@ -723,16 +627,16 @@ int chatv2::Core::ChatLibEngine::Initialize(uint32_t *a1, int a2, uint32_t *a3)
   *(uint8_t *)(v6 + 113) = 0;
   *(uint32_t *)(v6 + 116) = (uint32_t)(uintptr_t)(chatv2::Core::ChatLibEngine::Start);
   *(uint32_t *)(v6 + 120) = 0;
-  v61 = v6;
-  v62 = nullptr;
+  thread_obj.px = v6;
+  thread_obj.pn = nullptr;
   v13 = (volatile int32_t *)opNew(0x10u);
   *((uint32_t *)v13 + 1) = 1;
   *((uint32_t *)v13 + 2) = 1;
   *v13 = (volatile int32_t)((uint32_t)(uintptr_t)&off_2092188);
-  v14 = v62;
-  v15 = v62 == nullptr;
+  v14 = thread_obj.pn;
+  v15 = thread_obj.pn == nullptr;
   *((uint32_t *)v13 + 3) = v6;
-  v62 = v13;
+  thread_obj.pn = v13;
   if ( !v15 && __sync_fetch_and_add(v14 + 1, 0xFFFFFFFF) == 1 )
   {
     G4_VCALL<void>(v14, 8);
@@ -742,10 +646,10 @@ int chatv2::Core::ChatLibEngine::Initialize(uint32_t *a1, int a2, uint32_t *a3)
   v16 = *(volatile int32_t **)(v6 + 8);
   if ( v16 == nullptr || *((uint32_t *)v16 + 1) == 0 )
   {
-    v17 = v62;
-    if ( v62 != nullptr )
+    v17 = thread_obj.pn;
+    if ( thread_obj.pn != nullptr )
     {
-      __sync_add_and_fetch(v62 + 1, 1);
+      __sync_add_and_fetch(thread_obj.pn + 1, 1);
       v16 = *(volatile int32_t **)(v6 + 8);
     }
     *(uint32_t *)(v6 + 4) = v6;
@@ -767,16 +671,16 @@ int chatv2::Core::ChatLibEngine::Initialize(uint32_t *a1, int a2, uint32_t *a3)
         G4_VCALL<void>(v17, 12);
     }
   }
-  if ( (uint8_t)boost::thread::start_thread_noexcept((boost::thread::Self *)&v61) == 0 )
+  if ( (uint8_t)boost::thread::start_thread_noexcept((boost::thread::Self *)&thread_obj) == 0 )
   {
     sub_1235D60(&v63, 11, "boost::thread_resource_error");
-    v63 = (int (**)(std::exception *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2049568));
+    v63.vtable = (int (**)(std::exception *))(uintptr_t)(((uint32_t)(uintptr_t)&off_2049568));
     std::terminate();
   }
-  v18 = v62;
-  v19 = v61;
-  if ( v62 != nullptr )
-    __sync_add_and_fetch(v62 + 1, 1);
+  v18 = thread_obj.pn;
+  v19 = thread_obj.px;
+  if ( thread_obj.pn != nullptr )
+    __sync_add_and_fetch(thread_obj.pn + 1, 1);
   v20 = (volatile int32_t *)a1[3];
   a1[2] = v19;
   a1[3] = (uint32_t)(uintptr_t)(v18);
@@ -786,27 +690,27 @@ int chatv2::Core::ChatLibEngine::Initialize(uint32_t *a1, int a2, uint32_t *a3)
     if ( __sync_fetch_and_add(v20 + 2, 0xFFFFFFFF) == 1 )
       G4_VCALL<void>(v20, 12);
   }
-  v21 = v62;
-  v61 = 0;
-  v15 = v62 == nullptr;
-  v62 = nullptr;
+  v21 = thread_obj.pn;
+  thread_obj.px = 0;
+  v15 = thread_obj.pn == nullptr;
+  thread_obj.pn = nullptr;
   if ( !v15 && __sync_fetch_and_add(v21 + 1, 0xFFFFFFFF) == 1 )
   {
     G4_VCALL<void>(v21, 8);
     if ( __sync_fetch_and_add(v21 + 2, 0xFFFFFFFF) == 1 )
       G4_VCALL<void>(v21, 12);
   }
-  boost::thread::detach((boost::thread::Self *)&v61);
-  v22 = v62;
-  if ( v62 != nullptr && __sync_fetch_and_add(v62 + 1, 0xFFFFFFFF) == 1 )
+  boost::thread::detach((boost::thread::Self *)&thread_obj);
+  v22 = thread_obj.pn;
+  if ( thread_obj.pn != nullptr && __sync_fetch_and_add(thread_obj.pn + 1, 0xFFFFFFFF) == 1 )
   {
     G4_VCALL<void>(v22, 8);
     if ( __sync_fetch_and_add(v22 + 2, 0xFFFFFFFF) == 1 )
       G4_VCALL<void>(v22, 12);
   }
   v23 = 0;
-  v59[0] = (int)(uintptr_t)(&dword_213B814);
-  sub_1939D80((int)(uintptr_t)(v59), 0x80u, 0);
+  v59 = (int)(uintptr_t)(&dword_213B814);
+  sub_1939D80((int)(uintptr_t)(&v59), 0x80u, 0);
   v50 = 0;
   v24 = aChatlibengineI /* " ChatLibEngine initialized, nickname: {0}\n" */[0];
   v54 = " ChatLibEngine initialized, nickname: {0}\n";
@@ -815,13 +719,13 @@ int chatv2::Core::ChatLibEngine::Initialize(uint32_t *a1, int a2, uint32_t *a3)
     v27 = (uint8_t *)(v54 + 1);
     if ( v24 != 123 )
     {
-      v25 = v59[0];
+      v25 = v59;
       v26 = v23 + 1;
-      if ( v23 + 1 > *(uint32_t *)(v59[0] - 12) )
+      if ( v23 + 1 > *(uint32_t *)(v59 - 12) )
       {
         v46 = v24;
-        sub_1939D80((int)(uintptr_t)(v59), v23 + 65, 0);
-        v25 = v59[0];
+        sub_1939D80((int)(uintptr_t)(&v59), v23 + 65, 0);
+        v25 = v59;
         v26 = v23 + 1;
         v24 = v46;
       }
@@ -829,8 +733,8 @@ int chatv2::Core::ChatLibEngine::Initialize(uint32_t *a1, int a2, uint32_t *a3)
       {
         v49 = v26;
         v47 = v24;
-        sub_19397C0(v59);
-        v25 = v59[0];
+        sub_19397C0(&v59);
+        v25 = v59;
         v26 = v49;
         v24 = v47;
       }
@@ -842,27 +746,27 @@ int chatv2::Core::ChatLibEngine::Initialize(uint32_t *a1, int a2, uint32_t *a3)
     v28 = v54[1];
     if ( v28 == 123 )
     {
-      v43 = v59[0];
-      if ( v23 + 2 > *(uint32_t *)(v59[0] - 12) )
+      v43 = v59;
+      if ( v23 + 2 > *(uint32_t *)(v59 - 12) )
       {
-        sub_1939D80((int)(uintptr_t)(v59), v23 + 66, 0);
-        v43 = v59[0];
+        sub_1939D80((int)(uintptr_t)(&v59), v23 + 66, 0);
+        v43 = v59;
         v53 = v23 + 1;
-        if ( *(int *)(v59[0] - 4) < 0 )
+        if ( *(int *)(v59 - 4) < 0 )
           goto LABEL_71;
       }
       else
       {
         v53 = v23 + 1;
-        if ( *(int *)(v59[0] - 4) < 0 )
+        if ( *(int *)(v59 - 4) < 0 )
         {
 LABEL_71:
           *(uint8_t *)(v43 + v23) = 123;
-          v44 = v59[0];
-          if ( *(int *)(v59[0] - 4) >= 0 )
+          v44 = v59;
+          if ( *(int *)(v59 - 4) >= 0 )
           {
-            sub_19397C0(v59);
-            v44 = v59[0];
+            sub_19397C0(&v59);
+            v44 = v59;
           }
           v54 += 2;
           v23 += 2;
@@ -870,8 +774,8 @@ LABEL_71:
           goto LABEL_37;
         }
       }
-      sub_19397C0(v59);
-      v43 = v59[0];
+      sub_19397C0(&v59);
+      v43 = v59;
       goto LABEL_71;
     }
     if ( v28 == 0 )
@@ -923,7 +827,7 @@ LABEL_45:
       break;
     if ( v32 != 0 )
     {
-      sub_1939D80((int)(uintptr_t)(v59), v23, 0);
+      sub_1939D80((int)(uintptr_t)(&v59), v23, 0);
 LABEL_37:
       v24 = *v54;
       if ( *v54 == 0 )
@@ -932,9 +836,9 @@ LABEL_37:
     else
     {
       v52 = *(uint32_t *)(*a3 - 12);
-      if ( v23 + v52 > *(uint32_t *)(v59[0] - 12) )
+      if ( v23 + v52 > *(uint32_t *)(v59 - 12) )
       {
-        sub_1939D80((int)(uintptr_t)(v59), v23 + v52 + 64, 0);
+        sub_1939D80((int)(uintptr_t)(&v59), v23 + v52 + 64, 0);
         v52 = *(uint32_t *)(*a3 - 12);
       }
       if ( v52 == 0 )
@@ -944,13 +848,13 @@ LABEL_37:
       v34 = a3;
       do
       {
-        v35 = v59[0];
+        v35 = v59;
         v36 = v33 + v51;
-        if ( *(int *)(v59[0] - 4) >= 0 )
+        if ( *(int *)(v59 - 4) >= 0 )
         {
           v48 = v34;
-          sub_19397C0(v59);
-          v35 = v59[0];
+          sub_19397C0(&v59);
+          v35 = v59;
           v34 = v48;
         }
         v37 = *(uint8_t *)(*v34 + v33++);
@@ -963,34 +867,34 @@ LABEL_37:
         goto LABEL_56;
     }
   }
-  sub_1939D80((int)(uintptr_t)(v59), v23, 0);
+  sub_1939D80((int)(uintptr_t)(&v59), v23, 0);
 LABEL_56:
-  sub_1939D80((int)(uintptr_t)(v59), v23, 0);
-  g4_std::string::construct_copy(v58, v59);
-  v38 = (void *)(v59[0] - 12);
-  if ( (uint32_t *)(v59[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v59[0] - 4), 0xFFFFFFFF) <= 0 )
+  sub_1939D80((int)(uintptr_t)(&v59), v23, 0);
+  g4_std::string::construct_copy(&v58, &v59);
+  v38 = (void *)(v59 - 12);
+  if ( (uint32_t *)(v59 - 12) != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(v59 - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v38);
   }
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v60), "ChatLib", (int)(uintptr_t)(&v56));
-  chatv2::Utils::Log(3, 0, &v60, "F:/G4/G4_UP8Shop/lib/ChatLibv2/source/ChatLibv2/Core/ChatLibEngine.cpp", 35, v58);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v60), "ChatLib", (int)(uintptr_t)(&alloc_tag));
+  chatv2::Utils::Log(3, 0, &v60, "F:/G4/G4_UP8Shop/lib/ChatLibv2/source/ChatLibv2/Core/ChatLibEngine.cpp", 35, &v58);
   v39 = (void *)(v60 - 12);
   if ( (uint32_t *)(v60 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v60 - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v39);
   }
-  v40 = (void *)(v58[0] - 12);
-  if ( (uint32_t *)(v58[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v58[0] - 4), 0xFFFFFFFF) <= 0 )
+  v40 = (void *)(v58 - 12);
+  if ( (uint32_t *)(v58 - 12) != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(v58 - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v40);
   }
-  result = v57[0];
-  v42 = (void *)(v57[0] - 12);
-  if ( (uint32_t *)(v57[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v57[0] - 4), 0xFFFFFFFF) <= 0 )
+  result = v57;
+  v42 = (void *)(v57 - 12);
+  if ( (uint32_t *)(v57 - 12) != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(v57 - 4), 0xFFFFFFFF) <= 0 )
   {
     return ((g4_std::string::Rep::M_destroy(v42)), (int)0);
   }
@@ -1028,107 +932,81 @@ int (*chatv2::Core::ChatLibEngine::SetHandlers(
   int v19;
   void (*v20)(char *, char *, int);
   void (*v21)(int (**)(), int (**)(), int);
-  typedef char **_g4_t_v22;
-  typedef char **_g4_t_v23;
-  typedef unsigned int *_g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef uint32_t _g4_t_v26[3];
-  typedef int _g4_t_v27;
-  typedef uint32_t _g4_t_v28[3];
-  typedef char *_g4_t_v29;
-  typedef int (*_g4_t_v30)();
-  typedef chatv2::Core::ChatLibEngine::Self *_g4_t_v31;
-  typedef chatv2::Core::ChatLibEngine::Self *_g4_t_v32;
-  typedef unsigned int _g4_t_v33;
-  typedef uint32_t _g4_t_v34[6];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v22)) > _g4_s0 ? (12u + sizeof(_g4_t_v22)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v23)) > _g4_s1 ? (12u + sizeof(_g4_t_v23)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v24)) > _g4_s2 ? (12u + sizeof(_g4_t_v24)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v25)) > _g4_s3 ? (16u + sizeof(_g4_t_v25)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v26)) > _g4_s4 ? (20u + sizeof(_g4_t_v26)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_v27)) > _g4_s5 ? (32u + sizeof(_g4_t_v27)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v28)) > _g4_s6 ? (36u + sizeof(_g4_t_v28)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v29)) > _g4_s7 ? (48u + sizeof(_g4_t_v29)) : _g4_s7,
-    _g4_s9 = (52u + sizeof(_g4_t_v30)) > _g4_s8 ? (52u + sizeof(_g4_t_v30)) : _g4_s8,
-    _g4_s10 = (56u + sizeof(_g4_t_v31)) > _g4_s9 ? (56u + sizeof(_g4_t_v31)) : _g4_s9,
-    _g4_s11 = (60u + sizeof(_g4_t_v32)) > _g4_s10 ? (60u + sizeof(_g4_t_v32)) : _g4_s10,
-    _g4_s12 = (64u + sizeof(_g4_t_v33)) > _g4_s11 ? (64u + sizeof(_g4_t_v33)) : _g4_s11,
-    _g4_s13 = (68u + sizeof(_g4_t_v34)) > _g4_s12 ? (68u + sizeof(_g4_t_v34)) : _g4_s12
+  struct BoostFunctionU32 {
+    unsigned int vtable;
+    uint32_t functor[3];
   };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 12u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 12u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 12u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 16u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 20u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 32u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 36u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 48u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 52u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 56u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 60u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 64u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 68u);
+  struct BoostFunctionTmp {
+    char *vtable;
+    int (*f0)();
+    chatv2::Core::ChatLibEngine::Self *f1;
+    chatv2::Core::ChatLibEngine::Self *f2;
+  };
+  char **v22;
+  char **v23;
+  unsigned int *v24;
+  BoostFunctionU32 fn0;
+  BoostFunctionU32 fn1;
+  BoostFunctionTmp fn_tmp;
+  BoostFunctionU32 fn2;
 
-  v25 = 0;
-  v30 = nullptr;
-  v31 = self;
+  fn0.vtable = 0;
+  fn_tmp.f0 = nullptr;
+  fn_tmp.f1 = self;
   v22 = (char **)((char *)self + 24);
   if ( (uint8_t)sub_59D630() != 0 )
   {
-    v29 = nullptr;
+    fn_tmp.vtable = nullptr;
   }
   else
   {
-    v26[1] = 0;
-    v26[0] = (uint32_t)(uintptr_t)(chatv2::Core::ChatLibEngine::AddRequest);
-    v26[2] = (uint32_t)(uintptr_t)(self);
-    v29 = (char *)&g4_fnstatic_4e63cd852d
+    fn0.functor[1] = 0;
+    fn0.functor[0] = (uint32_t)(uintptr_t)(chatv2::Core::ChatLibEngine::AddRequest);
+    fn0.functor[2] = (uint32_t)(uintptr_t)(self);
+    fn_tmp.vtable = (char *)&g4_fnstatic_4e63cd852d
         + 1;
-    v30 = (int (*)())chatv2::Core::ChatLibEngine::AddRequest;
-    v31 = nullptr;
-    v32 = self;
-    v25 = 0;
+    fn_tmp.f0 = (int (*)())chatv2::Core::ChatLibEngine::AddRequest;
+    fn_tmp.f1 = nullptr;
+    fn_tmp.f2 = self;
+    fn0.vtable = 0;
   }
-  if ( v22 == (char **)&v25 )
+  if ( v22 == (char **)&fn0.vtable )
     goto LABEL_9;
   v1 = *((uint32_t *)self + 6);
   if ( v1 != 0 )
   {
-    v25 = *((uint32_t *)self + 6);
+    fn0.vtable = *((uint32_t *)self + 6);
     if ( (v1 & 1) != 0 )
     {
-      v26[0] = *((uint32_t *)self + 7);
-      v26[1] = *((uint32_t *)self + 8);
-      v26[2] = *((uint32_t *)self + 9);
+      fn0.functor[0] = *((uint32_t *)self + 7);
+      fn0.functor[1] = *((uint32_t *)self + 8);
+      fn0.functor[2] = *((uint32_t *)self + 9);
     }
     else
     {
-      (*(void (**)(char *, uint32_t *, int))(v1 & 0xFFFFFFFE))((char *)self + 28, v26, 1);
+      (*(void (**)(char *, uint32_t *, int))(v1 & 0xFFFFFFFE))((char *)self + 28, fn0.functor, 1);
     }
     *((uint32_t *)self + 6) = 0;
   }
-  v2 = (unsigned int)(uintptr_t)(v29);
-  if ( v22 != &v29 )
+  v2 = (unsigned int)(uintptr_t)(fn_tmp.vtable);
+  if ( v22 != &fn_tmp.vtable )
   {
 LABEL_9:
-    v3 = (unsigned int)(uintptr_t)(v29);
-    if ( v29 != nullptr )
+    v3 = (unsigned int)(uintptr_t)(fn_tmp.vtable);
+    if ( fn_tmp.vtable != nullptr )
     {
-      *((uint32_t *)self + 6) = (uint32_t)(uintptr_t)(v29);
+      *((uint32_t *)self + 6) = (uint32_t)(uintptr_t)(fn_tmp.vtable);
       if ( (v3 & 1) != 0 )
       {
-        *((uint32_t *)self + 7) = (uint32_t)(uintptr_t)(v30);
-        *((uint32_t *)self + 8) = (uint32_t)(uintptr_t)(v31);
-        *((uint32_t *)self + 9) = (uint32_t)(uintptr_t)(v32);
+        *((uint32_t *)self + 7) = (uint32_t)(uintptr_t)(fn_tmp.f0);
+        *((uint32_t *)self + 8) = (uint32_t)(uintptr_t)(fn_tmp.f1);
+        *((uint32_t *)self + 9) = (uint32_t)(uintptr_t)(fn_tmp.f2);
       }
       else
       {
-        (*(void (**)(int (**)(), char *, int))(v3 & 0xFFFFFFFE))(&v30, (char *)self + 28, 1);
+        (*(void (**)(int (**)(), char *, int))(v3 & 0xFFFFFFFE))(&fn_tmp.f0, (char *)self + 28, 1);
       }
-      v29 = nullptr;
+      fn_tmp.vtable = nullptr;
       goto LABEL_13;
     }
     v19 = *((uint32_t *)self + 6);
@@ -1141,7 +1019,7 @@ LABEL_9:
       if ( v20 != nullptr )
       {
         v20((char *)self + 28, (char *)self + 28, 2);
-        v2 = (unsigned int)(uintptr_t)(v29);
+        v2 = (unsigned int)(uintptr_t)(fn_tmp.vtable);
       }
     }
     *((uint32_t *)self + 6) = 0;
@@ -1150,72 +1028,72 @@ LABEL_9:
   {
     v21 = *(void (**)(int (**)(), int (**)(), int))(v2 & 0xFFFFFFFE);
     if ( v21 != nullptr )
-      v21(&v30, &v30, 2);
+      v21(&fn_tmp.f0, &fn_tmp.f0, 2);
   }
 LABEL_13:
-  if ( v25 != 0 && (v25 & 1) == 0 )
+  if ( fn0.vtable != 0 && (fn0.vtable & 1) == 0 )
   {
-    v12 = *(void (**)(uint32_t *, uint32_t *, int))(v25 & 0xFFFFFFFE);
+    v12 = *(void (**)(uint32_t *, uint32_t *, int))(fn0.vtable & 0xFFFFFFFE);
     if ( v12 != nullptr )
-      v12(v26, v26, 2);
+      v12(fn0.functor, fn0.functor, 2);
   }
-  v27 = 0;
+  fn1.vtable = 0;
   v23 = (char **)((char *)self + 40);
-  v30 = nullptr;
-  v31 = self;
+  fn_tmp.f0 = nullptr;
+  fn_tmp.f1 = self;
   if ( (uint8_t)sub_59D630() != 0 )
   {
-    v29 = nullptr;
+    fn_tmp.vtable = nullptr;
   }
   else
   {
-    v28[1] = 0;
-    v28[0] = (uint32_t)(uintptr_t)(chatv2::Core::ChatLibEngine::AddServerResponse);
-    v28[2] = (uint32_t)(uintptr_t)(self);
-    v29 = (char *)&g4_fnstatic_418705717e
+    fn1.functor[1] = 0;
+    fn1.functor[0] = (uint32_t)(uintptr_t)(chatv2::Core::ChatLibEngine::AddServerResponse);
+    fn1.functor[2] = (uint32_t)(uintptr_t)(self);
+    fn_tmp.vtable = (char *)&g4_fnstatic_418705717e
         + 1;
-    v30 = (int (*)())chatv2::Core::ChatLibEngine::AddServerResponse;
-    v31 = nullptr;
-    v32 = self;
-    v27 = 0;
+    fn_tmp.f0 = (int (*)())chatv2::Core::ChatLibEngine::AddServerResponse;
+    fn_tmp.f1 = nullptr;
+    fn_tmp.f2 = self;
+    fn1.vtable = 0;
   }
-  if ( v23 == (char **)&v27 )
+  if ( v23 == (char **)&fn1.vtable )
     goto LABEL_23;
   v4 = *((uint32_t *)self + 10);
   if ( v4 != 0 )
   {
-    v27 = *((uint32_t *)self + 10);
+    fn1.vtable = *((uint32_t *)self + 10);
     if ( (v4 & 1) != 0 )
     {
-      v28[0] = *((uint32_t *)self + 11);
-      v28[1] = *((uint32_t *)self + 12);
-      v28[2] = *((uint32_t *)self + 13);
+      fn1.functor[0] = *((uint32_t *)self + 11);
+      fn1.functor[1] = *((uint32_t *)self + 12);
+      fn1.functor[2] = *((uint32_t *)self + 13);
     }
     else
     {
-      (*(void (**)(char *, uint32_t *, int))(v4 & 0xFFFFFFFE))((char *)self + 44, v28, 1);
+      (*(void (**)(char *, uint32_t *, int))(v4 & 0xFFFFFFFE))((char *)self + 44, fn1.functor, 1);
     }
     *((uint32_t *)self + 10) = 0;
   }
-  v5 = (unsigned int)(uintptr_t)(v29);
-  if ( v23 != &v29 )
+  v5 = (unsigned int)(uintptr_t)(fn_tmp.vtable);
+  if ( v23 != &fn_tmp.vtable )
   {
 LABEL_23:
-    v6 = (unsigned int)(uintptr_t)(v29);
-    if ( v29 != nullptr )
+    v6 = (unsigned int)(uintptr_t)(fn_tmp.vtable);
+    if ( fn_tmp.vtable != nullptr )
     {
-      *((uint32_t *)self + 10) = (uint32_t)(uintptr_t)(v29);
+      *((uint32_t *)self + 10) = (uint32_t)(uintptr_t)(fn_tmp.vtable);
       if ( (v6 & 1) != 0 )
       {
-        *((uint32_t *)self + 11) = (uint32_t)(uintptr_t)(v30);
-        *((uint32_t *)self + 12) = (uint32_t)(uintptr_t)(v31);
-        *((uint32_t *)self + 13) = (uint32_t)(uintptr_t)(v32);
+        *((uint32_t *)self + 11) = (uint32_t)(uintptr_t)(fn_tmp.f0);
+        *((uint32_t *)self + 12) = (uint32_t)(uintptr_t)(fn_tmp.f1);
+        *((uint32_t *)self + 13) = (uint32_t)(uintptr_t)(fn_tmp.f2);
       }
       else
       {
-        (*(void (**)(int (**)(), char *, int))(v6 & 0xFFFFFFFE))(&v30, (char *)self + 44, 1);
+        (*(void (**)(int (**)(), char *, int))(v6 & 0xFFFFFFFE))(&fn_tmp.f0, (char *)self + 44, 1);
       }
-      v29 = nullptr;
+      fn_tmp.vtable = nullptr;
       goto LABEL_27;
     }
     v16 = *((uint32_t *)self + 10);
@@ -1228,7 +1106,7 @@ LABEL_23:
       if ( v17 != nullptr )
       {
         v17((char *)self + 44, (char *)self + 44, 2);
-        v5 = (unsigned int)(uintptr_t)(v29);
+        v5 = (unsigned int)(uintptr_t)(fn_tmp.vtable);
       }
     }
     *((uint32_t *)self + 10) = 0;
@@ -1237,72 +1115,72 @@ LABEL_23:
   {
     v18 = *(void (**)(int (**)(), int (**)(), int))(v5 & 0xFFFFFFFE);
     if ( v18 != nullptr )
-      v18(&v30, &v30, 2);
+      v18(&fn_tmp.f0, &fn_tmp.f0, 2);
   }
 LABEL_27:
-  if ( v27 != 0 && (v27 & 1) == 0 )
+  if ( fn1.vtable != 0 && (fn1.vtable & 1) == 0 )
   {
-    v11 = *(void (**)(uint32_t *, uint32_t *, int))(v27 & 0xFFFFFFFE);
+    v11 = *(void (**)(uint32_t *, uint32_t *, int))(fn1.vtable & 0xFFFFFFFE);
     if ( v11 != nullptr )
-      v11(v28, v28, 2);
+      v11(fn1.functor, fn1.functor, 2);
   }
-  v33 = 0;
+  fn2.vtable = 0;
   v24 = (unsigned int *)((char *)self + 56);
-  v30 = nullptr;
-  v31 = self;
+  fn_tmp.f0 = nullptr;
+  fn_tmp.f1 = self;
   if ( (uint8_t)sub_59D630() != 0 )
   {
-    v29 = nullptr;
+    fn_tmp.vtable = nullptr;
   }
   else
   {
-    v34[1] = 0;
-    v34[0] = (uint32_t)(uintptr_t)(chatv2::Core::ChatLibEngine::AddClientResponse);
-    v34[2] = (uint32_t)(uintptr_t)(self);
-    v29 = (char *)&g4_fnstatic_b0c6332fcd
+    fn2.functor[1] = 0;
+    fn2.functor[0] = (uint32_t)(uintptr_t)(chatv2::Core::ChatLibEngine::AddClientResponse);
+    fn2.functor[2] = (uint32_t)(uintptr_t)(self);
+    fn_tmp.vtable = (char *)&g4_fnstatic_b0c6332fcd
         + 1;
-    v30 = (int (*)())(uintptr_t)(chatv2::Core::ChatLibEngine::AddClientResponse);
-    v31 = nullptr;
-    v32 = self;
-    v33 = 0;
+    fn_tmp.f0 = (int (*)())(uintptr_t)(chatv2::Core::ChatLibEngine::AddClientResponse);
+    fn_tmp.f1 = nullptr;
+    fn_tmp.f2 = self;
+    fn2.vtable = 0;
   }
-  if ( v24 != &v33 )
+  if ( v24 != &fn2.vtable )
   {
     v7 = *((uint32_t *)self + 14);
     if ( v7 != 0 )
     {
-      v33 = *((uint32_t *)self + 14);
+      fn2.vtable = *((uint32_t *)self + 14);
       if ( (v7 & 1) != 0 )
       {
-        v34[0] = *((uint32_t *)self + 15);
-        v34[1] = *((uint32_t *)self + 16);
-        v34[2] = *((uint32_t *)self + 17);
+        fn2.functor[0] = *((uint32_t *)self + 15);
+        fn2.functor[1] = *((uint32_t *)self + 16);
+        fn2.functor[2] = *((uint32_t *)self + 17);
       }
       else
       {
-        (*(void (**)(char *, uint32_t *, int))(v7 & 0xFFFFFFFE))((char *)self + 60, v34, 1);
+        (*(void (**)(char *, uint32_t *, int))(v7 & 0xFFFFFFFE))((char *)self + 60, fn2.functor, 1);
       }
       *((uint32_t *)self + 14) = 0;
     }
-    v8 = (unsigned int)(uintptr_t)(v29);
-    if ( v24 == (unsigned int *)&v29 )
+    v8 = (unsigned int)(uintptr_t)(fn_tmp.vtable);
+    if ( v24 == (unsigned int *)&fn_tmp.vtable )
       goto LABEL_58;
   }
-  v9 = (unsigned int)(uintptr_t)(v29);
-  if ( v29 != nullptr )
+  v9 = (unsigned int)(uintptr_t)(fn_tmp.vtable);
+  if ( fn_tmp.vtable != nullptr )
   {
-    *((uint32_t *)self + 14) = (uint32_t)(uintptr_t)(v29);
+    *((uint32_t *)self + 14) = (uint32_t)(uintptr_t)(fn_tmp.vtable);
     if ( (v9 & 1) != 0 )
     {
-      *((uint32_t *)self + 15) = (uint32_t)(uintptr_t)(v30);
-      *((uint32_t *)self + 16) = (uint32_t)(uintptr_t)(v31);
-      *((uint32_t *)self + 17) = (uint32_t)(uintptr_t)(v32);
+      *((uint32_t *)self + 15) = (uint32_t)(uintptr_t)(fn_tmp.f0);
+      *((uint32_t *)self + 16) = (uint32_t)(uintptr_t)(fn_tmp.f1);
+      *((uint32_t *)self + 17) = (uint32_t)(uintptr_t)(fn_tmp.f2);
     }
     else
     {
-      (*(void (**)(int (**)(), char *, int))(v9 & 0xFFFFFFFE))(&v30, (char *)self + 60, 1);
+      (*(void (**)(int (**)(), char *, int))(v9 & 0xFFFFFFFE))(&fn_tmp.f0, (char *)self + 60, 1);
     }
-    v29 = nullptr;
+    fn_tmp.vtable = nullptr;
     goto LABEL_41;
   }
   v13 = *((uint32_t *)self + 14);
@@ -1315,7 +1193,7 @@ LABEL_27:
       if ( v14 != nullptr )
       {
         v14((char *)self + 60, (char *)self + 60, 2);
-        v8 = (unsigned int)(uintptr_t)(v29);
+        v8 = (unsigned int)(uintptr_t)(fn_tmp.vtable);
       }
     }
     *((uint32_t *)self + 14) = 0;
@@ -1324,16 +1202,16 @@ LABEL_58:
     {
       v15 = *(void (**)(int (**)(), int (**)(), int))(v8 & 0xFFFFFFFE);
       if ( v15 != nullptr )
-        v15(&v30, &v30, 2);
+        v15(&fn_tmp.f0, &fn_tmp.f0, 2);
     }
   }
 LABEL_41:
-  result = (int (*)(uint32_t *, uint32_t *, int))v33;
-  if ( v33 != 0 && (v33 & 1) == 0 )
+  result = (int (*)(uint32_t *, uint32_t *, int))fn2.vtable;
+  if ( fn2.vtable != 0 && (fn2.vtable & 1) == 0 )
   {
-    result = *(int (**)(uint32_t *, uint32_t *, int))(v33 & 0xFFFFFFFE);
+    result = *(int (**)(uint32_t *, uint32_t *, int))(fn2.vtable & 0xFFFFFFFE);
     if ( result != nullptr )
-      return (int (*)(uint32_t *, uint32_t *, int))result(v34, v34, 2);
+      return (int (*)(uint32_t *, uint32_t *, int))result(fn2.functor, fn2.functor, 2);
   }
   return result;
 }
@@ -2329,34 +2207,22 @@ void chatv2::Core::ArionExecutor::OnHTTPResponseReceived(int a1, int a2, int a3)
   int v14;
   chatv2::Requests::IRequest::Self *v15;
   void (*v16)(int, chatv2::Requests::IRequest::Self **);
-  typedef chatv2::Requests::IArionServerRequest::Self *_g4_t_v17;
-  typedef volatile int32_t *_g4_t_v18;
-  typedef chatv2::Connectivity::HTTPResponse::Self *_g4_t_v19;
-  typedef volatile int32_t *_g4_t_v20;
-  typedef chatv2::Requests::IRequest::Self *_g4_t_v21;
-  typedef volatile int32_t *_g4_t_v22;
-  typedef chatv2::Requests::IRequest::Self *_g4_t_v23;
-  typedef volatile int32_t *_g4_t_v24;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v17)) > _g4_s0 ? (0u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v18)) > _g4_s1 ? (4u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v19)) > _g4_s2 ? (16u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v20)) > _g4_s3 ? (20u + sizeof(_g4_t_v20)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v21)) > _g4_s4 ? (32u + sizeof(_g4_t_v21)) : _g4_s4,
-    _g4_s6 = (36u + sizeof(_g4_t_v22)) > _g4_s5 ? (36u + sizeof(_g4_t_v22)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v23)) > _g4_s6 ? (48u + sizeof(_g4_t_v23)) : _g4_s6,
-    _g4_s8 = (52u + sizeof(_g4_t_v24)) > _g4_s7 ? (52u + sizeof(_g4_t_v24)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 0u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 4u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 16u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 20u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 32u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 36u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 48u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 52u);
+  struct {
+    chatv2::Requests::IArionServerRequest::Self *px;
+    volatile int32_t *pn;
+  } req_sp;
+  struct {
+    chatv2::Connectivity::HTTPResponse::Self *px;
+    volatile int32_t *pn;
+  } resp_sp;
+  struct {
+    chatv2::Requests::IRequest::Self *px;
+    volatile int32_t *pn;
+  } retry_401_sp;
+  struct {
+    chatv2::Requests::IRequest::Self *px;
+    volatile int32_t *pn;
+  } retry_err_sp;
 
   v3 = *(chatv2::Connectivity::HTTPResponse::Self **)a3;
   if ( *(uint32_t *)a3 == 0 )
@@ -2391,14 +2257,14 @@ void chatv2::Core::ArionExecutor::OnHTTPResponseReceived(int a1, int a2, int a3)
       v7 = *(volatile int32_t **)(a2 + 4);
       if ( v7 == nullptr || (__sync_add_and_fetch(v7 + 1, 1), (v14 = *(uint32_t *)(a1 + 4)) != 0) )
       {
-        v21 = v15;
+        retry_401_sp.px = v15;
         v16 = *(void (**)(int, chatv2::Requests::IRequest::Self **))((v14 & 0xFFFFFFFE) + 4);
-        v22 = v7;
+        retry_401_sp.pn = v7;
         if ( v7 != nullptr )
           __sync_add_and_fetch(v7 + 1, 1);
-        v16(a1 + 8, &v21);
-        v12 = v22;
-        if ( v22 != nullptr )
+        v16(a1 + 8, &retry_401_sp.px);
+        v12 = retry_401_sp.pn;
+        if ( retry_401_sp.pn != nullptr )
           goto LABEL_31;
         goto LABEL_32;
       }
@@ -2410,14 +2276,14 @@ LABEL_50:
   {
     if ( Status == -100 || Status >= -100 && (unsigned int)(Status - 200) <= 2 )
     {
-      v19 = *(chatv2::Connectivity::HTTPResponse::Self **)a3;
-      v20 = *(volatile int32_t **)(a3 + 4);
-      if ( v20 != nullptr )
-        __sync_add_and_fetch(v20 + 1, 1);
-      v17 = *(chatv2::Requests::IArionServerRequest::Self **)a2;
-      v18 = *(volatile int32_t **)(a2 + 4);
-      if ( v18 != nullptr )
-        __sync_add_and_fetch(v18 + 1, 1);
+      resp_sp.px = *(chatv2::Connectivity::HTTPResponse::Self **)a3;
+      resp_sp.pn = *(volatile int32_t **)(a3 + 4);
+      if ( resp_sp.pn != nullptr )
+        __sync_add_and_fetch(resp_sp.pn + 1, 1);
+      req_sp.px = *(chatv2::Requests::IArionServerRequest::Self **)a2;
+      req_sp.pn = *(volatile int32_t **)(a2 + 4);
+      if ( req_sp.pn != nullptr )
+        __sync_add_and_fetch(req_sp.pn + 1, 1);
       v5 = *(uint32_t *)(a1 + 60);
       if ( v5 == 0 )
       {
@@ -2429,16 +2295,16 @@ LABEL_50:
           "px != 0");
         v5 = *(uint32_t *)(a1 + 60);
       }
-      chatv2::Responses::ArionResponseFactory::CreateResponseFromHTTP(v5, &v17, &v19);
-      v6 = v18;
-      if ( v18 != nullptr && __sync_fetch_and_add(v18 + 1, 0xFFFFFFFF) == 1 )
+      chatv2::Responses::ArionResponseFactory::CreateResponseFromHTTP(v5, &req_sp.px, &resp_sp.px);
+      v6 = req_sp.pn;
+      if ( req_sp.pn != nullptr && __sync_fetch_and_add(req_sp.pn + 1, 0xFFFFFFFF) == 1 )
       {
         G4_VCALL<void>(v6, 8);
         if ( __sync_fetch_and_add(v6 + 2, 0xFFFFFFFF) == 1 )
           G4_VCALL<void>(v6, 12);
       }
-      v7 = v20;
-      if ( v20 != nullptr )
+      v7 = resp_sp.pn;
+      if ( resp_sp.pn != nullptr )
       {
 LABEL_33:
         if ( __sync_fetch_and_add(v7 + 1, 0xFFFFFFFF) == 1 )
@@ -2471,14 +2337,14 @@ LABEL_33:
       v7 = *(volatile int32_t **)(a2 + 4);
       if ( v7 == nullptr || (__sync_add_and_fetch(v7 + 1, 1), (v9 = *(uint32_t *)(a1 + 4)) != 0) )
       {
-        v23 = v10;
+        retry_err_sp.px = v10;
         v11 = *(void (**)(int, chatv2::Requests::IRequest::Self **))((v9 & 0xFFFFFFFE) + 4);
-        v24 = v7;
+        retry_err_sp.pn = v7;
         if ( v7 != nullptr )
           __sync_add_and_fetch(v7 + 1, 1);
-        v11(a1 + 8, &v23);
-        v12 = v24;
-        if ( v24 != nullptr )
+        v11(a1 + 8, &retry_err_sp.px);
+        v12 = retry_err_sp.pn;
+        if ( retry_err_sp.pn != nullptr )
         {
 LABEL_31:
           if ( __sync_fetch_and_add(v12 + 1, 0xFFFFFFFF) == 1 )
@@ -3958,19 +3824,9 @@ int chatv2::Core::ArionChannel::CalculateIfMessageCanBeSent(chatv2::Core::ArionC
   int v5;
   int result;
   int64_t **v7;
-  typedef int64_t _g4_t_v8;
-  typedef int64_t _g4_t_v9;
-  typedef struct timespec _g4_t_tp;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (8u + sizeof(_g4_t_v8)) > _g4_s0 ? (8u + sizeof(_g4_t_v8)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v9)) > _g4_s1 ? (16u + sizeof(_g4_t_v9)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_tp)) > _g4_s2 ? (24u + sizeof(_g4_t_tp)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 8u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 16u);
-  _g4_t_tp &tp = *reinterpret_cast<_g4_t_tp *>(_g4_sf + 24u);
+  int64_t v8;
+  int64_t v9;
+  struct timespec tp;
 
   if ( clock_gettime(1, &tp) != 0 )
     __assert2(

@@ -1107,47 +1107,33 @@ int chatv2::Requests::ArionRequestFactory::StartReportClient(chatv2::Requests::A
   void *v2;
   int result;
   void *v4;
-  typedef chatv2::Requests::ArionRequestFactory::Self *_g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef uint32_t _g4_t_v7[2];
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9[4];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (27u + sizeof(_g4_t_v6)) > _g4_s1 ? (27u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v7)) > _g4_s2 ? (32u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v8)) > _g4_s3 ? (40u + sizeof(_g4_t_v8)) : _g4_s3,
-    _g4_s5 = (44u + sizeof(_g4_t_v9)) > _g4_s4 ? (44u + sizeof(_g4_t_v9)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 27u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 32u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 40u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 44u);
+  chatv2::Requests::ArionRequestFactory::Self *v5;
+  uint8_t alloc_addr;
+  uint8_t alloc_tag;
+  uint32_t v7;
+  int v8;
+  int v9;
 
-  v9[3] = (int)(uintptr_t)(&self);
   v5 = self;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v8), "cmt.gameloft.com:443", (int)(uintptr_t)(&v6));
-  jcore::Format_std_string_char_35_std_s_ed755c(v7, (char *)"Start report client, address: {0}\n", (uint32_t *)&v8);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v9), "ChatLib", (int)(uintptr_t)(&v6) + 1);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v8), "cmt.gameloft.com:443", (int)(uintptr_t)(&alloc_addr));
+  jcore::Format_std_string_char_35_std_s_ed755c(&v7, (char *)"Start report client, address: {0}\n", (uint32_t *)&v8);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v9), "ChatLib", (int)(uintptr_t)(&alloc_tag));
   chatv2::Utils::Log(
     3,
     0,
-    v9,
+    &v9,
     "F:/G4/G4_UP8Shop/lib/ChatLibv2/source/ChatLibv2/Requests/Arion/ArionRequestFactory.cpp",
     65,
-    v7);
-  v1 = (void *)(v9[0] - 12);
-  if ( (uint32_t *)(v9[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v9[0] - 4), 0xFFFFFFFF) <= 0 )
+    &v7);
+  v1 = (void *)(v9 - 12);
+  if ( (uint32_t *)(v9 - 12) != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(v9 - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v1);
   }
-  v2 = (void *)(v7[0] - 12);
-  if ( (uint32_t *)(v7[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v7[0] - 4), 0xFFFFFFFF) <= 0 )
+  v2 = (void *)(v7 - 12);
+  if ( (uint32_t *)(v7 - 12) != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(v7 - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std::string::Rep::M_destroy(v2);
   }
@@ -1204,184 +1190,115 @@ int (*chatv2::Requests::ArionRequestFactory::SetHandlers(
   void (*v23)(chatv2::Requests::ArionRequestFactory::Self **, chatv2::Requests::ArionRequestFactory::Self **, int);
   void (*v24)(chatv2::Requests::ArionRequestFactory::Self **, chatv2::Requests::ArionRequestFactory::Self **, int);
   void (*v25)(chatv2::Requests::ArionRequestFactory::Self **, chatv2::Requests::ArionRequestFactory::Self **, int);
-  typedef char **_g4_t_v26;
-  typedef char **_g4_t_v27;
-  typedef char *_g4_t_v28;
-  typedef chatv2::Requests::ArionRequestFactory::Self *_g4_t_v29;
-  typedef chatv2::Requests::ArionRequestFactory::Self *_g4_t_v30;
-  typedef chatv2::Requests::ArionRequestFactory::Self *_g4_t_v31;
-  typedef unsigned int _g4_t_v32;
-  typedef uint32_t _g4_t_v33[3];
-  typedef unsigned int _g4_t_v34;
-  typedef uint32_t _g4_t_v35[3];
-  typedef unsigned int _g4_t_v36;
-  typedef uint32_t _g4_t_v37[3];
-  typedef char *_g4_t_v38;
-  typedef chatv2::Requests::ArionRequestFactory::Self *_g4_t_v39;
-  typedef chatv2::Requests::ArionRequestFactory::Self *_g4_t_v40;
-  typedef chatv2::Requests::ArionRequestFactory::Self *_g4_t_v41;
-  typedef chatv2::Requests::ArionRequestFactory::Self *_g4_t_v42;
-  typedef chatv2::Requests::ArionRequestFactory::Self *_g4_t_v43;
-  typedef chatv2::Requests::ArionRequestFactory::Self *_g4_t_v44;
-  typedef chatv2::Requests::ArionRequestFactory::Self *_g4_t_v45;
-  typedef unsigned int _g4_t_v46;
-  typedef uint32_t _g4_t_v47[3];
-  typedef unsigned int _g4_t_v48;
-  typedef uint32_t _g4_t_v49[3];
-  typedef unsigned int _g4_t_v50;
-  typedef uint32_t _g4_t_v51[3];
-  typedef unsigned int _g4_t_v52;
-  typedef uint32_t _g4_t_v53[6];
-  enum : size_t {
-    _g4_s0 = 256u,
-    _g4_s1 = (12u + sizeof(_g4_t_v26)) > _g4_s0 ? (12u + sizeof(_g4_t_v26)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v27)) > _g4_s1 ? (12u + sizeof(_g4_t_v27)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v28)) > _g4_s2 ? (16u + sizeof(_g4_t_v28)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v29)) > _g4_s3 ? (20u + sizeof(_g4_t_v29)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v30)) > _g4_s4 ? (24u + sizeof(_g4_t_v30)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v31)) > _g4_s5 ? (28u + sizeof(_g4_t_v31)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v32)) > _g4_s6 ? (32u + sizeof(_g4_t_v32)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v33)) > _g4_s7 ? (36u + sizeof(_g4_t_v33)) : _g4_s7,
-    _g4_s9 = (48u + sizeof(_g4_t_v34)) > _g4_s8 ? (48u + sizeof(_g4_t_v34)) : _g4_s8,
-    _g4_s10 = (52u + sizeof(_g4_t_v35)) > _g4_s9 ? (52u + sizeof(_g4_t_v35)) : _g4_s9,
-    _g4_s11 = (64u + sizeof(_g4_t_v36)) > _g4_s10 ? (64u + sizeof(_g4_t_v36)) : _g4_s10,
-    _g4_s12 = (68u + sizeof(_g4_t_v37)) > _g4_s11 ? (68u + sizeof(_g4_t_v37)) : _g4_s11,
-    _g4_s13 = (80u + sizeof(_g4_t_v38)) > _g4_s12 ? (80u + sizeof(_g4_t_v38)) : _g4_s12,
-    _g4_s14 = (84u + sizeof(_g4_t_v39)) > _g4_s13 ? (84u + sizeof(_g4_t_v39)) : _g4_s13,
-    _g4_s15 = (88u + sizeof(_g4_t_v40)) > _g4_s14 ? (88u + sizeof(_g4_t_v40)) : _g4_s14,
-    _g4_s16 = (92u + sizeof(_g4_t_v41)) > _g4_s15 ? (92u + sizeof(_g4_t_v41)) : _g4_s15,
-    _g4_s17 = (96u + sizeof(_g4_t_v42)) > _g4_s16 ? (96u + sizeof(_g4_t_v42)) : _g4_s16,
-    _g4_s18 = (100u + sizeof(_g4_t_v43)) > _g4_s17 ? (100u + sizeof(_g4_t_v43)) : _g4_s17,
-    _g4_s19 = (104u + sizeof(_g4_t_v44)) > _g4_s18 ? (104u + sizeof(_g4_t_v44)) : _g4_s18,
-    _g4_s20 = (108u + sizeof(_g4_t_v45)) > _g4_s19 ? (108u + sizeof(_g4_t_v45)) : _g4_s19,
-    _g4_s21 = (112u + sizeof(_g4_t_v46)) > _g4_s20 ? (112u + sizeof(_g4_t_v46)) : _g4_s20,
-    _g4_s22 = (116u + sizeof(_g4_t_v47)) > _g4_s21 ? (116u + sizeof(_g4_t_v47)) : _g4_s21,
-    _g4_s23 = (128u + sizeof(_g4_t_v48)) > _g4_s22 ? (128u + sizeof(_g4_t_v48)) : _g4_s22,
-    _g4_s24 = (132u + sizeof(_g4_t_v49)) > _g4_s23 ? (132u + sizeof(_g4_t_v49)) : _g4_s23,
-    _g4_s25 = (144u + sizeof(_g4_t_v50)) > _g4_s24 ? (144u + sizeof(_g4_t_v50)) : _g4_s24,
-    _g4_s26 = (148u + sizeof(_g4_t_v51)) > _g4_s25 ? (148u + sizeof(_g4_t_v51)) : _g4_s25,
-    _g4_s27 = (160u + sizeof(_g4_t_v52)) > _g4_s26 ? (160u + sizeof(_g4_t_v52)) : _g4_s26,
-    _g4_s28 = (164u + sizeof(_g4_t_v53)) > _g4_s27 ? (164u + sizeof(_g4_t_v53)) : _g4_s27
+  struct BoostFunction1Self {
+    chatv2::Requests::ArionRequestFactory::Self *vtable;
+    chatv2::Requests::ArionRequestFactory::Self *functor[3];
   };
-  alignas(16) uint8_t _g4_sf[_g4_s28];
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 12u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 12u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 16u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 20u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 24u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 28u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 32u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 36u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 48u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 52u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 64u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 68u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 80u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 84u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 88u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 92u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 96u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 100u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 104u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 108u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 112u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 116u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 128u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 132u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 144u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 148u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 160u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 164u);
+  struct BoostFunction1U32 {
+    unsigned int vtable;
+    uint32_t functor[3];
+  };
+  char **v26;
+  char **v27;
+  BoostFunction1Self fn0;
+  BoostFunction1U32 fn1;
+  BoostFunction1U32 fn2;
+  BoostFunction1U32 fn3;
+  BoostFunction1Self fn4;
+  BoostFunction1Self fn_tmp;
+  BoostFunction1U32 fn5;
+  BoostFunction1U32 fn6;
+  BoostFunction1U32 fn7;
+  BoostFunction1U32 fn8;
 
-  v28 = nullptr;
-  v43 = nullptr;
-  v44 = (chatv2::Requests::ArionRequestFactory::Self *)self;
+  fn0.vtable = nullptr;
+  fn_tmp.functor[0] = nullptr;
+  fn_tmp.functor[1] = (chatv2::Requests::ArionRequestFactory::Self *)self;
   v26 = (char **)(self + 39);
-  v42 = (chatv2::Requests::ArionRequestFactory::Self *)chatv2::Requests::ArionRequestFactory::OnSubscribeClientFailed;
+  fn_tmp.vtable = (chatv2::Requests::ArionRequestFactory::Self *)chatv2::Requests::ArionRequestFactory::OnSubscribeClientFailed;
   v1 = sub_59D630();
   v2 = 0;
   if ( v1 == 0 )
   {
     v2 = (unsigned int)(uintptr_t)(&g4_fnstatic_6787f5077d)
        + 1;
-    v29 = (chatv2::Requests::ArionRequestFactory::Self *)chatv2::Requests::ArionRequestFactory::OnSubscribeClientFailed;
-    v30 = nullptr;
-    v31 = (chatv2::Requests::ArionRequestFactory::Self *)self;
-    v28 = (char *)&g4_fnstatic_6787f5077d
-        + 1;
+    fn0.functor[0] = (chatv2::Requests::ArionRequestFactory::Self *)chatv2::Requests::ArionRequestFactory::OnSubscribeClientFailed;
+    fn0.functor[1] = nullptr;
+    fn0.functor[2] = (chatv2::Requests::ArionRequestFactory::Self *)self;
+    fn0.vtable = (chatv2::Requests::ArionRequestFactory::Self *)((char *)&g4_fnstatic_6787f5077d + 1);
   }
-  if ( v26 != &v28 )
+  if ( v26 != (char **)&fn0.vtable )
   {
-    v42 = nullptr;
+    fn_tmp.vtable = nullptr;
     if ( v2 != 0 )
     {
-      v42 = (chatv2::Requests::ArionRequestFactory::Self *)v2;
+      fn_tmp.vtable = (chatv2::Requests::ArionRequestFactory::Self *)v2;
       if ( (v2 & 1) != 0 )
       {
-        v43 = v29;
-        v44 = v30;
-        v45 = v31;
+        fn_tmp.functor[0] = fn0.functor[0];
+        fn_tmp.functor[1] = fn0.functor[1];
+        fn_tmp.functor[2] = fn0.functor[2];
       }
       else
       {
         (*(void (**)(chatv2::Requests::ArionRequestFactory::Self **, chatv2::Requests::ArionRequestFactory::Self **, int))(v2 & 0xFFFFFFFE))(
-          &v29,
-          &v43,
+          fn0.functor,
+          fn_tmp.functor,
           1);
       }
-      v28 = nullptr;
+      fn0.vtable = nullptr;
     }
     v3 = (int)(uintptr_t)(*(self + 39));
     if ( v3 != 0 )
     {
-      v28 = (char *)*(self + 39);
+      fn0.vtable = *(self + 39);
       if ( (v3 & 1) != 0 )
       {
-        v29 = *(self + 40);
-        v30 = *(self + 41);
-        v31 = *(self + 42);
+        fn0.functor[0] = *(self + 40);
+        fn0.functor[1] = *(self + 41);
+        fn0.functor[2] = *(self + 42);
       }
       else
       {
         (*(void (**)(char *, chatv2::Requests::ArionRequestFactory::Self **, int))(v3 & 0xFFFFFFFE))(
           (char *)self + 160,
-          &v29,
+          fn0.functor,
           1);
       }
       *(self + 39) = nullptr;
     }
-    if ( v26 == (char **)&v42 )
+    if ( v26 == (char **)&fn_tmp.vtable )
     {
       v19 = (unsigned int)(uintptr_t)(*(self + 39));
     }
     else
     {
-      v4 = (unsigned int)(uintptr_t)(v42);
-      if ( v42 != nullptr )
+      v4 = (unsigned int)(uintptr_t)(fn_tmp.vtable);
+      if ( fn_tmp.vtable != nullptr )
       {
-        *(self + 39) = v42;
+        *(self + 39) = fn_tmp.vtable;
         if ( (v4 & 1) != 0 )
         {
-          *(self + 40) = v43;
-          *(self + 41) = v44;
-          *(self + 42) = v45;
+          *(self + 40) = fn_tmp.functor[0];
+          *(self + 41) = fn_tmp.functor[1];
+          *(self + 42) = fn_tmp.functor[2];
         }
         else
         {
           (*(void (**)(chatv2::Requests::ArionRequestFactory::Self **, char *, int))(v4 & 0xFFFFFFFE))(
-            &v43,
+            fn_tmp.functor,
             (char *)self + 160,
             1);
         }
-        v42 = nullptr;
-        v2 = (unsigned int)(uintptr_t)(v28);
+        fn_tmp.vtable = nullptr;
+        v2 = (unsigned int)(uintptr_t)(fn0.vtable);
         goto LABEL_17;
       }
       v18 = (int)(uintptr_t)(*(self + 39));
       if ( v18 == 0 )
       {
 LABEL_97:
-        v2 = (unsigned int)(uintptr_t)(v28);
+        v2 = (unsigned int)(uintptr_t)(fn0.vtable);
         goto LABEL_17;
       }
       v19 = 0;
@@ -1391,7 +1308,7 @@ LABEL_97:
         if ( v25 != nullptr )
         {
           v25(self + 40, self + 40, 2);
-          v19 = (unsigned int)(uintptr_t)(v42);
+          v19 = (unsigned int)(uintptr_t)(fn_tmp.vtable);
         }
       }
       *(self + 39) = nullptr;
@@ -1400,7 +1317,7 @@ LABEL_97:
     {
       v20 = *(void (**)(chatv2::Requests::ArionRequestFactory::Self **, chatv2::Requests::ArionRequestFactory::Self **, int))(v19 & 0xFFFFFFFE);
       if ( v20 != nullptr )
-        v20(&v43, &v43, 2);
+        v20(fn_tmp.functor, fn_tmp.functor, 2);
     }
     goto LABEL_97;
   }
@@ -1409,160 +1326,159 @@ LABEL_17:
   {
     v13 = *(void (**)(chatv2::Requests::ArionRequestFactory::Self **, chatv2::Requests::ArionRequestFactory::Self **, int))(v2 & 0xFFFFFFFE);
     if ( v13 != nullptr )
-      v13(&v29, &v29, 2);
+      v13(fn0.functor, fn0.functor, 2);
   }
-  v32 = 0;
-  v42 = (chatv2::Requests::ArionRequestFactory::Self *)chatv2::Requests::ArionRequestFactory::OnSubscribeClientFailed;
-  v43 = nullptr;
-  v44 = (chatv2::Requests::ArionRequestFactory::Self *)self;
+  fn1.vtable = 0;
+  fn_tmp.vtable = (chatv2::Requests::ArionRequestFactory::Self *)chatv2::Requests::ArionRequestFactory::OnSubscribeClientFailed;
+  fn_tmp.functor[0] = nullptr;
+  fn_tmp.functor[1] = (chatv2::Requests::ArionRequestFactory::Self *)self;
   if ( (uint8_t)sub_59D630() == 0 )
   {
-    v33[1] = 0;
-    v33[0] = chatv2::Requests::ArionRequestFactory::OnSubscribeClientFailed;
-    v33[2] = (uint32_t)(uintptr_t)(self);
-    v32 = (unsigned int)(uintptr_t)(&g4_fnstatic_6787f5077d)
+    fn1.functor[1] = 0;
+    fn1.functor[0] = chatv2::Requests::ArionRequestFactory::OnSubscribeClientFailed;
+    fn1.functor[2] = (uint32_t)(uintptr_t)(self);
+    fn1.vtable = (unsigned int)(uintptr_t)(&g4_fnstatic_6787f5077d)
         + 1;
   }
   boost::function1<void,boost::system::error_code::Self const&>::swap(
-    (boost::function1<void, boost::system::error_code::Self const&> *)&v32,
+    (boost::function1<void, boost::system::error_code::Self const&> *)&fn1,
     (boost::function1<void, boost::system::error_code::Self const&> *)(self + 43));
-  if ( v32 != 0 && (v32 & 1) == 0 )
+  if ( fn1.vtable != 0 && (fn1.vtable & 1) == 0 )
   {
-    v12 = *(void (**)(uint32_t *, uint32_t *, int))(v32 & 0xFFFFFFFE);
+    v12 = *(void (**)(uint32_t *, uint32_t *, int))(fn1.vtable & 0xFFFFFFFE);
     if ( v12 != nullptr )
-      v12(v33, v33, 2);
+      v12(fn1.functor, fn1.functor, 2);
   }
-  v34 = 0;
-  v42 = (chatv2::Requests::ArionRequestFactory::Self *)chatv2::Requests::ArionRequestFactory::OnSubscribeClientFailed;
-  v43 = nullptr;
-  v44 = (chatv2::Requests::ArionRequestFactory::Self *)self;
+  fn2.vtable = 0;
+  fn_tmp.vtable = (chatv2::Requests::ArionRequestFactory::Self *)chatv2::Requests::ArionRequestFactory::OnSubscribeClientFailed;
+  fn_tmp.functor[0] = nullptr;
+  fn_tmp.functor[1] = (chatv2::Requests::ArionRequestFactory::Self *)self;
   if ( (uint8_t)sub_59D630() == 0 )
   {
-    v35[1] = 0;
-    v35[0] = chatv2::Requests::ArionRequestFactory::OnSubscribeClientFailed;
-    v35[2] = (uint32_t)(uintptr_t)(self);
-    v34 = (unsigned int)(uintptr_t)(&g4_fnstatic_6787f5077d)
+    fn2.functor[1] = 0;
+    fn2.functor[0] = chatv2::Requests::ArionRequestFactory::OnSubscribeClientFailed;
+    fn2.functor[2] = (uint32_t)(uintptr_t)(self);
+    fn2.vtable = (unsigned int)(uintptr_t)(&g4_fnstatic_6787f5077d)
         + 1;
   }
   boost::function1<void,boost::system::error_code::Self const&>::swap(
-    (boost::function1<void, boost::system::error_code::Self const&> *)&v34,
+    (boost::function1<void, boost::system::error_code::Self const&> *)&fn2,
     (boost::function1<void, boost::system::error_code::Self const&> *)(self + 47));
-  if ( v34 != 0 && (v34 & 1) == 0 )
+  if ( fn2.vtable != 0 && (fn2.vtable & 1) == 0 )
   {
-    v11 = *(void (**)(uint32_t *, uint32_t *, int))(v34 & 0xFFFFFFFE);
+    v11 = *(void (**)(uint32_t *, uint32_t *, int))(fn2.vtable & 0xFFFFFFFE);
     if ( v11 != nullptr )
-      v11(v35, v35, 2);
+      v11(fn2.functor, fn2.functor, 2);
   }
-  v36 = 0;
-  v42 = (chatv2::Requests::ArionRequestFactory::Self *)chatv2::Requests::ArionRequestFactory::OnReportClientFailed;
-  v43 = nullptr;
-  v44 = (chatv2::Requests::ArionRequestFactory::Self *)self;
+  fn3.vtable = 0;
+  fn_tmp.vtable = (chatv2::Requests::ArionRequestFactory::Self *)chatv2::Requests::ArionRequestFactory::OnReportClientFailed;
+  fn_tmp.functor[0] = nullptr;
+  fn_tmp.functor[1] = (chatv2::Requests::ArionRequestFactory::Self *)self;
   if ( (uint8_t)sub_59D630() == 0 )
   {
-    v37[1] = 0;
-    v37[0] = chatv2::Requests::ArionRequestFactory::OnReportClientFailed;
-    v37[2] = (uint32_t)(uintptr_t)(self);
-    v36 = (unsigned int)(uintptr_t)(&g4_fnstatic_6787f5077d)
+    fn3.functor[1] = 0;
+    fn3.functor[0] = chatv2::Requests::ArionRequestFactory::OnReportClientFailed;
+    fn3.functor[2] = (uint32_t)(uintptr_t)(self);
+    fn3.vtable = (unsigned int)(uintptr_t)(&g4_fnstatic_6787f5077d)
         + 1;
   }
   boost::function1<void,boost::system::error_code::Self const&>::swap(
-    (boost::function1<void, boost::system::error_code::Self const&> *)&v36,
+    (boost::function1<void, boost::system::error_code::Self const&> *)&fn3,
     (boost::function1<void, boost::system::error_code::Self const&> *)(self + 147));
-  if ( v36 != 0 && (v36 & 1) == 0 )
+  if ( fn3.vtable != 0 && (fn3.vtable & 1) == 0 )
   {
-    v10 = *(void (**)(uint32_t *, uint32_t *, int))(v36 & 0xFFFFFFFE);
+    v10 = *(void (**)(uint32_t *, uint32_t *, int))(fn3.vtable & 0xFFFFFFFE);
     if ( v10 != nullptr )
-      v10(v37, v37, 2);
+      v10(fn3.functor, fn3.functor, 2);
   }
   v27 = (char **)(self + 151);
-  v38 = nullptr;
-  v42 = (chatv2::Requests::ArionRequestFactory::Self *)chatv2::Requests::ArionRequestFactory::OnReportClientFailed;
-  v43 = nullptr;
-  v44 = (chatv2::Requests::ArionRequestFactory::Self *)self;
+  fn4.vtable = nullptr;
+  fn_tmp.vtable = (chatv2::Requests::ArionRequestFactory::Self *)chatv2::Requests::ArionRequestFactory::OnReportClientFailed;
+  fn_tmp.functor[0] = nullptr;
+  fn_tmp.functor[1] = (chatv2::Requests::ArionRequestFactory::Self *)self;
   v5 = sub_59D630();
   v6 = 0;
   if ( v5 == 0 )
   {
     v6 = (unsigned int)(uintptr_t)(&g4_fnstatic_6787f5077d)
        + 1;
-    v39 = (chatv2::Requests::ArionRequestFactory::Self *)chatv2::Requests::ArionRequestFactory::OnReportClientFailed;
-    v40 = nullptr;
-    v41 = (chatv2::Requests::ArionRequestFactory::Self *)self;
-    v38 = (char *)&g4_fnstatic_6787f5077d
-        + 1;
+    fn4.functor[0] = (chatv2::Requests::ArionRequestFactory::Self *)chatv2::Requests::ArionRequestFactory::OnReportClientFailed;
+    fn4.functor[1] = nullptr;
+    fn4.functor[2] = (chatv2::Requests::ArionRequestFactory::Self *)self;
+    fn4.vtable = (chatv2::Requests::ArionRequestFactory::Self *)((char *)&g4_fnstatic_6787f5077d + 1);
   }
-  if ( v27 != &v38 )
+  if ( v27 != (char **)&fn4.vtable )
   {
-    v42 = nullptr;
+    fn_tmp.vtable = nullptr;
     if ( v6 != 0 )
     {
-      v42 = (chatv2::Requests::ArionRequestFactory::Self *)v6;
+      fn_tmp.vtable = (chatv2::Requests::ArionRequestFactory::Self *)v6;
       if ( (v6 & 1) != 0 )
       {
-        v43 = v39;
-        v44 = v40;
-        v45 = v41;
+        fn_tmp.functor[0] = fn4.functor[0];
+        fn_tmp.functor[1] = fn4.functor[1];
+        fn_tmp.functor[2] = fn4.functor[2];
       }
       else
       {
         (*(void (**)(chatv2::Requests::ArionRequestFactory::Self **, chatv2::Requests::ArionRequestFactory::Self **, int))(v6 & 0xFFFFFFFE))(
-          &v39,
-          &v43,
+          fn4.functor,
+          fn_tmp.functor,
           1);
       }
-      v38 = nullptr;
+      fn4.vtable = nullptr;
     }
     v7 = (int)(uintptr_t)(*(self + 151));
     if ( v7 != 0 )
     {
-      v38 = (char *)*(self + 151);
+      fn4.vtable = *(self + 151);
       if ( (v7 & 1) != 0 )
       {
-        v39 = *(self + 152);
-        v40 = *(self + 153);
-        v41 = *(self + 154);
+        fn4.functor[0] = *(self + 152);
+        fn4.functor[1] = *(self + 153);
+        fn4.functor[2] = *(self + 154);
       }
       else
       {
         (*(void (**)(char *, chatv2::Requests::ArionRequestFactory::Self **, int))(v7 & 0xFFFFFFFE))(
           (char *)self + 608,
-          &v39,
+          fn4.functor,
           1);
       }
       *(self + 151) = nullptr;
     }
-    if ( v27 == (char **)&v42 )
+    if ( v27 == (char **)&fn_tmp.vtable )
     {
       v22 = (unsigned int)(uintptr_t)(*(self + 151));
     }
     else
     {
-      v8 = (unsigned int)(uintptr_t)(v42);
-      if ( v42 != nullptr )
+      v8 = (unsigned int)(uintptr_t)(fn_tmp.vtable);
+      if ( fn_tmp.vtable != nullptr )
       {
-        *(self + 151) = v42;
+        *(self + 151) = fn_tmp.vtable;
         if ( (v8 & 1) != 0 )
         {
-          *(self + 152) = v43;
-          *(self + 153) = v44;
-          *(self + 154) = v45;
+          *(self + 152) = fn_tmp.functor[0];
+          *(self + 153) = fn_tmp.functor[1];
+          *(self + 154) = fn_tmp.functor[2];
         }
         else
         {
           (*(void (**)(chatv2::Requests::ArionRequestFactory::Self **, char *, int))(v8 & 0xFFFFFFFE))(
-            &v43,
+            fn_tmp.functor,
             (char *)self + 608,
             1);
         }
-        v42 = nullptr;
-        v6 = (unsigned int)(uintptr_t)(v38);
+        fn_tmp.vtable = nullptr;
+        v6 = (unsigned int)(uintptr_t)(fn4.vtable);
         goto LABEL_47;
       }
       v21 = (int)(uintptr_t)(*(self + 151));
       if ( v21 == 0 )
       {
 LABEL_105:
-        v6 = (unsigned int)(uintptr_t)(v38);
+        v6 = (unsigned int)(uintptr_t)(fn4.vtable);
         goto LABEL_47;
       }
       v22 = 0;
@@ -1572,7 +1488,7 @@ LABEL_105:
         if ( v24 != nullptr )
         {
           v24(self + 152, self + 152, 2);
-          v22 = (unsigned int)(uintptr_t)(v42);
+          v22 = (unsigned int)(uintptr_t)(fn_tmp.vtable);
         }
       }
       *(self + 151) = nullptr;
@@ -1581,7 +1497,7 @@ LABEL_105:
     {
       v23 = *(void (**)(chatv2::Requests::ArionRequestFactory::Self **, chatv2::Requests::ArionRequestFactory::Self **, int))(v22 & 0xFFFFFFFE);
       if ( v23 != nullptr )
-        v23(&v43, &v43, 2);
+        v23(fn_tmp.functor, fn_tmp.functor, 2);
     }
     goto LABEL_105;
   }
@@ -1590,92 +1506,92 @@ LABEL_47:
   {
     v17 = *(void (**)(chatv2::Requests::ArionRequestFactory::Self **, chatv2::Requests::ArionRequestFactory::Self **, int))(v6 & 0xFFFFFFFE);
     if ( v17 != nullptr )
-      v17(&v39, &v39, 2);
+      v17(fn4.functor, fn4.functor, 2);
   }
-  v46 = 0;
-  v42 = (chatv2::Requests::ArionRequestFactory::Self *)chatv2::Requests::ArionRequestFactory::OnReportClientFailed;
-  v43 = nullptr;
-  v44 = (chatv2::Requests::ArionRequestFactory::Self *)self;
+  fn5.vtable = 0;
+  fn_tmp.vtable = (chatv2::Requests::ArionRequestFactory::Self *)chatv2::Requests::ArionRequestFactory::OnReportClientFailed;
+  fn_tmp.functor[0] = nullptr;
+  fn_tmp.functor[1] = (chatv2::Requests::ArionRequestFactory::Self *)self;
   if ( (uint8_t)sub_59D630() == 0 )
   {
-    v47[1] = 0;
-    v47[0] = chatv2::Requests::ArionRequestFactory::OnReportClientFailed;
-    v47[2] = (uint32_t)(uintptr_t)(self);
-    v46 = (unsigned int)(uintptr_t)(&g4_fnstatic_6787f5077d)
+    fn5.functor[1] = 0;
+    fn5.functor[0] = chatv2::Requests::ArionRequestFactory::OnReportClientFailed;
+    fn5.functor[2] = (uint32_t)(uintptr_t)(self);
+    fn5.vtable = (unsigned int)(uintptr_t)(&g4_fnstatic_6787f5077d)
         + 1;
   }
   boost::function1<void,boost::system::error_code::Self const&>::swap(
-    (boost::function1<void, boost::system::error_code::Self const&> *)&v46,
+    (boost::function1<void, boost::system::error_code::Self const&> *)&fn5,
     (boost::function1<void, boost::system::error_code::Self const&> *)(self + 155));
-  if ( v46 != 0 && (v46 & 1) == 0 )
+  if ( fn5.vtable != 0 && (fn5.vtable & 1) == 0 )
   {
-    v16 = *(void (**)(uint32_t *, uint32_t *, int))(v46 & 0xFFFFFFFE);
+    v16 = *(void (**)(uint32_t *, uint32_t *, int))(fn5.vtable & 0xFFFFFFFE);
     if ( v16 != nullptr )
-      v16(v47, v47, 2);
+      v16(fn5.functor, fn5.functor, 2);
   }
-  v48 = 0;
-  v42 = (chatv2::Requests::ArionRequestFactory::Self *)chatv2::Requests::ArionRequestFactory::OnInviteClientFailed;
-  v43 = nullptr;
-  v44 = (chatv2::Requests::ArionRequestFactory::Self *)self;
+  fn6.vtable = 0;
+  fn_tmp.vtable = (chatv2::Requests::ArionRequestFactory::Self *)chatv2::Requests::ArionRequestFactory::OnInviteClientFailed;
+  fn_tmp.functor[0] = nullptr;
+  fn_tmp.functor[1] = (chatv2::Requests::ArionRequestFactory::Self *)self;
   if ( (uint8_t)sub_59D630() == 0 )
   {
-    v49[1] = 0;
-    v49[0] = chatv2::Requests::ArionRequestFactory::OnInviteClientFailed;
-    v49[2] = (uint32_t)(uintptr_t)(self);
-    v48 = (unsigned int)(uintptr_t)(&g4_fnstatic_6787f5077d)
+    fn6.functor[1] = 0;
+    fn6.functor[0] = chatv2::Requests::ArionRequestFactory::OnInviteClientFailed;
+    fn6.functor[2] = (uint32_t)(uintptr_t)(self);
+    fn6.vtable = (unsigned int)(uintptr_t)(&g4_fnstatic_6787f5077d)
         + 1;
   }
   boost::function1<void,boost::system::error_code::Self const&>::swap(
-    (boost::function1<void, boost::system::error_code::Self const&> *)&v48,
+    (boost::function1<void, boost::system::error_code::Self const&> *)&fn6,
     (boost::function1<void, boost::system::error_code::Self const&> *)(self + 255));
-  if ( v48 != 0 && (v48 & 1) == 0 )
+  if ( fn6.vtable != 0 && (fn6.vtable & 1) == 0 )
   {
-    v15 = *(void (**)(uint32_t *, uint32_t *, int))(v48 & 0xFFFFFFFE);
+    v15 = *(void (**)(uint32_t *, uint32_t *, int))(fn6.vtable & 0xFFFFFFFE);
     if ( v15 != nullptr )
-      v15(v49, v49, 2);
+      v15(fn6.functor, fn6.functor, 2);
   }
-  v50 = 0;
-  v42 = (chatv2::Requests::ArionRequestFactory::Self *)chatv2::Requests::ArionRequestFactory::OnInviteClientFailed;
-  v43 = nullptr;
-  v44 = (chatv2::Requests::ArionRequestFactory::Self *)self;
+  fn7.vtable = 0;
+  fn_tmp.vtable = (chatv2::Requests::ArionRequestFactory::Self *)chatv2::Requests::ArionRequestFactory::OnInviteClientFailed;
+  fn_tmp.functor[0] = nullptr;
+  fn_tmp.functor[1] = (chatv2::Requests::ArionRequestFactory::Self *)self;
   if ( (uint8_t)sub_59D630() == 0 )
   {
-    v51[1] = 0;
-    v51[0] = chatv2::Requests::ArionRequestFactory::OnInviteClientFailed;
-    v51[2] = (uint32_t)(uintptr_t)(self);
-    v50 = (unsigned int)(uintptr_t)(&g4_fnstatic_6787f5077d)
+    fn7.functor[1] = 0;
+    fn7.functor[0] = chatv2::Requests::ArionRequestFactory::OnInviteClientFailed;
+    fn7.functor[2] = (uint32_t)(uintptr_t)(self);
+    fn7.vtable = (unsigned int)(uintptr_t)(&g4_fnstatic_6787f5077d)
         + 1;
   }
   boost::function1<void,boost::system::error_code::Self const&>::swap(
-    (boost::function1<void, boost::system::error_code::Self const&> *)&v50,
+    (boost::function1<void, boost::system::error_code::Self const&> *)&fn7,
     (boost::function1<void, boost::system::error_code::Self const&> *)(self + 259));
-  if ( v50 != 0 && (v50 & 1) == 0 )
+  if ( fn7.vtable != 0 && (fn7.vtable & 1) == 0 )
   {
-    v14 = *(void (**)(uint32_t *, uint32_t *, int))(v50 & 0xFFFFFFFE);
+    v14 = *(void (**)(uint32_t *, uint32_t *, int))(fn7.vtable & 0xFFFFFFFE);
     if ( v14 != nullptr )
-      v14(v51, v51, 2);
+      v14(fn7.functor, fn7.functor, 2);
   }
-  v52 = 0;
-  v42 = (chatv2::Requests::ArionRequestFactory::Self *)chatv2::Requests::ArionRequestFactory::OnInviteClientFailed;
-  v43 = nullptr;
-  v44 = (chatv2::Requests::ArionRequestFactory::Self *)self;
+  fn8.vtable = 0;
+  fn_tmp.vtable = (chatv2::Requests::ArionRequestFactory::Self *)chatv2::Requests::ArionRequestFactory::OnInviteClientFailed;
+  fn_tmp.functor[0] = nullptr;
+  fn_tmp.functor[1] = (chatv2::Requests::ArionRequestFactory::Self *)self;
   if ( (uint8_t)sub_59D630() == 0 )
   {
-    v53[1] = 0;
-    v53[0] = chatv2::Requests::ArionRequestFactory::OnInviteClientFailed;
-    v53[2] = (uint32_t)(uintptr_t)(self);
-    v52 = (unsigned int)(uintptr_t)(&g4_fnstatic_6787f5077d)
+    fn8.functor[1] = 0;
+    fn8.functor[0] = chatv2::Requests::ArionRequestFactory::OnInviteClientFailed;
+    fn8.functor[2] = (uint32_t)(uintptr_t)(self);
+    fn8.vtable = (unsigned int)(uintptr_t)(&g4_fnstatic_6787f5077d)
         + 1;
   }
   boost::function1<void,boost::system::error_code::Self const&>::swap(
-    (boost::function1<void, boost::system::error_code::Self const&> *)&v52,
+    (boost::function1<void, boost::system::error_code::Self const&> *)&fn8,
     (boost::function1<void, boost::system::error_code::Self const&> *)(self + 263));
-  result = (int (*)(uint32_t *, uint32_t *, int))v52;
-  if ( v52 != 0 && (v52 & 1) == 0 )
+  result = (int (*)(uint32_t *, uint32_t *, int))fn8.vtable;
+  if ( fn8.vtable != 0 && (fn8.vtable & 1) == 0 )
   {
-    result = *(int (**)(uint32_t *, uint32_t *, int))(v52 & 0xFFFFFFFE);
+    result = *(int (**)(uint32_t *, uint32_t *, int))(fn8.vtable & 0xFFFFFFFE);
     if ( result != nullptr )
-      return (int (*)(uint32_t *, uint32_t *, int))result(v53, v53, 2);
+      return (int (*)(uint32_t *, uint32_t *, int))result(fn8.functor, fn8.functor, 2);
   }
   return result;
 }
@@ -1710,96 +1626,40 @@ void chatv2::Requests::ArionRequestFactory::Start(chatv2::Requests::ArionRequest
   int v23;
   int v24;
   int v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef int _g4_t_v36;
-  typedef uint32_t *_g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef uint32_t *_g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef uint32_t *_g4_t_v41;
-  typedef int _g4_t_v42;
-  typedef uint32_t _g4_t_v43[4];
-  typedef uint32_t *_g4_t_v44;
-  typedef uint32_t _g4_t_v45[3];
-  typedef uint32_t _g4_t_v46[5];
-  typedef char _g4_t_v47[20];
-  typedef char _g4_t_v48[20];
-  typedef char _g4_t_v49[20];
-  typedef char _g4_t_v50[20];
-  typedef char _g4_t_v51[20];
-  typedef uint32_t _g4_t_v52[11];
-  enum : size_t {
-    _g4_s0 = 352u,
-    _g4_s1 = (0u + sizeof(_g4_t_v26)) > _g4_s0 ? (0u + sizeof(_g4_t_v26)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v27)) > _g4_s1 ? (0u + sizeof(_g4_t_v27)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_v28)) > _g4_s2 ? (0u + sizeof(_g4_t_v28)) : _g4_s2,
-    _g4_s4 = (4u + sizeof(_g4_t_v29)) > _g4_s3 ? (4u + sizeof(_g4_t_v29)) : _g4_s3,
-    _g4_s5 = (8u + sizeof(_g4_t_v30)) > _g4_s4 ? (8u + sizeof(_g4_t_v30)) : _g4_s4,
-    _g4_s6 = (12u + sizeof(_g4_t_v31)) > _g4_s5 ? (12u + sizeof(_g4_t_v31)) : _g4_s5,
-    _g4_s7 = (31u + sizeof(_g4_t_v32)) > _g4_s6 ? (31u + sizeof(_g4_t_v32)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v33)) > _g4_s7 ? (32u + sizeof(_g4_t_v33)) : _g4_s7,
-    _g4_s9 = (36u + sizeof(_g4_t_v34)) > _g4_s8 ? (36u + sizeof(_g4_t_v34)) : _g4_s8,
-    _g4_s10 = (40u + sizeof(_g4_t_v35)) > _g4_s9 ? (40u + sizeof(_g4_t_v35)) : _g4_s9,
-    _g4_s11 = (44u + sizeof(_g4_t_v36)) > _g4_s10 ? (44u + sizeof(_g4_t_v36)) : _g4_s10,
-    _g4_s12 = (48u + sizeof(_g4_t_v37)) > _g4_s11 ? (48u + sizeof(_g4_t_v37)) : _g4_s11,
-    _g4_s13 = (52u + sizeof(_g4_t_v38)) > _g4_s12 ? (52u + sizeof(_g4_t_v38)) : _g4_s12,
-    _g4_s14 = (56u + sizeof(_g4_t_v39)) > _g4_s13 ? (56u + sizeof(_g4_t_v39)) : _g4_s13,
-    _g4_s15 = (68u + sizeof(_g4_t_v40)) > _g4_s14 ? (68u + sizeof(_g4_t_v40)) : _g4_s14,
-    _g4_s16 = (72u + sizeof(_g4_t_v41)) > _g4_s15 ? (72u + sizeof(_g4_t_v41)) : _g4_s15,
-    _g4_s17 = (84u + sizeof(_g4_t_v42)) > _g4_s16 ? (84u + sizeof(_g4_t_v42)) : _g4_s16,
-    _g4_s18 = (88u + sizeof(_g4_t_v43)) > _g4_s17 ? (88u + sizeof(_g4_t_v43)) : _g4_s17,
-    _g4_s19 = (104u + sizeof(_g4_t_v44)) > _g4_s18 ? (104u + sizeof(_g4_t_v44)) : _g4_s18,
-    _g4_s20 = (108u + sizeof(_g4_t_v45)) > _g4_s19 ? (108u + sizeof(_g4_t_v45)) : _g4_s19,
-    _g4_s21 = (120u + sizeof(_g4_t_v46)) > _g4_s20 ? (120u + sizeof(_g4_t_v46)) : _g4_s20,
-    _g4_s22 = (140u + sizeof(_g4_t_v47)) > _g4_s21 ? (140u + sizeof(_g4_t_v47)) : _g4_s21,
-    _g4_s23 = (160u + sizeof(_g4_t_v48)) > _g4_s22 ? (160u + sizeof(_g4_t_v48)) : _g4_s22,
-    _g4_s24 = (180u + sizeof(_g4_t_v49)) > _g4_s23 ? (180u + sizeof(_g4_t_v49)) : _g4_s23,
-    _g4_s25 = (200u + sizeof(_g4_t_v50)) > _g4_s24 ? (200u + sizeof(_g4_t_v50)) : _g4_s24,
-    _g4_s26 = (220u + sizeof(_g4_t_v51)) > _g4_s25 ? (220u + sizeof(_g4_t_v51)) : _g4_s25,
-    _g4_s27 = (240u + sizeof(_g4_t_v52)) > _g4_s26 ? (240u + sizeof(_g4_t_v52)) : _g4_s26
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s27];
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 0u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 0u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 0u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 4u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 8u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 12u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 31u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 32u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 36u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 40u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 44u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 48u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 52u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 56u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 68u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 72u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 84u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 88u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 104u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 108u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 120u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 140u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 160u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 180u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 200u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 220u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 240u);
+  int v26;
+  int v27;
+  int v28;
+  int v29;
+  int v30;
+  int v31;
+  uint8_t alloc_tag;
+  uint8_t alloc_msg;
+  uint8_t alloc_err;
+  int v34;
+  int v35;
+  int v36;
+  uint32_t *v37;
+  struct {
+    int px;
+    uint32_t *pn;
+  } thread_obj;
+  int v40;
+  uint32_t *v41;
+  int v42;
+  uint32_t v43_pn;
+  uint32_t *v44;
+  uint32_t v45[3];
+  uint32_t v46[5];
+  uint32_t v47[5];
+  uint32_t v48[5];
+  uint32_t v49[5];
+  uint32_t v50[5];
+  uint32_t v51[5];
+  uint32_t v52[5];
 
-  v52[7] = (uint32_t)(uintptr_t)(&self);
   v1 = self;
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v34), " ArionRequestFactory start\n", (int)(uintptr_t)(&v33));
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v35), "ChatLib", (int)(uintptr_t)(&v32));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v34), " ArionRequestFactory start\n", (int)(uintptr_t)(&alloc_msg));
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(&v35), "ChatLib", (int)(uintptr_t)(&alloc_tag));
   chatv2::Utils::Log(
     3,
     0,
@@ -1933,37 +1793,37 @@ void chatv2::Requests::ArionRequestFactory::Start(chatv2::Requests::ArionRequest
   *(uint32_t *)(v4 + 108) = 0;
   *(uint8_t *)(v4 + 112) = 1;
   *(uint8_t *)(v4 + 113) = 0;
-  v38 = v4;
-  v39 = nullptr;
+  thread_obj.px = v4;
+  thread_obj.pn = nullptr;
   v37 = nullptr;
   v11 = (uint32_t *)opNew(0x10u);
   v11[1] = 1;
   v11[2] = 1;
   *v11 = ((uint32_t)(uintptr_t)&off_2092348);
   v11[3] = v4;
-  v12 = v39;
-  v39 = v11;
+  v12 = thread_obj.pn;
+  thread_obj.pn = v11;
   v37 = v12;
   boost::detail::shared_count::Destroy((boost::detail::shared_count::Self *)&v37);
   v13 = *(uint32_t *)(v4 + 8);
   if ( v13 == 0 || *(uint32_t *)(v13 + 4) == 0 )
   {
     v42 = v4;
-    v43[0] = (uint32_t)(uintptr_t)(v39);
+    v43_pn = (uint32_t)(uintptr_t)(thread_obj.pn);
     v14 = v4;
-    if ( v39 != nullptr )
+    if ( thread_obj.pn != nullptr )
     {
-      __sync_add_and_fetch(v39 + 1, 1);
+      __sync_add_and_fetch(thread_obj.pn + 1, 1);
       v14 = v42;
       v13 = *(uint32_t *)(v4 + 8);
     }
     *(uint32_t *)(v4 + 4) = v14;
-    v15 = v43[0];
-    if ( v43[0] != v13 )
+    v15 = v43_pn;
+    if ( v43_pn != v13 )
     {
-      if ( v43[0] != 0 )
+      if ( v43_pn != 0 )
       {
-        __sync_add_and_fetch((volatile int32_t *)(v43[0] + 8), 1);
+        __sync_add_and_fetch((volatile int32_t *)(v43_pn + 8), 1);
         v13 = *(uint32_t *)(v4 + 8);
       }
       if ( v13 != 0 && __sync_fetch_and_add((volatile int32_t *)(v13 + 8), 0xFFFFFFFF) == 1 )
@@ -1974,12 +1834,12 @@ void chatv2::Requests::ArionRequestFactory::Start(chatv2::Requests::ArionRequest
       }
       *(uint32_t *)(v4 + 8) = v15;
     }
-    boost::detail::shared_count::Destroy((boost::detail::shared_count::Self *)v43);
+    boost::detail::shared_count::Destroy((boost::detail::shared_count::Self *)&v43_pn);
   }
-  if ( (uint8_t)boost::thread::start_thread_noexcept((boost::thread::Self *)&v38) == 0 )
+  if ( (uint8_t)boost::thread::start_thread_noexcept((boost::thread::Self *)&thread_obj) == 0 )
   {
     v21 = (int)(uintptr_t)(sub_18F81E0());
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v36), "boost::thread_resource_error", (int)(uintptr_t)(&v33) + 1);
+    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v36), "boost::thread_resource_error", (int)(uintptr_t)(&alloc_err));
     sub_19042E0(v46, &v36);
     g4_std::string::Destroy(&v36);
     v46[2] = 11;
@@ -1988,13 +1848,13 @@ void chatv2::Requests::ArionRequestFactory::Start(chatv2::Requests::ArionRequest
     v46[0] = ((uint32_t)(uintptr_t)&off_2049568);
     std::terminate();
   }
-  v16 = v38;
+  v16 = thread_obj.px;
   v17 = nullptr;
-  v40 = v38;
-  v41 = v39;
-  if ( v39 != nullptr )
+  v40 = thread_obj.px;
+  v41 = thread_obj.pn;
+  if ( thread_obj.pn != nullptr )
   {
-    __sync_add_and_fetch(v39 + 1, 1);
+    __sync_add_and_fetch(thread_obj.pn + 1, 1);
     v16 = v40;
     v17 = v41;
   }
@@ -2005,14 +1865,13 @@ void chatv2::Requests::ArionRequestFactory::Start(chatv2::Requests::ArionRequest
   *((uint32_t *)v1 + 20) = (uint32_t)(uintptr_t)(v17);
   v41 = v19;
   boost::detail::shared_count::Destroy((boost::detail::shared_count::Self *)&v41);
-  v20 = v38;
-  v38 = 0;
-  v43[3] = v20;
-  v44 = v39;
-  v39 = nullptr;
+  v20 = thread_obj.px;
+  thread_obj.px = 0;
+  v44 = thread_obj.pn;
+  thread_obj.pn = nullptr;
   boost::detail::shared_count::Destroy((boost::detail::shared_count::Self *)&v44);
-  boost::thread::detach((boost::thread::Self *)&v38);
-  boost::detail::shared_count::Destroy((boost::detail::shared_count::Self *)&v39);
+  boost::thread::detach((boost::thread::Self *)&thread_obj);
+  boost::detail::shared_count::Destroy((boost::detail::shared_count::Self *)&thread_obj.pn);
 }
 
 // ----------------------------------------------------------------------------
@@ -3016,186 +2875,79 @@ void chatv2::Requests::ReportUserRequest::CreateChatHistory(int a1, int a2)
   rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *v50;
   uint32_t *v51;
   uint32_t *v52;
-  typedef unsigned int _g4_t_v53;
-  typedef unsigned int _g4_t_v54;
-  typedef int _g4_t_v55;
-  typedef rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *_g4_t_v56;
-  typedef rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *_g4_t_v57;
-  typedef rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *_g4_t_v58;
-  typedef rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *_g4_t_v59;
-  typedef rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *_g4_t_v60;
-  typedef rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *_g4_t_v61;
-  typedef char *_g4_t_v62;
-  typedef int _g4_t_v63;
-  typedef unsigned int _g4_t_v64;
-  typedef int _g4_t_v65;
-  typedef char *_g4_t_v66;
-  typedef char *_g4_t_v67;
-  typedef char *_g4_t_v68;
-  typedef unsigned int _g4_t_v69;
-  typedef unsigned int _g4_t_v70;
-  typedef size_t _g4_t_v71;
-  typedef unsigned int _g4_t_v72;
-  typedef unsigned int _g4_t_v73;
-  typedef unsigned int _g4_t_v74;
-  typedef unsigned int _g4_t_v75;
-  typedef char *_g4_t_v76;
-  typedef unsigned int _g4_t_v77;
-  typedef rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *_g4_t_v78;
-  typedef unsigned int *_g4_t_v79;
-  typedef unsigned int _g4_t_v80;
-  typedef int _g4_t_v81;
-  typedef int _g4_t_v82;
-  typedef int _g4_t_v83;
-  typedef int _g4_t_v84;
-  typedef void *_g4_t_v85;
-  typedef void *_g4_t_v86;
-  typedef char *_g4_t_v87;
-  typedef char *_g4_t_v88;
-  typedef char *_g4_t_v89;
-  typedef size_t _g4_t_v90;
-  typedef uint32_t _g4_t_v91[2];
-  typedef uint32_t **_g4_t_v92;
-  typedef int _g4_t_v93;
-  typedef int _g4_t_v94;
-  typedef int _g4_t_v95;
-  typedef int _g4_t_v96;
-  typedef char *_g4_t_v97;
-  typedef unsigned int _g4_t_v98;
-  typedef unsigned int _g4_t_v99;
-  typedef int _g4_t_v100;
-  typedef rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *_g4_t_v101;
-  typedef rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *_g4_t_v102;
-  typedef int _g4_t_v103;
-  typedef int _g4_t_v104;
-  typedef int _g4_t_v105;
-  typedef int _g4_t_v106;
-  typedef int _g4_t_v107;
-  typedef int _g4_t_v108;
-  enum : size_t {
-    _g4_s0 = 272u,
-    _g4_s1 = (0u + sizeof(_g4_t_v53)) > _g4_s0 ? (0u + sizeof(_g4_t_v53)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v54)) > _g4_s1 ? (16u + sizeof(_g4_t_v54)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v55)) > _g4_s2 ? (16u + sizeof(_g4_t_v55)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v56)) > _g4_s3 ? (16u + sizeof(_g4_t_v56)) : _g4_s3,
-    _g4_s5 = (16u + sizeof(_g4_t_v57)) > _g4_s4 ? (16u + sizeof(_g4_t_v57)) : _g4_s4,
-    _g4_s6 = (16u + sizeof(_g4_t_v58)) > _g4_s5 ? (16u + sizeof(_g4_t_v58)) : _g4_s5,
-    _g4_s7 = (16u + sizeof(_g4_t_v59)) > _g4_s6 ? (16u + sizeof(_g4_t_v59)) : _g4_s6,
-    _g4_s8 = (16u + sizeof(_g4_t_v60)) > _g4_s7 ? (16u + sizeof(_g4_t_v60)) : _g4_s7,
-    _g4_s9 = (16u + sizeof(_g4_t_v61)) > _g4_s8 ? (16u + sizeof(_g4_t_v61)) : _g4_s8,
-    _g4_s10 = (16u + sizeof(_g4_t_v62)) > _g4_s9 ? (16u + sizeof(_g4_t_v62)) : _g4_s9,
-    _g4_s11 = (16u + sizeof(_g4_t_v63)) > _g4_s10 ? (16u + sizeof(_g4_t_v63)) : _g4_s10,
-    _g4_s12 = (16u + sizeof(_g4_t_v64)) > _g4_s11 ? (16u + sizeof(_g4_t_v64)) : _g4_s11,
-    _g4_s13 = (16u + sizeof(_g4_t_v65)) > _g4_s12 ? (16u + sizeof(_g4_t_v65)) : _g4_s12,
-    _g4_s14 = (16u + sizeof(_g4_t_v66)) > _g4_s13 ? (16u + sizeof(_g4_t_v66)) : _g4_s13,
-    _g4_s15 = (16u + sizeof(_g4_t_v67)) > _g4_s14 ? (16u + sizeof(_g4_t_v67)) : _g4_s14,
-    _g4_s16 = (16u + sizeof(_g4_t_v68)) > _g4_s15 ? (16u + sizeof(_g4_t_v68)) : _g4_s15,
-    _g4_s17 = (24u + sizeof(_g4_t_v69)) > _g4_s16 ? (24u + sizeof(_g4_t_v69)) : _g4_s16,
-    _g4_s18 = (28u + sizeof(_g4_t_v70)) > _g4_s17 ? (28u + sizeof(_g4_t_v70)) : _g4_s17,
-    _g4_s19 = (36u + sizeof(_g4_t_v71)) > _g4_s18 ? (36u + sizeof(_g4_t_v71)) : _g4_s18,
-    _g4_s20 = (40u + sizeof(_g4_t_v72)) > _g4_s19 ? (40u + sizeof(_g4_t_v72)) : _g4_s19,
-    _g4_s21 = (40u + sizeof(_g4_t_v73)) > _g4_s20 ? (40u + sizeof(_g4_t_v73)) : _g4_s20,
-    _g4_s22 = (48u + sizeof(_g4_t_v74)) > _g4_s21 ? (48u + sizeof(_g4_t_v74)) : _g4_s21,
-    _g4_s23 = (48u + sizeof(_g4_t_v75)) > _g4_s22 ? (48u + sizeof(_g4_t_v75)) : _g4_s22,
-    _g4_s24 = (48u + sizeof(_g4_t_v76)) > _g4_s23 ? (48u + sizeof(_g4_t_v76)) : _g4_s23,
-    _g4_s25 = (48u + sizeof(_g4_t_v77)) > _g4_s24 ? (48u + sizeof(_g4_t_v77)) : _g4_s24,
-    _g4_s26 = (52u + sizeof(_g4_t_v78)) > _g4_s25 ? (52u + sizeof(_g4_t_v78)) : _g4_s25,
-    _g4_s27 = (56u + sizeof(_g4_t_v79)) > _g4_s26 ? (56u + sizeof(_g4_t_v79)) : _g4_s26,
-    _g4_s28 = (56u + sizeof(_g4_t_v80)) > _g4_s27 ? (56u + sizeof(_g4_t_v80)) : _g4_s27,
-    _g4_s29 = (72u + sizeof(_g4_t_v81)) > _g4_s28 ? (72u + sizeof(_g4_t_v81)) : _g4_s28,
-    _g4_s30 = (76u + sizeof(_g4_t_v82)) > _g4_s29 ? (76u + sizeof(_g4_t_v82)) : _g4_s29,
-    _g4_s31 = (80u + sizeof(_g4_t_v83)) > _g4_s30 ? (80u + sizeof(_g4_t_v83)) : _g4_s30,
-    _g4_s32 = (84u + sizeof(_g4_t_v84)) > _g4_s31 ? (84u + sizeof(_g4_t_v84)) : _g4_s31,
-    _g4_s33 = (88u + sizeof(_g4_t_v85)) > _g4_s32 ? (88u + sizeof(_g4_t_v85)) : _g4_s32,
-    _g4_s34 = (92u + sizeof(_g4_t_v86)) > _g4_s33 ? (92u + sizeof(_g4_t_v86)) : _g4_s33,
-    _g4_s35 = (96u + sizeof(_g4_t_v87)) > _g4_s34 ? (96u + sizeof(_g4_t_v87)) : _g4_s34,
-    _g4_s36 = (100u + sizeof(_g4_t_v88)) > _g4_s35 ? (100u + sizeof(_g4_t_v88)) : _g4_s35,
-    _g4_s37 = (104u + sizeof(_g4_t_v89)) > _g4_s36 ? (104u + sizeof(_g4_t_v89)) : _g4_s36,
-    _g4_s38 = (108u + sizeof(_g4_t_v90)) > _g4_s37 ? (108u + sizeof(_g4_t_v90)) : _g4_s37,
-    _g4_s39 = (112u + sizeof(_g4_t_v91)) > _g4_s38 ? (112u + sizeof(_g4_t_v91)) : _g4_s38,
-    _g4_s40 = (120u + sizeof(_g4_t_v92)) > _g4_s39 ? (120u + sizeof(_g4_t_v92)) : _g4_s39,
-    _g4_s41 = (124u + sizeof(_g4_t_v93)) > _g4_s40 ? (124u + sizeof(_g4_t_v93)) : _g4_s40,
-    _g4_s42 = (128u + sizeof(_g4_t_v94)) > _g4_s41 ? (128u + sizeof(_g4_t_v94)) : _g4_s41,
-    _g4_s43 = (132u + sizeof(_g4_t_v95)) > _g4_s42 ? (132u + sizeof(_g4_t_v95)) : _g4_s42,
-    _g4_s44 = (136u + sizeof(_g4_t_v96)) > _g4_s43 ? (136u + sizeof(_g4_t_v96)) : _g4_s43,
-    _g4_s45 = (140u + sizeof(_g4_t_v97)) > _g4_s44 ? (140u + sizeof(_g4_t_v97)) : _g4_s44,
-    _g4_s46 = (144u + sizeof(_g4_t_v98)) > _g4_s45 ? (144u + sizeof(_g4_t_v98)) : _g4_s45,
-    _g4_s47 = (148u + sizeof(_g4_t_v99)) > _g4_s46 ? (148u + sizeof(_g4_t_v99)) : _g4_s46,
-    _g4_s48 = (152u + sizeof(_g4_t_v100)) > _g4_s47 ? (152u + sizeof(_g4_t_v100)) : _g4_s47,
-    _g4_s49 = (156u + sizeof(_g4_t_v101)) > _g4_s48 ? (156u + sizeof(_g4_t_v101)) : _g4_s48,
-    _g4_s50 = (160u + sizeof(_g4_t_v102)) > _g4_s49 ? (160u + sizeof(_g4_t_v102)) : _g4_s49,
-    _g4_s51 = (164u + sizeof(_g4_t_v103)) > _g4_s50 ? (164u + sizeof(_g4_t_v103)) : _g4_s50,
-    _g4_s52 = (168u + sizeof(_g4_t_v104)) > _g4_s51 ? (168u + sizeof(_g4_t_v104)) : _g4_s51,
-    _g4_s53 = (172u + sizeof(_g4_t_v105)) > _g4_s52 ? (172u + sizeof(_g4_t_v105)) : _g4_s52,
-    _g4_s54 = (176u + sizeof(_g4_t_v106)) > _g4_s53 ? (176u + sizeof(_g4_t_v106)) : _g4_s53,
-    _g4_s55 = (180u + sizeof(_g4_t_v107)) > _g4_s54 ? (180u + sizeof(_g4_t_v107)) : _g4_s54,
-    _g4_s56 = (184u + sizeof(_g4_t_v108)) > _g4_s55 ? (184u + sizeof(_g4_t_v108)) : _g4_s55
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s56];
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 0u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 16u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 16u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 16u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 16u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 16u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 16u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 16u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 16u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 16u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 16u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 16u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 16u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 16u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 16u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 16u);
-  _g4_t_v69 &v69 = *reinterpret_cast<_g4_t_v69 *>(_g4_sf + 24u);
-  _g4_t_v70 &v70 = *reinterpret_cast<_g4_t_v70 *>(_g4_sf + 28u);
-  _g4_t_v71 &v71 = *reinterpret_cast<_g4_t_v71 *>(_g4_sf + 36u);
-  _g4_t_v72 &v72 = *reinterpret_cast<_g4_t_v72 *>(_g4_sf + 40u);
-  _g4_t_v73 &v73 = *reinterpret_cast<_g4_t_v73 *>(_g4_sf + 40u);
-  _g4_t_v74 &v74 = *reinterpret_cast<_g4_t_v74 *>(_g4_sf + 48u);
-  _g4_t_v75 &v75 = *reinterpret_cast<_g4_t_v75 *>(_g4_sf + 48u);
-  _g4_t_v76 &v76 = *reinterpret_cast<_g4_t_v76 *>(_g4_sf + 48u);
-  _g4_t_v77 &v77 = *reinterpret_cast<_g4_t_v77 *>(_g4_sf + 48u);
-  _g4_t_v78 &v78 = *reinterpret_cast<_g4_t_v78 *>(_g4_sf + 52u);
-  _g4_t_v79 &v79 = *reinterpret_cast<_g4_t_v79 *>(_g4_sf + 56u);
-  _g4_t_v80 &v80 = *reinterpret_cast<_g4_t_v80 *>(_g4_sf + 56u);
-  _g4_t_v81 &v81 = *reinterpret_cast<_g4_t_v81 *>(_g4_sf + 72u);
-  _g4_t_v82 &v82 = *reinterpret_cast<_g4_t_v82 *>(_g4_sf + 76u);
-  _g4_t_v83 &v83 = *reinterpret_cast<_g4_t_v83 *>(_g4_sf + 80u);
-  _g4_t_v84 &v84 = *reinterpret_cast<_g4_t_v84 *>(_g4_sf + 84u);
-  _g4_t_v85 &v85 = *reinterpret_cast<_g4_t_v85 *>(_g4_sf + 88u);
-  _g4_t_v86 &v86 = *reinterpret_cast<_g4_t_v86 *>(_g4_sf + 92u);
-  _g4_t_v87 &v87 = *reinterpret_cast<_g4_t_v87 *>(_g4_sf + 96u);
-  _g4_t_v88 &v88 = *reinterpret_cast<_g4_t_v88 *>(_g4_sf + 100u);
-  _g4_t_v89 &v89 = *reinterpret_cast<_g4_t_v89 *>(_g4_sf + 104u);
-  _g4_t_v90 &v90 = *reinterpret_cast<_g4_t_v90 *>(_g4_sf + 108u);
-  _g4_t_v91 &v91 = *reinterpret_cast<_g4_t_v91 *>(_g4_sf + 112u);
-  _g4_t_v92 &v92 = *reinterpret_cast<_g4_t_v92 *>(_g4_sf + 120u);
-  _g4_t_v93 &v93 = *reinterpret_cast<_g4_t_v93 *>(_g4_sf + 124u);
-  _g4_t_v94 &v94 = *reinterpret_cast<_g4_t_v94 *>(_g4_sf + 128u);
-  _g4_t_v95 &v95 = *reinterpret_cast<_g4_t_v95 *>(_g4_sf + 132u);
-  _g4_t_v96 &v96 = *reinterpret_cast<_g4_t_v96 *>(_g4_sf + 136u);
-  _g4_t_v97 &v97 = *reinterpret_cast<_g4_t_v97 *>(_g4_sf + 140u);
-  _g4_t_v98 &v98 = *reinterpret_cast<_g4_t_v98 *>(_g4_sf + 144u);
-  _g4_t_v99 &v99 = *reinterpret_cast<_g4_t_v99 *>(_g4_sf + 148u);
-  _g4_t_v100 &v100 = *reinterpret_cast<_g4_t_v100 *>(_g4_sf + 152u);
-  _g4_t_v101 &v101 = *reinterpret_cast<_g4_t_v101 *>(_g4_sf + 156u);
-  _g4_t_v102 &v102 = *reinterpret_cast<_g4_t_v102 *>(_g4_sf + 160u);
-  _g4_t_v103 &v103 = *reinterpret_cast<_g4_t_v103 *>(_g4_sf + 164u);
-  _g4_t_v104 &v104 = *reinterpret_cast<_g4_t_v104 *>(_g4_sf + 168u);
-  _g4_t_v105 &v105 = *reinterpret_cast<_g4_t_v105 *>(_g4_sf + 172u);
-  _g4_t_v106 &v106 = *reinterpret_cast<_g4_t_v106 *>(_g4_sf + 176u);
-  _g4_t_v107 &v107 = *reinterpret_cast<_g4_t_v107 *>(_g4_sf + 180u);
-  _g4_t_v108 &v108 = *reinterpret_cast<_g4_t_v108 *>(_g4_sf + 184u);
+  unsigned int v53;
+  unsigned int v54;
+  int v55;
+  rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *v56;
+  rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *v57;
+  rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *v58;
+  rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *v59;
+  rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *v60;
+  rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *v61;
+  char *v62;
+  int v63;
+  unsigned int v64;
+  int v65;
+  char *v66;
+  char *v67;
+  char *v68;
+  unsigned int v69;
+  unsigned int v70;
+  size_t v71;
+  unsigned int v72;
+  unsigned int v73;
+  unsigned int v74;
+  unsigned int v75;
+  char *v76;
+  unsigned int v77;
+  rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *v78;
+  unsigned int *v79;
+  unsigned int v80;
+  struct RapidJsonValue {
+    int f0;
+    int f1;
+    int f2;
+    int flags;
+  } item;
+  struct RapidJsonStringBuffer {
+    void *alloc;
+    void *own_alloc;
+    char *stack;
+    char *stack_top;
+    char *stack_end;
+    size_t initial_size;
+  } str_buf;
+  struct RapidJsonWriter {
+    uint32_t stream;
+    uint32_t alloc;
+    uint32_t **own_alloc;
+    int stack;
+    int stack_top;
+    int stack_end;
+    int initial_size;
+  } writer;
+  struct RapidJsonDocument {
+    char *elements;
+    unsigned int size;
+    unsigned int capacity;
+    int flags;
+    rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *alloc;
+    rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *own_alloc;
+    int stack;
+    int stack_top;
+    int stack_end;
+    int initial_size;
+    int parse_err;
+    int err_offset;
+  } doc;
 
-  v100 = 0;
-  v101 = nullptr;
-  v102 = nullptr;
-  v103 = 0;
-  v104 = 0;
-  v105 = 0;
-  v106 = 1024;
+  doc.flags = 0;
+  doc.alloc = nullptr;
+  doc.own_alloc = nullptr;
+  doc.stack = 0;
+  doc.stack_top = 0;
+  doc.stack_end = 0;
+  doc.initial_size = 1024;
   v2 = (rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator> *)opNew(0x14u);
   *(uint32_t *)v2 = 0;
   *((uint32_t *)v2 + 1) = 2048;
@@ -3211,16 +2963,16 @@ void chatv2::Requests::ReportUserRequest::CreateChatHistory(int a1, int a2)
   v5[1] = 0;
   v5[2] = *(uint32_t *)v2;
   *(uint32_t *)v2 = (uint32_t)(uintptr_t)(v5);
-  v101 = v2;
-  v102 = v2;
+  doc.alloc = v2;
+  doc.own_alloc = v2;
   v6 = *(uint32_t **)v2;
-  v7 = (v106 + 3) & 0xFFFFFFFC;
+  v7 = (doc.initial_size + 3) & 0xFFFFFFFC;
   v8 = *(uint32_t *)(*(uint32_t *)v2 + 4);
   if ( v7 + v8 > **(uint32_t **)v2 )
   {
     v9 = *((uint32_t *)v2 + 1);
     if ( v7 >= v9 )
-      v9 = (v106 + 3) & 0xFFFFFFFC;
+      v9 = (doc.initial_size + 3) & 0xFFFFFFFC;
     v54 = v9;
     v6 = (uint32_t *)(malloc(v9 + 12));
     v6[1] = 0;
@@ -3244,47 +2996,47 @@ void chatv2::Requests::ReportUserRequest::CreateChatHistory(int a1, int a2)
     v8 = *(uint32_t *)(*(uint32_t *)v2 + 4);
   }
   v6[1] = v8 + v7;
-  v103 = v10;
-  v104 = v10;
-  v105 = v106 + v10;
-  v107 = 0;
+  doc.stack = v10;
+  doc.stack_top = v10;
+  doc.stack_end = doc.initial_size + v10;
+  doc.parse_err = 0;
   v11 = *(chatv2::Responses::ClientResponse::Self ***)a2;
   v12 = *(uint32_t *)a2 == *(uint32_t *)(a2 + 4);
-  v108 = 0;
-  v100 = 4;
-  v97 = nullptr;
-  v98 = 0;
-  v99 = 0;
+  doc.err_offset = 0;
+  doc.flags = 4;
+  doc.elements = nullptr;
+  doc.size = 0;
+  doc.capacity = 0;
   if ( !v12 )
   {
     while ( 1 )
     {
-      v84 = 3;
-      v81 = 0;
-      v82 = 0;
-      v83 = 0;
-      v56 = v101;
+      item.flags = 3;
+      item.f0 = 0;
+      item.f1 = 0;
+      item.f2 = 0;
+      v56 = doc.alloc;
       ChannelName = chatv2::Responses::ClientResponse::GetChannelName(*v11);
-      sub_126AB10(&v81, "channel", *(uint8_t **)ChannelName, v56);
-      v57 = v101;
+      sub_126AB10(&item, "channel", *(uint8_t **)ChannelName, v56);
+      v57 = doc.alloc;
       MessageStr = chatv2::Responses::ClientResponse::GetMessageStr(*v11);
-      sub_126AB10(&v81, "message", *(uint8_t **)MessageStr, v57);
-      v58 = v101;
+      sub_126AB10(&item, "message", *(uint8_t **)MessageStr, v57);
+      v58 = doc.alloc;
       User = chatv2::Responses::ClientResponse::GetUser(*v11);
       Nickname = chatv2::Core::ArionUser::GetNickname((chatv2::Core::ArionUser::Self *)User);
-      sub_126AB10(&v81, "nickname", *(uint8_t **)Nickname, v58);
-      v59 = v101;
+      sub_126AB10(&item, "nickname", *(uint8_t **)Nickname, v58);
+      v59 = doc.alloc;
       v20 = chatv2::Responses::ClientResponse::GetUser(*v11);
       Credential = chatv2::Core::ArionUser::GetCredential((chatv2::Core::ArionUser::Self *)v20);
-      sub_126AB10(&v81, "credential", *(uint8_t **)Credential, v59);
-      v60 = v101;
+      sub_126AB10(&item, "credential", *(uint8_t **)Credential, v59);
+      v60 = doc.alloc;
       Time = chatv2::Responses::ClientResponse::GetTime(*v11);
-      sub_126AB10(&v81, "timestamp", *(uint8_t **)Time, v60);
-      v61 = v101;
+      sub_126AB10(&item, "timestamp", *(uint8_t **)Time, v60);
+      v61 = doc.alloc;
       MessageID = chatv2::Responses::ClientResponse::GetMessageID(*v11);
-      sub_126AB10(&v81, "messageId", *(uint8_t **)MessageID, v61);
-      v78 = v101;
-      if ( v100 != 4 )
+      sub_126AB10(&item, "messageId", *(uint8_t **)MessageID, v61);
+      v78 = doc.alloc;
+      if ( doc.flags != 4 )
         __assert2(
           "../../../../../lib/rapidjson/document.h",
           647,
@@ -3292,16 +3044,16 @@ void chatv2::Requests::ReportUserRequest::CreateChatHistory(int a1, int a2)
           "::GenericValue<Encoding, Allocator>&, Allocator&) [with Encoding = rapidjson::UTF8<>, Allocator = rapidjson::M"
           "emoryPoolAllocator<>, rapidjson::GenericValue<Encoding, Allocator> = rapidjson::GenericValue<rapidjson::UTF8<> >]",
           "IsArray ()");
-      v14 = v98;
-      v24 = v99;
-      v13 = v97;
-      if ( v98 >= v99 )
+      v14 = doc.size;
+      v24 = doc.capacity;
+      v13 = doc.elements;
+      if ( doc.size >= doc.capacity )
       {
-        v25 = 2 * v99;
-        if ( v99 == 0 )
+        v25 = 2 * doc.capacity;
+        if ( doc.capacity == 0 )
           v25 = 16;
         v53 = v25;
-        if ( v100 != 4 )
+        if ( doc.flags != 4 )
         {
           __assert2(
             "../../../../../lib/rapidjson/document.h",
@@ -3311,28 +3063,28 @@ void chatv2::Requests::ReportUserRequest::CreateChatHistory(int a1, int a2)
             "apidjson::GenericValue<Encoding, Allocator> = rapidjson::GenericValue<rapidjson::UTF8<> >, rapidjson::SizeTy"
             "pe = unsigned int]",
             "IsArray ()");
-          v24 = v99;
+          v24 = doc.capacity;
         }
         if ( v53 > v24 )
           break;
-        v13 = v97;
-        v14 = v98;
+        v13 = doc.elements;
+        v14 = doc.size;
       }
 LABEL_10:
-      v98 = v14 + 1;
+      doc.size = v14 + 1;
       v11 += 2;
       v15 = &v13[16 * v14];
-      *(uint32_t *)v15 = v81;
-      *((uint32_t *)v15 + 1) = v82;
-      *((uint32_t *)v15 + 2) = v83;
-      *((uint32_t *)v15 + 3) = v84;
-      v84 = 0;
+      *(uint32_t *)v15 = item.f0;
+      *((uint32_t *)v15 + 1) = item.f1;
+      *((uint32_t *)v15 + 2) = item.f2;
+      *((uint32_t *)v15 + 3) = item.flags;
+      item.flags = 0;
       if ( *(chatv2::Responses::ClientResponse::Self ***)(a2 + 4) == v11 )
         goto LABEL_33;
     }
     v74 = 16 * v53;
-    v13 = v97;
-    if ( v97 != nullptr )
+    v13 = doc.elements;
+    if ( doc.elements != nullptr )
     {
       v71 = 16 * v24;
       if ( v74 > 16 * v24 )
@@ -3340,7 +3092,7 @@ LABEL_10:
         v79 = *(unsigned int **)v78;
         v26 = *(uint32_t *)(*(uint32_t *)v78 + 4);
         v70 = v26 + 12;
-        if ( v97 == (char *)(*(uint32_t *)v78 + v26 + 12 - v71) )
+        if ( doc.elements == (char *)(*(uint32_t *)v78 + v26 + 12 - v71) )
         {
           v72 = v74 + 3;
           v77 = v26 + v74 - v71;
@@ -3373,7 +3125,7 @@ LABEL_10:
           v27 = *((uint32_t *)v78 + 1);
           if ( v73 >= v27 )
             v27 = v73;
-          v62 = v97;
+          v62 = doc.elements;
           v75 = v27;
           v28 = (unsigned int *)malloc(v27 + 12);
           v28[1] = 0;
@@ -3419,32 +3171,32 @@ LABEL_10:
       v13 = (char *)(void *)(uintptr_t)rapidjson_decompiled::MemoryPoolAllocator_Malloc(v78, v74);
     }
 LABEL_32:
-    v97 = v13;
-    v99 = v53;
-    v14 = v98;
+    doc.elements = v13;
+    doc.capacity = v53;
+    v14 = doc.size;
     goto LABEL_10;
   }
 LABEL_33:
-  v85 = nullptr;
-  v86 = nullptr;
-  v87 = nullptr;
-  v88 = nullptr;
-  v89 = nullptr;
-  v90 = 256;
+  str_buf.alloc = nullptr;
+  str_buf.own_alloc = nullptr;
+  str_buf.stack = nullptr;
+  str_buf.stack_top = nullptr;
+  str_buf.stack_end = nullptr;
+  str_buf.initial_size = 256;
   v29 = (void *)opNew(1u);
-  v30 = v90;
-  v85 = v29;
-  v86 = v29;
-  v87 = (char *)malloc(v90);
-  v88 = v87;
-  v89 = &v87[v30];
-  v91[1] = 0;
-  v91[0] = (uint32_t)(uintptr_t)(&v85);
-  v92 = nullptr;
-  v93 = 0;
-  v94 = 0;
-  v95 = 0;
-  v96 = 256;
+  v30 = str_buf.initial_size;
+  str_buf.alloc = v29;
+  str_buf.own_alloc = v29;
+  str_buf.stack = (char *)malloc(str_buf.initial_size);
+  str_buf.stack_top = str_buf.stack;
+  str_buf.stack_end = &str_buf.stack[v30];
+  writer.alloc = 0;
+  writer.stream = (uint32_t)(uintptr_t)(&str_buf);
+  writer.own_alloc = nullptr;
+  writer.stack = 0;
+  writer.stack_top = 0;
+  writer.stack_end = 0;
+  writer.initial_size = 256;
   v31 = (uint32_t *)opNew(0x14u);
   *v31 = 0;
   v31[1] = 2048;
@@ -3461,16 +3213,16 @@ LABEL_33:
   *v34 = v63;
   v34[2] = *v31;
   *v31 = (uint32_t)(uintptr_t)(v34);
-  v91[1] = (uint32_t)(uintptr_t)(v31);
-  v92 = (uint32_t **)v31;
+  writer.alloc = (uint32_t)(uintptr_t)(v31);
+  writer.own_alloc = (uint32_t **)v31;
   v35 = (uint32_t *)*v31;
-  v80 = (v96 + 3) & 0xFFFFFFFC;
+  v80 = (writer.initial_size + 3) & 0xFFFFFFFC;
   v36 = *(uint32_t *)(*v31 + 4);
   if ( v36 + v80 > *(uint32_t *)*v31 )
   {
     v37 = v31[1];
     if ( v80 >= v37 )
-      v37 = (v96 + 3) & 0xFFFFFFFC;
+      v37 = (writer.initial_size + 3) & 0xFFFFFFFC;
     v64 = v37;
     v35 = (uint32_t *)(malloc(v37 + 12));
     v35[1] = 0;
@@ -3494,49 +3246,49 @@ LABEL_33:
     v36 = *(uint32_t *)(*v31 + 4);
   }
   v35[1] = v80 + v36;
-  v93 = v38;
-  v94 = v38;
-  v95 = v96 + v38;
+  writer.stack = v38;
+  writer.stack_top = v38;
+  writer.stack_end = writer.initial_size + v38;
   rapidjson::GenericValue<rapidjson::UTF8<char>,rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>::Accept<rapidjson::Writer<rapidjson::GenericStringBuffer<rapidjson::UTF8<char>,rapidjson::CrtAllocator>,rapidjson::UTF8<char>,rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>>>(
-    (rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *)&v97,
-    (rapidjson::Writer<rapidjson::GenericStringBuffer<rapidjson::UTF8<char>, rapidjson::CrtAllocator>, rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *)v91);
-  v39 = v88;
-  v40 = v88 + 1;
-  if ( v88 + 1 >= v89 )
+    (rapidjson::GenericValue<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *)&doc,
+    (rapidjson::Writer<rapidjson::GenericStringBuffer<rapidjson::UTF8<char>, rapidjson::CrtAllocator>, rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *)&writer);
+  v39 = str_buf.stack_top;
+  v40 = str_buf.stack_top + 1;
+  if ( str_buf.stack_top + 1 >= str_buf.stack_end )
   {
-    v41 = v88 - v87;
-    v42 = v88 - v87 + 1;
-    if ( v42 < 2 * v90 )
-      v42 = 2 * v90;
-    v43 = (char *)realloc(v87, v42);
+    v41 = str_buf.stack_top - str_buf.stack;
+    v42 = str_buf.stack_top - str_buf.stack + 1;
+    if ( v42 < 2 * str_buf.initial_size )
+      v42 = 2 * str_buf.initial_size;
+    v43 = (char *)realloc(str_buf.stack, v42);
     v39 = &v43[v41];
-    v87 = v43;
-    v90 = v42;
-    v89 = &v43[v42];
+    str_buf.stack = v43;
+    str_buf.initial_size = v42;
+    str_buf.stack_end = &v43[v42];
     v40 = v39 + 1;
   }
-  v88 = v40;
+  str_buf.stack_top = v40;
   *v39 = 0;
-  v44 = v87;
-  v45 = v88;
-  if ( v87 == v88 )
+  v44 = str_buf.stack;
+  v45 = str_buf.stack_top;
+  if ( str_buf.stack == str_buf.stack_top )
   {
     __assert2(
       "../../../../../lib/rapidjson/internal/stack.h",
       83,
       "T* rapidjson::internal::Stack<Allocator>::Pop(size_t) [with T = char, Allocator = rapidjson::CrtAllocator, size_t = unsigned int]",
       "GetSize () >= count * sizeof (T)");
-    v45 = v88;
-    v44 = v87;
+    v45 = str_buf.stack_top;
+    v44 = str_buf.stack;
   }
-  v88 = v45 - 1;
+  str_buf.stack_top = v45 - 1;
   v46 = strlen(v44);
   g4_std_compat::string_assign(a1 + 68, v44, v46);
-  v47 = v92;
-  if ( v92 != nullptr )
+  v47 = writer.own_alloc;
+  if ( writer.own_alloc != nullptr )
   {
-    v48 = *v92;
-    if ( *v92 != nullptr && v48 != v92[2] )
+    v48 = *writer.own_alloc;
+    if ( *writer.own_alloc != nullptr && v48 != writer.own_alloc[2] )
     {
       while ( 1 )
       {
@@ -3551,13 +3303,13 @@ LABEL_33:
     opDelete(*((void **)v47 + 4));
     opDelete(v47);
   }
-  free(v87);
-  opDelete(v86);
-  v50 = v102;
-  if ( v102 != nullptr )
+  free(str_buf.stack);
+  opDelete(str_buf.own_alloc);
+  v50 = doc.own_alloc;
+  if ( doc.own_alloc != nullptr )
   {
-    v51 = *(uint32_t **)v102;
-    if ( *(uint32_t *)v102 != 0 && v51 != *((uint32_t **)v102 + 2) )
+    v51 = *(uint32_t **)doc.own_alloc;
+    if ( *(uint32_t *)doc.own_alloc != 0 && v51 != *((uint32_t **)doc.own_alloc + 2) )
     {
       while ( 1 )
       {

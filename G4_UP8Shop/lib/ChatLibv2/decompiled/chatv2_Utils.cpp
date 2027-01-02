@@ -62,58 +62,32 @@ int chatv2::Utils::Helper::ChatLibThreadSleepFor(chatv2::Utils::Helper::Self *se
   int v17;
   uint16_t v18;
   int64_t v33; // 0:edi.4,4:ebp.4
-  typedef __suseconds_t _g4_t_tv_usec;
-  typedef int _g4_t_v20;
-  typedef uint64_t _g4_t_v21;
-  typedef int16_t _g4_t_tm_mon;
-  typedef int16_t _g4_t_tm_year;
-  typedef uint16_t _g4_t_v24[3];
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int64_t _g4_t_v27 __attribute__((aligned(1)));
-  typedef struct timeval _g4_t_tv;
-  typedef uint8_t _g4_t_v29[8];
-  typedef int (**_g4_t_v30)(int);
-  typedef struct tm _g4_t_tp;
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (0u + sizeof(_g4_t_tv_usec)) > _g4_s0 ? (0u + sizeof(_g4_t_tv_usec)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v20)) > _g4_s1 ? (8u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v21)) > _g4_s2 ? (16u + sizeof(_g4_t_v21)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_tm_mon)) > _g4_s3 ? (24u + sizeof(_g4_t_tm_mon)) : _g4_s3,
-    _g4_s5 = (26u + sizeof(_g4_t_tm_year)) > _g4_s4 ? (26u + sizeof(_g4_t_tm_year)) : _g4_s4,
-    _g4_s6 = (38u + sizeof(_g4_t_v24)) > _g4_s5 ? (38u + sizeof(_g4_t_v24)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v25)) > _g4_s6 ? (44u + sizeof(_g4_t_v25)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v26)) > _g4_s7 ? (48u + sizeof(_g4_t_v26)) : _g4_s7,
-    _g4_s9 = (52u + sizeof(_g4_t_v27)) > _g4_s8 ? (52u + sizeof(_g4_t_v27)) : _g4_s8,
-    _g4_s10 = (60u + sizeof(_g4_t_tv)) > _g4_s9 ? (60u + sizeof(_g4_t_tv)) : _g4_s9,
-    _g4_s11 = (68u + sizeof(_g4_t_v29)) > _g4_s10 ? (68u + sizeof(_g4_t_v29)) : _g4_s10,
-    _g4_s12 = (76u + sizeof(_g4_t_v30)) > _g4_s11 ? (76u + sizeof(_g4_t_v30)) : _g4_s11,
-    _g4_s13 = (84u + sizeof(_g4_t_tp)) > _g4_s12 ? (84u + sizeof(_g4_t_tp)) : _g4_s12
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s13];
-  _g4_t_tv_usec &tv_usec = *reinterpret_cast<_g4_t_tv_usec *>(_g4_sf + 0u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 8u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 16u);
-  _g4_t_tm_mon &tm_mon = *reinterpret_cast<_g4_t_tm_mon *>(_g4_sf + 24u);
-  _g4_t_tm_year &tm_year = *reinterpret_cast<_g4_t_tm_year *>(_g4_sf + 26u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 38u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 44u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 48u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 52u);
-  _g4_t_tv &tv = *reinterpret_cast<_g4_t_tv *>(_g4_sf + 60u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 68u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 76u);
-  _g4_t_tp &tp = *reinterpret_cast<_g4_t_tp *>(_g4_sf + 84u);
+  __suseconds_t tv_usec;
+  int v20;
+  uint64_t v21;
+  int16_t tm_mon;
+  int16_t tm_year;
+  uint8_t alloc_utc;
+  uint8_t alloc_day;
+  time_t utc_sec;
+  int v25;
+  int v26;
+  int64_t v27;
+  struct timeval tv;
+  struct {
+    int (**vtable)(int);
+    int msg;
+  } v29, v30;
+  struct tm tp;
 
   gettimeofday(&tv, nullptr);
-  *(uint32_t *)&v24[1] = tv.tv_sec;
+  utc_sec = tv.tv_sec;
   tv_usec = tv.tv_usec;
-  v1 = gmtime_r((const time_t *)&v24[1], &tp);
+  v1 = gmtime_r(&utc_sec, &tp);
   if ( v1 == nullptr )
   {
-    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), "could not convert calendar time to UTC time", (int)(uintptr_t)(v24));
-    sub_19042E0(v29, &v25);
+    g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), "could not convert calendar time to UTC time", (int)(uintptr_t)(&alloc_utc));
+    sub_19042E0(&v29, &v25);
     std::terminate();
   }
   tm_mday = v1->tm_mday;
@@ -146,9 +120,9 @@ int chatv2::Utils::Helper::ChatLibThreadSleepFor(chatv2::Utils::Helper::Self *se
     }
     if ( tm_mday > v18 )
     {
-      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), "Day of month is not valid for year", (int)(uintptr_t)(v24) + 1);
+      g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), "Day of month is not valid for year", (int)(uintptr_t)(&alloc_day));
       sub_19042A0(&v30, &v26);
-      v30 = (int (**)(int))(uintptr_t)(&off_2068D98);
+      v30.vtable = (int (**)(int))(uintptr_t)(&off_2068D98);
       std::terminate();
     }
   }

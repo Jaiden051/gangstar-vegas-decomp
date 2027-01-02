@@ -1713,91 +1713,33 @@ int chatv2::Responses::RoomInfoArionResponse::Parse(
   int v71;
   int v72;
   int v73;
-  typedef int _g4_t_v74;
-  typedef int _g4_t_v75;
-  typedef int _g4_t_v76;
-  typedef int _g4_t_v77;
-  typedef int _g4_t_v78;
-  typedef char _g4_t_v79;
-  typedef char _g4_t_v80;
-  typedef uint32_t *_g4_t_v81;
-  typedef uint32_t *_g4_t_v82;
-  typedef const char *_g4_t_v83;
-  typedef const char *_g4_t_v84;
-  typedef uint32_t *_g4_t_v85;
-  typedef uint32_t *_g4_t_v86;
-  typedef int _g4_t_v87;
-  typedef int _g4_t_v88;
-  typedef uint8_t *_g4_t_v89;
-  typedef uint8_t *_g4_t_v90;
-  typedef uint8_t *_g4_t_v91;
-  typedef uint8_t *_g4_t_v92;
-  typedef uint8_t *_g4_t_v93;
-  typedef int _g4_t_v94;
-  typedef int _g4_t_v95;
-  typedef uint32_t _g4_t_v96[4];
-  typedef int _g4_t_v97;
-  typedef int _g4_t_v98;
-  typedef int _g4_t_v99;
-  typedef int _g4_t_v100;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v74)) > _g4_s0 ? (0u + sizeof(_g4_t_v74)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v75)) > _g4_s1 ? (0u + sizeof(_g4_t_v75)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_v76)) > _g4_s2 ? (0u + sizeof(_g4_t_v76)) : _g4_s2,
-    _g4_s4 = (0u + sizeof(_g4_t_v77)) > _g4_s3 ? (0u + sizeof(_g4_t_v77)) : _g4_s3,
-    _g4_s5 = (0u + sizeof(_g4_t_v78)) > _g4_s4 ? (0u + sizeof(_g4_t_v78)) : _g4_s4,
-    _g4_s6 = (0u + sizeof(_g4_t_v79)) > _g4_s5 ? (0u + sizeof(_g4_t_v79)) : _g4_s5,
-    _g4_s7 = (0u + sizeof(_g4_t_v80)) > _g4_s6 ? (0u + sizeof(_g4_t_v80)) : _g4_s6,
-    _g4_s8 = (0u + sizeof(_g4_t_v81)) > _g4_s7 ? (0u + sizeof(_g4_t_v81)) : _g4_s7,
-    _g4_s9 = (0u + sizeof(_g4_t_v82)) > _g4_s8 ? (0u + sizeof(_g4_t_v82)) : _g4_s8,
-    _g4_s10 = (4u + sizeof(_g4_t_v83)) > _g4_s9 ? (4u + sizeof(_g4_t_v83)) : _g4_s9,
-    _g4_s11 = (4u + sizeof(_g4_t_v84)) > _g4_s10 ? (4u + sizeof(_g4_t_v84)) : _g4_s10,
-    _g4_s12 = (20u + sizeof(_g4_t_v85)) > _g4_s11 ? (20u + sizeof(_g4_t_v85)) : _g4_s11,
-    _g4_s13 = (24u + sizeof(_g4_t_v86)) > _g4_s12 ? (24u + sizeof(_g4_t_v86)) : _g4_s12,
-    _g4_s14 = (28u + sizeof(_g4_t_v87)) > _g4_s13 ? (28u + sizeof(_g4_t_v87)) : _g4_s13,
-    _g4_s15 = (28u + sizeof(_g4_t_v88)) > _g4_s14 ? (28u + sizeof(_g4_t_v88)) : _g4_s14,
-    _g4_s16 = (32u + sizeof(_g4_t_v89)) > _g4_s15 ? (32u + sizeof(_g4_t_v89)) : _g4_s15,
-    _g4_s17 = (32u + sizeof(_g4_t_v90)) > _g4_s16 ? (32u + sizeof(_g4_t_v90)) : _g4_s16,
-    _g4_s18 = (32u + sizeof(_g4_t_v91)) > _g4_s17 ? (32u + sizeof(_g4_t_v91)) : _g4_s17,
-    _g4_s19 = (32u + sizeof(_g4_t_v92)) > _g4_s18 ? (32u + sizeof(_g4_t_v92)) : _g4_s18,
-    _g4_s20 = (32u + sizeof(_g4_t_v93)) > _g4_s19 ? (32u + sizeof(_g4_t_v93)) : _g4_s19,
-    _g4_s21 = (32u + sizeof(_g4_t_v94)) > _g4_s20 ? (32u + sizeof(_g4_t_v94)) : _g4_s20,
-    _g4_s22 = (48u + sizeof(_g4_t_v95)) > _g4_s21 ? (48u + sizeof(_g4_t_v95)) : _g4_s21,
-    _g4_s23 = (52u + sizeof(_g4_t_v96)) > _g4_s22 ? (52u + sizeof(_g4_t_v96)) : _g4_s22,
-    _g4_s24 = (68u + sizeof(_g4_t_v97)) > _g4_s23 ? (68u + sizeof(_g4_t_v97)) : _g4_s23,
-    _g4_s25 = (72u + sizeof(_g4_t_v98)) > _g4_s24 ? (72u + sizeof(_g4_t_v98)) : _g4_s24,
-    _g4_s26 = (76u + sizeof(_g4_t_v99)) > _g4_s25 ? (76u + sizeof(_g4_t_v99)) : _g4_s25,
-    _g4_s27 = (80u + sizeof(_g4_t_v100)) > _g4_s26 ? (80u + sizeof(_g4_t_v100)) : _g4_s26
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s27];
-  _g4_t_v74 &v74 = *reinterpret_cast<_g4_t_v74 *>(_g4_sf + 0u);
-  _g4_t_v75 &v75 = *reinterpret_cast<_g4_t_v75 *>(_g4_sf + 0u);
-  _g4_t_v76 &v76 = *reinterpret_cast<_g4_t_v76 *>(_g4_sf + 0u);
-  _g4_t_v77 &v77 = *reinterpret_cast<_g4_t_v77 *>(_g4_sf + 0u);
-  _g4_t_v78 &v78 = *reinterpret_cast<_g4_t_v78 *>(_g4_sf + 0u);
-  _g4_t_v79 &v79 = *reinterpret_cast<_g4_t_v79 *>(_g4_sf + 0u);
-  _g4_t_v80 &v80 = *reinterpret_cast<_g4_t_v80 *>(_g4_sf + 0u);
-  _g4_t_v81 &v81 = *reinterpret_cast<_g4_t_v81 *>(_g4_sf + 0u);
-  _g4_t_v82 &v82 = *reinterpret_cast<_g4_t_v82 *>(_g4_sf + 0u);
-  _g4_t_v83 &v83 = *reinterpret_cast<_g4_t_v83 *>(_g4_sf + 4u);
-  _g4_t_v84 &v84 = *reinterpret_cast<_g4_t_v84 *>(_g4_sf + 4u);
-  _g4_t_v85 &v85 = *reinterpret_cast<_g4_t_v85 *>(_g4_sf + 20u);
-  _g4_t_v86 &v86 = *reinterpret_cast<_g4_t_v86 *>(_g4_sf + 24u);
-  _g4_t_v87 &v87 = *reinterpret_cast<_g4_t_v87 *>(_g4_sf + 28u);
-  _g4_t_v88 &v88 = *reinterpret_cast<_g4_t_v88 *>(_g4_sf + 28u);
-  _g4_t_v89 &v89 = *reinterpret_cast<_g4_t_v89 *>(_g4_sf + 32u);
-  _g4_t_v90 &v90 = *reinterpret_cast<_g4_t_v90 *>(_g4_sf + 32u);
-  _g4_t_v91 &v91 = *reinterpret_cast<_g4_t_v91 *>(_g4_sf + 32u);
-  _g4_t_v92 &v92 = *reinterpret_cast<_g4_t_v92 *>(_g4_sf + 32u);
-  _g4_t_v93 &v93 = *reinterpret_cast<_g4_t_v93 *>(_g4_sf + 32u);
-  _g4_t_v94 &v94 = *reinterpret_cast<_g4_t_v94 *>(_g4_sf + 32u);
-  _g4_t_v95 &v95 = *reinterpret_cast<_g4_t_v95 *>(_g4_sf + 48u);
-  _g4_t_v96 &v96 = *reinterpret_cast<_g4_t_v96 *>(_g4_sf + 52u);
-  _g4_t_v97 &v97 = *reinterpret_cast<_g4_t_v97 *>(_g4_sf + 68u);
-  _g4_t_v98 &v98 = *reinterpret_cast<_g4_t_v98 *>(_g4_sf + 72u);
-  _g4_t_v99 &v99 = *reinterpret_cast<_g4_t_v99 *>(_g4_sf + 76u);
-  _g4_t_v100 &v100 = *reinterpret_cast<_g4_t_v100 *>(_g4_sf + 80u);
+  int v74;
+  int v75;
+  int v76;
+  int v77;
+  int v78;
+  char v79;
+  char v80;
+  uint32_t *v81;
+  uint32_t *v82;
+  const char *v83;
+  const char *v84;
+  uint32_t *v85;
+  uint32_t *v86;
+  int v87;
+  int v88;
+  uint8_t *v89;
+  uint8_t *v90;
+  uint8_t *v91;
+  uint8_t *v92;
+  uint8_t *v93;
+  int v94;
+  uint8_t v95;
+  uint32_t v96;
+  int v97;
+  int v98;
+  int v99;
+  int v100;
 
   v89 = (uint8_t *)chatv2::Responses::NUM_MEMBERS;
   if ( chatv2::Responses::NUM_MEMBERS == 0 )
@@ -2268,7 +2210,7 @@ LABEL_105:
     switch ( v52 )
     {
       case 0:
-        v63 = (jcore::parsing::detail **)((char *)v52 + 20);
+        v63 = (jcore::parsing::detail **)((char *)self + 20);
         goto LABEL_129;
       case 1:
         v64 = *(uint32_t *)(*v85 - 12) + v99;
@@ -2351,7 +2293,7 @@ LABEL_129:
   sub_1939D80((int)(uintptr_t)(&v97), v99, 0);
 LABEL_109:
   sub_1939D80((int)(uintptr_t)(&v97), v99, 0);
-  g4_std_compat::string_construct_copy(v96, &v97);
+  g4_std_compat::string_construct_copy(&v96, &v97);
   v53 = (void *)(v97 - 12);
   if ( (uint32_t *)(v97 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v97 - 4), 0xFFFFFFFF) <= 0 )
@@ -2365,17 +2307,17 @@ LABEL_109:
     &v98,
     "F:/G4/G4_UP8Shop/lib/ChatLibv2/source/ChatLibv2/Responses/Arion/RoomInfoArionResponse.cpp",
     41,
-    v96);
+    &v96);
   v54 = (void *)(v98 - 12);
   if ( (uint32_t *)(v98 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v98 - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std_compat::string_rep_destroy(v54);
   }
-  result = v96[0];
-  v56 = (void *)(v96[0] - 12);
-  if ( (uint32_t *)(v96[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v96[0] - 4), 0xFFFFFFFF) <= 0 )
+  result = v96;
+  v56 = (void *)(v96 - 12);
+  if ( (uint32_t *)(v96 - 12) != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(v96 - 4), 0xFFFFFFFF) <= 0 )
   {
     return g4_std_compat::string_rep_destroy(v56);
   }
@@ -2983,32 +2925,23 @@ chatv2::Responses::ReportUserResponse::Self *chatv2::Responses::ReportUserRespon
 {
   void *v2;
   void *v3;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6[3];
-  typedef int _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v6)) > _g4_s1 ? (4u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v7)) > _g4_s2 ? (16u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
+  uint8_t alloc1;
+  uint8_t alloc2;
+  int v6;
+  int v7;
 
-  g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(v6), (char *)&unk_1B15112, (int)(uintptr_t)(&v5) + 1);
-  g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v7), (char *)&unk_1B15112, (int)(uintptr_t)(&v5));
-  chatv2::Responses::IServerResponse::Construct(self, &v7, 2, v6);
+  g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v6), (char *)&unk_1B15112, (int)(uintptr_t)(&alloc2));
+  g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(&v7), (char *)&unk_1B15112, (int)(uintptr_t)(&alloc1));
+  chatv2::Responses::IServerResponse::Construct(self, &v7, 2, &v6);
   v2 = (void *)(v7 - 12);
   if ( (uint32_t *)(v7 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v7 - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std_compat::string_rep_destroy(v2);
   }
-  v3 = (void *)(v6[0] - 12);
-  if ( (uint32_t *)(v6[0] - 12) != dword_213B808
-    && __sync_fetch_and_add((volatile int32_t *)(v6[0] - 4), 0xFFFFFFFF) <= 0 )
+  v3 = (void *)(v6 - 12);
+  if ( (uint32_t *)(v6 - 12) != dword_213B808
+    && __sync_fetch_and_add((volatile int32_t *)(v6 - 4), 0xFFFFFFFF) <= 0 )
   {
     g4_std_compat::string_rep_destroy(v3);
   }
