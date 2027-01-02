@@ -178,7 +178,6 @@ extern "C" void g4r_a54700(void);
 extern "C" void g4r_a548d0(void);
 extern "C" void g4r_a54a80(void);
 extern "C" void g4r_a54c30(void);
-extern "C" void g4r_a54de0(void);
 extern "C" void g4r_a54fb0(void);
 extern "C" void g4r_a55160(void);
 extern "C" void g4r_a55310(void);
@@ -3622,34 +3621,6 @@ void *sub_A215E0(void *a1_raw)
   return a1;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_A216F0  (binary VA: 0xa216f0)
-// Original: sub_A216F0
-// ----------------------------------------------------------------------------
-int sub_A216F0(uint8_t *a1, void *a2)
-{
-  uint8_t v3[13];
-
-  if ( a1[4] != 0 )
-    G4_VCALL<void>(a1, 8);
-  a1[4] = 1;
-  G4_VCALL<void>(a2, 40, a1 + 8, 4);
-  G4_VCALL<void>(a2, 40, a1 + 12, 4);
-  G4_VCALL<void>(a2, 40, a1 + 16, 4);
-  G4_VCALL<void>(a2, 40, a1 + 20, 4);
-  G4_VCALL<void>(a2, 40, a1 + 24, 4);
-  G4_VCALL<void>(a2, 40, a1 + 28, 4);
-  G4_VCALL<void>(a2, 40, a1 + 32, 4);
-  G4_VCALL<void>(a2, 40, a1 + 36, 4);
-  G4_VCALL<void>(a2, 40, a1 + 40, 4);
-  G4_VCALL<void>(a2, 40, a1 + 44, 4);
-  G4_VCALL<void>(a2, 40, a1 + 48, 4);
-  G4_VCALL<void>(a2, 40, v3, 1);
-  a1[52] = v3[0] != 0;
-  G4_VCALL<void>(a2, 40, v3, 1);
-  a1[53] = v3[0] != 0;
-  return G4_VCALL<int>(a2, 40, a1 + 56, 4);
-}
 
 // ----------------------------------------------------------------------------
 // Function: sub_A21870  (binary VA: 0xa21870)
@@ -14239,25 +14210,6 @@ void sub_A34700(void *a1_raw)
   }
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_A34760  (binary VA: 0xa34760)
-// Original: sub_A34760
-// ----------------------------------------------------------------------------
-void *sub_A34760(void *a1_raw)
-{
-  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  void *result;
-  void *(**v2)(void *);
-
-  result = a1;
-  if ( *(uint8_t *)(a1 + 4) != 0 )
-  {
-    v2 = *(void *(***)(void *))a1;
-    *(uint8_t *)(a1 + 4) = 0;
-    return (*v2)(a1);
-  }
-  return result;
-}
 
 // ----------------------------------------------------------------------------
 // Function: sub_A34780  (binary VA: 0xa34780)
@@ -31610,49 +31562,6 @@ LABEL_6:
   }
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_A54DE0  (binary VA: 0xa54de0)
-// Original: sub_A54DE0
-// ----------------------------------------------------------------------------
-int sub_A54DE0(int a1, int a2, int a3, int a4)
-{
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_a54de0)((uint32_t)a1);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_A54F30  (binary VA: 0xa54f30)
-// Original: sub_A54F30
-// ----------------------------------------------------------------------------
-void sub_A54F30()
-{
-  char *v0;
-  int v1;
-  unsigned int v2;
-  char *v3;
-
-  v0 = (char *)dword_20D9490;
-  if ( dword_20D9490 != 0 )
-  {
-    if ( dword_20D94A0 == 0 )
-      goto LABEL_6;
-    v1 = 0;
-    v2 = 0;
-    do
-    {
-      v3 = &v0[v1];
-      ++v2;
-      v1 += 60;
-      G4_VCALL<void>(v3, 8);
-      v0 = (char *)dword_20D9490;
-    }
-    while ( dword_20D94A0 > v2 );
-    if ( dword_20D9490 != 0 )
-LABEL_6:
-      opDeleteArray(v0);
-    dword_20D9490 = 0;
-    dword_20D94A0 = 0;
-  }
-}
 
 // ----------------------------------------------------------------------------
 // Function: sub_A54FB0  (binary VA: 0xa54fb0)
