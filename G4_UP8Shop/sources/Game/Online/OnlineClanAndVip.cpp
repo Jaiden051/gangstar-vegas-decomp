@@ -14,6 +14,28 @@ char *emptyCowRep()
     return reinterpret_cast<char *>(&dword_213B814);
 }
 
+struct DynamicPricingTreeNode {
+    uint32_t color;
+    DynamicPricingTreeNode *parent;
+    DynamicPricingTreeNode *left;
+    DynamicPricingTreeNode *right;
+    uint32_t key;
+    uint32_t valueStr; // g4_std::string @ +0x14
+};
+
+// Mirrors x86 0x59fa50 (std::_Rb_tree<unsigned int, pair<const unsigned int, DynamicPricingItem>, ...>::_M_erase).
+void eraseDynamicPricingNodes(DynamicPricingTreeNode *node)
+{
+    while (node != nullptr)
+    {
+        eraseDynamicPricingNodes(node->right);
+        DynamicPricingTreeNode *left = node->left;
+        g4_std::string::Destroy(&node->valueStr);
+        opDelete(node);
+        node = left;
+    }
+}
+
 void initRbTreeAt(uintptr_t base, uint32_t offset)
 {
     void **hdr = reinterpret_cast<void **>(base + offset);
@@ -155,19 +177,14 @@ void OfflineStoreManager::vslot1_nop()
 // Binary VA: 0x574d30 (D1) / 0x574e60 (D0)
 OfflineStoreManager::~OfflineStoreManager()
 {
-    uint32_t *self = reinterpret_cast<uint32_t *>(this);
-    g4_std::string::Destroy(self + 83);
-    sub_A3C1F0(self + 64);
-    uint32_t *cur = self + 61;
-    do
+    auto *base = reinterpret_cast<uint8_t *>(this);
+    g4_std::string::Destroy(reinterpret_cast<uint32_t *>(base + 332));
+    sub_A3C1F0(reinterpret_cast<uint32_t *>(base + 256));
+    for (int i = 9; i >= 0; --i)
     {
-        uint32_t *tree = cur - 6;
-        g4_std::Rb_tree_unsigned_int_pair_unsign_a77218::M_erase(
-            static_cast<int>(reinterpret_cast<uintptr_t>(tree)),
-            reinterpret_cast<void *>(static_cast<uintptr_t>(*(cur - 4)))); // G4_PTR32
-        cur = tree;
+        auto *root = *reinterpret_cast<DynamicPricingTreeNode **>(base + 4 + 24 * i + 8);
+        eraseDynamicPricingNodes(root);
     }
-    while (self + 1 != cur);
 }
 
 // ============================================================================

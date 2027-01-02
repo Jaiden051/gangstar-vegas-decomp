@@ -26,6 +26,34 @@ static inline void InitEmptyRbTree(G4RbTreeRaw &tree)
     tree.m_nodeCount = 0;
 }
 
+struct G4RbNodeBase {
+    uint32_t color;
+    G4RbNodeBase *parent;
+    G4RbNodeBase *left;
+    G4RbNodeBase *right;
+};
+
+// Mirrors x86 0x1904890 (std::_Rb_tree_increment).
+static inline G4RbNodeBase *RbTreeIncrement(G4RbNodeBase *x)
+{
+    if (x->right != nullptr)
+    {
+        x = x->right;
+        while (x->left != nullptr)
+            x = x->left;
+        return x;
+    }
+    G4RbNodeBase *y = x->parent;
+    while (x == y->right)
+    {
+        x = y;
+        y = y->parent;
+    }
+    if (x->right != y)
+        x = y;
+    return x;
+}
+
 static inline int FloatToIntBits(float f)
 {
     int bits = 0;
@@ -584,12 +612,12 @@ PhysicsWorld::PhysicsWorld()
 // Binary VA: 0x675360 (D1) / 0x6755a0 (D0)
 PhysicsWorld::~PhysicsWorld()
 {
-    const uintptr_t header = reinterpret_cast<uintptr_t>(&m_stateManagers.m_headerColor);
-    for (uintptr_t node = reinterpret_cast<uintptr_t>(m_stateManagers.m_left);
+    auto *header = reinterpret_cast<G4RbNodeBase *>(&m_stateManagers.m_headerColor);
+    for (auto *node = static_cast<G4RbNodeBase *>(m_stateManagers.m_left);
          node != header;
-         node = static_cast<uintptr_t>(sub_1904890(static_cast<int>(node)))) // G4_PTR32
+         node = RbTreeIncrement(node))
     {
-        void *mgr = *reinterpret_cast<void **>(node + 20);
+        void *mgr = *reinterpret_cast<void **>(reinterpret_cast<uint8_t *>(node) + 20);
         if (mgr != nullptr)
         {
             sub_6C4E00(mgr);

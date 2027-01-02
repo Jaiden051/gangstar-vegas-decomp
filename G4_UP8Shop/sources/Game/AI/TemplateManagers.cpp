@@ -11,6 +11,34 @@ struct TailProbe : public Base {
     uint8_t m_probe;
 };
 
+struct G4RbNodeBase {
+    uint32_t color;
+    G4RbNodeBase *parent;
+    G4RbNodeBase *left;
+    G4RbNodeBase *right;
+};
+
+// Mirrors x86 0x19048e0 -> 0x1904890 (std::_Rb_tree_increment).
+static G4RbNodeBase *RbTreeIncrement(G4RbNodeBase *x)
+{
+    if (x->right != nullptr)
+    {
+        x = x->right;
+        while (x->left != nullptr)
+            x = x->left;
+        return x;
+    }
+    G4RbNodeBase *y = x->parent;
+    while (x == y->right)
+    {
+        x = y;
+        y = y->parent;
+    }
+    if (x->right != y)
+        x = y;
+    return x;
+}
+
 static void DestroyFileDatabaseEntries(G4VectorRaw &entries)
 {
     void (***cur)(void *) = static_cast<void (***)(void *)>(entries.m_start);
@@ -105,13 +133,13 @@ TemplateManager::~TemplateManager()
     DestroyFileDatabaseEntries(m_fileDatabase.m_entries);
     m_fileDatabase.m_entries.m_finish = m_fileDatabase.m_entries.m_start;
 
-    uintptr_t header = reinterpret_cast<uintptr_t>(&m_templates.m_headerColor);
-    for (uintptr_t node = reinterpret_cast<uintptr_t>(m_templates.m_left);
+    auto *header = reinterpret_cast<G4RbNodeBase *>(&m_templates.m_headerColor);
+    for (auto *node = static_cast<G4RbNodeBase *>(m_templates.m_left);
          node != header;
-         node = static_cast<uintptr_t>(sub_19048E0(static_cast<int>(node)))) // G4_PTR32
+         node = RbTreeIncrement(node))
     {
-        uint32_t tmpl = *reinterpret_cast<uint32_t *>(node + 20);
-        if (tmpl != 0)
+        void *tmpl = *reinterpret_cast<void **>(reinterpret_cast<uint8_t *>(node) + 20);
+        if (tmpl != nullptr)
             G4_VCALL<void>(tmpl, 12);
     }
     g4_std::Rb_tree_string_pair_string_const_f60ee4::M_erase(

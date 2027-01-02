@@ -14,6 +14,29 @@ extern "C" uint32_t *g4r_902f90(uint32_t *g4p_a1);
 
 namespace {
 
+struct StringMapTreeNode {
+    uint32_t color;
+    StringMapTreeNode *parent;
+    StringMapTreeNode *left;
+    StringMapTreeNode *right;
+    uint32_t keyStr;   // g4_std::string @ +0x10
+    uint32_t valueStr; // g4_std::string @ +0x14
+};
+
+// Mirrors x86 0x4daa80 (std::_Rb_tree<std::string, pair<const std::string, std::string>, ...>::_M_erase).
+static void EraseStringMapNodes(StringMapTreeNode *node)
+{
+    while (node != nullptr)
+    {
+        EraseStringMapNodes(node->right);
+        StringMapTreeNode *left = node->left;
+        g4_std::string::Destroy(&node->valueStr);
+        g4_std::string::Destroy(&node->keyStr);
+        opDelete(node);
+        node = left;
+    }
+}
+
 template <typename Base>
 struct TailProbe : public Base {
     uint8_t m_probe;
@@ -524,12 +547,7 @@ VersionUpdater::~VersionUpdater()
         glwebtools::GlWebTools::Destroy(reinterpret_cast<glwebtools::GlWebTools::Self *>(conn + 21));
         if (conn[18] != nullptr)
             opDelete(conn[18]);
-        std::_Rb_tree<std::string, std::pair<std::string const, std::string>,
-                      std::_Select1st<std::pair<std::string const, std::string>>,
-                      std::less<std::string>,
-                      std::allocator<std::pair<std::string const, std::string>>>::_M_erase(
-            static_cast<int>(reinterpret_cast<uintptr_t>(conn + 12)), // G4_PTR32
-            conn[14]);
+        EraseStringMapNodes(static_cast<StringMapTreeNode *>(conn[14]));
         g4_std::string::Destroy(conn + 7);
         g4_std::string::Destroy(conn + 6);
         glwebtools::UrlRequest::Destroy(reinterpret_cast<glwebtools::UrlRequest::Self *>(conn + 2));

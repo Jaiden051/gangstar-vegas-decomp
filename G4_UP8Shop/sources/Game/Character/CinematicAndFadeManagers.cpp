@@ -25,6 +25,34 @@ static int *GetEventManagerSingleton()
     return byte_20D54A8 == 0 ? reinterpret_cast<int *>(&dword_20D54A0) : nullptr;
 }
 
+struct G4RbNodeBase {
+    uint32_t color;
+    G4RbNodeBase *parent;
+    G4RbNodeBase *left;
+    G4RbNodeBase *right;
+};
+
+// Mirrors x86 0x1904890 (std::_Rb_tree_increment).
+static G4RbNodeBase *RbTreeIncrement(G4RbNodeBase *x)
+{
+    if (x->right != nullptr)
+    {
+        x = x->right;
+        while (x->left != nullptr)
+            x = x->left;
+        return x;
+    }
+    G4RbNodeBase *y = x->parent;
+    while (x == y->right)
+    {
+        x = y;
+        y = y->parent;
+    }
+    if (x->right != y)
+        x = y;
+    return x;
+}
+
 static void DestroyRawListNodes(G4ListRaw &list)
 {
     void **node = static_cast<void **>(list.m_next);
@@ -152,12 +180,12 @@ BehaviorManager::BehaviorManager()
 // Binary VA: 0x9ac0d0 (D1) / 0x9ac180 (D0)
 BehaviorManager::~BehaviorManager()
 {
-    uintptr_t header = reinterpret_cast<uintptr_t>(&m_behaviors.m_headerColor);
-    for (uintptr_t node = reinterpret_cast<uintptr_t>(m_behaviors.m_left);
+    auto *header = reinterpret_cast<G4RbNodeBase *>(&m_behaviors.m_headerColor);
+    for (auto *node = static_cast<G4RbNodeBase *>(m_behaviors.m_left);
          node != header;
-         node = static_cast<uintptr_t>(sub_1904890(static_cast<int>(node)))) // G4_PTR32
+         node = RbTreeIncrement(node))
     {
-        void **behavior = *reinterpret_cast<void ***>(node + 20);
+        void **behavior = *reinterpret_cast<void ***>(reinterpret_cast<uint8_t *>(node) + 20);
         if (behavior != nullptr)
         {
             sub_96DF10(behavior);

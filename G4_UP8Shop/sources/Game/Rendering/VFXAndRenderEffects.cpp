@@ -63,22 +63,216 @@ void initEmptyRbTree(G4RbTreeRaw &tree)
     tree.m_nodeCount = 0;
 }
 
-uint32_t *curveUpperBound(const G4RbTreeRaw &tree, float t)
+struct CurveRbNodeBase {
+    uint32_t color;          // 0 = red, 1 = black (libstdc++ _Rb_tree_color)
+    CurveRbNodeBase *parent; // +0x04
+    CurveRbNodeBase *left;   // +0x08
+    CurveRbNodeBase *right;  // +0x0c
+};
+
+struct CurveRbKeyNode : CurveRbNodeBase {
+    float key; // +0x10
+};
+
+template <typename T>
+struct CurveRbNode : CurveRbKeyNode {
+    T value;   // +0x14
+};
+
+void rbTreeRotateLeft(CurveRbNodeBase *x, CurveRbNodeBase *&root)
 {
-    uint32_t *endNode = const_cast<uint32_t *>(&tree.m_headerColor);
-    uint32_t *cur = reinterpret_cast<uint32_t *>(tree.m_parent);
-    uint32_t *best = endNode;
+    CurveRbNodeBase *y = x->right;
+    x->right = y->left;
+    if (y->left != nullptr)
+        y->left->parent = x;
+    y->parent = x->parent;
+    if (x == root)
+        root = y;
+    else if (x == x->parent->left)
+        x->parent->left = y;
+    else
+        x->parent->right = y;
+    y->left = x;
+    x->parent = y;
+}
+
+void rbTreeRotateRight(CurveRbNodeBase *x, CurveRbNodeBase *&root)
+{
+    CurveRbNodeBase *y = x->left;
+    x->left = y->right;
+    if (y->right != nullptr)
+        y->right->parent = x;
+    y->parent = x->parent;
+    if (x == root)
+        root = y;
+    else if (x == x->parent->right)
+        x->parent->right = y;
+    else
+        x->parent->left = y;
+    y->right = x;
+    x->parent = y;
+}
+
+// Mirrors x86 0x1904970 (std::_Rb_tree_insert_and_rebalance).
+void rbTreeInsertAndRebalance(
+    bool insertLeft,
+    CurveRbNodeBase *x,
+    CurveRbNodeBase *p,
+    CurveRbNodeBase *header)
+{
+    CurveRbNodeBase *&root = header->parent;
+
+    x->parent = p;
+    x->left = nullptr;
+    x->right = nullptr;
+    x->color = 0;
+
+    if (insertLeft)
+    {
+        p->left = x;
+        if (p == header)
+        {
+            header->parent = x;
+            header->right = x;
+        }
+        else if (p == header->left)
+        {
+            header->left = x;
+        }
+    }
+    else
+    {
+        p->right = x;
+        if (p == header->right)
+            header->right = x;
+    }
+
+    while (x != root && x->parent->color == 0)
+    {
+        CurveRbNodeBase *gp = x->parent->parent;
+        if (x->parent == gp->left)
+        {
+            CurveRbNodeBase *uncle = gp->right;
+            if (uncle != nullptr && uncle->color == 0)
+            {
+                x->parent->color = 1;
+                uncle->color = 1;
+                gp->color = 0;
+                x = gp;
+            }
+            else
+            {
+                if (x == x->parent->right)
+                {
+                    x = x->parent;
+                    rbTreeRotateLeft(x, root);
+                }
+                x->parent->color = 1;
+                gp->color = 0;
+                rbTreeRotateRight(gp, root);
+            }
+        }
+        else
+        {
+            CurveRbNodeBase *uncle = gp->left;
+            if (uncle != nullptr && uncle->color == 0)
+            {
+                x->parent->color = 1;
+                uncle->color = 1;
+                gp->color = 0;
+                x = gp;
+            }
+            else
+            {
+                if (x == x->parent->left)
+                {
+                    x = x->parent;
+                    rbTreeRotateRight(x, root);
+                }
+                x->parent->color = 1;
+                gp->color = 0;
+                rbTreeRotateLeft(gp, root);
+            }
+        }
+    }
+    root->color = 1;
+}
+
+// Mirrors x86 0x19048f0 / 0x1904940 (std::_Rb_tree_decrement).
+CurveRbNodeBase *rbTreeDecrement(CurveRbNodeBase *x)
+{
+    if (x->color == 0 && x->parent->parent == x)
+        return x->right;
+    if (x->left != nullptr)
+    {
+        CurveRbNodeBase *y = x->left;
+        while (y->right != nullptr)
+            y = y->right;
+        return y;
+    }
+    CurveRbNodeBase *y = x->parent;
+    while (x == y->left)
+    {
+        x = y;
+        y = y->parent;
+    }
+    return y;
+}
+
+template <typename T>
+void curveSetKey(G4RbTreeRaw &tree, float t, const T &val)
+{
+    auto *header = reinterpret_cast<CurveRbNodeBase *>(&tree.m_headerColor);
+    auto *cur = static_cast<CurveRbNodeBase *>(tree.m_parent);
+    CurveRbNodeBase *parent = header;
+    bool insertLeft = true;
+
+    while (cur != nullptr)
+    {
+        parent = cur;
+        const float curKey = static_cast<CurveRbNode<T> *>(cur)->key;
+        if (t < curKey)
+        {
+            insertLeft = true;
+            cur = cur->left;
+        }
+        else if (curKey < t)
+        {
+            insertLeft = false;
+            cur = cur->right;
+        }
+        else
+        {
+            static_cast<CurveRbNode<T> *>(cur)->value = val;
+            return;
+        }
+    }
+
+    auto *node = static_cast<CurveRbNode<T> *>(
+        Core::Memory::AllocateTracked(sizeof(CurveRbNode<T>), 0, 0, 0));
+    node->key = t;
+    node->value = val;
+    rbTreeInsertAndRebalance(insertLeft, node, parent, header);
+    ++tree.m_nodeCount;
+}
+
+CurveRbNodeBase *curveUpperBound(const G4RbTreeRaw &tree, float t)
+{
+    auto *endNode = const_cast<CurveRbNodeBase *>(
+        reinterpret_cast<const CurveRbNodeBase *>(&tree.m_headerColor));
+    auto *cur = static_cast<CurveRbNodeBase *>(tree.m_parent);
+    CurveRbNodeBase *best = endNode;
     float target = t + 0.000001f;
     while (cur != nullptr)
     {
-        while (target < *reinterpret_cast<const float *>(reinterpret_cast<const char *>(cur) + 16))
+        while (target < static_cast<const CurveRbKeyNode *>(cur)->key)
         {
             best = cur;
-            cur = *reinterpret_cast<uint32_t **>(reinterpret_cast<char *>(cur) + 8);
+            cur = cur->left;
             if (cur == nullptr)
                 return best;
         }
-        cur = *reinterpret_cast<uint32_t **>(reinterpret_cast<char *>(cur) + 12);
+        cur = cur->right;
     }
     return best;
 }
@@ -438,110 +632,26 @@ void CurveValue<T>::VerifyLayout()
 template <>
 void CurveValue<float>::Set(float t, const float &val)
 {
-    uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
-    uint32_t *hdr = a1 + 2;
-    uint32_t cur = a1[3];
-    uint32_t node = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(hdr)); // G4_PTR32
-    uint32_t pairBuf[3] = {};
-    int insertOut = 0;
-    struct { float k; uint32_t v; } kv = { t, 0 };
-
-    if (cur != 0)
-    {
-        do
-        {
-            while (t <= *reinterpret_cast<float *>(static_cast<uintptr_t>(cur + 16)))
-            {
-                node = cur;
-                cur = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(cur + 8));
-                if (cur == 0)
-                    goto found_f;
-            }
-            cur = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(cur + 12));
-        } while (cur != 0);
-    }
-found_f:
-    uint32_t prevNode = node;
-    if (hdr == reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node)))
-    {
-        if (a1[6] != 0 && t > *reinterpret_cast<float *>(static_cast<uintptr_t>(a1[5] + 16)))
-        {
-            uint32_t rightmost = a1[5];
-            char insertLeft = 1;
-            if (hdr != reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(rightmost)))
-                insertLeft = (*reinterpret_cast<float *>(static_cast<uintptr_t>(rightmost + 16)) > t) ? 1 : 0;
-            node = static_cast<uint32_t>(opNew(0x18u));
-            if (static_cast<int>(node) != -16)
-            {
-                *reinterpret_cast<float *>(static_cast<uintptr_t>(node + 16)) = kv.k;
-                *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node + 20)) = kv.v;
-            }
-            sub_1904970(insertLeft, static_cast<int>(node), static_cast<int>(rightmost), hdr);
-            ++a1[6];
-        }
-        else
-        {
-            sub_7F8290(pairBuf, a1 + 1, &kv.k);
-            node = pairBuf[0];
-        }
-    }
-    else if (t < *reinterpret_cast<float *>(static_cast<uintptr_t>(node + 16)))
-    {
-        if (a1[4] == node)
-        {
-            sub_7F5630(&insertOut, a1 + 1,
-                       static_cast<int>(node), static_cast<int>(node),
-                       &kv.k);
-            node = static_cast<uint32_t>(insertOut);
-        }
-        else
-        {
-            uint32_t dec = static_cast<uint32_t>(sub_1904940(static_cast<int>(node)));
-            if (t <= *reinterpret_cast<float *>(static_cast<uintptr_t>(dec + 16)))
-            {
-                sub_7F8290(pairBuf, a1 + 1, &kv.k);
-                node = pairBuf[0];
-            }
-            else if (*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(dec + 12)) != 0)
-            {
-                node = static_cast<uint32_t>(opNew(0x18u));
-                if (static_cast<int>(node) != -16)
-                {
-                    *reinterpret_cast<float *>(static_cast<uintptr_t>(node + 16)) = kv.k;
-                    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node + 20)) = kv.v;
-                }
-                sub_1904970(1, static_cast<int>(node), static_cast<int>(prevNode), hdr);
-                ++a1[6];
-            }
-            else
-            {
-                sub_7F5630(&insertOut, a1 + 1,
-                           0, static_cast<int>(dec),
-                           &kv.k);
-                node = static_cast<uint32_t>(insertOut);
-            }
-        }
-    }
-    *reinterpret_cast<float *>(static_cast<uintptr_t>(node + 20)) = val;
+    curveSetKey(m_keys, t, val);
 }
 
 template <>
 double CurveValue<float>::Get(float t) const
 {
-    uint32_t *endNode = const_cast<uint32_t *>(&m_keys.m_headerColor);
-    uint32_t *hi = curveUpperBound(m_keys, t);
-    uint32_t *lo = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(
-        sub_1904940(static_cast<int>(reinterpret_cast<uintptr_t>(hi)))));
+    auto *endNode = const_cast<CurveRbNodeBase *>(
+        reinterpret_cast<const CurveRbNodeBase *>(&m_keys.m_headerColor));
+    CurveRbNodeBase *hi = curveUpperBound(m_keys, t);
+    CurveRbNodeBase *lo = rbTreeDecrement(hi);
     if (endNode == lo)
-        return *reinterpret_cast<const float *>(reinterpret_cast<const char *>(hi) + 20);
+        return static_cast<const CurveRbNode<float> *>(hi)->value;
     if (endNode == hi)
-        return *reinterpret_cast<const float *>(reinterpret_cast<const char *>(lo) + 20);
-    float t0 = *reinterpret_cast<const float *>(reinterpret_cast<const char *>(lo) + 16);
-    float t1 = *reinterpret_cast<const float *>(reinterpret_cast<const char *>(hi) + 16);
-    float v0 = *reinterpret_cast<const float *>(reinterpret_cast<const char *>(lo) + 20);
+        return static_cast<const CurveRbNode<float> *>(lo)->value;
+    float t0 = static_cast<const CurveRbNode<float> *>(lo)->key;
+    float t1 = static_cast<const CurveRbNode<float> *>(hi)->key;
+    float v0 = static_cast<const CurveRbNode<float> *>(lo)->value;
     if (t0 == t1)
         return v0;
-    float v1 = *reinterpret_cast<const float *>(reinterpret_cast<const char *>(hi) + 20);
+    float v1 = static_cast<const CurveRbNode<float> *>(hi)->value;
     float alpha = (t - t0) / (t1 - t0);
     return static_cast<float>((v1 * alpha) + ((1.0f - alpha) * v0));
 }
@@ -560,102 +670,16 @@ void CurveValue<float>::Clear()
 template <>
 void CurveValue<G4CurveVec2>::Set(float t, const G4CurveVec2 &val)
 {
-    uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
-    uint32_t *hdr = a1 + 2;
-    uint32_t cur = a1[3];
-    uint32_t node = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(hdr)); // G4_PTR32
-    uint32_t pairBuf[3] = {};
-    int insertOut = 0;
-    struct { float k; uint32_t v0, v1; } kv = { t, 0, 0 };
-
-    if (cur != 0)
-    {
-        do
-        {
-            while (t <= *reinterpret_cast<float *>(static_cast<uintptr_t>(cur + 16)))
-            {
-                node = cur;
-                cur = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(cur + 8));
-                if (cur == 0)
-                    goto found_v2;
-            }
-            cur = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(cur + 12));
-        } while (cur != 0);
-    }
-found_v2:
-    uint32_t prevNode = node;
-    if (hdr == reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node)))
-    {
-        if (a1[6] != 0 && t > *reinterpret_cast<float *>(static_cast<uintptr_t>(a1[5] + 16)))
-        {
-            uint32_t rightmost = a1[5];
-            char insertLeft = 1;
-            if (hdr != reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(rightmost)))
-                insertLeft = (*reinterpret_cast<float *>(static_cast<uintptr_t>(rightmost + 16)) > t) ? 1 : 0;
-            node = static_cast<uint32_t>(opNew(0x1Cu));
-            if (static_cast<int>(node) != -16)
-            {
-                *reinterpret_cast<float *>(static_cast<uintptr_t>(node + 16)) = kv.k;
-                *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node + 20)) = kv.v0;
-                *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node + 24)) = kv.v1;
-            }
-            sub_1904970(insertLeft, static_cast<int>(node), static_cast<int>(rightmost), hdr);
-            ++a1[6];
-        }
-        else
-        {
-            sub_7F83D0(pairBuf, a1 + 1, &kv.k);
-            node = pairBuf[0];
-        }
-    }
-    else if (t < *reinterpret_cast<float *>(static_cast<uintptr_t>(node + 16)))
-    {
-        if (a1[4] == node)
-        {
-            sub_7F5560(&insertOut, a1 + 1,
-                       static_cast<int>(node), static_cast<int>(node),
-                       &kv.k);
-            node = static_cast<uint32_t>(insertOut);
-        }
-        else
-        {
-            uint32_t dec = static_cast<uint32_t>(sub_1904940(static_cast<int>(node)));
-            if (t <= *reinterpret_cast<float *>(static_cast<uintptr_t>(dec + 16)))
-            {
-                sub_7F83D0(pairBuf, a1 + 1, &kv.k);
-                node = pairBuf[0];
-            }
-            else if (*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(dec + 12)) != 0)
-            {
-                node = static_cast<uint32_t>(opNew(0x1Cu));
-                if (static_cast<int>(node) != -16)
-                {
-                    *reinterpret_cast<float *>(static_cast<uintptr_t>(node + 16)) = kv.k;
-                    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node + 20)) = kv.v0;
-                    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node + 24)) = kv.v1;
-                }
-                sub_1904970(1, static_cast<int>(node), static_cast<int>(prevNode), hdr);
-                ++a1[6];
-            }
-            else
-            {
-                sub_7F5560(&insertOut, a1 + 1,
-                           0, static_cast<int>(dec),
-                           &kv.k);
-                node = static_cast<uint32_t>(insertOut);
-            }
-        }
-    }
-    *reinterpret_cast<G4CurveVec2 *>(static_cast<uintptr_t>(node + 20)) = val;
+    curveSetKey(m_keys, t, val);
 }
 
 template <>
 G4CurveVec2 CurveValue<G4CurveVec2>::Get(float t) const
 {
-    uint32_t *endNode = const_cast<uint32_t *>(&m_keys.m_headerColor);
-    uint32_t *hi = curveUpperBound(m_keys, t);
-    uint32_t *lo = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(
-        sub_1904940(static_cast<int>(reinterpret_cast<uintptr_t>(hi)))));
+    auto *endNode = const_cast<CurveRbNodeBase *>(
+        reinterpret_cast<const CurveRbNodeBase *>(&m_keys.m_headerColor));
+    CurveRbNodeBase *hi = curveUpperBound(m_keys, t);
+    CurveRbNodeBase *lo = rbTreeDecrement(hi);
     const float *hf = reinterpret_cast<const float *>(hi);
     const float *lf = reinterpret_cast<const float *>(lo);
     if (endNode == lo)
@@ -681,104 +705,16 @@ void CurveValue<G4CurveVec2>::Clear()
 template <>
 void CurveValue<G4Vec3f>::Set(float t, const G4Vec3f &val)
 {
-    uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
-    uint32_t *hdr = a1 + 2;
-    uint32_t cur = a1[3];
-    uint32_t node = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(hdr)); // G4_PTR32
-    uint32_t pairBuf[3] = {};
-    int insertOut = 0;
-    struct { float k; uint32_t v0, v1, v2; } kv = { t, 0, 0, 0 };
-
-    if (cur != 0)
-    {
-        do
-        {
-            while (t <= *reinterpret_cast<float *>(static_cast<uintptr_t>(cur + 16)))
-            {
-                node = cur;
-                cur = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(cur + 8));
-                if (cur == 0)
-                    goto found_v3;
-            }
-            cur = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(cur + 12));
-        } while (cur != 0);
-    }
-found_v3:
-    uint32_t prevNode = node;
-    if (hdr == reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node)))
-    {
-        if (a1[6] != 0 && t > *reinterpret_cast<float *>(static_cast<uintptr_t>(a1[5] + 16)))
-        {
-            uint32_t rightmost = a1[5];
-            char insertLeft = 1;
-            if (hdr != reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(rightmost)))
-                insertLeft = (*reinterpret_cast<float *>(static_cast<uintptr_t>(rightmost + 16)) > t) ? 1 : 0;
-            node = static_cast<uint32_t>(opNew(0x20u));
-            if (static_cast<int>(node) != -16)
-            {
-                *reinterpret_cast<float *>(static_cast<uintptr_t>(node + 16)) = kv.k;
-                *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node + 20)) = kv.v0;
-                *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node + 24)) = kv.v1;
-                *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node + 28)) = kv.v2;
-            }
-            sub_1904970(insertLeft, static_cast<int>(node), static_cast<int>(rightmost), hdr);
-            ++a1[6];
-        }
-        else
-        {
-            sub_7F86C0(pairBuf, a1 + 1, &kv.k);
-            node = pairBuf[0];
-        }
-    }
-    else if (t < *reinterpret_cast<float *>(static_cast<uintptr_t>(node + 16)))
-    {
-        if (a1[4] == node)
-        {
-            sub_7F5480(&insertOut, a1 + 1,
-                       static_cast<int>(node), static_cast<int>(node),
-                       &kv.k);
-            node = static_cast<uint32_t>(insertOut);
-        }
-        else
-        {
-            uint32_t dec = static_cast<uint32_t>(sub_1904940(static_cast<int>(node)));
-            if (t <= *reinterpret_cast<float *>(static_cast<uintptr_t>(dec + 16)))
-            {
-                sub_7F86C0(pairBuf, a1 + 1, &kv.k);
-                node = pairBuf[0];
-            }
-            else if (*reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(dec + 12)) != 0)
-            {
-                node = static_cast<uint32_t>(opNew(0x20u));
-                if (static_cast<int>(node) != -16)
-                {
-                    *reinterpret_cast<float *>(static_cast<uintptr_t>(node + 16)) = kv.k;
-                    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node + 20)) = kv.v0;
-                    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node + 24)) = kv.v1;
-                    *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node + 28)) = kv.v2;
-                }
-                sub_1904970(1, static_cast<int>(node), static_cast<int>(prevNode), hdr);
-                ++a1[6];
-            }
-            else
-            {
-                sub_7F5480(&insertOut, a1 + 1,
-                           0, static_cast<int>(dec),
-                           &kv.k);
-                node = static_cast<uint32_t>(insertOut);
-            }
-        }
-    }
-    *reinterpret_cast<G4Vec3f *>(static_cast<uintptr_t>(node + 20)) = val;
+    curveSetKey(m_keys, t, val);
 }
 
 template <>
 G4Vec3f CurveValue<G4Vec3f>::Get(float t) const
 {
-    uint32_t *endNode = const_cast<uint32_t *>(&m_keys.m_headerColor);
-    uint32_t *hi = curveUpperBound(m_keys, t);
-    uint32_t *lo = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(
-        sub_1904940(static_cast<int>(reinterpret_cast<uintptr_t>(hi)))));
+    auto *endNode = const_cast<CurveRbNodeBase *>(
+        reinterpret_cast<const CurveRbNodeBase *>(&m_keys.m_headerColor));
+    CurveRbNodeBase *hi = curveUpperBound(m_keys, t);
+    CurveRbNodeBase *lo = rbTreeDecrement(hi);
     const float *hf = reinterpret_cast<const float *>(hi);
     const float *lf = reinterpret_cast<const float *>(lo);
     if (endNode == lo)
@@ -808,41 +744,7 @@ void CurveValue<G4Vec3f>::Clear()
 template <>
 void CurveValue<G4CurveVec4>::Set(float t, const G4CurveVec4 &val)
 {
-    uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
-    uint32_t *hdr = a1 + 2;
-    uint32_t cur = a1[3];
-    uint32_t node = static_cast<uint32_t>(reinterpret_cast<uintptr_t>(hdr)); // G4_PTR32
-    int insertOut[4] = {};
-    uint32_t kvBuf[8] = {};
-
-    if (cur != 0)
-    {
-        do
-        {
-            while (t <= *reinterpret_cast<float *>(static_cast<uintptr_t>(cur + 16)))
-            {
-                node = cur;
-                cur = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(cur + 8));
-                if (cur == 0)
-                    goto found_v4;
-            }
-            cur = *reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(cur + 12));
-        } while (cur != 0);
-    }
-found_v4:
-    if (hdr == reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(node)) ||
-        t < *reinterpret_cast<float *>(static_cast<uintptr_t>(node + 16)))
-    {
-        *reinterpret_cast<float *>(kvBuf) = t;
-        std::memset(&kvBuf[1], 0, 16);
-        g4_std::Rb_tree_float_pair_float_const_v_5ea31e::M_insert_unique(
-            insertOut,
-            a1 + 1,
-            static_cast<int>(node),
-            kvBuf);
-        node = static_cast<uint32_t>(insertOut[0]);
-    }
-    *reinterpret_cast<G4CurveVec4 *>(static_cast<uintptr_t>(node + 20)) = val;
+    curveSetKey(m_keys, t, val);
 }
 
 // Binary VA: 0x818c20 — FIXES Hex-Rays dropped-movlps bug on x,y lanes!
@@ -851,10 +753,10 @@ found_v4:
 template <>
 G4CurveVec4 CurveValue<G4CurveVec4>::Get(float t) const
 {
-    uint32_t *endNode = const_cast<uint32_t *>(&m_keys.m_headerColor);
-    uint32_t *hi = curveUpperBound(m_keys, t);
-    uint32_t *lo = reinterpret_cast<uint32_t *>(static_cast<uintptr_t>(
-        sub_1904940(static_cast<int>(reinterpret_cast<uintptr_t>(hi)))));
+    auto *endNode = const_cast<CurveRbNodeBase *>(
+        reinterpret_cast<const CurveRbNodeBase *>(&m_keys.m_headerColor));
+    CurveRbNodeBase *hi = curveUpperBound(m_keys, t);
+    CurveRbNodeBase *lo = rbTreeDecrement(hi);
     const float *hf = reinterpret_cast<const float *>(hi);
     const float *lf = reinterpret_cast<const float *>(lo);
     if (endNode == lo)
