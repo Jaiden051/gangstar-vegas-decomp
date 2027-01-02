@@ -367,15 +367,6 @@ G4_BIND_VTABLE(off_2049A74, _ZTV6Weapon, 404); // [ZTV] 0x2049a74
 // ============================================================================
 
 // ----------------------------------------------------------------------------
-// Function: nullsub_33  (binary VA: 0x5a7c28)
-// Original: nullsub_33
-// ----------------------------------------------------------------------------
-void nullsub_33()
-{
-  ;
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_5A7C30  (binary VA: 0x5a7c30)
 // Original: sub_5A7C30
 // ----------------------------------------------------------------------------
@@ -384,16 +375,6 @@ int sub_5A7C30(int a1, int a2)
   *reinterpret_cast<G4Vec3f *>(static_cast<uintptr_t>(a1)) =
       reinterpret_cast<const Weapon *>(static_cast<uintptr_t>(a2))->Weapon::getWeaponShootStart();
   return a1;
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_5A7C60  (binary VA: 0x5a7c60)
-// Original: sub_5A7C60
-// ----------------------------------------------------------------------------
-int sub_5A7C60(void *a1)
-{
-  return static_cast<int>(reinterpret_cast<uintptr_t>(
-      reinterpret_cast<Weapon *>(a1)->Weapon::GetSecondaryNodePointer()));
 }
 
 // ----------------------------------------------------------------------------
@@ -1774,17 +1755,6 @@ void sub_5CE630(void *a1)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_5CE670  (binary VA: 0x5ce670)
-// Original: sub_5CE670
-// ----------------------------------------------------------------------------
-int * sub_5CE670(int a1, int a2)
-{
-  ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) Weapon(
-      reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
-  return nullptr;
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_5CF420  (binary VA: 0x5cf420)
 // Original: Weapon::vslot91_updateAim (tryShoot)
 // ----------------------------------------------------------------------------
@@ -1921,15 +1891,6 @@ int * sub_5E6740()
 bool sub_5E6760(int a1)
 {
   return reinterpret_cast<const Weapon *>(static_cast<uintptr_t>(a1))->Weapon::hasMesh();
-}
-
-// ----------------------------------------------------------------------------
-// Function: nullsub_62  (binary VA: 0x5e6788)
-// Original: nullsub_62
-// ----------------------------------------------------------------------------
-void nullsub_62()
-{
-  ;
 }
 
 // ----------------------------------------------------------------------------

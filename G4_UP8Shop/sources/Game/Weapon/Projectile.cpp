@@ -1332,17 +1332,6 @@ void sub_5CF2E0(void *a1)
 }
 
 // ----------------------------------------------------------------------------
-// Function: sub_5CF320  (binary VA: 0x5cf320)
-// Original: sub_5CF320
-// ----------------------------------------------------------------------------
-int sub_5CF320(int a1, int a2)
-{
-  ::new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) Projectile(
-      reinterpret_cast<const char *>(static_cast<uintptr_t>(a2)));
-  return 0;
-}
-
-// ----------------------------------------------------------------------------
 // Function: sub_5D1F80  (binary VA: 0x5d1f80)
 // Original: sub_5D1F80
 // ----------------------------------------------------------------------------
