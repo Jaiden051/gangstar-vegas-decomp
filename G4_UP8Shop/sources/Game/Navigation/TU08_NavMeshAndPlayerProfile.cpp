@@ -5,7 +5,7 @@
 #include "GlitchColladaLegacyDecls.h"
 #include "GlitchSceneLegacyDecls.h"
 #include "gaia/GaiaLegacyDecls.h"
-#include "savemanager/SaveManagerLegacyDecls.h"
+#include "savemanager/SaveManagerTypes.h"
 #include "Game/Navigation/NavMeshManager.h"
 #include "Game/Navigation/NavMeshAndPathFinding.h"
 #include "Game/Online/OnlineClanAndVip.h"
@@ -9489,10 +9489,10 @@ bool sub_6EC990(int a1, char *a2, uint32_t *a3)
 {
   uint8_t *v4;
   bool v5; // cc
-  savemanager::SaveGameManager::Self *v6;
+  savemanager::SaveGameManager *v6;
   int v7;
   bool v8;
-  savemanager::SaveGameManager::Self *Instance;
+  savemanager::SaveGameManager *Instance;
   char v10_alloc;
   uint32_t v10_str;
   void *v11;
@@ -9504,16 +9504,16 @@ bool sub_6EC990(int a1, char *a2, uint32_t *a3)
   v6 = nullptr;
   if ( a1 != -60 )
     glf::Mutex::Lock((glf::Mutex::Self *)(a1 + 60));
-  Instance = (savemanager::SaveGameManager::Self *)savemanager::SaveGameManager::GetInstance(v6);
+  Instance = savemanager::SaveGameManager::GetInstance();
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10_str), a2, (int)(uintptr_t)(&v10_alloc));
-  v7 = savemanager::SaveGameManager::BeginLoad(Instance, (char *)&v10_str);
+  v7 = Instance->BeginLoad(&v10_str);
   g4_std::string::Destroy((char *)&v10_str);
   v8 = false;
   if ( v7 == 0 )
   {
     v11 = nullptr;
     v12[0] = 0;
-    savemanager::SaveGameManager::LoadBuffer(Instance, &v11, v12);
+    Instance->LoadBuffer(&v11, v12);
     if ( v12[0] > 0 )
     {
       sub_C20DF0((int)(uintptr_t)(v15), 3, v12[0], (int)(uintptr_t)(v11), 0);
@@ -9547,7 +9547,7 @@ LABEL_18:
       v13[0] = (uint32_t)(uintptr_t)(&off_206B7E8);
       sub_C20A00(v15);
     }
-    savemanager::SaveGameManager::EndLoad(Instance);
+    Instance->EndLoad();
     if ( v12[0] > 0 && v11 != nullptr )
       free(v11);
   }
@@ -9564,10 +9564,10 @@ bool sub_6ECBC0(int a1, char *a2, uint32_t *a3)
 {
   uint8_t *v4;
   bool v5; // cc
-  savemanager::SaveGameManager::Self *v6;
+  savemanager::SaveGameManager *v6;
   int v7;
   bool v8;
-  savemanager::SaveGameManager::Self *Instance;
+  savemanager::SaveGameManager *Instance;
   char v10_alloc;
   uint32_t v10_str;
   void *v11;
@@ -9579,16 +9579,16 @@ bool sub_6ECBC0(int a1, char *a2, uint32_t *a3)
   v6 = nullptr;
   if ( a1 != -60 )
     glf::Mutex::Lock((glf::Mutex::Self *)(a1 + 60));
-  Instance = (savemanager::SaveGameManager::Self *)savemanager::SaveGameManager::GetInstance(v6);
+  Instance = savemanager::SaveGameManager::GetInstance();
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10_str), a2, (int)(uintptr_t)(&v10_alloc));
-  v7 = savemanager::SaveGameManager::BeginLoad(Instance, (char *)&v10_str);
+  v7 = Instance->BeginLoad(&v10_str);
   g4_std::string::Destroy((char *)&v10_str);
   v8 = false;
   if ( v7 == 0 )
   {
     v11 = nullptr;
     v12[0] = 0;
-    savemanager::SaveGameManager::LoadBuffer(Instance, &v11, v12);
+    Instance->LoadBuffer(&v11, v12);
     if ( v12[0] > 0 )
     {
       sub_C20DF0((int)(uintptr_t)(v15), 3, v12[0], (int)(uintptr_t)(v11), 0);
@@ -9622,7 +9622,7 @@ LABEL_20:
       v13[0] = (uint32_t)(uintptr_t)(&off_206B7E8);
       sub_C20A00(v15);
     }
-    savemanager::SaveGameManager::EndLoad(Instance);
+    Instance->EndLoad();
     if ( v12[0] > 0 && v11 != nullptr )
       free(v11);
   }
@@ -10047,7 +10047,7 @@ int sub_6EE320(int a1, int a2)
 // ----------------------------------------------------------------------------
 int sub_6EE410(int a1, char **a2, int a3)
 {
-  savemanager::SaveGameManager::Self *Instance;
+  savemanager::SaveGameManager *Instance;
   int result;
   int v5;
   uint8_t *v6;
@@ -10074,9 +10074,9 @@ int sub_6EE410(int a1, char **a2, int a3)
   } s_v21;
 
   v8 = nullptr;
-  Instance = (savemanager::SaveGameManager::Self *)savemanager::SaveGameManager::GetInstance(v8);
+  Instance = savemanager::SaveGameManager::GetInstance();
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), *a2, (int)(uintptr_t)(&v12_alloc[0]));
-  v9 = savemanager::SaveGameManager::BeginSave(Instance, &v13);
+  v9 = Instance->BeginSave(&v13);
   g4_std::string::Destroy(&v13);
   result = v9;
   if ( v9 == 0 )
@@ -10099,7 +10099,7 @@ int sub_6EE410(int a1, char **a2, int a3)
     v5 = s_v21.v22;
     s_v18.v18[0] = (uint32_t)(uintptr_t)(&off_2058860);
     v6 = (uint8_t *)sub_C207F0(s_v21.v21);
-    v7 = savemanager::SaveGameManager::SaveBuffer(Instance, v6, v5);
+    v7 = Instance->SaveBuffer(v6, v5);
     if ( v7 == 0 )
     {
       g4_std::string::construct_from_cstr((int)(uintptr_t)(v20), (char *)&unk_1B15112, (int)(uintptr_t)(&v12_alloc[1]));
@@ -10111,7 +10111,7 @@ int sub_6EE410(int a1, char **a2, int a3)
       }
       Json::Value::Construct(v16, 0);
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), v20[0], (int)(uintptr_t)(&v12_alloc[2]));
-      v11 = savemanager::SaveGameManager::EndSave(Instance, (int)(uintptr_t)(&v15), (Json::Value::Self *)v16, 0, 0, 0);
+      v11 = Instance->EndSave(&v15, (Json::Value::Self *)v16, false, nullptr, nullptr);
       g4_std::string::Destroy(&v15);
       Json::Value::Destroy((Json::Value::Self *)v16);
       g4_std::string::Destroy(v20);
@@ -11412,8 +11412,8 @@ int sub_6F1120(int a1, int a2, int a3, int a4, int a5, int a6, const char *a7, i
 // ----------------------------------------------------------------------------
 int sub_6F1240(int a1, char *a2, int a3)
 {
-  savemanager::SaveGameManager::Self *Instance;
-  savemanager::SaveGameManager::Self *v5;
+  savemanager::SaveGameManager *Instance;
+  savemanager::SaveGameManager *v5;
   int v6;
   uint8_t v7;
   char v8_alloc;
@@ -11434,14 +11434,14 @@ int sub_6F1240(int a1, char *a2, int a3)
     glf::Mutex::Lock((glf::Mutex::Self *)(a1 + 60));
   v10 = nullptr;
   v11[0] = 0;
-  Instance = (savemanager::SaveGameManager::Self *)savemanager::SaveGameManager::GetInstance(v5);
+  Instance = savemanager::SaveGameManager::GetInstance();
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v8_str), a2, (int)(uintptr_t)(&v8_alloc));
-  v6 = savemanager::SaveGameManager::BeginLoad(Instance, (char *)&v8_str);
+  v6 = Instance->BeginLoad(&v8_str);
   g4_std::string::Destroy((char *)&v8_str);
   v7 = 0;
   if ( v6 == 0 )
   {
-    savemanager::SaveGameManager::LoadBuffer(Instance, &v10, v11);
+    Instance->LoadBuffer(&v10, v11);
     if ( v11[0] > 0 )
     {
       sub_C20DF0((int)(uintptr_t)(v15), 3, v11[0], (int)(uintptr_t)(v10), 0);
@@ -11464,7 +11464,7 @@ int sub_6F1240(int a1, char *a2, int a3)
       sub_C20870(v15);
       sub_C20A00(v15);
     }
-    savemanager::SaveGameManager::EndLoad(Instance);
+    Instance->EndLoad();
     if ( v11[0] > 0 && v10 != nullptr )
       free(v10);
   }
@@ -12716,7 +12716,7 @@ int sub_6F31F0(long double a1, int a2, int a3)
 // Function: sub_6F32A0  (binary VA: 0x6f32a0)
 // Original: sub_6F32A0
 // ----------------------------------------------------------------------------
-int sub_6F32A0(long double a1, savemanager::SaveGameManager::Self *a2)
+int sub_6F32A0(long double a1, savemanager::SaveGameManager *a2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_6f32a0)((uint32_t)(uintptr_t)a2);
 }

@@ -1793,7 +1793,7 @@ extern char g4sym_6ee860[] __asm__("_Z10sub_6EE860PjS_");
 extern char g4sym_6ee9a0[] __asm__("_Z10sub_6EE9A0PjS_");
 extern char g4sym_6ef730[] __asm__("_Z10sub_6EF730Pji");
 extern char g4sym_6f1240[] __asm__("_Z10sub_6F1240iPci");
-extern char g4sym_6f32a0[] __asm__("_Z10sub_6F32A0ePN11savemanager15SaveGameManager4SelfE");
+extern char g4sym_6f32a0[] __asm__("_Z10sub_6F32A0ePN11savemanager15SaveGameManagerE");
 extern char g4sym_6f36b0[] __asm__("_Z10sub_6F36B0i");
 extern char g4sym_6f5df0[] __asm__("_Z10sub_6F5DF0iPc");
 extern char g4sym_6fcb10[] __asm__("_Z10sub_6FCB10i");

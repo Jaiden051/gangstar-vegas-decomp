@@ -10,7 +10,7 @@
 #include "boost/BoostAsioCoreLegacyDecls.h"
 #include "gaia/GaiaLegacyDecls.h"
 #include "gameswf/GameSwfLegacyDecls.h"
-#include "savemanager/SaveManagerLegacyDecls.h"
+#include "savemanager/SaveManagerTypes.h"
 #include "sociallib/SocialLibLegacyDecls.h"
 #include "Game/CoreStates/StateMachine.h"
 #include "Game/CoreStates/Wave30MiscAndFunctors.h"
@@ -29757,8 +29757,7 @@ void sub_537050(int a1)
     while ( v4 != v5 );
   }
   *(uint32_t *)(a1 + 104) = v13;
-  Instance = (int)(uintptr_t)(savemanager::SaveGameManager::GetInstance((savemanager::SaveGameManager::Self *)v12));
-  savemanager::SaveGameManager::SetCredentialTypeUsedForBackup(Instance, 19);
+  savemanager::SaveGameManager::GetInstance()->SetCredentialTypeUsedForBackup(19);
   g4_std::string::clear(a1 + 180, 0, *(uint32_t *)(*(uint32_t *)(a1 + 180) - 12), 0);
   g4_std::string::clear(a1 + 184, 0, *(uint32_t *)(*(uint32_t *)(a1 + 184) - 12), 0);
   g4_std::string::clear(a1 + 188, 0, *(uint32_t *)(*(uint32_t *)(a1 + 188) - 12), 0);

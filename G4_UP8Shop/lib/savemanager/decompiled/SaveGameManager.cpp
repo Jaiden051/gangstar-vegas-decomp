@@ -1,7 +1,8 @@
+#include <cstdarg>
+#include <new>
 #include "Core/Utils/DecompTypes.h"
 #include "gaia/GaiaLegacyDecls.h"
-#include "savemanager/SaveManagerLegacyDecls.h"
-#include "savemanager_core.h"
+#include "savemanager/SaveManagerTypes.h"
 extern "C" void g4r_1383a20(void);
 extern "C" void g4r_1387e40(void);
 extern "C" void g4r_1381800(void);
@@ -20,10 +21,6 @@ extern "C" void g4r_13840a0(void);
 extern "C" void g4r_1385af0(void);
 extern "C" void g4r_1386100(void);
 
-// recovered bodies (sources/Recovered)
-extern "C" void g4r_1381330(void);
-extern "C" void g4r_1382810(void);
-extern "C" void g4r_1385af0(void);
 
 unsigned int crc(uint8_t *a1, int a2);
 
@@ -139,9 +136,9 @@ static inline void destroyJsonReader(JsonReaderStorage &reader)
 // Function: savemanager::CloudSave::Construct  (binary VA: 0x137d730)
 // Original: savemanager::CloudSave::CloudSave
 // ----------------------------------------------------------------------------
-savemanager::CloudSave::Self * savemanager::CloudSave::Construct(savemanager::CloudSave::Self *self)
+savemanager::CloudSave::CloudSave()
 {
-  savemanager::CloudSave::Self *result;
+  savemanager::CloudSave *self = this;
   int v2[3];
 
   *(uint32_t *)self = 0;
@@ -167,27 +164,28 @@ savemanager::CloudSave::Self * savemanager::CloudSave::Construct(savemanager::Cl
   *((uint32_t *)self + 17) = 0;
   *((uint32_t *)self + 18) = 0;
   g4_std::string::construct_from_cstr((int)(uintptr_t)(self) + 76, "1", (int)(uintptr_t)(v2));
-  result = (savemanager::CloudSave::Self *)Json::Value::Construct((int)(uintptr_t)(self) + 80, nullptr);
+  Json::Value::Construct((int)(uintptr_t)(self) + 80, nullptr);
   *((uint32_t *)self + 24) = 19;
-  return result;
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::CloudSave::Construct  (binary VA: 0x137d870)
 // Original: savemanager::CloudSave::CloudSave
 // ----------------------------------------------------------------------------
-savemanager::CloudSave::Self * savemanager::CloudSave::Construct(savemanager::CloudSave::Self *self, const savemanager::CloudSave::Self *a2)
+savemanager::CloudSave::CloudSave(const CloudSave &other)
 {
-  return (savemanager::CloudSave::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_137d870)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
+  reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_137d870)((uint32_t)(uintptr_t)this, (uint32_t)(uintptr_t)&other);
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::CloudSave::opAssign  (binary VA: 0x137da30)
 // Original: savemanager::CloudSave::operator=
 // ----------------------------------------------------------------------------
-savemanager::CloudSave::Self * savemanager::CloudSave::opAssign(char **self, char **a2)
+savemanager::CloudSave & savemanager::CloudSave::operator=(const CloudSave &other)
 {
-  savemanager::CloudSave::Self *v2;
+  char **self = reinterpret_cast<char **>(this);
+  char **a2 = reinterpret_cast<char **>(const_cast<CloudSave *>(&other));
+  savemanager::CloudSave *v2;
   uint32_t *v3;
   uint32_t *v4;
   void *v5;
@@ -222,9 +220,9 @@ savemanager::CloudSave::Self * savemanager::CloudSave::opAssign(char **self, cha
   alignas(8) uint32_t *v39;
   uint32_t *v40;
 
-  v2 = (savemanager::CloudSave::Self *)self;
+  v2 = this;
   if ( a2 == self )
-    return v2;
+    return *v2;
   *self = *a2;
   *(self + 2) = a2[2];
   *(self + 3) = a2[3];
@@ -289,7 +287,7 @@ savemanager::CloudSave::Self * savemanager::CloudSave::opAssign(char **self, cha
         v22 += 4;
       }
       while ( v33 != v8 );
-      v2 = (savemanager::CloudSave::Self *)self;
+      v2 = this;
     }
     v23 = *((uint32_t **)v2 + 12);
     v24 = *((uint32_t **)v2 + 11);
@@ -330,7 +328,7 @@ savemanager::CloudSave::Self * savemanager::CloudSave::opAssign(char **self, cha
         --v19;
       }
       while ( v19 != 0 );
-      v2 = (savemanager::CloudSave::Self *)self;
+      v2 = this;
       v10 = *(self + 12);
       v33 = a2[12];
       v7 = *(self + 11);
@@ -371,7 +369,7 @@ savemanager::CloudSave::Self * savemanager::CloudSave::opAssign(char **self, cha
     }
     while ( v12 != 0 );
     v10 = v34;
-    v2 = (savemanager::CloudSave::Self *)self;
+    v2 = this;
     v7 = &v36[4 * v31];
     if ( v34 != v7 )
     {
@@ -408,25 +406,27 @@ LABEL_16:
   *((uint32_t *)v2 + 18) = (uint32_t)(uintptr_t)(a2[18]);
   *((uint32_t *)v2 + 24) = (uint32_t)(uintptr_t)(a2[24]);
   g4_std::string::assign_str((char *)v2 + 76, a2 + 19);
-  return v2;
+  return *v2;
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::CloudSave::SetTimeStamp  (binary VA: 0x137df70)
 // Original: savemanager::CloudSave::SetTimeStamp
 // ----------------------------------------------------------------------------
-savemanager::CloudSave::Self * savemanager::CloudSave::SetTimeStamp(savemanager::CloudSave::Self *self, int a2)
+savemanager::CloudSave * savemanager::CloudSave::SetTimeStamp(int32_t a2)
 {
-  *(uint32_t *)self = a2;
-  return self;
+  *(uint32_t *)this = a2;
+  return this;
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::CloudSave::AddData  (binary VA: 0x137df80)
 // Original: savemanager::CloudSave::AddData
 // ----------------------------------------------------------------------------
-int savemanager::CloudSave::AddData(int a1, int a2)
+int32_t savemanager::CloudSave::AddData(const SaveData *data)
 {
+  int a1 = (int)(uintptr_t)this;
+  int a2 = (int)(uintptr_t)data;
   char *v2;
   int v3;
   int result;
@@ -446,8 +446,9 @@ int savemanager::CloudSave::AddData(int a1, int a2)
 // Function: savemanager::CloudSave::SetGLUID  (binary VA: 0x137e000)
 // Original: savemanager::CloudSave::SetGLUID
 // ----------------------------------------------------------------------------
-int savemanager::CloudSave::SetGLUID(savemanager::CloudSave::Self *self, const gaia::GLUID::Self *a2)
+int savemanager::CloudSave::SetGLUID(const gaia::GLUID::Self *a2)
 {
+  savemanager::CloudSave *self = this;
   uint32_t *v2;
   uint32_t *v3;
   void *v4;
@@ -458,7 +459,7 @@ int savemanager::CloudSave::SetGLUID(savemanager::CloudSave::Self *self, const g
   uint32_t *v9;
   uint32_t *v10;
 
-  if ( a2 != (const gaia::GLUID::Self *)((savemanager::CloudSave::Self *)((char *)self + 4)) )
+  if ( a2 != (const gaia::GLUID::Self *)((char *)self + 4) )
   {
     *((uint32_t *)self + 2) = *((uint32_t *)a2 + 1);
     *((uint32_t *)self + 3) = *((uint32_t *)a2 + 2);
@@ -502,131 +503,135 @@ int savemanager::CloudSave::SetGLUID(savemanager::CloudSave::Self *self, const g
 // Function: savemanager::CloudSave::SetSaveVersion  (binary VA: 0x137e260)
 // Original: savemanager::CloudSave::SetSaveVersion
 // ----------------------------------------------------------------------------
-int savemanager::CloudSave::SetSaveVersion(int a1, int a2)
+int savemanager::CloudSave::SetSaveVersion(const void *a2)
 {
-  return (int)(uintptr_t)(g4_std::string::assign_str(a1 + 76, a2));
+  return (int)(uintptr_t)(g4_std::string::assign_str((int)(uintptr_t)this + 76, (int)(uintptr_t)a2));
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::CloudSave::GetSaveVersion  (binary VA: 0x137e290)
 // Original: savemanager::CloudSave::GetSaveVersion
 // ----------------------------------------------------------------------------
-char * savemanager::CloudSave::GetSaveVersion(savemanager::CloudSave::Self *self)
+const savemanager::StringSlot * savemanager::CloudSave::GetSaveVersion() const
 {
-  return (char *)self + 76;
+  return reinterpret_cast<const StringSlot *>((const char *)this + 76);
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::CloudSave::GetTimeStamp  (binary VA: 0x137e2a0)
 // Original: savemanager::CloudSave::GetTimeStamp
 // ----------------------------------------------------------------------------
-int savemanager::CloudSave::GetTimeStamp(savemanager::CloudSave::Self *self)
+int32_t savemanager::CloudSave::GetTimeStamp() const
 {
-  return *(uint32_t *)self;
+  return *(const int32_t *)this;
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::CloudSave::GetData  (binary VA: 0x137e2b0)
 // Original: savemanager::CloudSave::GetData
 // ----------------------------------------------------------------------------
-char * savemanager::CloudSave::GetData(savemanager::CloudSave::Self *self)
+savemanager::SaveData * savemanager::CloudSave::GetData()
 {
-  return (char *)self + 60;
+  return reinterpret_cast<SaveData *>((char *)this + 60);
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::CloudSave::SetDescription  (binary VA: 0x137e2c0)
 // Original: savemanager::CloudSave::SetDescription
 // ----------------------------------------------------------------------------
-int savemanager::CloudSave::SetDescription(int a1, int a2)
+int savemanager::CloudSave::SetDescription(const void *a2)
 {
-  return (int)(uintptr_t)(g4_std::string::assign_str(a1 + 56, a2));
+  return (int)(uintptr_t)(g4_std::string::assign_str((int)(uintptr_t)this + 56, (int)(uintptr_t)a2));
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::CloudSave::GetDescription  (binary VA: 0x137e2f0)
 // Original: savemanager::CloudSave::GetDescription
 // ----------------------------------------------------------------------------
-char * savemanager::CloudSave::GetDescription(savemanager::CloudSave::Self *self)
+const savemanager::StringSlot * savemanager::CloudSave::GetDescription() const
 {
-  return (char *)self + 56;
+  return reinterpret_cast<const StringSlot *>((const char *)this + 56);
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::CloudSave::SetGameSpecificData  (binary VA: 0x137e300)
 // Original: savemanager::CloudSave::SetGameSpecificData
 // ----------------------------------------------------------------------------
-Json::Value::Self * savemanager::CloudSave::SetGameSpecificData(savemanager::CloudSave::Self *self, const Json::Value::Self *a2)
+Json::Value::Self * savemanager::CloudSave::SetGameSpecificData(const Json::Value::Self *a2)
 {
-  return Json::Value::opAssign((Json::Value::Self *)((char *)self + 80), a2);
+  return Json::Value::opAssign((Json::Value::Self *)((char *)this + 80), a2);
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::CloudSave::GetGameSpecificData  (binary VA: 0x137e330)
 // Original: savemanager::CloudSave::GetGameSpecificData
 // ----------------------------------------------------------------------------
-char * savemanager::CloudSave::GetGameSpecificData(savemanager::CloudSave::Self *self)
+const savemanager::JsonValueRaw * savemanager::CloudSave::GetGameSpecificData() const
 {
-  return (char *)self + 80;
+  return reinterpret_cast<const JsonValueRaw *>((const char *)this + 80);
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::CloudSave::GetSeshatFileKey  (binary VA: 0x137e340)
 // Original: savemanager::CloudSave::GetSeshatFileKey
 // ----------------------------------------------------------------------------
-int savemanager::CloudSave::GetSeshatFileKey(savemanager::CloudSave::Self *self)
+savemanager::StringSlot * savemanager::CloudSave::GetSeshatFileKey() const
 {
-  return *((uint32_t *)self + 12) - 4;
+  return reinterpret_cast<StringSlot *>(*((const uint32_t *)this + 12) - 4);
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::CloudSave::GetAllSeshatFileKeys  (binary VA: 0x137e350)
 // Original: savemanager::CloudSave::GetAllSeshatFileKeys
 // ----------------------------------------------------------------------------
-char * savemanager::CloudSave::GetAllSeshatFileKeys(savemanager::CloudSave::Self *self)
+const savemanager::StringVectorRaw * savemanager::CloudSave::GetAllSeshatFileKeys() const
 {
-  return (char *)self + 44;
+  return reinterpret_cast<const StringVectorRaw *>((const char *)this + 44);
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::CloudSave::GetGLUID  (binary VA: 0x137e360)
 // Original: savemanager::CloudSave::GetGLUID
 // ----------------------------------------------------------------------------
-savemanager::CloudSave::Self * savemanager::CloudSave::GetGLUID(savemanager::CloudSave::Self *self, uint32_t *a2)
+savemanager::GluidRaw savemanager::CloudSave::GetGLUID() const
 {
-  *((uint32_t *)self + 5) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)self + 6) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)self + 8) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *((uint32_t *)self + 9) = (uint32_t)(uintptr_t)(&dword_213B814);
-  *(uint32_t *)self = a2[1];
-  *((uint32_t *)self + 1) = a2[2];
-  *((uint32_t *)self + 2) = a2[3];
-  *((uint32_t *)self + 3) = a2[4];
-  *((uint32_t *)self + 4) = a2[5];
-  g4_std::string::assign_str((char *)self + 24, a2 + 7);
-  g4_std::string::assign_str((char *)self + 20, a2 + 6);
-  g4_std::string::assign_str((char *)self + 32, a2 + 9);
-  *((uint32_t *)self + 7) = a2[8];
-  g4_std::string::assign_str((char *)self + 36, a2 + 10);
-  return self;
+  GluidRaw out;
+  uint32_t *self = reinterpret_cast<uint32_t *>(&out);
+  const uint32_t *a2 = reinterpret_cast<const uint32_t *>(this);
+  self[5] = (uint32_t)(uintptr_t)(&dword_213B814);
+  self[6] = (uint32_t)(uintptr_t)(&dword_213B814);
+  self[8] = (uint32_t)(uintptr_t)(&dword_213B814);
+  self[9] = (uint32_t)(uintptr_t)(&dword_213B814);
+  self[0] = a2[1];
+  self[1] = a2[2];
+  self[2] = a2[3];
+  self[3] = a2[4];
+  self[4] = a2[5];
+  g4_std::string::assign_str((char *)self + 24, const_cast<uint32_t *>(a2 + 7));
+  g4_std::string::assign_str((char *)self + 20, const_cast<uint32_t *>(a2 + 6));
+  g4_std::string::assign_str((char *)self + 32, const_cast<uint32_t *>(a2 + 9));
+  self[7] = a2[8];
+  g4_std::string::assign_str((char *)self + 36, const_cast<uint32_t *>(a2 + 10));
+  return out;
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::CloudSave::GetDataLength  (binary VA: 0x137e410)
 // Original: savemanager::CloudSave::GetDataLength
 // ----------------------------------------------------------------------------
-int savemanager::CloudSave::GetDataLength(savemanager::CloudSave::Self *self)
+int32_t savemanager::CloudSave::GetDataLength() const
 {
-  return *((uint32_t *)self + 16);
+  return *((const int32_t *)this + 16);
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::CloudSave::Destroy  (binary VA: 0x137e420)
 // Original: savemanager::CloudSave::~CloudSave
 // ----------------------------------------------------------------------------
-void savemanager::CloudSave::Destroy(void **self)
+savemanager::CloudSave::~CloudSave()
 {
-  savemanager::CloudSave::Self *v1;
+  void **self = reinterpret_cast<void **>(this);
+  savemanager::CloudSave *v1;
   int v2;
   int v3;
   uint32_t *v4;
@@ -637,7 +642,7 @@ void savemanager::CloudSave::Destroy(void **self)
   int v9;
   int v10;
 
-  v1 = (savemanager::CloudSave::Self *)self;
+  v1 = this;
   Json::Value::Destroy((Json::Value::Self *)(self + 20));
   v2 = (int)(uintptr_t)(*(self + 19));
   if ( (uint32_t *)(v2 - 12) != dword_213B808
@@ -666,7 +671,7 @@ void savemanager::CloudSave::Destroy(void **self)
       ++v4;
     }
     while ( v5 != v4 );
-    v1 = (savemanager::CloudSave::Self *)self;
+    v1 = this;
     v4 = (uint32_t *)(*(self + 11));
   }
   if ( v4 != nullptr )
@@ -701,8 +706,10 @@ void savemanager::CloudSave::Destroy(void **self)
 // Function: savemanager::CloudSave::SetSeshatFileKey  (binary VA: 0x137e600)
 // Original: savemanager::CloudSave::SetSeshatFileKey
 // ----------------------------------------------------------------------------
-char * savemanager::CloudSave::SetSeshatFileKey(int *a1, int a2)
+char * savemanager::CloudSave::SetSeshatFileKey(const void *key)
 {
+  int *a1 = reinterpret_cast<int *>(this);
+  int a2 = (int)(uintptr_t)key;
   char *result;
   int v3;
 
@@ -723,35 +730,38 @@ char * savemanager::CloudSave::SetSeshatFileKey(int *a1, int a2)
 // Function: savemanager::SaveGameManager::Construct  (binary VA: 0x137e850)
 // Original: savemanager::SaveGameManager::SaveGameManager
 // ----------------------------------------------------------------------------
-savemanager::SaveGameManager::Self * savemanager::SaveGameManager::Construct(savemanager::SaveGameManager::Self *self)
+savemanager::SaveGameManager::SaveGameManager()
 {
-  return (savemanager::SaveGameManager::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_137e850)((uint32_t)(uintptr_t)self);
+  reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_137e850)((uint32_t)(uintptr_t)this);
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::SaveGameManager::Initialize  (binary VA: 0x137e8e0)
 // Original: savemanager::SaveGameManager::Initialize
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::Initialize(int a1)
+bool savemanager::SaveGameManager::Initialize()
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_137e8e0)((uint32_t)a1);
+  return reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_137e8e0)((uint32_t)(uintptr_t)this) != 0;
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::SaveGameManager::Encrypt_MAC_DES  (binary VA: 0x137e940)
 // Original: savemanager::SaveGameManager::Encrypt_MAC_DES
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::Encrypt_MAC_DES(int a1, int a2, uint32_t *a3, const void **a4)
+G4StdStringSret savemanager::SaveGameManager::Encrypt_MAC_DES(uint32_t *a3, const void **a4)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_137e940)((uint32_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
+  G4StdStringSret out;
+  reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_137e940)((uint32_t)(uintptr_t)&out, (uint32_t)(uintptr_t)this, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4);
+  return out;
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::SaveGameManager::UploadTableOfContents  (binary VA: 0x137eb40)
 // Original: savemanager::SaveGameManager::UploadTableOfContents
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::UploadTableOfContents(int a1, Json::Value::Self *a2, int a3)
+int savemanager::SaveGameManager::UploadTableOfContents(Json::Value::Self *a2, int32_t a3)
 {
+  int a1 = (int)(uintptr_t)this;
   int v3;
   void *v4;
   void *v5;
@@ -809,18 +819,18 @@ int savemanager::SaveGameManager::UploadTableOfContents(int a1, Json::Value::Sel
 // Function: savemanager::SaveGameManager::GetCredentialTypeUsedForBackup  (binary VA: 0x137ed00)
 // Original: savemanager::SaveGameManager::GetCredentialTypeUsedForBackup
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::GetCredentialTypeUsedForBackup(savemanager::SaveGameManager::Self *self)
+int32_t savemanager::SaveGameManager::GetCredentialTypeUsedForBackup() const
 {
-  return *((uint32_t *)self + 10);
+  return *((const int32_t *)this + 10);
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::SaveGameManager::SetCredentialTypeUsedForBackup  (binary VA: 0x137ed10)
 // Original: savemanager::SaveGameManager::SetCredentialTypeUsedForBackup
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::SetCredentialTypeUsedForBackup(int a1, int a2)
+int savemanager::SaveGameManager::SetCredentialTypeUsedForBackup(int32_t a2)
 {
-  *(uint32_t *)(a1 + 40) = a2;
+  *(int32_t *)((char *)this + 40) = a2;
   return 0;
 }
 
@@ -828,7 +838,7 @@ int savemanager::SaveGameManager::SetCredentialTypeUsedForBackup(int a1, int a2)
 // Function: savemanager::SaveGameManager::StringToUnixTimestamp  (binary VA: 0x137ed20)
 // Original: savemanager::SaveGameManager::StringToUnixTimestamp
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::StringToUnixTimestamp(int a1, const char **a2)
+int32_t savemanager::SaveGameManager::StringToUnixTimestamp(const char **a2)
 {
   char dest[30];
   memset(dest, 0, sizeof(dest));
@@ -853,8 +863,9 @@ int savemanager::SaveGameManager::StringToUnixTimestamp(int a1, const char **a2)
 // Function: savemanager::SaveGameManager::RetrieveTableOfContents  (binary VA: 0x137edb0)
 // Original: savemanager::SaveGameManager::RetrieveTableOfContents
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::RetrieveTableOfContents(int a1, Json::Value::Self *a2, int a3)
+int savemanager::SaveGameManager::RetrieveTableOfContents(Json::Value::Self *a2, int32_t a3)
 {
+  int a1 = (int)(uintptr_t)this;
   gaia::Gaia::Self *seshat = *(gaia::Gaia::Self **)(*(uint32_t *)(a1 + 16) + 568);
   char *src = nullptr;
   size_t dataSize = 0;
@@ -908,17 +919,14 @@ int savemanager::SaveGameManager::RetrieveTableOfContents(int a1, Json::Value::S
 // Function: savemanager::SaveGameManager::GetInstance  (binary VA: 0x137f580)
 // Original: savemanager::SaveGameManager::GetInstance
 // ----------------------------------------------------------------------------
-savemanager::SaveGameManager::Self * savemanager::SaveGameManager::GetInstance()
+savemanager::SaveGameManager * savemanager::SaveGameManager::GetInstance()
 {
-  savemanager::SaveGameManager::Self *result;
-  savemanager::SaveGameManager::Self *v1;
-
-  result = (savemanager::SaveGameManager::Self *)savemanager::SaveGameManager::s_instance;
-  if ( savemanager::SaveGameManager::s_instance == 0 )
+  SaveGameManager *result = SaveGameManager::s_instance;
+  if ( result == nullptr )
   {
-    v1 = (savemanager::SaveGameManager::Self *)opNew(0x44u);
-    savemanager::SaveGameManager::Construct(v1);
-    savemanager::SaveGameManager::s_instance = (uintptr_t)(uintptr_t)(v1);
+    SaveGameManager *v1 = reinterpret_cast<SaveGameManager *>(static_cast<uintptr_t>(opNew(0x44u)));
+    new (v1) SaveGameManager();
+    SaveGameManager::s_instance = v1;
     return v1;
   }
   return result;
@@ -928,12 +936,14 @@ savemanager::SaveGameManager::Self * savemanager::SaveGameManager::GetInstance()
 // Function: savemanager::SaveGameManager::AcceptSaveRestore  (binary VA: 0x137f5e0)
 // Original: savemanager::SaveGameManager::AcceptSaveRestore
 // ----------------------------------------------------------------------------
-char * savemanager::SaveGameManager::AcceptSaveRestore(int a1, int a2)
+int savemanager::SaveGameManager::AcceptSaveRestore(const void *saveFileName)
 {
+  int a1 = (int)(uintptr_t)this;
+  const void *a2 = saveFileName;
   void *v2;
-  char *result;
+  int result;
   void *v4;
-  char *v5;
+  int v5;
   void *v6;
   int v7;
   alignas(16) int v8;
@@ -942,7 +952,7 @@ char * savemanager::SaveGameManager::AcceptSaveRestore(int a1, int a2)
   int v11[4];
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v9), "backupSaveFile.dat", (int)(uintptr_t)(&v7));
-  savemanager::IStorageWrapper::Remove(a1, &v9);
+  Remove(&v9);
   v6 = (void *)(v9 - 12);
   if ( (uint32_t *)(v9 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v9 - 4), 0xFFFFFFFF) <= 0 )
@@ -950,7 +960,7 @@ char * savemanager::SaveGameManager::AcceptSaveRestore(int a1, int a2)
     g4_std::string::Rep::M_destroy(v6);
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10), "backupSaveFile.dat", (int)(uintptr_t)(&v7) + 1);
-  savemanager::IStorageWrapper::Rename(a1, a2, &v10);
+  Rename(a2, &v10);
   v2 = (void *)(v10 - 12);
   if ( (uint32_t *)(v10 - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v10 - 4), 0xFFFFFFFF) <= 0 )
@@ -958,7 +968,7 @@ char * savemanager::SaveGameManager::AcceptSaveRestore(int a1, int a2)
     g4_std::string::Rep::M_destroy(v2);
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v11), "tempCCSave.dat", (int)(uintptr_t)(&v8));
-  result = (char *)savemanager::IStorageWrapper::Rename(a1, v11, a2);
+  result = Rename(v11, a2);
   v4 = (void *)(v11[0] - 12);
   if ( (uint32_t *)(v11[0] - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(v11[0] - 4), 0xFFFFFFFF) <= 0 )
@@ -975,13 +985,14 @@ char * savemanager::SaveGameManager::AcceptSaveRestore(int a1, int a2)
 // Function: savemanager::SaveGameManager::RejectSaveRestore  (binary VA: 0x137f770)
 // Original: savemanager::SaveGameManager::RejectSaveRestore
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::RejectSaveRestore(savemanager::SaveGameManager::Self *self)
+int savemanager::SaveGameManager::RejectSaveRestore()
 {
+  SaveGameManager *self = this;
   void *v1;
   uint16_t v3[3];
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v3[1]), "tempCCSave.dat", (int)(uintptr_t)(v3));
-  savemanager::IStorageWrapper::Remove(self, &v3[1]);
+  Remove(&v3[1]);
   v1 = (void *)(*(uint32_t *)&v3[1] - 12);
   if ( (uint32_t *)(*(uint32_t *)&v3[1] - 12) != dword_213B808
     && __sync_fetch_and_add((volatile int32_t *)(*(uint32_t *)&v3[1] - 4), 0xFFFFFFFF) <= 0 )
@@ -996,12 +1007,14 @@ int savemanager::SaveGameManager::RejectSaveRestore(savemanager::SaveGameManager
 // Function: savemanager::SaveGameManager::BeginSave  (binary VA: 0x137f800)
 // Original: savemanager::SaveGameManager::BeginSave
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::BeginSave(int a1, int a2)
+int savemanager::SaveGameManager::BeginSave(const void *saveFileName)
 {
+  int a1 = (int)(uintptr_t)this;
+  int a2 = (int)(uintptr_t)saveFileName;
   int result;
   void *v3;
   void *v4;
-  savemanager::CloudSave::Self *v5;
+  savemanager::CloudSave *v5;
   int v6;
   alignas(8) int v7;
   int v8[4];
@@ -1012,7 +1025,7 @@ int savemanager::SaveGameManager::BeginSave(int a1, int a2)
     g4_std::string::assign_str(a1 + 4, a2);
     g4_std::string::construct_from_cstr((int)(uintptr_t)(v8), "wb", (int)(uintptr_t)(&v6) + 1);
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v7), "tempSaveFile.dat", (int)(uintptr_t)(&v6));
-    *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(savemanager::IStorageWrapper::OpenFile(a1, &v7, v8));
+    *(uint32_t *)(a1 + 20) = (uint32_t)(uintptr_t)(OpenFile(&v7, v8));
     v3 = (void *)(v7 - 12);
     if ( (uint32_t *)(v7 - 12) != dword_213B808
       && __sync_fetch_and_add((volatile int32_t *)(v7 - 4), 0xFFFFFFFF) <= 0 )
@@ -1027,8 +1040,8 @@ int savemanager::SaveGameManager::BeginSave(int a1, int a2)
     }
     if ( *(uint32_t *)(a1 + 20) != 0 )
     {
-      v5 = (savemanager::CloudSave::Self *)opNew(0x64u);
-      savemanager::CloudSave::Construct(v5);
+      v5 = reinterpret_cast<savemanager::CloudSave *>(static_cast<uintptr_t>(opNew(0x64u)));
+      new (v5) savemanager::CloudSave();
       *(uint32_t *)(a1 + 12) = (uint32_t)(uintptr_t)(v5);
       *(uint8_t *)(a1 + 44) = 1;
       *(uint32_t *)(a1 + 28) = 0;
@@ -1046,8 +1059,10 @@ int savemanager::SaveGameManager::BeginSave(int a1, int a2)
 // Function: savemanager::SaveGameManager::SaveBufferWithGLUID  (binary VA: 0x137f950)
 // Original: savemanager::SaveGameManager::SaveBufferWithGLUID
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::SaveBufferWithGLUID(savemanager::SaveGameManager::Self *self, uint8_t *a2, int ptr, const gaia::GLUID::Self *a4)
+int savemanager::SaveGameManager::SaveBufferWithGLUID(const uint8_t *data, int32_t ptr, const gaia::GLUID::Self *a4)
 {
+  SaveGameManager *self = this;
+  uint8_t *a2 = const_cast<uint8_t *>(data);
   size_t size;
   char *v5;
   unsigned int v6;
@@ -1080,9 +1095,9 @@ int savemanager::SaveGameManager::SaveBufferWithGLUID(savemanager::SaveGameManag
   if ( compress((int)(uintptr_t)(v5), &v23, (int)(uintptr_t)(a2), ptr) != 0 )
   {
     free(v5);
-    savemanager::IStorageWrapper::CloseFile((int)(uintptr_t)(self), *((FILE **)self + 5));
+    CloseFile(*((FILE **)self + 5));
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), "tempSaveFile.dat", (int)(uintptr_t)(&v22));
-    savemanager::IStorageWrapper::Remove(self, &v24);
+    Remove(&v24);
     v14 = (void *)(v24 - 12);
     if ( (uint32_t *)(v24 - 12) != dword_213B808
       && __sync_fetch_and_add((volatile int32_t *)(v24 - 4), 0xFFFFFFFF) <= 0 )
@@ -1092,7 +1107,7 @@ int savemanager::SaveGameManager::SaveBufferWithGLUID(savemanager::SaveGameManag
     v15 = *((void **)self + 3);
     if ( v15 != nullptr )
     {
-      savemanager::CloudSave::Destroy(*((void ***)self + 3));
+      (*reinterpret_cast<savemanager::CloudSave **>((char *)self + 12))->~CloudSave();
       opDelete(v15);
     }
     *((uint32_t *)self + 3) = 0;
@@ -1118,7 +1133,7 @@ int savemanager::SaveGameManager::SaveBufferWithGLUID(savemanager::SaveGameManag
       v28[1] = &loc_4;
       v28[0] = malloc(4u);
       *(uint32_t *)v28[0] = ptr;
-      savemanager::CloudSave::AddData(*((uint32_t *)self + 3), (int)(uintptr_t)(v28));
+      (*reinterpret_cast<savemanager::CloudSave **>((char *)self + 12))->AddData(reinterpret_cast<const SaveData *>(v28));
       if ( v28[0] != nullptr )
         free(v28[0]);
       s = *((FILE **)self + 5);
@@ -1127,7 +1142,7 @@ int savemanager::SaveGameManager::SaveBufferWithGLUID(savemanager::SaveGameManag
       v29[1] = &loc_4;
       v29[0] = malloc(4u);
       *(uint32_t *)v29[0] = v25;
-      savemanager::CloudSave::AddData(*((uint32_t *)self + 3), (int)(uintptr_t)(v29));
+      (*reinterpret_cast<savemanager::CloudSave **>((char *)self + 12))->AddData(reinterpret_cast<const SaveData *>(v29));
       if ( v29[0] != nullptr )
         free(v29[0]);
       v10 = *((FILE **)self + 5);
@@ -1136,7 +1151,7 @@ int savemanager::SaveGameManager::SaveBufferWithGLUID(savemanager::SaveGameManag
       v30[1] = &loc_4;
       v30[0] = malloc(4u);
       *(uint32_t *)v30[0] = v27;
-      savemanager::CloudSave::AddData(*((uint32_t *)self + 3), (int)(uintptr_t)(v30));
+      (*reinterpret_cast<savemanager::CloudSave **>((char *)self + 12))->AddData(reinterpret_cast<const SaveData *>(v30));
       if ( v30[0] != nullptr )
         free(v30[0]);
       v11 = *((FILE **)self + 5);
@@ -1146,7 +1161,7 @@ int savemanager::SaveGameManager::SaveBufferWithGLUID(savemanager::SaveGameManag
       v31[1] = (void *)v27;
       v31[0] = malloc(v27);
       memcpy(v31[0], v5, n);
-      savemanager::CloudSave::AddData(*((uint32_t *)self + 3), (int)(uintptr_t)(v31));
+      (*reinterpret_cast<savemanager::CloudSave **>((char *)self + 12))->AddData(reinterpret_cast<const SaveData *>(v31));
       if ( v31[0] != nullptr )
         free(v31[0]);
       ++*((uint32_t *)self + 7);
@@ -1156,9 +1171,9 @@ int savemanager::SaveGameManager::SaveBufferWithGLUID(savemanager::SaveGameManag
     else
     {
       free(v5);
-      savemanager::IStorageWrapper::CloseFile((int)(uintptr_t)(self), *((FILE **)self + 5));
+      CloseFile(*((FILE **)self + 5));
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), "tempSaveFile.dat", (int)(uintptr_t)(&v22) + 1);
-      savemanager::IStorageWrapper::Remove(self, &v26);
+      Remove(&v26);
       v16 = (void *)(v26 - 12);
       if ( (uint32_t *)(v26 - 12) != dword_213B808
         && __sync_fetch_and_add((volatile int32_t *)(v26 - 4), 0xFFFFFFFF) <= 0 )
@@ -1168,7 +1183,7 @@ int savemanager::SaveGameManager::SaveBufferWithGLUID(savemanager::SaveGameManag
       v17 = *((void **)self + 3);
       if ( v17 != nullptr )
       {
-        savemanager::CloudSave::Destroy(*((void ***)self + 3));
+        (*reinterpret_cast<savemanager::CloudSave **>((char *)self + 12))->~CloudSave();
         opDelete(v17);
       }
       *((uint32_t *)self + 3) = 0;
@@ -1182,8 +1197,9 @@ int savemanager::SaveGameManager::SaveBufferWithGLUID(savemanager::SaveGameManag
 // Function: savemanager::SaveGameManager::SaveBuffer  (binary VA: 0x137fd30)
 // Original: savemanager::SaveGameManager::SaveBuffer
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::SaveBuffer(savemanager::SaveGameManager::Self *self, uint8_t *a2, int ptr)
+int savemanager::SaveGameManager::SaveBuffer(const uint8_t *a2, int32_t ptr)
 {
+  SaveGameManager *self = this;
   int result;
   uint32_t *Instance;
   int v5;
@@ -1193,7 +1209,7 @@ int savemanager::SaveGameManager::SaveBuffer(savemanager::SaveGameManager::Self 
   uint32_t *v9;
   void *v10;
   uint32_t *v11;
-  savemanager::SaveGameManager::Self *v12;
+  void *v12 = nullptr;
   union { gaia::GLUID::Self *v13; gaia::GLUID::Self *v14; gaia::GLUID::Self *v15; gaia::GLUID::Self *v16; };
   alignas(8) uint32_t v17[5];
   uint32_t *v18;
@@ -1222,7 +1238,7 @@ int savemanager::SaveGameManager::SaveBuffer(savemanager::SaveGameManager::Self 
     g4_std::string::assign_str(&v20, Instance + 79);
     v19[1] = Instance[78];
     g4_std::string::assign_str(&v21, Instance + 80);
-    result = savemanager::SaveGameManager::SaveBufferWithGLUID(self, a2, ptr, (const gaia::GLUID::Self *)v17);
+    result = SaveBufferWithGLUID(a2, ptr, (const gaia::GLUID::Self *)v17);
     v8 = v21 - 3;
     if ( v21 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v21 - 1, 0xFFFFFFFF) <= 0 )
     {
@@ -1260,8 +1276,11 @@ int savemanager::SaveGameManager::SaveBuffer(savemanager::SaveGameManager::Self 
 // Function: savemanager::SaveGameManager::EndSave  (binary VA: 0x137ff10)
 // Original: savemanager::SaveGameManager::EndSave
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::EndSave(char *a1, int a2, Json::Value::Self *a3, char a4, void *a5, void *a6)
+int savemanager::SaveGameManager::EndSave(const void *description, Json::Value::Self *a3, bool uploadToCloud, void *a5, void *a6)
 {
+  char *a1 = reinterpret_cast<char *>(this);
+  const void *a2 = description;
+  char a4 = uploadToCloud ? 1 : 0;
   int v6;
   uint32_t *Instance;
   int v8;
@@ -1302,8 +1321,8 @@ int savemanager::SaveGameManager::EndSave(char *a1, int a2, Json::Value::Self *a
   v6 = -16;
   if ( a1[44] == 0 )
     return v6;
-  savemanager::CloudSave::SetDescription(*((uint32_t *)a1 + 3), a2);
-  savemanager::CloudSave::SetGameSpecificData(*((savemanager::CloudSave::Self **)a1 + 3), a3);
+  (*reinterpret_cast<savemanager::CloudSave **>(a1 + 12))->SetDescription(a2);
+  (*reinterpret_cast<savemanager::CloudSave **>(a1 + 12))->SetGameSpecificData(a3);
   Instance = (uint32_t *)gaia::Gaia::GetInstance(ptr);
   v33[1] = Instance[72];
   v34 = &dword_213B814;
@@ -1322,7 +1341,7 @@ int savemanager::SaveGameManager::EndSave(char *a1, int a2, Json::Value::Self *a
   g4_std::string::assign_str(&v36, Instance + 79);
   v35[1] = Instance[78];
   g4_std::string::assign_str(&v37, Instance + 80);
-  savemanager::CloudSave::SetGLUID(*((savemanager::CloudSave::Self **)a1 + 3), (const gaia::GLUID::Self *)v33);
+  (*reinterpret_cast<savemanager::CloudSave **>(a1 + 12))->SetGLUID((const gaia::GLUID::Self *)v33);
   v11 = v37 - 3;
   if ( v37 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v37 - 1, 0xFFFFFFFF) <= 0 )
     g4_std::string::Rep::M_destroy(v11);
@@ -1342,20 +1361,20 @@ int savemanager::SaveGameManager::EndSave(char *a1, int a2, Json::Value::Self *a
   v32[1] = &loc_4;
   v32[0] = malloc(4u);
   *(uint32_t *)v32[0] = *((uint32_t *)a1 + 7);
-  savemanager::CloudSave::AddData(*((uint32_t *)a1 + 3), (int)(uintptr_t)(v32));
-  savemanager::IStorageWrapper::CloseFile((int)(uintptr_t)(a1), *((FILE **)a1 + 5));
+  (*reinterpret_cast<savemanager::CloudSave **>(a1 + 12))->AddData(reinterpret_cast<const SaveData *>(v32));
+  CloseFile(*((FILE **)a1 + 5));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v29), "backupSaveFile.dat", (int)(uintptr_t)(&v28));
   g4_std::string::construct_copy(&v30, a1 + 4);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v31), "tempSaveFile.dat", (int)(uintptr_t)(&v28) + 1);
-  savemanager::IStorageWrapper::Remove(a1, &v29);
-  savemanager::IStorageWrapper::Rename(a1, &v30, &v29);
-  if ( savemanager::IStorageWrapper::Rename(a1, &v31, &v30) != 0 )
+  Remove(&v29);
+  Rename(&v30, &v29);
+  if ( Rename(&v31, &v30) != 0 )
   {
-    savemanager::IStorageWrapper::Rename(a1, &v29, &v30);
+    Rename(&v29, &v30);
     v20 = *((void **)a1 + 3);
     if ( v20 != nullptr )
     {
-      savemanager::CloudSave::Destroy(*((void ***)a1 + 3));
+      (*reinterpret_cast<savemanager::CloudSave **>(a1 + 12))->~CloudSave();
       opDelete(v20);
     }
     *((uint32_t *)a1 + 3) = 0;
@@ -1368,7 +1387,7 @@ int savemanager::SaveGameManager::EndSave(char *a1, int a2, Json::Value::Self *a
     v15 = *((void **)a1 + 3);
     if ( v15 != nullptr )
     {
-      savemanager::CloudSave::Destroy(*((void ***)a1 + 3));
+      (*reinterpret_cast<savemanager::CloudSave **>(a1 + 12))->~CloudSave();
       opDelete(v15);
     }
     *((uint32_t *)a1 + 3) = 0;
@@ -1400,29 +1419,29 @@ LABEL_22:
   v22[8] = nullptr;
   v22[9] = nullptr;
   v22[10] = nullptr;
-  savemanager::CloudSave::Construct((savemanager::CloudSave::Self *)(v22 + 11));
+  new (v22 + 11) savemanager::CloudSave();
   v22[2] = &dword_0 + 2;
   v22[1] = a5;
   *v22 = a6;
-  savemanager::CloudSave::opAssign((char **)v22 + 11, *((char ***)a1 + 3));
+  *reinterpret_cast<savemanager::CloudSave *>(v22 + 11) = **reinterpret_cast<savemanager::CloudSave **>(a1 + 12);
   if ( *((uint32_t *)a1 + 3) != 0 )
   {
     v25 = *((void ***)a1 + 3);
-    savemanager::CloudSave::Destroy(v25);
+    reinterpret_cast<savemanager::CloudSave *>(v25)->~CloudSave();
     opDelete(v25);
   }
   *((uint32_t *)a1 + 3) = 0;
   v26 = (glwebtools::Thread::Self *)opNew(0x18u);
   glwebtools::Thread::Construct(
     v26,
-    (void (*)(void *, void *))((int (*)(glwebtools::Thread::Self **, uint32_t *))savemanager::SaveGameManager::PerformAsyncAction),
+    reinterpret_cast<void (*)(void *, void *)>(&savemanager::SaveGameManager::PerformAsyncAction),
     a1,
     v22,
     "UploadSaveToCloud Thread");
   *((uint32_t *)a1 + 13) = (uint32_t)(uintptr_t)(v26);
   if ( v26 == nullptr )
   {
-    savemanager::CloudSave::Destroy(v22 + 11);
+    reinterpret_cast<savemanager::CloudSave *>(v22 + 11)->~CloudSave();
     if ( v22[7] != nullptr )
       opDelete(v22[7]);
     Json::Value::Destroy((Json::Value::Self *)(v22 + 3));
@@ -1462,8 +1481,9 @@ LABEL_11:
 // Function: savemanager::SaveGameManager::GetNumberOfBuffers  (binary VA: 0x13804e0)
 // Original: savemanager::SaveGameManager::GetNumberOfBuffers
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::GetNumberOfBuffers(savemanager::SaveGameManager::Self *self, int *a2)
+int savemanager::SaveGameManager::GetNumberOfBuffers(int32_t *a2) const
 {
+  const SaveGameManager *self = this;
   int result;
 
   result = -16;
@@ -1479,15 +1499,17 @@ int savemanager::SaveGameManager::GetNumberOfBuffers(savemanager::SaveGameManage
 // Function: savemanager::SaveGameManager::BeginLoad  (binary VA: 0x1380500)
 // Original: savemanager::SaveGameManager::BeginLoad
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::BeginLoad(int a1, int a2)
+int savemanager::SaveGameManager::BeginLoad(const void *saveFileName)
 {
+  int a1 = (int)(uintptr_t)this;
+  const void *a2 = saveFileName;
   FILE *stream;
   int v3;
   int v5;
   uint32_t v6[4];
 
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v6), "rb", (int)(uintptr_t)(&v5));
-  stream = (FILE *)savemanager::IStorageWrapper::OpenFile(a1, a2, v6);
+  stream = OpenFile(a2, v6);
   v3 = v6[0];
   *(uint32_t *)(a1 + 24) = (uint32_t)(uintptr_t)(stream);
   if ( (uint32_t *)(v3 - 12) != dword_213B808 )
@@ -1510,12 +1532,13 @@ int savemanager::SaveGameManager::BeginLoad(int a1, int a2)
 // Function: savemanager::SaveGameManager::EndLoad  (binary VA: 0x1380600)
 // Original: savemanager::SaveGameManager::EndLoad
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::EndLoad(FILE **self)
+int savemanager::SaveGameManager::EndLoad()
 {
+  FILE **self = reinterpret_cast<FILE **>(this);
   int result;
   bool v2;
 
-  savemanager::IStorageWrapper::CloseFile((int)(uintptr_t)(self), *(self + 6));
+  CloseFile(*(self + 6));
   result = -18;
   v2 = *(self + 8) == *(self + 7);
   *((uint8_t *)self + 45) = 0;
@@ -1528,8 +1551,9 @@ int savemanager::SaveGameManager::EndLoad(FILE **self)
 // Function: savemanager::SaveGameManager::LoadBufferWithGLUID  (binary VA: 0x1380650)
 // Original: savemanager::SaveGameManager::LoadBufferWithGLUID
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::LoadBufferWithGLUID(FILE **self, void **a2, int *a3, const gaia::GLUID::Self *a4)
+int savemanager::SaveGameManager::LoadBufferWithGLUID(void **a2, int32_t *a3, const gaia::GLUID::Self *a4)
 {
+  FILE **self = reinterpret_cast<FILE **>(this);
   char *v4;
   void *v5;
   void *v6;
@@ -1633,8 +1657,9 @@ int savemanager::SaveGameManager::LoadBufferWithGLUID(FILE **self, void **a2, in
 // Function: savemanager::SaveGameManager::LoadBuffer  (binary VA: 0x1380920)
 // Original: savemanager::SaveGameManager::LoadBuffer
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::LoadBuffer(savemanager::SaveGameManager::Self *self, void **a2, int *a3)
+int savemanager::SaveGameManager::LoadBuffer(void **a2, int32_t *a3)
 {
+  SaveGameManager *self = this;
   int result;
   uint32_t *v4;
   int v5;
@@ -1672,7 +1697,7 @@ int savemanager::SaveGameManager::LoadBuffer(savemanager::SaveGameManager::Self 
     g4_std::string::assign_str(&v19, v4 + 79);
     v18[1] = v4[78];
     g4_std::string::assign_str(&v20, v4 + 80);
-    result = savemanager::SaveGameManager::LoadBufferWithGLUID((FILE **)self, a2, a3, (const gaia::GLUID::Self *)v16);
+    result = LoadBufferWithGLUID(a2, a3, (const gaia::GLUID::Self *)v16);
     v8 = v20 - 3;
     if ( v20 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v20 - 1, 0xFFFFFFFF) <= 0 )
     {
@@ -1710,8 +1735,12 @@ int savemanager::SaveGameManager::LoadBuffer(savemanager::SaveGameManager::Self 
 // Function: savemanager::SaveGameManager::RestoreCloudSave  (binary VA: 0x1380b00)
 // Original: savemanager::SaveGameManager::RestoreCloudSave
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::RestoreCloudSave(savemanager::SaveGameManager::Self *a1, int a2, int a3, const gaia::GLUID::Self *a4, int a5)
+int savemanager::SaveGameManager::RestoreCloudSave(const void *saveFileName, const void *fileKey, const gaia::GLUID::Self *a4, const void *credTypeStr)
 {
+  SaveGameManager *a1 = this;
+  const void *a2 = saveFileName;
+  int a3 = (int)(uintptr_t)fileKey;
+  int a5 = (int)(uintptr_t)credTypeStr;
   void *ptr = nullptr;
   size_t dataSize = 0;
   char allocTmp;
@@ -1754,7 +1783,7 @@ int savemanager::SaveGameManager::RestoreCloudSave(savemanager::SaveGameManager:
   int modeStr = 0;
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&modeStr), "wb", (int)(uintptr_t)(&allocTmp));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&fnameStr), "tempSaveFile", (int)(uintptr_t)(&allocTmp));
-  FILE *fp = (FILE *)savemanager::IStorageWrapper::OpenFile(a1, &fnameStr, &modeStr);
+  FILE *fp = OpenFile(&fnameStr, &modeStr);
   destroyCowStringData((char *)(uintptr_t)fnameStr);
   destroyCowStringData((char *)(uintptr_t)modeStr);
   if ( fp == nullptr )
@@ -1764,19 +1793,19 @@ int savemanager::SaveGameManager::RestoreCloudSave(savemanager::SaveGameManager:
   }
 
   fwrite(decodedBuf, decodedSize, 1u, fp);
-  savemanager::IStorageWrapper::CloseFile((int)(uintptr_t)(a1), fp);
+  CloseFile(fp);
   free(decodedBuf);
 
   int loadFnameStr = 0;
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&loadFnameStr), "tempSaveFile", (int)(uintptr_t)(&allocTmp));
-  status = savemanager::SaveGameManager::BeginLoad((int)(uintptr_t)(a1), (int)(uintptr_t)(&loadFnameStr));
+  status = BeginLoad(&loadFnameStr);
   if ( status == 0 )
   {
     int numBuffers = *((uint32_t *)a1 + 7);
-    status = savemanager::SaveGameManager::BeginSave((int)(uintptr_t)(a1), a2);
+    status = BeginSave(a2);
     if ( status != 0 )
     {
-      savemanager::SaveGameManager::EndLoad((FILE **)a1);
+      EndLoad();
       goto LABEL_CLEANUP;
     }
 
@@ -1786,16 +1815,16 @@ int savemanager::SaveGameManager::RestoreCloudSave(savemanager::SaveGameManager:
       {
         uint8_t *bufData = nullptr;
         int bufLen = 0;
-        int loadStatus = savemanager::SaveGameManager::LoadBufferWithGLUID((FILE **)a1, (void **)&bufData, &bufLen, a4);
+        int loadStatus = LoadBufferWithGLUID((void **)&bufData, &bufLen, a4);
         if ( loadStatus != 0 )
         {
           status = loadStatus;
-          savemanager::SaveGameManager::EndLoad((FILE **)a1);
+          EndLoad();
           JsonValueStorage emptyJson;
           int emptyStr = 0;
           Json::Value::Construct((int)(uintptr_t)(&emptyJson), nullptr);
           g4_std::string::construct_from_cstr((int)(uintptr_t)(&emptyStr), (char *)&unk_1B15112, (int)(uintptr_t)(&allocTmp));
-          savemanager::SaveGameManager::EndSave((char *)a1, (int)(uintptr_t)(&emptyStr), (Json::Value::Self *)&emptyJson, 0, nullptr, nullptr);
+          EndSave(&emptyStr, (Json::Value::Self *)&emptyJson, false, nullptr, nullptr);
           destroyCowStringData((char *)(uintptr_t)emptyStr);
           Json::Value::Destroy((Json::Value::Self *)&emptyJson);
           goto LABEL_CLEANUP;
@@ -1818,7 +1847,7 @@ int savemanager::SaveGameManager::RestoreCloudSave(savemanager::SaveGameManager:
         gluid.field1c = gaiaWords[78];
         g4_std::string::assign_str(&gluid.str24, gaiaWords + 80);
 
-        int saveStatus = savemanager::SaveGameManager::SaveBufferWithGLUID(a1, bufData, bufLen, (const gaia::GLUID::Self *)&gluid);
+        int saveStatus = SaveBufferWithGLUID(bufData, bufLen, (const gaia::GLUID::Self *)&gluid);
         destroyCowStringData((char *)gluid.str24);
         destroyCowStringData((char *)gluid.str20);
         destroyCowStringData((char *)(uintptr_t)gluid.str18);
@@ -1827,12 +1856,12 @@ int savemanager::SaveGameManager::RestoreCloudSave(savemanager::SaveGameManager:
         if ( saveStatus != 0 )
         {
           status = saveStatus;
-          savemanager::SaveGameManager::EndLoad((FILE **)a1);
+          EndLoad();
           JsonValueStorage emptyJson;
           int emptyStr = 0;
           Json::Value::Construct((int)(uintptr_t)(&emptyJson), nullptr);
           g4_std::string::construct_from_cstr((int)(uintptr_t)(&emptyStr), (char *)&unk_1B15112, (int)(uintptr_t)(&allocTmp));
-          savemanager::SaveGameManager::EndSave((char *)a1, (int)(uintptr_t)(&emptyStr), (Json::Value::Self *)&emptyJson, 0, nullptr, nullptr);
+          EndSave(&emptyStr, (Json::Value::Self *)&emptyJson, false, nullptr, nullptr);
           destroyCowStringData((char *)(uintptr_t)emptyStr);
           Json::Value::Destroy((Json::Value::Self *)&emptyJson);
           free(bufData);
@@ -1846,13 +1875,13 @@ int savemanager::SaveGameManager::RestoreCloudSave(savemanager::SaveGameManager:
     int emptyStr = 0;
     Json::Value::Construct((int)(uintptr_t)(&emptyJson), nullptr);
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&emptyStr), (char *)&unk_1B15112, (int)(uintptr_t)(&allocTmp));
-    status = savemanager::SaveGameManager::EndSave((char *)a1, (int)(uintptr_t)(&emptyStr), (Json::Value::Self *)&emptyJson, 0, nullptr, nullptr);
+    status = EndSave(&emptyStr, (Json::Value::Self *)&emptyJson, false, nullptr, nullptr);
     destroyCowStringData((char *)(uintptr_t)emptyStr);
     Json::Value::Destroy((Json::Value::Self *)&emptyJson);
     if ( status != 0 )
-      savemanager::SaveGameManager::EndLoad((FILE **)a1);
+      EndLoad();
     else
-      status = savemanager::SaveGameManager::EndLoad((FILE **)a1);
+      status = EndLoad();
   }
 LABEL_CLEANUP:
   destroyCowStringData((char *)(uintptr_t)loadFnameStr);
@@ -1863,35 +1892,36 @@ LABEL_CLEANUP:
 // Function: savemanager::SaveGameManager::RestoreCloudSave  (binary VA: 0x1381330)
 // Original: savemanager::SaveGameManager::RestoreCloudSave
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::RestoreCloudSave(glwebtools::Thread::Self **a1, uint32_t *a2, char **a3, char a4, void *a5, void *a6)
+int savemanager::SaveGameManager::RestoreCloudSave(const void *a2, CloudSave *a3, bool a4, void *a5, void *a6)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1381330)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1381330)((uint32_t)(uintptr_t)this, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(a4 ? 1 : 0), (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::SaveGameManager::RestoreCustomerCareSave  (binary VA: 0x1381800)
 // Original: savemanager::SaveGameManager::RestoreCustomerCareSave
 // ----------------------------------------------------------------------------
-savemanager::CloudSave::Self * savemanager::SaveGameManager::RestoreCustomerCareSave(glwebtools::Thread::Self **a1, Json::Value::Self *a2, int a3, char a4, void *a5, void *a6)
+int savemanager::SaveGameManager::RestoreCustomerCareSave(Json::Value::Self *a2, void *a3, bool a4, void *a5, void *a6)
 {
-  return (savemanager::CloudSave::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1381800)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1381800)((uint32_t)(uintptr_t)this, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(a4 ? 1 : 0), (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::SaveGameManager::RestoreCloudSave  (binary VA: 0x1382810)
 // Original: savemanager::SaveGameManager::RestoreCloudSave
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::RestoreCloudSave(glwebtools::Thread::Self **a1, uint32_t *a2, int a3, char **a4, char a5, void *a6, void *a7)
+int savemanager::SaveGameManager::RestoreCloudSave(const void *a2, int32_t a3, const void *a4, bool a5, void *a6, void *a7)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1382810)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5, (uint32_t)(uintptr_t)a6, (uint32_t)(uintptr_t)a7);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1382810)((uint32_t)(uintptr_t)this, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(a5 ? 1 : 0), (uint32_t)(uintptr_t)a6, (uint32_t)(uintptr_t)a7);
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::SaveGameManager::GetFreeSpaceAvailableOnSeshat  (binary VA: 0x1383100)
 // Original: savemanager::SaveGameManager::GetFreeSpaceAvailableOnSeshat
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::GetFreeSpaceAvailableOnSeshat(savemanager::SaveGameManager::Self *self, int *a2, int *a3, int *a4)
+int savemanager::SaveGameManager::GetFreeSpaceAvailableOnSeshat(int32_t *a2, int32_t *a3, int32_t *a4)
 {
+  SaveGameManager *self = this;
   BaseJsonResponseVector responses{nullptr, nullptr, nullptr};
   *a2 = -1;
   *a3 = -1;
@@ -2050,9 +2080,9 @@ LABEL_CLEANUP:
 // Function: savemanager::SaveGameManager::Destroy  (binary VA: 0x1383860)
 // Original: savemanager::SaveGameManager::~SaveGameManager
 // ----------------------------------------------------------------------------
-void savemanager::SaveGameManager::Destroy(savemanager::SaveGameManager::Self *self)
+savemanager::SaveGameManager::~SaveGameManager()
 {
-  reinterpret_cast<void (*)(uint32_t)>(&g4r_1383860)((uint32_t)(uintptr_t)self);
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_1383860)((uint32_t)(uintptr_t)this);
 }
 
 // ----------------------------------------------------------------------------
@@ -2061,87 +2091,85 @@ void savemanager::SaveGameManager::Destroy(savemanager::SaveGameManager::Self *s
 // ----------------------------------------------------------------------------
 void savemanager::SaveGameManager::Release()
 {
-  savemanager::SaveGameManager::Self *v0;
-
-  v0 = (savemanager::SaveGameManager::Self *)(uintptr_t)(savemanager::SaveGameManager::s_instance);
-  if ( savemanager::SaveGameManager::s_instance != 0 )
+  SaveGameManager *v0 = SaveGameManager::s_instance;
+  if ( v0 != nullptr )
   {
-    savemanager::SaveGameManager::Destroy((savemanager::SaveGameManager::Self *)(uintptr_t)(savemanager::SaveGameManager::s_instance));
+    v0->~SaveGameManager();
     opDelete(v0);
   }
-  savemanager::SaveGameManager::s_instance = (uintptr_t)(uintptr_t)(nullptr);
+  SaveGameManager::s_instance = nullptr;
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::SaveGameManager::GetSaveFilePath  (binary VA: 0x13839d0)
 // Original: savemanager::SaveGameManager::GetSaveFilePath
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::GetSaveFilePath(int a1, void (***a2)(int *), int a3)
+G4StdStringSret savemanager::SaveGameManager::GetSaveFilePath(const void *fileName)
 {
-  savemanager::IStorageWrapper::GetFileWithPath(a1, a2, a3);
-  return a1;
+  return GetFileWithPath(fileName);
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::SaveGameManager::ResetCloud  (binary VA: 0x1383a20)
 // Original: savemanager::SaveGameManager::ResetCloud
 // ----------------------------------------------------------------------------
-char * savemanager::SaveGameManager::ResetCloud(savemanager::SaveGameManager::Self *self)
+int savemanager::SaveGameManager::ResetCloud()
 {
-  return (char *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1383a20)((uint32_t)(uintptr_t)self);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_1383a20)((uint32_t)(uintptr_t)this);
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::SaveGameManager::UploadSaveToCloud  (binary VA: 0x13840a0)
 // Original: savemanager::SaveGameManager::UploadSaveToCloud
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::UploadSaveToCloud(savemanager::SaveGameManager::Self *self, savemanager::CloudSave::Self *a2)
+int savemanager::SaveGameManager::UploadSaveToCloud(CloudSave *a2)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_13840a0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_13840a0)((uint32_t)(uintptr_t)this, (uint32_t)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::SaveGameManager::GetCloudSaves  (binary VA: 0x1385010)
 // Original: savemanager::SaveGameManager::GetCloudSaves
 // ----------------------------------------------------------------------------
-void * savemanager::SaveGameManager::GetCloudSaves(glwebtools::Thread::Self **a1, int *a2, int a3, char a4, void *a5, void *a6)
+int savemanager::SaveGameManager::GetCloudSaves(int32_t *a2, void *a3, bool a4, void *a5, void *a6)
 {
-  return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1385010)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1385010)((uint32_t)(uintptr_t)this, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(a4 ? 1 : 0), (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6);
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::SaveGameManager::PerformAsyncAction  (binary VA: 0x1385af0)
 // Original: savemanager::SaveGameManager::PerformAsyncAction
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::PerformAsyncAction(glwebtools::Thread::Self **self, uint32_t *a2)
+int savemanager::SaveGameManager::PerformAsyncAction(void *manager, void *action)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1385af0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1385af0)((uint32_t)(uintptr_t)manager, (uint32_t)(uintptr_t)action);
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::SaveGameManager::GenerateCustomerCareLink  (binary VA: 0x1386100)
 // Original: savemanager::SaveGameManager::GenerateCustomerCareLink
 // ----------------------------------------------------------------------------
-int savemanager::SaveGameManager::GenerateCustomerCareLink(int a1, int a2, int a3, int a4, char a5, int a6, int a7)
+int savemanager::SaveGameManager::GenerateCustomerCareLink(const void *a2, const void *a3, const void *a4, bool a5, int32_t a6, void *a7)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1386100)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6, (uint32_t)a7);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1386100)((uint32_t)(uintptr_t)this, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(a5 ? 1 : 0), (uint32_t)a6, (uint32_t)(uintptr_t)a7);
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::SavesStorageWrapper::GetStorageFilePath  (binary VA: 0x1387530)
 // Original: savemanager::SavesStorageWrapper::GetStorageFilePath
 // ----------------------------------------------------------------------------
-savemanager::SavesStorageWrapper::Self * savemanager::SavesStorageWrapper::GetStorageFilePath(savemanager::SavesStorageWrapper::Self *self)
+G4StdStringSret savemanager::SavesStorageWrapper::GetStorageFilePath()
 {
-  getSD_path((int)(uintptr_t)(self));
-  return self;
+  G4StdStringSret ret{};
+  getSD_path((int)(uintptr_t)(&ret));
+  return ret;
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::Console::Construct  (binary VA: 0x13876a0)
 // Original: savemanager::Console::Console
 // ----------------------------------------------------------------------------
-void savemanager::Console::Construct()
+savemanager::Console::Console()
 {
   ;
 }
@@ -2150,7 +2178,7 @@ void savemanager::Console::Construct()
 // Function: savemanager::Console::Destroy  (binary VA: 0x13876b0)
 // Original: savemanager::Console::~Console
 // ----------------------------------------------------------------------------
-void savemanager::Console::Destroy()
+savemanager::Console::~Console()
 {
   ;
 }
@@ -2159,90 +2187,73 @@ void savemanager::Console::Destroy()
 // Function: savemanager::Console::SetLogLevel  (binary VA: 0x13876c0)
 // Original: savemanager::Console::SetLogLevel
 // ----------------------------------------------------------------------------
-uint32_t * savemanager::Console::SetLogLevel()
+void savemanager::Console::SetLogLevel(unsigned int level)
 {
+  (void)level;
   savemanager::Console::m_logLevel[0] = 0;
-  return (uint32_t *)(savemanager::Console::m_logLevel);
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::Console::IncreaseIndent  (binary VA: 0x13876e0)
 // Original: savemanager::Console::IncreaseIndent
 // ----------------------------------------------------------------------------
-uint32_t * savemanager::Console::IncreaseIndent()
+void savemanager::Console::IncreaseIndent()
 {
-  uint32_t *result;
-
-  result = (uint32_t *)(savemanager::Console::m_logLevel);
   if ( savemanager::Console::m_logLevel[0] > 4u )
-  {
     ++savemanager::Console::m_indentLevel;
-    return (uint32_t *)(&savemanager::Console::m_indentLevel);
-  }
-  return result;
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::Console::DecreaseIndent  (binary VA: 0x1387700)
 // Original: savemanager::Console::DecreaseIndent
 // ----------------------------------------------------------------------------
-uint32_t * savemanager::Console::DecreaseIndent()
+void savemanager::Console::DecreaseIndent()
 {
-  uint32_t *result;
-
-  result = (uint32_t *)(savemanager::Console::m_logLevel);
   if ( savemanager::Console::m_logLevel[0] > 4u )
-  {
     --savemanager::Console::m_indentLevel;
-    return (uint32_t *)(&savemanager::Console::m_indentLevel);
-  }
-  return result;
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::Console::Print  (binary VA: 0x1387720)
 // Original: savemanager::Console::Print
 // ----------------------------------------------------------------------------
-uint32_t * savemanager::Console::Print(savemanager::Console::Self *self, char *format, ...)
+void savemanager::Console::Print(unsigned int level, const char *format, ...)
 {
   va_list g4_ap;
   va_start(g4_ap, format);
-  uint32_t *result;
-
-  result = (uint32_t *)(savemanager::Console::m_logLevel);
-  if ( savemanager::Console::m_logLevel[0] >= (unsigned int)(uintptr_t)(self) )
+  if ( savemanager::Console::m_logLevel[0] >= level )
   {
     vsnprintf(((char *)(&byte_2118E00)), 0x400u, format, g4_ap);
-    switch ( (unsigned int)(uintptr_t)(self) )
+    switch ( level )
     {
       case 0u:
-        result = (G4_PlatformLog(3, "[GLSG]", "%s", (const char *)(&byte_2118E00)), (uint32_t *)0);
+        G4_PlatformLog(3, "[GLSG]", "%s", (const char *)(&byte_2118E00));
         break;
       case 1u:
-        result = (G4_PlatformLog(7, "[GLSG]", "%s", (const char *)(&byte_2118E00)), (uint32_t *)0);
+        G4_PlatformLog(7, "[GLSG]", "%s", (const char *)(&byte_2118E00));
         break;
       case 2u:
-        result = (G4_PlatformLog(6, "[GLSG]", "%s", (const char *)(&byte_2118E00)), (uint32_t *)0);
+        G4_PlatformLog(6, "[GLSG]", "%s", (const char *)(&byte_2118E00));
         break;
       case 3u:
-        result = (G4_PlatformLog(5, "[GLSG]", "%s", (const char *)(&byte_2118E00)), (uint32_t *)0);
+        G4_PlatformLog(5, "[GLSG]", "%s", (const char *)(&byte_2118E00));
         break;
       case 4u:
-        result = (G4_PlatformLog(4, "[GLSG]", "%s", (const char *)(&byte_2118E00)), (uint32_t *)0);
+        G4_PlatformLog(4, "[GLSG]", "%s", (const char *)(&byte_2118E00));
         break;
       default:
-        result = (G4_PlatformLog(2, "[GLSG]", "%s", (const char *)(&byte_2118E00)), (uint32_t *)0);
+        G4_PlatformLog(2, "[GLSG]", "%s", (const char *)(&byte_2118E00));
         break;
     }
   }
-  return result;
+  va_end(g4_ap);
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::IStorageWrapper::CloseFile  (binary VA: 0x1387890)
 // Original: savemanager::IStorageWrapper::CloseFile
 // ----------------------------------------------------------------------------
-int savemanager::IStorageWrapper::CloseFile(int a1, FILE *stream)
+int savemanager::IStorageWrapper::CloseFile(FILE *stream)
 {
   return fclose(stream);
 }
@@ -2251,31 +2262,33 @@ int savemanager::IStorageWrapper::CloseFile(int a1, FILE *stream)
 // Function: savemanager::IStorageWrapper::char2pathString_t  (binary VA: 0x13878c0)
 // Original: savemanager::IStorageWrapper::char2pathString_t
 // ----------------------------------------------------------------------------
-int savemanager::IStorageWrapper::char2pathString_t(int a1, int a2, int a3)
+bool savemanager::IStorageWrapper::char2pathString_t(const void *src, void *dst)
 {
-  g4_std::string::assign_str(a3, a2);
-  return 1;
+  g4_std::string::assign_str((int)(uintptr_t)dst, (int)(uintptr_t)src);
+  return true;
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::IStorageWrapper::GetFileWithPath  (binary VA: 0x13878f0)
 // Original: savemanager::IStorageWrapper::GetFileWithPath
 // ----------------------------------------------------------------------------
-int savemanager::IStorageWrapper::GetFileWithPath(int a1, void (***a2)(int *), int a3)
+G4StdStringSret savemanager::IStorageWrapper::GetFileWithPath(const void *fileName)
 {
+  G4StdStringSret out;
+  int a1 = (int)(uintptr_t)&out;
   char allocTmp;
-  int basePath = 0;
+  G4StdStringSret basePathObj = GetStorageFilePath();
+  int basePath = (int)(uintptr_t)basePathObj.m_data;
   uint32_t *sepPath = &dword_213B814;
   int slashStr = 0;
 
-  reinterpret_cast<void (*)(void *, void *)>(**a2)(&basePath, a2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&slashStr), "/", (int)(uintptr_t)(&allocTmp));
-  char ok = savemanager::IStorageWrapper::char2pathString_t((int)(uintptr_t)(a2), (int)(uintptr_t)(&slashStr), (int)(uintptr_t)(&sepPath));
+  bool ok = char2pathString_t(&slashStr, &sepPath);
   destroyCowStringData((char *)(uintptr_t)slashStr);
-  if ( ok != 0 )
+  if ( ok )
   {
     uint32_t filePath = (uint32_t)(uintptr_t)(&dword_213B814);
-    if ( (uint8_t)savemanager::IStorageWrapper::char2pathString_t((int)(uintptr_t)(a2), a3, (int)(uintptr_t)(&filePath)) != 0 )
+    if ( char2pathString_t(fileName, &filePath) )
     {
       g4_std::string::append_str(&basePath, &sepPath);
       g4_std::string::append_str(&basePath, &filePath);
@@ -2293,21 +2306,20 @@ int savemanager::IStorageWrapper::GetFileWithPath(int a1, void (***a2)(int *), i
   }
   destroyCowStringData((char *)sepPath);
   destroyCowStringData((char *)(uintptr_t)basePath);
-  return a1;
+  return out;
 }
 
 // ----------------------------------------------------------------------------
 // Function: savemanager::IStorageWrapper::Remove  (binary VA: 0x1387ae0)
 // Original: savemanager::IStorageWrapper::Remove
 // ----------------------------------------------------------------------------
-int savemanager::IStorageWrapper::Remove(void (***a1)(int *), int a2)
+int savemanager::IStorageWrapper::Remove(const void *a2)
 {
   int result;
   char *v3;
   int v4;
-  char *filename;
-
-  savemanager::IStorageWrapper::GetFileWithPath((int)(uintptr_t)(&filename), a1, a2);
+  G4StdStringSret filenameObj = GetFileWithPath(a2);
+  char *filename = filenameObj.m_data;
   result = -1;
   v3 = filename;
   if ( *((uint32_t *)filename - 3) != 0 )
@@ -2328,20 +2340,19 @@ int savemanager::IStorageWrapper::Remove(void (***a1)(int *), int a2)
 // Function: savemanager::IStorageWrapper::Rename  (binary VA: 0x1387b70)
 // Original: savemanager::IStorageWrapper::Rename
 // ----------------------------------------------------------------------------
-int savemanager::IStorageWrapper::Rename(void (***a1)(int *), int a2, int a3)
+int savemanager::IStorageWrapper::Rename(const void *a2, const void *a3)
 {
   char *v3;
   int result;
   char *v5;
   union { int v6; int v7; };
-  alignas(8) char *old;
-  char *v9;
-
-  savemanager::IStorageWrapper::GetFileWithPath((int)(uintptr_t)(&old), a1, a2);
+  G4StdStringSret oldObj = GetFileWithPath(a2);
+  char *old = oldObj.m_data;
   v3 = old;
   if ( *((uint32_t *)old - 3) != 0 )
   {
-    savemanager::IStorageWrapper::GetFileWithPath((int)(uintptr_t)(&v9), a1, a3);
+    G4StdStringSret v9Obj = GetFileWithPath(a3);
+    char *v9 = v9Obj.m_data;
     result = -1;
     v5 = v9;
     if ( *((uint32_t *)v9 - 3) != 0 )
@@ -2378,21 +2389,20 @@ int savemanager::IStorageWrapper::Rename(void (***a1)(int *), int a2, int a3)
 // Function: savemanager::IStorageWrapper::OpenFile  (binary VA: 0x1387c90)
 // Original: savemanager::IStorageWrapper::OpenFile
 // ----------------------------------------------------------------------------
-FILE * savemanager::IStorageWrapper::OpenFile(void (***a1)(int *), int a2, int a3)
+FILE * savemanager::IStorageWrapper::OpenFile(const void *a2, const void *a3)
 {
   char *v3;
   FILE *v4;
   char *v5;
-  alignas(8) char *filename;
+  G4StdStringSret filenameObj = GetFileWithPath(a2);
+  char *filename = filenameObj.m_data;
   char *modes;
-
-  savemanager::IStorageWrapper::GetFileWithPath((int)(uintptr_t)(&filename), a1, a2);
   v3 = filename;
   if ( *((uint32_t *)filename - 3) != 0 )
   {
     v4 = nullptr;
     modes = (char *)&dword_213B814;
-    if ( (uint8_t)savemanager::IStorageWrapper::char2pathString_t((int)(uintptr_t)(a1), a3, (int)(uintptr_t)(&modes)) != 0 )
+    if ( char2pathString_t(a3, &modes) )
       v4 = fopen(filename, modes);
     v5 = modes - 12;
     if ( modes - 12 != (char *)dword_213B808
@@ -2415,15 +2425,14 @@ FILE * savemanager::IStorageWrapper::OpenFile(void (***a1)(int *), int a2, int a
 // Function: savemanager::IStorageWrapper::GetFileSize  (binary VA: 0x1387d90)
 // Original: savemanager::IStorageWrapper::GetFileSize
 // ----------------------------------------------------------------------------
-int savemanager::IStorageWrapper::GetFileSize(void (***a1)(int *), int a2, __off_t *a3)
+int savemanager::IStorageWrapper::GetFileSize(const void *a2, __off_t *a3)
 {
   int result;
   char *v4;
   struct stat buf;
   int v5;
-  char *file;
-
-  savemanager::IStorageWrapper::GetFileWithPath((int)(uintptr_t)(&file), a1, a2);
+  G4StdStringSret fileObj = GetFileWithPath(a2);
+  char *file = fileObj.m_data;
   result = -1;
   v4 = file;
   if ( *((uint32_t *)file - 3) != 0 )
@@ -2446,9 +2455,9 @@ int savemanager::IStorageWrapper::GetFileSize(void (***a1)(int *), int a2, __off
 // Function: savemanager::IStorageWrapper::char2pathString_t  (binary VA: 0x1387e40)
 // Original: savemanager::IStorageWrapper::char2pathString_t
 // ----------------------------------------------------------------------------
-int savemanager::IStorageWrapper::char2pathString_t(int a1, const char **a2, int a3)
+bool savemanager::IStorageWrapper::char2pathString_t(const char **a2, WStringSlot *a3)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1387e40)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
+  return reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1387e40)((uint32_t)(uintptr_t)this, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)a3) != 0;
 }
 
 

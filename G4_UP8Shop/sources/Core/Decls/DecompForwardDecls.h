@@ -1840,14 +1840,9 @@ namespace pugi {
   } // namespace xml_node
 } // namespace pugi
 namespace savemanager {
-  struct Self { uint8_t opaque[256]; };
-  namespace CloudSave {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace CloudSave
-  namespace Console {
-    struct Self { uint8_t opaque[256]; };
-  } // namespace Console
+  class SaveGameManager;
 } // namespace savemanager
+int sub_6F32A0(long double a1, savemanager::SaveGameManager *a2);
 namespace sociallib {
   struct Self { uint8_t opaque[256]; };
   namespace GLSocialLib_ConnectionChecker {
@@ -8790,39 +8785,6 @@ namespace pugi {
     uint32_t * first_child(uint32_t *a1, int a2);
   } // namespace xml_node
 } // namespace pugi
-namespace savemanager {
-  namespace CloudSave {
-    savemanager::CloudSave::Self * Construct(savemanager::CloudSave::Self *self);
-    savemanager::CloudSave::Self * Construct(savemanager::CloudSave::Self *self, const savemanager::CloudSave::Self *a2);
-    savemanager::CloudSave::Self * opAssign(char **self, char **a2);
-    savemanager::CloudSave::Self * SetTimeStamp(savemanager::CloudSave::Self *self, int a2);
-    int AddData(int a1, int a2);
-    int SetGLUID(savemanager::CloudSave::Self *self, const gaia::GLUID::Self *a2);
-    int SetSaveVersion(int a1, int a2);
-    char * GetSaveVersion(savemanager::CloudSave::Self *self);
-    int GetTimeStamp(savemanager::CloudSave::Self *self);
-    char * GetData(savemanager::CloudSave::Self *self);
-    int SetDescription(int a1, int a2);
-    char * GetDescription(savemanager::CloudSave::Self *self);
-    char * GetGameSpecificData(savemanager::CloudSave::Self *self);
-    int GetSeshatFileKey(savemanager::CloudSave::Self *self);
-    char * GetAllSeshatFileKeys(savemanager::CloudSave::Self *self);
-    savemanager::CloudSave::Self * GetGLUID(savemanager::CloudSave::Self *self, uint32_t *a2);
-    int GetDataLength(savemanager::CloudSave::Self *self);
-    void Destroy(void **self);
-    char * SetSeshatFileKey(int *a1, int a2);
-  } // namespace CloudSave
-  namespace Console {
-    extern uintptr_t m_indentLevel;
-    extern uintptr_t m_logLevel[64];
-    void Construct();
-    void Destroy();
-    uint32_t * SetLogLevel();
-    uint32_t * IncreaseIndent();
-    uint32_t * DecreaseIndent();
-    uint32_t * Print(savemanager::Console::Self *self, char *format, ...);
-  } // namespace Console
-} // namespace savemanager
 namespace sociallib {
   namespace GLSocialLib_ConnectionChecker {
     int isInternetConnectionPresent();
@@ -38562,9 +38524,6 @@ namespace iap { namespace TransactionManager {
 namespace iap { namespace TransactionManager { namespace CreationSettings {
   template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, iap::TransactionManager::CreationSettings::Self *>::value && g4_can_pass<A2, const glwebtools::CustomAttribute::Self *>::value), int>::type = 0> inline int Update(A1 a1, A2 a2) { return iap::TransactionManager::CreationSettings::Update(g4_arg_cast<iap::TransactionManager::CreationSettings::Self *>(a1), g4_arg_cast<const glwebtools::CustomAttribute::Self *>(a2)); }
 } } }
-namespace savemanager { namespace Console {
-  template <typename A1, typename A2> inline uint32_t * SetLogLevel(A1, A2) { return savemanager::Console::SetLogLevel(); }
-} }
 namespace vox { namespace AmbienceInternal {
   template <typename A1, typename std::enable_if<!(g4_can_pass<A1, vox::AmbienceInternal::Self *>::value), int>::type = 0> inline int AddAmbiences(A1 a1) { return vox::AmbienceInternal::AddAmbiences(g4_arg_cast<vox::AmbienceInternal::Self *>(a1)); }
 } }

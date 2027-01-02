@@ -1,7 +1,7 @@
 #include "GrapherLegacyDecls.h"
 #include "VoxLegacyDecls.h"
 #include "gameswf/GameSwfLegacyDecls.h"
-#include "savemanager/SaveManagerLegacyDecls.h"
+#include "savemanager/SaveManagerTypes.h"
 #include "Game/CoreStates/Wave24GameManagers.h"
 #include "TU19_VFXAndXmlDataSchemas.h"
 #include "Game/AI/TemplateManagers.h"
@@ -8818,7 +8818,8 @@ void sub_AADFB0(int a1)
     }
     else if ( v3 == 2 )
     {
-      GameSpecificData = (g4_cxa_guard_t *)savemanager::CloudSave::GetGameSpecificData(*(savemanager::CloudSave::Self **)(v1[3] + 4 * v1[6]));
+      GameSpecificData = reinterpret_cast<g4_cxa_guard_t *>(const_cast<savemanager::JsonValueRaw *>(
+          (*reinterpret_cast<savemanager::CloudSave **>(v1[3] + 4 * v1[6]))->GetGameSpecificData()));
       v13 = (char *)(uintptr_t)(off_20BAF74[0]);
       v4 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)GameSpecificData, (char *)"inventory");
       v5 = (Json::Value::Self *)Json::Value::opIndex(v4, v13);
@@ -9240,7 +9241,7 @@ int sub_AAF940(int a1, gaia::BaseJSONServiceResponse::Self *a2, char a3)
 int sub_AAFA40(void *a1_raw)
 {
   uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
-  savemanager::SaveGameManager::Self *Instance;
+  savemanager::SaveGameManager *Instance;
   int v2;
   uint32_t *v4;
   uint32_t *v5;
@@ -9251,14 +9252,13 @@ int sub_AAFA40(void *a1_raw)
 
   v9[0] = (int)(uintptr_t)(&dword_213B814);
   *(uint8_t *)(a1 + 868) = 1;
-  Instance = (savemanager::SaveGameManager::Self *)savemanager::SaveGameManager::GetInstance((savemanager::SaveGameManager::Self *)v8);
-  v2 = (int)(uintptr_t)(savemanager::SaveGameManager::RestoreCustomerCareSave(
-         Instance,
+  Instance = savemanager::SaveGameManager::GetInstance();
+  v2 = Instance->RestoreCustomerCareSave(
          (Json::Value::Self *)(a1 + 40),
-         (int)(uintptr_t)(v9),
-         1,
-         (int)(uintptr_t)(sub_A9B710),
-         a1));
+         v9,
+         true,
+         reinterpret_cast<void *>(sub_A9B710),
+         a1);
   if ( v2 != 0 )
   {
     *(uint8_t *)(a1 + 869) = 1;
@@ -9336,11 +9336,11 @@ unsigned int sub_AAFCE0(int a1)
     TimeStamp = 0;
     do
     {
-      Description = (int)(uintptr_t)(savemanager::CloudSave::GetDescription(*(savemanager::CloudSave::Self **)(v1 + 4 * v2)));
+      Description = (int)(uintptr_t)((*reinterpret_cast<savemanager::CloudSave **>(v1 + 4 * v2))->GetDescription());
       g4_std::string::construct_copy(v7, Description);
-      if ( savemanager::CloudSave::GetTimeStamp(*(savemanager::CloudSave::Self **)(*(uint32_t *)(a1 + 12) + 4 * v2)) > TimeStamp )
+      if ( (*reinterpret_cast<savemanager::CloudSave **>(*(uint32_t *)(a1 + 12) + 4 * v2))->GetTimeStamp() > TimeStamp )
       {
-        TimeStamp = savemanager::CloudSave::GetTimeStamp(*(savemanager::CloudSave::Self **)(*(uint32_t *)(a1 + 12) + 4 * v2));
+        TimeStamp = (*reinterpret_cast<savemanager::CloudSave **>(*(uint32_t *)(a1 + 12) + 4 * v2))->GetTimeStamp();
         v6 = v2;
       }
       ++v2;

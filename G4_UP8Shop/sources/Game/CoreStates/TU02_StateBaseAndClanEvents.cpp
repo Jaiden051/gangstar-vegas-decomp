@@ -4,7 +4,7 @@
 #include "gameswf/GameSwfLegacyDecls.h"
 #include "iap/IapLegacyDecls.h"
 #include "oi/OiLegacyDecls.h"
-#include "savemanager/SaveManagerLegacyDecls.h"
+#include "savemanager/SaveManagerTypes.h"
 #include "Game/CoreStates/Wave30MiscAndFunctors.h"
 #include "Game/Online/OnlineClanAndVip.h"
 #include "Game/Online/OnlineManagers.h"
@@ -15192,7 +15192,7 @@ LABEL_12:
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), v19, (int)(uintptr_t)(&v14_alloc[3]));
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), v15, (int)(uintptr_t)(&v13_alloc));
     format = &v16;
-    savemanager::SaveGameManager::Initialize(v7);
+    reinterpret_cast<savemanager::SaveGameManager *>(static_cast<uintptr_t>(v7))->Initialize();
     g4_std::string::Destroy(&v16);
     g4_std::string::Destroy(&v15);
   }
