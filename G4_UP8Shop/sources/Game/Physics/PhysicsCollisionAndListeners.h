@@ -75,11 +75,23 @@ public:
 
     static void VerifyLayout();
 
-    uint32_t        m_userDataOrFlags;                                  // +0x04
+    void           *m_userData;                                         // +0x04
     G4CowStringSlot m_name08;                                           // +0x08
     G4CowStringSlot m_name0C;                                           // +0x0c
     G4VectorRaw     m_boxes;                                            // +0x10..+0x1b (std::vector<PhysicsBox>)
-    uint32_t        m_bodyParams1C[30];                                 // +0x1c..+0x93
+    uint8_t         m_waterCInfo[24];                                   // +0x1c..+0x33 (passed to CreateWaterEnvironment)
+    bool            m_bodyFlag34;                                       // +0x34
+    bool            m_collisionEnabled;                                 // +0x35 (+2 implicit pad)
+    uint32_t        m_collisionFilterInfo;                              // +0x38
+    float           m_absorptionFactor;                                 // +0x3c
+    float           m_restitutionFactor;                                // +0x40
+    G4Vec3f         m_initialPosition;                                  // +0x44..+0x4f
+    G4Quatf         m_initialRotation;                                  // +0x50..+0x5f
+    float           m_mass;                                             // +0x60
+    float           m_restitution;                                      // +0x64
+    float           m_friction;                                         // +0x68
+    uint32_t        m_pad6C[7];                                         // +0x6c..+0x87 (init {0,0,0}, {1,1,1}, 1.0f)
+    G4Vec3f         m_defaultPosition;                                  // +0x88..+0x93
 };
 
 // Character physics body CInfo (original: PhysicsCharacterBodyCInfo / TU06/TU17,
@@ -503,15 +515,24 @@ public:
 
     static void VerifyLayout();
 
-    uint32_t            m_fields04[5];                                      // +0x04..+0x17
+    float               m_coastTimer;                                       // +0x04
+    float               m_prevCoastTimer;                                   // +0x08
+    float               m_coastDuration;                                    // +0x0c
+    float               m_coastBoostStep;                                   // +0x10
+    float               m_coastBoostRemaining;                              // +0x14
     void               *m_vehicleInstance;                                  // +0x18 (hkpVehicleInstance*)
     uint32_t            m_wheelBlock1C[16];                                 // +0x1c..+0x5b (64 B zeroed)
     uint32_t            m_wheelBlock5C[16];                                 // +0x5c..+0x9b (64 B zeroed)
     int8_t              m_flag9C;                                           // +0x9c (-1; +3 pad)
-    uint32_t            m_fieldsA0[6];                                      // +0xa0..+0xb7
+    float               m_pidSteerOut;                                      // +0xa0
+    float               m_pidThrottleOut;                                   // +0xa4
+    float               m_pidSteerPrevErr;                                  // +0xa8
+    float               m_pidThrottlePrevErr;                               // +0xac
+    float               m_pidSteerIntegral;                                 // +0xb0
+    float               m_pidThrottleIntegral;                              // +0xb4
     PhysicsVehicleBody *m_ownerVehicleBody;                                 // +0xb8
     G4CowStringSlot     m_nameBC;                                           // +0xbc (destroyed in D1)
     uint32_t            m_fieldsC0[5];                                      // +0xc0..+0xd3
-    bool                m_flagD4;                                           // +0xd4 (+3 pad)
+    bool                m_driverActiveNoHandbrake;                          // +0xd4 (+3 pad)
     uint32_t            m_tailD8[2];                                        // +0xd8..+0xdf (total 224 B)
 };

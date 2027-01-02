@@ -15,10 +15,16 @@ void Projectile::VerifyLayout()
     static_assert(sizeof(Projectile) == 0x288, "Projectile size mismatch");
     static_assert(alignof(Projectile) == 4, "Projectile align mismatch");
     static_assert(offsetof(Projectile, m_flag230) == 0x230, "Projectile::m_flag230 offset mismatch");
+    static_assert(offsetof(Projectile, m_projectileOID) == 0x234, "Projectile::m_projectileOID offset mismatch");
+    static_assert(offsetof(Projectile, m_damageFilterFlags) == 0x238, "Projectile::m_damageFilterFlags offset mismatch");
+    static_assert(offsetof(Projectile, m_weaponSlot) == 0x23c, "Projectile::m_weaponSlot offset mismatch");
     static_assert(offsetof(Projectile, m_state24C) == 0x24c, "Projectile::m_state24C offset mismatch");
     static_assert(offsetof(Projectile, m_ownedBuf250) == 0x250, "Projectile::m_ownedBuf250 offset mismatch");
     static_assert(offsetof(Projectile, m_ownedBuf254) == 0x254, "Projectile::m_ownedBuf254 offset mismatch");
-    static_assert(offsetof(Projectile, m_handle278) == 0x278, "Projectile::m_handle278 offset mismatch");
+    static_assert(offsetof(Projectile, m_fuseTime) == 0x258, "Projectile::m_fuseTime offset mismatch");
+    static_assert(offsetof(Projectile, m_explodeOnImpact) == 0x25c, "Projectile::m_explodeOnImpact offset mismatch");
+    static_assert(offsetof(Projectile, m_field260) == 0x260, "Projectile::m_field260 offset mismatch");
+    static_assert(offsetof(Projectile, m_owner) == 0x278, "Projectile::m_owner offset mismatch");
     static_assert(offsetof(Projectile, m_vfxHandle) == 0x284, "Projectile::m_vfxHandle offset mismatch");
 }
 
@@ -30,24 +36,24 @@ void Projectile::VerifyLayout()
 Projectile::Projectile(const char *className)
     : GameObject(className)
     , m_flag230(false)
-    , m_field234(-1)
-    , m_field238(0)
-    , m_field23C(-1)
+    , m_projectileOID(-1)
+    , m_damageFilterFlags(0)
+    , m_weaponSlot(-1)
     , m_field240(0)
     , m_field244(0)
     , m_field248(0)
     , m_state24C(4)
     , m_ownedBuf250(nullptr)
     , m_ownedBuf254(nullptr)
-    , m_field258(0)
-    , m_field25C(0)
+    , m_fuseTime(0.0f)
+    , m_explodeOnImpact(false)
     , m_field260(0)
     , m_field264(0)
     , m_field268(0)
     , m_field26C(0)
     , m_field270(0)
     , m_field274(0)
-    , m_handle278{ nullptr }
+    , m_owner{ nullptr }
     , m_handle27C{ nullptr }
     , m_handle280{ nullptr }
     , m_vfxHandle{ nullptr }
@@ -121,12 +127,12 @@ Projectile::~Projectile()
     }
     m_handle27C.ptr = nullptr;
 
-    if (m_handle278.ptr != nullptr)
+    if (m_owner.ptr != nullptr)
     {
-        sub_5459F0(&m_handle278,
-                   reinterpret_cast<uint8_t *>(m_handle278.ptr) + 16);
+        sub_5459F0(&m_owner,
+                   reinterpret_cast<uint8_t *>(m_owner.ptr) + 16);
     }
-    m_handle278.ptr = nullptr;
+    m_owner.ptr = nullptr;
     // Base ~GameObject() runs automatically.
 }
 

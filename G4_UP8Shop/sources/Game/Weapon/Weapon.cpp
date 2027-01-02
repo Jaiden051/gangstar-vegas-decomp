@@ -29,12 +29,20 @@ void Weapon::VerifyLayout()
     static_assert(sizeof(WeaponVFXData) == 24, "WeaponVFXData size mismatch");
     static_assert(sizeof(WeaponSoundData) == 36, "WeaponSoundData size mismatch");
     static_assert(sizeof(WeaponShootData) == 20, "WeaponShootData size mismatch");
+    static_assert(sizeof(WeaponAimData) == 112, "WeaponAimData size mismatch");
+    static_assert(alignof(WeaponAimData) == 4, "WeaponAimData align mismatch");
+    static_assert(offsetof(WeaponAimData, m_scale) == 0x6c, "WeaponAimData::m_scale offset mismatch");
     static_assert(sizeof(Weapon) == 0x3d8, "Weapon size mismatch");
     static_assert(alignof(Weapon) == 4, "Weapon align mismatch");
     static_assert(offsetof(Weapon, m_femaleAnimationSet) == 0x1cc, "Weapon::m_femaleAnimationSet offset mismatch");
+    static_assert(offsetof(Weapon, m_weaponSlotIndex) == 0x1ec, "Weapon::m_weaponSlotIndex offset mismatch");
     static_assert(offsetof(Weapon, m_clipSize) == 0x1f8, "Weapon::m_clipSize offset mismatch");
     static_assert(offsetof(Weapon, m_maxAmmo) == 0x20c, "Weapon::m_maxAmmo offset mismatch");
     static_assert(offsetof(Weapon, m_clip) == 0x21c, "Weapon::m_clip offset mismatch");
+    static_assert(offsetof(Weapon, m_invConeZoomTime) == 0x22c, "Weapon::m_invConeZoomTime offset mismatch");
+    static_assert(offsetof(Weapon, m_damagePerPellet) == 0x238, "Weapon::m_damagePerPellet offset mismatch");
+    static_assert(offsetof(Weapon, m_npcDamagePerPellet) == 0x23c, "Weapon::m_npcDamagePerPellet offset mismatch");
+    static_assert(offsetof(Weapon, m_lastShootTimeMs) == 0x28c, "Weapon::m_lastShootTimeMs offset mismatch");
     static_assert(offsetof(Weapon, m_holder) == 0x298, "Weapon::m_holder offset mismatch");
     static_assert(offsetof(Weapon, m_mountedType) == 0x2ac, "Weapon::m_mountedType offset mismatch");
     static_assert(offsetof(Weapon, m_vfxBehavior) == 0x308, "Weapon::m_vfxBehavior offset mismatch");
@@ -44,7 +52,7 @@ void Weapon::VerifyLayout()
     static_assert(offsetof(Weapon, m_shootBehavior) == 0x34c, "Weapon::m_shootBehavior offset mismatch");
     static_assert(offsetof(Weapon, m_shootData) == 0x350, "Weapon::m_shootData offset mismatch");
     static_assert(offsetof(Weapon, m_aimBehavior) == 0x364, "Weapon::m_aimBehavior offset mismatch");
-    static_assert(offsetof(Weapon, m_aimDataOwner) == 0x368, "Weapon::m_aimDataOwner offset mismatch");
+    static_assert(offsetof(Weapon, m_aimData) == 0x368, "Weapon::m_aimData offset mismatch");
 }
 
 // ============================================================================
@@ -63,7 +71,7 @@ Weapon::Weapon(const char *className)
     m_blocksAnimationSet = 0;
     m_playerAnimationSet = 0;
     m_playerCoverAnimationSet = 0;
-    m_field1EC = -1;
+    m_weaponSlotIndex = -1;
     m_weaponInfoID = 0;
     m_weaponCategory = 0;
 
@@ -75,12 +83,12 @@ Weapon::Weapon(const char *className)
     m_angle = 0.0f;
     sub_BDECE0(&m_clip, 0);
     m_radius = 0.0f;
-    m_field228[0] = 0;
-    m_field228[1] = 0;
+    m_field228 = 0;
+    m_invConeZoomTime = 0.0f;
     m_coneZoomTime = 0.0f;
     m_pellets = 0;
-    m_field238[0] = 0;
-    m_field238[1] = 0;
+    m_damagePerPellet = 0;
+    m_npcDamagePerPellet = 0;
     m_damage = 0;
     m_npcDamage = 0;
     m_collisionVelocityModifier = 0.0f;
@@ -100,7 +108,7 @@ Weapon::Weapon(const char *className)
     m_meleeRange = 0.0f;
     m_targetingRange = 0.0f;
     m_threatFactor = 0;
-    m_field28C = 0;
+    m_lastShootTimeMs = 0;
     m_weaponReloadTime = 0;
     m_field294 = 0;
     m_holder.ptr = nullptr;
@@ -148,15 +156,15 @@ Weapon::Weapon(const char *className)
     m_shootData.m_mountedWeaponID = -1;
 
     m_aimBehavior = nullptr;
-    m_aimDataOwner = ResolveLevelObjectOwner(this);
-    m_field36C[1] = 0;
-    m_field36C[2] = 0;
-    m_field36C[4] = 0;
-    m_field36C[5] = 0;
-    m_field36C[6] = static_cast<uint32_t>(-1);
-    m_field36C[7] = 0xFF000000u;
-    m_field36C[8] = 0xFF000000u;
-    m_field36C[20] = 0;
+    m_aimData.m_owner = ResolveLevelObjectOwner(this);
+    m_aimData.m_minCone = 0.0f;
+    m_aimData.m_maxCone = 0.0f;
+    m_aimData.m_bulletForce = 0;
+    m_aimData.m_bulletTraceWidth = 0;
+    m_aimData.m_bulletTraceImpactVFX = -1;
+    m_aimData.m_bulletTraceHeadColor = 0xFF000000u;
+    m_aimData.m_bulletTraceTailColor = 0xFF000000u;
+    m_aimData.m_shotConeGain = 0.0f;
 }
 
 // Binary VA: 0x5ce4c0 (D1) / 0x5ce630 (D0) + -12 thunks (0x5ce4b0 / 0x5ce620)

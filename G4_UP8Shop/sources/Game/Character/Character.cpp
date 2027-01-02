@@ -64,7 +64,20 @@ void CharacterAnimator::VerifyLayout()
     static_assert(offsetof(CharacterAnimator, m_ownerHandleA) == 0x014, "CharacterAnimator::m_ownerHandleA");
     static_assert(offsetof(CharacterAnimator, m_animEventVptr) == 0x018, "CharacterAnimator::m_animEventVptr");
     static_assert(offsetof(CharacterAnimator, m_ownerHandleB) == 0x020, "CharacterAnimator::m_ownerHandleB");
+    static_assert(sizeof(CharacterAnimRequest) == 0x2c, "CharacterAnimRequest size mismatch");
+    static_assert(alignof(CharacterAnimRequest) == 4, "CharacterAnimRequest align mismatch");
+    static_assert(offsetof(CharacterAnimRequest, m_actionId) == 0x18, "CharacterAnimRequest::m_actionId");
+    static_assert(offsetof(CharacterAnimRequest, m_flag28) == 0x28, "CharacterAnimRequest::m_flag28");
     static_assert(offsetof(CharacterAnimator, m_animSlots) == 0x024, "CharacterAnimator::m_animSlots");
+    static_assert(offsetof(CharacterAnimator, m_animBlendState88) == 0x088, "CharacterAnimator::m_animBlendState88");
+    static_assert(offsetof(CharacterAnimator, m_animGraphController) == 0x08c, "CharacterAnimator::m_animGraphController");
+    static_assert(offsetof(CharacterAnimator, m_activeLayerIdx) == 0x090, "CharacterAnimator::m_activeLayerIdx");
+    static_assert(offsetof(CharacterAnimator, m_pendingAnimRequest) == 0x094, "CharacterAnimator::m_pendingAnimRequest");
+    static_assert(offsetof(CharacterAnimator, m_currentAnimRequest) == 0x0c0, "CharacterAnimator::m_currentAnimRequest");
+    static_assert(offsetof(CharacterAnimator, m_nextAnimRequest) == 0x0ec, "CharacterAnimator::m_nextAnimRequest");
+    static_assert(offsetof(CharacterAnimator, m_auxAnimRequest3) == 0x118, "CharacterAnimator::m_auxAnimRequest3");
+    static_assert(offsetof(CharacterAnimator, m_auxAnimRequest4) == 0x144, "CharacterAnimator::m_auxAnimRequest4");
+    static_assert(offsetof(CharacterAnimator, m_layerTail170) == 0x170, "CharacterAnimator::m_layerTail170");
     static_assert(offsetof(CharacterAnimator, m_flag1F4) == 0x1f4, "CharacterAnimator::m_flag1F4");
 }
 
@@ -121,17 +134,46 @@ void Character::VerifyLayout()
     static_assert(sizeof(Character::m_embeddedPathStorage) == 0x230, "Character::m_embeddedPathStorage size");
     static_assert(offsetof(Character, m_physicsCharacterBody) == 0x72c, "Character::m_physicsCharacterBody");
     static_assert(offsetof(Character, m_vehicle) == 0x730, "Character::m_vehicle");
+    static_assert(offsetof(Character, m_interactionTargetHandle) == 0x734, "Character::m_interactionTargetHandle");
     static_assert(offsetof(Character, m_charStateFlagsLo) == 0x750, "Character::m_charStateFlagsLo");
+    static_assert(offsetof(Character, m_isInCover) == 0x7b0, "Character::m_isInCover");
     static_assert(offsetof(Character, m_nearbyCover) == 0x7e8, "Character::m_nearbyCover");
+    static_assert(offsetof(Character, m_coverInaccuracy) == 0x8c4, "Character::m_coverInaccuracy");
     static_assert(offsetof(Character, m_spawnType) == 0x918, "Character::m_spawnType");
+    static_assert(offsetof(Character, m_isInCombatPose) == 0x920, "Character::m_isInCombatPose");
+    static_assert(offsetof(Character, m_isAnimLockedOrRagdoll) == 0x935, "Character::m_isAnimLockedOrRagdoll");
+    static_assert(offsetof(Character, m_onDeathVFX) == 0x970, "Character::m_onDeathVFX");
+    static_assert(offsetof(Character, m_meleeStrikes) == 0x9c8, "Character::m_meleeStrikes");
+    static_assert(offsetof(Character, m_inAirDragAirResistCoef) == 0xacc, "Character::m_inAirDragAirResistCoef");
+    static_assert(offsetof(Character, m_inWaterMinDepth) == 0xad4, "Character::m_inWaterMinDepth");
+    static_assert(offsetof(Character, m_skydivingGlidingAcceleration) == 0xadc, "Character::m_skydivingGlidingAcceleration");
+    static_assert(offsetof(Character, m_skydivingDragInverse) == 0xb04, "Character::m_skydivingDragInverse");
     static_assert(offsetof(Character, m_parachuteObj) == 0xb20, "Character::m_parachuteObj");
+    static_assert(offsetof(Character, m_statCounterKill) == 0xb2c, "Character::m_statCounterKill");
     static_assert(offsetof(Character, m_sunOcclusion) == 0xc38, "Character::m_sunOcclusion");
     static_assert(offsetof(Character, m_speed) == 0xc64, "Character::m_speed");
     static_assert(offsetof(Character, m_desiredSpeed) == 0xc68, "Character::m_desiredSpeed");
     static_assert(offsetof(Character, m_desiredVelocity) == 0xc6c, "Character::m_desiredVelocity");
+    static_assert(offsetof(Character, m_isCrouching) == 0xc81, "Character::m_isCrouching");
+    static_assert(offsetof(Character, m_portrait) == 0xd38, "Character::m_portrait");
     static_assert(offsetof(Character, m_wasAttackedThisFrame) == 0xd55, "Character::m_wasAttackedThisFrame");
     static_assert(offsetof(Character, m_lastDamageFilter) == 0xd58, "Character::m_lastDamageFilter");
+    static_assert(offsetof(Character, m_doorIndex) == 0xe64, "Character::m_doorIndex");
+    static_assert(offsetof(Character, m_seatIndex) == 0xe68, "Character::m_seatIndex");
+    static_assert(offsetof(Character, m_lockedAnimActionId) == 0xea0, "Character::m_lockedAnimActionId");
+    static_assert(offsetof(Character, m_animLockActive) == 0xea4, "Character::m_animLockActive");
+    static_assert(offsetof(Character, m_animLockInterruptible) == 0xea5, "Character::m_animLockInterruptible");
+    static_assert(offsetof(Character, m_fallDuration) == 0xec4, "Character::m_fallDuration");
+    static_assert(offsetof(Character, m_alwaysVisibleInVehicle) == 0xed8, "Character::m_alwaysVisibleInVehicle");
+    static_assert(offsetof(Character, m_movementState) == 0xedc, "Character::m_movementState");
+    static_assert(offsetof(Character, m_enterVehicleTask) == 0xf78, "Character::m_enterVehicleTask");
+    static_assert(offsetof(Character, m_enterVehicleTimeout) == 0xf7c, "Character::m_enterVehicleTimeout");
     static_assert(offsetof(Character, m_isAttacked) == 0x1040, "Character::m_isAttacked");
+    static_assert(offsetof(Character, m_targetVehicleHandle) == 0x1098, "Character::m_targetVehicleHandle");
+    static_assert(offsetof(Character, m_vehicleInteractFlags) == 0x109c, "Character::m_vehicleInteractFlags");
+    static_assert(offsetof(Character, m_ragdollInstance) == 0x1310, "Character::m_ragdollInstance");
+    static_assert(offsetof(Character, m_ragdollImpulseDuration) == 0x1360, "Character::m_ragdollImpulseDuration");
+    static_assert(offsetof(Character, m_ragdollImpulseTimer) == 0x1364, "Character::m_ragdollImpulseTimer");
     static_assert(offsetof(Character, m_flag1372) == 0x1372, "Character::m_flag1372");
 }
 

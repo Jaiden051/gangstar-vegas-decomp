@@ -195,5 +195,5 @@ public:
     LevelObject          *m_loNext;                 // +0x1bc (444)
     LevelObject          *m_loPrev;                 // +0x1c0 (448)
     G4Handle<Character>   m_attacker;               // +0x1c4 (452)
-    uint32_t              m_field1C8;               // +0x1c8 (456)
+    int32_t               m_pendingExplosionKills;  // +0x1c8 (456)
 };

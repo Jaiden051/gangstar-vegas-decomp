@@ -56,10 +56,10 @@ int32_t floatBits(float v)
 void initDriverInput(G4DriverInputInfoRaw &d)
 {
     std::memset(&d, 0, sizeof(d));
-    d.m_float18 = 0.45f;
-    d.m_float1C = 0.50f;
-    d.m_float20 = 0.01f;
-    d.m_flag24 = true;
+    d.m_pidKp = 0.45f;
+    d.m_pidKi = 0.50f;
+    d.m_pidKd = 0.002f;
+    d.m_hasDriver = true;
 }
 
 G4Mat4f makeIdentityMat4()
@@ -85,6 +85,12 @@ void PhysicsVehicleBody::VerifyLayout()
     };
     static_assert(sizeof(G4DriverInputInfoRaw) == 0x34, "G4DriverInputInfoRaw size mismatch");
     static_assert(alignof(G4DriverInputInfoRaw) == 4, "G4DriverInputInfoRaw align mismatch");
+    static_assert(offsetof(G4DriverInputInfoRaw, m_handbrake) == 0x14, "G4DriverInputInfoRaw::m_handbrake");
+    static_assert(offsetof(G4DriverInputInfoRaw, m_usePidSmoothing) == 0x16, "G4DriverInputInfoRaw::m_usePidSmoothing");
+    static_assert(offsetof(G4DriverInputInfoRaw, m_pidKp) == 0x18, "G4DriverInputInfoRaw::m_pidKp");
+    static_assert(offsetof(G4DriverInputInfoRaw, m_pidKi) == 0x1c, "G4DriverInputInfoRaw::m_pidKi");
+    static_assert(offsetof(G4DriverInputInfoRaw, m_pidKd) == 0x20, "G4DriverInputInfoRaw::m_pidKd");
+    static_assert(offsetof(G4DriverInputInfoRaw, m_hasDriver) == 0x24, "G4DriverInputInfoRaw::m_hasDriver");
     static_assert(sizeof(PhysicsVehicleBody) == 0x54, "PhysicsVehicleBody size mismatch");
     static_assert(alignof(PhysicsVehicleBody) == 4, "PhysicsVehicleBody align mismatch");
     static_assert(offsetof(TailProbe, m_probe) == 0x04, "PhysicsVehicleBody nvsize mismatch");
@@ -666,11 +672,17 @@ void PhysicsAirplaneBody::VerifyLayout()
     static_assert(offsetof(TailProbe, m_probe) == 0x7c, "PhysicsAirplaneBody nvsize mismatch");
     static_assert(offsetof(PhysicsAirplaneBody, m_context) == 0x04, "PhysicsAirplaneBody::m_context offset mismatch");
     static_assert(offsetof(PhysicsAirplaneBody, m_driverInput) == 0x08, "PhysicsAirplaneBody::m_driverInput offset mismatch");
-    static_assert(offsetof(PhysicsAirplaneBody, m_airPtr3C) == 0x3c, "PhysicsAirplaneBody::m_airPtr3C offset mismatch");
+    static_assert(offsetof(PhysicsAirplaneBody, m_landingGear) == 0x3c, "PhysicsAirplaneBody::m_landingGear offset mismatch");
     static_assert(offsetof(PhysicsAirplaneBody, m_airFields40) == 0x40, "PhysicsAirplaneBody::m_airFields40 offset mismatch");
     static_assert(offsetof(PhysicsAirplaneBody, m_airFlag48) == 0x48, "PhysicsAirplaneBody::m_airFlag48 offset mismatch");
     static_assert(offsetof(PhysicsAirplaneBody, m_airFlag49) == 0x49, "PhysicsAirplaneBody::m_airFlag49 offset mismatch");
     static_assert(offsetof(PhysicsAirplaneBody, m_airFields4C) == 0x4c, "PhysicsAirplaneBody::m_airFields4C offset mismatch");
+    static_assert(offsetof(PhysicsAirplaneBody, m_currentTime) == 0x64, "PhysicsAirplaneBody::m_currentTime offset mismatch");
+    static_assert(offsetof(PhysicsAirplaneBody, m_prevStatusTime) == 0x68, "PhysicsAirplaneBody::m_prevStatusTime offset mismatch");
+    static_assert(offsetof(PhysicsAirplaneBody, m_currentRpm) == 0x6c, "PhysicsAirplaneBody::m_currentRpm offset mismatch");
+    static_assert(offsetof(PhysicsAirplaneBody, m_minRpm) == 0x70, "PhysicsAirplaneBody::m_minRpm offset mismatch");
+    static_assert(offsetof(PhysicsAirplaneBody, m_maxRpm) == 0x74, "PhysicsAirplaneBody::m_maxRpm offset mismatch");
+    static_assert(offsetof(PhysicsAirplaneBody, m_rpmRampTime) == 0x78, "PhysicsAirplaneBody::m_rpmRampTime offset mismatch");
 }
 
 // Binary VA: 0x69ebd0 (C2)
@@ -679,13 +691,19 @@ PhysicsAirplaneBody::PhysicsAirplaneBody()
 {
     m_context = nullptr;
     initDriverInput(m_driverInput);
-    m_airPtr3C = nullptr;
+    m_landingGear = nullptr;
     for (int i = 0; i < 2; ++i)
         m_airFields40[i] = 0;
     m_airFlag48 = false;
     m_airFlag49 = false;
-    for (int i = 0; i < 12; ++i)
+    for (int i = 0; i < 6; ++i)
         m_airFields4C[i] = 0;
+    m_currentTime = 0.0f;
+    m_prevStatusTime = 0.0f;
+    m_currentRpm = 0.0f;
+    m_minRpm = 0.0f;
+    m_maxRpm = 0.0f;
+    m_rpmRampTime = 0.0f;
 
     if (G4_VCALL<int>(m_world, 132, "AIRPLANE") == 0)
     {
@@ -720,12 +738,12 @@ PhysicsAirplaneBody::~PhysicsAirplaneBody()
         G4_VCALL<void>(m_context, 4);
     }
     m_context = nullptr;
-    if (m_airPtr3C != nullptr)
+    if (m_landingGear != nullptr)
     {
-        sub_6724F0(m_airPtr3C);
-        opDelete(m_airPtr3C);
+        sub_6724F0(m_landingGear);
+        opDelete(m_landingGear);
     }
-    m_airPtr3C = nullptr;
+    m_landingGear = nullptr;
 }
 
 // Binary VA: 0x6b1750

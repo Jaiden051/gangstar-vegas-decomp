@@ -36,6 +36,37 @@ struct WeaponShootData {
     int32_t         m_mountedWeaponID;                             // +0x360 (864)
 };
 
+struct WeaponAimData {
+    Weapon  *m_owner;                                              // +0x368 (872) [+0x00]
+    uint32_t m_field04;                                            // +0x36c (876) [+0x04]
+    float    m_minCone;                                            // +0x370 (880) [+0x08] XML "minCone" (0.0f)
+    float    m_maxCone;                                            // +0x374 (884) [+0x0c] XML "maxCone" (0.0f)
+    float    m_raycastOffset;                                      // +0x378 (888) [+0x10] XML "RaycastOffset" (0.0f)
+    uint32_t m_bulletForce;                                        // +0x37c (892) [+0x14] XML "bulletForce" (0)
+    int32_t  m_bulletTraceWidth;                                   // +0x380 (896) [+0x18] XML "BulletTrace_Width" (0)
+    int32_t  m_bulletTraceImpactVFX;                               // +0x384 (900) [+0x1c] XML "BulletTrace_ImpactVFX" (-1)
+    uint32_t m_bulletTraceHeadColor;                               // +0x388 (904) [+0x20] XML "BulletTrace_HeadColor" (0xFF000000)
+    uint32_t m_bulletTraceTailColor;                               // +0x38c (908) [+0x24] XML "BulletTrace_TailColor" (0xFF000000)
+    int32_t  m_bfgChargeTime;                                      // +0x390 (912) [+0x28] XML "BfgChargeTime" (700)
+    int32_t  m_bfgChargeMin;                                       // +0x394 (916) [+0x2c] XML "BfgChargeMin" (100)
+    float    m_bfgAmplitude;                                       // +0x398 (920) [+0x30] XML "BfgAmplitude" (0.3f)
+    float    m_bfgAlphaMax;                                        // +0x39c (924) [+0x34] XML "BfgAlphaMax" (0.8f)
+    int32_t  m_bfgHalfAttenuationTime;                             // +0x3a0 (928) [+0x38] XML "BfgHalfAttenuationTime" (100)
+    float    m_bfgRadius;                                          // +0x3a4 (932) [+0x3c] XML "BfgRadius" (500.0f)
+    float    m_bfgCharacterVelocity;                               // +0x3a8 (936) [+0x40] XML "BfgcharacterVelocity" (2000.0f)
+    float    m_bfgEffectFlatness;                                  // +0x3ac (940) [+0x44] XML "BfgEffectFlatness" (2.0f)
+    float    m_bfgEffectOscillationTime;                           // +0x3b0 (944) [+0x48] XML "BfgEffectOscillationTime" (250.0f)
+    float    m_bfgEffectOscillationFrequency;                      // +0x3b4 (948) [+0x4c] XML "BfgEffectOscillationFrequency" (0.017f)
+    float    m_animationSwitchDelayMax;                            // +0x3b8 (952) [+0x50] XML "AnimationSwitchDelayMax" (500.0f)
+    float    m_shotConeGain;                                       // +0x3bc (956) [+0x54] XML "shotConeGain" (0.0f)
+    float    m_cannonBallSpeed;                                    // +0x3c0 (960) [+0x58] XML "cannonBallSpeed" (5000.0f)
+    float    m_trajectoryAcceleration;                             // +0x3c4 (964) [+0x5c] XML "trajectoryAcceleration" (-10.0f)
+    int32_t  m_substepCount;                                       // +0x3c8 (968) [+0x60] XML "substepCount" (5)
+    float    m_step0;                                              // +0x3cc (972) [+0x64] XML "step0" (0.008f)
+    float    m_stepInc;                                            // +0x3d0 (976) [+0x68] XML "stepInc" (0.008f)
+    float    m_scale;                                              // +0x3d4 (980) [+0x6c] XML "scale" (0.5f)
+};
+
 // Componentized combat weapon entity (original: Weapon.cpp / TU03,
 // vtables off_20498E8 [+0, 97 slots] / off_2049A74 [+12, 2 slots], sizeof == 0x3d8).
 struct Weapon : public LevelObject {
@@ -70,7 +101,7 @@ public:
     int32_t             m_blocksAnimationSet;                      // +0x1e0 (480)
     int32_t             m_playerAnimationSet;                      // +0x1e4 (484)
     int32_t             m_playerCoverAnimationSet;                 // +0x1e8 (488)
-    int32_t             m_field1EC;                                // +0x1ec (492)
+    int32_t             m_weaponSlotIndex;                         // +0x1ec (492)
     int32_t             m_weaponInfoID;                            // +0x1f0 (496)
     int32_t             m_weaponCategory;                          // +0x1f4 (500)
     G4SecureInt32       m_clipSize;                                // +0x1f8..+0x1ff (504..511)
@@ -81,10 +112,12 @@ public:
     float               m_angle;                                   // +0x218 (536)
     G4SecureInt32       m_clip;                                    // +0x21c..+0x223 (540..547) [4 mod 8]
     float               m_radius;                                  // +0x224 (548)
-    uint32_t            m_field228[2];                             // +0x228..+0x22f (552..559)
+    uint32_t            m_field228;                                // +0x228 (552)
+    float               m_invConeZoomTime;                         // +0x22c (556) (1.0f / m_coneZoomTime)
     float               m_coneZoomTime;                            // +0x230 (560)
     int32_t             m_pellets;                                 // +0x234 (564)
-    uint32_t            m_field238[2];                             // +0x238..+0x23f (568..575)
+    int32_t             m_damagePerPellet;                         // +0x238 (568) (m_damage / m_pellets)
+    int32_t             m_npcDamagePerPellet;                      // +0x23c (572) (m_npcDamage / m_pellets)
     int32_t             m_damage;                                  // +0x240 (576)
     int32_t             m_npcDamage;                               // +0x244 (580)
     float               m_collisionVelocityModifier;               // +0x248 (584)
@@ -104,7 +137,7 @@ public:
     float               m_meleeRange;                              // +0x280 (640)
     float               m_targetingRange;                          // +0x284 (644)
     int32_t             m_threatFactor;                            // +0x288 (648)
-    uint32_t            m_field28C;                                // +0x28c (652)
+    uint32_t            m_lastShootTimeMs;                         // +0x28c (652)
     uint32_t            m_weaponReloadTime;                        // +0x290 (656)
     uint32_t            m_field294;                                // +0x294 (660)
     G4Handle<Character> m_holder;                                  // +0x298 (664)
@@ -129,6 +162,5 @@ public:
     void               *m_shootBehavior;                           // +0x34c (844)
     WeaponShootData     m_shootData;                               // +0x350..+0x363 (848..867)
     void               *m_aimBehavior;                             // +0x364 (868)
-    Weapon             *m_aimDataOwner;                            // +0x368 (872)
-    uint32_t            m_field36C[27];                            // +0x36c..+0x3d7 (876..983)
+    WeaponAimData       m_aimData;                                 // +0x368..+0x3d7 (872..983)
 };

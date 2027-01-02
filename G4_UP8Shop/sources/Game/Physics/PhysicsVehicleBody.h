@@ -48,13 +48,13 @@ struct G4DriverInputInfoRaw {
     float    m_axis08;         // +0x08 (0)
     float    m_axis0C;         // +0x0c (0)
     float    m_axis10;         // +0x10 (0)
-    bool     m_flag14;         // +0x14 (0)
-    bool     m_flag15;         // +0x15 (0)
-    bool     m_flag16;         // +0x16 (0; +1 pad)
-    float    m_float18;        // +0x18 (0.45f)
-    float    m_float1C;        // +0x1c (0.50f)
-    float    m_float20;        // +0x20 (0.01f)
-    bool     m_flag24;         // +0x24 (1)
+    bool     m_handbrake;      // +0x14 (0)
+    bool     m_reverse;        // +0x15 (0)
+    bool     m_usePidSmoothing;// +0x16 (0; +1 pad)
+    float    m_pidKp;          // +0x18 (0.45f)
+    float    m_pidKi;          // +0x1c (0.50f)
+    float    m_pidKd;          // +0x20 (0.002f = 0x3b03126f)
+    bool     m_hasDriver;      // +0x24 (1)
     bool     m_flag25;         // +0x25 (0)
     bool     m_flag26;         // +0x26 (0; +1 pad)
     uint32_t m_extra28[3];     // +0x28..+0x33 (NEW +12 B vs v1.0.0)
@@ -223,11 +223,17 @@ public:
 
     PhysicsAirplaneContext *m_context;                                                          // +0x04 (NOTE: before DriverInput!)
     G4DriverInputInfoRaw    m_driverInput;                                                      // +0x08..+0x3b (52 B)
-    void                   *m_airPtr3C;                                                         // +0x3c (4 B)
+    void                   *m_landingGear;                                                      // +0x3c (4 B)
     uint32_t                m_airFields40[2];                                                   // +0x40..+0x47 (8 B)
     bool                    m_airFlag48;                                                        // +0x48
     bool                    m_airFlag49;                                                        // +0x49 (+2 pad)
-    uint32_t                m_airFields4C[12];                                                  // +0x4c..+0x7b (48 B; nvsize == 124)
+    uint32_t                m_airFields4C[6];                                                   // +0x4c..+0x63 (24 B)
+    float                   m_currentTime;                                                      // +0x64
+    float                   m_prevStatusTime;                                                   // +0x68
+    float                   m_currentRpm;                                                       // +0x6c
+    float                   m_minRpm;                                                           // +0x70
+    float                   m_maxRpm;                                                           // +0x74
+    float                   m_rpmRampTime;                                                      // +0x78 (nvsize == 124)
 
 protected:
     PhysicsAirplaneBody();                                                                      // C2: 0x69ebd0

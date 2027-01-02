@@ -16,14 +16,21 @@ void WantedLevelManager::VerifyLayout()
 {
     static_assert(sizeof(WantedLevelManager) == 0x70, "WantedLevelManager size mismatch");
     static_assert(alignof(WantedLevelManager) == 4, "WantedLevelManager align mismatch");
-    static_assert(offsetof(WantedLevelManager, m_field0C) == 0x0c, "WantedLevelManager::m_field0C");
+    static_assert(offsetof(WantedLevelManager, m_currentStarLevel) == 0x0c, "WantedLevelManager::m_currentStarLevel");
     static_assert(offsetof(WantedLevelManager, m_wantedPoints) == 0x10, "WantedLevelManager::m_wantedPoints");
-    static_assert(offsetof(WantedLevelManager, m_field24) == 0x24, "WantedLevelManager::m_field24");
+    static_assert(offsetof(WantedLevelManager, m_activePursuerCount) == 0x1c, "WantedLevelManager::m_activePursuerCount");
+    static_assert(offsetof(WantedLevelManager, m_escalationTimerMs) == 0x20, "WantedLevelManager::m_escalationTimerMs");
+    static_assert(offsetof(WantedLevelManager, m_timeScale) == 0x24, "WantedLevelManager::m_timeScale");
+    static_assert(offsetof(WantedLevelManager, m_crimeHeat) == 0x2c, "WantedLevelManager::m_crimeHeat");
     static_assert(offsetof(WantedLevelManager, m_cooldownTimer) == 0x34, "WantedLevelManager::m_cooldownTimer");
-    static_assert(offsetof(WantedLevelManager, m_maxDecayDistance) == 0x38, "WantedLevelManager::m_maxDecayDistance");
+    static_assert(offsetof(WantedLevelManager, m_decayTimeoutMs) == 0x38, "WantedLevelManager::m_decayTimeoutMs");
+    static_assert(offsetof(WantedLevelManager, m_decayTimerMs) == 0x3c, "WantedLevelManager::m_decayTimerMs");
+    static_assert(offsetof(WantedLevelManager, m_evasionTimerMs) == 0x40, "WantedLevelManager::m_evasionTimerMs");
     static_assert(offsetof(WantedLevelManager, m_flag44) == 0x44, "WantedLevelManager::m_flag44");
+    static_assert(offsetof(WantedLevelManager, m_isEvading) == 0x45, "WantedLevelManager::m_isEvading");
     static_assert(offsetof(WantedLevelManager, m_isCoolingDown) == 0x46, "WantedLevelManager::m_isCoolingDown");
     static_assert(offsetof(WantedLevelManager, m_needsAnchorPos) == 0x47, "WantedLevelManager::m_needsAnchorPos");
+    static_assert(offsetof(WantedLevelManager, m_hasActiveAlert) == 0x48, "WantedLevelManager::m_hasActiveAlert");
     static_assert(offsetof(WantedLevelManager, m_policeConnectionsMod) == 0x4c, "WantedLevelManager::m_policeConnectionsMod");
     static_assert(offsetof(WantedLevelManager, m_lastKnownPlayerPos) == 0x50, "WantedLevelManager::m_lastKnownPlayerPos");
     static_assert(offsetof(WantedLevelManager, m_field5C) == 0x5c, "WantedLevelManager::m_field5C");
@@ -33,24 +40,24 @@ void WantedLevelManager::VerifyLayout()
 WantedLevelManager::WantedLevelManager()
     : glf::Singleton<WantedLevelManager>()
     , IUpdatable()
-    , m_field0C(0)
+    , m_currentStarLevel(0)
     , m_wantedPoints{0, 0}
     , m_field18(0)
-    , m_field1C(0)
-    , m_field20(0)
-    , m_field24(1.0f)
+    , m_activePursuerCount(0)
+    , m_escalationTimerMs(0)
+    , m_timeScale(1.0f)
     , m_field28(0)
-    , m_field2C(0)
+    , m_crimeHeat(0)
     , m_field30(0)
     , m_cooldownTimer(-1)
-    , m_maxDecayDistance(30000.0f)
-    , m_field3C(0)
-    , m_field40(0)
+    , m_decayTimeoutMs(30000.0f)
+    , m_decayTimerMs(0.0f)
+    , m_evasionTimerMs(0.0f)
     , m_flag44(false)
-    , m_flag45(false)
+    , m_isEvading(false)
     , m_isCoolingDown(false)
     , m_needsAnchorPos(false)
-    , m_flag48(false)
+    , m_hasActiveAlert(false)
     , m_flag49(false)
     , m_policeConnectionsMod(1.0f)
     , m_lastKnownPlayerPos{0.0f, 0.0f, 0.0f}

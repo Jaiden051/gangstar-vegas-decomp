@@ -68,7 +68,7 @@ void LevelObject::VerifyLayout()
     static_assert(offsetof(LevelObject, m_loNext) == 0x1bc, "LevelObject::m_loNext offset mismatch");
     static_assert(offsetof(LevelObject, m_loPrev) == 0x1c0, "LevelObject::m_loPrev offset mismatch");
     static_assert(offsetof(LevelObject, m_attacker) == 0x1c4, "LevelObject::m_attacker offset mismatch");
-    static_assert(offsetof(LevelObject, m_field1C8) == 0x1c8, "LevelObject::m_field1C8 offset mismatch");
+    static_assert(offsetof(LevelObject, m_pendingExplosionKills) == 0x1c8, "LevelObject::m_pendingExplosionKills offset mismatch");
 }
 
 // ============================================================================
@@ -175,7 +175,7 @@ LevelObject::LevelObject(const char *className)
     m_loNext = nullptr;
     m_loPrev = nullptr;
     m_attacker.ptr = nullptr;
-    m_field1C8 = 0;
+    m_pendingExplosionKills = 0;
 }
 
 // Binary VA: 0xc1acb0 (D1) / 0xc1ae30 (D0) + -12 thunks (0xc1aca0 / 0xc1ae20)

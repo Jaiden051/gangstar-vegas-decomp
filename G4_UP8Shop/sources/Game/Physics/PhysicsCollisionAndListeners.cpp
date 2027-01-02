@@ -94,17 +94,42 @@ void PhysicsBodyCInfo::VerifyLayout()
 {
     static_assert(sizeof(PhysicsBodyCInfo) == 0x94, "PhysicsBodyCInfo size mismatch");
     static_assert(alignof(PhysicsBodyCInfo) == 4, "PhysicsBodyCInfo align mismatch");
+    static_assert(offsetof(PhysicsBodyCInfo, m_userData) == 0x04, "PhysicsBodyCInfo::m_userData offset mismatch");
     static_assert(offsetof(PhysicsBodyCInfo, m_name08) == 0x08, "PhysicsBodyCInfo::m_name08 offset mismatch");
     static_assert(offsetof(PhysicsBodyCInfo, m_name0C) == 0x0c, "PhysicsBodyCInfo::m_name0C offset mismatch");
     static_assert(offsetof(PhysicsBodyCInfo, m_boxes) == 0x10, "PhysicsBodyCInfo::m_boxes offset mismatch");
+    static_assert(offsetof(PhysicsBodyCInfo, m_waterCInfo) == 0x1c, "PhysicsBodyCInfo::m_waterCInfo offset mismatch");
+    static_assert(offsetof(PhysicsBodyCInfo, m_bodyFlag34) == 0x34, "PhysicsBodyCInfo::m_bodyFlag34 offset mismatch");
+    static_assert(offsetof(PhysicsBodyCInfo, m_collisionEnabled) == 0x35, "PhysicsBodyCInfo::m_collisionEnabled offset mismatch");
+    static_assert(offsetof(PhysicsBodyCInfo, m_collisionFilterInfo) == 0x38, "PhysicsBodyCInfo::m_collisionFilterInfo offset mismatch");
+    static_assert(offsetof(PhysicsBodyCInfo, m_absorptionFactor) == 0x3c, "PhysicsBodyCInfo::m_absorptionFactor offset mismatch");
+    static_assert(offsetof(PhysicsBodyCInfo, m_restitutionFactor) == 0x40, "PhysicsBodyCInfo::m_restitutionFactor offset mismatch");
+    static_assert(offsetof(PhysicsBodyCInfo, m_initialPosition) == 0x44, "PhysicsBodyCInfo::m_initialPosition offset mismatch");
+    static_assert(offsetof(PhysicsBodyCInfo, m_initialRotation) == 0x50, "PhysicsBodyCInfo::m_initialRotation offset mismatch");
+    static_assert(offsetof(PhysicsBodyCInfo, m_mass) == 0x60, "PhysicsBodyCInfo::m_mass offset mismatch");
+    static_assert(offsetof(PhysicsBodyCInfo, m_restitution) == 0x64, "PhysicsBodyCInfo::m_restitution offset mismatch");
+    static_assert(offsetof(PhysicsBodyCInfo, m_friction) == 0x68, "PhysicsBodyCInfo::m_friction offset mismatch");
+    static_assert(offsetof(PhysicsBodyCInfo, m_defaultPosition) == 0x88, "PhysicsBodyCInfo::m_defaultPosition offset mismatch");
 }
 
 PhysicsBodyCInfo::PhysicsBodyCInfo()
-    : m_userDataOrFlags(0),
+    : m_userData(nullptr),
       m_name08{ reinterpret_cast<char *>(&dword_213B814) },
       m_name0C{ reinterpret_cast<char *>(&dword_213B814) },
       m_boxes{ nullptr, nullptr, nullptr },
-      m_bodyParams1C{}
+      m_waterCInfo{},
+      m_bodyFlag34(false),
+      m_collisionEnabled(false),
+      m_collisionFilterInfo(0),
+      m_absorptionFactor(0.0f),
+      m_restitutionFactor(0.0f),
+      m_initialPosition{ 0.0f, 0.0f, 0.0f },
+      m_initialRotation{ 0.0f, 0.0f, 0.0f, 0.0f },
+      m_mass(0.0f),
+      m_restitution(0.0f),
+      m_friction(0.0f),
+      m_pad6C{},
+      m_defaultPosition{ 0.0f, 0.0f, 0.0f }
 {
 }
 
@@ -895,11 +920,15 @@ void PhysicsHavokVehicleBody::VerifyLayout()
 {
     static_assert(sizeof(PhysicsHavokVehicleBody) == 0xe0, "PhysicsHavokVehicleBody size mismatch");
     static_assert(alignof(PhysicsHavokVehicleBody) == 4, "PhysicsHavokVehicleBody align mismatch");
+    static_assert(offsetof(PhysicsHavokVehicleBody, m_coastTimer) == 0x04, "m_coastTimer offset mismatch");
+    static_assert(offsetof(PhysicsHavokVehicleBody, m_coastBoostRemaining) == 0x14, "m_coastBoostRemaining offset mismatch");
     static_assert(offsetof(PhysicsHavokVehicleBody, m_vehicleInstance) == 0x18, "m_vehicleInstance offset mismatch");
     static_assert(offsetof(PhysicsHavokVehicleBody, m_flag9C) == 0x9c, "m_flag9C offset mismatch");
+    static_assert(offsetof(PhysicsHavokVehicleBody, m_pidSteerOut) == 0xa0, "m_pidSteerOut offset mismatch");
+    static_assert(offsetof(PhysicsHavokVehicleBody, m_pidThrottleIntegral) == 0xb4, "m_pidThrottleIntegral offset mismatch");
     static_assert(offsetof(PhysicsHavokVehicleBody, m_ownerVehicleBody) == 0xb8, "m_ownerVehicleBody offset mismatch");
     static_assert(offsetof(PhysicsHavokVehicleBody, m_nameBC) == 0xbc, "m_nameBC offset mismatch");
-    static_assert(offsetof(PhysicsHavokVehicleBody, m_flagD4) == 0xd4, "m_flagD4 offset mismatch");
+    static_assert(offsetof(PhysicsHavokVehicleBody, m_driverActiveNoHandbrake) == 0xd4, "m_driverActiveNoHandbrake offset mismatch");
 }
 
 void PhysicsHavokVehicleBody::operator delete(void *ptr)
