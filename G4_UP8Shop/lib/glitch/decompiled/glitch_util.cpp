@@ -197,22 +197,10 @@ void glitch::util::CAreaManager::mergeEdges(int a1, uint32_t *a2, uint32_t *a3)
   void **v17;
   void **v18;
   unsigned int v19;
-  typedef void **_g4_t_v20;
-  typedef void *_g4_t_v21;
-  typedef char _g4_t_v22;
-  typedef void *_g4_t_v23[9];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v20)) > _g4_s0 ? (0u + sizeof(_g4_t_v20)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v21)) > _g4_s1 ? (0u + sizeof(_g4_t_v21)) : _g4_s1,
-    _g4_s3 = (31u + sizeof(_g4_t_v22)) > _g4_s2 ? (31u + sizeof(_g4_t_v22)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v23)) > _g4_s3 ? (40u + sizeof(_g4_t_v23)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 0u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 0u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 31u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 40u);
+  void **v20;
+  void *v21;
+  char v22;
+  void *v23[9];
 
   v3 = (uint32_t *)*a2;
   if ( (uint32_t *)*a2 != a2 )
@@ -761,58 +749,26 @@ void glitch::util::CAreaManager::sweepCleanZone(int a1, int *a2)
   uint32_t **v27;
   uint32_t *v28;
   uint32_t **v29;
-  typedef uint32_t _g4_t_v30[6];
-  typedef char *_g4_t_v31;
-  typedef int *_g4_t_v32;
-  typedef char *_g4_t_v33;
-  typedef char *_g4_t_v34;
-  typedef unsigned int _g4_t_v35;
-  typedef int _g4_t_v36;
-  typedef size_t _g4_t_v37;
-  typedef uint32_t *_g4_t_v38;
-  typedef int *_g4_t_v39;
-  typedef int *_g4_t_v40;
-  typedef int **_g4_t_v41;
-  typedef uint32_t *_g4_t_v42;
-  typedef uint32_t **_g4_t_v43;
-  typedef uint32_t *_g4_t_v44;
-  typedef uint32_t **_g4_t_v45;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v30)) > _g4_s0 ? (0u + sizeof(_g4_t_v30)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v31)) > _g4_s1 ? (24u + sizeof(_g4_t_v31)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v32)) > _g4_s2 ? (32u + sizeof(_g4_t_v32)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_v33)) > _g4_s3 ? (36u + sizeof(_g4_t_v33)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v34)) > _g4_s4 ? (40u + sizeof(_g4_t_v34)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v35)) > _g4_s5 ? (44u + sizeof(_g4_t_v35)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v36)) > _g4_s6 ? (48u + sizeof(_g4_t_v36)) : _g4_s6,
-    _g4_s8 = (52u + sizeof(_g4_t_v37)) > _g4_s7 ? (52u + sizeof(_g4_t_v37)) : _g4_s7,
-    _g4_s9 = (56u + sizeof(_g4_t_v38)) > _g4_s8 ? (56u + sizeof(_g4_t_v38)) : _g4_s8,
-    _g4_s10 = (60u + sizeof(_g4_t_v39)) > _g4_s9 ? (60u + sizeof(_g4_t_v39)) : _g4_s9,
-    _g4_s11 = (64u + sizeof(_g4_t_v40)) > _g4_s10 ? (64u + sizeof(_g4_t_v40)) : _g4_s10,
-    _g4_s12 = (68u + sizeof(_g4_t_v41)) > _g4_s11 ? (68u + sizeof(_g4_t_v41)) : _g4_s11,
-    _g4_s13 = (80u + sizeof(_g4_t_v42)) > _g4_s12 ? (80u + sizeof(_g4_t_v42)) : _g4_s12,
-    _g4_s14 = (84u + sizeof(_g4_t_v43)) > _g4_s13 ? (84u + sizeof(_g4_t_v43)) : _g4_s13,
-    _g4_s15 = (88u + sizeof(_g4_t_v44)) > _g4_s14 ? (88u + sizeof(_g4_t_v44)) : _g4_s14,
-    _g4_s16 = (92u + sizeof(_g4_t_v45)) > _g4_s15 ? (92u + sizeof(_g4_t_v45)) : _g4_s15
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s16];
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 0u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 24u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 32u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 36u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 40u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 44u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 48u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 52u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 56u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 60u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 64u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 68u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 80u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 84u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 88u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 92u);
+  uint32_t v30[6];
+  char *v31;
+  int *v32;
+  char *v33;
+  char *v34;
+  unsigned int v35;
+  int v36;
+  size_t v37;
+  uint32_t *v38;
+  int *v39;
+  alignas(4) struct {
+    int *v40;
+    int **v41;
+  } st_list0;
+  alignas(4) struct {
+    uint32_t *v42;
+    uint32_t **v43;
+    uint32_t *v44;
+    uint32_t **v45;
+  } st_lists;
 
   glitch::util::CAreaManager::verifyEdgeListFull((uint32_t **)a2);
   v2 = *(uint32_t **)a1;
@@ -827,11 +783,11 @@ void glitch::util::CAreaManager::sweepCleanZone(int a1, int *a2)
       v2 = v3;
     }
   }
-  v38 = (uint32_t *)(&v42);
-  v42 = (uint32_t *)(&v42);
-  v43 = &v42;
-  v44 = (uint32_t *)(&v44);
-  v45 = &v44;
+  v38 = (uint32_t *)(&st_lists.v42);
+  st_lists.v42 = (uint32_t *)(&st_lists.v42);
+  st_lists.v43 = &st_lists.v42;
+  st_lists.v44 = (uint32_t *)(&st_lists.v44);
+  st_lists.v45 = &st_lists.v44;
   *(uint32_t *)a1 = a1;
   *(uint32_t *)(a1 + 4) = a1;
   v4 = *(uint32_t *)(a1 + 20);
@@ -843,10 +799,10 @@ void glitch::util::CAreaManager::sweepCleanZone(int a1, int *a2)
     *(uint32_t *)(v5 + 16) = v4;
     *(uint8_t *)(v5 + 20) = 1;
   }
-  sub_1901920(v5, &v42);
-  v39 = (int *)&v40;
-  v40 = (int *)&v40;
-  v41 = &v40;
+  sub_1901920(v5, &st_lists.v42);
+  v39 = (int *)&st_list0.v40;
+  st_list0.v40 = (int *)&st_list0.v40;
+  st_list0.v41 = &st_list0.v40;
   v6 = (int *)*a2;
   if ( (int *)*a2 == a2 )
   {
@@ -936,8 +892,8 @@ LABEL_30:
     v37 = (size_t)v34;
     do
     {
-      v14 = v40;
-      if ( v40 != v39 )
+      v14 = st_list0.v40;
+      if ( st_list0.v40 != v39 )
       {
         while ( 1 )
         {
@@ -948,14 +904,14 @@ LABEL_30:
           v14 = v15;
         }
       }
-      v40 = (int *)&v40;
-      v41 = &v40;
-      glitch::util::CAreaManager::prepareAllocEdges(a1, (uint32_t *)v36, *(uint32_t **)v37, &v40);
+      st_list0.v40 = (int *)&st_list0.v40;
+      st_list0.v41 = &st_list0.v40;
+      glitch::util::CAreaManager::prepareAllocEdges(a1, (uint32_t *)v36, *(uint32_t **)v37, &st_list0.v40);
       v36 = *(uint32_t *)v37;
-      glitch::util::CAreaManager::verifyEdgeListFull((uint32_t **)(&v40));
-      for ( i = v40; i != v39; i = (int *)*i )
-        glitch::util::CAreaManager::manageEdges(a1, &v42, i + 2, &v44);
-      for ( j = v42; j != v38; j = (uint32_t *)*j )
+      glitch::util::CAreaManager::verifyEdgeListFull((uint32_t **)(&st_list0.v40));
+      for ( i = st_list0.v40; i != v39; i = (int *)*i )
+        glitch::util::CAreaManager::manageEdges(a1, &st_lists.v42, i + 2, &st_lists.v44);
+      for ( j = st_lists.v42; j != v38; j = (uint32_t *)*j )
       {
         v18 = (uint32_t *)opNew(0x18u);
         if ( v18 != (uint32_t *)-8 )
@@ -965,13 +921,13 @@ LABEL_30:
           v18[4] = j[4];
           v18[5] = j[5];
         }
-        sub_1901920(v18, &v44);
+        sub_1901920(v18, &st_lists.v44);
       }
-      for ( k = v44; k != (uint32_t *)(&v44); k = (uint32_t *)*k )
+      for ( k = st_lists.v44; k != (uint32_t *)(&st_lists.v44); k = (uint32_t *)*k )
         *((uint8_t *)k + 20) = 1;
-      glitch::util::CAreaManager::verifyEdgeList(&v44);
-      v20 = v42;
-      if ( v42 != v38 )
+      glitch::util::CAreaManager::verifyEdgeList(&st_lists.v44);
+      v20 = st_lists.v42;
+      if ( st_lists.v42 != v38 )
       {
         while ( 1 )
         {
@@ -982,24 +938,24 @@ LABEL_30:
           v20 = v21;
         }
       }
-      v42 = (uint32_t *)(&v42);
-      v43 = &v42;
-      glitch::util::CAreaManager::mergeEdges(a1, (uint32_t *)(&v44), (uint32_t *)(&v42));
-      v22 = v44;
-      if ( v44 != (uint32_t *)(&v44) )
+      st_lists.v42 = (uint32_t *)(&st_lists.v42);
+      st_lists.v43 = &st_lists.v42;
+      glitch::util::CAreaManager::mergeEdges(a1, (uint32_t *)(&st_lists.v44), (uint32_t *)(&st_lists.v42));
+      v22 = st_lists.v44;
+      if ( st_lists.v44 != (uint32_t *)(&st_lists.v44) )
       {
         while ( 1 )
         {
           v23 = (uint32_t **)*v22;
           opDelete(v22);
-          if ( v23 == &v44 )
+          if ( v23 == &st_lists.v44 )
             break;
           v22 = (uint32_t *)(v23);
         }
       }
       v37 += 4;
-      v44 = (uint32_t *)(&v44);
-      v45 = &v44;
+      st_lists.v44 = (uint32_t *)(&st_lists.v44);
+      st_lists.v45 = &st_lists.v44;
     }
     while ( v35 != v37 );
   }
@@ -1009,8 +965,8 @@ LABEL_30:
   if ( !v24 )
     gll_operator_delete_arr((int)(uintptr_t)(v34));
 LABEL_55:
-  v25 = v40;
-  if ( v40 != v39 )
+  v25 = st_list0.v40;
+  if ( st_list0.v40 != v39 )
   {
     while ( 1 )
     {
@@ -1021,7 +977,7 @@ LABEL_55:
       v25 = v26;
     }
   }
-  v27 = (uint32_t **)&v30[22];
+  v27 = &st_lists.v44;
   v28 = *v27;
   if ( v27 != (uint32_t **)(uintptr_t)(*v27) )
     goto LABEL_62;

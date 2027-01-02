@@ -121,25 +121,11 @@ int glitch::CGlfDevice::runImpl(glf::App::Self **self)
   int *v1;
   int v2;
   int EventMgr;
-  typedef int _g4_t_v5[4];
-  typedef int _g4_t_v6;
-  typedef uint32_t _g4_t_v7[2];
-  typedef uint32_t _g4_t_v8[5];
-  typedef char _g4_t_s[267];
-  enum : size_t {
-    _g4_s0 = 384u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v6)) > _g4_s1 ? (16u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v7)) > _g4_s2 ? (20u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v8)) > _g4_s3 ? (28u + sizeof(_g4_t_v8)) : _g4_s3,
-    _g4_s5 = (49u + sizeof(_g4_t_s)) > _g4_s4 ? (49u + sizeof(_g4_t_s)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 20u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 49u);
+  int v5[4];
+  int v6;
+  uint32_t v7[2];
+  uint32_t v8[5];
+  alignas(4) char s[267];
 
   glf::App::GetWindowSize(*(self + 33), &v6, v5);
   if ( dword_20DFC0C == v6 && dword_20DFC10 == v5[0] )
@@ -181,16 +167,8 @@ int glitch::CGlfDevice::createDriver(glf::App::Self **self)
   glf::App::Self *v4;
   glf::App::Self *v5;
   glf::App::Self *v6;
-  typedef glf::App::Self *_g4_t_v7;
-  typedef uint32_t _g4_t_v8[7];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v7)) > _g4_s0 ? (0u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v8)) > _g4_s1 ? (16u + sizeof(_g4_t_v8)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 0u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 16u);
+  glf::App::Self *v7;
+  uint32_t v8[7];
 
   v1 = self;
   v8[6] = (uint32_t)(uintptr_t)(&self);

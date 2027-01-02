@@ -120,31 +120,20 @@ void glitch::CLogger::log(void *a1_raw, glf::Console::Self *a2, int a3)
 {
   uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
   glf::EventManager::Self *EventMgr;
-  typedef char *_g4_t_v4;
-  typedef uint16_t _g4_t_v5;
-  typedef glf::Console::Self *_g4_t_v6;
-  typedef int _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (4u + sizeof(_g4_t_v4)) > _g4_s0 ? (4u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v5)) > _g4_s1 ? (20u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v6)) > _g4_s2 ? (24u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v7)) > _g4_s3 ? (28u + sizeof(_g4_t_v7)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 20u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 24u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
+  alignas(4) struct {
+    uint32_t v5;
+    glf::Console::Self *v6;
+    int v7;
+  } st_logEvent;
 
   if ( a3 >= (int32_t)*(uint32_t *)(a1 + 8) )
   {
-    glitch::CLogEvent::Construct((glitch::CLogEvent::Self *)&v5);
-    v6 = a2;
-    v7 = a3;
+    glitch::CLogEvent::Construct((glitch::CLogEvent::Self *)&st_logEvent.v5);
+    st_logEvent.v6 = a2;
+    st_logEvent.v7 = a3;
     EventMgr = (glf::EventManager::Self *)glf::GetEventMgr();
-    if ( (uint8_t)glf::EventManager::SendEvent(EventMgr, &v5) == 0 )
-      glf::Console::Println(a2, v4);
+    if ( (uint8_t)glf::EventManager::SendEvent(EventMgr, &st_logEvent.v5) == 0 )
+      glf::Console::Println(a2);
   }
 }
 

@@ -2081,25 +2081,13 @@ glitch::streaming::SCommandAndRegisterer::Self *g4_std_compat::insertion_sort_9e
   const glitch::streaming::SCommandAndRegisterer::Self *v9;
   const glitch::streaming::SCommandAndRegisterer::Self *v10;
   char v11;
-  typedef glitch::streaming::SCommandAndRegisterer::Self *_g4_t_v12;
-  typedef glitch::streaming::SCommandAndRegisterer::Self *_g4_t_v13;
-  typedef glitch::streaming::SCommandAndRegisterer::Self *_g4_t_v14;
-  typedef uint8_t _g4_t_v15[16];
-  typedef glitch::streaming::SCommandAndRegisterer::Self *_g4_t_v16;
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v13)) > _g4_s1 ? (24u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v14)) > _g4_s2 ? (28u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v15)) > _g4_s3 ? (44u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (60u + sizeof(_g4_t_v16)) > _g4_s4 ? (60u + sizeof(_g4_t_v16)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 24u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 44u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 60u);
+  glitch::streaming::SCommandAndRegisterer::Self *v12;
+  glitch::streaming::SCommandAndRegisterer::Self *v13;
+  glitch::streaming::SCommandAndRegisterer::Self *v14;
+  alignas(4) struct {
+    uint8_t v15[16];
+    glitch::streaming::SCommandAndRegisterer::Self *v16;
+  } st_cmd;
 
   result = a1;
   if ( a2 != a1 )
@@ -2115,7 +2103,7 @@ glitch::streaming::SCommandAndRegisterer::Self *g4_std_compat::insertion_sort_9e
         if ( (uint8_t)a3(v13, a1) != 0 )
         {
           glitch::streaming::SCommandAndRegisterer::Construct(
-            (glitch::streaming::SCommandAndRegisterer::Self *)v15,
+            (glitch::streaming::SCommandAndRegisterer::Self *)st_cmd.v15,
             v13);
           v5 = v14;
           v6 = -858993459 * ((((char *)v13 - (char *)a1)) >> 2);
@@ -2133,21 +2121,21 @@ glitch::streaming::SCommandAndRegisterer::Self *g4_std_compat::insertion_sort_9e
             }
             while ( v6 != 0 );
           }
-          glitch::streaming::SCommandAndRegisterer::opAssign(a1, (const glitch::streaming::SCommandAndRegisterer::Self *)v15);
-          result = v16;
-          if ( v16 != nullptr )
-            result = (glitch::streaming::SCommandAndRegisterer::Self *)sub_5459C0((volatile int32_t *)v16);
+          glitch::streaming::SCommandAndRegisterer::opAssign(a1, (const glitch::streaming::SCommandAndRegisterer::Self *)st_cmd.v15);
+          result = st_cmd.v16;
+          if ( st_cmd.v16 != nullptr )
+            result = (glitch::streaming::SCommandAndRegisterer::Self *)sub_5459C0((volatile int32_t *)st_cmd.v16);
         }
         else
         {
           glitch::streaming::SCommandAndRegisterer::Construct(
-            (glitch::streaming::SCommandAndRegisterer::Self *)v15,
+            (glitch::streaming::SCommandAndRegisterer::Self *)st_cmd.v15,
             v13);
           v9 = (glitch::streaming::SCommandAndRegisterer::Self *)((char *)v13 - 20);
           while ( 1 )
           {
             v10 = v9;
-            v11 = a3((glitch::streaming::SCommandAndRegisterer::Self *)v15, v9);
+            v11 = a3((glitch::streaming::SCommandAndRegisterer::Self *)st_cmd.v15, v9);
             v9 = (const glitch::streaming::SCommandAndRegisterer::Self *)((char *)v9 - 20);
             if ( v11 == 0 )
               break;
@@ -2155,10 +2143,10 @@ glitch::streaming::SCommandAndRegisterer::Self *g4_std_compat::insertion_sort_9e
             v4 = (glitch::streaming::SCommandAndRegisterer::Self *)(v10);
             glitch::streaming::SCommandAndRegisterer::opAssign(v12, v10);
           }
-          glitch::streaming::SCommandAndRegisterer::opAssign(v4, (const glitch::streaming::SCommandAndRegisterer::Self *)v15);
-          result = v16;
-          if ( v16 != nullptr )
-            result = (glitch::streaming::SCommandAndRegisterer::Self *)sub_5459C0((volatile int32_t *)v16);
+          glitch::streaming::SCommandAndRegisterer::opAssign(v4, (const glitch::streaming::SCommandAndRegisterer::Self *)st_cmd.v15);
+          result = st_cmd.v16;
+          if ( st_cmd.v16 != nullptr )
+            result = (glitch::streaming::SCommandAndRegisterer::Self *)sub_5459C0((volatile int32_t *)st_cmd.v16);
           v5 = v14;
         }
         v13 = (glitch::streaming::SCommandAndRegisterer::Self *)((char *)v13 + 20);
@@ -2381,52 +2369,26 @@ int g4_std_compat::introsort_loop_6226a5(
   const glitch::streaming::SCommandAndRegisterer::Self *i;
   volatile int32_t *v10;
   const glitch::streaming::SCommandAndRegisterer::Self *v11;
-  typedef const glitch::streaming::SCommandAndRegisterer::Self *_g4_t_v12;
-  typedef glitch::streaming::SCommandAndRegisterer::Self *_g4_t_v13;
-  typedef glitch::streaming::SCommandAndRegisterer::Self *_g4_t_v14;
-  typedef glitch::streaming::SCommandAndRegisterer::Self *_g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef int (*_g4_t_v17)(glitch::streaming::SCommandAndRegisterer::Self *, glitch::streaming::SCommandAndRegisterer::Self *);
-  typedef const glitch::streaming::SCommandAndRegisterer::Self *_g4_t_v18;
-  typedef uint8_t _g4_t_v19[16];
-  typedef volatile int32_t *_g4_t_v20;
-  typedef uint8_t _g4_t_v21[16];
-  typedef volatile int32_t *_g4_t_v22;
-  typedef uint8_t _g4_t_v23[16];
-  typedef volatile int32_t *_g4_t_v24;
-  typedef glitch::streaming::SCommandAndRegisterer::Self **_g4_t_v25;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v12)) > _g4_s0 ? (0u + sizeof(_g4_t_v12)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v13)) > _g4_s1 ? (4u + sizeof(_g4_t_v13)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v14)) > _g4_s2 ? (8u + sizeof(_g4_t_v14)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v15)) > _g4_s3 ? (12u + sizeof(_g4_t_v15)) : _g4_s3,
-    _g4_s5 = (12u + sizeof(_g4_t_v16)) > _g4_s4 ? (12u + sizeof(_g4_t_v16)) : _g4_s4,
-    _g4_s6 = (16u + sizeof(_g4_t_v17)) > _g4_s5 ? (16u + sizeof(_g4_t_v17)) : _g4_s5,
-    _g4_s7 = (20u + sizeof(_g4_t_v18)) > _g4_s6 ? (20u + sizeof(_g4_t_v18)) : _g4_s6,
-    _g4_s8 = (24u + sizeof(_g4_t_v19)) > _g4_s7 ? (24u + sizeof(_g4_t_v19)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v20)) > _g4_s8 ? (40u + sizeof(_g4_t_v20)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v21)) > _g4_s9 ? (48u + sizeof(_g4_t_v21)) : _g4_s9,
-    _g4_s11 = (64u + sizeof(_g4_t_v22)) > _g4_s10 ? (64u + sizeof(_g4_t_v22)) : _g4_s10,
-    _g4_s12 = (68u + sizeof(_g4_t_v23)) > _g4_s11 ? (68u + sizeof(_g4_t_v23)) : _g4_s11,
-    _g4_s13 = (84u + sizeof(_g4_t_v24)) > _g4_s12 ? (84u + sizeof(_g4_t_v24)) : _g4_s12,
-    _g4_s14 = (96u + sizeof(_g4_t_v25)) > _g4_s13 ? (96u + sizeof(_g4_t_v25)) : _g4_s13
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s14];
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 0u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 4u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 12u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 16u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 20u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 24u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 40u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 48u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 64u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 68u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 84u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 96u);
+  const glitch::streaming::SCommandAndRegisterer::Self *v12;
+  glitch::streaming::SCommandAndRegisterer::Self *v13;
+  glitch::streaming::SCommandAndRegisterer::Self *v14;
+  glitch::streaming::SCommandAndRegisterer::Self *v15;
+  int v16;
+  int (*v17)(glitch::streaming::SCommandAndRegisterer::Self *, glitch::streaming::SCommandAndRegisterer::Self *);
+  const glitch::streaming::SCommandAndRegisterer::Self *v18;
+  glitch::streaming::SCommandAndRegisterer::Self **v25;
+  alignas(4) struct {
+    uint8_t v19[16];
+    volatile int32_t *v20;
+  } st_cmd1;
+  alignas(4) struct {
+    uint8_t v21[16];
+    volatile int32_t *v22;
+  } st_cmd2;
+  alignas(4) struct {
+    uint8_t v23[16];
+    volatile int32_t *v24;
+  } st_cmd3;
 
   v25 = &a1;
   v4 = a2;
@@ -2476,28 +2438,28 @@ LABEL_8:
             i = (const glitch::streaming::SCommandAndRegisterer::Self *)((char *)i - 20) )
       {
         glitch::streaming::SCommandAndRegisterer::Construct(
-          (glitch::streaming::SCommandAndRegisterer::Self *)v19,
+          (glitch::streaming::SCommandAndRegisterer::Self *)st_cmd1.v19,
           i);
         glitch::streaming::SCommandAndRegisterer::Construct(
-          (glitch::streaming::SCommandAndRegisterer::Self *)v21,
-          (const glitch::streaming::SCommandAndRegisterer::Self *)v19);
+          (glitch::streaming::SCommandAndRegisterer::Self *)st_cmd2.v21,
+          (const glitch::streaming::SCommandAndRegisterer::Self *)st_cmd1.v19);
         sub_CDD870(
           (int)(uintptr_t)(v14),
           v8,
           v16,
-          (glitch::streaming::SCommandAndRegisterer::Self *)v21,
+          (glitch::streaming::SCommandAndRegisterer::Self *)st_cmd2.v21,
           (uint8_t (*)(int, const glitch::streaming::SCommandAndRegisterer::Self *))v17);
-        if ( v22 != nullptr )
-          sub_5459C0(v22);
+        if ( st_cmd2.v22 != nullptr )
+          sub_5459C0(st_cmd2.v22);
         if ( v8 == 0 )
           break;
         --v8;
-        if ( v20 != nullptr )
-          sub_5459C0(v20);
+        if ( st_cmd1.v20 != nullptr )
+          sub_5459C0(st_cmd1.v20);
       }
-      v10 = v20;
+      v10 = st_cmd1.v20;
       v11 = v13;
-      if ( v20 != nullptr )
+      if ( st_cmd1.v20 != nullptr )
         goto LABEL_20;
       while ( 1 )
       {
@@ -2506,22 +2468,22 @@ LABEL_8:
           break;
         v11 = (const glitch::streaming::SCommandAndRegisterer::Self *)((char *)v11 - 20);
         glitch::streaming::SCommandAndRegisterer::Construct(
-          (glitch::streaming::SCommandAndRegisterer::Self *)v19,
+          (glitch::streaming::SCommandAndRegisterer::Self *)st_cmd1.v19,
           v11);
         glitch::streaming::SCommandAndRegisterer::opAssign(v11, v14);
         glitch::streaming::SCommandAndRegisterer::Construct(
-          (glitch::streaming::SCommandAndRegisterer::Self *)v23,
-          (const glitch::streaming::SCommandAndRegisterer::Self *)v19);
+          (glitch::streaming::SCommandAndRegisterer::Self *)st_cmd3.v23,
+          (const glitch::streaming::SCommandAndRegisterer::Self *)st_cmd1.v19);
         sub_CDD870(
           (int)(uintptr_t)(v14),
           0,
           -858993459 * ((((char *)v11 - (char *)v14)) >> 2),
-          (glitch::streaming::SCommandAndRegisterer::Self *)v23,
+          (glitch::streaming::SCommandAndRegisterer::Self *)st_cmd3.v23,
           (uint8_t (*)(int, const glitch::streaming::SCommandAndRegisterer::Self *))v17);
-        if ( v24 != nullptr )
-          sub_5459C0(v24);
-        v10 = v20;
-        if ( v20 != nullptr )
+        if ( st_cmd3.v24 != nullptr )
+          sub_5459C0(st_cmd3.v24);
+        v10 = st_cmd1.v20;
+        if ( st_cmd1.v20 != nullptr )
 LABEL_20:
           sub_5459C0(v10);
       }

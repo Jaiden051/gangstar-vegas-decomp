@@ -77,19 +77,9 @@ int glitch::IDevice::createScene(glitch::IDevice::Self *self)
   int v3;
   uint32_t *v4;
   int result;
-  typedef void *_g4_t_Instance;
-  typedef int _g4_t_v7;
-  typedef uint32_t _g4_t_v8[7];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_Instance)) > _g4_s0 ? (4u + sizeof(_g4_t_Instance)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v7)) > _g4_s1 ? (28u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v8)) > _g4_s2 ? (32u + sizeof(_g4_t_v8)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_Instance &Instance = *reinterpret_cast<_g4_t_Instance *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 28u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
+  void *Instance;
+  int v7;
+  uint32_t v8[7];
 
   v8[6] = (uint32_t)(uintptr_t)(&self);
   v1 = self;
