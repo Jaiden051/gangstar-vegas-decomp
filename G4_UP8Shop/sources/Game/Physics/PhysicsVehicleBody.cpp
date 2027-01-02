@@ -1,6 +1,16 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Core/Memory/GameAllocator.h"
 #include "Game/Physics/PhysicsVehicleBody.h"
+#include "Game/CoreStates/PropertyAndPhysicsQuery.h"
+#include "Game/CoreStates/Wave30WorldStreamsAndPhysics.h"
+#include "havok/HavokGamePhysicsLegacyDecls.h"
+#include "havok/HavokVdbLegacyDecls.h"
+#include "Game/CoreStates/CoreSubManagers.h"
+#include "Game/Physics/PhysicsBodyCharacter.h"
+#include "Game/Physics/PhysicsContextAndStateInfo.h"
+#include "Game/Physics/PhysicsStates.h"
+#include "Game/Physics/Havok/TU07_HavokVehicleAndBuoyancy.h"
+#include <new>
 
 #include <cstddef>
 #include <cstdint>
@@ -2162,3 +2172,1269 @@ G4_BIND_VTABLE(off_2058354, _ZTV19PhysicsHavokCarBody, 148); // [ZTV_MI_1] 0x205
 G4_BIND_VTABLE(off_2058548, _ZTV19PhysicsHavokCarBody, 648); // [ZTV_MI_2] 0x2058548
 // Bound 62 in-TU GlobalSymbols off_XXXX aliases (STRONG/LOCAL)
 // === P3A_VTABLE_BIND_END ===
+
+// ============================================================================
+// Extracted from TU07_HavokVehicleAndBuoyancy.cpp (Wave 3B Pure Move)
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BAA10  (binary VA: 0x6baa10)
+// Original: sub_6BAA10
+// ----------------------------------------------------------------------------
+int sub_6BAA10(uint32_t *a1)
+{
+  return sub_6BAA20((char *)a1 + *(uint32_t *)(*a1 - 28));
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BAA20  (binary VA: 0x6baa20)
+// Original: sub_6BAA20
+// ----------------------------------------------------------------------------
+int sub_6BAA20(void *a1_raw)
+{
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
+  int result;
+
+  result = *(uint32_t *)(a1 + 8);
+  if ( result != 0 )
+    result = (*(int (**)(uint32_t))(*(uint32_t *)result + 4))(*(uint32_t *)(a1 + 8));
+  *(uint32_t *)(a1 + 8) = 0;
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BAA50  (binary VA: 0x6baa50)
+// ----------------------------------------------------------------------------
+extern "C" int32_t g4r_688820(int32_t *);
+extern "C" int32_t g4_sub_6baa50(uint8_t *a1)
+{
+  if ( *(uint32_t *)(a1 + 84) != 0 )
+    return g4r_688820((int32_t *)(a1 + 80));
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BAC70  (binary VA: 0x6bac70)
+// Original: sub_6BAC70
+// ----------------------------------------------------------------------------
+int sub_6BAC70(const void *a1_raw)
+{
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
+  int result;
+
+  result = 0;
+  if ( *(uint32_t *)(a1 + 8) != 0 )
+    return sub_691380(*(uint32_t *)(a1 + 8));
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BACA0  (binary VA: 0x6baca0)
+// Original: sub_6BACA0
+// ----------------------------------------------------------------------------
+uint32_t * sub_6BACA0(uint32_t *a1, const void *a2_raw, int a3)
+{
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
+  int v3;
+
+  v3 = *(uint32_t *)(a2 + 8);
+  if ( v3 != 0 )
+  {
+    sub_691300(a1, v3, a3);
+  }
+  else
+  {
+    *a1 = 0;
+    a1[1] = 0;
+    a1[2] = 0;
+  }
+  return a1;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BAD10  (binary VA: 0x6bad10)
+// Original: sub_6BAD10
+// ----------------------------------------------------------------------------
+void *sub_6BAD10(void *a1_raw, const void *a2_raw, int a3)
+{
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
+  int v3;
+
+  v3 = *(uint32_t *)(a2 + 8);
+  if ( v3 != 0 )
+  {
+    sub_691210((float *)a1, v3, a3);
+  }
+  else
+  {
+    *(uint32_t *)a1 = 0;
+    *(uint32_t *)(a1 + 4) = 0;
+    *(uint32_t *)(a1 + 8) = 0;
+  }
+  return a1;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BAD80  (binary VA: 0x6bad80)
+// Original: sub_6BAD80
+// ----------------------------------------------------------------------------
+int sub_6BAD80(const void *a1_raw, int a2)
+{
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
+  int result;
+
+  result = 0;
+  if ( *(uint32_t *)(a1 + 8) != 0 )
+    return sub_6911C0(*(uint32_t *)(a1 + 8), a2);
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BADC0  (binary VA: 0x6badc0)
+// Original: sub_6BADC0
+// ----------------------------------------------------------------------------
+int * sub_6BADC0(int *a1, const void *a2_raw)
+{
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
+  int *result;
+  int v3;
+
+  result = a1;
+  v3 = *(uint32_t *)(a2 + 8);
+  if ( v3 != 0 )
+  {
+    sub_692850(a1, v3);
+    return a1;
+  }
+  else
+  {
+    *a1 = 0;
+    a1[1] = 0;
+    a1[2] = 0;
+  }
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BAE20  (binary VA: 0x6bae20)
+// Original: sub_6BAE20
+// ----------------------------------------------------------------------------
+int sub_6BAE20(uint32_t *a1)
+{
+  return ((sub_6BAE40((char *)a1 + *(uint32_t *)(*a1 - 12))), (int)0);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BAE30  (binary VA: 0x6bae30)
+// Original: sub_6BAE30
+// ----------------------------------------------------------------------------
+int sub_6BAE30(int a1)
+{
+  return ((sub_6BAE40(a1 - 4)), (int)0);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BAE40  (binary VA: 0x6bae40)
+// Original: sub_6BAE40
+// ----------------------------------------------------------------------------
+void sub_6BAE40(int *a1)
+{
+  reinterpret_cast<PhysicsHavokCarBody *>(a1)->PhysicsHavokCarBody::~PhysicsHavokCarBody();
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BBB10  (binary VA: 0x6bbb10)
+// Original: sub_6BBB10
+// ----------------------------------------------------------------------------
+int sub_6BBB10(uint32_t *a1, int a2)
+{
+  return sub_6BBB20((uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 20)), (const void *)(uintptr_t)a2);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BBB20  (binary VA: 0x6bbb20)
+// Original: sub_6BBB20
+// ----------------------------------------------------------------------------
+int sub_6BBB20(uint32_t *a2, const void *a3_ptr)
+{
+  int a3 = (int)(uintptr_t)a3_ptr;
+  int v3;
+  int address;
+  uint32_t *v6;
+  int v7;
+
+  v3 = 0;
+  if ( a2[2] == 0
+    && (**(int (***)(int))a3)(a3) == 8
+    && (uint8_t)sub_683390((int)(uintptr_t)(a2) + *(uint32_t *)(*a2 - 12), a3) != 0 )
+  {
+    address = (int)(uintptr_t)(_emutls_get_address(&g4_emutls_v__ZN14hkMemoryRouter14s_memoryRouterE));
+    v6 = (uint32_t *)(*(int (**)(uint32_t, int))(**(uint32_t **)(*(uint32_t *)address + 44) + 8))(
+                     *(uint32_t *)(*(uint32_t *)address + 44),
+                     224);
+    sub_690B00(v6);
+    a2[2] = (uint32_t)(uintptr_t)(v6);
+    a2[3] = *(uint32_t *)(a3 + 1984);
+    a2[4] = *(uint32_t *)(a3 + 1988);
+    if ( (uint8_t)sub_692CB0(0.0L, v6, a3, a2) != 0 )
+    {
+      return sub_6833D0((uint32_t *)((char *)a2 + *(uint32_t *)(*a2 - 12)), a3);
+    }
+    else
+    {
+      v7 = a2[2];
+      if ( v7 != 0 )
+        (*(void (**)(uint32_t))(*(uint32_t *)v7 + 4))(a2[2]);
+      a2[2] = 0;
+      return 0;
+    }
+  }
+  return v3;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BBED0  (binary VA: 0x6bbed0)
+// Original: sub_6BBED0
+// ----------------------------------------------------------------------------
+int sub_6BBED0(uint32_t *a1)
+{
+  return sub_6BBEF0((char *)a1 + *(uint32_t *)(*a1 - 12));
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BBEE0  (binary VA: 0x6bbee0)
+// Original: sub_6BBEE0
+// ----------------------------------------------------------------------------
+int sub_6BBEE0(int a1)
+{
+  return sub_6BBEF0(a1 - 4);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BBEF0  (binary VA: 0x6bbef0)
+// Original: sub_6BBEF0
+// ----------------------------------------------------------------------------
+int sub_6BBEF0(int *a1)
+{
+  reinterpret_cast<PhysicsHavokCarBody *>(a1)->PhysicsHavokCarBody::~PhysicsHavokCarBody();
+  PhysicsHavokCarBody::operator delete(a1);
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BC160  (binary VA: 0x6bc160)
+// Original: sub_6BC160
+// ----------------------------------------------------------------------------
+int sub_6BC160(float *a1, float a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int64_t a30, float a31, float a32, float a33, int a34, float a35, float a36, float a37, int a38, float a39, float a40, float a41, float a42, float a43, float a44, float a45, float a46)
+{
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, float)>(&g4r_6bc160)((uint32_t)(uintptr_t)a1, a2);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BCFA0  (binary VA: 0x6bcfa0)
+// Original: sub_6BCFA0
+// ----------------------------------------------------------------------------
+int sub_6BCFA0(uint32_t *a1)
+{
+  return sub_6BCFB0((char *)a1 + *(uint32_t *)(*a1 - 28));
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BCFB0  (binary VA: 0x6bcfb0)
+// Original: sub_6BCFB0
+// ----------------------------------------------------------------------------
+int sub_6BCFB0(void *a1_raw)
+{
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
+  int result;
+  int v2;
+  int32_t v3;
+  int v4;
+  int32_t v5;
+  int32_t v6; // ett
+
+  result = *(uint32_t *)(a1 + 84);
+  if ( result != 0 )
+  {
+    (*(void (**)(uint32_t))(*(uint32_t *)result + 56))(*(uint32_t *)(a1 + 84));
+    result = (*(int (**)(uint32_t))(**(uint32_t **)(a1 + 84) + 48))(*(uint32_t *)(a1 + 84));
+    v2 = *(uint32_t *)(a1 + 84);
+    if ( *(uint16_t *)(v2 + 6) != 0 )
+    {
+      do
+      {
+        v3 = *(uint32_t *)(v2 + 4);
+        HIWORD(v4) = HIWORD(v3);
+        LOWORD(v4) = 0;
+        v5 = v4 | (uint16_t)(v3 - 1);
+        v6 = v3;
+        result = __sync_val_compare_and_swap((volatile int32_t *)(v2 + 4), v3, v5);
+      }
+      while ( v6 != result );
+      if ( (uint16_t)v5 == 0 )
+        result = G4_VCALL<int>(v2, 16);
+    }
+    *(uint32_t *)(a1 + 84) = 0;
+  }
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BD030  (binary VA: 0x6bd030)
+// Original: sub_6BD030
+// ----------------------------------------------------------------------------
+int sub_6BD030(uint32_t *a1)
+{
+  return sub_6BD040((char *)a1 + *(uint32_t *)(*a1 - 28));
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BD040  (binary VA: 0x6bd040)
+// Original: sub_6BD040
+// ----------------------------------------------------------------------------
+int sub_6BD040(void *a1_raw)
+{
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
+  int result;
+  int v2;
+  int32_t v3;
+  int v4;
+  int32_t v5;
+  int32_t v6; // ett
+
+  result = *(uint32_t *)(a1 + 128);
+  if ( result != 0 )
+  {
+    (*(void (**)(uint32_t))(*(uint32_t *)result + 56))(*(uint32_t *)(a1 + 128));
+    result = (*(int (**)(uint32_t))(**(uint32_t **)(a1 + 128) + 48))(*(uint32_t *)(a1 + 128));
+    v2 = *(uint32_t *)(a1 + 128);
+    if ( *(uint16_t *)(v2 + 6) != 0 )
+    {
+      do
+      {
+        v3 = *(uint32_t *)(v2 + 4);
+        HIWORD(v4) = HIWORD(v3);
+        LOWORD(v4) = 0;
+        v5 = v4 | (uint16_t)(v3 - 1);
+        v6 = v3;
+        result = __sync_val_compare_and_swap((volatile int32_t *)(v2 + 4), v3, v5);
+      }
+      while ( v6 != result );
+      if ( (uint16_t)v5 == 0 )
+        result = G4_VCALL<int>(v2, 16);
+    }
+    *(uint32_t *)(a1 + 128) = 0;
+  }
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BD280  (binary VA: 0x6bd280)
+// Original: sub_6BD280
+// ----------------------------------------------------------------------------
+int sub_6BD280(uint32_t *a1)
+{
+  return ((sub_6BD2A0((char *)a1 + *(uint32_t *)(*a1 - 12))), (int)0);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BD290  (binary VA: 0x6bd290)
+// Original: sub_6BD290
+// ----------------------------------------------------------------------------
+int sub_6BD290(int a1)
+{
+  return ((sub_6BD2A0(a1 - 124)), (int)0);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BD2A0  (binary VA: 0x6bd2a0)
+// Original: sub_6BD2A0
+// ----------------------------------------------------------------------------
+void sub_6BD2A0(int *a1)
+{
+  reinterpret_cast<PhysicsHavokAirplaneBody *>(a1)->PhysicsHavokAirplaneBody::~PhysicsHavokAirplaneBody();
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BD380  (binary VA: 0x6bd380)
+// Original: sub_6BD380
+// ----------------------------------------------------------------------------
+int sub_6BD380(uint32_t *a1)
+{
+  return sub_6BD3A0((char *)a1 + *(uint32_t *)(*a1 - 12));
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BD390  (binary VA: 0x6bd390)
+// Original: sub_6BD390
+// ----------------------------------------------------------------------------
+int sub_6BD390(int a1)
+{
+  return sub_6BD3A0(a1 - 124);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BD3A0  (binary VA: 0x6bd3a0)
+// Original: sub_6BD3A0
+// ----------------------------------------------------------------------------
+int sub_6BD3A0(int *a1)
+{
+  reinterpret_cast<PhysicsHavokAirplaneBody *>(a1)->PhysicsHavokAirplaneBody::~PhysicsHavokAirplaneBody();
+  PhysicsHavokAirplaneBody::operator delete(a1);
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BD4B0  (binary VA: 0x6bd4b0)
+// Original: sub_6BD4B0
+// ----------------------------------------------------------------------------
+int sub_6BD4B0(uint32_t *a1)
+{
+  return ((sub_6BD4D0((char *)a1 + *(uint32_t *)(*a1 - 12))), (int)0);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BD4C0  (binary VA: 0x6bd4c0)
+// Original: sub_6BD4C0
+// ----------------------------------------------------------------------------
+int sub_6BD4C0(int a1)
+{
+  return ((sub_6BD4D0(a1 - 80)), (int)0);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BD4D0  (binary VA: 0x6bd4d0)
+// Original: sub_6BD4D0
+// ----------------------------------------------------------------------------
+void sub_6BD4D0(int *a1)
+{
+  reinterpret_cast<PhysicsHavokBoatBody *>(a1)->PhysicsHavokBoatBody::~PhysicsHavokBoatBody();
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BD5A0  (binary VA: 0x6bd5a0)
+// Original: sub_6BD5A0
+// ----------------------------------------------------------------------------
+int sub_6BD5A0(uint32_t *a1)
+{
+  return sub_6BD5C0((char *)a1 + *(uint32_t *)(*a1 - 12));
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BD5B0  (binary VA: 0x6bd5b0)
+// Original: sub_6BD5B0
+// ----------------------------------------------------------------------------
+int sub_6BD5B0(int a1)
+{
+  return sub_6BD5C0(a1 - 80);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6BD5C0  (binary VA: 0x6bd5c0)
+// Original: sub_6BD5C0
+// ----------------------------------------------------------------------------
+int sub_6BD5C0(int *a1)
+{
+  reinterpret_cast<PhysicsHavokBoatBody *>(a1)->PhysicsHavokBoatBody::~PhysicsHavokBoatBody();
+  PhysicsHavokBoatBody::operator delete(a1);
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6C10F0  (binary VA: 0x6c10f0)
+// Original: sub_6C10F0
+// ----------------------------------------------------------------------------
+int sub_6C10F0(uint32_t *a1, int a2)
+{
+  return sub_6C1100((char *)a1 + *(uint32_t *)(*a1 - 20), a2);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6C1100  (binary VA: 0x6c1100)
+// Original: sub_6C1100
+// ----------------------------------------------------------------------------
+int sub_6C1100(uint32_t *a1, int a2)
+{
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_6c1100)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6CADE0  (binary VA: 0x6cade0)
+// Original: sub_6CADE0
+// ----------------------------------------------------------------------------
+int sub_6CADE0(int *a1, int *a2, int a3)
+{
+  int v3;
+  int result;
+
+  sub_69EBD0((int)(uintptr_t)(a1), a2 + 1, a3);
+  sub_690A00(a1 + 31, a2 + 5);
+  v3 = *a2;
+  *a1 = *a2;
+  *(int *)((char *)a1 + *(uint32_t *)(v3 - 12)) = a2[7];
+  result = a2[8];
+  a1[31] = result;
+  a1[32] = 0;
+  return result;
+}
+
+
+
+// ============================================================================
+// Address:   0x6cae70 (size: 160 bytes)
+// Symbol:    sub_6CAE70
+// Demangled: sub_6CAE70
+// ============================================================================
+int (**sub_6CAE70(uint32_t *a1, int *a2))(int)
+{
+  new (a1) PhysicsHavokAirplaneBody(a2);
+  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_2056258));
+}
+// ----------------------------------------------------------------------------
+// Function: sub_6CAF10  (binary VA: 0x6caf10)
+// Original: sub_6CAF10
+// ----------------------------------------------------------------------------
+int * sub_6CAF10(int *a1, int *a2)
+{
+  int v2;
+  int v3;
+  int v4;
+  int32_t v5;
+  int v6;
+  int32_t v7;
+
+  v2 = *a2;
+  *a1 = *a2;
+  *(int *)((char *)a1 + *(uint32_t *)(v2 - 12)) = a2[7];
+  a1[31] = a2[8];
+  v3 = a1[32];
+  if ( v3 != 0 )
+  {
+    (*(void (**)(int))(*(uint32_t *)v3 + 56))(a1[32]);
+    G4_VCALL<void>(a1[32], 48);
+    v4 = a1[32];
+    if ( *(uint16_t *)(v4 + 6) != 0 )
+    {
+      do
+      {
+        v5 = *(uint32_t *)(v4 + 4);
+        HIWORD(v6) = HIWORD(v5);
+        LOWORD(v6) = 0;
+        v7 = v6 | (uint16_t)(v5 - 1);
+      }
+      while ( v5 != __sync_val_compare_and_swap((volatile int32_t *)(v4 + 4), v5, v7) );
+      if ( (uint16_t)v7 == 0 )
+        G4_VCALL<void>(v4, 16);
+    }
+    a1[32] = 0;
+  }
+  sub_690AE0(a1 + 31, a2 + 5);
+  return sub_69F150(a1, a2 + 1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6CAFE0  (binary VA: 0x6cafe0)
+// Original: sub_6CAFE0
+// ----------------------------------------------------------------------------
+int sub_6CAFE0(int *a1, int *a2, int a3)
+{
+  int v3;
+  int result;
+
+  sub_69F320((int)(uintptr_t)(a1), a2 + 1, a3);
+  sub_690A00(a1 + 20, a2 + 5);
+  v3 = *a2;
+  *a1 = *a2;
+  *(int *)((char *)a1 + *(uint32_t *)(v3 - 12)) = a2[7];
+  result = a2[8];
+  a1[20] = result;
+  a1[21] = 0;
+  return result;
+}
+
+
+
+// ============================================================================
+// Address:   0x6cb070 (size: 151 bytes)
+// Symbol:    sub_6CB070
+// Demangled: sub_6CB070
+// ============================================================================
+int (**sub_6CB070(uint32_t *a1, int *a2))(int)
+{
+  new (a1) PhysicsHavokBoatBody(a2);
+  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_2056EB0));
+}
+// ----------------------------------------------------------------------------
+// Function: sub_6CB110  (binary VA: 0x6cb110)
+// Original: sub_6CB110
+// ----------------------------------------------------------------------------
+int * sub_6CB110(int *a1, int *a2)
+{
+  int v2;
+  int v3;
+  int v4;
+  int32_t v5;
+  int v6;
+  int32_t v7;
+
+  v2 = *a2;
+  *a1 = *a2;
+  *(int *)((char *)a1 + *(uint32_t *)(v2 - 12)) = a2[7];
+  a1[20] = a2[8];
+  v3 = a1[21];
+  if ( v3 != 0 )
+  {
+    (*(void (**)(int))(*(uint32_t *)v3 + 56))(a1[21]);
+    G4_VCALL<void>(a1[21], 48);
+    v4 = a1[21];
+    if ( *(uint16_t *)(v4 + 6) != 0 )
+    {
+      do
+      {
+        v5 = *(uint32_t *)(v4 + 4);
+        HIWORD(v6) = HIWORD(v5);
+        LOWORD(v6) = 0;
+        v7 = v6 | (uint16_t)(v5 - 1);
+      }
+      while ( v5 != __sync_val_compare_and_swap((volatile int32_t *)(v4 + 4), v5, v7) );
+      if ( (uint16_t)v7 == 0 )
+        G4_VCALL<void>(v4, 16);
+    }
+    a1[21] = 0;
+  }
+  sub_690AE0(a1 + 20, a2 + 5);
+  return sub_69F860(a1, a2 + 1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6CB9B0  (binary VA: 0x6cb9b0)
+// Original: sub_6CB9B0
+// ----------------------------------------------------------------------------
+int sub_6CB9B0(int *a1, int *a2)
+{
+  int v2;
+  int result;
+
+  sub_6A09A0(a1, a2 + 1, 0);
+  sub_690A00(a1 + 1, a2 + 5);
+  v2 = *a2;
+  *a1 = *a2;
+  *(int *)((char *)a1 + *(uint32_t *)(v2 - 12)) = a2[7];
+  result = a2[8];
+  a1[1] = result;
+  a1[2] = 0;
+  a1[3] = 1056964608;
+  a1[4] = 1065353216;
+  return result;
+}
+
+
+
+// ============================================================================
+// Address:   0x6cba50 (size: 165 bytes)
+// Symbol:    sub_6CBA50
+// Demangled: sub_6CBA50
+// ============================================================================
+int (**sub_6CBA50(int *a1, int *a2))(int)
+{
+  new (a1) PhysicsHavokCarBody(a2);
+  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_2058354));
+}
+// ----------------------------------------------------------------------------
+// Function: sub_6CBB00  (binary VA: 0x6cbb00)
+// Original: sub_6CBB00
+// ----------------------------------------------------------------------------
+int * sub_6CBB00(int *a1, int *a2)
+{
+  int v2;
+  int v3;
+
+  v2 = *a2;
+  *a1 = *a2;
+  *(int *)((char *)a1 + *(uint32_t *)(v2 - 12)) = a2[7];
+  a1[1] = a2[8];
+  v3 = a1[2];
+  if ( v3 != 0 )
+    (*(void (**)(int))(*(uint32_t *)v3 + 4))(a1[2]);
+  a1[2] = 0;
+  sub_690AE0(a1 + 1, a2 + 5);
+  return sub_6A0AF0(a1, a2 + 1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D24A0  (binary VA: 0x6d24a0)
+// Original: sub_6D24A0
+// ----------------------------------------------------------------------------
+int sub_6D24A0(uint32_t *a1)
+{
+  return sub_6D24C0((char *)a1 + *(uint32_t *)(*a1 - 272));
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D24C0  (binary VA: 0x6d24c0)
+// Original: sub_6D24C0
+// ----------------------------------------------------------------------------
+int sub_6D24C0(int a1)
+{
+  return a1;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D24D0  (binary VA: 0x6d24d0)
+// Original: sub_6D24D0
+// ----------------------------------------------------------------------------
+int sub_6D24D0(uint32_t *a1)
+{
+  return sub_6D2500((char *)a1 + *(uint32_t *)(*a1 - 240));
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D24F0  (binary VA: 0x6d24f0)
+// Original: sub_6D24F0
+// ----------------------------------------------------------------------------
+int sub_6D24F0(int a1)
+{
+  return sub_6D2500(a1 - 124);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D2500  (binary VA: 0x6d2500)
+// Original: sub_6D2500
+// ----------------------------------------------------------------------------
+int sub_6D2500()
+{
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D2510  (binary VA: 0x6d2510)
+// Original: sub_6D2510
+// ----------------------------------------------------------------------------
+int sub_6D2510(int a1)
+{
+  return sub_6D2520(a1 - 124);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D2520  (binary VA: 0x6d2520)
+// Original: sub_6D2520
+// ----------------------------------------------------------------------------
+int sub_6D2520(int a1)
+{
+  return *(uint32_t *)(*(uint32_t *)(a1 + 128) + 24);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D2530  (binary VA: 0x6d2530)
+// Original: sub_6D2530
+// ----------------------------------------------------------------------------
+int sub_6D2530(uint32_t *a1)
+{
+  return sub_6D2550((char *)a1 + *(uint32_t *)(*a1 - 272));
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D2550  (binary VA: 0x6d2550)
+// Original: sub_6D2550
+// ----------------------------------------------------------------------------
+int sub_6D2550(int a1)
+{
+  return a1;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D2560  (binary VA: 0x6d2560)
+// Original: sub_6D2560
+// ----------------------------------------------------------------------------
+int sub_6D2560(uint32_t *a1)
+{
+  return sub_6D2590((char *)a1 + *(uint32_t *)(*a1 - 240));
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D2580  (binary VA: 0x6d2580)
+// Original: sub_6D2580
+// ----------------------------------------------------------------------------
+int sub_6D2580(int a1)
+{
+  return sub_6D2590(a1 - 80);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D2590  (binary VA: 0x6d2590)
+// Original: sub_6D2590
+// ----------------------------------------------------------------------------
+int sub_6D2590()
+{
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D25A0  (binary VA: 0x6d25a0)
+// Original: sub_6D25A0
+// ----------------------------------------------------------------------------
+int sub_6D25A0(int a1)
+{
+  return sub_6D25B0(a1 - 80);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D25B0  (binary VA: 0x6d25b0)
+// Original: sub_6D25B0
+// ----------------------------------------------------------------------------
+int sub_6D25B0(int a1)
+{
+  return *(uint32_t *)(*(uint32_t *)(a1 + 84) + 24);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D2600  (binary VA: 0x6d2600)
+// Original: sub_6D2600
+// ----------------------------------------------------------------------------
+int sub_6D2600(uint32_t *a1)
+{
+  return sub_6D2620((char *)a1 + *(uint32_t *)(*a1 - 272));
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D2620  (binary VA: 0x6d2620)
+// Original: sub_6D2620
+// ----------------------------------------------------------------------------
+int sub_6D2620(int a1)
+{
+  return a1;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D2630  (binary VA: 0x6d2630)
+// Original: sub_6D2630
+// ----------------------------------------------------------------------------
+int sub_6D2630(uint32_t *a1)
+{
+  return sub_6D2660((char *)a1 + *(uint32_t *)(*a1 - 240));
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D2650  (binary VA: 0x6d2650)
+// Original: sub_6D2650
+// ----------------------------------------------------------------------------
+int sub_6D2650(int a1)
+{
+  return sub_6D2660(a1 - 4);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D2660  (binary VA: 0x6d2660)
+// Original: sub_6D2660
+// ----------------------------------------------------------------------------
+int sub_6D2660()
+{
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D2670  (binary VA: 0x6d2670)
+// Original: sub_6D2670
+// ----------------------------------------------------------------------------
+int sub_6D2670(int a1)
+{
+  return sub_6D2680(a1 - 4);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D2680  (binary VA: 0x6d2680)
+// Original: sub_6D2680
+// ----------------------------------------------------------------------------
+int sub_6D2680(int a1)
+{
+  int v1;
+  int v2;
+  int result;
+
+  v1 = *(uint32_t *)(a1 + 8);
+  if ( v1 == 0 )
+    return 0;
+  v2 = *(uint32_t *)(v1 + 24);
+  result = 0;
+  if ( v2 != 0 )
+    return *(uint32_t *)(v2 + 24);
+  return result;
+}
+
+
+
+// ============================================================================
+// Address:   0x6d26b0 (size: 115 bytes)
+// Symbol:    sub_6D26B0
+// Demangled: sub_6D26B0
+// ============================================================================
+int (**sub_6D26B0(uint32_t *a1))(int)
+{
+  reinterpret_cast<PhysicsVehicleBrake *>(a1)->PhysicsVehicleBrake::~PhysicsVehicleBrake();
+  return (int (**)(int))(uintptr_t)(*a1);
+}
+// ----------------------------------------------------------------------------
+// Function: sub_6D2EB0  (binary VA: 0x6d2eb0)
+// Original: sub_6D2EB0
+// ----------------------------------------------------------------------------
+char * sub_6D2EB0(long double a1, void *a2_raw, int a3)
+{
+  uint8_t *a2 = static_cast<uint8_t *>(a2_raw);
+  char *result;
+
+  result = nullptr;
+  if ( *(uint32_t *)(a2 + 8) != 0 )
+    return sub_694010(a1, *(uint32_t **)(a2 + 8), a3);
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D2EF0  (binary VA: 0x6d2ef0)
+// Original: sub_6D2EF0
+// ----------------------------------------------------------------------------
+int sub_6D2EF0(const void *a1_raw, unsigned int a2)
+{
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
+  int result;
+
+  result = 0;
+  if ( *(uint32_t *)(a1 + 8) != 0 )
+    return sub_693CE0(*(uint32_t *)(a1 + 8), a2);
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D2F30  (binary VA: 0x6d2f30)
+// Original: sub_6D2F30
+// ----------------------------------------------------------------------------
+int sub_6D2F30(uint32_t *a1, char a2)
+{
+  return sub_6D2F50((char *)a1 + *(uint32_t *)(*a1 - 60), a2);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D2F40  (binary VA: 0x6d2f40)
+// Original: sub_6D2F40
+// ----------------------------------------------------------------------------
+int sub_6D2F40(int a1, char a2)
+{
+  return sub_6D2F50(a1 - 4, a2);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D2F50  (binary VA: 0x6d2f50)
+// Original: sub_6D2F50
+// ----------------------------------------------------------------------------
+int sub_6D2F50(const void *a1_raw, char a2)
+{
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
+  int result;
+
+  result = *(uint32_t *)(a1 + 8);
+  if ( result != 0 )
+    return sub_692B70(*(uint32_t *)(a1 + 8), a2);
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D2F90  (binary VA: 0x6d2f90)
+// Original: sub_6D2F90
+// ----------------------------------------------------------------------------
+int sub_6D2F90(long double a1, void *a2_raw, char a3, const void *a4_ptr)
+{
+  int a4 = (int)(uintptr_t)a4_ptr;
+  uint8_t *a2 = static_cast<uint8_t *>(a2_raw);
+  int result;
+
+  result = *(uint32_t *)(a2 + 8);
+  if ( result != 0 )
+    return sub_693B50(a1, *(uint32_t *)(a2 + 8), a3, a4);
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D2FD0  (binary VA: 0x6d2fd0)
+// Original: sub_6D2FD0
+// ----------------------------------------------------------------------------
+int sub_6D2FD0(const void *a1_raw, int a2)
+{
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
+  int result;
+
+  result = 0;
+  if ( *(uint32_t *)(a1 + 8) != 0 )
+    return sub_691080(*(uint32_t *)(a1 + 8), a2);
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D3010  (binary VA: 0x6d3010)
+// Original: sub_6D3010
+// ----------------------------------------------------------------------------
+int sub_6D3010(const void *a1_raw)
+{
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
+  int result;
+
+  result = 0;
+  if ( *(uint32_t *)(a1 + 8) != 0 )
+    return sub_6910E0(*(uint32_t *)(a1 + 8));
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D3040  (binary VA: 0x6d3040)
+// Original: sub_6D3040
+// ----------------------------------------------------------------------------
+int sub_6D3040(uint32_t *a1)
+{
+  return sub_6D3060((char *)a1 + *(uint32_t *)(*a1 - 228));
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D3060  (binary VA: 0x6d3060)
+// Original: sub_6D3060
+// ----------------------------------------------------------------------------
+int sub_6D3060(const void *a1_raw)
+{
+  const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
+  int result;
+
+  result = 0;
+  if ( *(uint32_t *)(a1 + 8) != 0 )
+    return sub_692A90(*(uint32_t *)(a1 + 8));
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D3090  (binary VA: 0x6d3090)
+// Original: sub_6D3090
+// ----------------------------------------------------------------------------
+int sub_6D3090(uint32_t *a1, int a2, char a3)
+{
+  return sub_6D30C0((int)(uintptr_t)((char *)a1 + *(uint32_t *)(*a1 - 152)), (float *)(uintptr_t)a2);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D30B0  (binary VA: 0x6d30b0)
+// Original: sub_6D30B0
+// ----------------------------------------------------------------------------
+int sub_6D30B0(int a1, int a2, char a3)
+{
+  return sub_6D30C0(a1 - 4, (float *)(uintptr_t)a2);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D30C0  (binary VA: 0x6d30c0)
+// Original: sub_6D30C0
+// ----------------------------------------------------------------------------
+int sub_6D30C0(int a1, float *a2)
+{
+  int result;
+
+  result = *(uint32_t *)(a1 + 8);
+  if ( result != 0 )
+    return sub_693A80((const void *)(uintptr_t)(*(uint32_t *)(a1 + 8)), a2);
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D3100  (binary VA: 0x6d3100)
+// Original: sub_6D3100
+// ----------------------------------------------------------------------------
+int sub_6D3100(void *a1_raw, int a2, const void *a3_ptr)
+{
+  int a3 = (int)(uintptr_t)a3_ptr;
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
+  int result;
+
+  result = 0;
+  if ( *(uint32_t *)(a1 + 8) != 0 )
+    return sub_6AB890(*(uint32_t *)(a1 + 8), a2, a3);
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D3140  (binary VA: 0x6d3140)
+// Original: sub_6D3140
+// ----------------------------------------------------------------------------
+void *sub_6D3140(void *a1_raw, const void *a2_raw, int a3)
+{
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
+  void *result;
+  int v4;
+
+  result = a1;
+  v4 = *(uint32_t *)(a2 + 8);
+  if ( v4 != 0 )
+  {
+    sub_6926B0((float *)a1, v4, a3);
+    return a1;
+  }
+  else
+  {
+    *(uint32_t *)a1 = 0;
+    *(uint32_t *)(a1 + 4) = 0;
+    *(uint32_t *)(a1 + 8) = 0;
+  }
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D31B0  (binary VA: 0x6d31b0)
+// Original: sub_6D31B0
+// ----------------------------------------------------------------------------
+int sub_6D31B0(void *a1_raw, const void *a2_ptr)
+{
+  int a2 = (int)(uintptr_t)a2_ptr;
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
+  int result;
+
+  result = *(uint32_t *)(a1 + 8);
+  if ( result != 0 )
+    return sub_691400(*(uint32_t *)(a1 + 8), a2);
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D31F0  (binary VA: 0x6d31f0)
+// Original: sub_6D31F0
+// ----------------------------------------------------------------------------
+int sub_6D31F0(void *a1_raw, const void *a2_ptr, float a3)
+{
+  int a2 = (int)(uintptr_t)a2_ptr;
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
+  int result;
+
+  result = *(uint32_t *)(a1 + 8);
+  if ( result != 0 )
+    return sub_690D40(*(uint32_t *)(a1 + 8), a2, a3);
+  return result;
+}
+
+// [Deduplicated EA block removed; canonical definition kept in dedicated module]
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D32E0  (binary VA: 0x6d32e0)
+// Original: sub_6D32E0
+// ----------------------------------------------------------------------------
+double * sub_6D32E0(double *a1, const void *a2_raw, int a3)
+{
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
+  double *result;
+  int v4;
+
+  result = a1;
+  v4 = *(uint32_t *)(a2 + 8);
+  if ( v4 != 0 )
+  {
+    sub_692770(a1, v4, a3);
+    return a1;
+  }
+  else
+  {
+    _mm_storel_ps(a1, g4_m128_from<__m128>(0LL));
+    _mm_storeh_ps(a1 + 1, G4_BITCAST<__m128>(xmmword_1C7C230));
+  }
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D37D0  (binary VA: 0x6d37d0)
+// Original: sub_6D37D0
+// ----------------------------------------------------------------------------
+int sub_6D37D0(const void *a1_ptr, const void *a2_raw, int a3)
+{
+  int a1 = (int)(uintptr_t)a1_ptr;
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
+  int v3;
+  uint16_t *v5;
+  unsigned int v6;
+  uint16_t *v7;
+
+  v3 = *(uint32_t *)(a2 + 8);
+  if ( v3 != 0 )
+  {
+    sub_691DC0((float *)a1, v3, a3);
+  }
+  else
+  {
+    v5 = (uint16_t *)a1;
+    v6 = 64;
+    if ( (a1 & 1) != 0 )
+    {
+      *(uint8_t *)a1 = 0;
+      v5 = (uint16_t *)(a1 + 1);
+      LOBYTE(v6) = 63;
+    }
+    if ( ((uint8_t)(uintptr_t)(v5) & 2) != 0 )
+    {
+      *v5 = 0;
+      v6 -= 2;
+      ++v5;
+    }
+    memset(v5, 0, 4 * (v6 >> 2));
+    v7 = &v5[2 * (v6 >> 2)];
+    if ( (v6 & 2) != 0 )
+      *v7++ = 0;
+    if ( (v6 & 1) != 0 )
+      *(uint8_t *)v7 = 0;
+    *(uint32_t *)a1 = 1065353216;
+    *(uint32_t *)(a1 + 20) = 1065353216;
+    *(uint32_t *)(a1 + 40) = 1065353216;
+    *(uint32_t *)(a1 + 60) = 1065353216;
+  }
+  return a1;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_6D38A0  (binary VA: 0x6d38a0)
+// Original: sub_6D38A0
+// ----------------------------------------------------------------------------
+int sub_6D38A0(const void *a1_ptr, const void *a2_raw, int a3)
+{
+  int a1 = (int)(uintptr_t)a1_ptr;
+  const uint8_t *a2 = static_cast<const uint8_t *>(a2_raw);
+  int v3;
+  uint16_t *v5;
+  unsigned int v6;
+  uint16_t *v7;
+
+  v3 = *(uint32_t *)(a2 + 8);
+  if ( v3 != 0 )
+  {
+    sub_6922C0((float *)a1, v3, a3);
+  }
+  else
+  {
+    v5 = (uint16_t *)a1;
+    v6 = 64;
+    if ( (a1 & 1) != 0 )
+    {
+      *(uint8_t *)a1 = 0;
+      v5 = (uint16_t *)(a1 + 1);
+      LOBYTE(v6) = 63;
+    }
+    if ( ((uint8_t)(uintptr_t)(v5) & 2) != 0 )
+    {
+      *v5 = 0;
+      v6 -= 2;
+      ++v5;
+    }
+    memset(v5, 0, 4 * (v6 >> 2));
+    v7 = &v5[2 * (v6 >> 2)];
+    if ( (v6 & 2) != 0 )
+      *v7++ = 0;
+    if ( (v6 & 1) != 0 )
+      *(uint8_t *)v7 = 0;
+    *(uint32_t *)a1 = 1065353216;
+    *(uint32_t *)(a1 + 20) = 1065353216;
+    *(uint32_t *)(a1 + 40) = 1065353216;
+    *(uint32_t *)(a1 + 60) = 1065353216;
+  }
+  return a1;
+}
+
