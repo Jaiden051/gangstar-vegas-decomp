@@ -16424,7 +16424,7 @@ int sub_64FCF0(int a1, int a2, int a3)
 // Function: sub_64FD00  (binary VA: 0x64fd00)
 // Original: sub_64FD00
 // ----------------------------------------------------------------------------
-char sub_64FD00(int a1, long double a2, int a3, int a4, int a5)
+char sub_64FD00(int a3, int a4, int a5)
 {
   int v5;
   int *v6;
@@ -16459,10 +16459,10 @@ char sub_64FD00(int a1, long double a2, int a3, int a4, int a5)
     goto LABEL_9;
   if ( a5 == 8 )
   {
-    if ( *(uint32_t *)(*(uint32_t *)((char *)sub_655F30(a1) + 52) + 36) != -1 )
+    if ( *(uint32_t *)(*(uint32_t *)((char *)sub_655F30(0) + 52) + 36) != -1 )
     {
       v16 = (uint32_t *)sub_655F30(v15);
-      sub_63EA30(v16, 1, v17, a2);
+      sub_63EA30(v16, 1, v17, 0.0L);
       if ( byte_20D5DC0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5DC0) != 0 )
       {
         sub_8078F0(&unk_20D5DC8);
@@ -16554,13 +16554,13 @@ char sub_64FD00(int a1, long double a2, int a3, int a4, int a5)
   {
     if ( a5 == 5 )
     {
-      v5 = *(uint32_t *)((char *)sub_655F30(a1) + 52);
+      v5 = *(uint32_t *)((char *)sub_655F30(0) + 52);
       if ( *(uint32_t *)(v5 + 36) != -1 )
       {
         v11 = (int)(uintptr_t)(sub_655F30(v10));
         *(uint8_t *)(a3 + 20) = g4_std::string::compare(v11 + 124, (char *)&unk_1B15112) != 0;
         v13 = (int)(uintptr_t)(sub_655F30(v12));
-        v5 = sub_64F8F0(v14, a2, v13);
+        v5 = sub_64F8F0(v14, 0.0L, v13);
       }
     }
     goto LABEL_9;
@@ -16583,7 +16583,7 @@ LABEL_9:
     *(uint8_t *)(a3 + 13) = 1;
     return v5;
   }
-  v7 = *(uint32_t *)(*(uint32_t *)((char *)sub_655F30(a1) + 52) + 36);
+  v7 = *(uint32_t *)(*(uint32_t *)((char *)sub_655F30(0) + 52) + 36);
   v8 = *(char **)(dword_20D92F0 + 128);
   if ( byte_20D2D50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
   {

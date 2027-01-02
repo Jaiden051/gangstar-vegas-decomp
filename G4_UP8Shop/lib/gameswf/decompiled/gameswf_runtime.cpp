@@ -3697,7 +3697,7 @@ int gameswf::button_sound_loader(gameswf::Self *self, gameswf::Stream::Self *a2,
 
   U16 = gameswf::Stream::readU16(self);
   v4 = (gameswf::button_character_definition::Self *)G4_VCALL<int>(a3, 88, U16);
-  return gameswf::button_character_definition::read(v4, self, (int)(uintptr_t)(a2), a3);
+  return gameswf::button_character_definition::read(v4, (gameswf::Stream::Self *)self, (int)(uintptr_t)(a2), a3);
 }
 
 // ----------------------------------------------------------------------------
@@ -3942,7 +3942,7 @@ int gameswf::button_character_loader(gameswf::Self *self, gameswf::Stream::Self 
   }
   v8 = (gameswf::button_character_definition::Self *)opNew(0x44u);
   gameswf::button_character_definition::ConstructLegacy((gameswf::Self **)v8, v4);
-  gameswf::button_character_definition::read(v8, self, (int)(uintptr_t)(a2), a3);
+  gameswf::button_character_definition::read(v8, (gameswf::Stream::Self *)self, (int)(uintptr_t)(a2), a3);
   return G4_VCALL<int>(a3, 116, v9, v8);
 }
 

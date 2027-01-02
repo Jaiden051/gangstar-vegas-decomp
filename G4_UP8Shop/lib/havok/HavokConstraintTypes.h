@@ -849,7 +849,7 @@ public:
     static int setInWorldSpace(hkpRagdollConstraintData::Self *self, const hkTransformf::Self *a2, const hkTransformf::Self *a3, const hkVector4f::Self *a4, const hkVector4f::Self *a5, const hkVector4f::Self *a6);
     static hkpRagdollConstraintData::Self * setInBodySpace(hkpRagdollConstraintData::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4, const hkVector4f::Self *a5, const hkVector4f::Self *a6, const hkVector4f::Self *a7);
     static hkpRagdollConstraintData::Self * setMaxFrictionTorque(hkpRagdollConstraintData::Self *self, float a2);
-    static int setConeLimitStabilization(int a1, int a2, char a3);
+    static int setConeLimitStabilization(int a2, char a3);
     static void Construct(hkpRagdollConstraintData::Self *self);
     static hkVector4f::Self * setAsymmetricConeAngle(hkpRagdollConstraintData::Self *self, float a2, float a3);
     static hkMatrix3f::Self * getConstraintFrameA(hkpRagdollConstraintData::Self *self, hkMatrix3f::Self *a2);
@@ -865,7 +865,6 @@ public:
     static int getPlaneMotor(hkpRagdollConstraintData::Self *self);
     static int setPlaneMotor(hkpRagdollConstraintData::Self *self, hkpConstraintMotor::Self *a2);
     static uint32_t * setMotorsEnabled(int a1, uint32_t *a2, char a3);
-    template <typename A1, typename A2> static inline int setConeLimitStabilization(A1 a1, A2 a2) { return hkpRagdollConstraintData::setConeLimitStabilization(0, g4_arg_cast<int>(a1), g4_arg_cast<char>(a2)); }
 };
 
 // hkpRotationalConstraintData (32B-2: sizeof=144, dsize=144, x86_align=16 (Phase2 align=4); _ZTV27hkpRotationalConstraintData @ 0x209d520, 108B, 25 slots)

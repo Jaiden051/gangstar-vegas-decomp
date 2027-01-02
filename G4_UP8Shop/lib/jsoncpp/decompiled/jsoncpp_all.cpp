@@ -6570,7 +6570,7 @@ int Json::StyledStreamWriter::pushValue(int a1, uint32_t *a2)
 // Function: Json::StyledStreamWriter::writeValue  (binary VA: 0x11a68a0)
 // Original: Json::StyledStreamWriter::writeValue
 // ----------------------------------------------------------------------------
-void Json::StyledStreamWriter::writeValue(long double a1, Json::StyledStreamWriter::Self *self, const Json::Value::Self *a3)
+void Json::StyledStreamWriter::writeValue(Json::StyledStreamWriter::Self *self, const Json::Value::Self *a3)
 {
   switch ( Json::Value::type(a3) )
   {
@@ -6646,8 +6646,8 @@ void Json::StyledStreamWriter::writeValue(long double a1, Json::StyledStreamWrit
     case 3:
     {
       char doubleBuf[32];
-      a1 = Json::Value::asDouble((Json::Value::Self *)(a3));
-      sprintf(doubleBuf, "%#.16g", (double)a1);
+      double dval = Json::Value::asDouble((Json::Value::Self *)(a3));
+      sprintf(doubleBuf, "%#.16g", dval);
       unsigned int lastIdx = strlen(doubleBuf) - 1;
       if ( doubleBuf[lastIdx] == 48 )
       {
@@ -6842,7 +6842,7 @@ bool Json::StyledStreamWriter::isMultineArray(long double a1, Json::StyledStream
       do
       {
         v15 = (const Json::Value::Self *)Json::Value::opIndex(a3, v13);
-        Json::StyledStreamWriter::writeValue(a1, v3, v15);
+        Json::StyledStreamWriter::writeValue(v3, v15);
         v16 = *(uint32_t *)(*(uint32_t *)v3 + 4 * v13++);
         v14 += *(uint32_t *)(v16 - 12);
       }
@@ -6861,7 +6861,7 @@ bool Json::StyledStreamWriter::isMultineArray(long double a1, Json::StyledStream
 // Function: Json::StyledStreamWriter::writeArrayValue  (binary VA: 0x11a7240)
 // Original: Json::StyledStreamWriter::writeArrayValue
 // ----------------------------------------------------------------------------
-int Json::StyledStreamWriter::writeArrayValue(long double a1, Json::StyledStreamWriter::Self *self, const Json::Value::Self *a3)
+int Json::StyledStreamWriter::writeArrayValue(Json::StyledStreamWriter::Self *self, const Json::Value::Self *a3)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_11a7240)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a3);
 }
@@ -6878,7 +6878,7 @@ int Json::StyledStreamWriter::write(long double a1, Json::StyledStreamWriter::Se
   *((uint8_t *)a2 + 28) = 0;
   g4_std_compat::string_assign((int)(uintptr_t)(a2) + 16, &unk_1B15112, 0);
   Json::StyledStreamWriter::writeCommentBeforeValue(a2, a4);
-  Json::StyledStreamWriter::writeValue(a1, a2, a4);
+  Json::StyledStreamWriter::writeValue(a2, a4);
   Json::StyledStreamWriter::writeCommentAfterValueOnSameLine(a2, a4);
   result = (int)(uintptr_t)(g4_std_compat::ostream_write(*((uint32_t *)a2 + 3), &a0[1], 1));
   *((uint32_t *)a2 + 3) = 0;

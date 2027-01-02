@@ -499,7 +499,7 @@ int gaia::Gaia_Hestia::DispatchDefaultConfig(int a1, int a2, char a3, int a4, in
       *(uint8_t *)(a1 + 137) = 1;
     }
     v7 = (gaia::CrmManager::Self *)gaia::CrmManager::GetInstance((gaia::CrmManager::Self *)s);
-    gaia::CrmManager::ResetCrmManager(v7);
+    gaia::CrmManager::ResetCrmManager((void **)v7);
     v8 = *(void (**)(int))(a1 + 36);
     v9 = gaia::Gaia::GetInstance();
     v8(*(uint32_t *)(v9 + 588) + 132);
@@ -1210,7 +1210,7 @@ int gaia::Gaia_Hestia::DispatchCurrentConfig(gaia::Gaia_Hestia::Self *a1, int a2
             *((uint8_t *)a1 + 137) = 1;
           }
           v13 = (gaia::CrmManager::Self *)gaia::CrmManager::GetInstance((gaia::CrmManager::Self *)s);
-          gaia::CrmManager::ResetCrmManager(v13);
+          gaia::CrmManager::ResetCrmManager((void **)v13);
           glwebtools::JsonReader::ToString((glwebtools::JsonReader::Self *)v66, (glwebtools::JsonReader::Self *)v67);
           v14 = (gaia::CrmManager::Self *)gaia::CrmManager::GetInstance(sd);
           CurrentConfig = gaia::CrmManager::Initialize(v14, (int)(uintptr_t)(v66));
@@ -1644,7 +1644,7 @@ int gaia::Gaia_Hestia::InitializeCRM(long double a1, gaia::Gaia::Self *a2, int a
       }
       else
       {
-        v75 = gaia::UserProfile::Initialize(StandardUserProfile, *(uint32_t *)a3, 0, 0, 0);
+        v75 = gaia::UserProfile::Initialize((gaia::UserProfile::Self *)StandardUserProfile, *(uint32_t *)a3, 0, 0, 0);
         if ( v75 != 0 )
         {
           *((uint8_t *)a2 + 148) = 1;
@@ -1834,7 +1834,7 @@ int gaia::Gaia_Hestia::InitializeCRM(long double a1, gaia::Gaia::Self *a2, int a
           *((uint8_t *)v9 + 149) = 1;
         }
         v86 = (gaia::CrmManager::Self *)gaia::CrmManager::GetInstance(sb);
-        gaia::CrmManager::ResetCrmManager(v86);
+        gaia::CrmManager::ResetCrmManager((void **)v86);
         glwebtools::JsonReader::ToString((glwebtools::JsonReader::Self *)&v141, (glwebtools::JsonReader::Self *)s1);
         v87 = (gaia::CrmManager::Self *)gaia::CrmManager::GetInstance(st);
         v88 = gaia::CrmManager::Initialize(v87, (int)(uintptr_t)(&v141));

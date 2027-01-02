@@ -2097,7 +2097,7 @@ LABEL_40:
         sub_A9E130((int *)&v29, (uint32_t *)(uintptr_t)(a1 + 56), (int)(uintptr_t)(v24), (int *)(v31));
         v24 = v29;
       }
-      vox::Ambience::Play(*(vox::Ambience::Self **)v24[5]);
+      vox::Ambience::Play((vox::AmbienceInternal::Self **)*(vox::Ambience::Self **)v24[5]);
       return &dword_0 + 1;
     }
     else

@@ -2556,7 +2556,7 @@ static void (**g4_hk_fn_1711FF0(int a1, int a2))(hkpRagdollLimitsData::Self *sel
   result = reinterpret_cast<std::remove_reference<decltype(result)>::type>(&off_209C868);
   *(uint32_t *)a1 = ((uint32_t)(uintptr_t)&off_209C868);
   if ( a2 != 0 && *(uint8_t *)(a1 + 166) != 0 )
-    return (void (**) (hkpRagdollLimitsData::Self *self))(uintptr_t)((void (**)(hkpRagdollLimitsData::Self *))hkpRagdollLimitsData::setConeLimitStabilization(a1, 1));
+    return (void (**) (hkpRagdollLimitsData::Self *self))(uintptr_t)((void (**)(hkpRagdollLimitsData::Self *))hkpRagdollLimitsData::setConeLimitStabilization((int)(uintptr_t)(a1), 1));
   return result;
 }
 

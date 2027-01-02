@@ -1597,7 +1597,7 @@ int vox::VoxEngineInternal::CanPlay(vox::VoxEngineInternal::Self *self, const vo
   {
     EmitterAttenuation = vox::VoxEngineInternal::GetEmitterAttenuation((pthread_mutex_t **)self, a2);
     return vox::PriorityBankManager::CanAddEmitter(
-             *((vox::PriorityBankManager::Self **)self + 53),
+             (pthread_mutex_t **)*((vox::PriorityBankManager::Self **)self + 53),
              *((uint32_t *)a2 + 10),
              *((uint32_t *)a2 + 11),
              EmitterAttenuation);
@@ -1847,7 +1847,7 @@ int vox::VoxEngineInternal::SetPriorityBankId(vox::PriorityBankManager::Self **s
       {
         vox::PriorityBankManager::RemoveEmitter(v4, *(uint32_t *)(EmitterObject + 44), (vox::EmitterObj::Self *)EmitterObject);
         *(uint32_t *)(EmitterObject + 44) = a3;
-        vox::PriorityBankManager::AddEmitter(*(self + 53), a3, (vox::EmitterObj::Self *)EmitterObject);
+        vox::PriorityBankManager::AddEmitter((pthread_mutex_t **)*(self + 53), a3, (vox::EmitterObj::Self *)EmitterObject);
       }
       else
       {
@@ -2163,7 +2163,7 @@ vox::VoxEngineInternal::Self * vox::VoxEngineInternal::GetData(vox::VoxEngineInt
     v7 = *(uint32_t *)(v5 + 8);
     vox::AccessController::ReleaseReadAccess(v3);
     vox::DataHandle::Construct(
-      self,
+      (vox::DataHandle::Self *)self,
       __SPAIR64__(v7, v8),
       (vox::VoxEngineInternal::Self **)&vox::VoxEngineInternal::s_voxEngineInternal,
       nullptr,
@@ -2173,7 +2173,7 @@ vox::VoxEngineInternal::Self * vox::VoxEngineInternal::GetData(vox::VoxEngineInt
   else
   {
     vox::AccessController::ReleaseReadAccess(v3);
-    vox::DataHandle::Construct(self, -1, nullptr, nullptr, 0, 0);
+    vox::DataHandle::Construct((vox::DataHandle::Self *)self, -1, nullptr, nullptr, 0, 0);
   }
   return self;
 }
@@ -2373,7 +2373,7 @@ vox::VoxEngineInternal::Self * vox::VoxEngineInternal::ConvertToRawSource(vox::V
   if ( DataObject == 0 )
   {
     vox::AccessController::ReleaseReadAccess(v17);
-    vox::DataHandle::Construct(self, -1, nullptr, nullptr, 0, 0);
+    vox::DataHandle::Construct((vox::DataHandle::Self *)self, -1, nullptr, nullptr, 0, 0);
     return self;
   }
   v5 = *(uint32_t *)(DataObject + 52);
@@ -2396,7 +2396,7 @@ vox::VoxEngineInternal::Self * vox::VoxEngineInternal::ConvertToRawSource(vox::V
         G4_VCALL<void>(v16, 20, v7);
         G4_VCALL<void>(v15, 24, v18);
         vox::AccessController::ReleaseReadAccess(v17);
-        vox::DataHandle::Construct(self, -1, nullptr, nullptr, 0, 0);
+        vox::DataHandle::Construct((vox::DataHandle::Self *)self, -1, nullptr, nullptr, 0, 0);
         goto LABEL_13;
       }
       v10 = VoxAllocInternal(
@@ -3322,7 +3322,7 @@ int vox::VoxEngineInternal::IsMemberOfGroup(long double a1, vox::VoxEngineIntern
 // Function: vox::VoxEngineInternal::ResumeGroup  (binary VA: 0x102b110)
 // Original: vox::VoxEngineInternal::ResumeGroup
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::ResumeGroup(long double a1, vox::VoxEngineInternal::Self *self, unsigned int a3)
+int vox::VoxEngineInternal::ResumeGroup(vox::VoxEngineInternal::Self *self, unsigned int a3)
 {
   unsigned int v3;
   int v4;
@@ -3348,7 +3348,7 @@ int vox::VoxEngineInternal::ResumeGroup(long double a1, vox::VoxEngineInternal::
       while ( 1 )
       {
         v6 = *(vox::EmitterObj::Self **)(v4 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(a1, v6, a3) != 0 )
+        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v6, a3) != 0 )
           break;
         v4 = sub_1904890(v4);
         if ( v4 == v5 )
@@ -3373,7 +3373,7 @@ LABEL_6:
       while ( 1 )
       {
         v9 = *(vox::EmitterObj::Self **)(v7 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(a1, v9, v11) != 0 )
+        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v9, v11) != 0 )
           break;
         v7 = sub_1904890(v7);
         if ( v7 == v8 )
@@ -3393,7 +3393,7 @@ LABEL_12:
 // Function: vox::VoxEngineInternal::ResumeGroup  (binary VA: 0x102b290)
 // Original: vox::VoxEngineInternal::ResumeGroup
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::ResumeGroup(long double a1, vox::VoxEngineInternal::Self *self, unsigned int a3, float a4)
+int vox::VoxEngineInternal::ResumeGroup(vox::VoxEngineInternal::Self *self, unsigned int a3, float a4)
 {
   unsigned int v4;
   int v5;
@@ -3419,7 +3419,7 @@ int vox::VoxEngineInternal::ResumeGroup(long double a1, vox::VoxEngineInternal::
       while ( 1 )
       {
         v7 = *(vox::EmitterObj::Self **)(v5 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(a1, v7, a3) != 0 )
+        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v7, a3) != 0 )
           break;
         v5 = sub_1904890(v5);
         if ( v5 == v6 )
@@ -3444,7 +3444,7 @@ LABEL_6:
       while ( 1 )
       {
         v10 = *(vox::EmitterObj::Self **)(v8 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(a1, v10, v12) != 0 )
+        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v10, v12) != 0 )
           break;
         v8 = sub_1904890(v8);
         if ( v8 == v9 )
@@ -3464,7 +3464,7 @@ LABEL_12:
 // Function: vox::VoxEngineInternal::PauseGroup  (binary VA: 0x102b430)
 // Original: vox::VoxEngineInternal::PauseGroup
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::PauseGroup(long double a1, vox::VoxEngineInternal::Self *self, unsigned int a3)
+int vox::VoxEngineInternal::PauseGroup(vox::VoxEngineInternal::Self *self, unsigned int a3)
 {
   unsigned int v3;
   int v4;
@@ -3490,7 +3490,7 @@ int vox::VoxEngineInternal::PauseGroup(long double a1, vox::VoxEngineInternal::S
       while ( 1 )
       {
         v6 = *(vox::EmitterObj::Self **)(v4 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(a1, v6, a3) != 0 )
+        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v6, a3) != 0 )
           break;
         v4 = sub_1904890(v4);
         if ( v4 == v5 )
@@ -3515,7 +3515,7 @@ LABEL_6:
       while ( 1 )
       {
         v9 = *(vox::EmitterObj::Self **)(v7 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(a1, v9, v11) != 0 )
+        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v9, v11) != 0 )
           break;
         v7 = sub_1904890(v7);
         if ( v7 == v8 )
@@ -3535,7 +3535,7 @@ LABEL_12:
 // Function: vox::VoxEngineInternal::PauseGroup  (binary VA: 0x102b5b0)
 // Original: vox::VoxEngineInternal::PauseGroup
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::PauseGroup(long double a1, vox::VoxEngineInternal::Self *self, unsigned int a3, float a4)
+int vox::VoxEngineInternal::PauseGroup(vox::VoxEngineInternal::Self *self, unsigned int a3, float a4)
 {
   unsigned int v4;
   int v5;
@@ -3561,7 +3561,7 @@ int vox::VoxEngineInternal::PauseGroup(long double a1, vox::VoxEngineInternal::S
       while ( 1 )
       {
         v7 = *(vox::EmitterObj::Self **)(v5 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(a1, v7, a3) != 0 )
+        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v7, a3) != 0 )
           break;
         v5 = sub_1904890(v5);
         if ( v5 == v6 )
@@ -3586,7 +3586,7 @@ LABEL_6:
       while ( 1 )
       {
         v10 = *(vox::EmitterObj::Self **)(v8 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(a1, v10, v12) != 0 )
+        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v10, v12) != 0 )
           break;
         v8 = sub_1904890(v8);
         if ( v8 == v9 )
@@ -3606,7 +3606,7 @@ LABEL_12:
 // Function: vox::VoxEngineInternal::StopGroup  (binary VA: 0x102b750)
 // Original: vox::VoxEngineInternal::StopGroup
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::StopGroup(long double a1, vox::PriorityBankManager::Self **self, unsigned int a3)
+int vox::VoxEngineInternal::StopGroup(vox::PriorityBankManager::Self **self, unsigned int a3)
 {
   unsigned int v3;
   int v4;
@@ -3632,7 +3632,7 @@ int vox::VoxEngineInternal::StopGroup(long double a1, vox::PriorityBankManager::
       while ( 1 )
       {
         v6 = *(vox::EmitterObj::Self **)(v4 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(a1, v6, a3) != 0 )
+        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v6, a3) != 0 )
           break;
         v4 = sub_1904890(v4);
         if ( v4 == v5 )
@@ -3657,7 +3657,7 @@ LABEL_6:
       while ( 1 )
       {
         v9 = *(vox::EmitterObj::Self **)(v7 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(a1, v9, v11) != 0 )
+        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v9, v11) != 0 )
           break;
         v7 = sub_1904890(v7);
         if ( v7 == v8 )
@@ -3677,7 +3677,7 @@ LABEL_12:
 // Function: vox::VoxEngineInternal::StopGroup  (binary VA: 0x102b8d0)
 // Original: vox::VoxEngineInternal::StopGroup
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::StopGroup(long double a1, vox::PriorityBankManager::Self **self, unsigned int a3, float a4)
+int vox::VoxEngineInternal::StopGroup(vox::PriorityBankManager::Self **self, unsigned int a3, float a4)
 {
   unsigned int v4;
   int v5;
@@ -3703,7 +3703,7 @@ int vox::VoxEngineInternal::StopGroup(long double a1, vox::PriorityBankManager::
       while ( 1 )
       {
         v7 = *(vox::EmitterObj::Self **)(v5 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(a1, v7, a3) != 0 )
+        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v7, a3) != 0 )
           break;
         v5 = sub_1904890(v5);
         if ( v5 == v6 )
@@ -3728,7 +3728,7 @@ LABEL_6:
       while ( 1 )
       {
         v10 = *(vox::EmitterObj::Self **)(v8 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(a1, v10, v12) != 0 )
+        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v10, v12) != 0 )
           break;
         v8 = sub_1904890(v8);
         if ( v8 == v9 )
@@ -3902,7 +3902,7 @@ void vox::VoxEngineInternal::Play(vox::PriorityBankManager::Self **self, vox::Em
     v4 = *(self + 53);
     if ( v4 != nullptr )
     {
-      if ( (uint8_t)vox::PriorityBankManager::AddEmitter(v4, *((uint32_t *)a2 + 11), a2) != 0 )
+      if ( (uint8_t)vox::PriorityBankManager::AddEmitter((pthread_mutex_t **)v4, *((uint32_t *)a2 + 11), a2) != 0 )
       {
         if ( (uint8_t)vox::EmitterObj::IsPlaying((pthread_mutex_t **)a2) != 0 )
           vox::EmitterObj::Reset((pthread_mutex_t **)a2);
@@ -3939,7 +3939,7 @@ void vox::VoxEngineInternal::Play(vox::PriorityBankManager::Self **self, pthread
 // Function: vox::VoxEngineInternal::PlayGroup  (binary VA: 0x102c700)
 // Original: vox::VoxEngineInternal::PlayGroup
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::PlayGroup(long double a1, vox::PriorityBankManager::Self **self, unsigned int a3)
+int vox::VoxEngineInternal::PlayGroup(vox::PriorityBankManager::Self **self, unsigned int a3)
 {
   unsigned int v3;
   int v4;
@@ -3967,7 +3967,7 @@ int vox::VoxEngineInternal::PlayGroup(long double a1, vox::PriorityBankManager::
       while ( 1 )
       {
         v6 = *(vox::EmitterObj::Self **)(v4 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(a1, v6, a3) != 0 )
+        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v6, a3) != 0 )
           break;
         v4 = sub_1904890(v4);
         if ( v4 == v5 )
@@ -3993,7 +3993,7 @@ LABEL_6:
       while ( 1 )
       {
         v10 = *(vox::EmitterObj::Self **)(v8 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(a1, v10, v13) != 0 )
+        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v10, v13) != 0 )
           break;
         v8 = sub_1904890(v8);
         if ( v8 == v9 )
@@ -4014,7 +4014,7 @@ LABEL_12:
 // Function: vox::VoxEngineInternal::PlayGroup  (binary VA: 0x102c8a0)
 // Original: vox::VoxEngineInternal::PlayGroup
 // ----------------------------------------------------------------------------
-int vox::VoxEngineInternal::PlayGroup(long double a1, vox::PriorityBankManager::Self **self, unsigned int a3, float a4)
+int vox::VoxEngineInternal::PlayGroup(vox::PriorityBankManager::Self **self, unsigned int a3, float a4)
 {
   unsigned int v4;
   int v5;
@@ -4042,7 +4042,7 @@ int vox::VoxEngineInternal::PlayGroup(long double a1, vox::PriorityBankManager::
       while ( 1 )
       {
         v7 = *(vox::EmitterObj::Self **)(v5 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(a1, v7, a3) != 0 )
+        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v7, a3) != 0 )
           break;
         v5 = sub_1904890(v5);
         if ( v5 == v6 )
@@ -4068,7 +4068,7 @@ LABEL_6:
       while ( 1 )
       {
         v11 = *(vox::EmitterObj::Self **)(v9 + 24);
-        if ( (uint8_t)vox::EmitterObj::IsChild(a1, v11, v14) != 0 )
+        if ( (uint8_t)vox::EmitterObj::IsChild(0.0L, v11, v14) != 0 )
           break;
         v9 = sub_1904890(v9);
         if ( v9 == v10 )
@@ -4722,7 +4722,7 @@ LABEL_10:
     G4_VCALL<void>(v18, 64, v28);
 LABEL_13:
   vox::AccessController::ReleaseReadAccess(v29);
-  vox::EmitterHandle::Construct(self, -1, nullptr, nullptr, 0, 0);
+  vox::EmitterHandle::Construct((vox::EmitterHandle::Self *)self, -1, nullptr, nullptr, 0, 0);
   return self;
 }
 
@@ -4792,7 +4792,7 @@ vox::VoxEngineInternal::Self * vox::VoxEngineInternal::CreateEmitter(vox::VoxEng
     G4_VCALL<void>(v21, 20, v7);
 LABEL_16:
     vox::AccessController::ReleaseReadAccess(v19);
-    vox::EmitterHandle::Construct(self, -1, nullptr, nullptr, 0, 0);
+    vox::EmitterHandle::Construct((vox::EmitterHandle::Self *)self, -1, nullptr, nullptr, 0, 0);
     return self;
   }
   G4_VCALL<void>(v9, 8, &v24, (int)(uintptr_t)(a4) + 160);
@@ -4837,7 +4837,7 @@ LABEL_16:
     (vox::EmitterHandle::Self *)v25,
     *(uint64_t *)((char *)v17 + 4),
     (vox::VoxEngineInternal::Self **)&vox::VoxEngineInternal::s_voxEngineInternal,
-    v17,
+    (vox::Handlable::Self *)v17,
     *((uint32_t *)a2 + *((uint32_t *)a2 + 187) + 171),
     *((uint32_t *)a2 + 187));
   *((uint32_t *)a2 + 187) = ((uint8_t)*((uint32_t *)a2 + 187) + 1) & 0xF;
@@ -5601,7 +5601,7 @@ vox::VoxEngineInternal::Self * vox::VoxEngineInternal::CreateEmitterAsync(vox::V
       }
 LABEL_18:
       vox::AccessController::ReleaseReadAccess(v17);
-      vox::EmitterHandle::Construct(self, -1, nullptr, nullptr, 0, 0);
+      vox::EmitterHandle::Construct((vox::EmitterHandle::Self *)self, -1, nullptr, nullptr, 0, 0);
       return self;
     }
   }
@@ -5812,7 +5812,7 @@ LABEL_22:
     }
   }
   vox::AccessController::ReleaseReadAccess(v23);
-  vox::EmitterHandle::Construct(self, -1, nullptr, nullptr, 0, 0);
+  vox::EmitterHandle::Construct((vox::EmitterHandle::Self *)self, -1, nullptr, nullptr, 0, 0);
   return self;
 }
 

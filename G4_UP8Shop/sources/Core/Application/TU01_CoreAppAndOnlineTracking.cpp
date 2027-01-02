@@ -8337,7 +8337,7 @@ LABEL_2:
       v5 = (Json::Value::Self *)Json::Value::opIndex((Json::Value::Self *)v11, &v9_str);
       Json::Value::opAssign(v5, (const Json::Value::Self *)v10);
       g4_std::string::Destroy(&v9_str);
-      gaia::UserProfile::SetProfileField(v4, (Json::Value::Self *)v11, 1, 1, 0, 0);
+      gaia::UserProfile::SetProfileField((gaia::UserProfile::Self *)v4, (Json::Value::Self *)v11, 1, 1, 0, 0);
       if ( byte_20D12E0 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D12E0) != 0 )
       {
         sub_A3F880(&dword_20D1300);

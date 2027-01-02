@@ -620,7 +620,7 @@ public:
     static int LaunchGLAdsIncentivizedVideo(gaia::CrmManager::Self *self, const Json::Value::Self *a2);
     static int LaunchGLAdsInterstitial(gaia::CrmManager::Self *self, const Json::Value::Self *a2);
     static int LaunchGLAdsBanner(gaia::CrmManager::Self *a1, Json::Value::Self *a2, int a3, int a4, int a5);
-    static int ResetCrmManager(long double a1, void **self);
+    static int ResetCrmManager(void **self);
     static void Destroy(long double a1, void **self);
     static void Destroy_ea14e1fa0(long double a1, void **self);
     static int ParseFatigueGroupList(gaia::CrmManager::Self *self, const Json::Value::Self *a2);
@@ -633,7 +633,6 @@ public:
     static int ParseActionList(Json::Value::Self **self, const Json::Value::Self *a2);
     static int Initialize(Json::Value::Self **a1, int a2);
     template <typename A1> static inline gaia::CrmManager::Self * GetInstance(A1) { return gaia::CrmManager::GetInstance(); }
-    template <typename A1> static inline int ResetCrmManager(A1 a1) { return gaia::CrmManager::ResetCrmManager(0.0L, g4_arg_cast<void **>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> static inline int LaunchOfflineWS(A1 a1, A2 a2) { return gaia::CrmManager::LaunchOfflineWS(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Json::Value::Self **>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int Initialize(A1 a1, A2 a2) { return gaia::CrmManager::Initialize(g4_arg_cast<Json::Value::Self **>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1> static inline int IsInitialized(A1) { return gaia::CrmManager::IsInitialized(); }
@@ -673,21 +672,18 @@ public:
     static unsigned int ValidateProfile(gaia::UserProfile::Self *self, Json::Value::Self *a2);
     static void Destroy(gaia::UserProfile::Self *self);
     static void Destroy_ea14e1c40(gaia::UserProfile::Self *self);
-    static unsigned int RefreshProfile(long double a1, gaia::UserProfile::Self *a2, char a3, int a4, int a5);
-    static int SetProfileField(int a1, long double a2, gaia::UserProfile::Self *a3, Json::Value::Self *a4, int a5, char a6, int a7, int a8);
+    static unsigned int RefreshProfile(gaia::UserProfile::Self *a2, char a3, int a4, int a5);
+    static int SetProfileField(gaia::UserProfile::Self *a3, Json::Value::Self *a4, int a5, char a6, int a7, int a8);
     static int MergeProfile(long double a1, gaia::UserProfile::Self *a2, Json::Value::Self *a3, char a4, int a5, int a6, int a7, uint32_t *a8);
     static int UpdateProfile(long double a1, gaia::UserProfile::Self *a2, Json::Value::Self *a3, char a4, int a5, int a6, int a7, char **a8);
     static unsigned int DeleteProfile(long double a1, gaia::UserProfile::Self *a2, char a3, int a4, int a5);
     static int DeleteCustomFields(long double a1, gaia::UserProfile::Self *a2, char a3, int a4, int a5);
     static int ForceCloseAsyncCalls();
     static int Release();
-    static int Initialize(long double a1, gaia::UserProfile::Self *a2, int a3, char a4, int a5, int a6);
+    static int Initialize(gaia::UserProfile::Self *a2, int a3, char a4, int a5, int a6);
     template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, char **>::value && g4_can_pass<A3, Json::Value::Self *>::value), int>::type = 0> static inline unsigned int GetProfileField(A1 a1, A2 a2, A3 a3) { return gaia::UserProfile::GetProfileField(g4_arg_cast<int>(a1), g4_arg_cast<char **>(a2), g4_arg_cast<Json::Value::Self *>(a3)); }
     template <typename A1> static inline gaia::UserProfile::Self * GetInstance(A1) { return gaia::UserProfile::GetInstance(); }
     template <typename A1> static inline int Release(A1) { return gaia::UserProfile::Release(); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5> static inline int Initialize(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return gaia::UserProfile::Initialize(0.0L, g4_arg_cast<gaia::UserProfile::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> static inline int SetProfileField(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return gaia::UserProfile::SetProfileField(0, 0.0L, g4_arg_cast<gaia::UserProfile::Self *>(a1), g4_arg_cast<Json::Value::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<char>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
-    template <typename A1, typename A2, typename A3, typename A4> static inline unsigned int RefreshProfile(A1 a1, A2 a2, A3 a3, A4 a4) { return gaia::UserProfile::RefreshProfile(0.0L, g4_arg_cast<gaia::UserProfile::Self *>(a1), g4_arg_cast<char>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 };
 
 // 20..29. 10 BaseServiceManager concrete subclasses (all 11 slots)

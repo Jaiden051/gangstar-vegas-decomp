@@ -522,7 +522,7 @@ char gameswf::button_character_definition::sound_info::read(gameswf::button_char
 // Function: gameswf::button_character_definition::read  (binary VA: 0x11832e0)
 // Original: gameswf::button_character_definition::read
 // ----------------------------------------------------------------------------
-char gameswf::button_character_definition::read(long double a1, __m128 a2, gameswf::button_character_definition::Self *self, gameswf::Stream::Self *a4, int a5, gameswf::MovieDefinitionSub::Self *a6)
+char gameswf::button_character_definition::read(gameswf::button_character_definition::Self *self, gameswf::Stream::Self *a4, int a5, gameswf::MovieDefinitionSub::Self *a6)
 {
   int TagEndPosition;
   int v7;
@@ -640,7 +640,7 @@ char gameswf::button_character_definition::read(long double a1, __m128 a2, games
         v92 = 0;
         v93 = 0;
         v94 = 0;
-        if ( (uint8_t)gameswf::button_record::read(a1, a2, (gameswf::button_record::Self *)v89, a4, 7) == 0 )
+        if ( (uint8_t)gameswf::button_record::read(0.0L, _mm_setzero_ps(), (gameswf::button_record::Self *)v89, a4, 7) == 0 )
           break;
         v7 = *((uint32_t *)self + 9);
         v8 = *((uint32_t *)self + 10);
@@ -880,7 +880,7 @@ char gameswf::button_character_definition::read(long double a1, __m128 a2, games
         v92 = 0;
         v93 = 0;
         v94 = 0;
-        if ( (uint8_t)gameswf::button_record::read(a1, a2, (gameswf::button_record::Self *)v89, a4, 34) == 0 )
+        if ( (uint8_t)gameswf::button_record::read(0.0L, _mm_setzero_ps(), (gameswf::button_record::Self *)v89, a4, 34) == 0 )
           break;
         v32 = *((uint32_t *)self + 9);
         v33 = *((uint32_t *)self + 10);

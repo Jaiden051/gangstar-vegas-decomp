@@ -3224,7 +3224,7 @@ int gameswf::CharacterHandle::setText(gameswf::CharacterHandle::Self *self, cons
   {
     result = G4_VCALL<int>(result, 8, 37);
     if ( (uint8_t)result != 0 )
-      return (int)(uintptr_t)(gameswf::EditTextCharacter::setTextValue(v3, a2, false));
+      return (int)(uintptr_t)(gameswf::EditTextCharacter::setTextValue((gameswf::Player::Self ***)v3, a2, false));
   }
   return result;
 }
@@ -3244,7 +3244,7 @@ int gameswf::CharacterHandle::setHtml(gameswf::CharacterHandle::Self *self, cons
   {
     result = G4_VCALL<int>(result, 8, 37);
     if ( (uint8_t)result != 0 )
-      return (int)(uintptr_t)(gameswf::EditTextCharacter::setTextValue(v3, a2, true));
+      return (int)(uintptr_t)(gameswf::EditTextCharacter::setTextValue((gameswf::Player::Self ***)v3, a2, true));
   }
   return result;
 }

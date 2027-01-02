@@ -1932,13 +1932,13 @@ int savemanager::SaveGameManager::GetFreeSpaceAvailableOnSeshat(savemanager::Sav
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&setEmpty1), (char *)&unk_1B15112, (int)(uintptr_t)(&allocTmp));
     g4_std::string::construct_from_cstr((int)(uintptr_t)(&setMe), "me", (int)(uintptr_t)(&allocTmp));
     status = gaia::Gaia_Seshat::SetProfile(
-               seshat,
+               (gaia::Gaia::Self *)seshat,
                *((uint32_t *)self + 10),
                (Json::Value::Self *)&emptyProfile,
                4,
-               (int)(uintptr_t)(&setMe),
-               (int)(uintptr_t)(&setEmpty1),
-               (int)(uintptr_t)(&setEmpty2),
+               (uint32_t *)&setMe,
+               (uint32_t *)&setEmpty1,
+               (uint32_t *)&setEmpty2,
                0,
                0,
                0);

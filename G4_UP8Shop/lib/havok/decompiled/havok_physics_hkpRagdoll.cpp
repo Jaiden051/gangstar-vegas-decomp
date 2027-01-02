@@ -145,7 +145,7 @@ hkpRagdollLimitsData::Self * hkpRagdollLimitsData::setInBodySpace(hkpRagdollLimi
 // Function: hkpRagdollLimitsData::setConeLimitStabilization  (binary VA: 0x1715310)
 // Original: hkpRagdollLimitsData::setConeLimitStabilization
 // ----------------------------------------------------------------------------
-int hkpRagdollLimitsData::setConeLimitStabilization(int a1, int a2, char a3)
+int hkpRagdollLimitsData::setConeLimitStabilization(int a2, char a3)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1715310)((uint32_t)a2, (uint32_t)a3);
 }
@@ -377,7 +377,7 @@ hkpRagdollConstraintData::Self * hkpRagdollConstraintData::setMaxFrictionTorque(
 // Function: hkpRagdollConstraintData::setConeLimitStabilization  (binary VA: 0x1727440)
 // Original: hkpRagdollConstraintData::setConeLimitStabilization
 // ----------------------------------------------------------------------------
-int hkpRagdollConstraintData::setConeLimitStabilization(int a1, int a2, char a3)
+int hkpRagdollConstraintData::setConeLimitStabilization(int a2, char a3)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1727440)((uint32_t)a2, (uint32_t)a3);
 }

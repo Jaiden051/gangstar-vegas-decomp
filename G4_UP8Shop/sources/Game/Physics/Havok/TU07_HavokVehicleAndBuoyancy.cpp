@@ -1532,14 +1532,14 @@ void sub_6BB9D0(const void *a1, void *a2, const void *a3_raw, void *a4)
 // ----------------------------------------------------------------------------
 int sub_6BBB10(uint32_t *a1, int a2)
 {
-  return sub_6BBB20((char *)a1 + *(uint32_t *)(*a1 - 20), a2);
+  return sub_6BBB20((uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 20)), (const void *)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_6BBB20  (binary VA: 0x6bbb20)
 // Original: sub_6BBB20
 // ----------------------------------------------------------------------------
-int sub_6BBB20(long double a1, uint32_t *a2, const void *a3_ptr)
+int sub_6BBB20(uint32_t *a2, const void *a3_ptr)
 {
   int a3 = (int)(uintptr_t)a3_ptr;
   int v3;
@@ -1560,7 +1560,7 @@ int sub_6BBB20(long double a1, uint32_t *a2, const void *a3_ptr)
     a2[2] = (uint32_t)(uintptr_t)(v6);
     a2[3] = *(uint32_t *)(a3 + 1984);
     a2[4] = *(uint32_t *)(a3 + 1988);
-    if ( (uint8_t)sub_692CB0(a1, v6, a3, a2) != 0 )
+    if ( (uint8_t)sub_692CB0(0.0L, v6, a3, a2) != 0 )
     {
       return sub_6833D0((uint32_t *)((char *)a2 + *(uint32_t *)(*a2 - 12)), a3);
     }

@@ -1435,7 +1435,7 @@ extern char g4sym_1a70730[] __asm__("_Z16Curl_raw_toupperh");
 extern char g4sym_1a70830[] __asm__("_Z14Curl_raw_equalPhS_");
 extern char g4sym_1a708c0[] __asm__("_Z15Curl_raw_nequalPhS_i");
 extern char g4sym_1a70980[] __asm__("_Z16Curl_strntoupperPhS_i");
-extern char g4sym_1a70b30[] __asm__("_Z17Curl_socket_readyiijji");
+extern char g4sym_1a70b30[] __asm__("_Z17Curl_socket_readyjji");
 extern char g4sym_1a727a0[] __asm__("_Z13curl_strequalPKcS0_");
 extern char g4sym_1a72820[] __asm__("_Z11curlx_tvnowP7timeval");
 extern char g4sym_1a73140[] __asm__("_ZN6hkAabb7isValidEPNS_4SelfE");
@@ -5185,7 +5185,7 @@ extern char g4rx_1a57af0[] __asm__("g4r_1a57af0");
 #define G4C_1a70830 ((int32_t (*)(uint8_t *, uint8_t *))((void *)g4sym_1a70830))
 #define G4C_1a708c0 ((int32_t (*)(uint8_t *, uint8_t *, int32_t))((void *)g4sym_1a708c0))
 #define G4C_1a70980 ((int32_t (*)(uint8_t *, char *, int32_t))((void *)g4sym_1a70980))
-#define G4C_1a70b30 ((int32_t (*)(int32_t, int32_t, uint32_t, int32_t, int32_t))((void *)g4sym_1a70b30))
+#define G4C_1a70b30 ((int32_t (*)(uint32_t, int32_t, int32_t))((void *)g4sym_1a70b30))
 #define G4C_1a727a0 ((int32_t (*)(char *, char *))((void *)g4sym_1a727a0))
 #define G4C_1a72820 ((void * (*)(void *))((void *)g4sym_1a72820))
 extern char g4rx_1a73140[] __asm__("g4r_1a73140");
@@ -196296,7 +196296,7 @@ LABEL_117:
         if ( v89 == 0 && *(_BYTE *)(v88 + 48) == 0 )
         {
           if ( (*(_BYTE *)(*(_DWORD *)(v88 + 480) + 58) & 4) != 0
-            || (v100 = G4C_1a70b30(v87, 0, *(_DWORD *)(v88 + 304), -1, 0),
+            || (v100 = G4C_1a70b30(*(_DWORD *)(v88 + 304), -1, 0),
                 v89 = 0,
                 v87 = 4 * v86,
                 v100 != 0) )

@@ -869,9 +869,8 @@ public:
     static void * createCharacterInstance(gameswf::button_character_definition::Self *self, void *a2, unsigned int a3) __asm__("_ZN7gameswf27button_character_definition23createCharacterInstanceEPNS0_4SelfEPNS_9Character4SelfEj");
     static void Destroy(gameswf::Self **self);
     static void Destroy_ea1182d60(gameswf::Self **self);
-    static char read(long double a1, __m128 a2, gameswf::button_character_definition::Self *self, gameswf::Stream::Self *a4, int a5, gameswf::MovieDefinitionSub::Self *a6);
+    static char read(gameswf::button_character_definition::Self *self, gameswf::Stream::Self *a4, int a5, gameswf::MovieDefinitionSub::Self *a6);
     static void (**ConstructLegacy(gameswf::Self **self, gameswf::Player::Self *a2))(::gameswf::button_character_definition::Self *) __asm__("_ZN7gameswf27button_character_definition27button_character_definitionEPPNS_4SelfEPNS_6Player4SelfE");
-    template <typename A1, typename A2, typename A3, typename A4> static inline char read(A1 a1, A2 a2, A3 a3, A4 a4) { return gameswf::button_character_definition::read(0.0L, _mm_setzero_ps(), g4_arg_cast<gameswf::button_character_definition::Self *>(a1), g4_arg_cast<gameswf::Stream::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<gameswf::MovieDefinitionSub::Self *>(a4)); }
 
     uint8_t m_rawData[40]; // +28..+67
 };

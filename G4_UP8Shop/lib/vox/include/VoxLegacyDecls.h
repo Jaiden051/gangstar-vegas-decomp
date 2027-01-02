@@ -42,12 +42,12 @@ namespace HandlableContainer {
 namespace vox {
 namespace PriorityBank {
     int RemoveEmitter(vox::PriorityBank::Self *self, vox::EmitterObj::Self *a2, bool a3, bool a4, bool a5);
-    int AddEmitter(long double a1, vox::PriorityBank::Self *self, vox::EmitterObj::Self *a3, vox::PriorityBank::Self *a4, int a5);
+    int AddEmitter(vox::PriorityBank::Self *self, vox::EmitterObj::Self *a3, vox::PriorityBank::Self *a4, int a5);
 } // namespace PriorityBank
 } // namespace vox
 namespace vox {
 namespace PriorityBankManager {
-    int AddEmitter(long double a1, pthread_mutex_t **self, unsigned int a3, vox::EmitterObj::Self *a4);
+    int AddEmitter(pthread_mutex_t **self, unsigned int a3, vox::EmitterObj::Self *a4);
     int RemoveEmitter(pthread_mutex_t **self, unsigned int a2, vox::EmitterObj::Self *a3);
 } // namespace PriorityBankManager
 } // namespace vox
@@ -330,11 +330,6 @@ namespace vector_SoundManager_RadioStatio_d3fb6a {
 } // namespace vector_SoundManager_RadioStatio_d3fb6a
 } // namespace g4_std
 namespace vox {
-namespace PriorityBank {
-    template <typename A1, typename A2, typename A3, typename A4> inline int AddEmitter(A1 a1, A2 a2, A3 a3, A4 a4) { return vox::PriorityBank::AddEmitter(0.0L, g4_arg_cast<vox::PriorityBank::Self *>(a1), g4_arg_cast<vox::EmitterObj::Self *>(a2), g4_arg_cast<vox::PriorityBank::Self *>(a3), g4_arg_cast<int>(a4)); }
-} // namespace PriorityBank
-} // namespace vox
-namespace vox {
 namespace VoxGroupsSnapshot {
     template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, vox::VoxGroupsSnapshot::Self *>::value && g4_can_pass<A2, std::vector<vox::Group::Self, vox::SAllocator<vox::Group::Self, (int)0>> *>::value && g4_can_pass<A3, bool>::value), int>::type = 0> inline int ApplySnapshot(A1 a1, A2 a2, A3 a3) { return vox::VoxGroupsSnapshot::ApplySnapshot(g4_arg_cast<vox::VoxGroupsSnapshot::Self *>(a1), g4_arg_cast<std::vector<vox::Group::Self, vox::SAllocator<vox::Group::Self, (int)0>> *>(a2), g4_arg_cast<bool>(a3)); }
 } // namespace VoxGroupsSnapshot
@@ -366,7 +361,6 @@ namespace vox {
 } // namespace vox
 namespace vox {
 namespace PriorityBankManager {
-    template <typename A1, typename A2, typename A3> inline int AddEmitter(A1 a1, A2 a2, A3 a3) { return vox::PriorityBankManager::AddEmitter(0.0L, g4_arg_cast<pthread_mutex_t **>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<vox::EmitterObj::Self *>(a3)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, pthread_mutex_t **>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, vox::EmitterObj::Self *>::value)), int>::type = 0> inline int RemoveEmitter(A1 a1, A2 a2, A3 a3) { return vox::PriorityBankManager::RemoveEmitter(g4_arg_cast<pthread_mutex_t **>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<vox::EmitterObj::Self *>(a3)); }
 } // namespace PriorityBankManager
 } // namespace vox

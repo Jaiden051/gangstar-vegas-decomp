@@ -1033,12 +1033,12 @@ extern char g4sym_102ad40[] __asm__("_ZN3vox17VoxEngineInternal4StopEPNS0_4SelfE
 extern char g4sym_102ae10[] __asm__("_ZN3vox17VoxEngineInternal8GetGroupEPNS0_4SelfEPNS_13EmitterHandle4SelfE");
 extern char g4sym_102aed0[] __asm__("_ZN3vox17VoxEngineInternal8SetGroupEPP15pthread_mutex_tPNS_13EmitterHandle4SelfES2_");
 extern char g4sym_102b000[] __asm__("_ZN3vox17VoxEngineInternal15IsMemberOfGroupEePNS0_4SelfEPNS_13EmitterHandle4SelfEjb");
-extern char g4sym_102b110[] __asm__("_ZN3vox17VoxEngineInternal11ResumeGroupEePNS0_4SelfEj");
-extern char g4sym_102b290[] __asm__("_ZN3vox17VoxEngineInternal11ResumeGroupEePNS0_4SelfEjf");
-extern char g4sym_102b430[] __asm__("_ZN3vox17VoxEngineInternal10PauseGroupEePNS0_4SelfEj");
-extern char g4sym_102b5b0[] __asm__("_ZN3vox17VoxEngineInternal10PauseGroupEePNS0_4SelfEjf");
-extern char g4sym_102b750[] __asm__("_ZN3vox17VoxEngineInternal9StopGroupEePPNS_19PriorityBankManager4SelfEj");
-extern char g4sym_102b8d0[] __asm__("_ZN3vox17VoxEngineInternal9StopGroupEePPNS_19PriorityBankManager4SelfEjf");
+extern char g4sym_102b110[] __asm__("_ZN3vox17VoxEngineInternal11ResumeGroupEPNS0_4SelfEj");
+extern char g4sym_102b290[] __asm__("_ZN3vox17VoxEngineInternal11ResumeGroupEPNS0_4SelfEjf");
+extern char g4sym_102b430[] __asm__("_ZN3vox17VoxEngineInternal10PauseGroupEPNS0_4SelfEj");
+extern char g4sym_102b5b0[] __asm__("_ZN3vox17VoxEngineInternal10PauseGroupEPNS0_4SelfEjf");
+extern char g4sym_102b750[] __asm__("_ZN3vox17VoxEngineInternal9StopGroupEPPNS_19PriorityBankManager4SelfEj");
+extern char g4sym_102b8d0[] __asm__("_ZN3vox17VoxEngineInternal9StopGroupEPPNS_19PriorityBankManager4SelfEjf");
 extern char g4sym_102bac0[] __asm__("_ZN3vox17VoxEngineInternal7GetGainEPNS0_4SelfEPNS_13EmitterHandle4SelfE");
 extern char g4sym_102bb80[] __asm__("_ZN3vox17VoxEngineInternal6GetUidEPNS0_4SelfEPNS_13EmitterHandle4SelfE");
 extern char g4sym_102bcd0[] __asm__("_ZN3vox17VoxEngineInternal7SetGainEPNS0_4SelfEPNS_13EmitterHandle4SelfEff");
@@ -1047,8 +1047,8 @@ extern char g4sym_102c1a0[] __asm__("_ZN3vox17VoxEngineInternal8SetPitchEPNS0_4S
 extern char g4sym_102c310[] __asm__("_ZN3vox17VoxEngineInternal7GetLoopEPNS0_4SelfEPNS_13EmitterHandle4SelfE");
 extern char g4sym_102c3e0[] __asm__("_ZN3vox17VoxEngineInternal7SetLoopEPNS0_4SelfEPNS_13EmitterHandle4SelfEb");
 extern char g4sym_102c4c0[] __asm__("_ZN3vox17VoxEngineInternal7IsReadyEPNS0_4SelfEPNS_13EmitterHandle4SelfE");
-extern char g4sym_102c700[] __asm__("_ZN3vox17VoxEngineInternal9PlayGroupEePPNS_19PriorityBankManager4SelfEj");
-extern char g4sym_102c8a0[] __asm__("_ZN3vox17VoxEngineInternal9PlayGroupEePPNS_19PriorityBankManager4SelfEjf");
+extern char g4sym_102c700[] __asm__("_ZN3vox17VoxEngineInternal9PlayGroupEPPNS_19PriorityBankManager4SelfEj");
+extern char g4sym_102c8a0[] __asm__("_ZN3vox17VoxEngineInternal9PlayGroupEPPNS_19PriorityBankManager4SelfEjf");
 extern char g4sym_102ca50[] __asm__("_ZN3vox17VoxEngineInternal12GetDebugInfoEPjS1_");
 extern char g4sym_102cb20[] __asm__("_ZN3vox17VoxEngineInternal9IsPlayingEPNS0_4SelfEPNS_13EmitterHandle4SelfE");
 extern char g4sym_102cc30[] __asm__("_ZN3vox17VoxEngineInternal6IsDoneEPNS0_4SelfEPNS_13EmitterHandle4SelfE");
@@ -1281,7 +1281,7 @@ extern char g4sym_1100c50[] __asm__("_ZN7gameswf17EditTextCharacter10isAcceptedE
 extern char g4sym_1103b80[] __asm__("_ZN7gameswf17EditTextCharacter10formatTextEePNS0_4SelfE");
 extern char g4sym_1104480[] __asm__("_ZN7gameswf17EditTextCharacter7setTextEePNS0_4SelfEPKNS_6String4SelfEb");
 extern char g4sym_1104630[] __asm__("_ZN7gameswf17EditTextCharacter8toStringEePNS0_4SelfE");
-extern char g4sym_11049e0[] __asm__("_ZN7gameswf17EditTextCharacter12setTextValueEePPPNS_6Player4SelfEPKNS_6String4SelfEb");
+extern char g4sym_11049e0[] __asm__("_ZN7gameswf17EditTextCharacter12setTextValueEPPPNS_6Player4SelfEPKNS_6String4SelfEb");
 extern char g4sym_110e4e0[] __asm__("_ZN7gameswf7ASValue6toCStrEPNS0_4SelfE");
 extern char g4sym_110e6e0[] __asm__("_ZN7gameswf7ASValue8dropRefsEPNS0_4SelfE");
 extern char g4sym_110e7a0[] __asm__("_ZN7gameswf7ASValue9setObjectEPNS0_4SelfEPNS_8ASObject4SelfE");
@@ -1446,7 +1446,7 @@ extern char g4sym_11a6260[] __asm__("_ZN4Json18StyledStreamWriter32writeCommentA
 extern char g4sym_11a64f0[] __asm__("_ZN4Json12StyledWriter32writeCommentAfterValueOnSameLineEPNS0_4SelfEPKNS_5Value4SelfE");
 extern char g4sym_11a6770[] __asm__("_ZN4Json12StyledWriter9pushValueEii");
 extern char g4sym_11a6800[] __asm__("_ZN4Json18StyledStreamWriter9pushValueEiPj");
-extern char g4sym_11a68a0[] __asm__("_ZN4Json18StyledStreamWriter10writeValueEePNS0_4SelfEPKNS_5Value4SelfE");
+extern char g4sym_11a68a0[] __asm__("_ZN4Json18StyledStreamWriter10writeValueEPNS0_4SelfEPKNS_5Value4SelfE");
 extern char g4sym_11a70c0[] __asm__("_ZN4Json18StyledStreamWriter14isMultineArrayEePNS0_4SelfEPKNS_5Value4SelfE");
 extern char g4sym_11a7750[] __asm__("_ZN4Json12StyledWriter10writeValueEPNS0_4SelfEPKNS_5Value4SelfE");
 extern char g4sym_11a7f90[] __asm__("_ZN4Json12StyledWriter14isMultineArrayEPPNS0_4SelfEPKNS_5Value4SelfE");
@@ -1932,7 +1932,7 @@ extern char g4sym_1472950[] __asm__("_ZN4gaia11Gaia_Osiris16ListSentRequestsEPNS
 extern char g4sym_1473000[] __asm__("_ZN4gaia11Gaia_Osiris12ListRequestsEPNS0_4SelfEPNS_11GaiaRequest4SelfE");
 extern char g4sym_1481440[] __asm__("_ZN4gaia11Gaia_Seshat16GetBatchProfilesEPNS_4Gaia4SelfEiiPjS4_cii");
 extern char g4sym_1482790[] __asm__("_ZN4gaia11Gaia_Seshat13DeleteProfileEPNS_4Gaia4SelfEicii");
-extern char g4sym_1482e30[] __asm__("_ZN4gaia11Gaia_Seshat10SetProfileEePNS_4Gaia4SelfEiPN4Json5Value4SelfEiPjS8_S8_cii");
+extern char g4sym_1482e30[] __asm__("_ZN4gaia11Gaia_Seshat10SetProfileEPNS_4Gaia4SelfEiPN4Json5Value4SelfEiPjS8_S8_cii");
 extern char g4sym_14835e0[] __asm__("_ZN4gaia11Gaia_Seshat10DeleteDataEPNS_4Gaia4SelfEPjicii");
 extern char g4sym_148c1e0[] __asm__("_ZN4gaia11Gaia_Osiris10GetProfileEPNS_4Gaia4SelfEiiiPjcii");
 extern char g4sym_148cc40[] __asm__("_ZN4gaia11Gaia_Osiris13IgnoreRequestEPNS_4Gaia4SelfEiPjcii");
@@ -2027,7 +2027,7 @@ extern char g4sym_14dccd0[] __asm__("_ZN4gaia10CrmManager17LaunchGLAdsBannerEPNS
 extern char g4sym_14e30d0[] __asm__("_ZN4gaia10CrmManager19IsPointcutAvailableEPPPNS_9CrmAction4SelfEPPKvPN4Json5Value4SelfE");
 extern char g4sym_14e3af0[] __asm__("_ZN4gaia10CrmManager15TriggerPointCutEPPP15pthread_mutex_tPPKvPN4Json5Value4SelfE");
 extern char g4sym_14e3d20[] __asm__("_ZN4gaia13ThreadManager11GetInstanceEv");
-extern char g4sym_14e3da0[] __asm__("_ZN4gaia11UserProfile14RefreshProfileEePNS0_4SelfEcii");
+extern char g4sym_14e3da0[] __asm__("_ZN4gaia11UserProfile14RefreshProfileEPNS0_4SelfEcii");
 extern char g4sym_14e5350[] __asm__("_ZN4gaia11UserProfile7ReleaseEv");
 extern char g4sym_14e7780[] __asm__("_ZN4gaia10CrmManager11GetInstanceEv");
 extern char g4sym_14e93c0[] __asm__("_ZN4gaia13ThreadManager6UpdateEPNS0_4SelfE");
@@ -2446,7 +2446,7 @@ extern char g4sym_17119f0[] __asm__("_ZN12hkpNullAgent22staticGetClosestPointsEv
 extern char g4sym_1711a00[] __asm__("_ZN12hkpNullAgent21staticGetPenetrationsEv");
 extern char g4sym_1711a10[] __asm__("_ZN12hkpNullAgent16staticLinearCastEv");
 extern char g4sym_1711a20[] __asm__("_ZN12hkpNullAgent15createNullAgentEv");
-extern char g4sym_1715310[] __asm__("_ZN20hkpRagdollLimitsData25setConeLimitStabilizationEiic");
+extern char g4sym_1715310[] __asm__("_ZN20hkpRagdollLimitsData25setConeLimitStabilizationEic");
 extern char g4sym_1715ac0[] __asm__("_ZN23hkpBridgeConstraintAtom4initEPNS_4SelfEPN17hkpConstraintData4SelfE");
 extern char g4sym_171ba80[] __asm__("_ZN17hkpConstraintData9ConstructEPj");
 extern char g4sym_1723160[] __asm__("_ZN30hkpWheelFrictionConstraintData19setMaxFrictionForceEPNS_4SelfEf");
@@ -2456,7 +2456,7 @@ extern char g4sym_1723280[] __asm__("_ZN30hkpWheelFrictionConstraintData22getSid
 extern char g4sym_17232a0[] __asm__("_ZN30hkpWheelFrictionConstraintData21getForwardSlipImpulseEPNS_4SelfE");
 extern char g4sym_17232c0[] __asm__("_ZN30hkpWheelFrictionConstraintData18getSideSlipImpulseEPNS_4SelfE");
 extern char g4sym_17232e0[] __asm__("_ZN30hkpWheelFrictionConstraintData15resetSolverDataEPNS_4SelfE");
-extern char g4sym_1727440[] __asm__("_ZN24hkpRagdollConstraintData25setConeLimitStabilizationEiic");
+extern char g4sym_1727440[] __asm__("_ZN24hkpRagdollConstraintData25setConeLimitStabilizationEic");
 extern char g4sym_1727a90[] __asm__("_ZN24hkpRagdollConstraintData13getTwistMotorEPNS_4SelfE");
 extern char g4sym_1727b80[] __asm__("_ZN24hkpRagdollConstraintData12getConeMotorEPNS_4SelfE");
 extern char g4sym_1727bd0[] __asm__("_ZN24hkpRagdollConstraintData13getPlaneMotorEPNS_4SelfE");
@@ -3070,7 +3070,7 @@ extern char g4sym_1a5cd10[] __asm__("_Z20Curl_persistconninfoPi");
 extern char g4sym_1a5d0e0[] __asm__("_Z16Curl_closesocketii");
 extern char g4sym_1a6f6c0[] __asm__("_Z13Curl_pgrsTimeii");
 extern char g4sym_1a70830[] __asm__("_Z14Curl_raw_equalPhS_");
-extern char g4sym_1a70b30[] __asm__("_Z17Curl_socket_readyiijji");
+extern char g4sym_1a70b30[] __asm__("_Z17Curl_socket_readyjji");
 extern char g4sym_1a72820[] __asm__("_Z11curlx_tvnowP7timeval");
 extern char g4sym_1a728b0[] __asm__("_Z12curlx_tvdiffiiii");
 extern char g4sym_1a72dc0[] __asm__("_ZN21hkClassMemberAccessor9ConstructEPNS_4SelfEPcPKN13hkClassMember4SelfE");
@@ -4894,28 +4894,16 @@ extern char g4sym_ffb090[] __asm__("_ZN3vox22VoxNativeSubDecoderMPC16GetDecoderC
 static uint32_t g4pad_1023b80(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_1023b80)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
 static uint32_t g4pad_1027bc0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_1027bc0)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
 static uint32_t g4pad_102b000(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_102b000)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
-static uint32_t g4pad_102b110(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_102b110)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
-static uint32_t g4pad_102b290(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_102b290)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
-static uint32_t g4pad_102b430(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_102b430)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
-static uint32_t g4pad_102b5b0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_102b5b0)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
-static uint32_t g4pad_102b750(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_102b750)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
-static uint32_t g4pad_102b8d0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_102b8d0)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
-static uint32_t g4pad_102c700(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_102c700)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
-static uint32_t g4pad_102c8a0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_102c8a0)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
 static uint32_t g4pad_1103b80(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_1103b80)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
 static uint32_t g4pad_1104480(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_1104480)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
 static uint32_t g4pad_1104630(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_1104630)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
-static uint32_t g4pad_11049e0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_11049e0)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
-static uint32_t g4pad_11a68a0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_11a68a0)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
 static uint32_t g4pad_11a70c0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_11a70c0)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
 static uint32_t g4pad_1453ca0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_1453ca0)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
 static uint32_t g4pad_1453ea0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_1453ea0)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
 static uint32_t g4pad_1453ff0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_1453ff0)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
-static uint32_t g4pad_1482e30(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_1482e30)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
 static uint32_t g4pad_149bd10(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_149bd10)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
 static uint32_t g4pad_14ce3a0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_14ce3a0)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
 static uint32_t g4pad_14d4d60(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_14d4d60)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
-static uint32_t g4pad_14e3da0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_14e3da0)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
 static uint32_t g4pad_1569600(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob8 z = {{0}}; return ((uint32_t (*)(g4r_blob8, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_1569600)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
 static uint32_t g4pad_1759bd0(uint32_t a0, uint32_t a1, uint32_t a2, uint32_t a3, uint32_t a4, uint32_t a5, uint32_t a6, uint32_t a7) { g4r_blob16 z = {{0}}; return ((uint32_t (*)(g4r_blob16, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t))(void *)g4sym_1759bd0)(z, a0, a1, a2, a3, a4, a5, a6, a7); }
 static float g4pad_179bec0(float x) { g4r_blob16 v = {{0}}; __builtin_memcpy(&v, &x, sizeof(x)); return ((float (*)(g4r_blob16))(void *)g4sym_179bec0)(v); }
@@ -5098,12 +5086,12 @@ extern char g4rx_1029d80[] __asm__("g4r_1029d80");
 #define G4C_102ae10 ((int32_t (*)(int32_t *, int32_t *))((void *)g4sym_102ae10))
 #define G4C_102aed0 ((int32_t (*)(void * *, int32_t *, void *))((void *)g4sym_102aed0))
 #define G4C_102b000 ((int32_t (*)(double, int32_t *, int32_t *, uint32_t, uint8_t))((void *)g4sym_102b000))
-#define G4C_102b110 ((int32_t (*)(double, int32_t *, uint32_t))((void *)g4sym_102b110))
-#define G4C_102b290 ((int32_t (*)(double, int32_t *, uint32_t, float))((void *)g4sym_102b290))
-#define G4C_102b430 ((int32_t (*)(double, int32_t *, uint32_t))((void *)g4sym_102b430))
-#define G4C_102b5b0 ((int32_t (*)(double, int32_t *, uint32_t, float))((void *)g4sym_102b5b0))
-#define G4C_102b750 ((int32_t (*)(double, int32_t * *, uint32_t))((void *)g4sym_102b750))
-#define G4C_102b8d0 ((int32_t (*)(double, int32_t * *, uint32_t, float))((void *)g4sym_102b8d0))
+#define G4C_102b110 ((int32_t (*)(int32_t *, uint32_t))((void *)g4sym_102b110))
+#define G4C_102b290 ((int32_t (*)(int32_t *, uint32_t, float))((void *)g4sym_102b290))
+#define G4C_102b430 ((int32_t (*)(int32_t *, uint32_t))((void *)g4sym_102b430))
+#define G4C_102b5b0 ((int32_t (*)(int32_t *, uint32_t, float))((void *)g4sym_102b5b0))
+#define G4C_102b750 ((int32_t (*)(int32_t * *, uint32_t))((void *)g4sym_102b750))
+#define G4C_102b8d0 ((int32_t (*)(int32_t * *, uint32_t, float))((void *)g4sym_102b8d0))
 #define G4C_102bac0 ((double (*)(int32_t *, int32_t *))((void *)g4sym_102bac0))
 #define G4C_102bb80 ((int32_t (*)(int32_t *, int32_t *))((void *)g4sym_102bb80))
 #define G4C_102bcd0 ((int32_t (*)(int32_t *, int32_t *, float, float))((void *)g4sym_102bcd0))
@@ -5112,8 +5100,8 @@ extern char g4rx_1029d80[] __asm__("g4r_1029d80");
 #define G4C_102c310 ((int32_t (*)(int32_t *, int32_t *))((void *)g4sym_102c310))
 #define G4C_102c3e0 ((int32_t (*)(int32_t *, int32_t *, uint8_t))((void *)g4sym_102c3e0))
 #define G4C_102c4c0 ((int32_t (*)(int32_t *, int32_t *))((void *)g4sym_102c4c0))
-#define G4C_102c700 ((int32_t (*)(double, int32_t * *, uint32_t))((void *)g4sym_102c700))
-#define G4C_102c8a0 ((int32_t (*)(double, int32_t * *, uint32_t, float))((void *)g4sym_102c8a0))
+#define G4C_102c700 ((int32_t (*)(int32_t * *, uint32_t))((void *)g4sym_102c700))
+#define G4C_102c8a0 ((int32_t (*)(int32_t * *, uint32_t, float))((void *)g4sym_102c8a0))
 #define G4C_102ca50 ((int32_t (*)(uint32_t *, uint32_t *))((void *)g4sym_102ca50))
 #define G4C_102cb20 ((int32_t (*)(int32_t *, int32_t *))((void *)g4sym_102cb20))
 #define G4C_102cc30 ((int32_t (*)(int32_t *, int32_t *))((void *)g4sym_102cc30))
@@ -5349,7 +5337,7 @@ extern char g4rx_1100440[] __asm__("g4r_1100440");
 #define G4C_1103b80 ((int32_t (*)(double, int32_t *))((void *)g4sym_1103b80))
 #define G4C_1104480 ((int32_t (*)(double, int32_t *, int32_t *, uint8_t))((void *)g4sym_1104480))
 #define G4C_1104630 ((char * (*)(double, int32_t *))((void *)g4sym_1104630))
-#define G4C_11049e0 ((char * (*)(double, int32_t * * *, int32_t *, uint8_t))((void *)g4sym_11049e0))
+#define G4C_11049e0 ((char * (*)(int32_t * * *, int32_t *, uint8_t))((void *)g4sym_11049e0))
 #define G4C_110e4e0 ((char * (*)(int32_t *))((void *)g4sym_110e4e0))
 #define G4C_110e6e0 ((int32_t (*)(int32_t *))((void *)g4sym_110e6e0))
 #define G4C_110e7a0 ((int32_t * (*)(int32_t *, int32_t *))((void *)g4sym_110e7a0))
@@ -5505,7 +5493,7 @@ extern char g4rx_11a4400[] __asm__("g4r_11a4400");
 #define G4C_11a64f0 ((char (*)(int32_t *, int32_t *))((void *)g4sym_11a64f0))
 #define G4C_11a6770 ((int32_t (*)(int32_t, int32_t))((void *)g4sym_11a6770))
 #define G4C_11a6800 ((int32_t (*)(int32_t, uint32_t *))((void *)g4sym_11a6800))
-#define G4C_11a68a0 ((int32_t (*)(double, int32_t *, int32_t *))((void *)g4sym_11a68a0))
+#define G4C_11a68a0 ((int32_t (*)(int32_t *, int32_t *))((void *)g4sym_11a68a0))
 #define G4C_11a70c0 ((uint8_t (*)(double, int32_t *, int32_t *))((void *)g4sym_11a70c0))
 #define G4C_11a7750 ((int32_t (*)(int32_t *, int32_t *))((void *)g4sym_11a7750))
 #define G4C_11a7f90 ((uint8_t (*)(int32_t * *, int32_t *))((void *)g4sym_11a7f90))
@@ -6267,7 +6255,7 @@ extern char g4rx_1473000[] __asm__("g4r_1473000");
 extern char g4rx_1481440[] __asm__("g4r_1481440");
 #define G4C_1481440 ((int32_t (*)(int32_t *, int32_t, int32_t, uint32_t *, uint32_t *, char, int32_t, int32_t))((void *)g4rx_1481440))
 #define G4C_1482790 ((int32_t (*)(int32_t *, int32_t, char, int32_t, int32_t))((void *)g4sym_1482790))
-#define G4C_1482e30 ((int32_t (*)(double, int32_t *, int32_t, int32_t *, int32_t, uint32_t *, uint32_t *, uint32_t *, char, int32_t, int32_t))((void *)g4sym_1482e30))
+#define G4C_1482e30 ((int32_t (*)(int32_t *, int32_t, int32_t *, int32_t, uint32_t *, uint32_t *, uint32_t *, char, int32_t, int32_t))((void *)g4sym_1482e30))
 extern char g4rx_1482e30[] __asm__("g4r_1482e30");
 #define G4K_1482e30 ((int32_t (*)(int32_t *, int32_t, int32_t *, int32_t, uint32_t *, uint32_t *, uint32_t *, char, int32_t, int32_t))((void *)g4rx_1482e30))
 extern char g4rx_14835e0[] __asm__("g4r_14835e0");
@@ -6387,7 +6375,7 @@ extern char g4rx_14db360[] __asm__("g4r_14db360");
 #define G4C_14e30d0 ((int32_t (*)(int32_t * * *, void * *, int32_t *))((void *)g4sym_14e30d0))
 #define G4C_14e3af0 ((int32_t (*)(void * * *, void * *, int32_t *))((void *)g4sym_14e3af0))
 #define G4C_14e3d20 ((int32_t * (*)(void))((void *)g4sym_14e3d20))
-#define G4C_14e3da0 ((uint32_t (*)(double, int32_t *, char, int32_t, int32_t))((void *)g4sym_14e3da0))
+#define G4C_14e3da0 ((uint32_t (*)(int32_t *, char, int32_t, int32_t))((void *)g4sym_14e3da0))
 #define G4C_14e5350 ((int32_t (*)(void))((void *)g4sym_14e5350))
 #define G4C_14e7780 ((int32_t * (*)(void))((void *)g4sym_14e7780))
 #define G4C_14e93c0 ((int32_t (*)(int32_t *))((void *)g4sym_14e93c0))
@@ -10474,7 +10462,7 @@ extern char g4rx_1a54110[] __asm__("g4r_1a54110");
 #define G4C_1a5d0e0 ((int32_t (*)(int32_t, int32_t))((void *)g4sym_1a5d0e0))
 #define G4C_1a6f6c0 ((int32_t (*)(int32_t, int32_t))((void *)g4sym_1a6f6c0))
 #define G4C_1a70830 ((int32_t (*)(uint8_t *, uint8_t *))((void *)g4sym_1a70830))
-#define G4C_1a70b30 ((int32_t (*)(int32_t, int32_t, uint32_t, int32_t, int32_t))((void *)g4sym_1a70b30))
+#define G4C_1a70b30 ((int32_t (*)(uint32_t, int32_t, int32_t))((void *)g4sym_1a70b30))
 #define G4C_1a72820 ((void * (*)(void *))((void *)g4sym_1a72820))
 #define G4C_1a728b0 ((int32_t (*)(int32_t, int32_t, int32_t, int32_t))((void *)g4sym_1a728b0))
 #define G4C_1a72dc0 ((int32_t (*)(int32_t *, char *, int32_t *))((void *)g4sym_1a72dc0))
@@ -20377,12 +20365,12 @@ extern uint32_t g4sym_2116684[4] __asm__("_ZN5boost4asio6detail12service_baseINS
 #define G4V_102ae10 ((void *)g4sym_102ae10)
 #define G4V_102aed0 ((void *)g4sym_102aed0)
 #define G4V_102b000 ((void *)g4pad_102b000)
-#define G4V_102b110 ((void *)g4pad_102b110)
-#define G4V_102b290 ((void *)g4pad_102b290)
-#define G4V_102b430 ((void *)g4pad_102b430)
-#define G4V_102b5b0 ((void *)g4pad_102b5b0)
-#define G4V_102b750 ((void *)g4pad_102b750)
-#define G4V_102b8d0 ((void *)g4pad_102b8d0)
+#define G4V_102b110 ((void *)g4sym_102b110)
+#define G4V_102b290 ((void *)g4sym_102b290)
+#define G4V_102b430 ((void *)g4sym_102b430)
+#define G4V_102b5b0 ((void *)g4sym_102b5b0)
+#define G4V_102b750 ((void *)g4sym_102b750)
+#define G4V_102b8d0 ((void *)g4sym_102b8d0)
 #define G4V_102bac0 ((void *)g4sym_102bac0)
 #define G4V_102bb80 ((void *)g4sym_102bb80)
 #define G4V_102bcd0 ((void *)g4sym_102bcd0)
@@ -20391,8 +20379,8 @@ extern uint32_t g4sym_2116684[4] __asm__("_ZN5boost4asio6detail12service_baseINS
 #define G4V_102c310 ((void *)g4sym_102c310)
 #define G4V_102c3e0 ((void *)g4sym_102c3e0)
 #define G4V_102c4c0 ((void *)g4sym_102c4c0)
-#define G4V_102c700 ((void *)g4pad_102c700)
-#define G4V_102c8a0 ((void *)g4pad_102c8a0)
+#define G4V_102c700 ((void *)g4sym_102c700)
+#define G4V_102c8a0 ((void *)g4sym_102c8a0)
 #define G4V_102ca50 ((void *)g4sym_102ca50)
 #define G4V_102cb20 ((void *)g4sym_102cb20)
 #define G4V_102cc30 ((void *)g4sym_102cc30)
@@ -20659,7 +20647,7 @@ extern char g4rx_10a1630[] __asm__("g4r_10a1630");
 #define G4V_1103b80 ((void *)g4pad_1103b80)
 #define G4V_1104480 ((void *)g4pad_1104480)
 #define G4V_1104630 ((void *)g4pad_1104630)
-#define G4V_11049e0 ((void *)g4pad_11049e0)
+#define G4V_11049e0 ((void *)g4sym_11049e0)
 #define G4V_110e4e0 ((void *)g4sym_110e4e0)
 #define G4V_110e6e0 ((void *)g4sym_110e6e0)
 #define G4V_110e7a0 ((void *)g4sym_110e7a0)
@@ -20842,7 +20830,7 @@ extern char g4rx_1195230[] __asm__("g4r_1195230");
 #define G4V_11a64f0 ((void *)g4sym_11a64f0)
 #define G4V_11a6770 ((void *)g4sym_11a6770)
 #define G4V_11a6800 ((void *)g4sym_11a6800)
-#define G4V_11a68a0 ((void *)g4pad_11a68a0)
+#define G4V_11a68a0 ((void *)g4sym_11a68a0)
 #define G4V_11a70c0 ((void *)g4pad_11a70c0)
 #define G4V_11a7750 ((void *)g4sym_11a7750)
 #define G4V_11a7f90 ((void *)g4sym_11a7f90)
@@ -21466,7 +21454,7 @@ extern char g4rx_1385af0[] __asm__("g4r_1385af0");
 #define G4V_1473000 ((void *)g4rx_1473000)
 #define G4V_1481440 ((void *)g4rx_1481440)
 #define G4V_1482790 ((void *)g4sym_1482790)
-#define G4V_1482e30 ((void *)g4pad_1482e30)
+#define G4V_1482e30 ((void *)g4sym_1482e30)
 #define G4V_14835e0 ((void *)g4rx_14835e0)
 #define G4V_148c1e0 ((void *)g4rx_148c1e0)
 #define G4V_148cc40 ((void *)g4rx_148cc40)
@@ -21566,7 +21554,7 @@ extern char g4rx_1385af0[] __asm__("g4r_1385af0");
 #define G4V_14e30d0 ((void *)g4sym_14e30d0)
 #define G4V_14e3af0 ((void *)g4sym_14e3af0)
 #define G4V_14e3d20 ((void *)g4sym_14e3d20)
-#define G4V_14e3da0 ((void *)g4pad_14e3da0)
+#define G4V_14e3da0 ((void *)g4sym_14e3da0)
 #define G4V_14e5350 ((void *)g4sym_14e5350)
 #define G4V_14e7780 ((void *)g4sym_14e7780)
 #define G4V_14e93c0 ((void *)g4sym_14e93c0)
@@ -413838,7 +413826,6 @@ int32_t g4r_14e5090(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g
         refreshed = (unsigned int)v14;
         if ( v14 == ((uint8_t *)0x0ul) )
           refreshed = G4C_14e3da0(
-                        v11,
                         (void *)a1,
                         0,
                         0,
@@ -426247,7 +426234,6 @@ void g4r_11a7240(uint32_t * g4p_this, uint32_t * g4p_a2)
         ++v9;
         G4C_11a5e30((void *)this);
         G4C_11a68a0(
-          v4,
           (void *)this,
           (const void *)v10);
         if ( v15 == v9 )
@@ -438440,7 +438426,6 @@ int32_t g4r_14e5430(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3, int32_t g
         if ( v41 == ((uint8_t *)0x0ul) )
         {
           refreshed = (unsigned int *)G4C_14e3da0(
-                                        v36,
                                         (void *)a1,
                                         0,
                                         0,
@@ -453715,7 +453700,6 @@ LABEL_12:
       G4C_1938b70(&v28);
       if ( refreshed == 0 )
         refreshed = G4C_14e3da0(
-                      v12,
                       (void *)a2,
                       0,
                       0,
@@ -514025,7 +514009,6 @@ int32_t * g4r_1104ee0(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3,
   v37 = 127;
   v38 |= 1u;
   G4C_11049e0(
-    v16,
     (void ***)this,
     (const void *)&v33,
     false);
@@ -536159,7 +536142,6 @@ void g4r_1105b60(uint32_t * g4p_this, uint32_t * g4p_a2)
             v42 |= 1u;
 LABEL_30:
             G4C_11049e0(
-              v2,
               (void ***)this,
               (const void *)v17,
               false);
@@ -536236,7 +536218,6 @@ LABEL_52:
         v46 |= 1u;
 LABEL_17:
         G4C_11049e0(
-          v2,
           (void ***)this,
           (const void *)v14,
           false);
@@ -585079,7 +585060,6 @@ void g4r_fd7030(uint32_t * g4p_this, char * g4p_a2)
                     (void **)G4D_20e1f50[0],
                     a2);
     G4C_102c700(
-      v2,
       (void **)G4D_20e1f50[0],
       GroupIdEPKc);
   }
@@ -588093,7 +588073,6 @@ void g4r_fd70c0(uint32_t * g4p_this, uint32_t g4p_a2)
   G4C_ba06a0((__int32)G4D_1b659ba, CurThreadIdEv);
   if ( G4D_20e1f50[0] != 0 )
     G4C_102b750(
-      v2,
       (void **)G4D_20e1f50[0],
       a2);
   G4C_ba06b0((__int32)G4D_1b659ba, CurThreadIdEv);
@@ -589747,7 +589726,6 @@ void g4r_fd7130(uint32_t * g4p_this, char * g4p_a2)
                     (void **)G4D_20e1f50[0],
                     a2);
     G4C_102b750(
-      v2,
       (void **)G4D_20e1f50[0],
       GroupIdEPKc);
   }
@@ -592452,7 +592430,7 @@ int32_t g4r_1a71190(int32_t g4p_a1, int32_t g4p_a2, char * g4p_a3, uint32_t g4p_
       v7 = G4C_1a728b0(*(int *)v11, *(int *)&v11[4], *(_DWORD *)(a1 + 296), *(_DWORD *)(a1 + 300));
       if ( v7 > a6 )
         return 28;
-      if ( G4C_1a70b30(v8, a6 - v7, a2, -1, a6 - v7) <= 0 )
+      if ( G4C_1a70b30(a2, -1, a6 - v7) <= 0 )
         return -1;
       result = G4C_1a4d560(a2, a3, a4, v12);
     }
@@ -593620,7 +593598,6 @@ void g4r_fd71c0(uint32_t * g4p_this, uint32_t g4p_a2)
   G4C_ba06a0((__int32)G4D_1b659cf, CurThreadIdEv);
   if ( G4D_20e1f50[0] != 0 )
     G4C_102b430(
-      v2,
       (void *)G4D_20e1f50[0],
       a2);
   G4C_ba06b0((__int32)G4D_1b659cf, CurThreadIdEv);
@@ -596043,7 +596020,6 @@ void g4r_fd7230(uint32_t * g4p_this, char * g4p_a2)
                     (void **)G4D_20e1f50[0],
                     a2);
     G4C_102b430(
-      v2,
       (void *)G4D_20e1f50[0],
       GroupIdEPKc);
   }
@@ -596978,7 +596954,7 @@ LABEL_20:
       {
         v13 = 0;
       }
-      if ( G4C_1a70b30(v11, v13, v5, v8, v13) == -1 )
+      if ( G4C_1a70b30(v5, v8, v13) == -1 )
       {
         if ( *(_DWORD *)G4C_4bc7bc(v15, v14) != 4 )
         {
@@ -598442,7 +598418,6 @@ void g4r_fd72c0(uint32_t * g4p_this, uint32_t g4p_a2)
   G4C_ba06a0((__int32)G4D_1b659e5, CurThreadIdEv);
   if ( G4D_20e1f50[0] != 0 )
     G4C_102b110(
-      v2,
       (void *)G4D_20e1f50[0],
       a2);
   G4C_ba06b0((__int32)G4D_1b659e5, CurThreadIdEv);
@@ -600327,7 +600302,6 @@ void g4r_fd7330(uint32_t * g4p_this, char * g4p_a2)
                     (void **)G4D_20e1f50[0],
                     a2);
     G4C_102b110(
-      v2,
       (void *)G4D_20e1f50[0],
       GroupIdEPKc);
   }
@@ -600863,7 +600837,6 @@ void g4r_fd6b80(uint32_t * g4p_this, uint32_t g4p_a2, float g4p_a3)
   G4C_ba06a0((__int32)G4D_1b659a5, CurThreadIdEv);
   if ( G4D_20e1f50[0] != 0 )
     G4C_102c8a0(
-      v3,
       (void **)G4D_20e1f50[0],
       a2,
       a3);
@@ -604160,7 +604133,6 @@ void g4r_fd6c00(uint32_t * g4p_this, char * g4p_a2, float g4p_a3)
                     (void **)G4D_20e1f50[0],
                     a2);
     G4C_102c8a0(
-      v3,
       (void **)G4D_20e1f50[0],
       GroupIdEPKc,
       a3);
@@ -606722,7 +606694,6 @@ void g4r_fd6c90(uint32_t * g4p_this, uint32_t g4p_a2, float g4p_a3)
   G4C_ba06a0((__int32)G4D_1b659ba, CurThreadIdEv);
   if ( G4D_20e1f50[0] != 0 )
     G4C_102b8d0(
-      v3,
       (void **)G4D_20e1f50[0],
       a2,
       a3);
@@ -609126,7 +609097,6 @@ void g4r_fd6d10(uint32_t * g4p_this, char * g4p_a2, float g4p_a3)
                     (void **)G4D_20e1f50[0],
                     a2);
     G4C_102b8d0(
-      v3,
       (void **)G4D_20e1f50[0],
       GroupIdEPKc,
       a3);
@@ -613495,7 +613465,6 @@ void g4r_fd6da0(uint32_t * g4p_this, uint32_t g4p_a2, float g4p_a3)
   G4C_ba06a0((__int32)G4D_1b659cf, CurThreadIdEv);
   if ( G4D_20e1f50[0] != 0 )
     G4C_102b5b0(
-      v3,
       (void *)G4D_20e1f50[0],
       a2,
       a3);
@@ -615106,7 +615075,6 @@ void g4r_fd6e20(uint32_t * g4p_this, char * g4p_a2, float g4p_a3)
                     (void **)G4D_20e1f50[0],
                     a2);
     G4C_102b5b0(
-      v3,
       (void *)G4D_20e1f50[0],
       GroupIdEPKc,
       a3);
@@ -617061,7 +617029,6 @@ void g4r_fd6eb0(uint32_t * g4p_this, uint32_t g4p_a2, float g4p_a3)
   G4C_ba06a0((__int32)G4D_1b659e5, CurThreadIdEv);
   if ( G4D_20e1f50[0] != 0 )
     G4C_102b290(
-      v3,
       (void *)G4D_20e1f50[0],
       a2,
       a3);
@@ -618347,7 +618314,6 @@ void g4r_fd6f30(uint32_t * g4p_this, char * g4p_a2, float g4p_a3)
                     (void **)G4D_20e1f50[0],
                     a2);
     G4C_102b290(
-      v3,
       (void *)G4D_20e1f50[0],
       GroupIdEPKc,
       a3);
@@ -620568,7 +620534,6 @@ void g4r_fd6fc0(uint32_t * g4p_this, uint32_t g4p_a2)
   G4C_ba06a0((__int32)G4D_1b659a5, CurThreadIdEv);
   if ( G4D_20e1f50[0] != 0 )
     G4C_102c700(
-      v2,
       (void **)G4D_20e1f50[0],
       a2);
   G4C_ba06b0((__int32)G4D_1b659a5, CurThreadIdEv);

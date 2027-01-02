@@ -956,11 +956,10 @@ public:
     static void Destroy_ea1714790(hkpRagdollLimitsData::Self *self);
     static hkpRagdollLimitsData::Self * setInWorldSpace(hkpRagdollLimitsData::Self *self, const hkTransformf::Self *a2, const hkTransformf::Self *a3, const hkVector4f::Self *a4, const hkVector4f::Self *a5);
     static hkpRagdollLimitsData::Self * setInBodySpace(hkpRagdollLimitsData::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4, const hkVector4f::Self *a5);
-    static int setConeLimitStabilization(int a1, int a2, char a3);
+    static int setConeLimitStabilization(int a2, char a3);
     static void Construct(hkpRagdollLimitsData::Self *self);
     static hkMatrix3f::Self * getConstraintFrameA(hkpRagdollLimitsData::Self *self, hkMatrix3f::Self *a2);
     static hkMatrix3f::Self * getConstraintFrameB(hkpRagdollLimitsData::Self *self, hkMatrix3f::Self *a2);
-    template <typename A1, typename A2> static inline int setConeLimitStabilization(A1 a1, A2 a2) { return hkpRagdollLimitsData::setConeLimitStabilization(0, g4_arg_cast<int>(a1), g4_arg_cast<char>(a2)); }
 };
 
 // hkpRejectChassisListener (32B-1: sizeof=16, dsize=16, align=4; _ZTV24hkpRejectChassisListener @ 0x20a4e40, 60B, 11 slots)

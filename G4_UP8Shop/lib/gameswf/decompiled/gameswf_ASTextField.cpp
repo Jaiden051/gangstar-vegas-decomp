@@ -77,7 +77,7 @@ gameswf::RefCounted::Self * gameswf::ASTextField::ctor(gameswf::ASValue::Self **
     }
   }
   v14 = (gameswf::ASObject::Self *)opNew(0x27Cu);
-  gameswf::EditTextCharacter::Construct(a1, v14, v10, nullptr, (gameswf::EditTextCharacterDef::Self *)v8, nullptr);
+  gameswf::EditTextCharacter::Construct((gameswf::EditTextCharacter::Self *)v14, (gameswf::Player::Self *)v10, nullptr, (gameswf::EditTextCharacterDef::Self *)v8, nullptr);
   return gameswf::ASValue::setObject(*a2, v14);
 }
 
@@ -95,7 +95,7 @@ gameswf::EditTextCharacter::Self * gameswf::ASTextField::newOp(gameswf::ASTextFi
   v2 = (gameswf::Self **)opNew(0x9Cu);
   gameswf::EditTextCharacterDef::Construct(v2, self, 0, 0);
   v3 = (gameswf::EditTextCharacter::Self *)opNew(0x27Cu);
-  gameswf::EditTextCharacter::Construct(a1, v3, self, nullptr, (gameswf::EditTextCharacterDef::Self *)v2, nullptr);
+  gameswf::EditTextCharacter::Construct(v3, (gameswf::Player::Self *)self, nullptr, (gameswf::EditTextCharacterDef::Self *)v2, nullptr);
   return v3;
 }
 
@@ -325,7 +325,7 @@ LABEL_22:
   }
   gameswf::Strcpy_s((gameswf::Self *)((char *)v22 + v29), v21, v20);
   v34_str.flags |= 0x7FFFFFu;
-  result = gameswf::EditTextCharacter::setTextValue(a1, v2, (const gameswf::String::Self *)&v34_str, v33);
+  result = gameswf::EditTextCharacter::setTextValue((gameswf::Player::Self ***)v2, (const gameswf::String::Self *)&v34_str, v33);
   if ( v34_str.tag == -1 && (v34_str.flags & 0x1000000) != 0 )
     return (char *)gameswf::free_internal(v34_str.heap);
   return result;

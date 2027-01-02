@@ -172,7 +172,7 @@ public:
     static int Construct(void *a1, const void *a2, int a3, float a4);
     static int Construct(void *a1, const void *a2, int a3, int a4);
     static int ConvertType_ea13cdf10(int a1, int a2);
-    static char *FromString(char *a1, int a2, const char **a3);
+    static char *FromString(int a2, const char **a3);
     static int ParseAttributes(int a1, int a2);
     static int Construct(grapher::Self *a1, int a2);
     static int Construct(void *a1, const void *a2, const void *a3, int a4);
@@ -191,8 +191,6 @@ public:
     static inline int *GetName(A1 a1) { return GetName(g4_arg_cast<ActorVariable::Self *>(a1)); }
     template <typename A1, typename A2>
     static inline int SetNewFileId(A1 a1, A2) { return SetNewFileId(g4_arg_cast<ActorVariable::Self *>(a1)); }
-    template <typename A1, typename A2>
-    static inline char *FromString(A1 a1, A2 a2) { return FromString(nullptr, g4_arg_cast<int>(a1), g4_arg_cast<const char **>(a2)); }
 };
 
 // ============================================================================

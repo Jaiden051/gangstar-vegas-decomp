@@ -338,7 +338,7 @@ extern char g4sym_14d5280[] __asm__("_ZN4gaia11UserProfile15GetProfileFieldEiPPc
 extern char g4sym_14da330[] __asm__("_ZN20SecureStorageManager11GetInstanceEv");
 extern char g4sym_14db0e0[] __asm__("_ZN4gaia11GaiaRequest7DestroyEPNS0_4SelfE");
 extern char g4sym_14e0a90[] __asm__("_ZN4gaia10GameloftID18RetrieveDeviceInfoEPNS0_4SelfE");
-extern char g4sym_14e4690[] __asm__("_ZN4gaia11UserProfile15SetProfileFieldEiePNS0_4SelfEPN4Json5Value4SelfEicii");
+extern char g4sym_14e4690[] __asm__("_ZN4gaia11UserProfile15SetProfileFieldEPNS0_4SelfEPN4Json5Value4SelfEicii");
 extern char g4sym_14e6f10[] __asm__("_ZN4gaia4Gaia24RunInstalledAppDetectionEv");
 extern char g4sym_14e7780[] __asm__("_ZN4gaia10CrmManager11GetInstanceEv");
 extern char g4sym_14f6530[] __asm__("_ZN3iap5Store13IsInitializedEPNS0_4SelfE");

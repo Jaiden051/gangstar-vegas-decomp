@@ -9764,14 +9764,14 @@ int sub_692CB0(long double a1, uint32_t *a2, int a3, uint32_t *a4)
 // ----------------------------------------------------------------------------
 int sub_693650(uint32_t *a1, int a2)
 {
-  return sub_693660((char *)a1 + *(uint32_t *)(*a1 - 20), a2);
+  return sub_693660((uint32_t *)((char *)a1 + *(uint32_t *)(*a1 - 20)), (const void *)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
 // Function: sub_693660  (binary VA: 0x693660)
 // Original: sub_693660
 // ----------------------------------------------------------------------------
-int sub_693660(long double a1, uint32_t *a2, const void *a3_ptr)
+int sub_693660(uint32_t *a2, const void *a3_ptr)
 {
   int a3 = (int)(uintptr_t)a3_ptr;
   int v3;
@@ -9864,7 +9864,7 @@ int sub_693660(long double a1, uint32_t *a2, const void *a3_ptr)
   *(uint32_t *)(v6 + 180) = 0;
   a2[37] = v6;
   *(uint8_t *)(a3 + 1976) = 1;
-  if ( (uint8_t)sub_692CB0(a1, (uint32_t *)a2[37], a3, a2) != 0 )
+  if ( (uint8_t)sub_692CB0(0.0L, (uint32_t *)a2[37], a3, a2) != 0 )
   {
     v3 = 0;
     if ( (uint8_t)sub_6833D0((uint32_t *)((char *)a2 + *(uint32_t *)(*a2 - 12)), a3) != 0 )

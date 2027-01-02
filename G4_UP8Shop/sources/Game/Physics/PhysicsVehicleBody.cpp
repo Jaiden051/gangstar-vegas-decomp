@@ -1403,7 +1403,6 @@ G4VectorRaw PhysicsHavokCarBody::getSuspensionInfos() const
 bool PhysicsHavokCarBody::Create(const PhysicsBodyCInfo &info)
 {
     return static_cast<uint8_t>(sub_6BBB20(
-        0.0L,
         reinterpret_cast<uint32_t *>(this),
         &info)) != 0;
 }
@@ -1959,7 +1958,6 @@ void PhysicsHavokMotoBody::putUpRightMotorcycle()
 bool PhysicsHavokMotoBody::Create(const PhysicsBodyCInfo &info)
 {
     return static_cast<uint8_t>(sub_693660(
-        0.0L,
         reinterpret_cast<uint32_t *>(this),
         &info)) != 0;
 }

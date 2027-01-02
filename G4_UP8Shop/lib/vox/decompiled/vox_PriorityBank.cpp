@@ -457,7 +457,7 @@ int vox::PriorityBank::RemoveEmitter(vox::PriorityBank::Self *self, vox::Emitter
 // Function: vox::PriorityBank::AddEmitter  (binary VA: 0x1038d60)
 // Original: vox::PriorityBank::AddEmitter
 // ----------------------------------------------------------------------------
-int vox::PriorityBank::AddEmitter(long double a1, vox::PriorityBank::Self *self, vox::EmitterObj::Self *a3, vox::PriorityBank::Self *a4, int a5)
+int vox::PriorityBank::AddEmitter(vox::PriorityBank::Self *self, vox::EmitterObj::Self *a3, vox::PriorityBank::Self *a4, int a5)
 {
   int result;
   vox::PriorityBank::Self *v6;
@@ -760,7 +760,7 @@ LABEL_47:
           }
           break;
         case 3:
-          Attenuation = vox::EmitterObj::GetAttenuation(a1, a3);
+          Attenuation = vox::EmitterObj::GetAttenuation(0.0L, a3);
           v13 = *((uint32_t *)self + 7);
           v60 = Attenuation;
           v57 = -1431655765 * (((int32_t)(*((uint32_t *)self + 8) - v13)) >> 2);
@@ -999,7 +999,7 @@ LABEL_47:
         }
         break;
       case 3:
-        v22 = vox::EmitterObj::GetAttenuation(a1, a3);
+        v22 = vox::EmitterObj::GetAttenuation(0.0L, a3);
         v23 = *((uint32_t *)self + 7);
         v61 = v22;
         v59 = -1431655765 * (((int32_t)(*((uint32_t *)self + 8) - v23)) >> 2);

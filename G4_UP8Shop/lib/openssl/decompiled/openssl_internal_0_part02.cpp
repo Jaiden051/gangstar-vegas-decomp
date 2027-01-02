@@ -15264,7 +15264,7 @@ int sub_19AF470(int a1)
   v1 = dword_2140628;
   if ( a1 != 0 && dword_2140628 == 0 )
   {
-    CRYPTO_push_info("int_thread_get (err.c)", &unk_1B15112, 0);
+    CRYPTO_push_info((int)(uintptr_t)"int_thread_get (err.c)", (int)(uintptr_t)&unk_1B15112, 0);
     dword_2140628 = (uint32_t)(uintptr_t)(lh_new(sub_19AF660, sub_19AF630));
     CRYPTO_pop_info();
     v1 = dword_2140628;
@@ -15287,7 +15287,7 @@ int sub_19AF550(int a1)
   v1 = dword_214062C;
   if ( a1 != 0 && dword_214062C == 0 )
   {
-    CRYPTO_push_info("int_err_get (err.c)", &unk_1B15112, 0);
+    CRYPTO_push_info((int)(uintptr_t)"int_err_get (err.c)", (int)(uintptr_t)&unk_1B15112, 0);
     dword_214062C = (uint32_t)(uintptr_t)(lh_new(sub_19AF1A0, sub_19AF1E0));
     CRYPTO_pop_info();
     v1 = dword_214062C;

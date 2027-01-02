@@ -17161,9 +17161,9 @@ int CRYPTO_dbg_get_options()
 // Function: CRYPTO_push_info  (binary VA: 0x1984960)
 // Original: CRYPTO_push_info_
 // ----------------------------------------------------------------------------
-int CRYPTO_push_info(int a1, int a2, int a3, int a4, int a5)
+int CRYPTO_push_info(int a3, int a4, int a5)
 {
-  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1984960)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1984960)(0u, 0u, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5);
 }
 
 // ----------------------------------------------------------------------------

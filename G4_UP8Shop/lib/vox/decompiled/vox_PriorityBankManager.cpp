@@ -580,7 +580,7 @@ int vox::PriorityBankManager::GetPriorityBankId(pthread_mutex_t **self, char *s1
 // Function: vox::PriorityBankManager::AddEmitter  (binary VA: 0x103ac70)
 // Original: vox::PriorityBankManager::AddEmitter
 // ----------------------------------------------------------------------------
-int vox::PriorityBankManager::AddEmitter(long double a1, pthread_mutex_t **self, unsigned int a3, vox::EmitterObj::Self *a4)
+int vox::PriorityBankManager::AddEmitter(pthread_mutex_t **self, unsigned int a3, vox::EmitterObj::Self *a4)
 {
   uint8_t v5;
 
@@ -589,7 +589,6 @@ int vox::PriorityBankManager::AddEmitter(long double a1, pthread_mutex_t **self,
   v5 = 0;
   if ( a4 != nullptr && a3 < ((char *)*(self + 1) - (char *)*self) >> 2 && *((uint8_t *)a4 + 48) == 0 )
     v5 = vox::PriorityBank::AddEmitter(
-           a1,
            *((vox::PriorityBank::Self **)&G4_MUTEX_LOCK(*self) + a3),
            a4,
            nullptr,
@@ -621,7 +620,7 @@ int vox::PriorityBankManager::RemoveEmitter(pthread_mutex_t **self, unsigned int
 // Function: vox::PriorityBankManager::CanAddEmitter  (binary VA: 0x103ae10)
 // Original: vox::PriorityBankManager::CanAddEmitter
 // ----------------------------------------------------------------------------
-int vox::PriorityBankManager::CanAddEmitter(long double a1, pthread_mutex_t **self, unsigned int a3, int a4, float a5)
+int vox::PriorityBankManager::CanAddEmitter(pthread_mutex_t **self, unsigned int a3, int a4, float a5)
 {
   int v5;
   int v7;
@@ -631,7 +630,7 @@ int vox::PriorityBankManager::CanAddEmitter(long double a1, pthread_mutex_t **se
   v5 = 0;
   if ( a3 < ((char *)*(self + 1) - (char *)*self) >> 2 )
   {
-    v7 = vox::PriorityBank::CanAddEmitter(a1, *((vox::PriorityBank::Self **)&G4_MUTEX_LOCK(*self) + a3), nullptr, a4, a5);
+    v7 = vox::PriorityBank::CanAddEmitter(0.0L, *((vox::PriorityBank::Self **)&G4_MUTEX_LOCK(*self) + a3), nullptr, a4, a5);
     v5 = v7;
   }
   vox::Mutex::Unlock(self + 3);

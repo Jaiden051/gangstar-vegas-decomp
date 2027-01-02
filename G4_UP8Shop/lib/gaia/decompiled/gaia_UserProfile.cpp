@@ -549,7 +549,7 @@ void gaia::UserProfile::Destroy_ea14e1c40(gaia::UserProfile::Self *self)
 // Function: gaia::UserProfile::RefreshProfile  (binary VA: 0x14e3da0)
 // Original: gaia::UserProfile::RefreshProfile
 // ----------------------------------------------------------------------------
-unsigned int gaia::UserProfile::RefreshProfile(long double a1, gaia::UserProfile::Self *a2, char a3, int a4, int a5)
+unsigned int gaia::UserProfile::RefreshProfile(gaia::UserProfile::Self *a2, char a3, int a4, int a5)
 {
   int v5;
   int v6;
@@ -695,14 +695,13 @@ unsigned int gaia::UserProfile::RefreshProfile(long double a1, gaia::UserProfile
     v14 = *((uint32_t *)a2 + 8);
     v15 = gaia::Gaia::GetInstance();
     Profile = gaia::Gaia_Seshat::SetProfile(
-                a1,
                 *(gaia::Gaia::Self **)(v15 + 568),
                 v14,
                 (Json::Value::Self *)v67,
                 4,
-                &v41,
-                &v42,
-                &v43,
+                (uint32_t *)&v41,
+                (uint32_t *)&v42,
+                (uint32_t *)&v43,
                 0,
                 0,
                 0);
@@ -761,7 +760,7 @@ LABEL_29:
     v18 = gaia::BaseJSONServiceResponse::GetJSONMessage(v58);
     Json::Value::opAssign((Json::Value::Self *)v64, v18);
     v48 = &dword_213B814;
-    Profile = gaia::UserProfile::EncodeData(a1, (int)(uintptr_t)(a2), (Json::Value::Self *)v64, (uint32_t *)(&v48));
+    Profile = gaia::UserProfile::EncodeData(0.0L, (int)(uintptr_t)(a2), (Json::Value::Self *)v64, (uint32_t *)(&v48));
     g4_std::string::construct_copy(v49, &v48);
     gaia::UserProfile::SetStandardProfileString((int)(uintptr_t)(a2), (int)(uintptr_t)(v49));
     g4_std::string::Destroy(v49);
@@ -866,10 +865,9 @@ LABEL_4:
 // Original: gaia::UserProfile::SetProfileField
 // ----------------------------------------------------------------------------
 extern "C" void g4r_14e4690(void);
-int gaia::UserProfile::SetProfileField(int a1, long double a2, gaia::UserProfile::Self *a3, Json::Value::Self *a4, int a5, char a6, int a7, int a8)
+int gaia::UserProfile::SetProfileField(gaia::UserProfile::Self *a3, Json::Value::Self *a4, int a5, char a6, int a7, int a8)
 {
-  (void)a2;
-  return reinterpret_cast<int32_t (*)(int32_t, uint32_t *, uint32_t *, int32_t, int32_t, int32_t, int32_t)>(&g4r_14e4690)(a1, reinterpret_cast<uint32_t *>(a3), reinterpret_cast<uint32_t *>(a4), a5, (int32_t)(unsigned char)a6, a7, a8);
+  return reinterpret_cast<int32_t (*)(int32_t, uint32_t *, uint32_t *, int32_t, int32_t, int32_t, int32_t)>(&g4r_14e4690)(0, reinterpret_cast<uint32_t *>(a3), reinterpret_cast<uint32_t *>(a4), a5, (int32_t)(unsigned char)a6, a7, a8);
 }
 
 // ----------------------------------------------------------------------------
@@ -928,7 +926,7 @@ unsigned int gaia::UserProfile::DeleteProfile(long double a1, gaia::UserProfile:
       v7 = gaia::Gaia::GetInstance();
       result = gaia::Gaia_Seshat::DeleteProfile(*(gaia::Gaia::Self **)(v7 + 568), v6, 0, 0, 0);
       if ( result == 0 )
-        return gaia::UserProfile::RefreshProfile(a1, a2, 0, 0, 0);
+        return gaia::UserProfile::RefreshProfile(a2, 0, 0, 0);
     }
   }
   return result;
@@ -1001,7 +999,7 @@ int gaia::UserProfile::Release()
 // Function: gaia::UserProfile::Initialize  (binary VA: 0x14e5430)
 // Original: gaia::UserProfile::Initialize
 // ----------------------------------------------------------------------------
-int gaia::UserProfile::Initialize(long double a1, gaia::UserProfile::Self *a2, int a3, char a4, int a5, int a6)
+int gaia::UserProfile::Initialize(gaia::UserProfile::Self *a2, int a3, char a4, int a5, int a6)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_14e5430)((uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)a4, (uint32_t)a5, (uint32_t)a6);
 }

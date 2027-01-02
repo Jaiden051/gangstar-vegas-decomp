@@ -609,7 +609,7 @@ void grapher::ActorBase::ParseAttributes(void *a1_raw, int a2)
           {
             v15 = Variable;
             g4_std::string::construct_copy(v22, &v19);
-            grapher::ActorVariable::FromString(v15, v22);
+            grapher::ActorVariable::FromString(v15, (const char **)v22);
             v9 = (void *)(v22[0] - 12);
             if ( (uint32_t *)(v22[0] - 12) != dword_213B808
               && __sync_fetch_and_add((volatile int32_t *)(v22[0] - 4), 0xFFFFFFFF) <= 0 )

@@ -1407,7 +1407,7 @@ int Curl_num_addresses(int a1)
 int Curl_printable_address(int a1, char *a2, int a3)
 {
   if ( *(uint32_t *)(a1 + 4) == 2 )
-    return (int)(uintptr_t)(Curl_inet_ntop(2, *(uint32_t *)(a1 + 24) + 4, a2, a3));
+    return (int)(uintptr_t)(Curl_inet_ntop(2, (uint8_t *)(uintptr_t)(*(uint32_t *)(a1 + 24) + 4), a2, a3));
   else
     return 0;
 }
@@ -1633,7 +1633,7 @@ int Curl_ipv4_resolve_r(char *name, int a2)
   struct hostent *v3;
   uint8_t v4[16];
 
-  if ( (int)Curl_inet_pton(2, name, v4) > 0 )
+  if ( (int)Curl_inet_pton(2, name, (uint32_t *)v4) > 0 )
     return (int)(uintptr_t)(Curl_ip2addr(2, v4, name, a2));
   v3 = (struct hostent *)(gethostbyname(name));
   result = 0;
@@ -1664,7 +1664,7 @@ int Curl_getaddrinfo(uint32_t *a1, char *a2, int a3, uint32_t *a4)
 // Function: Curl_inet_ntop  (binary VA: 0x1a4b6f0)
 // Original: Curl_inet_ntop
 // ----------------------------------------------------------------------------
-char * Curl_inet_ntop(int a1, int a2, int a3, uint8_t *a4, char *dest, unsigned int a6)
+char * Curl_inet_ntop(int a3, uint8_t *a4, char *dest, unsigned int a6)
 {
   char *v6;
   char *v8;
@@ -1709,7 +1709,7 @@ char * Curl_inet_ntop(int a1, int a2, int a3, uint8_t *a4, char *dest, unsigned 
   }
   else
   {
-    *(uint32_t *)__errno(a1, a2) = 97;
+    *(uint32_t *)__errno(0, 0) = 97;
     return nullptr;
   }
   return v6;
@@ -1719,7 +1719,7 @@ char * Curl_inet_ntop(int a1, int a2, int a3, uint8_t *a4, char *dest, unsigned 
 // Function: Curl_inet_pton  (binary VA: 0x1a4b7f0)
 // Original: Curl_inet_pton
 // ----------------------------------------------------------------------------
-int Curl_inet_pton(int a1, int a2, int a3, char *a4, uint32_t *a5)
+int Curl_inet_pton(int a3, char *a4, uint32_t *a5)
 {
   int result;
   int *v7;
@@ -8293,13 +8293,13 @@ uint32_t * Curl_ip2addr(int a1, char **a2, const char *a3, int16_t a4)
 // Function: Curl_str2addr  (binary VA: 0x1a604f0)
 // Original: Curl_str2addr
 // ----------------------------------------------------------------------------
-uint32_t * Curl_str2addr(int a1, int a2, char *a3, int16_t a4)
+uint32_t * Curl_str2addr(char *a3, int16_t a4)
 {
   int v4;
   uint32_t *result;
   char *v6;
 
-  v4 = Curl_inet_pton(a1, a2, 2, a3, &v6);
+  v4 = Curl_inet_pton(2, a3, (uint32_t *)&v6);
   result = nullptr;
   if ( v4 > 0 )
     return Curl_ip2addr(2, &v6, a3, a4);
@@ -13885,7 +13885,7 @@ void Curl_strntoupper(uint8_t *a1, uint8_t *a2, int a3)
 // Function: Curl_socket_ready  (binary VA: 0x1a70b30)
 // Original: Curl_socket_ready
 // ----------------------------------------------------------------------------
-int Curl_socket_ready(int a1, int a2, unsigned int a3, unsigned int a4, int a5)
+int Curl_socket_ready(unsigned int a3, unsigned int a4, int a5)
 {
   int v5;
   int v6;
@@ -14016,7 +14016,7 @@ LABEL_39:
     *(uint32_t *)__errno(0, v6) = 22;
     return -1;
   }
-  return sub_1A709F0(a5, a2, a1);
+  return sub_1A709F0(a5, 0, 0);
 }
 
 // ----------------------------------------------------------------------------

@@ -714,7 +714,7 @@ int sub_1A53B60(int a1)
     s = *i;
     if ( *i != nullptr && *s != 45 && sscanf(s, "%255[^:]:%d:%255s", v10, &v9, v11) == 3 )
     {
-      v3 = (int)(uintptr_t)(Curl_str2addr(v11, v9));
+      v3 = (int)(uintptr_t)(Curl_str2addr((char *)v11, v9));
       if ( v3 != 0 )
       {
         v7 = v3;
@@ -1288,7 +1288,7 @@ int sub_1A5CB30(uint8_t *a1, char *a2, int a3, uint32_t *a4)
     *a4 = 0;
     return 1;
   }
-  else if ( v5 == 2 && (v8 = a2, v7 = Curl_inet_ntop(a3, (int)(uintptr_t)(a2), 2, a1 + 4, a2, 0x2Eu), a2 = v8, v7 != nullptr) )
+  else if ( v5 == 2 && (v8 = a2, v7 = Curl_inet_ntop(2, a1 + 4, a2, 0x2Eu), a2 = v8, v7 != nullptr) )
   {
     *a4 = (uint16_t)__builtin_rotateright16(*((uint16_t *)a1 + 1), 8);
     return 1;

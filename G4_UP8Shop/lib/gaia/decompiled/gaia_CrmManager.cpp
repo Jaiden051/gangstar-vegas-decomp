@@ -2424,7 +2424,7 @@ int gaia::CrmManager::LaunchGLAdsBanner(gaia::CrmManager::Self *a1, Json::Value:
 // Function: gaia::CrmManager::ResetCrmManager  (binary VA: 0x14dd050)
 // Original: gaia::CrmManager::ResetCrmManager
 // ----------------------------------------------------------------------------
-int gaia::CrmManager::ResetCrmManager(long double a1, void **self)
+int gaia::CrmManager::ResetCrmManager(void **self)
 {
   gaia::CrmManager::Self *v3;
   gaia::CrmManager::Self *v4;
@@ -2439,7 +2439,7 @@ int gaia::CrmManager::ResetCrmManager(long double a1, void **self)
   if ( gaia::CrmManager::s_IsInitialized[0] != 0 )
   {
     gaia::CrmManager::s_IsInitialized[0] = 0;
-    gaia::CrmManager::SerializeActions(a1, (gaia::CrmManager::Self *)self);
+    gaia::CrmManager::SerializeActions(0.0L, (gaia::CrmManager::Self *)self);
     gaia::CrmManager::ClearActionList((gaia::CrmManager::Self *)self);
     g4_std::Rb_tree_string_pair_string_const_7bd88c::M_erase(
       (int)(uintptr_t)(self + 30),

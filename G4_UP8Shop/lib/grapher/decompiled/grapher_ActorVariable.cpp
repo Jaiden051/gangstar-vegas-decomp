@@ -355,7 +355,7 @@ LABEL_6:
 // Function: grapher::ActorVariable::FromString  (binary VA: 0x13cdfe0)
 // Original: grapher::ActorVariable::FromString
 // ----------------------------------------------------------------------------
-char * grapher::ActorVariable::FromString(char *a1, int a2, const char **a3)
+char * grapher::ActorVariable::FromString(int a2, const char **a3)
 {
   char *result;
   uint32_t *v5;
@@ -448,7 +448,7 @@ LABEL_4:
     case 8:
       return result;
     default:
-      result = a1;
+      result = nullptr;
       break;
   }
   return result;
@@ -535,7 +535,7 @@ int grapher::ActorVariable::ParseAttributes(int a1, int a2)
       pugi::xml_node::attribute(&v17, (int)(uintptr_t)&a2, (glf::Self *)"value");
       v8 = (char *)pugi::xml_attribute::value((int)(uintptr_t)(&v17));
       v9 = (char *)g4_std::string::construct_from_cstr((int)(uintptr_t)(v18), v8, (int)(uintptr_t)(&alloc_val));
-      grapher::ActorVariable::FromString(v9, a1, (const char **)v18);
+      grapher::ActorVariable::FromString(a1, (const char **)v18);
       result = v18[0];
       v10 = (void *)(v18[0] - 12);
       if ( (uint32_t *)(v18[0] - 12) != dword_213B808
@@ -673,7 +673,7 @@ LABEL_4:
     }
     *((uint32_t *)a1 + 2) = a4;
     v6 = (char *)g4_std::string::construct_copy(v10, a3);
-    grapher::ActorVariable::FromString(v6, (int)(uintptr_t)(a1), v10);
+    grapher::ActorVariable::FromString((int)(uintptr_t)(a1), v10);
     v7 = (char *)(v10[0] - 12);
     if ( (uint32_t *)v10[0] - 3 != dword_213B808
       && __sync_fetch_and_add((volatile int32_t *)v10[0] - 1, 0xFFFFFFFF) <= 0 )

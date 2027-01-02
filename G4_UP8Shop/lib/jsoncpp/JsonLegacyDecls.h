@@ -47,9 +47,9 @@ namespace Json {
     int hasCommentForValue(Json::StyledStreamWriter::Self *self, const Json::Value::Self *a2);
     char writeCommentBeforeValue(Json::StyledStreamWriter::Self *self, const Json::Value::Self *a2);
     char writeCommentAfterValueOnSameLine(Json::StyledStreamWriter::Self *self, const Json::Value::Self *a2);
-    void writeValue(long double a1, Json::StyledStreamWriter::Self *self, const Json::Value::Self *a3);
+    void writeValue(Json::StyledStreamWriter::Self *self, const Json::Value::Self *a3);
     bool isMultineArray(long double a1, Json::StyledStreamWriter::Self *self, const Json::Value::Self *a3);
-    int writeArrayValue(long double a1, Json::StyledStreamWriter::Self *self, const Json::Value::Self *a3);
+    int writeArrayValue(Json::StyledStreamWriter::Self *self, const Json::Value::Self *a3);
     int write(long double a1, Json::StyledStreamWriter::Self *a2, int a3, Json::Value::Self *a4);
   } // namespace StyledStreamWriter
   namespace Value {
@@ -260,12 +260,6 @@ namespace Json { namespace Value {
 
 namespace Json { namespace Value {
 } }
-namespace Json {
-  namespace StyledStreamWriter {
-  template <typename A1, typename A2> inline int writeArrayValue(A1 a1, A2 a2) { return Json::StyledStreamWriter::writeArrayValue(0.0L, g4_arg_cast<Json::StyledStreamWriter::Self *>(a1), g4_arg_cast<const Json::Value::Self *>(a2)); }
-  template <typename A1, typename A2> inline void writeValue(A1 a1, A2 a2) { Json::StyledStreamWriter::writeValue(0.0L, g4_arg_cast<Json::StyledStreamWriter::Self *>(a1), g4_arg_cast<const Json::Value::Self *>(a2)); }
-  } // namespace StyledStreamWriter
-} // namespace Json
 namespace Json { namespace Value {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, const char **>::value && g4_can_pass<A2, const Json::Value::Self *>::value)), int>::type = 0> inline char opEq(A1 a1, A2 a2) { return Json::Value::opEq(g4_arg_cast<const char **>(a1), g4_arg_cast<const Json::Value::Self *>(a2)); }
 } }

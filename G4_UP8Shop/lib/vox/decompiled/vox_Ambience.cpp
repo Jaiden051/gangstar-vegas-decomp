@@ -69,13 +69,13 @@ vox::AmbienceInternal::Self * vox::Ambience::Pause(long double a1, vox::Ambience
 // Function: vox::Ambience::Play  (binary VA: 0xfd1c10)
 // Original: vox::Ambience::Play
 // ----------------------------------------------------------------------------
-vox::AmbienceInternal::Self * vox::Ambience::Play(long double a1, vox::AmbienceInternal::Self **self)
+vox::AmbienceInternal::Self * vox::Ambience::Play(vox::AmbienceInternal::Self **self)
 {
   vox::AmbienceInternal::Self *result;
 
   result = *self;
   if ( *self != nullptr )
-    return (vox::AmbienceInternal::Self *)vox::AmbienceInternal::Play(a1, *self);
+    return (vox::AmbienceInternal::Self *)vox::AmbienceInternal::Play(0.0L, *self);
   return result;
 }
 
@@ -83,13 +83,13 @@ vox::AmbienceInternal::Self * vox::Ambience::Play(long double a1, vox::AmbienceI
 // Function: vox::Ambience::Play  (binary VA: 0xfd1c40)
 // Original: vox::Ambience::Play
 // ----------------------------------------------------------------------------
-vox::AmbienceInternal::Self * vox::Ambience::Play(long double a1, vox::AmbienceInternal::Self **a2, uint8_t *a3)
+vox::AmbienceInternal::Self * vox::Ambience::Play(vox::AmbienceInternal::Self **a2, uint8_t *a3)
 {
   vox::AmbienceInternal::Self *result;
 
   result = *a2;
   if ( *a2 != nullptr )
-    return (vox::AmbienceInternal::Self *)vox::AmbienceInternal::Play(a1, *a2, a3);
+    return (vox::AmbienceInternal::Self *)vox::AmbienceInternal::Play(0.0L, *a2, a3);
   return result;
 }
 

@@ -23283,7 +23283,7 @@ int * sub_5E0B20()
   Instance = gaia::Gaia::GetInstance(v5);
   StandardUserProfile = (gaia::UserProfile::Self *)gaia::Gaia_Seshat::GetStandardUserProfile(*(gaia::Gaia_Seshat::Self **)(Instance + 568));
   if ( StandardUserProfile != nullptr && *((uint8_t *)StandardUserProfile + 36) != 0 )
-    gaia::UserProfile::RefreshProfile(StandardUserProfile, 1, (int)(uintptr_t)(sub_5DF910), 0);
+    gaia::UserProfile::RefreshProfile((gaia::UserProfile::Self *)StandardUserProfile, 1, (int)(uintptr_t)(sub_5DF910), 0);
   sub_548620()[37] = 5000;
   result = sub_548620();
   v3 = result[30];

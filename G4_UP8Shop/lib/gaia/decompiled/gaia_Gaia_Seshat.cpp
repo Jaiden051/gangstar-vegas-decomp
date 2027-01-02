@@ -1486,7 +1486,7 @@ int gaia::Gaia_Seshat::GetProfile(gaia::Gaia::Self *a1, int a2, int a3, uint32_t
 // Function: gaia::Gaia_Seshat::SetProfile  (binary VA: 0x1482e30)
 // Original: gaia::Gaia_Seshat::SetProfile
 // ----------------------------------------------------------------------------
-int gaia::Gaia_Seshat::SetProfile(long double a1, gaia::Gaia::Self *a2, int a3, Json::Value::Self *a4, int a5, uint32_t *a6, uint32_t *a7, uint32_t *a8, char a9, int a10, int a11)
+int gaia::Gaia_Seshat::SetProfile(gaia::Gaia::Self *a2, int a3, Json::Value::Self *a4, int a5, uint32_t *a6, uint32_t *a7, uint32_t *a8, char a9, int a10, int a11)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1482e30)((uint32_t)(uintptr_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5, (uint32_t)(uintptr_t)a6, (uint32_t)(uintptr_t)a7, (uint32_t)(uintptr_t)a8, (uint32_t)a9, (uint32_t)a10, (uint32_t)a11);
 }

@@ -3536,7 +3536,7 @@ LABEL_14:
 // Function: gameswf::EditTextCharacter::setTextValue  (binary VA: 0x11049e0)
 // Original: gameswf::EditTextCharacter::setTextValue
 // ----------------------------------------------------------------------------
-char * gameswf::EditTextCharacter::setTextValue(long double a1, gameswf::Player::Self ***self, const gameswf::String::Self *a3, bool a4)
+char * gameswf::EditTextCharacter::setTextValue(gameswf::Player::Self ***self, const gameswf::String::Self *a3, bool a4)
 {
   gameswf::EditTextCharacter::Self *v4;
   char *result;
@@ -3597,7 +3597,7 @@ char * gameswf::EditTextCharacter::setTextValue(long double a1, gameswf::Player:
   Str20_c s_v45;
 
   v4 = (gameswf::EditTextCharacter::Self *)self;
-  gameswf::EditTextCharacter::setText(a1, (gameswf::EditTextCharacter::Self *)self, a3, a4);
+  gameswf::EditTextCharacter::setText(0.0L, (gameswf::EditTextCharacter::Self *)self, a3, a4);
   result = (char *)gameswf::EditTextCharacter::getVarName((gameswf::EditTextCharacter::Self *)self);
   if ( *result == -1 )
     v6 = *((uint32_t *)result + 1) - 1;
@@ -3779,7 +3779,7 @@ LABEL_11:
 // Function: gameswf::EditTextCharacter::Construct  (binary VA: 0x1104ee0)
 // Original: gameswf::EditTextCharacter::EditTextCharacter
 // ----------------------------------------------------------------------------
-gameswf::EditTextCharacter::Self * gameswf::EditTextCharacter::Construct(long double a1, gameswf::EditTextCharacter::Self *self, gameswf::Player::Self *a3, gameswf::Character::Self *a4, gameswf::EditTextCharacterDef::Self *a5, char *a6)
+gameswf::EditTextCharacter::Self * gameswf::EditTextCharacter::Construct(gameswf::EditTextCharacter::Self *self, gameswf::Player::Self *a3, gameswf::Character::Self *a4, gameswf::EditTextCharacterDef::Self *a5, char *a6)
 {
   return (gameswf::EditTextCharacter::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1104ee0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6);
 }
@@ -3848,7 +3848,7 @@ int gameswf::EditTextCharacter::setStandardMember(gameswf::Character::Self *a3, 
       v27 = 127;
       v28 |= 1u;
       v8 = (const gameswf::String::Self *)gameswf::ASValue::toString((gameswf::ASValue::Self *)a5, (gameswf::String::Self *)&v24);
-      gameswf::EditTextCharacter::setTextValue(a1, (gameswf::Player::Self ***)a3, v8, false);
+      gameswf::EditTextCharacter::setTextValue((gameswf::Player::Self ***)a3, v8, false);
       goto LABEL_9;
     case 23:
       v24 = 1;
@@ -3857,7 +3857,7 @@ int gameswf::EditTextCharacter::setStandardMember(gameswf::Character::Self *a3, 
       v27 = 127;
       v28 |= 1u;
       v9 = (const gameswf::String::Self *)gameswf::ASValue::toString((gameswf::ASValue::Self *)a5, (gameswf::String::Self *)&v24);
-      gameswf::EditTextCharacter::setTextValue(a1, (gameswf::Player::Self ***)a3, v9, true);
+      gameswf::EditTextCharacter::setTextValue((gameswf::Player::Self ***)a3, v9, true);
 LABEL_9:
       sub_59CE50((int)(uintptr_t)(&v24));
       return 1;
