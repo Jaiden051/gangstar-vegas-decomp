@@ -208,7 +208,6 @@ public:
     static void Destroy_ea1539db0(iap::BillingMethodAndroid::Self *self);
     static int write(iap::BillingMethodAndroid::Self *self, glwebtools::JsonWriter::Self *a2);
     static int read(long double a1, iap::BillingMethodAndroid::Self *self, const glwebtools::JsonReader::Self *a3, int a4, int a5, int a6, int a7);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::JSONObject::Self ***>::value)), int>::type = 0> static inline glwebtools::JSONObject::Self * Clear(A1 a1) { return iap::BillingMethodAndroid::Clear(g4_arg_cast<glwebtools::JSONObject::Self ***>(a1)); }
 };
 
 // 3. iap::BillingMethodArray (off_2095FA8, 5 slots, sizeof == 16, align == 4)
@@ -233,7 +232,6 @@ public:
     static int opIndex(iap::BillingMethodArray::Self *self, unsigned int a2);
     static uint32_t * Clear(iap::BillingMethodArray::Self *self);
     static int read(long double a1, iap::BillingMethodArray::Self *self, const glwebtools::JsonReader::Self *a3);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, iap::BillingMethodArray::Self *>::value)), int>::type = 0> static inline uint32_t * Clear(A1 a1) { return iap::BillingMethodArray::Clear(g4_arg_cast<iap::BillingMethodArray::Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, iap::BillingMethodArray::Self *>::value)), int>::type = 0> static inline int Size(A1 a1) { return iap::BillingMethodArray::Size(g4_arg_cast<iap::BillingMethodArray::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, iap::BillingMethodArray::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> static inline int opIndex(A1 a1, A2 a2) { return iap::BillingMethodArray::opIndex(g4_arg_cast<iap::BillingMethodArray::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, iap::BillingMethodArray::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { iap::BillingMethodArray::Destroy(g4_arg_cast<iap::BillingMethodArray::Self *>(a1)); }
@@ -375,7 +373,6 @@ public:
     static int opIndex(iap::PromotionLegacyArray::Self *self, unsigned int a2);
     static int GetRequestServerTime(iap::PromotionLegacyArray::Self *self);
     static int read(iap::PromotionLegacyArray::Self *self, const glwebtools::JsonReader::Self *a2);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, iap::PromotionLegacyArray::Self *>::value)), int>::type = 0> static inline void Destroy_ea1505bb0(A1 a1) { iap::PromotionLegacyArray::Destroy_ea1505bb0(g4_arg_cast<iap::PromotionLegacyArray::Self *>(a1)); }
 };
 
 // 10. iap::Request (off_2096328, 10 slots, pure=[4..9], sizeof == 12, align == 4)
@@ -427,7 +424,6 @@ public:
     static struct iap::Result::Self *Construct(iap::Result::Self *self) __asm__("_ZN3iap6Result6ResultEPNS0_4SelfE");
     template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, iap::Result::Self *>::value && std::is_same<A2, glwebtools::JsonWriter::Self *>::value), int>::type = 0> static inline glwebtools::Self * write(A1 a1, A2 a2) { return iap::Result::write(g4_arg_cast<iap::Result::Self *>(a1), g4_arg_cast<glwebtools::JsonWriter::Self *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, iap::Result::Self *>::value && std::is_same<A2, const glwebtools::JsonReader::Self *>::value), int>::type = 0> static inline int read(A1 a1, A2 a2) { return iap::Result::read(g4_arg_cast<iap::Result::Self *>(a1), g4_arg_cast<const glwebtools::JsonReader::Self *>(a2)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, iap::Result::Self *>::value)), int>::type = 0> static inline void Destroy_ea1514fe0(A1 a1) { iap::Result::Destroy_ea1514fe0(g4_arg_cast<iap::Result::Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, iap::Result::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { iap::Result::Destroy(g4_arg_cast<iap::Result::Self *>(a1)); }
 };
 
@@ -484,9 +480,7 @@ public:
     static unsigned int Construct(iap::AndroidBillingFactory::Self *self, iap::Service::Self **a2);
     static void Destroy(iap::AndroidBillingFactory::Self *self);
     static void Destroy_ea151df20(iap::AndroidBillingFactory::Self *self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, iap::AndroidBillingFactory::Self *>::value)), int>::type = 0> static inline void Destroy_ea151df20(A1 a1) { iap::AndroidBillingFactory::Destroy_ea151df20(g4_arg_cast<iap::AndroidBillingFactory::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, iap::AndroidBillingFactory::Self *>::value && g4_can_pass<A2, iap::Service::Self **>::value)), int>::type = 0> static inline unsigned int Construct(A1 a1, A2 a2) { return iap::AndroidBillingFactory::Construct(g4_arg_cast<iap::AndroidBillingFactory::Self *>(a1), g4_arg_cast<iap::Service::Self **>(a2)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, iap::AndroidBillingFactory::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { iap::AndroidBillingFactory::Destroy(g4_arg_cast<iap::AndroidBillingFactory::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, iap::AndroidBillingFactory::Self *>::value && g4_can_pass<A2, iap::Service::Self **>::value)), int>::type = 0> static inline int Destroy(A1 a1, A2 a2) { return iap::AndroidBillingFactory::Destroy(g4_arg_cast<iap::AndroidBillingFactory::Self *>(a1), g4_arg_cast<iap::Service::Self **>(a2)); }
 };
 
@@ -539,8 +533,6 @@ public:
     static glwebtools::Self * read(iap::AndroidBilling::ResultABilling::Self *self, const glwebtools::JsonReader::Self *a2);
     static iap::AndroidBilling::ResultABilling::Self *Construct( iap::AndroidBilling::ResultABilling::Self *self);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, iap::AndroidBilling::ResultABilling::Self *>::value)), int>::type = 0> static inline iap::AndroidBilling::ResultABilling::Self * Construct(A1 a1) { return iap::AndroidBilling::ResultABilling::Construct(g4_arg_cast<iap::AndroidBilling::ResultABilling::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, iap::AndroidBilling::ResultABilling::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { iap::AndroidBilling::ResultABilling::Destroy(g4_arg_cast<iap::AndroidBilling::ResultABilling::Self *>(a1)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, iap::AndroidBilling::ResultABilling::Self *>::value && g4_can_pass<A2, glwebtools::JsonWriter::Self *>::value)), int>::type = 0> static inline glwebtools::Self * write(A1 a1, A2 a2) { return iap::AndroidBilling::ResultABilling::write(g4_arg_cast<iap::AndroidBilling::ResultABilling::Self *>(a1), g4_arg_cast<glwebtools::JsonWriter::Self *>(a2)); }
     };
 
     // 18. RequestAndroidBillingBase (off_20965B8, 10 slots, pure=[4..9], sizeof == 88 [0x58], align == 4)
@@ -586,7 +578,6 @@ public:
     static void Destroy_ea1516570(glwebtools::GlWebToolsCore::Self **self);
     static void Update(iap::AndroidBilling::RequestBuyProduct::Self *self);
     static void (**Construct(::iap::AndroidBilling::RequestBuyProduct::Self *self, unsigned int a2, unsigned int a3))(::iap::AndroidBilling::RequestBuyProduct::Self *);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::GlWebToolsCore::Self **>::value)), int>::type = 0> static inline void Destroy(A1 a1) { iap::AndroidBilling::RequestBuyProduct::Destroy(g4_arg_cast<glwebtools::GlWebToolsCore::Self **>(a1)); }
     };
 
     // 20. RequestConfirmProductV1 (off_2096538, 10 slots, sizeof == 92, align == 4)
@@ -793,8 +784,6 @@ public:
     static int GetRequest_ea1518080(iap::AndroidBilling::Self *self, unsigned int a2);
     static int IsRunning(iap::AndroidBilling::Self *self, unsigned int a2);
     static int RunRequest(iap::AndroidBilling::Self *self, const char *a2, char *s, unsigned int a4, unsigned int *a5);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, iap::AndroidBilling::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> static inline int GetRequest(A1 a1, A2 a2) { return iap::AndroidBilling::GetRequest(g4_arg_cast<iap::AndroidBilling::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::GlWebToolsCore::Self **>::value)), int>::type = 0> static inline void Update(A1 a1) { iap::AndroidBilling::Update(g4_arg_cast<glwebtools::GlWebToolsCore::Self **>(a1)); }
 };
 
 // 26. iap::StoreItemLegacy (off_2096148, 4 slots, sizeof == 144 [0x90], align == 4)
@@ -892,11 +881,9 @@ public:
     static unsigned int read(iap::StoreItemLegacyArray::Self *self, const glwebtools::JsonReader::Self *a2);
     static void Sort(iap::StoreItemLegacyArray::Self *self, const iap::StoreItemLegacyArray::Comparator::Self *a2);
     static void Sort(iap::StoreItemLegacyArray::Self *self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, iap::StoreItemLegacyArray::Self *>::value)), int>::type = 0> static inline iap::StoreItemLegacyArray::Self * Construct(A1 a1) { return iap::StoreItemLegacyArray::Construct(g4_arg_cast<iap::StoreItemLegacyArray::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, iap::StoreItemLegacyArray::Self *>::value && g4_can_pass<A2, char *>::value) || (g4_can_pass<A1, iap::StoreItemLegacyArray::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> static inline int GetItem(A1 a1, A2 a2) { return iap::StoreItemLegacyArray::GetItem(g4_arg_cast<iap::StoreItemLegacyArray::Self *>(a1), g4_arg_cast<char *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, iap::StoreItemLegacyArray::Self *>::value && g4_can_pass<A2, unsigned int>::value) || (g4_can_pass<A1, iap::StoreItemLegacyArray::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> static inline int opIndex(A1 a1, A2 a2) { return iap::StoreItemLegacyArray::opIndex(g4_arg_cast<iap::StoreItemLegacyArray::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int (***)(uint32_t, uint8_t *)>::value && g4_can_pass<A2, const void *>::value) || (g4_can_pass<A1, iap::StoreItemLegacyArray::Self *>::value && g4_can_pass<A2, const glwebtools::JsonReader::Self *>::value)), int>::type = 0> static inline glwebtools::Self * read(A1 a1, A2 a2) { return iap::StoreItemLegacyArray::read(g4_arg_cast<int (***)(uint32_t, uint8_t *)>(a1), g4_arg_cast<const void *>(a2)); }
-    template <typename A1, typename A2, typename A3, typename A4> static inline iap::StoreItemLegacyArray::Self * Construct(A1 a1, A2, A3, A4) { return iap::StoreItemLegacyArray::Construct(g4_arg_cast<iap::StoreItemLegacyArray::Self *>(a1)); }
 };
 
 // 29. iap::TransactionInfo (off_20960E8, 6 slots, sizeof == 64 [0x40], align == 4)
@@ -922,7 +909,6 @@ public:
     static /* Self already defined */ void * Construct(void *self);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, iap::TransactionInfo::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { iap::TransactionInfo::Destroy(g4_arg_cast<iap::TransactionInfo::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, iap::TransactionInfo::Self *>::value && g4_can_pass<A2, const glwebtools::JsonReader::Self *>::value)), int>::type = 0> static inline int read(A1 a1, A2 a2) { return iap::TransactionInfo::read(g4_arg_cast<iap::TransactionInfo::Self *>(a1), g4_arg_cast<const glwebtools::JsonReader::Self *>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, iap::TransactionInfo::Self *>::value && g4_can_pass<A2, glwebtools::JsonWriter::Self *>::value)), int>::type = 0> static inline int write(A1 a1, A2 a2) { return iap::TransactionInfo::write(g4_arg_cast<iap::TransactionInfo::Self *>(a1), g4_arg_cast<glwebtools::JsonWriter::Self *>(a2)); }
     static iap::TransactionInfo::Self *Construct(iap::TransactionInfo::Self *self);
 };
 
@@ -986,7 +972,6 @@ public:
     static int GetSecondsBeforeNextTransaction(iap::TransactionInfoLegacy::Self *self);
     static void Destroy(iap::TransactionInfoLegacy::Self *self);
     static void Destroy_ea15131b0(iap::TransactionInfoLegacy::Self *self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, iap::TransactionInfoLegacy::Self *>::value)), int>::type = 0> static inline int GetErrorMessage(A1 a1) { return iap::TransactionInfoLegacy::GetErrorMessage(g4_arg_cast<iap::TransactionInfoLegacy::Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, void **>::value)), int>::type = 0> static inline int GetSecondSinceTimeStamp(A1 a1) { return iap::TransactionInfoLegacy::GetSecondSinceTimeStamp(g4_arg_cast<void **>(a1)); }
 };
 
@@ -1029,7 +1014,6 @@ public:
     static int read(iap::iABAndroidItemV1::Self *self, const glwebtools::JsonReader::Self *a2);
     static void Destroy(iap::iABAndroidItemV1::Self *self);
     static iap::iABAndroidItemV1::Self * Construct(iap::iABAndroidItemV1::Self *self, const iap::iABAndroidItemV1::Self *a2);
-    template <typename A1, typename A2, typename A3, typename A4> static inline int read(A1 a1, A2 a2, A3, A4) { return iap::iABAndroidItemV1::read(g4_arg_cast<iap::iABAndroidItemV1::Self *>(a1), g4_arg_cast<const glwebtools::JsonReader::Self *>(a2)); }
 };
 
 } // namespace iap

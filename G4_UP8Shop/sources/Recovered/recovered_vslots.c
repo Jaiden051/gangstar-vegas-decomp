@@ -681,7 +681,7 @@ extern char g4sym_110ef00[] __asm__("_ZN7gameswf7ASValue16setASCppFunctionEPNS0_
 extern char g4sym_110f9d0[] __asm__("_ZN7gameswf7ASValue9setStringEPPKNS_6String4SelfES4_");
 extern char g4sym_1110380[] __asm__("_ZN7gameswf7ASValue8opAssignEPNS0_4SelfEPKS1_");
 extern char g4sym_1110cd0[] __asm__("_ZN7gameswf7ASValue8toNumberEPNS0_4SelfE");
-extern char g4sym_1110de0[] __asm__("_ZN7gameswf7ASValue5toIntEPNS0_4SelfE");
+extern char g4sym_1110de0[] __asm__("_ZN7gameswf7ASValue5toIntEPKNS0_4SelfE");
 extern char g4sym_11110f0[] __asm__("_ZN7gameswf7ASValue8toStringEPNS0_4SelfEPPNS_4SelfE");
 extern char g4sym_1112260[] __asm__("_ZN7gameswf19NativeSetWindowSizeEv");
 extern char g4sym_1112270[] __asm__("_ZN7gameswf12NativeAssertEv");
@@ -741,7 +741,7 @@ extern char g4sym_122c350[] __asm__("_ZN5boost4asio5error6detail12ssl_category7D
 extern char g4sym_1235d00[] __asm__("_ZN5boost6detail12shared_count7DestroyEPPVi");
 extern char g4sym_1237490[] __asm__("_ZN6chatv29Responses14ClientResponse14ClientResponseEPjii");
 extern char g4sym_12377e0[] __asm__("_ZN6chatv29Responses14ClientResponse10SetMessageEii");
-extern char g4sym_1238430[] __asm__("_ZN6chatv25Utils3LogEjiiPcii");
+extern char g4sym_1238430[] __asm__("_ZN6chatv25Utils3LogEjiiPKcii");
 extern char g4sym_1239cd0[] __asm__("_ZN5boost9function1IvNS_10shared_ptrIN6chatv28Requests8IRequest4SelfEEEJEE5dummy7nonnullEv");
 extern char g4sym_123abc0[] __asm__("_Z11sub_123ABC0PjPcS_");
 extern char g4sym_123def0[] __asm__("_ZN6chatv28Requests19ArionRequestFactory17StartReportClientEPNS1_4SelfE");
@@ -842,10 +842,10 @@ extern char g4sym_13d1b70[] __asm__("_ZN7grapher14DebugConstants11GetConstantEiP
 extern char g4sym_13d3790[] __asm__("_ZN8GLFUtils11ToLowerCaseEPiii");
 extern char g4sym_13d4740[] __asm__("_ZN7grapher15IsGrapherModeOnEPNS_4SelfE");
 extern char g4sym_13d9ca0[] __asm__("_ZN10glwebtools18IsOperationSuccessEPNS_4SelfE");
-extern char g4sym_13e03e0[] __asm__("_ZN10glwebtools10JsonReader7IsValidEPNS0_4SelfE");
+extern char g4sym_13e03e0[] __asm__("_ZN10glwebtools10JsonReader7IsValidEPKNS0_4SelfE");
 extern char g4sym_13e0410[] __asm__("_ZN10glwebtools10JsonReader4readEPNS_4Json5Value4SelfEi");
 extern char g4sym_13e04e0[] __asm__("_ZN10glwebtools10JsonReader4readEePNS0_4SelfEPd");
-extern char g4sym_13e0e00[] __asm__("_ZN10glwebtools10JsonReader8isObjectEPNS0_4SelfE");
+extern char g4sym_13e0e00[] __asm__("_ZN10glwebtools10JsonReader8isObjectEPKNS0_4SelfE");
 extern char g4sym_13e0f70[] __asm__("_ZN10glwebtools10JsonReader9ConstructEPNS0_4SelfEPKNS_4Json5Value4SelfE");
 extern char g4sym_13e1a60[] __asm__("_ZN10glwebtools10JsonReader7excludeEPNS0_4SelfEPPKcS5_PNS_10JSONObject4SelfE");
 extern char g4sym_13e1fd0[] __asm__("_ZN10glwebtools10JsonReader7excludeEePNS0_4SelfEPPKcS5_PNS_19CustomAttributeList4SelfE");
@@ -964,7 +964,7 @@ extern char g4sym_1577d00[] __asm__("_ZN41hkMapBase_unsigned_long_long_unsig_cbe
 extern char g4sym_1578000[] __asm__("_ZN41hkMapBase_unsigned_long_long_unsig_cbedf518clearAndDeallocateEP9hkMapBaseIyy15hkMapOperationsIyEEPN17hkMemoryAllocator4SelfE");
 extern char g4sym_15784b0[] __asm__("_ZN41hkMapBase_unsigned_long_long_unsig_cbedf515findOrInsertKeyEP9hkMapBaseIyy15hkMapOperationsIyEEPN17hkMemoryAllocator4SelfEyy");
 extern char g4sym_15789f0[] __asm__("_ZN14hkThreadMemory19getMemoryStatisticsEiPj");
-extern char g4sym_157ef40[] __asm__("_ZN8hkString6strCmpEPNS_4SelfEPc");
+extern char g4sym_157ef40[] __asm__("_ZN8hkString6strCmpEPNS_4SelfEPKc");
 extern char g4sym_157f130[] __asm__("_ZN8hkString7strNcpyEPNS_4SelfEPcS2_");
 extern char g4sym_157f170[] __asm__("_ZN8hkString6strLenEPNS_4SelfE");
 extern char g4sym_157f2d0[] __asm__("_ZN8hkString4atofEPNS_4SelfE");
@@ -1412,7 +1412,7 @@ extern char g4sym_55c470[] __asm__("_Z10sub_55C470i");
 extern char g4sym_5785f0[] __asm__("_Z10sub_5785F0i");
 extern char g4sym_59ce50[] __asm__("_Z10sub_59CE50i");
 extern char g4sym_59d770[] __asm__("_Z10sub_59D770v");
-extern char g4sym_5a5890[] __asm__("_Z10sub_5A5890Pcj");
+extern char g4sym_5a5890[] __asm__("_Z10sub_5A5890PKcj");
 extern char g4sym_5a9b40[] __asm__("_Z10sub_5A9B40iPj");
 extern char g4sym_5a9d80[] __asm__("_Z10sub_5A9D80iPPii");
 extern char g4sym_5aa230[] __asm__("_Z10sub_5AA230Pj");
@@ -1694,8 +1694,8 @@ extern char g4sym_8b6690[] __asm__("_ZN6g4_std50basic_stringstream_char_char_tra
 extern char g4sym_8b74b0[] __asm__("_Z10sub_8B74B0PfS_");
 extern char g4sym_8b7c10[] __asm__("_ZN6g4_std44basic_string_char_char_traits_char_SA_77cf596appendEPNSt6__ndk112basic_stringIcNS1_11char_traitsIcEEN6glitch4core10SAllocatorIcLy0EEEEEPc");
 extern char g4sym_8b8820[] __asm__("_Z10sub_8B8820iPci");
-extern char g4sym_8b89c0[] __asm__("_Z10sub_8B89C0iPci");
-extern char g4sym_8b8b60[] __asm__("_Z10sub_8B8B60iPci");
+extern char g4sym_8b89c0[] __asm__("_Z10sub_8B89C0iPKci");
+extern char g4sym_8b8b60[] __asm__("_Z10sub_8B8B60iPKci");
 extern char g4sym_8b8d00[] __asm__("_Z10sub_8B8D00PjiPcS0_");
 extern char g4sym_8b9630[] __asm__("_ZN6g4_std30vector_TweakerRangeType_46e8a412M_insert_auxEiPcPi");
 extern char g4sym_8bce60[] __asm__("_Z10sub_8BCE60PPN6glitch4core4SelfE");
@@ -2309,7 +2309,7 @@ extern char g4sym_f11b10[] __asm__("_ZN6g4_std45insertion_sort_gnu_cxx_normal_it
 extern char g4sym_f11d10[] __asm__("_ZN6g4_std45insertion_sort_gnu_cxx_normal_iterator_91bf80EPhS0_");
 extern char g4sym_f11f50[] __asm__("_ZN6g4_std37vector_scene_SAtlasArray_SItem_a60e1713M_fill_insertEPiS1_jPj");
 extern char g4sym_f126b0[] __asm__("_ZN6g4_std38vector_scene_SAtlasArray_SAlloc_c9125312M_insert_auxEiPNSt6__ndk16vectorIN6glitch5scene11SAtlasArray5SItemENS1_9allocatorIS6_EEEEPKNS5_4SelfE");
-extern char g4sym_f13fa0[] __asm__("_ZN6g4_std44basic_string_char_char_traits_char_SA_77cf598opAssignEPPKvPc");
+extern char g4sym_f13fa0[] __asm__("_ZN6g4_std44basic_string_char_char_traits_char_SA_77cf598opAssignEPPKvPKc");
 extern char g4sym_f15990[] __asm__("_ZN6glitch5scene18STextureAtlasArray8opAssignEPNS1_4SelfEPKS2_");
 extern char g4sym_f15ec0[] __asm__("_ZN6g4_std40remove_if_gnu_cxx_normal_iterator_cb5a89EPPN6glitch5scene18STextureAtlasArray4SelfES4_Pc");
 extern char g4sym_f160b0[] __asm__("_ZN6g4_std45insertion_sort_gnu_cxx_normal_iterator_edbca1EPN6glitch5scene18STextureAtlasArray4SelfES4_");
@@ -7163,12 +7163,12 @@ extern const uint8_t g4_p3b2_1d1e427[] __asm__("aHkcriticalsect_30");
 /* === P3B2_RODATA_EXTERNS_END === */
 /* === P3C6A_FN_EXTERNS_BEGIN === */
 extern void g4_p3c6a_9d78d0(void) __asm__("_Z10sub_9D78D0iPjffh");
-extern void g4_p3c6a_aaa7e0(void) __asm__("_ZN7xmldata11DataManager8LogErrorEPcz");
+extern void g4_p3c6a_aaa7e0(void) __asm__("_ZN7xmldata11DataManager8LogErrorEPKcz");
 extern void g4_p3c6a_d1f810(void) __asm__("_ZN6glitch2os7Printer4logfEiiz");
 extern void g4_p3c6a_10a6920(void) __asm__("_ZN7gameswf8logErrorEPNS_4SelfEz");
 extern void g4_p3c6a_127c530(void) __asm__("_ZN5boost4asio6detail31reactive_socket_connect_op_base10do_performEPj");
 extern void g4_p3c6a_13403e0(void) __asm__("_ZN6glotv35Event10addKeyPairEiPPhPNS_10EventValue4SelfE");
-extern void g4_p3c6a_1550170(void) __asm__("_ZN9hkOstream6printfEPNS_4SelfEPcz");
+extern void g4_p3c6a_1550170(void) __asm__("_ZN9hkOstream6printfEPNS_4SelfEPKcz");
 extern void g4_p3c6a_1553580(void) __asm__("_ZN10hkOArchive7write32EPNS_4SelfEz");
 extern void g4_p3c6a_15535c0(void) __asm__("_ZN10hkOArchive8write32uEPNS_4SelfEz");
 extern void g4_p3c6a_191a680(void) __asm__("_Z11sub_191A680iPciS_z");

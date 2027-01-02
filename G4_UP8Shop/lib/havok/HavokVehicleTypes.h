@@ -110,8 +110,6 @@ public:
     static int addToWorld(hkpVehicleManager::Self *self, hkpWorld::Self *a2);
     static int removeFromWorld(hkpVehicleManager::Self *self);
     static void * staticClass();
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, uint32_t *>::value && std::is_same<A2, int>::value), int>::type = 0> static inline int stepVehicleArray(A1 a1, A2 a2) { return hkpVehicleManager::stepVehicleArray(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpVehicleManager::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkpVehicleManager::Destroy(g4_arg_cast<hkpVehicleManager::Self *>(a1)); }
 };
 
 // hkpVehicleCastBatchingManager (32C-1: sizeof=24, dsize=22, align=4; _ZTV 0x20a54a0 (60B, 13 slots))
@@ -429,7 +427,6 @@ public:
     static int calcGroundBodyVelocities(int a1, int a2, float a3, int a4, uint32_t *a5, int a6, float *a7, float *a8);
     static int simulateVehicle(int a1, hkpVehicleInstance::Self *a2, float *a3, int a4, hkpVehicleJobResults::Self *a5);
     static void * staticClass();
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, uint32_t *>::value && g4_can_pass<A6, uint32_t *>::value && g4_can_pass<A7, uint32_t *>::value && g4_can_pass<A8, float *>::value && g4_can_pass<A9, int>::value && g4_can_pass<A10, int>::value)), int>::type = 0> static inline int prepareAxleParams(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10 a10) { return hkpVehicleDefaultSimulation::prepareAxleParams(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<uint32_t *>(a6), g4_arg_cast<uint32_t *>(a7), g4_arg_cast<float *>(a8), g4_arg_cast<int>(a9), g4_arg_cast<int>(a10)); }
 };
 
 // hkpVehiclePerWheelSimulation (32C-1: sizeof=52, dsize=52, align=4; _ZTV 0x20a5520 (76B, sub0=11 + sub1=4 @ ott=-8))
@@ -716,5 +713,4 @@ public:
     static int init(hkpVehicleLinearCastWheelCollide::Self *self, const hkpVehicleInstance::Self *a2);
     static int centerWheelContactPoint(int a1, int a2, uint8_t a3, hkVector4f::Self *a4);
     static int wheelCollideCallback(int a1, int a2, char a3, hkVector4f::Self *a4);
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint8_t>::value && g4_can_pass<A4, float *>::value && g4_can_pass<A5, int>::value)), int>::type = 0> static inline int getCollisionOutputFromCastResult(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkpVehicleLinearCastWheelCollide::getCollisionOutputFromCastResult(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint8_t>(a3), g4_arg_cast<float *>(a4), g4_arg_cast<int>(a5)); }
 };

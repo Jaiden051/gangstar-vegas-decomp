@@ -10836,7 +10836,7 @@ uint8_t sub_B77F60()
     v2 = nullptr;
     if ( byte_20D3C44 == 0 )
       v2 = (int *)(&dword_20D3C40);
-    return (uint8_t)(uintptr_t)(sub_631340)(v2, -1, -1, -1);
+    return (uint8_t)(uintptr_t)(sub_631340)((uint32_t *)v2, -1, -1, -1);
   }
   return result;
 }

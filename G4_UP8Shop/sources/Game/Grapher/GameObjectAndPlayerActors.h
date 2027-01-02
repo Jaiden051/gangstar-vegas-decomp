@@ -307,7 +307,6 @@ public:
     static int Construct_eac387d0(int a1, unsigned int a2);
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> static inline int Construct(A1 a1, A2 a2) { return ActorGameObjectMoveTo::Construct(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { ActorGameObjectMoveTo::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> static inline int Construct_eac387d0(A1 a1, A2 a2) { return ActorGameObjectMoveTo::Construct_eac387d0(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int>(a2)); }
 };
 
 // ActorGameObjectReplacement (VT 0x206bfc8 (11 sl), sizeof == 56, align == 4)
@@ -334,8 +333,6 @@ public:
     static int CreateInstance_eabcc540(int a1, int a2, int a3);
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> static inline int Construct(A1 a1, A2 a2) { return ActorGameObjectReplacement::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { ActorGameObjectReplacement::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-    template <typename A1, typename A2> static inline void Destroy(A1 a1, A2) { ActorGameObjectReplacement::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3> static inline int Construct_eac38870(A1 a1, A2 a2, A3) { return ActorGameObjectReplacement::Construct_eac38870(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
 };
 
 // ActorGameObjectSetAnim (VT 0x206c008 (11 sl), sizeof == 52, align == 4)

@@ -44,7 +44,6 @@ namespace g4_std {
   iap::StoreItemLegacy::Self ** unguarded_partition_pivot_gnu_cxx_normal_iterator_a24134(iap::StoreItemLegacy::Self **a1, iap::StoreItemLegacy::Self *a2, iap::StoreItemLegacy::Self *a3, int *a4);
   int introsort_loop_gnu_cxx_normal_iterator_f50785(iap::StoreItemLegacy::Self *a1, iap::StoreItemLegacy::Self *a2, int a3, int *a4);
 } // namespace g4_std
-template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, int>::value), int>::type = 0> inline iap::StoreItemLegacy::Self * sub_562A50(A1 a1, A2 a2) { return ::sub_562A50(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 namespace g4_std {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, iap::StoreItemLegacy::Self *>::value && g4_can_pass<A2, iap::StoreItemLegacy::Self *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline void insertion_sort_gnu_cxx_normal_iterator_3b841c(A1 a1, A2 a2, A3 a3) { g4_std::insertion_sort_gnu_cxx_normal_iterator_3b841c(g4_arg_cast<iap::StoreItemLegacy::Self *>(a1), g4_arg_cast<iap::StoreItemLegacy::Self *>(a2), g4_arg_cast<int>(a3)); }
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, iap::StoreItemLegacy::Self *>::value && g4_can_pass<A2, iap::StoreItemLegacy::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int *>::value)), int>::type = 0> inline int introsort_loop_gnu_cxx_normal_iterator_f50785(A1 a1, A2 a2, A3 a3, A4 a4) { return g4_std::introsort_loop_gnu_cxx_normal_iterator_f50785(g4_arg_cast<iap::StoreItemLegacy::Self *>(a1), g4_arg_cast<iap::StoreItemLegacy::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int *>(a4)); }
@@ -55,14 +54,12 @@ namespace iap {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, iap::EventData::Self **>::value)), int>::type = 0> inline void Destroy(A1 a1) { iap::Event::Destroy(g4_arg_cast<iap::EventData::Self **>(a1)); }
   } // namespace Event
 } // namespace iap
-template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, long double>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, iap::StoreItemLegacy::Self *>::value)), int>::type = 0> inline uint32_t * sub_555C50(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_555C50(g4_arg_cast<long double>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<iap::StoreItemLegacy::Self *>(a4)); }
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, iap::StoreItemLegacy::Self **>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, const void **>::value && g4_can_pass<A4, iap::StoreItemLegacyArray::Self *>::value)), int>::type = 0> inline iap::StoreItemLegacy::Self ** sub_785310(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_785310(g4_arg_cast<iap::StoreItemLegacy::Self **>(a1), g4_arg_cast<int>(a2), g4_arg_cast<const void **>(a3), g4_arg_cast<iap::StoreItemLegacyArray::Self *>(a4)); }
 namespace g4_std_compat {
   void iter_swap_95dcb0( iap::StoreItemLegacy::Self *a1, iap::StoreItemLegacy::Self *a2);
 } // namespace g4_std_compat
 namespace iap {
   namespace TransactionManager {
-  template <typename A1, typename A2, typename A3, typename A4> inline int CompleteTransaction(A1 a1, A2 a2, A3, A4) { return iap::TransactionManager::CompleteTransaction(g4_arg_cast<iap::TransactionManager::Self *>(a1), g4_arg_cast<iap::android_billing::TransactionInfo::Self *>(a2)); }
   } // namespace TransactionManager
 } // namespace iap
 namespace iap {
@@ -72,6 +69,5 @@ namespace iap {
 } // namespace iap
 namespace iap {
   namespace TransactionManager {
-  template <typename A1, typename A2, typename A3, typename A4> inline int PopTransaction(A1 a1, A2 a2, A3, A4) { return iap::TransactionManager::PopTransaction(g4_arg_cast<iap::TransactionManager::Self *>(a1), g4_arg_cast<iap::android_billing::TransactionInfo::Self *>(a2)); }
   } // namespace TransactionManager
 } // namespace iap

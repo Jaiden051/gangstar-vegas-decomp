@@ -9205,7 +9205,7 @@ int GENERAL_NAMES_free(int a1)
 // ----------------------------------------------------------------------------
 int GENERAL_NAME_dup(int a1)
 {
-  return ASN1_dup(i2d_GENERAL_NAME, d2i_GENERAL_NAME, a1);
+  return ASN1_dup(reinterpret_cast<int (*)(int, uint8_t **)>(i2d_GENERAL_NAME), reinterpret_cast<int (*)(uint32_t, void **, int)>(d2i_GENERAL_NAME), a1);
 }
 
 // ----------------------------------------------------------------------------

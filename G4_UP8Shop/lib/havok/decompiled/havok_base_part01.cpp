@@ -1641,7 +1641,7 @@ LABEL_6:
 // Function: hkClass::getNumInterfaces  (binary VA: 0x154ab70)
 // Original: hkClass::getNumInterfaces
 // ----------------------------------------------------------------------------
-int hkClass::getNumInterfaces(hkClass::Self *self)
+int hkClass::getNumInterfaces(const hkClass::Self *self)
 {
   int v1;
   int result;
@@ -4765,7 +4765,7 @@ int hkOstream::opShl_ea15500e0(int a1, uint64_t a2)
 // Function: hkOstream::printf  (binary VA: 0x1550170)
 // Original: hkOstream::printf
 // ----------------------------------------------------------------------------
-int hkOstream::printf(hkOstream::Self *self, char *a2, ...)
+int hkOstream::printf(hkOstream::Self *self, const char *a2, ...)
 {
   int v2;
   int (*v3)(int, uint8_t *, int);

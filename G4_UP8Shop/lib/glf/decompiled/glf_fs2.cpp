@@ -8469,16 +8469,16 @@ int glf::fs2::Path::c_str(glf::fs2::Path::Self *self)
 // Function: glf::fs2::Path::String  (binary VA: 0xcb0ad0)
 // Original: glf::fs2::Path::String
 // ----------------------------------------------------------------------------
-glf::fs2::Path::Self * glf::fs2::Path::String(glf::fs2::Path::Self *self)
+glf::fs2::Path::Self * glf::fs2::Path::String(const glf::fs2::Path::Self *self)
 {
-  return self;
+  return const_cast<glf::fs2::Path::Self *>(self);
 }
 
 // ----------------------------------------------------------------------------
 // Function: glf::fs2::Path::Empty  (binary VA: 0xcb0ae0)
 // Original: glf::fs2::Path::Empty
 // ----------------------------------------------------------------------------
-bool glf::fs2::Path::Empty(glf::fs2::Path::Self *self)
+bool glf::fs2::Path::Empty(const glf::fs2::Path::Self *self)
 {
   return *(uint32_t *)(*(uint32_t *)self - 12) == 0;
 }

@@ -1080,10 +1080,6 @@ template <typename A1, typename A2, typename A3, typename... Rest>
 inline int string_assign(A1 dst, A2 src, A3 n, Rest...) {
     return ::g4_compat_string_assign(g4_arg_cast<void *>(dst), g4_arg_cast<const void *>(src), static_cast<size_t>(g4_arg_cast<uintptr_t>(n)));
 }
-template <typename A1, typename A2>
-inline int string_assign(A1 dst, A2 src) {
-    return ::g4_compat_string_assign_str(g4_arg_cast<void *>(dst), g4_arg_cast<void *>(src));
-}
 template <typename... Args> inline uintptr_t map_index(Args...) { return 0; }
 template <typename... Args> inline int deque_reallocate_map(Args...) { return 0; }
 template <typename... Args> inline int vector_fill_insert(Args...) { return 0; }
@@ -1365,11 +1361,6 @@ inline off_t AAsset_getLength(A a) {
     return ::AAsset_getLength(g4_arg_cast<AAsset *>(a));
 }
 template <typename A,
-          typename std::enable_if<!std::is_arithmetic<A>::value, int>::type = 0>
-inline float logf(A a) {
-    return ::logf(g4_arg_cast<float>(a));
-}
-template <typename A,
           typename std::enable_if<!std::is_convertible<A, const wchar_t *>::value, int>::type = 0>
 inline size_t wcslen(A a) {
     return ::wcslen(g4_arg_cast<const wchar_t *>(a));
@@ -1423,21 +1414,6 @@ inline GLenum glCheckFramebufferStatus(A target) { return ::glCheckFramebufferSt
 template <typename A,
           typename std::enable_if<!std::is_convertible<A, GLenum>::value, int>::type = 0>
 inline GLuint glCreateShader(A type) { return ::glCreateShader(g4_arg_cast<GLenum>(type)); }
-template <typename A, typename B, typename C,
-          typename std::enable_if<!(std::is_convertible<A, GLuint>::value && std::is_convertible<B, GLenum>::value && std::is_convertible<C, GLint *>::value), int>::type = 0>
-inline void glGetShaderiv(A shader, B pname, C params) {
-    ::glGetShaderiv(g4_arg_cast<GLuint>(shader), g4_arg_cast<GLenum>(pname), g4_arg_cast<GLint *>(params));
-}
-template <typename A, typename B, typename C, typename D,
-          typename std::enable_if<!(std::is_convertible<A, GLuint>::value && std::is_convertible<B, GLsizei>::value && std::is_convertible<C, GLsizei *>::value && std::is_convertible<D, GLchar *>::value), int>::type = 0>
-inline void glGetShaderSource(A shader, B bufsize, C length, D source) {
-    ::glGetShaderSource(g4_arg_cast<GLuint>(shader), g4_arg_cast<GLsizei>(bufsize), g4_arg_cast<GLsizei *>(length), g4_arg_cast<GLchar *>(source));
-}
-template <typename A, typename B, typename C, typename D,
-          typename std::enable_if<!(std::is_convertible<A, GLuint>::value && std::is_convertible<B, GLsizei>::value && std::is_convertible<C, GLsizei *>::value && std::is_convertible<D, GLchar *>::value), int>::type = 0>
-inline void glGetShaderInfoLog(A shader, B bufsize, C length, D infolog) {
-    ::glGetShaderInfoLog(g4_arg_cast<GLuint>(shader), g4_arg_cast<GLsizei>(bufsize), g4_arg_cast<GLsizei *>(length), g4_arg_cast<GLchar *>(infolog));
-}
 // Pre-B44: additional GLES2 SFINAE adapters for IDA-typed arguments
 template <typename A, typename B,
           typename std::enable_if<!(std::is_convertible<A, GLenum>::value && std::is_convertible<B, GLuint>::value), int>::type = 0>
@@ -1479,26 +1455,8 @@ inline void glFramebufferRenderbuffer(A t, B att, C rbt, D rb) { ::glFramebuffer
 template <typename A, typename B, typename C, typename D, typename E, typename F,
           typename std::enable_if<!(std::is_convertible<A, GLuint>::value && std::is_convertible<B, GLint>::value && std::is_convertible<C, GLenum>::value && std::is_convertible<D, GLboolean>::value && std::is_convertible<E, GLsizei>::value && std::is_convertible<F, const void *>::value), int>::type = 0>
 inline void glVertexAttribPointer(A i, B sz, C ty, D norm, E st, F ptr) { ::glVertexAttribPointer(g4_arg_cast<GLuint>(i), g4_arg_cast<GLint>(sz), g4_arg_cast<GLenum>(ty), g4_arg_cast<GLboolean>(norm), g4_arg_cast<GLsizei>(st), g4_arg_cast<const void *>(ptr)); }
-template <typename A, typename B, typename C,
-          typename std::enable_if<!(std::is_convertible<A, GLuint>::value && std::is_convertible<B, GLenum>::value && std::is_convertible<C, GLint *>::value), int>::type = 0>
-inline void glGetProgramiv(A p, B pn, C out) { ::glGetProgramiv(g4_arg_cast<GLuint>(p), g4_arg_cast<GLenum>(pn), g4_arg_cast<GLint *>(out)); }
-template <typename A, typename B, typename C, typename D,
-          typename std::enable_if<!(std::is_convertible<A, GLuint>::value && std::is_convertible<B, GLsizei>::value && std::is_convertible<C, GLsizei *>::value && std::is_convertible<D, GLchar *>::value), int>::type = 0>
-inline void glGetProgramInfoLog(A p, B bs, C len, D log) { ::glGetProgramInfoLog(g4_arg_cast<GLuint>(p), g4_arg_cast<GLsizei>(bs), g4_arg_cast<GLsizei *>(len), g4_arg_cast<GLchar *>(log)); }
 inline void glGetActiveAttrib(GLuint) {}
-template <typename A, typename B, typename C, typename D, typename E, typename F, typename G,
-          typename std::enable_if<!(std::is_convertible<A, GLuint>::value && std::is_convertible<B, GLuint>::value && std::is_convertible<C, GLsizei>::value && std::is_convertible<D, GLsizei *>::value && std::is_convertible<E, GLint *>::value && std::is_convertible<F, GLenum *>::value && std::is_convertible<G, GLchar *>::value), int>::type = 0>
-inline void glGetActiveAttrib(A p, B i, C bs, D len, E sz, F ty, G nm) { ::glGetActiveAttrib(g4_arg_cast<GLuint>(p), g4_arg_cast<GLuint>(i), g4_arg_cast<GLsizei>(bs), g4_arg_cast<GLsizei *>(len), g4_arg_cast<GLint *>(sz), g4_arg_cast<GLenum *>(ty), g4_arg_cast<GLchar *>(nm)); }
 inline GLint glGetAttribLocation(GLuint) { return -1; }
-template <typename A, typename B,
-          typename std::enable_if<!(std::is_convertible<A, GLuint>::value && std::is_convertible<B, const GLchar *>::value), int>::type = 0>
-inline GLint glGetAttribLocation(A p, B name) { return ::glGetAttribLocation(g4_arg_cast<GLuint>(p), g4_arg_cast<const GLchar *>(name)); }
-template <typename A, typename B, typename C, typename D, typename E, typename F, typename G,
-          typename std::enable_if<!(std::is_convertible<A, GLuint>::value && std::is_convertible<B, GLuint>::value && std::is_convertible<C, GLsizei>::value && std::is_convertible<D, GLsizei *>::value && std::is_convertible<E, GLint *>::value && std::is_convertible<F, GLenum *>::value && std::is_convertible<G, GLchar *>::value), int>::type = 0>
-inline void glGetActiveUniform(A p, B i, C bs, D len, E sz, F ty, G nm) { ::glGetActiveUniform(g4_arg_cast<GLuint>(p), g4_arg_cast<GLuint>(i), g4_arg_cast<GLsizei>(bs), g4_arg_cast<GLsizei *>(len), g4_arg_cast<GLint *>(sz), g4_arg_cast<GLenum *>(ty), g4_arg_cast<GLchar *>(nm)); }
-template <typename A, typename B,
-          typename std::enable_if<!(std::is_convertible<A, GLuint>::value && std::is_convertible<B, const GLchar *>::value), int>::type = 0>
-inline GLint glGetUniformLocation(A p, B name) { return ::glGetUniformLocation(g4_arg_cast<GLuint>(p), g4_arg_cast<const GLchar *>(name)); }
 #endif
 template <typename A, typename B, typename C,
           typename std::enable_if<!(std::is_convertible<A, wchar_t *>::value && std::is_convertible<B, const wchar_t *>::value), int>::type = 0>
@@ -1508,11 +1466,6 @@ template <typename A,
           typename std::enable_if<!std::is_convertible<A, AAsset *>::value, int>::type = 0>
 inline off_t AAsset_getRemainingLength(A asset) {
     return ::AAsset_getRemainingLength(g4_arg_cast<AAsset *>(asset));
-}
-template <typename A, typename B,
-          typename std::enable_if<!(std::is_convertible<A, AAsset *>::value && std::is_convertible<B, void *>::value), int>::type = 0>
-inline int AAsset_read(A asset, B buf, size_t count) {
-    return ::AAsset_read(g4_arg_cast<AAsset *>(asset), g4_arg_cast<void *>(buf), count);
 }
 #endif
 template <typename A, typename B,
@@ -1711,18 +1664,6 @@ template <typename T, typename std::enable_if<!std::is_same<T, bool>::value, int
 inline bool *g4_hkEntry_ne(T *a1) { *reinterpret_cast<bool *>(a1) = false; return reinterpret_cast<bool *>(a1); }
 int boost_asio_detail_posix_thread_function(int a1);
 namespace g4_std_compat {
-template <typename T, typename A, typename B>
-inline void swap_ptrs(A a, B b) {
-    constexpr size_t sz = sizeof(T);
-    uint8_t tmp[sz];
-    void* pa = reinterpret_cast<void*>(g4_arg_cast<uintptr_t>(a));
-    void* pb = reinterpret_cast<void*>(g4_arg_cast<uintptr_t>(b));
-    if (pa && pb && pa != pb) {
-        std::memcpy(tmp, pa, sz);
-        std::memcpy(pa, pb, sz);
-        std::memcpy(pb, tmp, sz);
-    }
-}
 } // namespace g4_std_compat
 struct g4_glibc_mbstate_t {
     int __count;

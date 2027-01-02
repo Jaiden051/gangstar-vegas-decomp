@@ -1458,7 +1458,7 @@ int BIO_printf(int a1, int a2, int a3, char *a4, ...)
 // Function: BIO_vsnprintf  (binary VA: 0x198fa40)
 // Original: BIO_vsnprintf
 // ----------------------------------------------------------------------------
-int BIO_vsnprintf(const void *a1, int a2, char *a3, unsigned int *a4)
+int BIO_vsnprintf(const void *a1, int a2, const char *a3, unsigned int *a4)
 {
   int result;
   typedef int _g4_t_v5;
@@ -1483,7 +1483,7 @@ int BIO_vsnprintf(const void *a1, int a2, char *a3, unsigned int *a4)
 // Function: BIO_snprintf  (binary VA: 0x198faa0)
 // Original: BIO_snprintf
 // ----------------------------------------------------------------------------
-int BIO_snprintf(const void *a1, int a2, char *a3, ...)
+int BIO_snprintf(const void *a1, int a2, const char *a3, ...)
 {
   va_list va;
 

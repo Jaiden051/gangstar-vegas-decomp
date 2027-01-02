@@ -24,9 +24,9 @@ struct glwebtools::CustomAttribute::Self *glwebtools::CustomAttribute::CustomAtt
 // Function: glwebtools::CustomAttribute::key  (binary VA: 0x13d8f50)
 // Original: glwebtools::CustomAttribute::key
 // ----------------------------------------------------------------------------
-glwebtools::CustomAttribute::Self * glwebtools::CustomAttribute::key(glwebtools::CustomAttribute::Self *self)
+glwebtools::CustomAttribute::Self * glwebtools::CustomAttribute::key(const glwebtools::CustomAttribute::Self *self)
 {
-  return self;
+  return const_cast<glwebtools::CustomAttribute::Self *>(self);
 }
 
 // ----------------------------------------------------------------------------

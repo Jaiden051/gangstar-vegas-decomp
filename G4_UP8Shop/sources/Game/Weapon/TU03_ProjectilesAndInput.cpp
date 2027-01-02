@@ -33743,11 +33743,11 @@ int sub_5F18D0(glf::Self *a1, uint32_t *a2, uint8_t *a3)
 // Function: sub_5F1C10  (binary VA: 0x5f1c10)
 // Original: sub_5F1C10
 // ----------------------------------------------------------------------------
-int sub_5F1C10(int a1, char *a2, int a3, int a4)
+int sub_5F1C10(int a1, const char *a2, int a3, int a4)
 {
   uint32_t *v4;
   bool v5;
-  char *v6;
+  const char *v6;
   int v8[3];
 
   v4 = (uint32_t *)opNew(0x10u);

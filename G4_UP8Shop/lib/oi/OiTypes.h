@@ -185,9 +185,7 @@ public:
     static unsigned int opIndex(oi::ItemPriceArray::Self *self, unsigned int a2);
     static int totalSize(oi::ItemPriceArray::Self *self);
     static int read(long double a1, oi::ItemPriceArray::Self *self, const glwebtools::JsonReader::Self *a3);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, oi::ItemPriceArray::Self *>::value)), int>::type = 0> static inline uint32_t * Clear(A1 a1) { return oi::ItemPriceArray::Clear(g4_arg_cast<oi::ItemPriceArray::Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, oi::ItemPriceArray::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { oi::ItemPriceArray::Destroy(g4_arg_cast<oi::ItemPriceArray::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, oi::ItemPriceArray::Self *>::value)), int>::type = 0> static inline int totalSize(A1 a1) { return oi::ItemPriceArray::totalSize(g4_arg_cast<oi::ItemPriceArray::Self *>(a1)); }
 };
 
 // 3. oi::BillingMethod (off_2096908, 6 slots, sizeof == 52, align == 4)
@@ -216,12 +214,10 @@ public:
     static int read(oi::BillingMethod::Self *self, const glwebtools::JsonReader::Self *a2, int a3, int a4, int a5, int a6);
     static int GetName(oi::BillingMethod::Self *self);
     static int GetType(oi::BillingMethod::Self *self);
-    static char * GetItemPrices(oi::BillingMethod::Self *self);
-    static char * GetItemRegularPrices(oi::BillingMethod::Self *self);
+    static char * GetItemPrices(const oi::BillingMethod::Self *self);
+    static char * GetItemRegularPrices(const oi::BillingMethod::Self *self);
     static unsigned int Print(oi::BillingMethod::Self *self);
     static int totalSize(oi::BillingMethod::Self *self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, oi::BillingMethod::Self *>::value)), int>::type = 0> static inline char * GetItemPrices(A1 a1) { return oi::BillingMethod::GetItemPrices(g4_arg_cast<oi::BillingMethod::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, oi::BillingMethod::Self *>::value)), int>::type = 0> static inline char * GetItemRegularPrices(A1 a1) { return oi::BillingMethod::GetItemRegularPrices(g4_arg_cast<oi::BillingMethod::Self *>(a1)); }
 };
 
 // 4. oi::BillingMethodArray (off_20968E8, 5 slots, sizeof == 16, align == 4)

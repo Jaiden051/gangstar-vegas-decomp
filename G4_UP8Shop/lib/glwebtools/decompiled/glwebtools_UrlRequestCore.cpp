@@ -156,7 +156,7 @@ int glwebtools::UrlRequestCore::Reset(glwebtools::UrlRequestCore::Self *self)
 // Function: glwebtools::UrlRequestCore::SetUrl  (binary VA: 0x13f4000)
 // Original: glwebtools::UrlRequestCore::SetUrl
 // ----------------------------------------------------------------------------
-int glwebtools::UrlRequestCore::SetUrl(glwebtools::UrlRequestCore::Self *self, char *s, unsigned int a3)
+int glwebtools::UrlRequestCore::SetUrl(glwebtools::UrlRequestCore::Self *self, const char *s, unsigned int a3)
 {
   size_t v3;
   int v4;
@@ -501,7 +501,7 @@ int glwebtools::UrlRequestCore::SetData(glwebtools::UrlRequestCore::Self *self, 
 // Function: glwebtools::UrlRequestCore::SetData  (binary VA: 0x13f47f0)
 // Original: glwebtools::UrlRequestCore::SetData
 // ----------------------------------------------------------------------------
-int glwebtools::UrlRequestCore::SetData(glwebtools::UrlRequestCore::Self *self, void *a2, unsigned int a3)
+int glwebtools::UrlRequestCore::SetData(glwebtools::UrlRequestCore::Self *self, const void *a2, unsigned int a3)
 {
   void *v3;
   int v4;

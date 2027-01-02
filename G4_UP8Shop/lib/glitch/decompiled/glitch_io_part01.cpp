@@ -13976,7 +13976,7 @@ glitch::io::CGlfReadFile::Self * glitch::io::CGlfReadFile::Construct(glitch::io:
 // Function: glitch::io::createReadFile  (binary VA: 0xee4a40)
 // Original: glitch::io::createReadFile
 // ----------------------------------------------------------------------------
-glitch::io::Self * glitch::io::createReadFile(glitch::io::Self *self, char *a2)
+glitch::io::Self * glitch::io::createReadFile(glitch::io::Self *self, const char *a2)
 {
   int v2;
 

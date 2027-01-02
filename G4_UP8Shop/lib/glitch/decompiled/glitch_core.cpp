@@ -449,7 +449,7 @@ LABEL_48:
 // Function: glitch::core::stringw2stringc  (binary VA: 0xcf05d0)
 // Original: glitch::core::stringw2stringc
 // ----------------------------------------------------------------------------
-glitch::core::Self * glitch::core::stringw2stringc(glitch::core::Self *self, wchar_t *s)
+glitch::core::Self * glitch::core::stringw2stringc(glitch::core::Self *self, const wchar_t *s)
 {
   const wchar_t *v2;
   size_t v3;

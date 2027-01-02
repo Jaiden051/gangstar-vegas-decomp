@@ -48,7 +48,6 @@ public:
     static void Construct(hkpBallAndSocketConstraintData::Self *self);
     static const hkTransformf::Self * setInWorldSpace(hkpBallAndSocketConstraintData::Self *self, const hkTransformf::Self *a2, const hkTransformf::Self *a3, const hkVector4f::Self *a4);
     static hkpBallAndSocketConstraintData::Self * setInBodySpace(hkpBallAndSocketConstraintData::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> static inline uint32_t * getRuntimeInfo(A1 a1, A2 a2, A3 a3) { return hkpBallAndSocketConstraintData::getRuntimeInfo(g4_arg_cast<int>(a1), g4_arg_cast<char>(a2), g4_arg_cast<uint32_t *>(a3)); }
 };
 
 // hkpConstraintChainData (32B-2: sizeof=12, dsize=12, align=4; _ZTV22hkpConstraintChainData @ 0x20a0300, 112B, 26 slots)
@@ -268,7 +267,6 @@ public:
     static int replaceEntity(hkpConstraintInstance::Self *self, void *a2, void *a3) __asm__("_ZN21hkpConstraintInstance13replaceEntityEPNS_4SelfEPN9hkpEntity4SelfES4_");
     static int setFixedRigidBodyPointersToZero(hkpConstraintInstance::Self *self, void *a2) __asm__("_ZN21hkpConstraintInstance31setFixedRigidBodyPointersToZeroEPNS_4SelfEPN8hkpWorld4SelfE");
     template <typename... Args> static inline int clone(Args... a) { return g4_recovered_call<int, 4>(&g4r_175fdc0, a...); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, char>::value)), int>::type = 0> static inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkpConstraintInstance::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<char>(a5)); }
 };
 
 // hkpConstraintChainInstance (32B-2: sizeof=76, dsize=76, align=4; _ZTV26hkpConstraintChainInstance @ 0x20a0b40, 44B, 9 slots)
@@ -361,7 +359,6 @@ public:
     static void Construct(hkpFixedConstraintData::Self *self);
     static float * setInWorldSpace(hkpFixedConstraintData::Self *self, const hkTransformf::Self *a2, const hkTransformf::Self *a3, const hkTransformf::Self *a4);
     static hkpFixedConstraintData::Self * setInBodySpace(hkpFixedConstraintData::Self *self, const hkTransformf::Self *a2, const hkTransformf::Self *a3);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpFixedConstraintData::Self *>::value)), int>::type = 0> static inline void Destroy_ea1713a90(A1 a1) { hkpFixedConstraintData::Destroy_ea1713a90(g4_arg_cast<hkpFixedConstraintData::Self *>(a1)); }
 };
 
 // hkpGenericConstraintData (32B-2: sizeof=96, dsize=96, x86_align=16 (Phase2 align=4); _ZTV24hkpGenericConstraintData @ 0x20a0a20, 108B, 25 slots)
@@ -478,7 +475,6 @@ public:
     static hkpLimitedHingeConstraintData::Self * setInBodySpace(hkpLimitedHingeConstraintData::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4, const hkVector4f::Self *a5, const hkVector4f::Self *a6, const hkVector4f::Self *a7);
     static uint32_t * setMotorEnabled(int a1, uint32_t *a2, char a3);
     static int setMotor(hkpLimitedHingeConstraintData::Self *self, hkpConstraintMotor::Self *a2);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, char>::value)), int>::type = 0> static inline uint32_t * setMotorEnabled(A1 a1, A2 a2, A3 a3) { return hkpLimitedHingeConstraintData::setMotorEnabled(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<char>(a3)); }
 };
 
 // hkpLinearClearanceConstraintData (32B-2: sizeof=288, dsize=288, x86_align=16 (Phase2 align=4); _ZTV32hkpLinearClearanceConstraintData @ 0x209d680, 108B, 25 slots)
@@ -531,8 +527,6 @@ public:
     static void Destroy(hkpParametricCurve::Self *self);
     static void Destroy_ea1712290(hkpParametricCurve::Self *self);
     static void * staticClass();
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpParametricCurve::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkpParametricCurve::Destroy(g4_arg_cast<hkpParametricCurve::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpParametricCurve::Self *>::value)), int>::type = 0> static inline void Destroy_ea1712290(A1 a1) { hkpParametricCurve::Destroy_ea1712290(g4_arg_cast<hkpParametricCurve::Self *>(a1)); }
 };
 
 // hkpLinearParametricCurve (32B-2: sizeof=64, dsize=56, x86_align=16 (Phase2 align=4); _ZTV24hkpLinearParametricCurve @ 0x209cd60, 72B, 16 slots)
@@ -596,7 +590,6 @@ public:
     static hkpMalleableConstraintData::Self * setStrength(hkpMalleableConstraintData::Self *self, float a2);
     static long double getStrength(hkpMalleableConstraintData::Self *self);
     static hkpMalleableConstraintData::Self * deepClone(hkpMalleableConstraintData::Self *self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpMalleableConstraintData::Self *>::value)), int>::type = 0> static inline long double getStrength(A1 a1) { return hkpMalleableConstraintData::getStrength(g4_arg_cast<hkpMalleableConstraintData::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpConstraintData::Self **>::value && g4_can_pass<A2, int>::value) || (g4_can_pass<A1, hkpMalleableConstraintData::Self *>::value && g4_can_pass<A2, hkpConstraintData::Self *>::value)), int>::type = 0> static inline hkpBridgeConstraintAtom::Self * Construct(A1 a1, A2 a2) { return hkpMalleableConstraintData::Construct(g4_arg_cast<hkpConstraintData::Self **>(a1), g4_arg_cast<int>(a2)); }
 };
 
@@ -626,7 +619,6 @@ public:
     static const hkTransformf::Self * calcPivot(hkpPointToPathConstraintData::Self *self, const hkTransformf::Self *a2, hkVector4f::Self *a3);
     static int setInWorldSpace(hkpPointToPathConstraintData::Self *self, const hkTransformf::Self *a2, const hkTransformf::Self *a3, const hkVector4f::Self *a4, hkpParametricCurve::Self *a5, const hkTransformf::Self *a6, int a7, float a8, float a9, float a10, int a11, float a12, float a13, float a14, int a15, char a16, int a17, int a18, int a19, int a20, int a21, int a22, int a23, int a24, int a25, int a26, int a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, int a36, int a37, int a38, int a39, int a40, int a41, int a42, int a43, int a44, int a45, int a46, int a47, float a48, float a49, float a50, int a51, float a52, float a53, float a54, int a55, float a56, float a57, float a58, int a59, const hkVector4f::Self *a60, hkpParametricCurve::Self *a61, const hkTransformf::Self *a62, int a63);
     static int setInBodySpace(hkpPointToPathConstraintData::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, hkpParametricCurve::Self *a4);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpPointToPathConstraintData::Self *>::value && g4_can_pass<A2, const hkTransformf::Self *>::value && g4_can_pass<A3, hkVector4f::Self *>::value)), int>::type = 0> static inline const hkTransformf::Self * calcPivot(A1 a1, A2 a2, A3 a3) { return hkpPointToPathConstraintData::calcPivot(g4_arg_cast<hkpPointToPathConstraintData::Self *>(a1), g4_arg_cast<const hkTransformf::Self *>(a2), g4_arg_cast<hkVector4f::Self *>(a3)); }
 };
 
 // hkpPointToPlaneConstraintData (32B-2: sizeof=176, dsize=176, x86_align=16 (Phase2 align=4); _ZTV29hkpPointToPlaneConstraintData @ 0x209da80, 108B, 25 slots)
@@ -654,7 +646,6 @@ public:
     static void Construct(hkpPointToPlaneConstraintData::Self *self);
     static char * setInWorldSpace(hkpPointToPlaneConstraintData::Self *self, const hkTransformf::Self *a2, const hkTransformf::Self *a3, const hkVector4f::Self *a4, const hkVector4f::Self *a5);
     static char * setInBodySpace(hkpPointToPlaneConstraintData::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpPointToPlaneConstraintData::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline hkpPointToPlaneConstraintData::Self * isValid(A1 a1, A2 a2) { return hkpPointToPlaneConstraintData::isValid(g4_arg_cast<hkpPointToPlaneConstraintData::Self *>(a1), g4_arg_cast<int>(a2)); }
 };
 
 // hkpPositionConstraintMotor (32B-2: sizeof=36, dsize=36, align=4; _ZTV26hkpPositionConstraintMotor @ 0x209d1e0, 32B, 6 slots)
@@ -706,10 +697,6 @@ public:
     static int addConstraintInfoInBodySpace(hkpPoweredChainData::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, const hkQuaternionf::Self *a4, hkpConstraintMotor::Self *a5, hkpConstraintMotor::Self *a6, hkpConstraintMotor::Self *a7);
     static uint8_t * enableMotor(hkpPoweredChainData::Self *self, hkpConstraintChainInstance::Self *a2, char a3);
     static uint8_t * disableMotor(hkpPoweredChainData::Self *self, hkpConstraintChainInstance::Self *a2, char a3);
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, hkpPoweredChainData::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, const hkVector4f::Self *>::value && g4_can_pass<A4, const hkQuaternionf::Self *>::value && g4_can_pass<A5, hkpConstraintMotor::Self *>::value && g4_can_pass<A6, hkpConstraintMotor::Self *>::value && g4_can_pass<A7, hkpConstraintMotor::Self *>::value)), int>::type = 0> static inline int addConstraintInfoInBodySpace(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return hkpPoweredChainData::addConstraintInfoInBodySpace(g4_arg_cast<hkpPoweredChainData::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkVector4f::Self *>(a3), g4_arg_cast<const hkQuaternionf::Self *>(a4), g4_arg_cast<hkpConstraintMotor::Self *>(a5), g4_arg_cast<hkpConstraintMotor::Self *>(a6), g4_arg_cast<hkpConstraintMotor::Self *>(a7)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> static inline uint32_t * getConstraintInfo(A1 a1, A2 a2) { return hkpPoweredChainData::getConstraintInfo(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
-    template <typename A1, typename A2> static inline void Destroy_ea1b036f0(A1 a1, A2) { hkpPoweredChainData::Destroy_ea1b036f0(g4_arg_cast<hkpPoweredChainData::Self *>(a1)); }
-    template <typename A1, typename A2> static inline int getNumConstraintInfos(A1 a1, A2) { return hkpPoweredChainData::getNumConstraintInfos(g4_arg_cast<hkpPoweredChainData::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpConstraintData::Self **>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline hkpBridgeConstraintAtom::Self * Construct(A1 a1, A2 a2) { return hkpPoweredChainData::Construct(g4_arg_cast<hkpConstraintData::Self **>(a1), g4_arg_cast<int>(a2)); }
 };
 
@@ -737,8 +724,6 @@ public:
     static uint32_t * setMotors(hkpPoweredChainMapper::Self *self, int a2, int a3, hkpConstraintMotor::Self *a4);
     static int setTargetOrientation(hkpPoweredChainMapper::Self *self, int a2, const hkQuaternionf::Self *a3);
     static uint32_t * buildChainMapper(int16_t a1, hkpConstraintInstance::Self *a2, int *a3, hkMemoryAllocator::Self *a4);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpPoweredChainMapper::Self *>::value)), int>::type = 0> static inline void Destroy_ea18491d0(A1 a1) { hkpPoweredChainMapper::Destroy_ea18491d0(g4_arg_cast<hkpPoweredChainMapper::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, hkMemoryAllocator::Self *>::value)), int>::type = 0> static inline int getMotors(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpPoweredChainMapper::getMotors(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<hkMemoryAllocator::Self *>(a4)); }
 };
 
 // hkpPrismaticConstraintData (32B-2: sizeof=256, dsize=256, x86_align=16 (Phase2 align=4); _ZTV26hkpPrismaticConstraintData @ 0x209dc00, 108B, 25 slots)
@@ -881,13 +866,6 @@ public:
     static int setPlaneMotor(hkpRagdollConstraintData::Self *self, hkpConstraintMotor::Self *a2);
     static uint32_t * setMotorsEnabled(int a1, uint32_t *a2, char a3);
     template <typename A1, typename A2> static inline int setConeLimitStabilization(A1 a1, A2 a2) { return hkpRagdollConstraintData::setConeLimitStabilization(0, g4_arg_cast<int>(a1), g4_arg_cast<char>(a2)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpRagdollConstraintData::Self *>::value)), int>::type = 0> static inline int getConeMotor(A1 a1) { return hkpRagdollConstraintData::getConeMotor(g4_arg_cast<hkpRagdollConstraintData::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpRagdollConstraintData::Self *>::value)), int>::type = 0> static inline int getTwistMotor(A1 a1) { return hkpRagdollConstraintData::getTwistMotor(g4_arg_cast<hkpRagdollConstraintData::Self *>(a1)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpRagdollConstraintData::Self *>::value && g4_can_pass<A2, hkpConstraintMotor::Self *>::value)), int>::type = 0> static inline int setConeMotor(A1 a1, A2 a2) { return hkpRagdollConstraintData::setConeMotor(g4_arg_cast<hkpRagdollConstraintData::Self *>(a1), g4_arg_cast<hkpConstraintMotor::Self *>(a2)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, char>::value)), int>::type = 0> static inline uint32_t * setMotorsEnabled(A1 a1, A2 a2, A3 a3) { return hkpRagdollConstraintData::setMotorsEnabled(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<char>(a3)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpRagdollConstraintData::Self *>::value && g4_can_pass<A2, hkpConstraintMotor::Self *>::value)), int>::type = 0> static inline int setPlaneMotor(A1 a1, A2 a2) { return hkpRagdollConstraintData::setPlaneMotor(g4_arg_cast<hkpRagdollConstraintData::Self *>(a1), g4_arg_cast<hkpConstraintMotor::Self *>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpRagdollConstraintData::Self *>::value && g4_can_pass<A2, hkpConstraintMotor::Self *>::value)), int>::type = 0> static inline int setTwistMotor(A1 a1, A2 a2) { return hkpRagdollConstraintData::setTwistMotor(g4_arg_cast<hkpRagdollConstraintData::Self *>(a1), g4_arg_cast<hkpConstraintMotor::Self *>(a2)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpRagdollConstraintData::Self *>::value)), int>::type = 0> static inline int getPlaneMotor(A1 a1) { return hkpRagdollConstraintData::getPlaneMotor(g4_arg_cast<hkpRagdollConstraintData::Self *>(a1)); }
 };
 
 // hkpRotationalConstraintData (32B-2: sizeof=144, dsize=144, x86_align=16 (Phase2 align=4); _ZTV27hkpRotationalConstraintData @ 0x209d520, 108B, 25 slots)
@@ -915,7 +893,6 @@ public:
     static void Construct(hkpRotationalConstraintData::Self *self);
     static hkRotationf::Self * setInWorldSpace(hkpRotationalConstraintData::Self *self, const hkQuaternionf::Self *a2, const hkQuaternionf::Self *a3);
     static hkRotationf::Self * setInBodySpace(hkpRotationalConstraintData::Self *self, const hkQuaternionf::Self *a2);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpRotationalConstraintData::Self *>::value)), int>::type = 0> static inline void Destroy_ea171daa0(A1 a1) { hkpRotationalConstraintData::Destroy_ea171daa0(g4_arg_cast<hkpRotationalConstraintData::Self *>(a1)); }
 };
 
 // hkpSpringDamperConstraintMotor (32B-2: sizeof=28, dsize=28, align=4; _ZTV30hkpSpringDamperConstraintMotor @ 0x209d700, 32B, 6 slots)
@@ -932,7 +909,6 @@ public:
     static int clone(hkpSpringDamperConstraintMotor::Self *self);
     static void Construct(hkpSpringDamperConstraintMotor::Self *self);
     static void Construct(hkpSpringDamperConstraintMotor::Self *self, float a2, float a3, float a4);
-    template <typename A1, typename A2> static inline int clone(A1 a1, A2) { return hkpSpringDamperConstraintMotor::clone(g4_arg_cast<hkpSpringDamperConstraintMotor::Self *>(a1)); }
 };
 
 // hkpStiffSpringChainData (32B-2: sizeof=64, dsize=56, x86_align=16 (Phase2 align=4); _ZTV23hkpStiffSpringChainData @ 0x20a05c0, 112B, 26 slots)
@@ -1073,13 +1049,4 @@ public:
     static long double getForwardSlipImpulse(hkpWheelFrictionConstraintData::Self *self);
     static long double getSideSlipImpulse(hkpWheelFrictionConstraintData::Self *self);
     static hkpWheelFrictionConstraintData::Self * resetSolverData(hkpWheelFrictionConstraintData::Self *self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpWheelFrictionConstraintData::Self *>::value)), int>::type = 0> static inline long double getForwardSlipImpulse(A1 a1) { return hkpWheelFrictionConstraintData::getForwardSlipImpulse(g4_arg_cast<hkpWheelFrictionConstraintData::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpWheelFrictionConstraintData::Self *>::value)), int>::type = 0> static inline long double getSideFrictionImpulse(A1 a1) { return hkpWheelFrictionConstraintData::getSideFrictionImpulse(g4_arg_cast<hkpWheelFrictionConstraintData::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpWheelFrictionConstraintData::Self *>::value)), int>::type = 0> static inline long double getSideSlipImpulse(A1 a1) { return hkpWheelFrictionConstraintData::getSideSlipImpulse(g4_arg_cast<hkpWheelFrictionConstraintData::Self *>(a1)); }
-    template <typename A1, typename A2> static inline hkpWheelFrictionConstraintData::Self * resetSolverData(A1 a1, A2) { return hkpWheelFrictionConstraintData::resetSolverData(g4_arg_cast<hkpWheelFrictionConstraintData::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpWheelFrictionConstraintData::Self *>::value && g4_can_pass<A2, float>::value && g4_can_pass<A3, float>::value)), int>::type = 0> static inline int setImpulseScaling(A1 a1, A2 a2, A3 a3) { return hkpWheelFrictionConstraintData::setImpulseScaling(g4_arg_cast<hkpWheelFrictionConstraintData::Self *>(a1), g4_arg_cast<float>(a2), g4_arg_cast<float>(a3)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpWheelFrictionConstraintData::Self *>::value && g4_can_pass<A2, float>::value)), int>::type = 0> static inline int setInvInertia(A1 a1, A2 a2) { return hkpWheelFrictionConstraintData::setInvInertia(g4_arg_cast<hkpWheelFrictionConstraintData::Self *>(a1), g4_arg_cast<float>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpWheelFrictionConstraintData::Self *>::value && g4_can_pass<A2, float>::value)), int>::type = 0> static inline hkpWheelFrictionConstraintData::Self * setMaxFrictionForce(A1 a1, A2 a2) { return hkpWheelFrictionConstraintData::setMaxFrictionForce(g4_arg_cast<hkpWheelFrictionConstraintData::Self *>(a1), g4_arg_cast<float>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpWheelFrictionConstraintData::Self *>::value && g4_can_pass<A2, float>::value)), int>::type = 0> static inline float * setSpinVelocity(A1 a1, A2 a2) { return hkpWheelFrictionConstraintData::setSpinVelocity(g4_arg_cast<hkpWheelFrictionConstraintData::Self *>(a1), g4_arg_cast<float>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpWheelFrictionConstraintData::Self *>::value && g4_can_pass<A2, float>::value)), int>::type = 0> static inline hkpWheelFrictionConstraintData::Self * setTorque(A1 a1, A2 a2) { return hkpWheelFrictionConstraintData::setTorque(g4_arg_cast<hkpWheelFrictionConstraintData::Self *>(a1), g4_arg_cast<float>(a2)); }
 };

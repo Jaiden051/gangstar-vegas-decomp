@@ -96,7 +96,6 @@ public:
     static void Destroy_ea16f7e20(hkpIterativeLinearCastAgent::Self *self);
     static int * linearCast(int *a1, uint32_t *a2, unsigned int a3, int a4, unsigned int a5, uint32_t *a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, unsigned int a15, int a16, int a17, int a18, int a19, int a20, int a21, float *a22, uint32_t *a23, unsigned int a24, unsigned int a25, unsigned int a26, unsigned int a27, g4_int128_t a28, float a29, int a30, int a31, int a32, int a33, int a34, int a35, int a36, int a37, int a38, int a39, int a40, float a41, float a42, float a43, float a44, unsigned int a45, unsigned int a46, unsigned int a47, unsigned int a48, g4_int128_t a49, unsigned int a50, int32_t a51, int32_t a52, int32_t a53, uint32_t *a54, unsigned int a55);
     static int * staticLinearCast(unsigned int a1, float *a2, float *a3, float *a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, unsigned int a12, int a13, int a14, int a15, int a16, int a17, int *a18, unsigned int a19, unsigned int a20, unsigned int a21, unsigned int a22, unsigned int a23, g4_int128_t a24, float a25, int a26, int a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, int a36, float a37, float a38, float a39, float a40, unsigned int a41, unsigned int a42, unsigned int a43, unsigned int a44, g4_int128_t a45, int32_t a46, unsigned int a47, int32_t a48, int32_t a49, unsigned int a50, float *a51, int a52, int a53, int a54, int a55, int a56, int a57, unsigned int a58);
-    template <typename A1, typename A2, typename A3, typename A4, typename A5> static inline void Destroy(A1 a1, A2, A3, A4, A5) { hkpIterativeLinearCastAgent::Destroy(g4_arg_cast<hkpIterativeLinearCastAgent::Self *>(a1)); }
     template <typename A1, typename A2, typename A3, typename A4, typename A5> static inline int * staticLinearCast_b28(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return staticLinearCast( (unsigned int)(uintptr_t)a1, (float *)(uintptr_t)a2, (float *)(uintptr_t)a3, (float *)(uintptr_t)a4, (int)(intptr_t)a5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, nullptr, 0, 0, 0, 0, 0, (g4_int128_t)0, 0.0f, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0.0f, 0.0f, 0.0f, 0.0f, 0, 0, 0, 0, (g4_int128_t)0, 0, 0, 0, 0, 0, nullptr, 0, 0, 0, 0, 0, 0, 0); }
     static int * staticLinearCast_b28(unsigned int a1, float *a2, float *a3, float *a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, unsigned int a12, int a13, int a14, int a15, int a16, int a17, int *a18, unsigned int a19, unsigned int a20, unsigned int a21, unsigned int a22, unsigned int a23, g4_int128_t a24, float a25, int a26, int a27, int a28, int a29, int a30, int a31, int a32, int a33, int a34, int a35, int a36, float a37, float a38, float a39, float a40, unsigned int a41, unsigned int a42, unsigned int a43, unsigned int a44, g4_int128_t a45, int32_t a46, unsigned int a47, int32_t a48, int32_t a49, unsigned int a50, float *a51, int a52, int a53, int a54, int a55, int a56, int a57, unsigned int a58);
     template <typename A1, typename A2, typename A3, typename A4, typename A5> static inline int * staticLinearCast(A1, A2, A3, A4, A5) { return nullptr; }
@@ -125,7 +124,6 @@ public:
     static int registerAgent(hkpBoxBoxAgent::Self *self);
     static int staticGetClosestPoints(const hkTransformf::Self **a1, const hkTransformf::Self **a2, int a3, int *a4);
     static int getClosestPoints(int a1, const hkTransformf::Self **a2, const hkTransformf::Self **a3, int a4, int *a5);
-    template <typename A1, typename A2> static inline int registerAgent(A1 a1, A2) { return hkpBoxBoxAgent::registerAgent(g4_arg_cast<hkpBoxBoxAgent::Self *>(a1)); }
 };
 
 // hkpBvAgent (32A-3: sizeof=20, dsize=20, align=4; _ZTV10hkpBvAgent @ 0x209be20, 72B, 16 slots)
@@ -166,7 +164,6 @@ public:
     static uint32_t * createBvShapeAgent(int *a1, int a2, int *a3, int a4);
     static uint32_t * createShapeBvAgent(int a1, int *a2, int *a3, int a4);
     static int registerAgent(hkpBvAgent::Self *self);
-    template <typename A1, typename A2> static inline int registerAgent(A1 a1, A2) { return hkpBvAgent::registerAgent(g4_arg_cast<hkpBvAgent::Self *>(a1)); }
 };
 
 // hkpNullAgent (32A-3: sizeof=12, dsize=12, align=4; _ZTV12hkpNullAgent @ 0x209c1c0, 72B, 16 slots)
@@ -237,17 +234,6 @@ public:
     static int staticGetPenetrations(const hkTransformf::Self **a1, uint32_t *a2, uint32_t *a3, int a4);
     static int getPenetrations(int a1, const hkTransformf::Self **a2, uint32_t *a3, uint32_t *a4, int a5);
     static int processCollision(hkpNullAgent::Self *a1, const hkTransformf::Self **a2, const hkTransformf::Self **a3, int a4, int a5);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpBvTreeAgent::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkpBvTreeAgent::Destroy(g4_arg_cast<hkpBvTreeAgent::Self *>(a1)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpBvTreeAgent::Self *>::value && g4_can_pass<A2, hkpContactMgr::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2) { hkpBvTreeAgent::Construct(g4_arg_cast<hkpBvTreeAgent::Self *>(a1), g4_arg_cast<hkpContactMgr::Self *>(a2)); }
-    template <typename A1, typename A2> static inline int registerAgent(A1 a1, A2) { return hkpBvTreeAgent::registerAgent(g4_arg_cast<hkpBvTreeAgent::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, const hkTransformf::Self **>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline int staticGetClosestPoints(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpBvTreeAgent::staticGetClosestPoints(g4_arg_cast<const hkTransformf::Self **>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, const hkTransformf::Self **>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline int staticGetPenetrations(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpBvTreeAgent::staticGetPenetrations(g4_arg_cast<const hkTransformf::Self **>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, const hkTransformf::Self **>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value)), int>::type = 0> static inline int staticLinearCast(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkpBvTreeAgent::staticLinearCast(g4_arg_cast<const hkTransformf::Self **>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, const hkTransformf::Self **>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, int>::value)), int>::type = 0> static inline int getPenetrations(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkpBvTreeAgent::getPenetrations(g4_arg_cast<int>(a1), g4_arg_cast<const hkTransformf::Self **>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<int>(a5)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, const hkTransformf::Self **>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, int>::value)), int>::type = 0> static inline int getClosestPoints(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkpBvTreeAgent::getClosestPoints(g4_arg_cast<int>(a1), g4_arg_cast<const hkTransformf::Self **>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<int>(a5)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, const hkTransformf::Self **>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value)), int>::type = 0> static inline int linearCast(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return hkpBvTreeAgent::linearCast(g4_arg_cast<int>(a1), g4_arg_cast<const hkTransformf::Self **>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, hkpNullAgent::Self *>::value && g4_can_pass<A2, const hkTransformf::Self **>::value && g4_can_pass<A3, const hkTransformf::Self **>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value)), int>::type = 0> static inline int processCollision(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkpBvTreeAgent::processCollision(g4_arg_cast<hkpNullAgent::Self *>(a1), g4_arg_cast<const hkTransformf::Self **>(a2), g4_arg_cast<const hkTransformf::Self **>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, hkpNullAgent::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, int>::value)), int>::type = 0> static inline uint32_t * updateShapeCollectionFilter(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkpBvTreeAgent::updateShapeCollectionFilter(g4_arg_cast<hkpNullAgent::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<int>(a5)); }
 };
 
 // hkpBvCompressedMeshAgent (32A-3: sizeof=64, dsize=64, x86_align=16 (Phase2 align=4); _ZTV24hkpBvCompressedMeshAgent @ 0x209c000, 72B, 16 slots)
@@ -266,7 +252,6 @@ public:
     static hkpBvCompressedMeshAgent::Self * createStaticMeshVsShapeAgent(int a1, int a2, int a3, hkpContactMgr::Self *a4);
     static hkpBvCompressedMeshAgent::Self * createStaticMeshVsStaticMeshAgent(uint32_t *a1, int *a2, int a3, hkpContactMgr::Self *a4);
     static int registerAgent(hkpBvCompressedMeshAgent::Self *self);
-    template <typename A1, typename A2> static inline int registerAgent(A1 a1, A2) { return hkpBvCompressedMeshAgent::registerAgent(g4_arg_cast<hkpBvCompressedMeshAgent::Self *>(a1)); }
 };
 
 // hkpBvTreeStreamAgent (32A-3: sizeof=64, dsize=60, x86_align=16 (Phase2 align=4); _ZTV20hkpBvTreeStreamAgent @ 0x2099ce0, 72B, 16 slots)
@@ -302,7 +287,6 @@ public:
     static int registerConvexListAgent(hkpBvTreeStreamAgent::Self *self);
     static int registerMultiRayAgent(hkpBvTreeStreamAgent::Self *self);
     static int processCollision(__m128 *a1, uint32_t *a2, float a3, float a4, float a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, float *a15, float a16, float a17, int a18, int *a19, float a20, float a21, float a22, int a23, float a24, int a25, int a26, int a27, float a28, float a29, float a30, float a31, float a32, float a33, float a34, float a35, int a36, int a37, int a38, int a39, int a40, int a41, int a42, int a43, int a44, int a45, int a46, int a47, int a48, int a49, int a50, int a51, int a52);
-    template <typename A1, typename A2> static inline int registerAgent(A1 a1, A2) { return hkpBvTreeStreamAgent::registerAgent(g4_arg_cast<hkpBvTreeStreamAgent::Self *>(a1)); }
 };
 
 // hkpCapsuleCapsuleAgent (32A-3: sizeof=20, dsize=20, align=4; _ZTV22hkpCapsuleCapsuleAgent @ 0x209a3a0, 72B, 16 slots)
@@ -326,7 +310,6 @@ public:
     static int staticGetPenetrations(int *a1, int *a2, int a3, int a4);
     static int getPenetrations(int a1, int *a2, int *a3, int a4, int a5);
     static int registerAgent(hkpCapsuleCapsuleAgent::Self *self);
-    template <typename A1, typename A2> static inline int registerAgent(A1 a1, A2) { return hkpCapsuleCapsuleAgent::registerAgent(g4_arg_cast<hkpCapsuleCapsuleAgent::Self *>(a1)); }
 };
 
 // hkpCapsuleTriangleAgent (32A-3: sizeof=40, dsize=40, align=4; _ZTV23hkpCapsuleTriangleAgent @ 0x209baa0, 72B, 16 slots)
@@ -356,9 +339,6 @@ public:
     static int registerAgent2(hkpCapsuleTriangleAgent::Self *self);
     static int getClosestPointsPublic(int *a1, int *a2, int a3, int a4, int a5, float a6);
     static int getClosestPoint(int *a1, int *a2, float *a3, int a4, int *a5);
-    template <typename A1, typename A2> static inline int registerAgent(A1 a1, A2) { return hkpCapsuleTriangleAgent::registerAgent(g4_arg_cast<hkpCapsuleTriangleAgent::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, int *>::value && g4_can_pass<A4, float *>::value && g4_can_pass<A5, int>::value)), int>::type = 0> static inline int getClosestPoints(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkpCapsuleTriangleAgent::getClosestPoints(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<float *>(a4), g4_arg_cast<int>(a5)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, int *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value)), int>::type = 0> static inline int processCollision(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkpCapsuleTriangleAgent::processCollision(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
 };
 
 // hkpClosestCdPointCollector (32A-4: sizeof=80, dsize=80, x86_align=16 (Phase2 align=4); _ZTV26hkpClosestCdPointCollector @ 0x20998a8, 24B, 4 slots)
@@ -416,8 +396,6 @@ public:
     static void Construct(hkpGskBaseAgent::Self *self, const hkTransformf::Self **a2, const hkTransformf::Self **a3, hkpContactMgr::Self *a4);
     static float * calcSeparatingNormal(const hkTransformf::Self **self, const hkTransformf::Self **a2, const hkpCdBody::Self *a3, hkpGsk::Self *a4, hkpGsk::Self *a5);
     static char * getClosestPoint(char *a1, uint8_t *a2, int a3, int a4, int a5, int a6);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> static inline uint32_t * invalidateTim(A1 a1) { return hkpGskBaseAgent::invalidateTim(g4_arg_cast<uint32_t *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkpGskBaseAgent::Self *>::value && g4_can_pass<A2, const hkTransformf::Self **>::value && g4_can_pass<A3, const hkTransformf::Self **>::value && g4_can_pass<A4, hkpContactMgr::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2, A3 a3, A4 a4) { hkpGskBaseAgent::Construct(g4_arg_cast<hkpGskBaseAgent::Self *>(a1), g4_arg_cast<const hkTransformf::Self **>(a2), g4_arg_cast<const hkTransformf::Self **>(a3), g4_arg_cast<hkpContactMgr::Self *>(a4)); }
     template <typename... Args> static inline char * _getClosestPoint(Args... a) { return g4_recovered_call<char *, 6>(&g4r_16bef90, a...); }
 };
 
@@ -445,9 +423,6 @@ public:
     static hkpGskfAgent::Self * createGskfAgent(const hkTransformf::Self **a1, const hkTransformf::Self **a2, int a3, hkpContactMgr::Self *a4);
     static int processCollisionNoTim(int a1, int a2, int a3, int a4, int a5, int a6);
     static int processCollision(float *a1, int a2, int a3, int a4, int a5);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpGskfAgent::Self *>::value && g4_can_pass<A2, uint16_t>::value)), int>::type = 0> static inline hkpGskfAgent::Self * commitPotential(A1 a1, A2 a2) { return hkpGskfAgent::commitPotential(g4_arg_cast<hkpGskfAgent::Self *>(a1), g4_arg_cast<uint16_t>(a2)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, const hkTransformf::Self **>::value && g4_can_pass<A2, const hkTransformf::Self **>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, hkpContactMgr::Self *>::value)), int>::type = 0> static inline hkpGskfAgent::Self * createGskfAgent(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpGskfAgent::createGskfAgent(g4_arg_cast<const hkTransformf::Self **>(a1), g4_arg_cast<const hkTransformf::Self **>(a2), g4_arg_cast<int>(a3), g4_arg_cast<hkpContactMgr::Self *>(a4)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpGskfAgent::Self *>::value && g4_can_pass<A2, uint16_t>::value)), int>::type = 0> static inline void createZombie(A1 a1, A2 a2) { hkpGskfAgent::createZombie(g4_arg_cast<hkpGskfAgent::Self *>(a1), g4_arg_cast<uint16_t>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpGskfAgent::Self *>::value && g4_can_pass<A2, uint16_t>::value)), int>::type = 0> static inline hkpGskfAgent::Self * removePoint(A1 a1, A2 a2) { return hkpGskfAgent::removePoint(g4_arg_cast<hkpGskfAgent::Self *>(a1), g4_arg_cast<uint16_t>(a2)); }
 };
 
@@ -463,7 +438,6 @@ public:
     static hkpGskfAgent::Self * createPredGskfAgent(const hkTransformf::Self **a1, const hkTransformf::Self **a2, int a3, hkpContactMgr::Self *a4);
     static int processCollision(int a1, const hkTransformf::Self *a2, int a3, int a4, uint32_t *a5);
     static int registerAgent(hkpPredGskfAgent::Self *self);
-    template <typename A1, typename A2> static inline int registerAgent(A1 a1, A2) { return hkpPredGskfAgent::registerAgent(g4_arg_cast<hkpPredGskfAgent::Self *>(a1)); }
 };
 
 // hkpConvexListAgent (32A-3: sizeof=128, dsize=128, x86_align=16 (Phase2 align=4); _ZTV18hkpConvexListAgent @ 0x209b7a0, 72B, 16 slots)
@@ -506,8 +480,6 @@ public:
     static int switchToStreamMode(hkpConvexListAgent::Self *self, hkpConstraintOwner::Self *a2);
     static int switchToGskMode(hkpConvexListAgent::Self *self, hkpConstraintOwner::Self *a2);
     static int processCollision(hkpConvexListAgent::Self *a1, int64_t a2, int a3, int a4);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpConvexListAgent::Self *>::value && g4_can_pass<A2, uint16_t>::value)), int>::type = 0> static inline hkpGskfAgent::Self * removePoint(A1 a1, A2 a2) { return hkpConvexListAgent::removePoint(g4_arg_cast<hkpConvexListAgent::Self *>(a1), g4_arg_cast<uint16_t>(a2)); }
-    template <typename A1, typename A2> static inline int registerAgent(A1 a1, A2) { return hkpConvexListAgent::registerAgent(g4_arg_cast<hkpConvexListAgent::Self *>(a1)); }
 };
 
 // hkpFlagCdBodyPairCollector (32A-4: sizeof=8, dsize=8, align=4; _ZTV26hkpFlagCdBodyPairCollector @ 0x209c218, 24B, 4 slots)
@@ -556,7 +528,6 @@ public:
     static int linearCast(int a1, int a2, uint32_t *a3, float *a4, int a5, int a6);
     static int staticGetPenetrations(int a1, uint32_t *a2, int a3, int a4);
     static int getPenetrations(int a1, int a2, uint32_t *a3, int a4, int a5);
-    template <typename A1, typename A2> static inline int registerAgent(A1 a1, A2) { return hkpListAgent::registerAgent(g4_arg_cast<hkpListAgent::Self *>(a1)); }
 };
 
 // hkpMoppAgent (32A-3: sizeof=64, dsize=64, x86_align=16 (Phase2 align=4); _ZTV12hkpMoppAgent @ 0x209a9c0, 72B, 16 slots)
@@ -571,7 +542,6 @@ public:
     static void Construct(hkpMoppAgent::Self *self, hkpContactMgr::Self *a2);
     static hkpMoppAgent::Self * createBvBvAgent(int a1, int a2, int a3, hkpContactMgr::Self *a4);
     static int registerAgent(hkpMoppAgent::Self *self);
-    template <typename A1, typename A2> static inline int registerAgent(A1 a1, A2) { return hkpMoppAgent::registerAgent(g4_arg_cast<hkpMoppAgent::Self *>(a1)); }
 };
 
 // hkpMoppAssembler (32A-4: sizeof=8, dsize=8, align=4; _ZTV16hkpMoppAssembler @ 0x20b2380, 44B, 9 slots)
@@ -586,7 +556,6 @@ public:
     // Legacy decompiled static members & shims (zero-mangling-churn)
     static void Destroy(hkpMoppAssembler::Self *self);
     static void Destroy_ea1b063e0(hkpMoppAssembler::Self *self);
-    template <typename A1, typename A2> static inline void Destroy_ea1b063e0(A1 a1, A2) { hkpMoppAssembler::Destroy_ea1b063e0(g4_arg_cast<hkpMoppAssembler::Self *>(a1)); }
 };
 
 // hkpMoppCodeGenerator (32A-4: sizeof=32, dsize=32, align=4; _ZTV20hkpMoppCodeGenerator @ 0x20b24d8, 28B, 5 slots)
@@ -612,7 +581,6 @@ public:
     struct hkpMoppSplitCostParams {
         struct Self { uint8_t opaque[256]; };
         static uint32_t * Construct(uint32_t *a1);
-        template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> static inline uint32_t * Construct(A1 a1) { return hkpMoppCostFunction::hkpMoppSplitCostParams::Construct(g4_arg_cast<uint32_t *>(a1)); }
     };
     ~hkpMoppCostFunction() override; // [0] D1=0x1b05260
     uint32_t m_data_08[6]; // +0x8..+0x1f
@@ -692,14 +660,12 @@ public:
     struct hkpMoppSplitParams {
         struct Self { uint8_t opaque[256]; };
         static int Construct(int a1, int a2);
-        template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int Construct(A1 a1, A2 a2) { return hkpMoppSplitter::hkpMoppSplitParams::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
     };
     ~hkpMoppSplitter() override; // [0] D1=0x1b0dfe0
     virtual int32_t vslot_07_buildTree(void *a0, void *a1, void *a2, const void *a3, void *a4) = 0; // [7] pure
     // Legacy decompiled static members & shims (zero-mangling-churn)
     static void Destroy(hkpMoppSplitter::Self *self);
     static void Destroy_ea1b0e0c0(hkpMoppSplitter::Self *self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpMoppSplitter::Self *>::value)), int>::type = 0> static inline void Destroy_ea1b0e0c0(A1 a1) { hkpMoppSplitter::Destroy_ea1b0e0c0(g4_arg_cast<hkpMoppSplitter::Self *>(a1)); }
 };
 
 // hkpMoppDefaultSplitter (32A-4: sizeof=60, dsize=60, align=4; _ZTV22hkpMoppDefaultSplitter @ 0x20b24a0, 40B, 8 slots)
@@ -724,8 +690,6 @@ public:
     static uint32_t * groupPrimitives(__m128i a1, int a2, unsigned int *a3, int a4, int a5, unsigned int *a6, uint32_t *a7);
     static int split(hkpMoppDefaultSplitter::Self *a1, uint32_t *a2, unsigned int **a3, int a4, int a5);
     static int buildTree(hkpMoppDefaultSplitter::Self *a1, int a2, int a3, int a4, int a5, int *a6);
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, int>::value && std::is_same<A3, int *>::value && std::is_same<A4, int>::value), int>::type = 0> static inline int resortAxis(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpMoppDefaultSplitter::resortAxis(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<int>(a4)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpMoppDefaultSplitter::Self *>::value)), int>::type = 0> static inline void Destroy_ea1b0e060(A1 a1) { hkpMoppDefaultSplitter::Destroy_ea1b0e060(g4_arg_cast<hkpMoppDefaultSplitter::Self *>(a1)); }
 };
 
 // hkpMoppModifier (32A-4: sizeof=4, dsize=4, align=4; _ZTV15hkpMoppModifier @ 0x2099510, 24B, 4 slots)
@@ -765,7 +729,6 @@ public:
     static float * projectPrimitive(int a1, uint32_t *a2, float *a3, int a4, float *a5, float *a6, int a7, float a8, float a9, float a10, float a11);
     static float * projectPrimitives(int a1, float *a2, int a3, int a4, int a5, float *a6, float *a7);
     static float * findExtents(int a1, float *a2, int a3, uint32_t *a4, int a5, float *a6, float *a7);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> static inline int getPrimitiveProperties(A1 a1, A2 a2, A3 a3) { return hkpMoppShapeMediator::getPrimitiveProperties(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3)); }
 };
 
 // hkpMultiSphereAgent (32A-3: sizeof=56, dsize=56, align=4; _ZTV19hkpMultiSphereAgent @ 0x209ae60, 72B, 16 slots)
@@ -794,9 +757,6 @@ public:
     static float * Construct(uint32_t *a1, int *a2, int a3, uint32_t *a4, int a5);
     static uint32_t * createListAAgent(int *a1, int a2, uint32_t *a3, int a4);
     static uint32_t * createListBAgent(int a1, int *a2, uint32_t *a3, int a4);
-    template <typename A1, typename A2> static inline int registerAgent(A1 a1, A2) { return hkpMultiSphereAgent::registerAgent(g4_arg_cast<hkpMultiSphereAgent::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, uint8_t *>::value)), int>::type = 0> static inline uint32_t * getPenetrations(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkpMultiSphereAgent::getPenetrations(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<uint8_t *>(a5)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value)), int>::type = 0> static inline uint32_t * staticLinearCast(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkpMultiSphereAgent::staticLinearCast(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
 };
 
 // hkpMultiSphereTriangleAgent (32A-3: sizeof=44, dsize=44, align=4; _ZTV27hkpMultiSphereTriangleAgent @ 0x209b460, 72B, 16 slots)
@@ -821,7 +781,6 @@ public:
     static int getClosestPoints(int a1, int *a2, float **a3, int a4, int a5);
     static int processCollision(int a1, int *a2, float **a3, int a4, int *a5);
     static int registerAgent(hkpMultiSphereTriangleAgent::Self *self);
-    template <typename A1, typename A2> static inline int registerAgent(A1 a1, A2) { return hkpMultiSphereTriangleAgent::registerAgent(g4_arg_cast<hkpMultiSphereTriangleAgent::Self *>(a1)); }
 };
 
 // hkpPhantomAgent (32A-3: sizeof=36, dsize=36, align=4; _ZTV15hkpPhantomAgent @ 0x209a400, 72B, 16 slots)
@@ -850,7 +809,6 @@ public:
     static void Construct(hkpPhantomAgent::Self *self, const hkpCdBody::Self *a2, const hkpCdBody::Self *a3, hkpContactMgr::Self *a4);
     static hkpPhantomAgent::Self * createPhantomAgent(const hkpCdBody::Self *a1, const hkpCdBody::Self *a2, int a3, hkpContactMgr::Self *a4);
     static int createNoPhantomAgent(uint32_t *a1, uint32_t *a2, int a3);
-    template <typename A1, typename A2> static inline int registerAgent(A1 a1, A2) { return hkpPhantomAgent::registerAgent(g4_arg_cast<hkpPhantomAgent::Self *>(a1)); }
 };
 
 // hkpRemoveTerminalsMoppModifier (32A-4: sizeof=28, dsize=28, align=4; _ZTV30hkpRemoveTerminalsMoppModifier @ 0x209a280, 60B, 11 slots)
@@ -933,9 +891,6 @@ public:
     static uint32_t * Construct(uint32_t *a1, uint32_t *a2, int a3, int a4, int a5);
     static uint32_t * createListAAgent(uint32_t *a1, int a2, int a3, int a4);
     static uint32_t * createListBAgent(int a1, uint32_t *a2, int a3, int a4);
-    template <typename A1, typename A2> static inline int registerAgent(A1 a1, A2) { return hkpShapeCollectionAgent::registerAgent(g4_arg_cast<hkpShapeCollectionAgent::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value)), int>::type = 0> static inline uint32_t * Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkpShapeCollectionAgent::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value)), int>::type = 0> static inline int updateShapeCollectionFilter(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkpShapeCollectionAgent::updateShapeCollectionFilter(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
 };
 
 // hkpSimpleClosestContactCollector (32A-4: sizeof=48, dsize=48, x86_align=16 (Phase2 align=4); _ZTV32hkpSimpleClosestContactCollector @ 0x209bd08, 24B, 4 slots)
@@ -967,8 +922,6 @@ public:
     static int castRay(uint32_t *a1, int a2, int *a3, int a4, int a5);
     static int castRay(uint32_t *a1, int a2, int *a3, int a4, int a5, int a6);
     static int castRaysFromSinglePoint(uint32_t *a1, int a2, int *a3, int a4, int a5, int a6, int a7);
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!(std::is_same<A1, uint32_t *>::value && std::is_same<A2, int>::value && std::is_same<A3, int *>::value && std::is_same<A4, int>::value && std::is_same<A5, int>::value && std::is_same<A6, int>::value), int>::type = 0> static inline int castRay(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return hkpSimpleWorldRayCaster::castRay(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value)), int>::type = 0> static inline int castRaysFromSinglePoint(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return hkpSimpleWorldRayCaster::castRaysFromSinglePoint(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7)); }
 };
 
 // hkpSphereBoxAgent (32A-3: sizeof=16, dsize=16, align=4; _ZTV17hkpSphereBoxAgent @ 0x2099f20, 72B, 16 slots)
@@ -993,7 +946,6 @@ public:
     static int staticGetClosestPoints(uint32_t *a1, uint32_t *a2, int a3, int *a4);
     static int getClosestPoints(int a1, uint32_t *a2, uint32_t *a3, int a4, int *a5);
     static int registerAgent(hkpSphereBoxAgent::Self *self);
-    template <typename A1, typename A2> static inline int registerAgent(A1 a1, A2) { return hkpSphereBoxAgent::registerAgent(g4_arg_cast<hkpSphereBoxAgent::Self *>(a1)); }
 };
 
 // hkpSphereCapsuleAgent (32A-3: sizeof=16, dsize=16, align=4; _ZTV21hkpSphereCapsuleAgent @ 0x209a6c0, 72B, 16 slots)
@@ -1019,7 +971,6 @@ public:
     static int getClosestPoints(int a1, uint32_t *a2, uint32_t *a3, int a4, int *a5);
     static int registerAgent(hkpSphereCapsuleAgent::Self *self);
     static int getClosestPoint(int *a1, int *a2, int a3, float *a4);
-    template <typename A1, typename A2> static inline int registerAgent(A1 a1, A2) { return hkpSphereCapsuleAgent::registerAgent(g4_arg_cast<hkpSphereCapsuleAgent::Self *>(a1)); }
 };
 
 // hkpSphereSphereAgent (32A-3: sizeof=16, dsize=16, align=4; _ZTV20hkpSphereSphereAgent @ 0x209b520, 72B, 16 slots)
@@ -1044,7 +995,6 @@ public:
     static int staticGetClosestPoints(uint32_t *a1, uint32_t *a2, int a3, int *a4);
     static int registerAgent(hkpSphereSphereAgent::Self *self);
     static int registerAgent2(hkpSphereSphereAgent::Self *self);
-    template <typename A1, typename A2> static inline int registerAgent(A1 a1, A2) { return hkpSphereSphereAgent::registerAgent(g4_arg_cast<hkpSphereSphereAgent::Self *>(a1)); }
     static int (**initAgentFunc( int (**a1)(int a1, int a2, int a3, int a4)))(int a1, int a2, int a3, int a4);
 };
 
@@ -1074,7 +1024,6 @@ public:
     static int registerAgent(hkpSphereTriangleAgent::Self *self);
     static int registerAgent2(hkpSphereTriangleAgent::Self *self);
     static int getClosestPoint(int *a1, float **a2, int a3, int a4, float *a5);
-    template <typename A1, typename A2> static inline int registerAgent2(A1 a1, A2) { return hkpSphereTriangleAgent::registerAgent2(g4_arg_cast<hkpSphereTriangleAgent::Self *>(a1)); }
 };
 
 // hkpStaticCompoundAgent (32A-3: sizeof=64, dsize=64, x86_align=16 (Phase2 align=4); _ZTV22hkpStaticCompoundAgent @ 0x209b920, 72B, 16 slots)
@@ -1093,7 +1042,6 @@ public:
     static hkpStaticCompoundAgent::Self * createStaticCompoundVsShapeAgent(int a1, int a2, int a3, hkpContactMgr::Self *a4);
     static hkpStaticCompoundAgent::Self * createStaticCompoundVsStaticCompoundAgent(int a1, int a2, int a3, hkpContactMgr::Self *a4);
     static int registerAgent(hkpStaticCompoundAgent::Self *self);
-    template <typename A1, typename A2> static inline int registerAgent(A1 a1, A2) { return hkpStaticCompoundAgent::registerAgent(g4_arg_cast<hkpStaticCompoundAgent::Self *>(a1)); }
 };
 
 namespace hkpStaticCompoundShape_Internals { namespace AabbCastQuery {
@@ -1186,9 +1134,6 @@ public:
     static uint32_t * createTransformBAgent(int a1, uint32_t *a2, int a3, ...);
     static int processCollision(int a1, const hkTransformf::Self **a2, int a3, int *a4, int a5);
     static int registerAgent(hkpTransformAgent::Self *self);
-    template <typename A1, typename A2> static inline int registerAgent(A1 a1, A2) { return hkpTransformAgent::registerAgent(g4_arg_cast<hkpTransformAgent::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, const hkTransformf::Self **>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value)), int>::type = 0> static inline int staticLinearCast(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkpTransformAgent::staticLinearCast(g4_arg_cast<const hkTransformf::Self **>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int invalidateTim(A1 a1, A2 a2) { return hkpTransformAgent::invalidateTim(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 };
 
 // hkpWorldLinearCaster (32A-4: sizeof=144, dsize=144, x86_align=16 (Phase2 align=4); _ZTV20hkpWorldLinearCaster @ 0x20b19a0, 20B, 3 slots)
@@ -1203,7 +1148,6 @@ public:
     static long double addBroadPhaseHandle(hkpWorldLinearCaster::Self *self, const hkpBroadPhaseHandle *a2);
     static void Destroy_ea1ad2540(hkpWorldLinearCaster::Self *self);
     static int linearCast(int a1, int a2, uint32_t *a3, float *a4, int a5, uint32_t *a6, int a7, int a8, int a9, int a10);
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, float *>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, uint32_t *>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, int>::value && g4_can_pass<A9, int>::value && g4_can_pass<A10, int>::value)), int>::type = 0> static inline int linearCast(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10 a10) { return hkpWorldLinearCaster::linearCast(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<float *>(a4), g4_arg_cast<int>(a5), g4_arg_cast<uint32_t *>(a6), g4_arg_cast<int>(a7), g4_arg_cast<int>(a8), g4_arg_cast<int>(a9), g4_arg_cast<int>(a10)); }
 };
 
 // hkpWorldRayCaster (32A-4: sizeof=80, dsize=80, x86_align=16 (Phase2 align=4); _ZTV17hkpWorldRayCaster @ 0x20998d8, 20B, 3 slots)
@@ -1219,8 +1163,6 @@ public:
     static long double addBroadPhaseHandle(hkpWorldRayCaster::Self *self, const hkpBroadPhaseHandle *a2, int a3);
     static int castRay(uint32_t *a1, int a2, int *a3, int a4, int a5, int a6);
     static int castRaysFromSinglePoint(uint32_t *a1, int a2, int *a3, int a4, int a5, int a6, int a7, int a8);
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value)), int>::type = 0> static inline int castRay(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return hkpWorldRayCaster::castRay(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, int>::value)), int>::type = 0> static inline int castRaysFromSinglePoint(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return hkpWorldRayCaster::castRaysFromSinglePoint(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<int>(a8)); }
 };
 
 // hkpBvTreeAgent::LinearCastAabbCastCollector (32A-4: sizeof=28, dsize=28, align=4; _ZTVN14hkpBvTreeAgent27LinearCastAabbCastCollectorE @ 0x209c188, 20B, 3 slots)
@@ -1234,7 +1176,6 @@ public:
     static float * addHit(hkpBvTreeAgent::LinearCastAabbCastCollector::Self *self, unsigned int a2);
     static void Destroy(hkpBvTreeAgent::LinearCastAabbCastCollector::Self *self);
     static void Destroy_ea170c270(hkpBvTreeAgent::LinearCastAabbCastCollector::Self *self);
-    template <typename A1, typename A2> static inline void Destroy_ea170c270(A1 a1, A2) { hkpBvTreeAgent::LinearCastAabbCastCollector::Destroy_ea170c270(g4_arg_cast<hkpBvTreeAgent::LinearCastAabbCastCollector::Self *>(a1)); }
 };
 
 // Legacy ::Self opaque specializations (zero mangling churn, no _ZTV emitted)

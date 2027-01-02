@@ -61,7 +61,7 @@ int iap::Event::GetData(iap::Event::Self *self)
 // Function: iap::Event::GetType  (binary VA: 0x1514cf0)
 // Original: iap::Event::GetType
 // ----------------------------------------------------------------------------
-int iap::Event::GetType(iap::Event::Self *self)
+int iap::Event::GetType(const iap::Event::Self *self)
 {
   int result;
 

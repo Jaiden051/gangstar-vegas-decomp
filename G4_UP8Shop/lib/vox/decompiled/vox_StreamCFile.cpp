@@ -16,7 +16,7 @@ int vox::StreamCFile::DestroyCursor(vox::StreamCFile::Self *self, vox::StreamCur
 // Function: vox::StreamCFile::Construct  (binary VA: 0x103bca0)
 // Original: vox::StreamCFile::StreamCFile
 // ----------------------------------------------------------------------------
-vox::StreamCFile::Self * vox::StreamCFile::Construct(vox::StreamCFile::Self *self, char *s)
+vox::StreamCFile::Self * vox::StreamCFile::Construct(vox::StreamCFile::Self *self, const char *s)
 {
   vox::StreamCFile::Self *result;
   unsigned int n;

@@ -2184,14 +2184,10 @@ namespace CSceneNodeAnimatorSet {
 /* [W26-S9D2] converted glitch::collada::CModularSkinnedMeshSceneNode */
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
-namespace glitch { namespace collada { namespace CColladaDatabase {
-  template <typename A1, typename A2, typename A3, typename A4> inline int constructEffect(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::collada::CColladaDatabase::constructEffectByName(g4_arg_cast<int>(a1), (glitch::collada::CColladaDatabase::Self *)(uintptr_t)(a2), g4_arg_cast<int>(a3), (char *)(a4), nullptr); }
-} } }
 /* [W26-S9D2] converted glitch::collada::CLightSceneNode */
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
-template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, glitch::collada::CColladaFactory::Self *>::value)), int>::type = 0> inline uint32_t * sub_87FBA0(A1 a1, A2 a2, A3 a3) { return ::sub_87FBA0(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<glitch::collada::CColladaFactory::Self *>(a3)); }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   // [Step 2: glitch::collada::CColladaDatabase::getAnimationPackage wired at end of header]
   // [Step 2: glitch::collada::CColladaDatabase::constructAnimationSet wired at end of header]
@@ -2282,8 +2278,6 @@ namespace glitch { namespace collada {
 #if !defined(G4_S9D1_ANIM_CLASSES_ACTIVE)
 namespace CSceneNodeAnimatorSet {
   // [Step 2: glitch::collada::CSceneNodeAnimatorSet::onBindEx wired at end of header]
-  template <typename A1, typename A2, typename A3, typename A4> inline int computeAnimationNoHandlingValuesEx(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::collada::CSceneNodeAnimatorSet::computeAnimationNoHandlingValuesEx(g4_arg_cast<int **>(a1), (int64_t)g4_pack64(a2, a3), g4_arg_cast<uint32_t *>(a4)); }
-  template <typename A1, typename A2, typename A3, typename A4> inline volatile int32_t * computeAnimationValuesEx(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::collada::CSceneNodeAnimatorSet::computeAnimationValuesEx(g4_arg_cast<int **>(a1), (int64_t)g4_pack64(a2, a3), g4_arg_cast<uint32_t *>(a4)); }
 }
 #endif
  } }
@@ -2438,17 +2432,11 @@ namespace glitch { namespace collada { namespace CModularSkinnedMeshBatchManager
 namespace glitch { namespace collada { namespace modularSkinnedMesh {
   namespace SCategory { struct Self { uint8_t opaque[256]; }; template <typename... A> inline void Destroy(A...) {} }
 } } }
-namespace glitch { namespace collada { namespace CAnimationStreamingManager {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5> inline Self * Construct(A1 a1, A2, A3, A4, A5) { return glitch::collada::CAnimationStreamingManager::Construct(g4_arg_cast<Self *>(a1)); }
-} } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value)), int>::type = 0> inline int fillLodSceneNode(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return glitch::collada::CColladaDatabase::fillLodSceneNode(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6)); }
 } } }
 /* [W26-S9D2] converted glitch::collada::CCommandSceneNode */
 /* [W26-S9D2] converted glitch::collada::CModularSkinnedMeshSceneNode */
-namespace glitch { namespace collada { namespace CMotionListener_intrusive_ptr_scene_ISce_60822a {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CMotionListener<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, void> *>::value)), int>::type = 0> inline void Destroy(A1 a1) { glitch::collada::CMotionListener_intrusive_ptr_scene_ISce_60822a::Destroy(g4_arg_cast<glitch::collada::CMotionListener<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, void> *>(a1)); }
-} } }
 namespace glitch { namespace collada { namespace modularSkinnedMesh { namespace SCategory {
   Self *SCategory( Self *self, const Self *a2);
 } } } }
@@ -2456,9 +2444,6 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, glitch::video::IVideoDriver::Self *>::value && g4_can_pass<A3, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A4, char *>::value && g4_can_pass<A5, volatile int32_t **>::value) || (g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A3, glitch::video::IVideoDriver::Self *>::value && g4_can_pass<A4, int *>::value && g4_can_pass<A5, glitch::collada::CRootSceneNode::Self **>::value) || (g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, glitch::video::IVideoDriver::Self *>::value && g4_can_pass<A3, const boost::intrusive_ptr<glitch::io::IReadFile> *>::value && g4_can_pass<A4, char *>::value && g4_can_pass<A5, volatile int32_t **>::value)), int>::type = 0> inline glitch::collada::CColladaDatabase::Self * constructNode(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return glitch::collada::CColladaDatabase::constructNode(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<glitch::video::IVideoDriver::Self *>(a2), g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a3), g4_arg_cast<char *>(a4), g4_arg_cast<volatile int32_t **>(a5)); }
 } } }
 /* [W26-S9D2] converted glitch::collada::CCommandSceneNode */
-namespace glitch { namespace collada { namespace CMotionListener_intrusive_ptr_scene_ISce_60822a {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CMotionListener<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, void> *>::value)), int>::type = 0> inline void Destroy_ead7e3e0(A1 a1) { glitch::collada::CMotionListener_intrusive_ptr_scene_ISce_60822a::Destroy_ead7e3e0(g4_arg_cast<glitch::collada::CMotionListener<boost::intrusive_ptr<glitch::scene::ISceneNode::Self>, void> *>(a1)); }
-} } }
 /* [W26-S9D2] converted glitch::collada::CParticleSystemEmitterSceneNode */
 namespace glitch { namespace collada { 
 #if !defined(G4_S9D1_ANIM_CLASSES_ACTIVE)
@@ -2538,7 +2523,6 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, const glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A3, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A4, glitch::collada::CColladaFactory::Self *>::value) || (g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, const boost::intrusive_ptr<glitch::io::IReadFile> *>::value && g4_can_pass<A3, char>::value && g4_can_pass<A4, glitch::collada::CColladaFactory::Self *>::value)), int>::type = 0> inline glitch::collada::CColladaDatabase::Self * Construct(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::collada::CColladaDatabase::Construct(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<const glitch::collada::CColladaDatabase::Self *>(a2), g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a3), g4_arg_cast<glitch::collada::CColladaFactory::Self *>(a4)); }
 } } }
 namespace g4_std {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CParametricControllerBlender::SControllerSlot *>::value && g4_can_pass<A2, glitch::collada::CParametricControllerBlender::SControllerSlot *>::value && g4_can_pass<A3, const glitch::collada::CParametricControllerBlender::SControllerSlot *>::value)), int>::type = 0> inline void fill_collada_CParametricContr_19761f(A1 a1, A2 a2, A3 a3) { g4_std::fill_collada_CParametricContr_19761f(g4_arg_cast<glitch::collada::CParametricControllerBlender::SControllerSlot *>(a1), g4_arg_cast<glitch::collada::CParametricControllerBlender::SControllerSlot *>(a2), g4_arg_cast<const glitch::collada::CParametricControllerBlender::SControllerSlot *>(a3)); }
 } // namespace g4_std
 namespace glitch { namespace collada { namespace CColladaDatabase {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CRootSceneNode::Self **>::value && g4_can_pass<A2, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value) || (g4_can_pass<A1, glitch::collada::CRootSceneNode::Self **>::value && g4_can_pass<A2, glitch::video::IVideoDriver::Self *>::value && g4_can_pass<A3, const char *>::value && g4_can_pass<A4, char *>::value)), int>::type = 0> inline glitch::collada::CRootSceneNode::Self ** constructNode(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::collada::CColladaDatabase::constructNode(g4_arg_cast<glitch::collada::CRootSceneNode::Self **>(a1), g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
@@ -2636,7 +2620,6 @@ namespace CTimelineControllerClone {
 namespace glitch { namespace collada { namespace CColladaDatabase {
   volatile int32_t ** constructAnimationPackage(volatile int32_t ** a1, char * a2, char * a3);
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, volatile int32_t **>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> inline auto constructAnimationPackage(A1 a1, A2 a2, A3 a3) { return ::glitch::collada::CColladaDatabase::constructAnimationPackage(g4_arg_cast<volatile int32_t **>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<char *>(a3)); }
-  template <typename A1, typename A2, typename A3, typename Extra1, typename... ExtraRest> inline auto constructAnimationPackage(A1 a1, A2 a2, A3 a3, Extra1, ExtraRest...) { return ::glitch::collada::CColladaDatabase::constructAnimationPackage(g4_arg_cast<volatile int32_t **>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<char *>(a3)); }
 } } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   volatile int32_t ** constructAnimationSet(volatile int32_t ** a1, int a2, int a3);
@@ -2646,7 +2629,6 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
     template <typename A1, typename A2, typename A3> static inline auto call(std::false_type, A1 a1, A2 a2, A3 a3) { return ::glitch::collada::CColladaDatabase::constructAnimationSet(g4_arg_cast<volatile int32_t **>(a1), g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a2), g4_arg_cast<char *>(a3)); }
   };
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, volatile int32_t **>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value) || (g4_can_pass<A1, volatile int32_t **>::value && g4_can_pass<A2, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> inline auto constructAnimationSet(A1 a1, A2 a2, A3 a3) { return glitch_collada_CColladaDatabase_constructAnimationSet_ovl3::call(std::integral_constant<bool, (!std::is_pointer<typename std::decay<A2>::type>::value)>{}, a1, a2, a3); }
-  template <typename A1, typename A2, typename A3, typename Extra1, typename... ExtraRest> inline auto constructAnimationSet(A1 a1, A2 a2, A3 a3, Extra1, ExtraRest...) { return ::glitch::collada::CColladaDatabase::constructAnimationSet(g4_arg_cast<volatile int32_t **>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 } } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   uint32_t * constructImage(uint32_t * a1, int a2, int a3, int a4);
@@ -2658,7 +2640,6 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
     template <typename A1, typename A2, typename A3, typename A4> static inline auto call(std::integral_constant<int, 2>, A1 a1, A2 a2, A3 a3, A4 a4) { return ::glitch::collada::CColladaDatabase::constructImage(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
   };
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value) || (g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, glitch::video::IVideoDriver::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value) || (g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, glitch::video::IVideoDriver::Self *>::value && g4_can_pass<A3, const char *>::value && g4_can_pass<A4, char *>::value)), int>::type = 0> inline auto constructImage(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch_collada_CColladaDatabase_constructImage_ovl4::call(std::integral_constant<int, ((std::is_pointer<typename std::decay<A4>::type>::value) ? 0 : ((g4_can_pass<A2, glitch::video::IVideoDriver::Self *>::value) ? 1 : 2))>{}, a1, a2, a3, a4); }
-  template <typename A1, typename A2, typename A3, typename A4, typename Extra1, typename... ExtraRest> inline auto constructImage(A1 a1, A2 a2, A3 a3, A4 a4, Extra1, ExtraRest...) { return ::glitch::collada::CColladaDatabase::constructImage(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 } } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   glitch::video::Self ** constructMaterial(glitch::video::Self ** a1, uint32_t ** a2, int a3, int a4);
@@ -2672,7 +2653,6 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
     template <typename A1, typename A2, typename A3, typename A4> static inline auto call(std::integral_constant<int, 2>, A1 a1, A2 a2, A3 a3, A4 a4) { return ::glitch::collada::CColladaDatabase::constructMaterial(g4_arg_cast<glitch::video::Self **>(a1), g4_arg_cast<uint32_t **>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
   };
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, glitch::video::Self **>::value && g4_can_pass<A2, uint32_t **>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value) || (g4_can_pass<A1, glitch::video::Self **>::value && g4_can_pass<A2, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, char *>::value) || (g4_can_pass<A1, glitch::video::Self **>::value && g4_can_pass<A2, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline auto constructMaterial(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch_collada_CColladaDatabase_constructMaterial_ovl4::call(std::integral_constant<int, ((std::is_pointer<typename std::decay<A4>::type>::value) ? 0 : ((g4_can_pass<A2, glitch::collada::CColladaDatabase::Self *>::value) ? 1 : 2))>{}, a1, a2, a3, a4); }
-  template <typename A1, typename A2, typename A3, typename A4, typename Extra1, typename... ExtraRest> inline auto constructMaterial(A1 a1, A2 a2, A3 a3, A4 a4, Extra1, ExtraRest...) { return ::glitch::collada::CColladaDatabase::constructMaterial(g4_arg_cast<glitch::video::Self **>(a1), g4_arg_cast<uint32_t **>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 } } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   const char ** find(glitch::collada::CColladaDatabase::Self * a1, char * a2, unsigned int * a3);
@@ -2694,7 +2674,6 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
     template <typename A1, typename A2, typename A3, typename A4> static inline auto call(std::false_type, A1 a1, A2 a2, A3 a3, A4 a4) { return ::glitch::collada::CColladaDatabase::getAnimation(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<char *>(a4)); }
   };
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, unsigned int>::value && g4_can_pass<A4, const char **>::value) || (g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, char *>::value)), int>::type = 0> inline auto getAnimation(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch_collada_CColladaDatabase_getAnimation_ovl4::call(std::integral_constant<bool, ((std::is_pointer<typename std::decay<A4>::type>::value && std::is_pointer<typename std::remove_pointer<typename std::decay<A4>::type>::type>::value))>{}, a1, a2, a3, a4); }
-  template <typename A1, typename A2, typename A3, typename A4, typename Extra1, typename... ExtraRest> inline auto getAnimation(A1 a1, A2 a2, A3 a3, A4 a4, Extra1, ExtraRest...) { return ::glitch::collada::CColladaDatabase::getAnimation(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<const char **>(a4)); }
 } } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   const char ** getAnimationClip(glitch::collada::CColladaDatabase::Self * a1, char * a2);
@@ -2704,12 +2683,9 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
     template <typename A1, typename A2> static inline auto call(std::false_type, A1 a1, A2 a2) { return ::glitch::collada::CColladaDatabase::getAnimationClip(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<int>(a2)); }
   };
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, char *>::value) || (g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline auto getAnimationClip(A1 a1, A2 a2) { return glitch_collada_CColladaDatabase_getAnimationClip_ovl2::call(std::integral_constant<bool, (std::is_pointer<typename std::decay<A2>::type>::value)>{}, a1, a2); }
-  template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline auto getAnimationClip(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::collada::CColladaDatabase::getAnimationClip(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<char *>(a2)); }
 } } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   int getAnimationClipLibrary(glitch::collada::CColladaDatabase::Self * a1);
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value)), int>::type = 0> inline auto getAnimationClipLibrary(A1 a1) { return ::glitch::collada::CColladaDatabase::getAnimationClipLibrary(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1)); }
-  template <typename A1, typename Extra1, typename... ExtraRest> inline auto getAnimationClipLibrary(A1 a1, Extra1, ExtraRest...) { return ::glitch::collada::CColladaDatabase::getAnimationClipLibrary(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1)); }
 } } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   const char ** getAnimationPackage(glitch::collada::CColladaDatabase::Self * a1, char * a2);
@@ -2719,24 +2695,18 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
     template <typename A1, typename A2> static inline auto call(std::false_type, A1 a1, A2 a2) { return ::glitch::collada::CColladaDatabase::getAnimationPackage(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<int>(a2)); }
   };
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, char *>::value) || (g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline auto getAnimationPackage(A1 a1, A2 a2) { return glitch_collada_CColladaDatabase_getAnimationPackage_ovl2::call(std::integral_constant<bool, (std::is_pointer<typename std::decay<A2>::type>::value)>{}, a1, a2); }
-  template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline auto getAnimationPackage(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::collada::CColladaDatabase::getAnimationPackage(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<char *>(a2)); }
 } } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   int getAnimationSegment(glitch::collada::CColladaDatabase::Self * a1, int a2);
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline auto getAnimationSegment(A1 a1, A2 a2) { return ::glitch::collada::CColladaDatabase::getAnimationSegment(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline auto getAnimationSegment(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::collada::CColladaDatabase::getAnimationSegment(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<int>(a2)); }
 } } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   int getBlendableAnimation(glitch::collada::CColladaDatabase::Self * a1, int a2);
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline auto getBlendableAnimation(A1 a1, A2 a2) { return ::glitch::collada::CColladaDatabase::getBlendableAnimation(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<int>(a2)); }
-  template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline auto getBlendableAnimation(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::collada::CColladaDatabase::getBlendableAnimation(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<int>(a2)); }
 } } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   int getDefaultValue(glitch::collada::CColladaDatabase::Self * a1, char * a2, int a3, int * a4, char ** a5);
   int getDefaultValue(glitch::collada::CColladaDatabase::Self * a1, int a2, int * a3);
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int *>::value)), int>::type = 0> inline auto getDefaultValue(A1 a1, A2 a2, A3 a3) { return ::glitch::collada::CColladaDatabase::getDefaultValue(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int *>::value && g4_can_pass<A5, char **>::value)), int>::type = 0> inline auto getDefaultValue(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::glitch::collada::CColladaDatabase::getDefaultValue(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int *>(a4), g4_arg_cast<char **>(a5)); }
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename Extra1, typename... ExtraRest> inline auto getDefaultValue(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, Extra1, ExtraRest...) { return ::glitch::collada::CColladaDatabase::getDefaultValue(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int *>(a4), g4_arg_cast<char **>(a5)); }
 } } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   const char ** getEffect(glitch::collada::CColladaDatabase::Self * a1, char * a2);
@@ -2746,7 +2716,6 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
     template <typename A1, typename A2> static inline auto call(std::false_type, A1 a1, A2 a2) { return ::glitch::collada::CColladaDatabase::getEffect(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<int>(a2)); }
   };
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, char *>::value) || (g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline auto getEffect(A1 a1, A2 a2) { return glitch_collada_CColladaDatabase_getEffect_ovl2::call(std::integral_constant<bool, (std::is_pointer<typename std::decay<A2>::type>::value)>{}, a1, a2); }
-  template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline auto getEffect(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::collada::CColladaDatabase::getEffect(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<char *>(a2)); }
 } } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   const char ** getGeometry(glitch::collada::CColladaDatabase::Self * a1, char * a2);
@@ -2756,7 +2725,6 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
     template <typename A1, typename A2> static inline auto call(std::false_type, A1 a1, A2 a2) { return ::glitch::collada::CColladaDatabase::getGeometry(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<int>(a2)); }
   };
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, char *>::value) || (g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline auto getGeometry(A1 a1, A2 a2) { return glitch_collada_CColladaDatabase_getGeometry_ovl2::call(std::integral_constant<bool, (std::is_pointer<typename std::decay<A2>::type>::value)>{}, a1, a2); }
-  template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline auto getGeometry(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::collada::CColladaDatabase::getGeometry(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<char *>(a2)); }
 } } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   const char ** getKinematicsModel(glitch::collada::CColladaDatabase::Self * a1, char * a2);
@@ -2766,7 +2734,6 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
     template <typename A1, typename A2> static inline auto call(std::false_type, A1 a1, A2 a2) { return ::glitch::collada::CColladaDatabase::getKinematicsModel(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<int>(a2)); }
   };
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, char *>::value) || (g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline auto getKinematicsModel(A1 a1, A2 a2) { return glitch_collada_CColladaDatabase_getKinematicsModel_ovl2::call(std::integral_constant<bool, (std::is_pointer<typename std::decay<A2>::type>::value)>{}, a1, a2); }
-  template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline auto getKinematicsModel(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::collada::CColladaDatabase::getKinematicsModel(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<char *>(a2)); }
 } } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   const char ** getVisualScene(glitch::collada::CColladaDatabase::Self * a1, char * a2);
@@ -2776,7 +2743,6 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
     template <typename A1, typename A2> static inline auto call(std::false_type, A1 a1, A2 a2) { return ::glitch::collada::CColladaDatabase::getVisualScene(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<int>(a2)); }
   };
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, char *>::value) || (g4_can_pass<A1, glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> inline auto getVisualScene(A1 a1, A2 a2) { return glitch_collada_CColladaDatabase_getVisualScene_ovl2::call(std::integral_constant<bool, (std::is_pointer<typename std::decay<A2>::type>::value)>{}, a1, a2); }
-  template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline auto getVisualScene(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::collada::CColladaDatabase::getVisualScene(g4_arg_cast<glitch::collada::CColladaDatabase::Self *>(a1), g4_arg_cast<char *>(a2)); }
 } } }
 /* [W26-S9D2] converted glitch::collada::CCoronasSceneNode */
 /* [W26-S9D2] converted glitch::collada::CCoronasSceneNode */
@@ -2786,7 +2752,6 @@ namespace glitch { namespace collada { namespace CColladaDatabase {
 /* [W26-S9D2] converted glitch::collada::CLightSceneNode */
 namespace glitch { namespace collada { namespace CModularSkinnedMeshBatchManager {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMeshBatchManager::Self *>::value && g4_can_pass<A2, pthread_mutex_t **>::value && g4_can_pass<A3, int *>::value)), int>::type = 0> inline auto findAndIncrement(A1 a1, A2 a2, A3 a3) { return ::glitch::collada::CModularSkinnedMeshBatchManager::findAndIncrement(g4_arg_cast<glitch::collada::CModularSkinnedMeshBatchManager::Self *>(a1), g4_arg_cast<pthread_mutex_t **>(a2), g4_arg_cast<int *>(a3)); }
-  template <typename A1, typename A2, typename A3, typename Extra1, typename... ExtraRest> inline auto findAndIncrement(A1 a1, A2 a2, A3 a3, Extra1, ExtraRest...) { return ::glitch::collada::CModularSkinnedMeshBatchManager::findAndIncrement(g4_arg_cast<glitch::collada::CModularSkinnedMeshBatchManager::Self *>(a1), g4_arg_cast<pthread_mutex_t **>(a2), g4_arg_cast<int *>(a3)); }
 } } }
 /* [W26-S9D2] converted glitch::collada::CModularSkinnedMeshSceneNode */
 /* [W26-S9D2] converted glitch::collada::CRootSceneNode */
@@ -2805,7 +2770,6 @@ namespace glitch { namespace collada {
 #if !defined(G4_S9D1_ANIM_CLASSES_ACTIVE)
 namespace CSceneNodeAnimatorSet {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int *>::value)), int>::type = 0> inline auto onBindEx(A1 a1, A2 a2, A3 a3) { return ::glitch::collada::CSceneNodeAnimatorSet::onBindEx(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3)); }
-  template <typename A1, typename A2, typename A3, typename Extra1, typename... ExtraRest> inline auto onBindEx(A1 a1, A2 a2, A3 a3, Extra1, ExtraRest...) { return ::glitch::collada::CSceneNodeAnimatorSet::onBindEx(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3)); }
 }
 #endif
  } }
@@ -2823,7 +2787,6 @@ namespace glitch { namespace collada {
 namespace CTimelineController {
   int setAnimationClips(uint32_t * a1, uint32_t * a2);
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline auto setAnimationClips(A1 a1, A2 a2) { return ::glitch::collada::CTimelineController::setAnimationClips(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }
-  template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline auto setAnimationClips(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::collada::CTimelineController::setAnimationClips(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }
 }
 #endif
  } }
@@ -2842,13 +2805,11 @@ namespace glitch { namespace collada {
 #if !defined(G4_S9D1_ANIM_CLASSES_ACTIVE)
 namespace ISceneNodeAnimator {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::ISceneNodeAnimator::Self *>::value && g4_can_pass<A2, float>::value)), int>::type = 0> inline auto updateTime(A1 a1, A2 a2) { return ::glitch::collada::ISceneNodeAnimator::updateTime(g4_arg_cast<glitch::collada::ISceneNodeAnimator::Self *>(a1), g4_arg_cast<float>(a2)); }
-  template <typename A1, typename A2, typename Extra1, typename... ExtraRest> inline auto updateTime(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::collada::ISceneNodeAnimator::updateTime(g4_arg_cast<glitch::collada::ISceneNodeAnimator::Self *>(a1), g4_arg_cast<float>(a2)); }
 }
 #endif
  } }
 namespace glitch { namespace collada { namespace modularSkinnedMesh { namespace SCategory {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::modularSkinnedMesh::SCategory::Self *>::value)), int>::type = 0> inline auto reset(A1 a1) { return ::glitch::collada::modularSkinnedMesh::SCategory::reset(g4_arg_cast<glitch::collada::modularSkinnedMesh::SCategory::Self *>(a1)); }
-  template <typename A1, typename Extra1, typename... ExtraRest> inline auto reset(A1 a1, Extra1, ExtraRest...) { return ::glitch::collada::modularSkinnedMesh::SCategory::reset(g4_arg_cast<glitch::collada::modularSkinnedMesh::SCategory::Self *>(a1)); }
 } } } }
 namespace glitch { namespace collada { namespace CColladaDatabase {
   const char **getMaterial(glitch::collada::CColladaDatabase::Self *self, char *s2);

@@ -11313,7 +11313,7 @@ LABEL_2:
           (int *)(v4 + 20),
           (int)(uintptr_t)(a1 + 1),
           a2,
-          &event);
+          reinterpret_cast<uint32_t *>(&event));
         goto LABEL_7;
       }
     }

@@ -198,7 +198,6 @@ public:
     static int AppendData(glwebtools::MutableData::Self *self, void *src, size_t n);
     static int Swap(glwebtools::MutableData::Self *self, glwebtools::MutableData::Self *a2);
     static glwebtools::MutableData::Self *Construct(glwebtools::MutableData::Self *self, glwebtools::Self *a2) __asm__("_ZN10glwebtools11MutableData11MutableDataEPNS0_4SelfEPNS_4SelfE");
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::MutableData::Self *>::value)), int>::type = 0> static inline int GetSize(A1 a1) { return glwebtools::MutableData::GetSize(g4_arg_cast<glwebtools::MutableData::Self *>(a1)); }
 };
 
 // [27C-08] glwebtools::UrlRequest (_ZTVN10glwebtools10UrlRequestE @ 0x2094d88, 16 B, 2 slots, sizeof=8)
@@ -250,7 +249,6 @@ public:
     static int IsError(glwebtools::UrlRequest::Self *self);
     static int GetCreationSettings(glwebtools::UrlRequest::Self *self, glwebtools::UrlRequest::CreationSettings *a2);
     static glwebtools::UrlRequest::Self *Construct(glwebtools::UrlRequest::Self *self);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlRequest::Self *>::value && g4_can_pass<A2, const glwebtools::UrlRequest::Self *>::value) || (g4_can_pass<A1, glwebtools::UrlRequest::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> static inline glwebtools::UrlRequest::Self * Construct(A1 a1, A2 a2) { return glwebtools::UrlRequest::Construct(g4_arg_cast<glwebtools::UrlRequest::Self *>(a1), g4_arg_cast<const glwebtools::UrlRequest::Self *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlRequest::Self *>::value && g4_can_pass<A2, const std::map<std::string,std::string> *>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int SetData(A1 a1, A2 a2) { return glwebtools::UrlRequest::SetData(g4_arg_cast<glwebtools::UrlRequest::Self *>(a1), g4_arg_cast<const std::map<std::string,std::string> *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int SetMethod(A1 a1, A2 a2) { return glwebtools::UrlRequest::SetMethod(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlRequest::Self *>::value && g4_can_pass<A2, const char *>::value && g4_can_pass<A3, unsigned int>::value) || (g4_can_pass<A1, glwebtools::UrlRequest::Self *>::value && g4_can_pass<A2, const char **>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> static inline int SetUrl(A1 a1, A2 a2, A3 a3) { return glwebtools::UrlRequest::SetUrl(g4_arg_cast<glwebtools::UrlRequest::Self *>(a1), g4_arg_cast<const char *>(a2), g4_arg_cast<unsigned int>(a3)); }
@@ -282,11 +280,7 @@ public:
     static int IsResponseReady(glwebtools::UrlResponse::Self *self);
     static bool IsHTTPError(glwebtools::UrlResponse::Self *self);
     static glwebtools::UrlResponse::Self *Construct(glwebtools::UrlResponse::Self *self);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int GetDataAsString(A1 a1, A2 a2) { return glwebtools::UrlResponse::GetDataAsString(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlResponse::Self *>::value)), int>::type = 0> static inline int GetResponseCode(A1 a1) { return glwebtools::UrlResponse::GetResponseCode(g4_arg_cast<glwebtools::UrlResponse::Self *>(a1)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlResponse::Self *>::value && g4_can_pass<A2, const glwebtools::UrlResponse::Self *>::value)), int>::type = 0> static inline glwebtools::UrlResponse::Self * opAssign(A1 a1, A2 a2) { return glwebtools::UrlResponse::opAssign(g4_arg_cast<glwebtools::UrlResponse::Self *>(a1), g4_arg_cast<const glwebtools::UrlResponse::Self *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlResponse::Self *>::value && g4_can_pass<A2, unsigned int>::value) || (g4_can_pass<A1, glwebtools::UrlResponse::Self *>::value && g4_can_pass<A2, const glwebtools::UrlResponse::Self *>::value)), int>::type = 0> static inline glwebtools::UrlResponse::Self * Construct(A1 a1, A2 a2) { return glwebtools::UrlResponse::Construct(g4_arg_cast<glwebtools::UrlResponse::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlResponse::Self *>::value && g4_can_pass<A2, void **>::value && g4_can_pass<A3, unsigned int *>::value)), int>::type = 0> static inline int GetData(A1 a1, A2 a2, A3 a3) { return glwebtools::UrlResponse::GetData(g4_arg_cast<glwebtools::UrlResponse::Self *>(a1), g4_arg_cast<void **>(a2), g4_arg_cast<unsigned int *>(a3)); }
 };
 
 // [27C-10] glwebtools::UrlConnection (_ZTVN10glwebtools13UrlConnectionE @ 0x2094d78, 16 B, 2 slots, sizeof=8)
@@ -300,7 +294,6 @@ public:
         static int Construct(int a1, int a2, int a3, char a4, int a5, int a6, char a7, char *a8);
         static int Construct(int a1, int a2, int a3, char a4, int a5, int a6, int a7, char a8, char *a9);
         static glwebtools::UrlConnection::CreationSettings::Self *Construct( glwebtools::UrlConnection::CreationSettings::Self *self);
-        template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, char>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, char>::value && g4_can_pass<A9, char *>::value)), int>::type = 0> static inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9) { return glwebtools::UrlConnection::CreationSettings::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<char>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<char>(a8), g4_arg_cast<char *>(a9)); }
         template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlConnection::CreationSettings::Self *>::value)), int>::type = 0> static inline auto Construct(A1 a1) { return ::glwebtools::UrlConnection::CreationSettings::Construct(g4_arg_cast<glwebtools::UrlConnection::CreationSettings::Self *>(a1)); }
     };
 
@@ -334,14 +327,11 @@ public:
     static int GetOutputDebugString(glwebtools::HandleManager::Self *a1, int a2);
     static glwebtools::UrlConnection::Self * GetUrlResponse(glwebtools::UrlConnection::Self *self, int a2);
     static glwebtools::UrlConnection::Self *Construct(glwebtools::UrlConnection::Self *self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlConnection::Self *>::value)), int>::type = 0> static inline int HasDataPacket(A1 a1) { return glwebtools::UrlConnection::HasDataPacket(g4_arg_cast<glwebtools::UrlConnection::Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlConnection::Self *>::value)), int>::type = 0> static inline int CancelRequest(A1 a1) { return glwebtools::UrlConnection::CancelRequest(g4_arg_cast<glwebtools::UrlConnection::Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlConnection::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { glwebtools::UrlConnection::Destroy(g4_arg_cast<glwebtools::UrlConnection::Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlConnection::Self *>::value)), int>::type = 0> static inline int IsHandleValid(A1 a1) { return glwebtools::UrlConnection::IsHandleValid(g4_arg_cast<glwebtools::UrlConnection::Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlConnection::Self *>::value)), int>::type = 0> static inline int Release(A1 a1) { return glwebtools::UrlConnection::Release(g4_arg_cast<glwebtools::UrlConnection::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlConnection::Self *>::value && g4_can_pass<A2, const glwebtools::UrlConnection::Self *>::value)), int>::type = 0> static inline glwebtools::UrlConnection::Self * opAssign(A1 a1, A2 a2) { return glwebtools::UrlConnection::opAssign(g4_arg_cast<glwebtools::UrlConnection::Self *>(a1), g4_arg_cast<const glwebtools::UrlConnection::Self *>(a2)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlConnection::Self *>::value)), int>::type = 0> static inline int GetLastError(A1 a1) { return glwebtools::UrlConnection::GetLastError(g4_arg_cast<glwebtools::UrlConnection::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlConnection::Self *>::value)), int>::type = 0> static inline int IsError(A1 a1) { return glwebtools::UrlConnection::IsError(g4_arg_cast<glwebtools::UrlConnection::Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlConnection::Self *>::value)), int>::type = 0> static inline int IsRunning(A1 a1) { return glwebtools::UrlConnection::IsRunning(g4_arg_cast<glwebtools::UrlConnection::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlConnection::Self *>::value && g4_can_pass<A2, glwebtools::UrlRequest::Self *>::value)), int>::type = 0> static inline int StartRequest(A1 a1, A2 a2) { return glwebtools::UrlConnection::StartRequest(g4_arg_cast<glwebtools::UrlConnection::Self *>(a1), g4_arg_cast<glwebtools::UrlRequest::Self *>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlConnection::Self *>::value)), int>::type = 0> static inline auto Construct(A1 a1) { return ::glwebtools::UrlConnection::Construct(g4_arg_cast<glwebtools::UrlConnection::Self *>(a1)); }
@@ -396,7 +386,7 @@ public:
     static int GetMethod(glwebtools::UrlRequestCore::Self *self);
     static int GetState(glwebtools::UrlRequestCore::Self *self);
     static int Reset(glwebtools::UrlRequestCore::Self *self);
-    static int SetUrl(glwebtools::UrlRequestCore::Self *self, char *s, unsigned int a3);
+    static int SetUrl(glwebtools::UrlRequestCore::Self *self, const char *s, unsigned int a3);
     static int SetUrl(uint32_t *a1, int a2, char *s, char *a4, int a5);
     static int AddHeaders(glwebtools::UrlRequestCore::Self *self, char *a2, char *s);
     static int AddHeaders_ea13f4310(glwebtools::UrlRequestCore::Self *self, char *a2, char *a3);
@@ -406,7 +396,7 @@ public:
     static int SetMethod(uint32_t *a1, int a2);
     static int SetData(int a1, const char **a2);
     static int SetData(glwebtools::UrlRequestCore::Self *self, const std::map<std::string,std::string> *a2);
-    static int SetData(glwebtools::UrlRequestCore::Self *self, void *a2, unsigned int a3);
+    static int SetData(glwebtools::UrlRequestCore::Self *self, const void *a2, unsigned int a3);
     static int AddData(glwebtools::UrlRequestCore::Self *self, char *s, char *a3);
     static int AddData_ea13f49c0(glwebtools::UrlRequestCore::Self *self, char *a2, char *a3);
     static glwebtools::Self * AddData(glwebtools::UrlRequestCore::Self *self, const std::map<std::string,std::string> *a2);
@@ -417,16 +407,9 @@ public:
     static int SetState(int a1, int a2);
     static int SetupHandler(glwebtools::UrlRequestCore::Self *self, void *a2);
     static int GetCreationSettings(glwebtools::UrlRequestCore::Self *self, glwebtools::UrlRequest::CreationSettings *a2);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlRequestCore::Self *>::value && g4_can_pass<A2, const std::map<std::string,std::string> *>::value)), int>::type = 0> static inline glwebtools::Self * AddData(A1 a1, A2 a2) { return glwebtools::UrlRequestCore::AddData(g4_arg_cast<glwebtools::UrlRequestCore::Self *>(a1), g4_arg_cast<const std::map<std::string,std::string> *>(a2)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlRequestCore::Self *>::value)), int>::type = 0> static inline void Destroy_ea13f3e90(A1 a1) { glwebtools::UrlRequestCore::Destroy_ea13f3e90(g4_arg_cast<glwebtools::UrlRequestCore::Self *>(a1)); }
-    template <typename A1, typename A2> static inline int GetMethod(A1 a1, A2) { return glwebtools::UrlRequestCore::GetMethod(g4_arg_cast<glwebtools::UrlRequestCore::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3> static inline int Grab(A1 a1, A2, A3) { return glwebtools::UrlRequestCore::Grab(g4_arg_cast<glwebtools::UrlRequestCore::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3> static inline int Reset(A1 a1, A2, A3) { return glwebtools::UrlRequestCore::Reset(g4_arg_cast<glwebtools::UrlRequestCore::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlRequestCore::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> static inline int SetUrl(A1 a1, A2 a2, A3 a3) { return glwebtools::UrlRequestCore::SetUrl(g4_arg_cast<glwebtools::UrlRequestCore::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<unsigned int>(a3)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlRequestCore::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> static inline int AddData(A1 a1, A2 a2, A3 a3) { return glwebtools::UrlRequestCore::AddData(g4_arg_cast<glwebtools::UrlRequestCore::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<char *>(a3)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlRequestCore::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> static inline int AddHeaders(A1 a1, A2 a2, A3 a3) { return glwebtools::UrlRequestCore::AddHeaders(g4_arg_cast<glwebtools::UrlRequestCore::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<char *>(a3)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, const char **>::value) || (g4_can_pass<A1, glwebtools::UrlRequestCore::Self *>::value && g4_can_pass<A2, const std::map<std::string,std::string> *>::value)), int>::type = 0> static inline int SetData(A1 a1, A2 a2) { return glwebtools::UrlRequestCore::SetData(g4_arg_cast<int>(a1), g4_arg_cast<const char **>(a2)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlRequestCore::Self *>::value && g4_can_pass<A2, void *>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> static inline int SetData(A1 a1, A2 a2, A3 a3) { return glwebtools::UrlRequestCore::SetData(g4_arg_cast<glwebtools::UrlRequestCore::Self *>(a1), g4_arg_cast<void *>(a2), g4_arg_cast<unsigned int>(a3)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int SetMethod(A1 a1, A2 a2) { return glwebtools::UrlRequestCore::SetMethod(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char *>::value && g4_can_pass<A4, char *>::value && g4_can_pass<A5, int>::value)), int>::type = 0> static inline int SetUrl(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return glwebtools::UrlRequestCore::SetUrl(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<char *>(a4), g4_arg_cast<int>(a5)); }
 };
@@ -483,7 +466,6 @@ public:
     static int RunRequest(int a1, glwebtools::UrlConnectionCore::Self *self);
     static glwebtools::UrlConnectionCore::Self * RunRequestStatic(int a1, glwebtools::UrlConnectionCore::Self *self);
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::UrlConnectionCore::Self *>::value && g4_can_pass<A2, glwebtools::UrlRequestCore::Self *>::value)), int>::type = 0> static inline int AttachRequest(A1 a1, A2 a2) { return glwebtools::UrlConnectionCore::AttachRequest(g4_arg_cast<glwebtools::UrlConnectionCore::Self *>(a1), g4_arg_cast<glwebtools::UrlRequestCore::Self *>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int SetIntanceName(A1 a1, A2 a2) { return glwebtools::UrlConnectionCore::SetIntanceName(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 };
 
 // [27C-14] glwebtools::GlWebToolsCore (_ZTVN10glwebtools14GlWebToolsCoreE @ 0x2094c78, 28 B, 5 slots, sizeof=240)
@@ -542,11 +524,7 @@ public:
     static int AddTaskGroup(int a1, void **a2);
     static int AddDefaultTaskGroup(glwebtools::GlWebToolsCore::Self *self);
     static int Initialize(glwebtools::GlWebToolsCore::Self *self, const glwebtools::GlWebTools::CreationSettings::Self *a2);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, void **>::value)), int>::type = 0> static inline int AddTaskGroup(A1 a1, A2 a2) { return glwebtools::GlWebToolsCore::AddTaskGroup(g4_arg_cast<int>(a1), g4_arg_cast<void **>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::GlWebToolsCore::Self *>::value)), int>::type = 0> static inline int Drop(A1 a1) { return glwebtools::GlWebToolsCore::Drop(g4_arg_cast<glwebtools::GlWebToolsCore::Self *>(a1)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, void **>::value)), int>::type = 0> static inline int GetTaskGroup_ea13da2f0(A1 a1, A2 a2) { return glwebtools::GlWebToolsCore::GetTaskGroup_ea13da2f0(g4_arg_cast<int>(a1), g4_arg_cast<void **>(a2)); }
-    template <typename A1, typename A2> static inline int Update(A1 a1, A2) { return glwebtools::GlWebToolsCore::Update(g4_arg_cast<glwebtools::GlWebToolsCore::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3> static inline int UpdateTaskGroups(A1 a1, A2 a2, A3 a3) { return glwebtools::GlWebToolsCore::UpdateTaskGroups(g4_arg_cast<glwebtools::GlWebToolsCore::Self *>(a1), (uint64_t)g4_pack64(a2, a3)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::GlWebToolsCore::Self *>::value)), int>::type = 0> static inline int CreateInstance(A1 a1) { return glwebtools::GlWebToolsCore::CreateInstance(g4_arg_cast<glwebtools::GlWebToolsCore::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::GlWebToolsCore::Self *>::value && g4_can_pass<A2, glwebtools::GlWebToolsCore::Self *>::value)), int>::type = 0> static inline glwebtools::GlWebToolsCore::Self * CreateUrlConnection(A1 a1, A2 a2) { return glwebtools::GlWebToolsCore::CreateUrlConnection(g4_arg_cast<glwebtools::GlWebToolsCore::Self *>(a1), g4_arg_cast<glwebtools::GlWebToolsCore::Self *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glwebtools::GlWebToolsCore::Self *>::value && g4_can_pass<A2, glwebtools::UrlRequest::CreationSettings *>::value)), int>::type = 0> static inline glwebtools::GlWebToolsCore::Self * CreateUrlRequest(A1 a1, A2 a2) { return glwebtools::GlWebToolsCore::CreateUrlRequest(g4_arg_cast<glwebtools::GlWebToolsCore::Self *>(a1), g4_arg_cast<glwebtools::UrlRequest::CreationSettings *>(a2)); }
@@ -588,8 +566,6 @@ public:
     static glwebtools::ServerSideEventListener_Curl_ImplData::Self * Initialize(glwebtools::ServerSideEventListener_Curl_ImplData::Self *self);
     static void Destroy(glwebtools::ServerSideEventListener_Curl_ImplData::Self *self);
     static void Destroy_ea13efb50(glwebtools::ServerSideEventListener_Curl_ImplData::Self *self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::ServerSideEventListener_Curl_ImplData::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { glwebtools::ServerSideEventListener_Curl_ImplData::Destroy(g4_arg_cast<glwebtools::ServerSideEventListener_Curl_ImplData::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::ServerSideEventListener_Curl_ImplData::Self *>::value)), int>::type = 0> static inline void Destroy_ea13efb50(A1 a1) { glwebtools::ServerSideEventListener_Curl_ImplData::Destroy_ea13efb50(g4_arg_cast<glwebtools::ServerSideEventListener_Curl_ImplData::Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glwebtools::ServerSideEventListener_Curl_ImplData::Self *>::value)), int>::type = 0> static inline glwebtools::ServerSideEventListener_Curl_ImplData::Self * Initialize(A1 a1) { return glwebtools::ServerSideEventListener_Curl_ImplData::Initialize(g4_arg_cast<glwebtools::ServerSideEventListener_Curl_ImplData::Self *>(a1)); }
 };
 

@@ -1152,7 +1152,7 @@ int sub_85C190(const void *a1, const void *a2_raw)
           glf::ArchiveManager::ArchiveManager(v6);
         glf::ArchiveManager::s_instance[0] = (uintptr_t)(v5);
       }
-      return glf::ArchiveManager::DoesCityFileExist(v5, haystack);
+      return glf::ArchiveManager::DoesCityFileExist(v5, const_cast<char *>(haystack));
     }
   }
   return result;
@@ -40623,7 +40623,7 @@ int sub_8B8820(int a1, char *a2, int a3)
 // Function: sub_8B89C0  (binary VA: 0x8b89c0)
 // Original: sub_8B89C0
 // ----------------------------------------------------------------------------
-int sub_8B89C0(int a1, char *a2, int a3)
+int sub_8B89C0(int a1, const char *a2, int a3)
 {
   int *v3;
   uint32_t *v4;
@@ -40691,7 +40691,7 @@ int sub_8B89C0(int a1, char *a2, int a3)
 // Function: sub_8B8B60  (binary VA: 0x8b8b60)
 // Original: sub_8B8B60
 // ----------------------------------------------------------------------------
-int sub_8B8B60(int a1, char *a2, int a3)
+int sub_8B8B60(int a1, const char *a2, int a3)
 {
   int *v3;
   uint32_t *v4;

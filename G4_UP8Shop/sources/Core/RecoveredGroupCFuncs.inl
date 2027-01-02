@@ -58,53 +58,6 @@ template <typename A1, typename A2, typename A3, typename A4, typename A5>
 inline int sub_9D4450(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) {
   return ::sub_9D4450(a1, a2, a3, a4, a5, 0);
 }
-template <typename A1>
-inline int *sub_7B29B0(A1 a1) {
-  return ::sub_7B29B0(g4_arg_cast<int *>(a1), 0, 0, nullptr, 0, nullptr);
-}
-template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10, typename A11, typename A12>
-inline int sub_7080F0(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10 a10, A11 a11, A12 a12) {
-  return ::sub_7080F0(
-    g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<float *>(a3), g4_arg_cast<uint32_t *>(a4),
-    g4_arg_cast<int *>(a5), g4_arg_cast<int>(a6), g4_arg_cast<uint32_t *>(a7), g4_arg_cast<int>(a8),
-    g4_arg_cast<uint8_t>(a9), g4_arg_cast<int *>(a10), g4_arg_cast<int>(a11), g4_arg_cast<int>(a12));
-}
-template <typename A1, typename A2, typename A3, typename A4>
-inline glitch::scene::ISceneNode::Self *sub_993170(A1 a1, A2 a2, A3 a3, A4 a4) {
-  return ::sub_993170(
-    g4_arg_cast<uint32_t *>(a1), g4_arg_cast<glitch::scene::ISceneNode::Self *>(a2),
-    g4_arg_cast<char>(a3), g4_arg_cast<char>(a4),
-    0, 0, 0, 0, 0, 0, 0, 0, nullptr, 0.0f, 0.0f, 0.0f,
-    0, 0, 0, 0, 0, 0, 0,
-    0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-    0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f,
-    0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f);
-}
-template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8>
-inline int sub_6F88B0(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) {
-  return ::sub_6F88B0(
-    g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4),
-    g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<char *>(a8),
-    nullptr, nullptr);
-}
-template <typename A1, typename A2, typename A3, typename A4>
-inline wchar_t *sub_1940CF0(A1 a1, A2 a2, A3 a3, A4 a4) {
-  return ::sub_1940CF0(
-    g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4),
-    nullptr, nullptr, nullptr, nullptr);
-}
-template <typename A1, typename A2, typename A3>
-inline uint32_t *sub_87DA30(A1 a1, A2 a2, A3 a3) {
-  return ::sub_87DA30(
-    g4_arg_cast<glitch::IObject::Self *>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int>(a3),
-    0, 0, 0, 0, 0, 0, 0, nullptr);
-}
-template <typename A1, typename A2, typename A3, typename A4>
-inline void sub_8550D0(A1 a1, A2 a2, A3 a3, A4 a4) {
-  ::sub_8550D0(
-    g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4),
-    0, nullptr, 0, 0);
-}
 template <typename A1, typename A2, typename A3, typename A4, typename A5>
 inline int sub_705F20(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) {
   return ::sub_705F20(
@@ -117,12 +70,6 @@ inline int sub_707A10(A1 a1, A2 a2, A3 a3, A4 a4) {
 template <typename A1, typename A2, typename A3, typename A4>
 inline int sub_9CB030(A1 a1, A2 a2, A3 a3, A4 a4) {
   return ::sub_9CB030(a1, a2, a3, a4, 0, 0, 0, 0);
-}
-template <typename A1, typename A2, typename A3>
-inline int sub_80BA60(A1 a1, A2 a2, A3 a3) {
-  return ::sub_80BA60(
-    g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int>(a3),
-    0, 0, 0, 0, nullptr, nullptr, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
 // Forward declarations for Group C recovered functions:

@@ -292,9 +292,3 @@ namespace ActorDivideInt {
 namespace ActorEnd {
   grapher::ActorEnd::Self * CreateInstance_eabc34e0(unsigned int a1, int a2, int a3);
 }
-namespace ActorTrigger {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, unsigned int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline grapher::ActorTrigger::Self * CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorTrigger::CreateInstance(g4_arg_cast<unsigned int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}
-namespace ActorSwitchRandom {
-  template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, unsigned int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline grapher::ActorSwitchRandom::Self * CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorSwitchRandom::CreateInstance(g4_arg_cast<unsigned int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-}

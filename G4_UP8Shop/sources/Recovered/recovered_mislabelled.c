@@ -53,7 +53,7 @@ extern char g4sym_122c320[] __asm__("_ZN5boost6system10error_code21unspecified_b
 extern char g4sym_1235d00[] __asm__("_ZN5boost6detail12shared_count7DestroyEPPVi");
 extern char g4sym_1237490[] __asm__("_ZN6chatv29Responses14ClientResponse14ClientResponseEPjii");
 extern char g4sym_12377e0[] __asm__("_ZN6chatv29Responses14ClientResponse10SetMessageEii");
-extern char g4sym_1238430[] __asm__("_ZN6chatv25Utils3LogEjiiPcii");
+extern char g4sym_1238430[] __asm__("_ZN6chatv25Utils3LogEjiiPKcii");
 extern char g4sym_123abc0[] __asm__("_Z11sub_123ABC0PjPcS_");
 extern char g4sym_123ccf0[] __asm__("_ZN6chatv28Requests19ArionRequestFactory20StartSubscribeClientEPNS1_4SelfE");
 extern char g4sym_1243080[] __asm__("_Z11sub_1243080Pj");
@@ -666,7 +666,7 @@ extern const uint8_t g4_p3b2_1d138f7[] __asm__("aSD0x08xSS");
 extern void g4_p3c6a_c88010(void) __asm__("_ZN3glf7Console7PrintlnEPNS0_4SelfEz");
 extern void g4_p3c6a_d1f810(void) __asm__("_ZN6glitch2os7Printer4logfEiiz");
 extern void g4_p3c6a_dfc7a0(void) __asm__("g4_noop_ret0");
-extern void g4_p3c6a_1550170(void) __asm__("_ZN9hkOstream6printfEPNS_4SelfEPcz");
+extern void g4_p3c6a_1550170(void) __asm__("_ZN9hkOstream6printfEPNS_4SelfEPKcz");
 extern void g4_p3c6a_1571af0(void) __asm__("_ZN11hkStringBuf6printfEPNS_4SelfEPcz");
 extern void g4_p3c6a_157eec0(void) __asm__("_ZN8hkString8snprintfEPNS_4SelfEjPcz");
 /* === P3C6A_FN_EXTERNS_END === */

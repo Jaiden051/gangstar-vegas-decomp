@@ -376,7 +376,7 @@ char gameswf::String::decodeUTF8ToWchar(gameswf::String::Self *self, const games
 // Function: gameswf::String::stricmp  (binary VA: 0x10675a0)
 // Original: gameswf::String::stricmp
 // ----------------------------------------------------------------------------
-int gameswf::String::stricmp(gameswf::String::Self *self, char *s2)
+int gameswf::String::stricmp(gameswf::String::Self *self, const char *s2)
 {
   return strcasecmp((const char *)self, s2);
 }

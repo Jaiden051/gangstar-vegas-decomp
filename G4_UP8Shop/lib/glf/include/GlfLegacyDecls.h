@@ -57,7 +57,6 @@ namespace glf { namespace FunctionalTest {
   template <typename A1, typename A2> inline void StopProfiler(A1, A2) { glf::FunctionalTest::StopProfiler(); }
   template <typename A1> inline void StartProfiler(A1) { glf::FunctionalTest::StartProfiler(); }
   template <typename A1> inline uint8_t * Terminate(A1) { return glf::FunctionalTest::Terminate(); }
-  template <typename A1, typename A2> inline uint8_t * SetEnabled(A1 a1, A2) { return glf::FunctionalTest::SetEnabled(g4_arg_cast<glf::FunctionalTest::Self *>(a1)); }
 } } // namespace glf::FunctionalTest
 namespace glf { namespace TaskHandlerImpl_SCENE_NODE_TASK_7a79e0 {
   struct Self { uint8_t opaque[256]; };
@@ -103,8 +102,6 @@ namespace glf { namespace AnalogicStick {
 namespace glf { namespace TaskDirector {
   uint32_t * RemoveContitionFromRegisteredHandler(glf::TaskDirector::Self *self, glf::TaskCondition::Self *a2);
   uint32_t * AddContitionToRegisteredHandler(glf::TaskDirector::Self *self, glf::TaskCondition::Self *a2);
-  template <typename A1, typename A2, typename A3> inline uint32_t * RemoveContitionFromRegisteredHandler(A1 a1, A2 a2, A3) { return glf::TaskDirector::RemoveContitionFromRegisteredHandler(g4_arg_cast<glf::TaskDirector::Self *>(a1), g4_arg_cast<glf::TaskCondition::Self *>(a2)); }
-  template <typename A1, typename A2, typename A3> inline uint32_t * AddContitionToRegisteredHandler(A1 a1, A2 a2, A3) { return glf::TaskDirector::AddContitionToRegisteredHandler(g4_arg_cast<glf::TaskDirector::Self *>(a1), g4_arg_cast<glf::TaskCondition::Self *>(a2)); }
 } } // namespace glf::TaskDirector
 namespace glf { namespace TaskGroupScope {
   void Destroy(glf::TaskCondition::Self **self);
@@ -121,7 +118,6 @@ namespace glf { namespace ThreadMgr {
   uint32_t * Remove(glf::ThreadMgr::Self *self, glf::Thread::Self *a2);
   glf::Thread::Self * AddMirrorThreads(glf::ThreadMgr::Self *self, glf::Thread::Self *a2);
   glf::Thread::Self * GetCurrent(glf::ThreadMgr::Self *self);
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glf::ThreadMgr::Self *>::value)), int>::type = 0> inline glf::Thread::Self * GetCurrent(A1 a1) { return glf::ThreadMgr::GetCurrent(g4_arg_cast<glf::ThreadMgr::Self *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glf::ThreadMgr::Self *>::value && g4_can_pass<A2, glf::Thread::Self *>::value)), int>::type = 0> inline uint32_t * Add(A1 a1, A2 a2) { return glf::ThreadMgr::Add(g4_arg_cast<glf::ThreadMgr::Self *>(a1), g4_arg_cast<glf::Thread::Self *>(a2)); }
 } } // namespace glf::ThreadMgr
 namespace glf { namespace fs2 { namespace MountPoint {
@@ -135,9 +131,6 @@ namespace glf { namespace io2 { namespace FileMgr {
   int UnregisterFile(pthread_mutex_t **self, glf::io2::File::Self *a2);
   int Awaken(pthread_mutex_t **self, glf::io2::File::Self *a2);
   int RegisterFile(pthread_mutex_t **self, glf::io2::File::Self *a2);
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, pthread_mutex_t **>::value && g4_can_pass<A2, glf::io2::File::Self *>::value)), int>::type = 0> inline int RegisterFile(A1 a1, A2 a2) { return glf::io2::FileMgr::RegisterFile(g4_arg_cast<pthread_mutex_t **>(a1), g4_arg_cast<glf::io2::File::Self *>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, pthread_mutex_t **>::value && g4_can_pass<A2, glf::io2::File::Self *>::value)), int>::type = 0> inline int Awaken(A1 a1, A2 a2) { return glf::io2::FileMgr::Awaken(g4_arg_cast<pthread_mutex_t **>(a1), g4_arg_cast<glf::io2::File::Self *>(a2)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, pthread_mutex_t **>::value && g4_can_pass<A2, glf::io2::File::Self *>::value)), int>::type = 0> inline int UnregisterFile(A1 a1, A2 a2) { return glf::io2::FileMgr::UnregisterFile(g4_arg_cast<pthread_mutex_t **>(a1), g4_arg_cast<glf::io2::File::Self *>(a2)); }
 } } } // namespace glf::io2::FileMgr
 namespace glf { namespace task_detail {
   glf::TaskCondition::Self * DropGroup(glf::TaskCondition::Self *a1);
@@ -293,4 +286,3 @@ void sub_DB1B90(glf::Task::Self *a1);
 template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, glf::Thread::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> inline int sub_A43A10(A1 a1, A2 a2, A3 a3, A4 a4) { return ::sub_A43A10(g4_arg_cast<glf::Thread::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char **>::value)), int>::type = 0> inline glf::App::Self * sub_B9E6B0(A1 a1, A2 a2) { return ::sub_B9E6B0(g4_arg_cast<int>(a1), g4_arg_cast<char **>(a2)); }
 template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glf::Thread::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int sub_A43B00(A1 a1, A2 a2, A3 a3) { return ::sub_A43B00(g4_arg_cast<glf::Thread::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glf::App::Self *>::value && g4_can_pass<A2, volatile int32_t **>::value)), int>::type = 0> inline int sub_BB3B30(A1 a1, A2 a2) { return ::sub_BB3B30(g4_arg_cast<glf::App::Self *>(a1), g4_arg_cast<volatile int32_t **>(a2)); }

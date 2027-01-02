@@ -102,7 +102,6 @@ public:
     static void Destroy_ead7e440(glitch::collada::animation_track::CMaterialApplicatorInfo::Self *self);
     static uint32_t *clone( glitch::collada::animation_track::CMaterialApplicatorInfo::Self *self);
     // Legacy variadic/overload template shims
-    template <typename A1, typename A2> static inline uint32_t * clone(A1 a1, A2) { return glitch::collada::animation_track::CMaterialApplicatorInfo::clone(g4_arg_cast<glitch::collada::animation_track::CMaterialApplicatorInfo::Self *>(a1)); }
 };
 } // namespace animation_track
 
@@ -220,8 +219,6 @@ public:
     static int getKeyBasedValue( Self *self, const glitch::collada::SAnimationAccessor *a2, int a3, uint32_t *a4);
     static float *getKeyBasedValue( Self *self, const glitch::collada::SAnimationAccessor *a2, int a3, int a4, float a5, float *a6);
     // Legacy variadic/overload template shims
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::animation_track::CVector3dEx::Self *>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, float *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, float *>::value)), int>::type = 0> static inline int getBlendedValue(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { ::glitch::collada::animation_track::CVector3dEx::getBlendedValue(g4_arg_cast<glitch::collada::animation_track::CVector3dEx::Self *>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<float *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<float *>(a5)); return 0; }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename Extra1, typename... ExtraRest> static inline int getBlendedValue(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, Extra1, ExtraRest...) { ::glitch::collada::animation_track::CVector3dEx::getBlendedValue(g4_arg_cast<glitch::collada::animation_track::CVector3dEx::Self *>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<float *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<float *>(a5)); return 0; }
 };
 
 // glitch::collada::animation_track::CVisibilityEx (x86 _ZTV 0x2079b00, 100 B, sizeof=12, dsize=10, nv=12)
@@ -261,10 +258,6 @@ public:
     static uint32_t *getKeyBasedValue( Self *self, const glitch::collada::SAnimationAccessor *a2, int a3, uint32_t *a4);
     static uint32_t *getKeyBasedValue( Self *self, const glitch::collada::SAnimationAccessor *a2, int a3, int a4, float a5, uint32_t *a6);
     // Legacy variadic/overload template shims
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::animation_track::CVisibilityEx::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, const float *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, void *>::value)), int>::type = 0> static inline auto applyAddedValue(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::glitch::collada::animation_track::CVisibilityEx::applyAddedValue(g4_arg_cast<glitch::collada::animation_track::CVisibilityEx::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<const float *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<void *>(a5)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename Extra1, typename... ExtraRest> static inline auto applyAddedValue(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, Extra1, ExtraRest...) { return ::glitch::collada::animation_track::CVisibilityEx::applyAddedValue(g4_arg_cast<glitch::collada::animation_track::CVisibilityEx::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<const float *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<void *>(a5)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::animation_track::CVisibilityEx::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, const float *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, void *>::value)), int>::type = 0> static inline auto applyBlendedValue(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::glitch::collada::animation_track::CVisibilityEx::applyBlendedValue(g4_arg_cast<glitch::collada::animation_track::CVisibilityEx::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<const float *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<void *>(a5)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename Extra1, typename... ExtraRest> static inline auto applyBlendedValue(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, Extra1, ExtraRest...) { return ::glitch::collada::animation_track::CVisibilityEx::applyBlendedValue(g4_arg_cast<glitch::collada::animation_track::CVisibilityEx::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<const float *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<void *>(a5)); }
 };
 
 // glitch::collada::animation_track::CWeightEx (x86 _ZTV 0x2079b80, 100 B, sizeof=12, dsize=10, nv=12)
@@ -1680,8 +1673,6 @@ public:
     static Self *Construct(Self *self, char **a2);
     static Self *clone(Self *self, char **a2);
     // Legacy variadic/overload template shims
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7> static inline int getSourceMesh(A1 a1, A2, A3, A4, A5, A6, A7) { return glitch::collada::CMesh::getSourceMesh(g4_arg_cast<glitch::collada::CMesh::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::IMesh::Self *>::value && g4_can_pass<A2, const glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, char>::value && g4_can_pass<A8, int>::value)), int>::type = 0> static inline uint32_t * Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return glitch::collada::CMesh::Construct(g4_arg_cast<glitch::collada::IMesh::Self *>(a1), g4_arg_cast<const glitch::collada::CColladaDatabase::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<char>(a7), g4_arg_cast<int>(a8)); }
 };
 
 // glitch::collada::CMorphingMesh (x86 _ZTV 0x206fd20, 100 B, sizeof=84, dsize=84, nv=84)
@@ -1726,11 +1717,7 @@ public:
     static volatile int32_t *Construct( glitch::collada::IMesh::Self *a1, const glitch::collada::CColladaDatabase::Self *a2, glitch::video::IVideoDriver::Self *a3, uint32_t *a4, int *a5);
     // Legacy variadic/overload template shims
     template <typename... Args> static inline int morph(Args... a) { return g4_recovered_call<int, 2>(&g4r_d0b380, a...); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CMorphingMesh::Self *>::value)), int>::type = 0> static inline int getBoundingBox(A1 a1) { return glitch::collada::CMorphingMesh::getBoundingBox(g4_arg_cast<glitch::collada::CMorphingMesh::Self *>(a1)); }
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::IMesh::Self *>::value && g4_can_pass<A2, const glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A3, glitch::video::IVideoDriver::Self *>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, int *>::value)), int>::type = 0> static inline auto Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::glitch::collada::CMorphingMesh::Construct(g4_arg_cast<glitch::collada::IMesh::Self *>(a1), g4_arg_cast<const glitch::collada::CColladaDatabase::Self *>(a2), g4_arg_cast<glitch::video::IVideoDriver::Self *>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<int *>(a5)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename Extra1, typename... ExtraRest> static inline auto Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, Extra1, ExtraRest...) { return ::glitch::collada::CMorphingMesh::Construct(g4_arg_cast<glitch::collada::IMesh::Self *>(a1), g4_arg_cast<const glitch::collada::CColladaDatabase::Self *>(a2), g4_arg_cast<glitch::video::IVideoDriver::Self *>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<int *>(a5)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CRootSceneNode::Self **>::value)), int>::type = 0> static inline int Destroy(A1 a1) { ::glitch::collada::CMorphingMesh::Destroy(g4_arg_cast<glitch::collada::CRootSceneNode::Self **>(a1)); return 0; }
-    template <typename A1, typename Extra1, typename... ExtraRest> static inline int Destroy(A1 a1, Extra1, ExtraRest...) { ::glitch::collada::CMorphingMesh::Destroy(g4_arg_cast<glitch::collada::CRootSceneNode::Self **>(a1)); return 0; }
 };
 
 namespace detail {
@@ -1792,7 +1779,6 @@ public:
     static uint32_t *Construct(uint32_t *a1, int a2, int a3);
     // Legacy variadic/overload template shims
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline auto Construct(A1 a1, A2 a2, A3 a3) { return ::glitch::collada::detail::CHardwareMatrixSkinTechnique::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-    template <typename A1, typename A2, typename A3, typename Extra1, typename... ExtraRest> static inline auto Construct(A1 a1, A2 a2, A3 a3, Extra1, ExtraRest...) { return ::glitch::collada::detail::CHardwareMatrixSkinTechnique::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 };
 
 // glitch::collada::detail::CSoftwareSkinTechnique (x86 _ZTV 0x2071800, 48 B, sizeof=44, dsize=44, nv=44)
@@ -1872,9 +1858,7 @@ public:
     static Self *onSkinningBufferUpdated( Self *self);
     // Legacy variadic/overload template shims
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::ISkinnedMesh::Self *>::value && g4_can_pass<A2, const glitch::core::CMatrix4<float> *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline auto getTransform(A1 a1, A2 a2, A3 a3) { return ::glitch::collada::ISkinnedMesh::getTransform(g4_arg_cast<glitch::collada::ISkinnedMesh::Self *>(a1), g4_arg_cast<const glitch::core::CMatrix4<float> *>(a2), g4_arg_cast<int>(a3)); }
-    template <typename A1, typename A2, typename A3, typename Extra1, typename... ExtraRest> static inline auto getTransform(A1 a1, A2 a2, A3 a3, Extra1, ExtraRest...) { return ::glitch::collada::ISkinnedMesh::getTransform(g4_arg_cast<glitch::collada::ISkinnedMesh::Self *>(a1), g4_arg_cast<const glitch::core::CMatrix4<float> *>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::ISkinnedMesh::Self *>::value && g4_can_pass<A2, bool>::value)), int>::type = 0> static inline auto initIsSkinningDirty(A1 a1, A2 a2) { return ::glitch::collada::ISkinnedMesh::initIsSkinningDirty(g4_arg_cast<glitch::collada::ISkinnedMesh::Self *>(a1), g4_arg_cast<bool>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto initIsSkinningDirty(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::collada::ISkinnedMesh::initIsSkinningDirty(g4_arg_cast<glitch::collada::ISkinnedMesh::Self *>(a1), g4_arg_cast<bool>(a2)); }
 };
 
 // glitch::collada::CSkinnedMesh (x86 _ZTV 0x206fda0, 156 B, sizeof=260, dsize=260, nv=260)
@@ -1952,7 +1936,6 @@ public:
     static int onPrepareBufferForRendering( glitch::collada::ISkinnedMesh::Self *a1, int a2, int a3, int a4);
     // Legacy variadic/overload template shims
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CSkinnedMesh::Self *>::value && g4_can_pass<A2, glitch::scene::ISceneNode::Self *>::value)), int>::type = 0> static inline auto attach(A1 a1, A2 a2) { return ::glitch::collada::CSkinnedMesh::attach(g4_arg_cast<glitch::collada::CSkinnedMesh::Self *>(a1), g4_arg_cast<glitch::scene::ISceneNode::Self *>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto attach(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::collada::CSkinnedMesh::attach(g4_arg_cast<glitch::collada::CSkinnedMesh::Self *>(a1), g4_arg_cast<glitch::scene::ISceneNode::Self *>(a2)); }
 };
 
 // glitch::collada::CModularSkinnedMesh (x86 _ZTV 0x206fc60, 164 B, sizeof=268, dsize=268, nv=268)
@@ -2046,35 +2029,18 @@ public:
     static int skin( glitch::collada::ISkinnedMesh::Self *a1, int a2, int a3, int a4, char a5);
     static void skin(unsigned int);
     // Legacy variadic/overload template shims
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self *>::value)), int>::type = 0> static inline int updateTechnique(A1 a1) { return glitch::collada::CModularSkinnedMesh::updateTechnique(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self *>::value)), int>::type = 0> static inline int Destroy(A1 a1) { ::glitch::collada::CModularSkinnedMesh::Destroy(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self *>(a1)); return 0; }
-    template <typename A1, typename Extra1, typename... ExtraRest> static inline int Destroy(A1 a1, Extra1, ExtraRest...) { ::glitch::collada::CModularSkinnedMesh::Destroy(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self *>(a1)); return 0; }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self *>::value)), int>::type = 0> static inline auto computeBoundingBox(A1 a1) { return ::glitch::collada::CModularSkinnedMesh::computeBoundingBox(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self *>(a1)); }
-    template <typename A1, typename Extra1, typename... ExtraRest> static inline auto computeBoundingBox(A1 a1, Extra1, ExtraRest...) { return ::glitch::collada::CModularSkinnedMesh::computeBoundingBox(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self *>::value)), int>::type = 0> static inline auto forceUpdateBuffer(A1 a1) { return ::glitch::collada::CModularSkinnedMesh::forceUpdateBuffer(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self *>(a1)); }
-    template <typename A1, typename Extra1, typename... ExtraRest> static inline auto forceUpdateBuffer(A1 a1, Extra1, ExtraRest...) { return ::glitch::collada::CModularSkinnedMesh::forceUpdateBuffer(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self *>::value)), int>::type = 0> static inline auto getCategoryCount(A1 a1) { return ::glitch::collada::CModularSkinnedMesh::getCategoryCount(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self *>(a1)); }
-    template <typename A1, typename Extra1, typename... ExtraRest> static inline auto getCategoryCount(A1 a1, Extra1, ExtraRest...) { return ::glitch::collada::CModularSkinnedMesh::getCategoryCount(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> static inline auto getCategoryId(A1 a1, A2 a2) { return ::glitch::collada::CModularSkinnedMesh::getCategoryId(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self *>(a1), g4_arg_cast<char *>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto getCategoryId(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::collada::CModularSkinnedMesh::getCategoryId(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self *>(a1), g4_arg_cast<char *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline auto getCategoryModuleCount(A1 a1, A2 a2) { return ::glitch::collada::CModularSkinnedMesh::getCategoryModuleCount(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self *>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto getCategoryModuleCount(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::collada::CModularSkinnedMesh::getCategoryModuleCount(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self *>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline auto getCategoryName(A1 a1, A2 a2) { return ::glitch::collada::CModularSkinnedMesh::getCategoryName(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self *>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto getCategoryName(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::collada::CModularSkinnedMesh::getCategoryName(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self *>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline auto getCurrentModuleId(A1 a1, A2 a2) { return ::glitch::collada::CModularSkinnedMesh::getCurrentModuleId(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self *>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto getCurrentModuleId(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::collada::CModularSkinnedMesh::getCurrentModuleId(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self *>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline auto getCurrentModuleName(A1 a1, A2 a2) { return ::glitch::collada::CModularSkinnedMesh::getCurrentModuleName(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self *>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto getCurrentModuleName(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::glitch::collada::CModularSkinnedMesh::getCurrentModuleName(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self *>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> static inline auto getModuleId(A1 a1, A2 a2) { return ::glitch::collada::CModularSkinnedMesh::getModuleId(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self *>(a1), g4_arg_cast<char *>(a2)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> static inline auto getModuleId(A1 a1, A2 a2, A3 a3) { return ::glitch::collada::CModularSkinnedMesh::getModuleId(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char *>(a3)); }
-    template <typename A1, typename A2, typename A3, typename Extra1, typename... ExtraRest> static inline auto getModuleId(A1 a1, A2 a2, A3 a3, Extra1, ExtraRest...) { return ::glitch::collada::CModularSkinnedMesh::getModuleId(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char *>(a3)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline auto getModuleName(A1 a1, A2 a2, A3 a3) { return ::glitch::collada::CModularSkinnedMesh::getModuleName(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-    template <typename A1, typename A2, typename A3, typename Extra1, typename... ExtraRest> static inline auto getModuleName(A1 a1, A2 a2, A3 a3, Extra1, ExtraRest...) { return ::glitch::collada::CModularSkinnedMesh::getModuleName(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, bool>::value) || (g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, char *>::value && g4_can_pass<A4, bool>::value)), int>::type = 0> static inline auto setCategoryModule(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch_collada_CModularSkinnedMesh_setCategoryModule_ovl4::call(std::integral_constant<bool, (!std::is_pointer<typename std::decay<A2>::type>::value)>{}, a1, a2, a3, a4); }
-    template <typename A1, typename A2, typename A3, typename A4, typename Extra1, typename... ExtraRest> static inline auto setCategoryModule(A1 a1, A2 a2, A3 a3, A4 a4, Extra1, ExtraRest...) { return ::glitch::collada::CModularSkinnedMesh::setCategoryModule(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<bool>(a4)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, unsigned int>::value)), int>::type = 0> static inline int skin(A1 a1) { ::glitch::collada::CModularSkinnedMesh::skin(g4_arg_cast<unsigned int>(a1)); return 0; }
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::ISkinnedMesh::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, char>::value)), int>::type = 0> static inline auto skin(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::glitch::collada::CModularSkinnedMesh::skin(g4_arg_cast<glitch::collada::ISkinnedMesh::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<char>(a5)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename Extra1, typename... ExtraRest> static inline auto skin(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, Extra1, ExtraRest...) { return ::glitch::collada::CModularSkinnedMesh::skin(g4_arg_cast<glitch::collada::ISkinnedMesh::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<char>(a5)); }
 };
 
 // glitch::collada::CEventsManager (x86 _ZTV 0x207b8c0, 36 B, sizeof=24, dsize=24, nv=24)
@@ -2192,10 +2158,7 @@ public:
     static int unload(glitch::collada::CResFileManager::Self *a1, int a2, char a3);
     // Legacy variadic/overload template shims
     template <typename A1> static inline Self *load(A1) { return nullptr; }
-    template <typename A1> static inline auto Construct(A1 a1) { return ::glitch::collada::CResFileManager::ConstructLegacy(g4_arg_cast<glitch::collada::CResFileManager::Self *>(a1), 0); }
     template <typename A1, typename A2, typename... ExtraRest> static inline auto Construct(A1 a1, A2 a2, ExtraRest...) { return ::glitch::collada::CResFileManager::ConstructLegacy(g4_arg_cast<glitch::collada::CResFileManager::Self *>(a1), g4_arg_cast<glitch::IDevice::Self *>(a2)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CResFileManager::Self *>::value)), int>::type = 0> static inline auto unloadAll(A1 a1) { return ::glitch::collada::CResFileManager::unloadAll(g4_arg_cast<glitch::collada::CResFileManager::Self *>(a1)); }
-    template <typename A1, typename Extra1, typename... ExtraRest> static inline auto unloadAll(A1 a1, Extra1, ExtraRest...) { return ::glitch::collada::CResFileManager::unloadAll(g4_arg_cast<glitch::collada::CResFileManager::Self *>(a1)); }
 };
 
 // glitch::collada::CResFileReader (x86 _ZTV 0x207b900, 32 B, sizeof=8, dsize=8, nv=8)
@@ -2527,7 +2490,6 @@ public:
     static int remAnimation(uint32_t *a1, int a2);
     static void DestroyDeleting(glitch::collada::CDynamicAnimationSet::Self *self);
     // Legacy variadic/overload template shims
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int remAnimation(A1 a1, A2 a2) { return glitch::collada::CDynamicAnimationSet::remAnimation(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
 };
 
 // glitch::collada::IAnimationSetTemplate (x86 _ZTV 0x2077e20, 24 B, sizeof=16, dsize=16, nv=16)
@@ -2753,7 +2715,6 @@ public:
     static int getWidth(glitch::collada::CParametricControllerBlender::Self *self);
     static void Destroy(Self *self);
     // Legacy variadic/overload template shims
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CParametricControllerBlender::Self *>::value)), int>::type = 0> static inline glitch::collada::CParametricControllerBlender::Self * getId(A1 a1) { return glitch::collada::CParametricControllerBlender::getId(g4_arg_cast<glitch::collada::CParametricControllerBlender::Self *>(a1)); }
 };
 
 // glitch::collada::CParametricControllerBase (x86 _ZTV 0x20708e0, 36 B, sizeof=44, dsize=44, nv=44)
@@ -2793,7 +2754,6 @@ public:
     static void DestroyDeleting(glitch::collada::CParametricController1DBase::Self *self);
     static void Destroy( Self *self);
     // Legacy variadic/overload template shims
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, uint32_t *>::value)), int>::type = 0> static inline int getClipWeights(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::collada::CParametricController1DBase::getClipWeights(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4)); }
 };
 
 // glitch::collada::CCircularParametricController1d (x86 _ZTV 0x206f720, 44 B, sizeof=60, dsize=60, nv=60)
@@ -2814,9 +2774,6 @@ public:
     static void Destroy_eacfec80(glitch::collada::CCircularParametricController1d::Self *self);
     static float *Construct( float *a1, int a2, int a3, int a4);
     // Legacy variadic/overload template shims
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CCircularParametricController1d::Self *>::value && g4_can_pass<A2, float>::value && g4_can_pass<A3, float>::value)), int>::type = 0> static inline int toWorldCoord(A1 a1, A2 a2, A3 a3) { return glitch::collada::CCircularParametricController1d::toWorldCoord(g4_arg_cast<glitch::collada::CCircularParametricController1d::Self *>(a1), g4_arg_cast<float>(a2), g4_arg_cast<float>(a3)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CCircularParametricController1d::Self *>::value)), int>::type = 0> static inline void Destroy_eacfec80(A1 a1) { glitch::collada::CCircularParametricController1d::Destroy_eacfec80(g4_arg_cast<glitch::collada::CCircularParametricController1d::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3> static inline void Destroy_eacfec80(A1 a1, A2, A3) { glitch::collada::CCircularParametricController1d::Destroy_eacfec80(g4_arg_cast<glitch::collada::CCircularParametricController1d::Self *>(a1)); }
 };
 
 // glitch::collada::CParametricController2DBase (x86 _ZTV 0x206f7a0, 48 B, sizeof=48, dsize=48, nv=48)
@@ -2910,7 +2867,6 @@ public:
     static void Destroy( Self *self);
     static float *getVolume(int a1, float *a2, float *a3);
     // Legacy variadic/overload template shims
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> static inline uint32_t * toWorldCoord(A1 a1, A2 a2, A3 a3) { return glitch::collada::CParametricController3d::toWorldCoord(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3)); }
 };
 
 // glitch::collada::CCylindricalParametricController3D (x86 _ZTV 0x206f860, 44 B, sizeof=64, dsize=64, nv=64)

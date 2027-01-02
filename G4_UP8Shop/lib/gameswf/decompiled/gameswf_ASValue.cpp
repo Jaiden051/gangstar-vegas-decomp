@@ -84,7 +84,7 @@ char * gameswf::ASValue::toHexString(gameswf::ASValue::Self *self)
 // Function: gameswf::ASValue::toFunction  (binary VA: 0x110e6a0)
 // Original: gameswf::ASValue::toFunction
 // ----------------------------------------------------------------------------
-int gameswf::ASValue::toFunction(gameswf::ASValue::Self *self)
+int gameswf::ASValue::toFunction(const gameswf::ASValue::Self *self)
 {
   int v1;
 
@@ -1097,7 +1097,7 @@ LABEL_6:
 // Function: gameswf::ASValue::setString  (binary VA: 0x110fbe0)
 // Original: gameswf::ASValue::setString
 // ----------------------------------------------------------------------------
-int gameswf::ASValue::setString(gameswf::ASValue::Self *self, char *s)
+int gameswf::ASValue::setString(gameswf::ASValue::Self *self, const char *s)
 {
   int result;
   int v3;
@@ -1682,7 +1682,7 @@ LABEL_7:
 // Function: gameswf::ASValue::toInt  (binary VA: 0x1110de0)
 // Original: gameswf::ASValue::toInt
 // ----------------------------------------------------------------------------
-int gameswf::ASValue::toInt(gameswf::ASValue::Self *self)
+int gameswf::ASValue::toInt(const gameswf::ASValue::Self *self)
 {
   return (int)(double)gameswf::ASValue::toNumber(self);
 }

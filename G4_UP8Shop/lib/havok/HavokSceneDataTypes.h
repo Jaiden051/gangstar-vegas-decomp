@@ -30,7 +30,6 @@ public:
     static hkxAttributeHolder::Self * findAttributeVariantByName(hkxAttributeHolder::Self *self, const char *a2, int a3);
     static int findAttributeObjectByName(hkxAttributeHolder::Self *self, const char *a2, const hkClass::Self *a3);
     static void * staticClass();
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkxAttributeHolder::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkxAttributeHolder::Destroy(g4_arg_cast<hkxAttributeHolder::Self *>(a1)); }
 };
 
 // hkxSparselyAnimatedInt (31B: sizeof=32, dsize=32, align=4; _ZTV 0x20a59d8 (28B, 5 slots))
@@ -56,7 +55,6 @@ public:
         static hkxVertexBuffer::VertexData::Self * clear(hkxVertexBuffer::VertexData::Self *self);
         static hkArrayUtil::Self * setSize(hkxVertexBuffer::VertexData::Self *self, int a2);
         static int expandBy(hkxVertexBuffer::VertexData::Self *self, int a2);
-        template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkxVertexBuffer::VertexData::Self *>::value)), int>::type = 0> static inline hkxVertexBuffer::VertexData::Self * clear(A1 a1) { return hkxVertexBuffer::VertexData::clear(g4_arg_cast<hkxVertexBuffer::VertexData::Self *>(a1)); }
     };
     ~hkxVertexBuffer() override; // [0..1] D1=0x1874f10 D0=0x18750d0
     uint32_t m_data[21]; // +0x08 (VertexData, 84 B)
@@ -73,7 +71,6 @@ public:
     static int getVertexDataPtr_ea1875cc0(hkxVertexBuffer::Self *self, const hkxVertexDescription::ElementDecl::Self *a2);
     static int copyVertex(size_t *self, const hkxVertexBuffer::Self *a2, int a3, int a4);
     static int copy(hkString::Self **self, const hkxVertexBuffer::Self *a2, bool a3);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkxVertexBuffer::Self *>::value && g4_can_pass<A2, const hkxVertexDescription::ElementDecl::Self *>::value)), int>::type = 0> static inline int getVertexDataPtr(A1 a1, A2 a2) { return hkxVertexBuffer::getVertexDataPtr(g4_arg_cast<hkxVertexBuffer::Self *>(a1), g4_arg_cast<const hkxVertexDescription::ElementDecl::Self *>(a2)); }
 };
 
 // hkxNode (31B: sizeof=84, dsize=82, align=4; _ZTV 0x20a60f8 (28B, 5 slots))
@@ -334,7 +331,6 @@ public:
     static hkxMaterial::Self * hasProperty(hkxMaterial::Self *self, int a2, int a3);
     static hkxMaterial::Self * addProperty(hkxMaterial::Self *self, int a2, int a3);
     static int equals(hkxMaterial::Self *self, const hkxMaterial::Self *a2);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkxMaterial::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int getProperty(A1 a1, A2 a2) { return hkxMaterial::getProperty(g4_arg_cast<hkxMaterial::Self *>(a1), g4_arg_cast<int>(a2)); }
 };
 
 // hkxMaterialEffect (31B: sizeof=28, dsize=28, align=4; _ZTV 0x20a5bb8 (28B, 5 slots))
@@ -435,7 +431,6 @@ public:
     static void getTriangleIndices(hkxMeshSection::Self *self, unsigned int a2, unsigned int *a3, unsigned int *a4, unsigned int *a5);
     static hkxVertexBuffer::Self * collectVertexPositions(hkxMeshSection::Self *self, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *a2);
     static int appendGeometry(hkxMeshSection::Self *self, hkGeometry::Self *a2, int a3);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkxMeshSection::Self *>::value && g4_can_pass<A2, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>::value)), int>::type = 0> static inline hkxVertexBuffer::Self * collectVertexPositions(A1 a1, A2 a2) { return hkxMeshSection::collectVertexPositions(g4_arg_cast<hkxMeshSection::Self *>(a1), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(a2)); }
 };
 
 // hkxNodeSelectionSet (31B: sizeof=36, dsize=36, align=4; _ZTV 0x20a5d60 (28B, 5 slots))

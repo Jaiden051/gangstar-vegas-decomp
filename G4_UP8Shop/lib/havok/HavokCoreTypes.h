@@ -279,7 +279,6 @@ public:
     static void Construct(hkFreeListAllocator::Self *self, hkMemoryAllocator::Self *a2, hkMemoryAllocator::ExtendedInterface::Self *a3, const hkFreeListAllocator::Cinfo::Self *a4);
     static int init(hkFreeListAllocator::Self *self, hkMemoryAllocator::Self *a2, hkMemoryAllocator::ExtendedInterface::Self *a3, const hkFreeListAllocator::Cinfo::Self *a4);
     static hkFreeListAllocator::Self * walkMemory(hkFreeListAllocator::Self *self, void (*a2)(void *, unsigned int, bool, int, void *), void (*a3)(void *, unsigned int, bool, int, void *), void *a4);
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkFreeListAllocator::Self *>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value && g4_can_pass<A3, hkMemoryAllocator::ExtendedInterface::Self *>::value && g4_can_pass<A4, const hkFreeListAllocator::Cinfo::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2, A3 a3, A4 a4) { hkFreeListAllocator::Construct(g4_arg_cast<hkFreeListAllocator::Self *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2), g4_arg_cast<hkMemoryAllocator::ExtendedInterface::Self *>(a3), g4_arg_cast<const hkFreeListAllocator::Cinfo::Self *>(a4)); }
     static int _construct(hkFreeListAllocator::Self *self, const hkFreeListAllocator::Cinfo::Self *a2);
 };
 
@@ -383,7 +382,6 @@ public:
     static hkLargeBlockAllocator::Self * checkAllocations(hkLargeBlockAllocator::Self *self, void **a2, int a3, int a4);
     static int addAlloc(hkLargeBlockAllocator::Self *self, void *a2, hkMemoryAllocator::Self *a3);
     static hkLargeBlockAllocator::Self * thunk_walkMemory(hkLargeBlockAllocator::Self *self, void (*a2)(void *, unsigned int, bool, int, void *), void (*a3)(unsigned int, unsigned int, bool, uint32_t, int), int a4);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkLargeBlockAllocator::Self *>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2) { hkLargeBlockAllocator::Construct(g4_arg_cast<hkLargeBlockAllocator::Self *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2)); }
 };
 
 // hkLifoAllocator (29A-3: sizeof=40, dsize=40, align=4; _ZTV 0x2097360 (60B, 13 slots))
@@ -420,11 +418,7 @@ public:
     static hkLifoAllocator::Self * blockFree(hkLifoAllocator::Self *self, char *a2, int a3);
     static int fastBlockAlloc(hkLifoAllocator::Self *self, int a2);
     static hkLifoAllocator::Self * fastBlockFree(hkLifoAllocator::Self *self, char *a2, int a3);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkLifoAllocator::Self *>::value && g4_can_pass<A2, int *>::value)), int>::type = 0> static inline int bufAlloc(A1 a1, A2 a2) { return hkLifoAllocator::bufAlloc(g4_arg_cast<hkLifoAllocator::Self *>(a1), g4_arg_cast<int *>(a2)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkLifoAllocator::Self *>::value)), int>::type = 0> static inline uint32_t * popNonLifoFrees(A1 a1) { return hkLifoAllocator::popNonLifoFrees(g4_arg_cast<hkLifoAllocator::Self *>(a1)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkLifoAllocator::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline hkLifoAllocator::Self * slowBlockFree(A1 a1, A2 a2, A3 a3) { return hkLifoAllocator::slowBlockFree(g4_arg_cast<hkLifoAllocator::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int>(a3)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkLifoAllocator::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2) { hkLifoAllocator::Construct(g4_arg_cast<hkLifoAllocator::Self *>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkLifoAllocator::Self *>::value && g4_can_pass<A2, hkMemoryAllocator::Self **>::value)), int>::type = 0> static inline hkMemoryAllocator::Self * quit(A1 a1, A2 a2) { return hkLifoAllocator::quit(g4_arg_cast<hkLifoAllocator::Self *>(a1), g4_arg_cast<hkMemoryAllocator::Self **>(a2)); }
 };
 
 // hkMallocAllocator (29A-3: sizeof=16, dsize=16, align=4; _ZTV 0x2096ce0 (60B, 13 slots))
@@ -499,7 +493,6 @@ public:
     static uint32_t * replaceInstance(hkMemorySystem::Self *self);
     static int getInstance();
     static int getInstancePtr();
-    template <typename A1, typename A2> static inline uint32_t * replaceInstance(A1 a1, A2) { return hkMemorySystem::replaceInstance(g4_arg_cast<hkMemorySystem::Self *>(a1)); }
     template <typename A1> static inline int getInstance(A1) { return hkMemorySystem::getInstance(); }
 };
 
@@ -543,7 +536,6 @@ public:
     static void Destroy_ea15562e0(hkFreeListMemorySystem::Self *self);
     static void threadInit(int a1, hkLifoAllocator::Self *a2, int a3, char a4);
     static int getMemoryStatistics(int a1, hkMemoryAllocator::Self *a2);
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value)), int>::type = 0> static inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkFreeListMemorySystem::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
 };
 
 // hkMemoryTracker (29A-4: sizeof=4, dsize=4, align=4; _ZTV 0x20b1220 (60B, 13 slots))
@@ -575,7 +567,6 @@ public:
     static int findClassDefinition(hkMemoryTracker::Self *self, const hkSubString::Self *a2);
     static int findClassDefinition(hkMemoryTracker::Self *self, const char *a2);
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkMemoryTracker::Self *>::value && g4_can_pass<A2, const char *>::value) || (g4_can_pass<A1, hkMemoryTracker::Self *>::value && g4_can_pass<A2, const hkSubString::Self *>::value)), int>::type = 0> static inline int findClassDefinition(A1 a1, A2 a2) { return hkMemoryTracker::findClassDefinition(g4_arg_cast<hkMemoryTracker::Self *>(a1), g4_arg_cast<const char *>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkMemoryTracker::Self *>::value && g4_can_pass<A2, const hkSubString::Self *>::value)), int>::type = 0> static inline int findTypeDefinition(A1 a1, A2 a2) { return hkMemoryTracker::findTypeDefinition(g4_arg_cast<hkMemoryTracker::Self *>(a1), g4_arg_cast<const hkSubString::Self *>(a2)); }
     template <typename A1> static inline int * getInstance(A1) { return hkMemoryTracker::getInstance(); }
 };
 
@@ -705,7 +696,6 @@ public:
     static int removeReferences(hkReferencedObject::Self *self, const hkReferencedObject::Self *const *a2, int a3);
     static int getLockCriticalSection();
     static void * staticClass();
-    template <typename A1, typename A2, typename A3, typename A4> static inline int removeReferences(A1 a1, A2 a2, A3 a3, A4) { return hkReferencedObject::removeReferences(g4_arg_cast<hkReferencedObject::Self *>(a1), g4_arg_cast<const hkReferencedObject::Self *const *>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1> static inline int lockAll(A1) { return hkReferencedObject::lockAll(); }
     template <typename A1> static inline void * staticClass(A1) { return hkReferencedObject::staticClass(); }
     template <typename A1> static inline int unlockAll(A1) { return hkReferencedObject::unlockAll(); }
@@ -794,7 +784,6 @@ public:
     static void Destroy_ea1a76de0(hkHardwareInfo::Self *self);
     static int calcNumHardwareThreads();
     static void Construct(hkHardwareInfo::Self *self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkHardwareInfo::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkHardwareInfo::Destroy(g4_arg_cast<hkHardwareInfo::Self *>(a1)); }
 };
 
 // hkLocalFrame (29A-1: sizeof=8, dsize=8, align=4; _ZTV 0x2097b60 (76B, 17 slots))
@@ -933,11 +922,6 @@ public:
     static pthread_mutex_t * blockAlloc(hkSolverAllocator::Self *self, int a2);
     static pthread_mutex_t * bufAlloc(hkSolverAllocator::Self *self, int *a2);
     static bool canAllocSingleBlock(hkSolverAllocator::Self *self, int a2);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkSolverAllocator::Self *>::value)), int>::type = 0> static inline hkSolverAllocator::Self * resetPeakMemoryStatistics(A1 a1) { return hkSolverAllocator::resetPeakMemoryStatistics(g4_arg_cast<hkSolverAllocator::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkSolverAllocator::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkSolverAllocator::Destroy(g4_arg_cast<hkSolverAllocator::Self *>(a1)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkSolverAllocator::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline bool canAllocSingleBlock(A1 a1, A2 a2) { return hkSolverAllocator::canAllocSingleBlock(g4_arg_cast<hkSolverAllocator::Self *>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> static inline int getMemoryStatistics(A1 a1, A2 a2) { return hkSolverAllocator::getMemoryStatistics(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkSolverAllocator::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int setBuffer(A1 a1, A2 a2, A3 a3) { return hkSolverAllocator::setBuffer(g4_arg_cast<hkSolverAllocator::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int>(a3)); }
 };
 
 // hkStreamReader (29A-2: sizeof=8, dsize=8, align=4; _ZTV 0x2096be0 (48B, 10 slots))
@@ -1070,8 +1054,6 @@ public:
     static void Destroy(hkBufferedStreamReader::Self *self);
     static void Destroy_ea1581690(hkBufferedStreamReader::Self *self);
     static void Construct(hkBufferedStreamReader::Self *self, hkStreamReader::Self *a2, hkMemoryAllocator::Self *a3);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkBufferedStreamReader::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int skip(A1 a1, A2 a2) { return hkBufferedStreamReader::skip(g4_arg_cast<hkBufferedStreamReader::Self *>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkBufferedStreamReader::Self *>::value && g4_can_pass<A2, hkMemUtil::Self *>::value && g4_can_pass<A3, signed int>::value)), int>::type = 0> static inline int peek(A1 a1, A2 a2, A3 a3) { return hkBufferedStreamReader::peek(g4_arg_cast<hkBufferedStreamReader::Self *>(a1), g4_arg_cast<hkMemUtil::Self *>(a2), g4_arg_cast<signed int>(a3)); }
 };
 
 // hkMemoryStreamReader (29A-2: sizeof=28, dsize=25, align=4; _ZTV 0x20b1160 (56B, 12 slots))
@@ -1121,7 +1103,6 @@ public:
     static hkStreamWriter::Self * isBuffered(hkStreamWriter::Self *self);
     static void Destroy(hkStreamWriter::Self *self);
     static void Destroy_ea158a5b0(hkStreamWriter::Self *self);
-    template <typename A1, typename A2> static inline hkStreamWriter::Self * isBuffered(A1 a1, A2) { return hkStreamWriter::isBuffered(g4_arg_cast<hkStreamWriter::Self *>(a1)); }
 };
 
 // hkArrayStreamWriter (29A-2: sizeof=24, dsize=24, align=4; _ZTV 0x2097a80 (60B, 13 slots))
@@ -1147,9 +1128,6 @@ public:
     static int clear(hkArrayStreamWriter::Self *self);
     static uint32_t * seek(uint32_t *a1, int a2, int a3, int a4);
     static void Destroy_ea1589b00(hkArrayStreamWriter::Self *self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkArrayStreamWriter::Self *>::value)), int>::type = 0> static inline void Destroy_ea1589b00(A1 a1) { hkArrayStreamWriter::Destroy_ea1589b00(g4_arg_cast<hkArrayStreamWriter::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkArrayStreamWriter::Self *>::value)), int>::type = 0> static inline int clear(A1 a1) { return hkArrayStreamWriter::clear(g4_arg_cast<hkArrayStreamWriter::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline uint32_t * seek(A1 a1, A2 a2, A3 a3, A4 a4) { return hkArrayStreamWriter::seek(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 };
 
 // hkBufferedStreamWriter (29A-2: sizeof=28, dsize=25, align=4; _ZTV 0x2096f60 (56B, 12 slots))
@@ -1181,7 +1159,6 @@ public:
     static void Destroy(hkMemoryAllocator::Self **self);
     static void Destroy_ea1551070(hkMemoryAllocator::Self **self);
     static int * seek(int *a1, hkBufferedStreamWriter::Self *a2, int a3, int a4);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkBufferedStreamWriter::Self *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> static inline hkBufferedStreamWriter::Self * isOk(A1 a1, A2 a2) { return hkBufferedStreamWriter::isOk(g4_arg_cast<hkBufferedStreamWriter::Self *>(a1), g4_arg_cast<uint32_t *>(a2)); }
 };
 
 template <typename T, T Poly>
@@ -1239,7 +1216,6 @@ public:
         static void Construct(uint32_t *a1, int a2, hkString::Self *a3, int a4);
         static int advance(hkFileSystem::Iterator::Self *self);
         static bool nameAcceptable(hkFileSystem::Iterator::Self *self, const char *a2);
-        template <typename A1, typename A2, typename A3> static inline bool nameAcceptable(A1 a1, A2 a2, A3) { return hkFileSystem::Iterator::nameAcceptable(g4_arg_cast<hkFileSystem::Iterator::Self *>(a1), g4_arg_cast<const char *>(a2)); }
         // hkFileSystem::Iterator::Impl (29A-1: sizeof=8, dsize=8, align=4; _ZTV 0x20969e0 (32B, 6 slots))
         class Impl : public hkReferencedObject {
         public:
@@ -1359,8 +1335,6 @@ public:
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkOArchive::Self *>::value && g4_can_pass<A2, float>::value)), int>::type = 0> static inline uint8_t * writeFloat32(A1 a1, A2 a2) { return hkOArchive::writeFloat32(g4_arg_cast<hkOArchive::Self *>(a1), g4_arg_cast<float>(a2)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkOArchive::Self *>::value && g4_can_pass<A2, const void *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int writeRaw(A1 a1, A2 a2, A3 a3) { return hkOArchive::writeRaw(g4_arg_cast<hkOArchive::Self *>(a1), g4_arg_cast<const void *>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkOArchive::Self *>::value && g4_can_pass<A2, char>::value)), int>::type = 0> static inline int write8(A1 a1, A2 a2) { return hkOArchive::write8(g4_arg_cast<hkOArchive::Self *>(a1), g4_arg_cast<char>(a2)); }
-    template <typename A1, typename A2, typename A3> static inline int write8(A1 a1, A2 a2, A3) { return hkOArchive::write8(g4_arg_cast<hkOArchive::Self *>(a1), g4_arg_cast<char>(a2)); }
-    template <typename A1, typename A2, typename A3, typename A4> static inline int write8(A1 a1, A2 a2, A3, A4) { return hkOArchive::write8(g4_arg_cast<hkOArchive::Self *>(a1), g4_arg_cast<char>(a2)); }
 };
 
 // hkOffsetOnlyStreamWriter (29A-2: sizeof=16, dsize=16, align=4; _ZTV 0x20b10e0 (56B, 12 slots))
@@ -1383,8 +1357,6 @@ public:
     static void Destroy(hkOffsetOnlyStreamWriter::Self *self);
     static void Destroy_ea1a868f0(hkOffsetOnlyStreamWriter::Self *self);
     static void Construct(hkOffsetOnlyStreamWriter::Self *self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkOffsetOnlyStreamWriter::Self *>::value)), int>::type = 0> static inline hkOffsetOnlyStreamWriter::Self * seekTellSupported(A1 a1) { return hkOffsetOnlyStreamWriter::seekTellSupported(g4_arg_cast<hkOffsetOnlyStreamWriter::Self *>(a1)); }
-    template <typename A1, typename A2> static inline int tell(A1 a1, A2) { return hkOffsetOnlyStreamWriter::tell(g4_arg_cast<hkOffsetOnlyStreamWriter::Self *>(a1)); }
 };
 
 // hkOstream (29A-2: sizeof=12, dsize=12, align=4; _ZTV 0x2096ea8 (28B, 5 slots))
@@ -1418,9 +1390,7 @@ public:
     static inline int opShl(int a1, double a2) { return opShl(a1, static_cast<float>(a2)); }
     static int opShl_ea1550050(int a1, int64_t a2);
     static int opShl_ea15500e0(int a1, uint64_t a2);
-    static int printf(hkOstream::Self *self, char *a2, ...);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!g4_can_pass<A1, hkOstream::Self *>::value, int>::type = 0> static inline int printf(A1 a1, A2 a2, A3 a3) { return hkOstream::printf(g4_arg_cast<hkOstream::Self *>(a1), g4_arg_cast<char *>(a2), a3); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!g4_can_pass<A1, hkOstream::Self *>::value, int>::type = 0> static inline int printf(A1 a1, A2 a2, A3 a3, A4 a4) { return hkOstream::printf(g4_arg_cast<hkOstream::Self *>(a1), g4_arg_cast<char *>(a2), a3, a4); }
+    static int printf(hkOstream::Self *self, const char *a2, ...);
     static hkOstream::Self * opShl(hkOstream::Self *a1, float *a2);
     static hkOstream::Self * opShl(hkOstream::Self *a1, double *a2);
     static hkOstream::Self * opShl_ea15502a0(hkOstream::Self *a1, float *a2);
@@ -1435,11 +1405,8 @@ public:
     static int write(hkOstream::Self *self, const char *a2, int a3);
     static int setStreamWriter(hkOstream::Self *self, hkStreamWriter::Self *a2);
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkOstream::Self *>::value && g4_can_pass<A2, const char *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int write(A1 a1, A2 a2, A3 a3) { return hkOstream::write(g4_arg_cast<hkOstream::Self *>(a1), g4_arg_cast<const char *>(a2), g4_arg_cast<int>(a3)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkOstream::Self *>::value && g4_can_pass<A2, hkStreamWriter::Self *>::value) || (g4_can_pass<A1, hkOstream::Self *>::value && g4_can_pass<A2, const char *>::value) || (g4_can_pass<A1, hkOstream::Self *>::value && g4_can_pass<A2, hkMemoryTrack::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2) { hkOstream::Construct(g4_arg_cast<hkOstream::Self *>(a1), g4_arg_cast<hkStreamWriter::Self *>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkOstream::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkOstream::Destroy(g4_arg_cast<hkOstream::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, hkString::Self *>::value && g4_can_pass<A3, size_t>::value && g4_can_pass<A4, char>::value)), int>::type = 0> static inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4) { return hkOstream::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<hkString::Self *>(a2), g4_arg_cast<size_t>(a3), g4_arg_cast<char>(a4)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char *>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, char>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, hkString::Self *>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, int16_t>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, uint16_t>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, float *>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, const char **>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, float>::value)), int>::type = 0> static inline int opShl(A1 a1, A2 a2) { return hkOstream::opShl(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkOstream::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> static inline int printf(A1 a1, A2 a2) { return hkOstream::printf(g4_arg_cast<hkOstream::Self *>(a1), g4_arg_cast<char *>(a2)); }
     static inline hkOstream::Self * opShl(int a1, int a2) { return hkOstream::opShl(reinterpret_cast<hkOstream::Self *>(uintptr_t(a1)), a2); }
 };
 
@@ -1510,9 +1477,6 @@ public:
         template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkStackTracer::CallTree::Self *>::value && g4_can_pass<A2, const hkStackTracer::CallTree::Self *>::value)), int>::type = 0> static inline hkStackTracer::CallTree::Self * Construct(A1 a1, A2 a2) { return hkStackTracer::CallTree::Construct(g4_arg_cast<hkStackTracer::CallTree::Self *>(a1), g4_arg_cast<const hkStackTracer::CallTree::Self *>(a2)); }
         template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkStackTracer::CallTree::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkStackTracer::CallTree::Destroy(g4_arg_cast<hkStackTracer::CallTree::Self *>(a1)); }
         template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkStackTracer::CallTree::Self *>::value && g4_can_pass<A2, const unsigned int *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int insertCallStack(A1 a1, A2 a2, A3 a3) { return hkStackTracer::CallTree::insertCallStack(g4_arg_cast<hkStackTracer::CallTree::Self *>(a1), g4_arg_cast<const unsigned int *>(a2), g4_arg_cast<int>(a3)); }
-        template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkStackTracer::CallTree::Self *>::value && g4_can_pass<A2, hkStackTracer::CallTree::Self *>::value)), int>::type = 0> static inline hkStackTracer::CallTree::Self * swap(A1 a1, A2 a2) { return hkStackTracer::CallTree::swap(g4_arg_cast<hkStackTracer::CallTree::Self *>(a1), g4_arg_cast<hkStackTracer::CallTree::Self *>(a2)); }
-        template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkStackTracer::CallTree::Self *>::value)), int>::type = 0> static inline int quit(A1 a1) { return hkStackTracer::CallTree::quit(g4_arg_cast<hkStackTracer::CallTree::Self *>(a1)); }
-        template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkStackTracer::CallTree::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int releaseCallStack(A1 a1, A2 a2) { return hkStackTracer::CallTree::releaseCallStack(g4_arg_cast<hkStackTracer::CallTree::Self *>(a1), g4_arg_cast<int>(a2)); }
     };
     static void operator delete(void *p, size_t nbytes); // HK_MEMORY_ROUTER_BLOCKFREE
     virtual ~hkStackTracer(); // [0..1] D1=0x1561760 D0=0x15617b0
@@ -1563,7 +1527,6 @@ public:
     static int tell(hkSubStreamWriter::Self *self);
     static void Destroy(hkSubStreamWriter::Self *self);
     static void Destroy_ea18a09a0(hkSubStreamWriter::Self *self);
-    template <typename A1, typename A2, typename A3, typename A4> static inline int tell(A1 a1, A2, A3, A4) { return hkSubStreamWriter::tell(g4_arg_cast<hkSubStreamWriter::Self *>(a1)); }
 };
 
 // hkThreadMemory (29A-3: sizeof=296, dsize=296, align=4; _ZTV 0x20975e0 (64B, 14 slots))
@@ -1676,8 +1639,6 @@ public:
     static uint32_t * newNamedNode(hkTrackerTypeTreeCache::Self *a1, int a2, hkString::Self *a3, char a4);
     static uint32_t * newNamedNode(hkTrackerTypeTreeCache::Self *a1, int a2, int a3);
     static int clear(hkTrackerTypeTreeCache::Self *self);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline uint32_t * newNode(A1 a1, A2 a2) { return hkTrackerTypeTreeCache::newNode(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkTrackerTypeTreeCache::Self *>::value && g4_can_pass<A2, hkString::Self *>::value)), int>::type = 0> static inline int newText(A1 a1, A2 a2) { return hkTrackerTypeTreeCache::newText(g4_arg_cast<hkTrackerTypeTreeCache::Self *>(a1), g4_arg_cast<hkString::Self *>(a2)); }
 };
 
 // hkTrackerLayoutCalculator (29A-4: sizeof=64, dsize=64, align=4; _ZTV 0x20b1308 (28B, 5 slots))
@@ -1712,9 +1673,6 @@ public:
     static void calcMemberNames(hkTrackerLayoutCalculator::Self *a1, hkTrackerTypeTreeNode::Self *a2, hkStringBuf::Self *a3, int *a4, hkMemoryAllocator::Self *a5);
     static int calcMemberNames(hkTrackerLayoutCalculator::Self *a1, hkTrackerTypeTreeNode::Self *a2, int *a3, hkMemoryAllocator::Self *a4);
     static int flattenTypes(hkTrackerLayoutCalculator::Self *self);
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, hkTrackerLayoutCalculator::Self *>::value && g4_can_pass<A2, hkTrackerTypeTreeNode::Self *>::value && g4_can_pass<A3, hkStringBuf::Self *>::value && g4_can_pass<A4, int *>::value && g4_can_pass<A5, hkMemoryAllocator::Self *>::value)), int>::type = 0> static inline void calcMemberNames(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { hkTrackerLayoutCalculator::calcMemberNames(g4_arg_cast<hkTrackerLayoutCalculator::Self *>(a1), g4_arg_cast<hkTrackerTypeTreeNode::Self *>(a2), g4_arg_cast<hkStringBuf::Self *>(a3), g4_arg_cast<int *>(a4), g4_arg_cast<hkMemoryAllocator::Self *>(a5)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkTrackerLayoutCalculator::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int *>::value)), int>::type = 0> static inline int getReferences(A1 a1, A2 a2, A3 a3) { return hkTrackerLayoutCalculator::getReferences(g4_arg_cast<hkTrackerLayoutCalculator::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, hkTrackerLayoutCalculator::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int *>::value && g4_can_pass<A5, int *>::value)), int>::type = 0> static inline int getReferencesRecursive(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkTrackerLayoutCalculator::getReferencesRecursive(g4_arg_cast<hkTrackerLayoutCalculator::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int *>(a4), g4_arg_cast<int *>(a5)); }
 };
 
 // hkTrackerArrayLayoutHandler (29A-4: sizeof=8, dsize=8, align=4; _ZTV 0x20b1540 (36B, 7 slots))

@@ -404,12 +404,8 @@ public:
     static int onRegisterSceneNodeCompileInternal(Self *self, const void *a2);
     static uint32_t *Construct(uint32_t *a1, uint32_t **a2);
     template <typename... A> static inline void Destroy(A...) {}
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, const void *>::value)), int>::type = 0>
-    static inline auto onRegisterSceneNodeCompileInternal(A1 a1, A2 a2) { return onRegisterSceneNodeCompileInternal(g4_arg_cast<Self *>(a1), g4_arg_cast<const void *>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto onRegisterSceneNodeCompileInternal(A1 a1, A2 a2, Extra1, ExtraRest...) { return onRegisterSceneNodeCompileInternal(g4_arg_cast<Self *>(a1), g4_arg_cast<const void *>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline auto onRegisterSceneNodeInternal(A1 a1) { return onRegisterSceneNodeInternal(g4_arg_cast<Self *>(a1)); }
-    template <typename A1, typename Extra1, typename... ExtraRest> static inline auto onRegisterSceneNodeInternal(A1 a1, Extra1, ExtraRest...) { return onRegisterSceneNodeInternal(g4_arg_cast<Self *>(a1)); }
 
     CRegisterProxySceneNode() = default;
     ~CRegisterProxySceneNode() override;
@@ -798,10 +794,6 @@ public:
     static uint32_t *getSceneNodeFromType(uint32_t *a1, Self *a2, int a3);
 
     // Preserved legacy template shims
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
-    static inline int getRenderingLayer(A1 a1) { return getRenderingLayer(g4_arg_cast<Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
-    static inline bool definitelyHaveRelativeTransformation(A1 a1) { return definitelyHaveRelativeTransformation(g4_arg_cast<Self *>(a1)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0>
     static inline void serializeAttributes(A1 a1, A2 a2, A3 a3) { serializeAttributes(g4_arg_cast<Self *>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<uint32_t *>(a3)); }
     template <typename A1, typename A2, typename A3> static inline int getSceneNodeFromName(A1 a1, A2 a2, A3) { return getSceneNodeFromName(g4_arg_cast<void *>(a1), g4_arg_cast<const char *>(a2)); }
@@ -832,19 +824,14 @@ public:
     template <typename A1> static inline void onChangedSceneManager(A1 a1) { reinterpret_cast<ISceneNode *>(g4_arg_cast<void *>(a1))->ISceneNode::onChangedSceneManager(); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline auto getRelativeTransformation(A1 a1) { return getRelativeTransformation(g4_arg_cast<Self *>(a1)); }
-    template <typename A1, typename Extra1, typename... ExtraRest> static inline auto getRelativeTransformation(A1 a1, Extra1, ExtraRest...) { return getRelativeTransformation(g4_arg_cast<Self *>(a1)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, Self *>::value && g4_can_pass<A3, int>::value)), int>::type = 0>
     static inline auto getSceneNodeFromUID(A1 a1, A2 a2, A3 a3) { return getSceneNodeFromUID(g4_arg_cast<Self *>(a1), g4_arg_cast<Self *>(a2), g4_arg_cast<int>(a3)); }
-    template <typename A1, typename A2, typename A3, typename Extra1, typename... ExtraRest> static inline auto getSceneNodeFromUID(A1 a1, A2 a2, A3 a3, Extra1, ExtraRest...) { return getSceneNodeFromUID(g4_arg_cast<Self *>(a1), g4_arg_cast<Self *>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0>
     static inline auto setRenderingLayer(A1 a1, A2 a2) { return setRenderingLayer(g4_arg_cast<Self *>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto setRenderingLayer(A1 a1, A2 a2, Extra1, ExtraRest...) { return setRenderingLayer(g4_arg_cast<Self *>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, const glitch::core::quaternion::Self *>::value)), int>::type = 0>
     static inline auto setRotation(A1 a1, A2 a2) { return setRotation(g4_arg_cast<Self *>(a1), g4_arg_cast<const glitch::core::quaternion::Self *>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto setRotation(A1 a1, A2 a2, Extra1, ExtraRest...) { return setRotation(g4_arg_cast<Self *>(a1), g4_arg_cast<const glitch::core::quaternion::Self *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, float *>::value)), int>::type = 0>
     static inline auto setScale(A1 a1, A2 a2) { return setScale(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<float *>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto setScale(A1 a1, A2 a2, Extra1, ExtraRest...) { return setScale(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<float *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, float *>::value)), int>::type = 0>
     static inline auto setPosition(A1 a1, A2 a2) { return setPosition(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<float *>(a2)); }
 
@@ -1006,14 +993,9 @@ public:
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t **>::value)), int>::type = 0>
     static inline uint32_t *setActiveCamera(A1 a1, A2 a2) { return setActiveCamera(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t **>(a2)); }
     template <typename... Args> static inline int addShadowReceiverTarget(Args... a) { return g4_recovered_call<int, 2>(&g4r_f66ac0, a...); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0>
-    static inline int readUserData(A1 a1, A2 a2, A3 a3, A4 a4) { return readUserData(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, ISceneNode::Self **>::value)), int>::type = 0>
     static inline int getSceneNodesFromType(A1 a1, A2 a2, A3 a3, A4 a4) { return getSceneNodesFromType(g4_arg_cast<void *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<void *>(a3), g4_arg_cast<ISceneNode::Self **>(a4)); }
     template <typename... A> static inline int registerIKAnimator(A... a) { return g4_recovered_call<int, 2>(&g4r_f6a910, a...); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value)), int>::type = 0>
-    static inline auto deserializeAttributes(A1 a1, A2 a2) { return deserializeAttributes(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto deserializeAttributes(A1 a1, A2 a2, Extra1, ExtraRest...) { return deserializeAttributes(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2)); }
 
     CSceneManager() = default;
     ~CSceneManager() override;                                                              // [0..1]
@@ -1069,7 +1051,6 @@ public:
     static inline int Construct(A1 a1, A2 a2) { return Construct(g4_arg_cast<Self *>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline auto getBoundingBox(A1 a1) { return getBoundingBox(g4_arg_cast<Self *>(a1)); }
-    template <typename A1, typename Extra1, typename... ExtraRest> static inline auto getBoundingBox(A1 a1, Extra1, ExtraRest...) { return getBoundingBox(g4_arg_cast<Self *>(a1)); }
 
     CEmptySceneNode() = default;
     ~CEmptySceneNode() override;                                              // (= default)
@@ -1110,8 +1091,6 @@ public:
     static char *getBoundingBox(Self *self);
     static Self *clone(Self *self);
     static int onAnimate(Self *self);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0>
-    static inline int removeSwappableItem(A1 a1, A2 a2) { return removeSwappableItem(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 
     CStreamingSceneNode() = default;
     ~CStreamingSceneNode() override;                                          // (derived-only cleanup)
@@ -1195,15 +1174,12 @@ public:
     static int onAnimate(Self **self, float a2);
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, SLodNode *>::value)), int>::type = 0>
     static inline int updateLODNodes(A1 a1, A2 a2) { return updateLODNodes(g4_arg_cast<Self *>(a1), g4_arg_cast<SLodNode *>(a2)); }
-    template <typename A1, typename A2, typename A3, typename A4> static inline Self *clone(A1 a1, A2, A3, A4) { return clone(g4_arg_cast<Self *>(a1)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, float *>::value && g4_can_pass<A4, SLodNode *>::value)), int>::type = 0>
     static inline float *updateLOD(A1 a1, A2 a2, A3 a3, A4 a4) { return updateLOD(g4_arg_cast<Self *>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<float *>(a3), g4_arg_cast<SLodNode *>(a4)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline auto getBoundingBox(A1 a1) { return getBoundingBox(g4_arg_cast<Self *>(a1)); }
-    template <typename A1, typename Extra1, typename... ExtraRest> static inline auto getBoundingBox(A1 a1, Extra1, ExtraRest...) { return getBoundingBox(g4_arg_cast<Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline auto onRegisterSceneNodeCompileInternal(A1 a1) { return onRegisterSceneNodeCompileInternal(g4_arg_cast<Self *>(a1)); }
-    template <typename A1, typename Extra1, typename... ExtraRest> static inline auto onRegisterSceneNodeCompileInternal(A1 a1, Extra1, ExtraRest...) { return onRegisterSceneNodeCompileInternal(g4_arg_cast<Self *>(a1)); }
 
     CLODSceneNode() = default;
     ~CLODSceneNode() override;                                                // (derived-only cleanup)
@@ -1232,10 +1208,8 @@ public:
     static int onRegisterSceneNodeInternal(Self *self, const void *a2);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline auto getBoundingBox(A1 a1) { return getBoundingBox(g4_arg_cast<Self *>(a1)); }
-    template <typename A1, typename Extra1, typename... ExtraRest> static inline auto getBoundingBox(A1 a1, Extra1, ExtraRest...) { return getBoundingBox(g4_arg_cast<Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, ICullingDataConsumer *>::value)), int>::type = 0>
     static inline auto getCullingData(A1 a1, A2 a2) { return getCullingData(g4_arg_cast<Self *>(a1), g4_arg_cast<ICullingDataConsumer *>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto getCullingData(A1 a1, A2 a2, Extra1, ExtraRest...) { return getCullingData(g4_arg_cast<Self *>(a1), g4_arg_cast<ICullingDataConsumer *>(a2)); }
 
     CSkyBoxSceneNode() = default;
     ~CSkyBoxSceneNode() override;                                             // (derived-only cleanup)
@@ -1268,10 +1242,8 @@ public:
     static Self *getMaterial(Self *self, const uint8_t *a2, int a3);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline auto getBoundingBox(A1 a1) { return getBoundingBox(g4_arg_cast<Self *>(a1)); }
-    template <typename A1, typename Extra1, typename... ExtraRest> static inline auto getBoundingBox(A1 a1, Extra1, ExtraRest...) { return getBoundingBox(g4_arg_cast<Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, ICullingDataConsumer *>::value)), int>::type = 0>
     static inline auto getCullingData(A1 a1, A2 a2) { return getCullingData(g4_arg_cast<Self *>(a1), g4_arg_cast<ICullingDataConsumer *>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto getCullingData(A1 a1, A2 a2, Extra1, ExtraRest...) { return getCullingData(g4_arg_cast<Self *>(a1), g4_arg_cast<ICullingDataConsumer *>(a2)); }
 
     CSkyCubeSceneNode() = default;
     ~CSkyCubeSceneNode() override;                                            // (derived-only cleanup)
@@ -1308,9 +1280,6 @@ public:
     static void Destroy(Self *self, volatile int32_t **a2);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline int Destroy(A1 a1) { Destroy(g4_arg_cast<Self *>(a1)); return 0; }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, volatile int32_t **>::value)), int>::type = 0>
-    static inline int Destroy(A1 a1, A2 a2) { Destroy(g4_arg_cast<Self *>(a1), g4_arg_cast<volatile int32_t **>(a2)); return 0; }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline int Destroy(A1 a1, A2 a2, Extra1, ExtraRest...) { Destroy(g4_arg_cast<Self *>(a1), g4_arg_cast<volatile int32_t **>(a2)); return 0; }
 
     CSkyDomeSceneNode() = default;
     ~CSkyDomeSceneNode() override;                                            // (derived-only cleanup)
@@ -1371,13 +1340,8 @@ public:
     static long double getHeight(Self *self, float a2, float a3);
     static void Destroy(Self *self);
     static void Destroy(Self *self, volatile int32_t **a2);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0>
-    static inline int setRotationPivot(A1 a1, A2 a2) { return setRotationPivot(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline int Destroy(A1 a1) { Destroy(g4_arg_cast<Self *>(a1)); return 0; }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, volatile int32_t **>::value)), int>::type = 0>
-    static inline int Destroy(A1 a1, A2 a2) { Destroy(g4_arg_cast<Self *>(a1), g4_arg_cast<volatile int32_t **>(a2)); return 0; }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline int Destroy(A1 a1, A2 a2, Extra1, ExtraRest...) { Destroy(g4_arg_cast<Self *>(a1), g4_arg_cast<volatile int32_t **>(a2)); return 0; }
 
     CTerrainSceneNode() = default;
     ~CTerrainSceneNode() override;                                            // (derived-only cleanup)
@@ -1481,10 +1445,8 @@ public:
     static void serializeAttributes(ISceneNode::Self *a1, int *a2, uint32_t *a3);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline auto getAutomaticCulling(A1 a1) { return getAutomaticCulling(g4_arg_cast<Self *>(a1)); }
-    template <typename A1, typename Extra1, typename... ExtraRest> static inline auto getAutomaticCulling(A1 a1, Extra1, ExtraRest...) { return getAutomaticCulling(g4_arg_cast<Self *>(a1)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, ISceneNode::Self *>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0>
     static inline int serializeAttributes(A1 a1, A2 a2, A3 a3) { serializeAttributes(g4_arg_cast<ISceneNode::Self *>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<uint32_t *>(a3)); return 0; }
-    template <typename A1, typename A2, typename A3, typename Extra1, typename... ExtraRest> static inline int serializeAttributes(A1 a1, A2 a2, A3 a3, Extra1, ExtraRest...) { serializeAttributes(g4_arg_cast<ISceneNode::Self *>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<uint32_t *>(a3)); return 0; }
 
     CMeshSceneNode() = default;
     ~CMeshSceneNode() override;                                               // (derived-only cleanup)
@@ -1521,7 +1483,6 @@ public:
     static int onRegisterSceneNodeInternal(Self *self, const void *a2);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline auto getTransformedBoundingBox(A1 a1) { return getTransformedBoundingBox(g4_arg_cast<Self *>(a1)); }
-    template <typename A1, typename Extra1, typename... ExtraRest> static inline auto getTransformedBoundingBox(A1 a1, Extra1, ExtraRest...) { return getTransformedBoundingBox(g4_arg_cast<Self *>(a1)); }
 
     CShadowProjectionSceneNode() = default;
     ~CShadowProjectionSceneNode() override;                                   // (derived-only cleanup)
@@ -1599,7 +1560,6 @@ public:
     static Self *setBiasFactor(Self *self, float a2);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline auto getBoundingBox(A1 a1) { return getBoundingBox(g4_arg_cast<Self *>(a1)); }
-    template <typename A1, typename Extra1, typename... ExtraRest> static inline auto getBoundingBox(A1 a1, Extra1, ExtraRest...) { return getBoundingBox(g4_arg_cast<Self *>(a1)); }
 
     CShadowVolumeSceneNode() = default;
     ~CShadowVolumeSceneNode() override;                                       // (derived-only cleanup)
@@ -1645,7 +1605,6 @@ public:
     static int32_t renderInternal(Self *self, char *a2);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline auto getBoundingBox(A1 a1) { return getBoundingBox(g4_arg_cast<Self *>(a1)); }
-    template <typename A1, typename Extra1, typename... ExtraRest> static inline auto getBoundingBox(A1 a1, Extra1, ExtraRest...) { return getBoundingBox(g4_arg_cast<Self *>(a1)); }
 
     CShadowVolumeStaticSceneNode() = default;
     ~CShadowVolumeStaticSceneNode() override;                                 // (derived-only cleanup)
@@ -1695,7 +1654,6 @@ public:
     static int getCullingData(Self *self, ICullingDataConsumer *a2);
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, ICullingDataConsumer *>::value)), int>::type = 0>
     static inline auto getCullingData(A1 a1, A2 a2) { return getCullingData(g4_arg_cast<Self *>(a1), g4_arg_cast<ICullingDataConsumer *>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto getCullingData(A1 a1, A2 a2, Extra1, ExtraRest...) { return getCullingData(g4_arg_cast<Self *>(a1), g4_arg_cast<ICullingDataConsumer *>(a2)); }
 
     IBillboardSceneNode() = default;
     ~IBillboardSceneNode() override;                                          // (= default)
@@ -1723,8 +1681,6 @@ public:
     static Self *getMaterial(Self *self, const uint8_t *a2);
     static volatile int32_t *renderInternal(Self *self, volatile int32_t *a2);
     static int setMaterial(int a1, glitch::video::CMaterial::Self **a2);
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, float *>::value && g4_can_pass<A6, float *>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, int>::value)), int>::type = 0>
-    static inline volatile int32_t *Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { return Construct(g4_arg_cast<int *>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<float *>(a5), g4_arg_cast<float *>(a6), g4_arg_cast<int>(a7), g4_arg_cast<int>(a8)); }
     template <typename A1> static inline int getMaterialCount(A1 a1) { return reinterpret_cast<CBillboardSceneNode *>(g4_arg_cast<void *>(a1))->CBillboardSceneNode::getMaterialCount(); }
     template <typename A1> static inline int getType(A1 a1) { return reinterpret_cast<CBillboardSceneNode *>(g4_arg_cast<void *>(a1))->CBillboardSceneNode::getType(); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, float *>::value)), int>::type = 0>
@@ -1738,22 +1694,14 @@ public:
     template <typename A1, typename Extra1, typename... ExtraRest> static inline auto getAutomaticCulling(A1 a1, Extra1, ExtraRest...) { return getAutomaticCulling(g4_arg_cast<Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline auto getBoundingBox(A1 a1) { return getBoundingBox(g4_arg_cast<Self *>(a1)); }
-    template <typename A1, typename Extra1, typename... ExtraRest> static inline auto getBoundingBox(A1 a1, Extra1, ExtraRest...) { return getBoundingBox(g4_arg_cast<Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, ICullingDataConsumer *>::value)), int>::type = 0>
     static inline auto getCullingData(A1 a1, A2 a2) { return getCullingData(g4_arg_cast<Self *>(a1), g4_arg_cast<ICullingDataConsumer *>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto getCullingData(A1 a1, A2 a2, Extra1, ExtraRest...) { return getCullingData(g4_arg_cast<Self *>(a1), g4_arg_cast<ICullingDataConsumer *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, const uint8_t *>::value)), int>::type = 0>
     static inline auto getMaterial(A1 a1, A2 a2) { return getMaterial(g4_arg_cast<Self *>(a1), g4_arg_cast<const uint8_t *>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto getMaterial(A1 a1, A2 a2, Extra1, ExtraRest...) { return getMaterial(g4_arg_cast<Self *>(a1), g4_arg_cast<const uint8_t *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, const void *>::value)), int>::type = 0>
     static inline auto onRegisterSceneNodeInternal(A1 a1, A2 a2) { return onRegisterSceneNodeInternal(g4_arg_cast<Self *>(a1), g4_arg_cast<const void *>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto onRegisterSceneNodeInternal(A1 a1, A2 a2, Extra1, ExtraRest...) { return onRegisterSceneNodeInternal(g4_arg_cast<Self *>(a1), g4_arg_cast<const void *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, volatile int32_t *>::value)), int>::type = 0>
     static inline auto renderInternal(A1 a1, A2 a2) { return renderInternal(g4_arg_cast<Self *>(a1), g4_arg_cast<volatile int32_t *>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto renderInternal(A1 a1, A2 a2, Extra1, ExtraRest...) { return renderInternal(g4_arg_cast<Self *>(a1), g4_arg_cast<volatile int32_t *>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, glitch::video::CMaterial::Self **>::value)), int>::type = 0>
-    static inline auto setMaterial(A1 a1, A2 a2) { return setMaterial(g4_arg_cast<int>(a1), g4_arg_cast<glitch::video::CMaterial::Self **>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto setMaterial(A1 a1, A2 a2, Extra1, ExtraRest...) { return setMaterial(g4_arg_cast<int>(a1), g4_arg_cast<glitch::video::CMaterial::Self **>(a2)); }
 
     CBillboardSceneNode() = default;
     ~CBillboardSceneNode() override;                                          // (derived-only cleanup)
@@ -1866,22 +1814,12 @@ public:
     static Self *setProjectionMatrix(Self *self, const glitch::core::CMatrix4<float> *a2, bool a3);
     static void recalculateProjectionMatrix(Self *self);
     static int recalculateMatrices(Self *self);
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, glitch::IObject::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, float *>::value && g4_can_pass<A4, uint32_t *>::value && g4_can_pass<A5, char>::value)), int>::type = 0>
-    static inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return Construct(g4_arg_cast<glitch::IObject::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<float *>(a3), g4_arg_cast<uint32_t *>(a4), g4_arg_cast<char>(a5)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
-    static inline int recalculateMatrices(A1 a1) { return recalculateMatrices(g4_arg_cast<Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
-    static inline auto isInputReceiverEnabled(A1 a1) { return isInputReceiverEnabled(g4_arg_cast<Self *>(a1)); }
-    template <typename A1, typename Extra1, typename... ExtraRest> static inline auto isInputReceiverEnabled(A1 a1, Extra1, ExtraRest...) { return isInputReceiverEnabled(g4_arg_cast<Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline auto onChangedSceneManager(A1 a1) { return onChangedSceneManager(g4_arg_cast<Self *>(a1)); }
-    template <typename A1, typename Extra1, typename... ExtraRest> static inline auto onChangedSceneManager(A1 a1, Extra1, ExtraRest...) { return onChangedSceneManager(g4_arg_cast<Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, const void *>::value)), int>::type = 0>
     static inline auto onRegisterSceneNodeInternal(A1 a1, A2 a2) { return onRegisterSceneNodeInternal(g4_arg_cast<Self *>(a1), g4_arg_cast<const void *>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto onRegisterSceneNodeInternal(A1 a1, A2 a2, Extra1, ExtraRest...) { return onRegisterSceneNodeInternal(g4_arg_cast<Self *>(a1), g4_arg_cast<const void *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, bool>::value)), int>::type = 0>
     static inline auto setInputReceiverEnabled(A1 a1, A2 a2) { return setInputReceiverEnabled(g4_arg_cast<Self *>(a1), g4_arg_cast<bool>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto setInputReceiverEnabled(A1 a1, A2 a2, Extra1, ExtraRest...) { return setInputReceiverEnabled(g4_arg_cast<Self *>(a1), g4_arg_cast<bool>(a2)); }
 
     CCameraSceneNode() = default;
     ~CCameraSceneNode() override;                                             // (= default)
@@ -2056,8 +1994,6 @@ public:
     static char *Construct(uint32_t *a1, int a2, int *a3);
     static int getTypeFromName(Self *self, char *s);
     static Self *addSceneNode(Self *self, Self *a2, ISceneNode::Self *a3);
-    template <typename A1, typename A2, typename A3, typename A4>
-    static inline char *Construct(A1 a1, A2 a2, A3 a3, A4) { return Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3)); }
 
     CDefaultSceneNodeFactory() = default;
     ~CDefaultSceneNodeFactory() override;
@@ -2170,9 +2106,6 @@ public:
     static int *getTriangles(Self *self, glitch::core::triangle3d<float> *a2, int a3, int *a4, const glitch::core::CMatrix4<float> *a5);
     static uint32_t *getTriangles(uint32_t *a1, uint8_t *a2, int a3, uint32_t *a4, float *a5, uint32_t *a6);
     static uint32_t *getTriangles(uint32_t *a1, uint8_t *a2, int a3, uint32_t *a4, float *a5, const uint32_t *a6);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
-    static inline auto getTriangleCount(A1 a1) { return getTriangleCount(g4_arg_cast<Self *>(a1)); }
-    template <typename A1, typename Extra1, typename... ExtraRest> static inline auto getTriangleCount(A1 a1, Extra1, ExtraRest...) { return getTriangleCount(g4_arg_cast<Self *>(a1)); }
 
     CTerrainTriangleSelector() = default;
     ~CTerrainTriangleSelector() override;

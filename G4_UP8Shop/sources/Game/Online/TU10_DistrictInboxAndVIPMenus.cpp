@@ -2287,7 +2287,7 @@ size_t sub_77CBC0(int *a1, uint32_t *a2)
 // Function: sub_77CD50  (binary VA: 0x77cd50)
 // Original: sub_77CD50
 // ----------------------------------------------------------------------------
-int sub_77CD50(int a1, char *a2, int a3, int a4, int a5, gameswf::ASValue::Self *a6, int *a7, char a8, int a9)
+int sub_77CD50(int a1, const char *a2, int a3, int a4, int a5, gameswf::ASValue::Self *a6, int *a7, char a8, int a9)
 {
   int v10;
   int v11;
@@ -51322,7 +51322,7 @@ int sub_7E2D40(int *a1, uint8_t *a2, int a3, int a4, int a5, uint8_t a6, gameswf
 // Function: sub_7E2EE0  (binary VA: 0x7e2ee0)
 // Original: sub_7E2EE0
 // ----------------------------------------------------------------------------
-int sub_7E2EE0(int *a1, char *s, int a3, int a4, int a5, char a6, gameswf::ASValue::Self *a7)
+int sub_7E2EE0(int *a1, const char *s, int a3, int a4, int a5, char a6, gameswf::ASValue::Self *a7)
 {
   uint32_t *v7;
   char *v8;
@@ -53748,7 +53748,7 @@ int sub_7E5D80(void *a1_ptr, void ***a2)
 // Function: sub_7E5E50  (binary VA: 0x7e5e50)
 // Original: sub_7E5E50
 // ----------------------------------------------------------------------------
-bool sub_7E5E50(int a1, char *s2)
+bool sub_7E5E50(int a1, const char *s2)
 {
   const char *s1;
 

@@ -504,7 +504,6 @@ public:
     static int Init(grapher::ActorIncrement::Self *self);
     static grapher::ActorContext::Self * Event(grapher::ActorIncrement::Self *self, int a2, grapher::ActorContext::Self *a3);
     static void (**Construct(::grapher::ActorIncrement::Self *self, unsigned int a2))(::grapher::ActorIncrement::Self *);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorIncrement::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, grapher::ActorContext::Self *>::value)), int>::type = 0> static inline grapher::ActorContext::Self * Event(A1 a1, A2 a2, A3 a3) { return grapher::ActorIncrement::Event(g4_arg_cast<grapher::ActorIncrement::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<grapher::ActorContext::Self *>(a3)); }
 };
 
 // ActorPrint (_ZTV 0x2094788, 11 slots, sizeof == 52, align == 4)
@@ -523,8 +522,6 @@ public:
     static int Event(grapher::ActorPrint::Self *self, int a2, grapher::ActorContext::Self *a3);
     static int Init(grapher::ActorPrint::Self *self);
     static void (**Construct(::grapher::ActorPrint::Self *self, unsigned int a2))(::grapher::ActorPrint::Self *);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorPrint::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { grapher::ActorPrint::Destroy(g4_arg_cast<grapher::ActorPrint::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorPrint::Self *>::value)), int>::type = 0> static inline void Destroy_ea13ae870(A1 a1) { grapher::ActorPrint::Destroy_ea13ae870(g4_arg_cast<grapher::ActorPrint::Self *>(a1)); }
 };
 
 // ActorRandomNumber (_ZTV 0x20947c8, 11 slots, sizeof == 52, align == 4)

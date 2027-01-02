@@ -2054,7 +2054,7 @@ int gameswf::ASDisplayObjectContainer::hasWorldTransform(gameswf::ASDisplayObjec
 // ----------------------------------------------------------------------------
 int gameswf::ASDisplayObjectContainer::removeChild(gameswf::ASDisplayObjectContainer::Self *self, gameswf::Character::Self *a2)
 {
-  gameswf::DisplayList::removeDisplayObject((gameswf::ASDisplayObjectContainer::Self *)((char *)self + 212), a2);
+  gameswf::DisplayList::removeDisplayObject((gameswf::DisplayList::Self *)((char *)self + 212), a2);
   return gameswf::Character::invalidateBitmapCache(self);
 }
 

@@ -145,7 +145,6 @@ public:
     static void Destroy_ea11a9720(Json::StyledWriter::Self *self);
     static Self *Construct(Self *self);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Json::StyledWriter::Self *>::value)), int>::type = 0> static inline auto Construct(A1 a1) { return ::Json::StyledWriter::Construct(g4_arg_cast<Json::StyledWriter::Self *>(a1)); }
-    template <typename A1, typename Extra1, typename... ExtraRest> static inline auto Construct(A1 a1, Extra1, ExtraRest...) { return ::Json::StyledWriter::Construct(g4_arg_cast<Json::StyledWriter::Self *>(a1)); }
 
     G4VectorRaw     childValues_;    // +0x04..+0x0f (12 B)
     G4CowStringSlot document_;       // +0x10

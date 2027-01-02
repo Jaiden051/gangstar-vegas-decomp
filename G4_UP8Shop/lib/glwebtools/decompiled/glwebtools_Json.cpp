@@ -1314,7 +1314,7 @@ int glwebtools::Json::Value::size(glwebtools::Json::Value::Self *self)
 // Function: glwebtools::Json::Value::opIndex  (binary VA: 0x13f6c90)
 // Original: glwebtools::Json::Value::operator[]
 // ----------------------------------------------------------------------------
-void * glwebtools::Json::Value::opIndex(glwebtools::Json::Value::Self *self, unsigned int a2)
+void * glwebtools::Json::Value::opIndex(const glwebtools::Json::Value::Self *self, unsigned int a2)
 {
   int v3;
   int v4;
@@ -1325,8 +1325,6 @@ void * glwebtools::Json::Value::opIndex(glwebtools::Json::Value::Self *self, uns
 
   if ( *((uint8_t *)self + 8) == 0 )
     return &glwebtools::Json::Value::null_value;
-  if ( *((uint8_t *)self + 8) == 7 && a2 >= 0x10000u )
-    return glwebtools::Json::Value::opIndex(self, (const char **)(uintptr_t)a2);
   glwebtools::Json::Value::CZString::Construct((glwebtools::Json::Value::CZString::Self *)v8, a2);
   v3 = *(uint32_t *)(*(uint32_t *)self + 8);
   v6 = *(uint32_t *)self + 4;
@@ -1378,7 +1376,7 @@ bool glwebtools::Json::Value::isValidIndex(glwebtools::Json::Value::Self *self, 
 // Function: glwebtools::Json::Value::opIndex  (binary VA: 0x13f6dc0)
 // Original: glwebtools::Json::Value::operator[]
 // ----------------------------------------------------------------------------
-void * glwebtools::Json::Value::opIndex(glwebtools::Json::Value::Self *self, const char *a2)
+void * glwebtools::Json::Value::opIndex(const glwebtools::Json::Value::Self *self, const char *a2)
 {
   return (void *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_13f6dc0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }
@@ -1387,7 +1385,7 @@ void * glwebtools::Json::Value::opIndex(glwebtools::Json::Value::Self *self, con
 // Function: glwebtools::Json::Value::opIndex  (binary VA: 0x13f6ec0)
 // Original: glwebtools::Json::Value::operator[]
 // ----------------------------------------------------------------------------
-void * glwebtools::Json::Value::opIndex(glwebtools::Json::Value::Self *a1, const char **a2)
+void * glwebtools::Json::Value::opIndex(const glwebtools::Json::Value::Self *a1, const char **a2)
 {
   return glwebtools::Json::Value::opIndex(a1, *a2);
 }
@@ -1398,7 +1396,7 @@ void * glwebtools::Json::Value::opIndex(glwebtools::Json::Value::Self *a1, const
 // ----------------------------------------------------------------------------
 bool glwebtools::Json::Value::isMember(glwebtools::Json::Value::Self *self, char *a2)
 {
-  return (uintptr_t *)(intptr_t)(glwebtools::Json::Value::opIndex(self, a2)) != &glwebtools::Json::Value::null_value;
+  return (uintptr_t *)(intptr_t)(glwebtools::Json::Value::opIndex((const glwebtools::Json::Value::Self *)self, (const char *)a2)) != &glwebtools::Json::Value::null_value;
 }
 
 // ----------------------------------------------------------------------------
@@ -5092,7 +5090,7 @@ void glwebtools::Json::StyledStreamWriter::writeValue(glwebtools::Json::StyledSt
         v3 = (const char **)v34;
         while ( 1 )
         {
-          v4 = (const glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(a2, v3);
+          v4 = (const glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(a2, (const char **)v3);
           glwebtools::Json::StyledStreamWriter::writeCommentBeforeValue(self, v4);
           glwebtools::Json::valueToQuotedString((glwebtools::Json::Self *)&v32, (char *)*v3);
           glwebtools::Json::StyledStreamWriter::writeWithIndent(self, (uint32_t *)(&v32));
@@ -5202,7 +5200,7 @@ bool glwebtools::Json::StyledStreamWriter::isMultineArray(glwebtools::Json::Styl
       return result;
     while ( 1 )
     {
-      v9 = (glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(a2, v7);
+      v9 = (glwebtools::Json::Value::Self *)glwebtools::Json::Value::opIndex(a2, (unsigned int)v7);
       if ( (uint8_t)glwebtools::Json::Value::isArray(v9) != 0
         || (isObject = glwebtools::Json::Value::isObject(v9), result = false, isObject != 0) )
       {

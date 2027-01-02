@@ -8326,7 +8326,7 @@ static uint32_t *g4_hk_fn_1831400()
     nullptr,
     0,
     0);
-  hkpMountedBallGun::Construct(&v1, 0);
+  hkpMountedBallGun::Construct((int)(uintptr_t)&v1, 0);
   (&hkpMountedBallGunTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpMountedBallGun"));
   (&hkpMountedBallGunTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_18313B0));
   (&hkpMountedBallGunTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_1831390));
@@ -8421,7 +8421,7 @@ static uint32_t *g4_hk_fn_1834D00()
     nullptr,
     0,
     0);
-  hkpGravityGun::Construct(&v1, 0);
+  hkpGravityGun::Construct((int)(uintptr_t)&v1, 0);
   (&hkpGravityGunTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpGravityGun"));
   (&hkpGravityGunTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_1834CB0));
   (&hkpGravityGunTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_1834C90));
@@ -9837,7 +9837,7 @@ static uint32_t *g4_hk_fn_1869040()
     nullptr,
     0,
     2u);
-  hkpVehicleInstance::Construct(&v1, 0);
+  hkpVehicleInstance::Construct((uint32_t *)&v1, 0);
   (&hkpVehicleInstanceTypeInfo)[1] = ((uint32_t)(uintptr_t)("!hkpVehicleInstance"));
   (&hkpVehicleInstanceTypeInfo)[2] = ((uint32_t)(uintptr_t)(g4_hk_fn_1868EC0));
   (&hkpVehicleInstanceTypeInfo)[3] = ((uint32_t)(uintptr_t)(g4_hk_fn_1868EA0));

@@ -223,7 +223,7 @@ namespace glitch {
     glitch::io::Self * createWriteFile(glitch::io::Self *self, glf::CrcChecker::Self *a2, bool a3, bool a4);
     glitch::io::Self * createMemoryReadFile(glitch::io::Self *self, void *a2, int a3, char *a4, bool a5);
     glitch::io::Self * createLimitReadFile(glitch::io::Self *self, char *a2, volatile int32_t **a3, char *a4);
-    glitch::io::Self * createReadFile(glitch::io::Self *self, char *a2);
+    glitch::io::Self * createReadFile(glitch::io::Self *self, const char *a2);
     glitch::io::Self * createIXMLReader(glitch::io::Self *self, const boost::intrusive_ptr<glitch::io::IReadFile> *a2);
     glitch::io::Self * createIXMLReaderUTF8(glitch::io::Self *self, const boost::intrusive_ptr<glitch::io::IReadFile> *a2);
   } // namespace io
@@ -236,23 +236,12 @@ void sub_8AFBA0(glitch::io::CZipReader::Self *a1);
 void sub_E924F0(glitch::io::CZipReader::Self *self, unsigned int poolSize);
 namespace glitch { namespace io {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::io::Self *>::value) || (g4_can_pass<A1, int>::value)), int>::type = 0> inline int createIrrXMLReaderUTF16(A1 a1) { return glitch::io::createIrrXMLReaderUTF16(g4_arg_cast<glitch::io::Self *>(a1)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::io::Self *>::value)), int>::type = 0> inline int createIrrXMLReaderUTF16_eae93ba0(A1 a1) { return glitch::io::createIrrXMLReaderUTF16_eae93ba0(g4_arg_cast<glitch::io::Self *>(a1)); }
 } }
 namespace glitch { namespace io {
   template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, glitch::io::Self *>::value && g4_can_pass<A2, void *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, char *>::value && g4_can_pass<A5, bool>::value)), int>::type = 0> inline glitch::io::Self * createMemoryReadFile(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return glitch::io::createMemoryReadFile(g4_arg_cast<glitch::io::Self *>(a1), g4_arg_cast<void *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<char *>(a4), g4_arg_cast<bool>(a5)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::io::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> inline glitch::io::Self * createReadFile(A1 a1, A2 a2) { return glitch::io::createReadFile(g4_arg_cast<glitch::io::Self *>(a1), g4_arg_cast<char *>(a2)); }
 } }
 namespace glitch { namespace io {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::io::Self *>::value && g4_can_pass<A2, const boost::intrusive_ptr<glitch::video::ITexture::Self> *>::value && g4_can_pass<A3, glitch::video::CTextureManager::Self **>::value)), int>::type = 0> inline glitch::io::Self * toString(A1 a1, A2 a2, A3 a3) { return glitch::io::toString(g4_arg_cast<glitch::io::Self *>(a1), g4_arg_cast<const boost::intrusive_ptr<glitch::video::ITexture::Self> *>(a2), g4_arg_cast<glitch::video::CTextureManager::Self **>(a3)); }
 } }
-namespace glitch { namespace io { namespace CXMLReaderImpl_char_io_IXMLBase_c7aab1 {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::io::CXMLReaderImpl<char, glitch::io::IXMLBase> *>::value && g4_can_pass<A2, glitch::io::IFileReadCallBack::Self *>::value)), int>::type = 0> inline int readFile(A1 a1, A2 a2) { return glitch::io::CXMLReaderImpl_char_io_IXMLBase_c7aab1::readFile(g4_arg_cast<glitch::io::CXMLReaderImpl<char, glitch::io::IXMLBase> *>(a1), g4_arg_cast<glitch::io::IFileReadCallBack::Self *>(a2)); }
-} } }
-namespace glitch { namespace io { namespace CXMLReaderImpl_unsigned_short_io_IXMLBa_8d8a8e {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::io::CXMLReaderImpl<unsigned short, glitch::io::IXMLBase> *>::value && g4_can_pass<A2, glitch::io::IFileReadCallBack::Self *>::value)), int>::type = 0> inline int readFile(A1 a1, A2 a2) { return glitch::io::CXMLReaderImpl_unsigned_short_io_IXMLBa_8d8a8e::readFile(g4_arg_cast<glitch::io::CXMLReaderImpl<unsigned short, glitch::io::IXMLBase> *>(a1), g4_arg_cast<glitch::io::IFileReadCallBack::Self *>(a2)); }
-} } }
 
-namespace glitch { namespace io { namespace CXMLReaderImpl_unsigned_long_io_IXMLBas_c15f3d {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::io::CXMLReaderImpl<unsigned long, glitch::io::IXMLBase> *>::value && g4_can_pass<A2, glitch::io::IFileReadCallBack::Self *>::value)), int>::type = 0> inline int readFile(A1 a1, A2 a2) { return glitch::io::CXMLReaderImpl_unsigned_long_io_IXMLBas_c15f3d::readFile(g4_arg_cast<glitch::io::CXMLReaderImpl<unsigned long, glitch::io::IXMLBase> *>(a1), g4_arg_cast<glitch::io::IFileReadCallBack::Self *>(a2)); }
-} } }
 

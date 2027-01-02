@@ -824,7 +824,7 @@ int hkString::sprintf(hkString::Self *self, char *format, ...)
 // Function: hkString::strCmp  (binary VA: 0x157ef40)
 // Original: hkString::strCmp
 // ----------------------------------------------------------------------------
-int hkString::strCmp(hkString::Self *self, char *s2)
+int hkString::strCmp(hkString::Self *self, const char *s2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_157ef40)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)s2);
 }
@@ -5013,7 +5013,7 @@ hkBsdSocket::Self * hkBsdSocket::pollForNewClient(hkBsdSocket::Self *self)
     v3,
     (uint16_t)__builtin_rotateright16(v2, 8));
   hkErrStream::Construct((hkErrStream::Self *)v13, (hkString::Self *)v21, 512);
-  hkOstream::opShl(v13, &v17);
+  hkOstream::opShl((int)(uintptr_t)v13, (const char **)&v17);
   hkError::messageReport(
     (hkError::Self *)0xFFFFFFFF,
     (int)(uintptr_t)(v21),
@@ -7039,7 +7039,7 @@ int hkSimdInt_128_cf2f01::setUnsignedDiv(hkSimdInt<128> *self, const hkSimdInt<1
 // Function: hkSimdInt_256_cd9042::countLeadingZeros  (binary VA: 0x15e7070)
 // Original: hkSimdInt<256>::countLeadingZeros
 // ----------------------------------------------------------------------------
-int hkSimdInt_256_cd9042::countLeadingZeros(hkSimdInt<256> *self)
+int hkSimdInt_256_cd9042::countLeadingZeros(const hkSimdInt<256> *self)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_15e7070)((uint32_t)(uintptr_t)self);
 }

@@ -126,7 +126,6 @@ public:
         static int addShapeKeyBatch(hkpBreakableMaterial::ShapeKeyCollector::Self *self, const unsigned int *a2, int a3);
         static int addContiguousShapeKeyRange(hkpBreakableMaterial::ShapeKeyCollector::Self *self, unsigned int a2, int a3);
         static void Destroy_ea1731330(hkpBreakableMaterial::ShapeKeyCollector::Self *self);
-        template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpBreakableMaterial::ShapeKeyCollector::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkpBreakableMaterial::ShapeKeyCollector::Destroy(g4_arg_cast<hkpBreakableMaterial::ShapeKeyCollector::Self *>(a1)); }
     };
     ~hkpBreakableMaterial() override; // [0] D1=0x1731250
     virtual int32_t vslot_05_createInverseMapping(const void *a0); // [5] 0x1731180
@@ -175,8 +174,6 @@ public:
         static hkpBreakableMultiMaterial::InverseMapping::Self * Construct(hkpBreakableMultiMaterial::InverseMapping::Self *self);
         static uint32_t * Construct(uint32_t *a1);
         static void * staticClass();
-        template <typename A1, typename A2> static inline void Destroy(A1 a1, A2) { hkpBreakableMultiMaterial::InverseMapping::Destroy(g4_arg_cast<hkpBreakableMultiMaterial::InverseMapping::Self *>(a1)); }
-        template <typename A1, typename A2, typename A3> static inline void Destroy(A1 a1, A2, A3) { hkpBreakableMultiMaterial::InverseMapping::Destroy(g4_arg_cast<hkpBreakableMultiMaterial::InverseMapping::Self *>(a1)); }
         template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpBreakableMultiMaterial::InverseMapping::Self *>::value) || (g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> static inline hkpBreakableMultiMaterial::InverseMapping::Self * Construct(A1 a1) { return hkpBreakableMultiMaterial::InverseMapping::Construct(g4_arg_cast<hkpBreakableMultiMaterial::InverseMapping::Self *>(a1)); }
     };
     struct InverseMappingDescriptor {
@@ -201,10 +198,8 @@ public:
     static int findSubMaterial(hkpBreakableMultiMaterial::Self *self, const hkpBreakableMaterial::Self *a2);
     static const hkcdShape::Self * createInverseMapping(hkpBreakableMultiMaterial::Self *self, const hkcdShape::Self *a2);
     static void * staticClass();
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, hkpBreakableMultiMaterial::Self *>::value && std::is_same<A2, const hkcdShape::Self *>::value), int>::type = 0> static inline const hkcdShape::Self * createInverseMapping(A1 a1, A2 a2) { return hkpBreakableMultiMaterial::createInverseMapping(g4_arg_cast<hkpBreakableMultiMaterial::Self *>(a1), g4_arg_cast<const hkcdShape::Self *>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> static inline uint32_t * Construct(A1 a1) { return hkpBreakableMultiMaterial::Construct(g4_arg_cast<uint32_t *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpBreakableMultiMaterial::Self *>::value && g4_can_pass<A2, const hkpBreakableMultiMaterial::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2) { hkpBreakableMultiMaterial::Construct(g4_arg_cast<hkpBreakableMultiMaterial::Self *>(a1), g4_arg_cast<const hkpBreakableMultiMaterial::Self *>(a2)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline uint32_t * Construct(A1 a1, A2 a2, A3 a3) { return hkpBreakableMultiMaterial::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3)); }
 };
 
 // hkpConstraintData (32B-2: sizeof=12, dsize=12, align=4; _ZTV17hkpConstraintData @ 0x209d2a0, 108B, 25 slots)
@@ -257,7 +252,6 @@ public:
     static uint32_t * getConstraintInfoUtil(unsigned int a1, int a2, uint32_t *a3);
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, const void *>::value && g4_can_pass<A2, void *>::value)), int>::type = 0> static inline void *getSolverResults(A1 a1, A2 a2) { return hkpConstraintData::getSolverResults(g4_arg_cast<const void *>(a1), g4_arg_cast<void *>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> static inline uint32_t * Construct(A1 a1) { return hkpConstraintData::Construct(g4_arg_cast<uint32_t *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, unsigned int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0> static inline uint32_t * getConstraintInfoUtil(A1 a1, A2 a2, A3 a3) { return hkpConstraintData::getConstraintInfoUtil(g4_arg_cast<unsigned int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3)); }
 };
 
 // hkpConstraintListener (32B-1: sizeof=4, dsize=4, align=4; _ZTV21hkpConstraintListener @ 0x209ec60, 40B, 8 slots)
@@ -387,9 +381,6 @@ public:
     static void markForWriteImpl();
     static void checkReadWrite();
     static void checkReadOnly();
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline uint32_t * editProperty(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpWorldObject::editProperty(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpWorldObject::Self *>::value)), int>::type = 0> static inline int lockProperty(A1 a1) { return hkpWorldObject::lockProperty(g4_arg_cast<hkpWorldObject::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpWorldObject::Self *>::value)), int>::type = 0> static inline pthread_mutex_t * unlockProperty(A1 a1) { return hkpWorldObject::unlockProperty(g4_arg_cast<hkpWorldObject::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2) { hkpWorldObject::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2, A3 a3) { hkpWorldObject::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char>(a3)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline void addProperty(A1 a1, A2 a2, A3 a3, A4 a4) { hkpWorldObject::addProperty(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }

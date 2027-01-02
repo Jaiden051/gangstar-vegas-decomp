@@ -491,7 +491,7 @@ glwebtools::Self * iap::RuleSet::write(iap::RuleSet::Self *self, glwebtools::Jso
 // Function: iap::RuleSet::GetRule  (binary VA: 0x1535900)
 // Original: iap::RuleSet::GetRule
 // ----------------------------------------------------------------------------
-int iap::RuleSet::GetRule(iap::RuleSet::Self *self, char *a2, iap::Rule::Self *a3)
+int iap::RuleSet::GetRule(iap::RuleSet::Self *self, const char *a2, iap::Rule::Self *a3)
 {
   char *v3;
   const char *Name;

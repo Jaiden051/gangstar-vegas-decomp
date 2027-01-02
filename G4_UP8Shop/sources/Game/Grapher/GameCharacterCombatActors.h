@@ -648,7 +648,6 @@ public:
     static int Destroy_ea838d10(grapher::ActorBase::Self *a1);
     static int CreateInstance_eabc83a0(int a1, int a2, int a3);
     template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterToggleFlee::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int CreateInstance_eabc83a0(A1 a1, A2 a2, A3 a3) { return ActorGameCharacterToggleFlee::CreateInstance_eabc83a0(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> static inline int Destroy(A1 a1) { return ActorGameCharacterToggleFlee::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 };
 
@@ -671,7 +670,6 @@ public:
     static int Destroy_ea838cb0(grapher::ActorBase::Self *a1);
     template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameCharacterToggleScripted::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> static inline int Destroy(A1 a1) { return ActorGameCharacterToggleScripted::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int CreateInstance_eabc8580(A1 a1, A2 a2, A3 a3) { return ActorGameCharacterToggleScripted::CreateInstance_eabc8580(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 };
 
 // ActorGameCharacterToggleUseCover (VT 0x205c908 (11 sl), sizeof == 52, align == 4)

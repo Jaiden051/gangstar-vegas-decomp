@@ -34627,7 +34627,7 @@ unsigned int sub_76C3C0(void *a1_raw)
     do
     {
       v14 = (glf::Thread::Self *)opNew(0x28u);
-      glf::TaskThreadImpl::ConstructLegacy(v14);
+      glf::TaskThreadImpl::ConstructLegacy(reinterpret_cast<glf::TaskThreadImpl::Self *>(v14));
       *(uint32_t *)v14 = ((uint32_t)(uintptr_t)&off_2059F98);
       *((uint8_t *)v14 + 36) = 0;
       glf::Thread::SetCoreAffinity(v14, -1);

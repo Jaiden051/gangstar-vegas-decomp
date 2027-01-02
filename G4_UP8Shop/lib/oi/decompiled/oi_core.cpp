@@ -3191,7 +3191,7 @@ int oi::BillingMethod::GetType(oi::BillingMethod::Self *self)
 // Function: oi::BillingMethod::GetItemPrices  (binary VA: 0x1543150)
 // Original: oi::BillingMethod::GetItemPrices
 // ----------------------------------------------------------------------------
-char * oi::BillingMethod::GetItemPrices(oi::BillingMethod::Self *self)
+char * oi::BillingMethod::GetItemPrices(const oi::BillingMethod::Self *self)
 {
   return (char *)self + 20;
 }
@@ -3200,7 +3200,7 @@ char * oi::BillingMethod::GetItemPrices(oi::BillingMethod::Self *self)
 // Function: oi::BillingMethod::GetItemRegularPrices  (binary VA: 0x1543160)
 // Original: oi::BillingMethod::GetItemRegularPrices
 // ----------------------------------------------------------------------------
-char * oi::BillingMethod::GetItemRegularPrices(oi::BillingMethod::Self *self)
+char * oi::BillingMethod::GetItemRegularPrices(const oi::BillingMethod::Self *self)
 {
   return (char *)self + 36;
 }

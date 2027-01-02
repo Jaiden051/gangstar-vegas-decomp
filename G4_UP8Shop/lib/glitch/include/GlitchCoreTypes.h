@@ -138,7 +138,6 @@ public:
     static glitch::scene::CPVSDatabaseManager::Self *initialize(glitch::IDevice::Self *self);
     template <typename A1, typename A2, typename A3, typename A4, typename A5> static inline int isExitRequested(A1, A2, A3, A4, A5) { return glitch::IDevice::isExitRequested(); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::IDevice::Self *>::value)), int>::type = 0> static inline auto initialize(A1 a1) { return ::glitch::IDevice::initialize(g4_arg_cast<glitch::IDevice::Self *>(a1)); }
-    template <typename A1, typename Extra1, typename... ExtraRest> static inline auto initialize(A1 a1, Extra1, ExtraRest...) { return ::glitch::IDevice::initialize(g4_arg_cast<glitch::IDevice::Self *>(a1)); }
 };
 
 class CGlfDevice : public IDevice {
@@ -219,7 +218,6 @@ public:
     static void Destroy_eacef360(glitch::ILogger::Self *self);
     static int logf(int a1, int a2, int a3, ...);
     template <typename... Args> static inline int logf(int a1, int a2, const char *a3, Args...) { (void)a1; (void)a2; (void)a3; return 0; }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int logf(A1 a1, A2 a2, A3 a3) { return glitch::ILogger::logf(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 };
 
 class CLogger : public ILogger {
@@ -482,9 +480,7 @@ public:
     static int buildPlanar(int a1, float *a2, float *a3, float *a4);
     static int build(int **a1, float *a2, float *a3, int a4);
     static Self *Construct(Self *self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::core::CQuickHull3D::Self *>::value)), int>::type = 0> static inline void Destroy_eaf66070(A1 a1) { glitch::core::CQuickHull3D::Destroy_eaf66070(g4_arg_cast<glitch::core::CQuickHull3D::Self *>(a1)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, float *>::value && g4_can_pass<A3, float *>::value && g4_can_pass<A4, float *>::value)), int>::type = 0> static inline int buildPlanar(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::core::CQuickHull3D::buildPlanar(g4_arg_cast<int>(a1), g4_arg_cast<float *>(a2), g4_arg_cast<float *>(a3), g4_arg_cast<float *>(a4)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::core::CQuickHull3D::Self *>::value)), int>::type = 0> static inline int getEdgeCount(A1 a1) { return glitch::core::CQuickHull3D::getEdgeCount(g4_arg_cast<glitch::core::CQuickHull3D::Self *>(a1)); }
 };
 
 class CVertexMerger : public glitch::IReferenceCounted {
@@ -516,8 +512,6 @@ public:
 
         static void Destroy(glitch::core::IStatic3DTree::ICostFunction::Self *self);
         static void Destroy_eaf76980(glitch::core::IStatic3DTree::ICostFunction::Self *self);
-        template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::core::IStatic3DTree::ICostFunction::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { glitch::core::IStatic3DTree::ICostFunction::Destroy(g4_arg_cast<glitch::core::IStatic3DTree::ICostFunction::Self *>(a1)); }
-        template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::core::IStatic3DTree::ICostFunction::Self *>::value)), int>::type = 0> static inline void Destroy_eaf76980(A1 a1) { glitch::core::IStatic3DTree::ICostFunction::Destroy_eaf76980(g4_arg_cast<glitch::core::IStatic3DTree::ICostFunction::Self *>(a1)); }
     };
 
     class CBuildOptions {
@@ -533,7 +527,6 @@ public:
         static glitch::core::IStatic3DTree::CBuildOptions::Self * Construct(glitch::core::IStatic3DTree::CBuildOptions::Self *self);
         static void Destroy(glitch::core::IStatic3DTree::CBuildOptions::Self *self);
         static void Destroy_eaf76950(glitch::core::IStatic3DTree::CBuildOptions::Self *self);
-        template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::core::IStatic3DTree::CBuildOptions::Self *>::value)), int>::type = 0> static inline void Destroy_eaf76950(A1 a1) { glitch::core::IStatic3DTree::CBuildOptions::Destroy_eaf76950(g4_arg_cast<glitch::core::IStatic3DTree::CBuildOptions::Self *>(a1)); }
     };
 
     IStatic3DTree() = default;

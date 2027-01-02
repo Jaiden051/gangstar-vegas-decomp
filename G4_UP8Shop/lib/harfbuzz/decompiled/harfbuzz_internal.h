@@ -890,8 +890,6 @@ template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_ca
 inline int ssl2_write(A1 a1, A2 a2, A3 a3) { return ssl2_write(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 
 int ssl23_write_bytes(uint32_t *a1);
-template <typename A1, typename std::enable_if<!g4_can_pass<A1, uint32_t *>::value, int>::type = 0>
-inline int ssl23_write_bytes(A1 a1) { return ssl23_write_bytes(g4_arg_cast<uint32_t *>(a1)); }
 
 int ssl23_read_bytes(uint32_t *a1, unsigned int a2);
 template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, unsigned int>::value), int>::type = 0>
@@ -914,20 +912,12 @@ template <typename A1, typename A2, typename A3, typename A4, typename A5, typen
 inline int inflate_table(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return inflate_table(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int *>(a4), g4_arg_cast<unsigned int *>(a5), g4_arg_cast<uint16_t *>(a6)); }
 
 int tr_init(int a1);
-template <typename A1, typename std::enable_if<!g4_can_pass<A1, int>::value, int>::type = 0>
-inline int tr_init(A1 a1) { return tr_init(g4_arg_cast<int>(a1)); }
 
 int tr_stored_block(int a1, int a2, int a3, int a4);
-template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value), int>::type = 0>
-inline int tr_stored_block(A1 a1, A2 a2, A3 a3, A4 a4) { return tr_stored_block(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 
 int tr_align(int a1);
-template <typename A1, typename std::enable_if<!g4_can_pass<A1, int>::value, int>::type = 0>
-inline int tr_align(A1 a1) { return tr_align(g4_arg_cast<int>(a1)); }
 
 int tr_flush_block(int a1, int a2, int a3, int a4);
-template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value), int>::type = 0>
-inline int tr_flush_block(A1 a1, A2 a2, A3 a3, A4 a4) { return tr_flush_block(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 
 int zcalloc(int a1, int a2, int a3);
 int zcfree(int a1, int a2);

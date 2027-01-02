@@ -33,16 +33,6 @@ namespace boost {
       struct Self { uint8_t opaque[256]; };
       void Destroy(boost::exception_detail::error_info_injector<boost::system::system_error::Self> *self);
       void thunk_Destroy(boost::exception_detail::error_info_injector<boost::system::system_error::Self> *self);
-      template <typename A1, typename A2>
-      inline void thunk_Destroy(A1 a1, A2) {
-        boost::exception_detail::error_info_injector_system_system_error_04458a::thunk_Destroy(
-            g4_arg_cast<boost::exception_detail::error_info_injector<boost::system::system_error::Self> *>(a1));
-      }
-      template <typename A1, typename A2, typename A3, typename A4>
-      inline void thunk_Destroy(A1 a1, A2, A3, A4) {
-        boost::exception_detail::error_info_injector_system_system_error_04458a::thunk_Destroy(
-            g4_arg_cast<boost::exception_detail::error_info_injector<boost::system::system_error::Self> *>(a1));
-      }
     } // namespace error_info_injector_system_system_error_04458a
   } // namespace exception_detail
 } // namespace boost

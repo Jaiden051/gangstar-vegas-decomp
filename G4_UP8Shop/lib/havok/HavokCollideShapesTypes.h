@@ -39,7 +39,6 @@ public:
     static void Destroy_ea16bbdc0(hkpShapeBase::Self *self);
     static void * staticClass();
     static void (**ConstructLegacy(int a1, int a2))(::hkpShapeBase::Self *) __asm__("_ZN12hkpShapeBase12hkpShapeBaseEii");
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**ConstructLegacy(A1 a1, A2 a2))(::hkpShapeBase::Self *) { return ConstructLegacy(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename A2, typename A3> static inline int weldContactPoint(A1, A2, A3) { return hkpShapeBase::weldContactPoint(); }
 };
 
@@ -61,7 +60,6 @@ public:
     static void Destroy_ea16992e0(hkpShape::Self *self);
     static uint32_t * castRayBundle(uint32_t *a1, uint32_t *a2, int *a3, int a4, int *a5);
     static void (**ConstructLegacy(int a1, int a2))(::hkpShape::Self *) __asm__("_ZN8hkpShape8hkpShapeEii");
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**ConstructLegacy(A1 a1, A2 a2))(::hkpShape::Self *) { return ConstructLegacy(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 };
 
 // NO_ZTV abstract base: hkpSphereRepShape (sizeof=16, dsize=16, align=4)
@@ -88,7 +86,6 @@ public:
     static hkLifoAllocator::Self * castAabbImpl(hkpBvTreeShape::Self *self, const hkAabb::Self *a2, const hkVector4f::Self *a3, hkpAabbCastCollector::Self *a4, int a5, int a6, int a7, int a8, hkLifoAllocator::Self **a9, int a10, char *a11);
     static void * staticClass();
     static void (**ConstructLegacy(int a1, int a2))(::hkpBvTreeShape::Self *) __asm__("_ZN14hkpBvTreeShape14hkpBvTreeShapeEii");
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**ConstructLegacy(A1 a1, A2 a2))(::hkpBvTreeShape::Self *) { return ConstructLegacy(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 };
 
 // hkMoppBvTreeShapeBase (32A-1: sizeof=48, dsize=48, x86_align=16 (Phase2 align=4); _ZTV21hkMoppBvTreeShapeBase @ 0x209b0e0, 100B, 23 slots)
@@ -138,7 +135,6 @@ public:
     static void Destroy_ea169fef0(hkpConvexShape::Self *self);
     static int getSize();
     static void (**ConstructLegacy(int a1, int a2))(::hkpConvexShape::Self *) __asm__("_ZN14hkpConvexShape14hkpConvexShapeEii");
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**ConstructLegacy(A1 a1, A2 a2))(::hkpConvexShape::Self *) { return ConstructLegacy(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 };
 
 // hkpBoxShape (32A-1: sizeof=48, dsize=48, x86_align=16 (Phase2 align=4); _ZTV11hkpBoxShape @ 0x209b320, 92B, 21 slots)
@@ -175,8 +171,6 @@ public:
     static void Construct(hkpBoxShape::Self *self, const hkVector4f::Self *a2, float a3);
     static const hkVector4f::Self * setHalfExtents(hkpBoxShape::Self *self, const hkVector4f::Self *a2);
     static void (**Construct(int a1, int a2))(hkpBoxShape::Self * self);
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**Construct(A1 a1, A2 a2))(hkpBoxShape::Self * self) { return Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpBoxShape::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value)), int>::type = 0> static inline const hkVector4f::Self * setHalfExtents(A1 a1, A2 a2) { return hkpBoxShape::setHalfExtents(g4_arg_cast<hkpBoxShape::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2)); }
 };
 
 // hkpBreakableShape (32A-1: sizeof=16, dsize=16, align=4; _ZTV17hkpBreakableShape @ 0x209fa58, 28B, 5 slots)
@@ -277,16 +271,8 @@ public:
     static hkpConvexVerticesShape::Self * setPlaneEquations(hkpConvexVerticesShape::Self *self, const hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *a2);
     static void Construct(hkpConvexVerticesConnectivity::Self *a1, hkpConvexVerticesConnectivity::Self *a2, int a3);
     template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, hkpConvexVerticesShape::Self *>::value && std::is_same<A2, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>::value), int>::type = 0> static inline hkArrayUtil::Self * getOriginalVertices(A1 a1, A2 a2) { return hkpConvexVerticesShape::getOriginalVertices(g4_arg_cast<hkpConvexVerticesShape::Self *>(a1), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(a2)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkpConvexVerticesShape::Self *>::value && g4_can_pass<A2, const hkTransformf::Self *>::value && g4_can_pass<A3, float>::value && g4_can_pass<A4, hkAabb::Self *>::value)), int>::type = 0> static inline const hkTransformf::Self * getAabb(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpConvexVerticesShape::getAabb(g4_arg_cast<hkpConvexVerticesShape::Self *>(a1), g4_arg_cast<const hkTransformf::Self *>(a2), g4_arg_cast<float>(a3), g4_arg_cast<hkAabb::Self *>(a4)); }
     template <typename A1, typename A2, typename A3, typename A4> static inline int getSize(A1, A2, A3, A4) { return hkpConvexVerticesShape::getSize(); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkpConvexVerticesShape::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline hkpConvexVerticesShape::Self * Construct(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpConvexVerticesShape::Construct(g4_arg_cast<hkpConvexVerticesShape::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<int>(a4)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpConvexVerticesShape::Self *>::value)), int>::type = 0> static inline char * getPlaneEquations(A1 a1) { return hkpConvexVerticesShape::getPlaneEquations(g4_arg_cast<hkpConvexVerticesShape::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpConvexVerticesShape::Self *>::value && g4_can_pass<A2, const hkpConvexVerticesConnectivity::Self *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int setConnectivity(A1 a1, A2 a2, A3 a3) { return hkpConvexVerticesShape::setConnectivity(g4_arg_cast<hkpConvexVerticesShape::Self *>(a1), g4_arg_cast<const hkpConvexVerticesConnectivity::Self *>(a2), g4_arg_cast<int>(a3)); }
     static void (**Construct( int a1, int a2))(hkpConvexVerticesShape::Self * self);
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**Construct(A1 a1, A2 a2))(hkpConvexVerticesShape::Self * self) { return Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpConvexVerticesShape::Self *>::value && g4_can_pass<A2, hkVector4f::Self *>::value)), int>::type = 0> static inline hkVector4f::Self * getCentre(A1 a1, A2 a2) { return hkpConvexVerticesShape::getCentre(g4_arg_cast<hkpConvexVerticesShape::Self *>(a1), g4_arg_cast<hkVector4f::Self *>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpConvexVerticesShape::Self *>::value && g4_can_pass<A2, hkSphere::Self *>::value)), int>::type = 0> static inline hkSphere::Self * getCollisionSpheres(A1 a1, A2 a2) { return hkpConvexVerticesShape::getCollisionSpheres(g4_arg_cast<hkpConvexVerticesShape::Self *>(a1), g4_arg_cast<hkSphere::Self *>(a2)); }
-    template <typename A1, typename A2> static inline void Destroy(A1 a1, A2) { hkpConvexVerticesShape::Destroy(g4_arg_cast<hkpConvexVerticesShape::Self *>(a1)); }
 };
 
 // hkpBvCompressedMeshShape (32A-1: sizeof=224, dsize=224, x86_align=16 (Phase2 align=4); _ZTV24hkpBvCompressedMeshShape @ 0x20a0ec0, 156B, 35 slots)
@@ -423,8 +409,6 @@ public:
     static void Destroy_ea16f4a30(hkpBvShape::Self *self);
     static void Construct(hkpBvShape::Self *self, const hkpShape::Self *a2, const hkpShape::Self *a3);
     static void (**Construct(int a1, int a2))(hkpSingleShapeContainer::Self * self);
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**Construct(A1 a1, A2 a2))(hkpSingleShapeContainer::Self * self) { return Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpBvShape::Self *>::value && g4_can_pass<A2, const hkpShape::Self *>::value && g4_can_pass<A3, const hkpShape::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2, A3 a3) { hkpBvShape::Construct(g4_arg_cast<hkpBvShape::Self *>(a1), g4_arg_cast<const hkpShape::Self *>(a2), g4_arg_cast<const hkpShape::Self *>(a3)); }
 };
 
 // hkpCapsuleShape (32A-1: sizeof=64, dsize=64, x86_align=16 (Phase2 align=4); _ZTV15hkpCapsuleShape @ 0x2099620, 92B, 21 slots)
@@ -462,7 +446,6 @@ public:
     static const hkVector4f::Self * closestPointLineSeg(hkpCapsuleShape::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, const hkVector4f::Self *a4);
     static char * castRay(char *a1, float *a2, __m128 *a3, int a4);
     static void (**Construct(int a1, int a2))(hkpCapsuleShape::Self * self);
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**Construct(A1 a1, A2 a2))(hkpCapsuleShape::Self * self) { return Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 };
 
 // hkpShapeCollection (32A-1: sizeof=24, dsize=22, align=4; _ZTV18hkpShapeCollection @ 0x209b9a0, 136B, 30 slots)
@@ -494,7 +477,6 @@ public:
     static char * castRay(char *a1, int a2, int a3, int a4);
     static void Destroy_ea16ef6b0(hkpShapeCollection::Self *self);
     static int Construct(int a1, char a2, char a3);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpShapeCollection::Self *>::value)), int>::type = 0> static inline bool isWeldingEnabled(A1 a1) { return hkpShapeCollection::isWeldingEnabled(g4_arg_cast<hkpShapeCollection::Self *>(a1)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char>::value && g4_can_pass<A3, char>::value)), int>::type = 0> static inline int Construct(A1 a1, A2 a2, A3 a3) { return hkpShapeCollection::Construct(g4_arg_cast<int>(a1), g4_arg_cast<char>(a2), g4_arg_cast<char>(a3)); }
     static void (**Construct(int a1, int a2))(hkpShapeCollection::Self * self);
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) { return ::hkpShapeCollection::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
@@ -551,7 +533,6 @@ public:
     static int getMaterial(hkpCompressedMeshShape::Self *self, unsigned int a2);
     static int getCollisionFilterInfo(hkpCompressedMeshShape::Self *self, unsigned int a2);
     static void (**Construct( int a1, int a2))(hkpCompressedMeshShape::Self * self);
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**Construct(A1 a1, A2 a2))(hkpCompressedMeshShape::Self * self) { return Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 };
 
 // hkpConvexListShape (32A-1: sizeof=80, dsize=80, x86_align=16 (Phase2 align=4); _ZTV18hkpConvexListShape @ 0x209aba0, 152B, 34 slots)
@@ -599,7 +580,6 @@ public:
     static void Construct(hkpConvexListShape::Self *self, hkpConvexShape::Self **a2, int a3);
     static bool getUseCachedAabb(hkpConvexListShape::Self *self);
     static void (**Construct(int a1, int a2))(hkpConvexListShape::Self * self);
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**Construct(A1 a1, A2 a2))(hkpConvexListShape::Self * self) { return Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 };
 
 // hkpConvexPieceStreamData (32A-1: sizeof=44, dsize=44, align=4; _ZTV24hkpConvexPieceStreamData @ 0x20a0c10, 28B, 5 slots)
@@ -665,10 +645,7 @@ public:
     static int setTransform(hkpConvexTransformShape::Self *self, const hkQsTransformf::Self *a2);
     static int Construct(hkpConvexTransformShape::Self *a1, int a2, hkQsTransformf::Self *a3, int a4);
     static void (**Construct( int a1, int a2))(hkpConvexTransformShape::Self * self);
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**Construct(A1 a1, A2 a2))(hkpConvexTransformShape::Self * self) { return Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, hkTransformf::Self *>::value && g4_can_pass<A4, int>::value) || (g4_can_pass<A1, hkpConvexTransformShape::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, hkQsTransformf::Self *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpConvexTransformShape::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<hkTransformf::Self *>(a3), g4_arg_cast<int>(a4)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, float *>::value)), int>::type = 0> static inline float * convertVertexIdsToVertices(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpConvexTransformShape::convertVertexIdsToVertices(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<float *>(a4)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpConvexTransformShape::Self *>::value && g4_can_pass<A2, hkVector4f::Self *>::value)), int>::type = 0> static inline void * getFirstVertex(A1 a1, A2 a2) { return hkpConvexTransformShape::getFirstVertex(g4_arg_cast<hkpConvexTransformShape::Self *>(a1), g4_arg_cast<hkVector4f::Self *>(a2)); }
 };
 
 // hkpConvexTranslateShape (32A-1: sizeof=48, dsize=48, x86_align=16 (Phase2 align=4); _ZTV23hkpConvexTranslateShape @ 0x209a940, 92B, 21 slots)
@@ -707,7 +684,6 @@ public:
     static void Destroy(hkpConvexTranslateShape::Self *self);
     static void Destroy_ea16c8230(hkpConvexTranslateShape::Self *self);
     static void (**ConstructLegacy(int a1, int a2))(::hkpConvexTranslateShape::Self *) __asm__("_ZN23hkpConvexTranslateShape23hkpConvexTranslateShapeEii");
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**ConstructLegacy(A1 a1, A2 a2))(::hkpConvexTranslateShape::Self *) { return ConstructLegacy(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 };
 
 // hkpCylinderShape (32A-1: sizeof=96, dsize=96, x86_align=16 (Phase2 align=4); _ZTV16hkpCylinderShape @ 0x2099420, 92B, 21 slots)
@@ -750,11 +726,6 @@ public:
     static void Construct(hkpCylinderShape::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, float a4, float a5);
     static void * staticClass();
     static void (**Construct(int a1, int a2))(hkpCylinderShape::Self * self);
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**Construct(A1 a1, A2 a2))(hkpCylinderShape::Self * self) { return Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpCylinderShape::Self *>::value)), int>::type = 0> static inline long double getCylinderRadius(A1 a1) { return hkpCylinderShape::getCylinderRadius(g4_arg_cast<hkpCylinderShape::Self *>(a1)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpCylinderShape::Self *>::value && g4_can_pass<A2, float>::value)), int>::type = 0> static inline hkpCylinderShape::Self * setCylinderRadius(A1 a1, A2 a2) { return hkpCylinderShape::setCylinderRadius(g4_arg_cast<hkpCylinderShape::Self *>(a1), g4_arg_cast<float>(a2)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, hkpCylinderShape::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, const hkVector4f::Self *>::value && g4_can_pass<A4, float>::value && g4_can_pass<A5, float>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { hkpCylinderShape::Construct(g4_arg_cast<hkpCylinderShape::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkVector4f::Self *>(a3), g4_arg_cast<float>(a4), g4_arg_cast<float>(a5)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkpCylinderShape::Self *>::value && g4_can_pass<A2, const hkTransformf::Self *>::value && g4_can_pass<A3, float>::value && g4_can_pass<A4, __m128 *>::value)), int>::type = 0> static inline __m128 * getAabb(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpCylinderShape::getAabb(g4_arg_cast<hkpCylinderShape::Self *>(a1), g4_arg_cast<const hkTransformf::Self *>(a2), g4_arg_cast<float>(a3), g4_arg_cast<__m128 *>(a4)); }
 };
 
 // hkpDefaultBvCompressedMeshShapeCinfo (32A-1: sizeof=56, dsize=56, align=4; _ZTV36hkpDefaultBvCompressedMeshShapeCinfo @ 0x20a1300, 64B, 14 slots)
@@ -894,15 +865,8 @@ public:
     static void freeTriangleSubparts();
     static void freeShapesSubparts();
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpExtendedMeshShape::Self *>::value && g4_can_pass<A2, float>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2, A3 a3) { hkpExtendedMeshShape::Construct(g4_arg_cast<hkpExtendedMeshShape::Self *>(a1), g4_arg_cast<float>(a2), g4_arg_cast<int>(a3)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpExtendedMeshShape::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> static inline int getNextKey(A1 a1, A2 a2) { return hkpExtendedMeshShape::getNextKey(g4_arg_cast<hkpExtendedMeshShape::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int initWeldingInfo(A1 a1, A2 a2) { return hkpExtendedMeshShape::initWeldingInfo(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpExtendedMeshShape::Self *>::value && g4_can_pass<A2, const hkpMeshShape::Self *>::value) || (g4_can_pass<A1, __m128i *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2) { hkpExtendedMeshShape::Construct(g4_arg_cast<hkpExtendedMeshShape::Self *>(a1), g4_arg_cast<const hkpMeshShape::Self *>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpExtendedMeshShape::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkpExtendedMeshShape::Destroy(g4_arg_cast<hkpExtendedMeshShape::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3> static inline void * calcAabbExtents(A1 a1, A2 a2, A3) { return hkpExtendedMeshShape::calcAabbExtents(g4_arg_cast<hkpExtendedMeshShape::Self *>(a1), g4_arg_cast<hkpExtendedMeshShape::TrianglesSubpart::Self *>(a2)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpExtendedMeshShape::Self *>::value)), int>::type = 0> static inline int expandOneShapesSubparts(A1 a1) { return hkpExtendedMeshShape::expandOneShapesSubparts(g4_arg_cast<hkpExtendedMeshShape::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpExtendedMeshShape::Self *>::value)), int>::type = 0> static inline int expandOneTriangleSubparts(A1 a1) { return hkpExtendedMeshShape::expandOneTriangleSubparts(g4_arg_cast<hkpExtendedMeshShape::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpExtendedMeshShape::Self *>::value && g4_can_pass<A2, const hkpExtendedMeshShape::TrianglesSubpart::Self *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int getNumChildShapesInTrianglesSubpart(A1 a1, A2 a2, A3 a3) { return hkpExtendedMeshShape::getNumChildShapesInTrianglesSubpart(g4_arg_cast<hkpExtendedMeshShape::Self *>(a1), g4_arg_cast<const hkpExtendedMeshShape::TrianglesSubpart::Self *>(a2), g4_arg_cast<int>(a3)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpExtendedMeshShape::Self *>::value)), int>::type = 0> static inline void * recalcAabbExtents(A1 a1) { return hkpExtendedMeshShape::recalcAabbExtents(g4_arg_cast<hkpExtendedMeshShape::Self *>(a1)); }
 };
 
 // hkpExtendedMeshShapeBreakableMaterial (32A-1: sizeof=36, dsize=36, align=4; _ZTV37hkpExtendedMeshShapeBreakableMaterial @ 0x20a0640, 72B, 16 slots)
@@ -936,8 +900,6 @@ public:
     static unsigned int Construct(uint32_t *a1, uint32_t *a2, char a3, int a4);
     static void Construct(hkpExtendedMeshShapeBreakableMaterial::Self *self, const hkpExtendedMeshShapeBreakableMaterial::Self *a2);
     static hkpExtendedMeshShapeBreakableMaterial::Self * duplicate(hkpExtendedMeshShapeBreakableMaterial::Self *self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpExtendedMeshShapeBreakableMaterial::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkpExtendedMeshShapeBreakableMaterial::Destroy(g4_arg_cast<hkpExtendedMeshShapeBreakableMaterial::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpExtendedMeshShapeBreakableMaterial::Self *>::value)), int>::type = 0> static inline void Destroy_ea1775950(A1 a1) { hkpExtendedMeshShapeBreakableMaterial::Destroy_ea1775950(g4_arg_cast<hkpExtendedMeshShapeBreakableMaterial::Self *>(a1)); }
     static void (**Construct( uint32_t *a1))(hkpExtendedMeshShapeBreakableMaterial::Self * self);
 };
 
@@ -995,8 +957,6 @@ public:
     static int * Construct(int a1, int a2, int a3, int a4);
     static unsigned int setCollisionFilterInfo(hkpListShape::Self *self, unsigned int a2, unsigned int a3);
     static void (**Construct(int a1, int a2))(hkpListShape::Self * self);
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**Construct(A1 a1, A2 a2))(hkpListShape::Self * self) { return Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline int * Construct(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpListShape::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int getChildShape(A1 a1, A2 a2) { return hkpListShape::getChildShape(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 };
 
@@ -1044,7 +1004,6 @@ public:
     static void Destroy(hkpMoppCode::Self *self);
     static void Destroy_ea1795890(hkpMoppCode::Self *self);
     static void * staticClass();
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpMoppCode::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkpMoppCode::Destroy(g4_arg_cast<hkpMoppCode::Self *>(a1)); }
 };
 
 // hkpMoppBvTreeShape (32A-1: sizeof=64, dsize=60, x86_align=16 (Phase2 align=4); _ZTV18hkpMoppBvTreeShape @ 0x209b160, 100B, 23 slots)
@@ -1124,7 +1083,6 @@ public:
     static void Destroy_ea16d6a00(hkpMultiRayShape::Self *self);
     static void Construct(hkpMultiRayShape::Self *self, const hkpMultiRayShape::Ray::Self *a2, int a3, float a4);
     static void (**Construct(int a1, int a2))(hkpMultiRayShape::Self * self);
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**Construct(A1 a1, A2 a2))(hkpMultiRayShape::Self * self) { return Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 };
 
 // hkpMultiSphereShape (32A-1: sizeof=160, dsize=160, x86_align=16 (Phase2 align=4); _ZTV19hkpMultiSphereShape @ 0x209a7e0, 84B, 19 slots)
@@ -1150,7 +1108,6 @@ public:
     static int castRayWithCollector(int a1, float *a2, int a3, void (***a4)(uint32_t, int, float *));
     static void Construct(hkpMultiSphereShape::Self *self, const hkVector4f::Self *a2, int a3);
     static void (**Construct(int a1, int a2))(hkpMultiSphereShape::Self * self);
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**Construct(A1 a1, A2 a2))(hkpMultiSphereShape::Self * self) { return Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 };
 
 // hkpSampledHeightFieldShape (32A-1: sizeof=128, dsize=128, x86_align=16 (Phase2 align=4); _ZTV26hkpSampledHeightFieldShape @ 0x20b1c20, 104B, 24 slots)
@@ -1189,9 +1146,6 @@ public:
     static hkpSampledHeightFieldShape::Self * getTriangleFlipImpl(hkpSampledHeightFieldShape::Self *self);
     static void * staticClass();
     static void (**Construct( int a1, int a2))(hkpSampledHeightFieldShape::Self * self);
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**Construct(A1 a1, A2 a2))(hkpSampledHeightFieldShape::Self * self) { return Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, unsigned int *>::value && std::is_same<A3, char>::value), int>::type = 0> static inline hkVector4UtilImpl<float> * Construct(A1 a1, A2 a2, A3 a3) { return hkpSampledHeightFieldShape::Construct(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int *>(a2), g4_arg_cast<char>(a3)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpSampledHeightFieldShape::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkpSampledHeightFieldShape::Destroy(g4_arg_cast<hkpSampledHeightFieldShape::Self *>(a1)); }
 };
 
 // hkpShapeContinueData (32A-1: sizeof=28, dsize=28, align=4; _ZTV20hkpShapeContinueData @ 0x20a13e8, 28B, 5 slots)
@@ -1215,8 +1169,6 @@ public:
     static void Destroy(hkpShapeInfo::Self *self);
     static void Destroy_ea1697550(hkpShapeInfo::Self *self);
     static void * staticClass();
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpShapeInfo::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkpShapeInfo::Destroy(g4_arg_cast<hkpShapeInfo::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpShapeInfo::Self *>::value)), int>::type = 0> static inline void Destroy_ea1697550(A1 a1) { hkpShapeInfo::Destroy_ea1697550(g4_arg_cast<hkpShapeInfo::Self *>(a1)); }
 };
 
 // hkpSimpleMeshShape (32A-1: sizeof=68, dsize=68, align=4; _ZTV18hkpSimpleMeshShape @ 0x20b1e60, 148B, 33 slots)
@@ -1242,7 +1194,6 @@ public:
     static void Destroy_ea1aecf00(hkpSimpleMeshShape::Self *self);
     static void Construct(hkpSimpleMeshShape::Self *self, float a2);
     static void (**Construct(int a1, int a2))(hkpSimpleMeshShape::Self * self);
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**Construct(A1 a1, A2 a2))(hkpSimpleMeshShape::Self * self) { return Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 };
 
 // hkpSphereShape (32A-1: sizeof=32, dsize=32, align=4; _ZTV14hkpSphereShape @ 0x2099120, 92B, 21 slots)
@@ -1279,7 +1230,6 @@ public:
     static void Construct(hkpSphereShape::Self *self, float a2);
     static void * staticClass();
     static void (**Construct(int a1, int a2))(hkpSphereShape::Self * self);
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**Construct(A1 a1, A2 a2))(hkpSphereShape::Self * self) { return Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 };
 
 // hkpStaticCompoundShape (32A-1: sizeof=112, dsize=112, x86_align=16 (Phase2 align=4); _ZTV22hkpStaticCompoundShape @ 0x20a1200, 156B, 35 slots)
@@ -1336,7 +1286,6 @@ public:
     static int addInstance(hkpStaticCompoundShape::Self *self, const hkpShape::Self *a2, const hkQsTransformf::Self *a3);
     static __m128i * getChildShape(int a1, unsigned int a2, __m128i *a3);
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, char>::value)), int>::type = 0> static inline int Construct(A1 a1, A2 a2) { return hkpStaticCompoundShape::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1> static inline int bake(A1 a1) { return hkpStaticCompoundShape::bake(0.0L, g4_arg_cast<hkpStaticCompoundShape::Self *>(a1)); }
 };
 
 // hkpStaticCompoundShapeBreakableMaterial (32A-1: sizeof=36, dsize=36, align=4; _ZTV39hkpStaticCompoundShapeBreakableMaterial @ 0x209e9a0, 72B, 16 slots)
@@ -1370,7 +1319,6 @@ public:
     static int Construct(uint32_t *a1, int a2, int a3);
     static void Construct(hkpStaticCompoundShapeBreakableMaterial::Self *self, const hkpStaticCompoundShapeBreakableMaterial::Self *a2);
     static hkpStaticCompoundShapeBreakableMaterial::Self * duplicate(hkpStaticCompoundShapeBreakableMaterial::Self *self);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpStaticCompoundShapeBreakableMaterial::Self *>::value && g4_can_pass<A2, const hkpStaticCompoundShapeBreakableMaterial::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2) { hkpStaticCompoundShapeBreakableMaterial::Construct(g4_arg_cast<hkpStaticCompoundShapeBreakableMaterial::Self *>(a1), g4_arg_cast<const hkpStaticCompoundShapeBreakableMaterial::Self *>(a2)); }
     static void (**Construct( uint32_t *a1))(hkpStaticCompoundShapeBreakableMaterial::Self * self);
 };
 
@@ -1393,7 +1341,6 @@ public:
         static void Destroy(hkpStorageExtendedMeshShape::MeshSubpartStorage::Self *self);
         static void Destroy_ea16bb3a0(hkpStorageExtendedMeshShape::MeshSubpartStorage::Self *self);
         static uint32_t * Construct(uint32_t *a1);
-        template <typename A1, typename A2> static inline void Destroy_ea16bb3a0(A1 a1, A2) { hkpStorageExtendedMeshShape::MeshSubpartStorage::Destroy_ea16bb3a0(g4_arg_cast<hkpStorageExtendedMeshShape::MeshSubpartStorage::Self *>(a1)); }
         template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> static inline uint32_t * Construct(A1 a1) { return hkpStorageExtendedMeshShape::MeshSubpartStorage::Construct(g4_arg_cast<uint32_t *>(a1)); }
     };
     // hkpStorageExtendedMeshShape::ShapeSubpartStorage (32A-1: sizeof=44, dsize=44, align=4; _ZTVN27hkpStorageExtendedMeshShape19ShapeSubpartStorageE @ 0x209a4d8, 28B, 5 slots)
@@ -1423,9 +1370,8 @@ public:
     static int addShapesSubpart(hkpStorageExtendedMeshShape::Self *self, const hkpExtendedMeshShape::ShapesSubpart::Self *a2);
     static int addTrianglesSubpart(hkpStorageExtendedMeshShape::Self *self, const hkpExtendedMeshShape::TrianglesSubpart::Self *a2);
     static uint32_t * Construct(uint32_t *a1, uint32_t *a2);
-    static void Construct(hkpStorageExtendedMeshShape::Self *self, int64_t a2);
+    static void Construct(hkpStorageExtendedMeshShape::Self *self, float a2, int a3);
     static void Construct(hkpStorageExtendedMeshShape::Self *self, const hkpExtendedMeshShape::Self *a2);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpStorageExtendedMeshShape::Self *>::value && g4_can_pass<A2, int64_t>::value) || (g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value) || (g4_can_pass<A1, hkpStorageExtendedMeshShape::Self *>::value && g4_can_pass<A2, const hkpExtendedMeshShape::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2) { hkpStorageExtendedMeshShape::Construct(g4_arg_cast<hkpStorageExtendedMeshShape::Self *>(a1), g4_arg_cast<int64_t>(a2)); }
 };
 
 // hkpStorageMeshShape (32A-1: sizeof=112, dsize=108, x86_align=16 (Phase2 align=4); _ZTV19hkpStorageMeshShape @ 0x20b1cc0, 156B, 35 slots)
@@ -1443,7 +1389,6 @@ public:
         static void Destroy(hkpStorageMeshShape::SubpartStorage::Self *self);
         static void Destroy_ea1ae9b80(hkpStorageMeshShape::SubpartStorage::Self *self);
         static uint32_t * Construct(uint32_t *a1);
-        template <typename A1, typename A2> static inline uint32_t * Construct(A1 a1, A2) { return hkpStorageMeshShape::SubpartStorage::Construct(g4_arg_cast<uint32_t *>(a1)); }
         template <typename A1, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value)), int>::type = 0> static inline uint32_t * Construct(A1 a1) { return hkpStorageMeshShape::SubpartStorage::Construct(g4_arg_cast<uint32_t *>(a1)); }
     };
     ~hkpStorageMeshShape() override; // [0] D1=0x1ae9d50
@@ -1483,7 +1428,6 @@ public:
     static void Destroy_ea1ae61d0(hkpStorageSampledHeightFieldShape::Self *self);
     static int Construct(int a1, int a2, unsigned int *a3, int a4);
     static void Construct(hkpStorageSampledHeightFieldShape::Self *self, const hkpSampledHeightFieldShape::Self *a2);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpStorageSampledHeightFieldShape::Self *>::value && g4_can_pass<A2, const hkpSampledHeightFieldShape::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2) { hkpStorageSampledHeightFieldShape::Construct(g4_arg_cast<hkpStorageSampledHeightFieldShape::Self *>(a1), g4_arg_cast<const hkpSampledHeightFieldShape::Self *>(a2)); }
 };
 
 // hkpTransformShape (32A-1: sizeof=112, dsize=112, x86_align=16 (Phase2 align=4); _ZTV17hkpTransformShape @ 0x209b4c0, 84B, 19 slots)
@@ -1512,7 +1456,6 @@ public:
     static hkQuaternionf::Self * setTransform(hkpTransformShape::Self *self, const hkTransformf::Self *a2);
     static void Construct(hkpTransformShape::Self *self, const hkpShape::Self *a2, const hkTransformf::Self *a3);
     static void (**Construct(int a1, int a2))(hkpSingleShapeContainer::Self * self);
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**Construct(A1 a1, A2 a2))(hkpSingleShapeContainer::Self * self) { return Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 };
 
 // hkpTriSampledHeightFieldCollection (32A-1: sizeof=64, dsize=64, x86_align=16 (Phase2 align=4); _ZTV34hkpTriSampledHeightFieldCollection @ 0x20b1a60, 152B, 34 slots)
@@ -1545,7 +1488,6 @@ public:
     static int initWeldingInfo(hkpTriSampledHeightFieldCollection::Self *a1, int a2);
     static unsigned int setWeldingInfo(hkpTriSampledHeightFieldCollection::Self *self, unsigned int a2, int16_t a3);
     static void (**Construct( int a1, int a2))(hkpTriSampledHeightFieldCollection::Self * self);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, hkpTriSampledHeightFieldCollection::Self *>::value && std::is_same<A2, const hkpSampledHeightFieldShape::Self *>::value && std::is_same<A3, float>::value), int>::type = 0> static inline void Construct(A1 a1, A2 a2, A3 a3) { hkpTriSampledHeightFieldCollection::Construct(g4_arg_cast<hkpTriSampledHeightFieldCollection::Self *>(a1), g4_arg_cast<const hkpSampledHeightFieldShape::Self *>(a2), g4_arg_cast<float>(a3)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) { return ::hkpTriSampledHeightFieldCollection::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 };
 
@@ -1585,7 +1527,6 @@ public:
     static char * castRay(char *a1, float *a2, float *a3, int a4);
     static int weldContactPoint(hkpTriangleShape::Self *self, uint16_t *a2, uint8_t *a3, hkVector4f::Self *a4, const hkTransformf::Self *a5, const hkpConvexShape::Self *a6, const hkTransformf::Self *a7, hkVector4f::Self *a8);
     static void (**ConstructLegacy(int a1, int a2))(::hkpTriangleShape::Self *) __asm__("_ZN16hkpTriangleShape16hkpTriangleShapeEii");
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**ConstructLegacy(A1 a1, A2 a2))(::hkpTriangleShape::Self *) { return ConstructLegacy(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 };
 
 // hkpUserConvexRadiusBuilder (32A-1: sizeof=20, dsize=20, align=4; _ZTV26hkpUserConvexRadiusBuilder @ 0x20a43e0, 28B, 5 slots)

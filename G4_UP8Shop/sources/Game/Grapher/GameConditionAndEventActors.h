@@ -76,7 +76,6 @@ public:
     static int Construct_eac4fe50(grapher::ActorBase::Self *a1, unsigned int a2);
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> static inline int Construct(A1 a1, A2 a2) { return ActorGameConditionHasVehicle::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { ActorGameConditionHasVehicle::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameConditionHasVehicle::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 };
 
 // ActorGameConditionInRange (VT 0x206c3c8 (11 sl), sizeof == 64, dsize == 62 [TAIL PAD], align == 4)
@@ -103,7 +102,6 @@ public:
     static int CreateInstance_eabc9840(int a1, int a2, int a3);
     static void Destroy_eac50af0(grapher::ActorBase::Self *a1);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { ActorGameConditionInRange::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameConditionInRange::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 };
 
 // ActorGameConditionIsAlive (VT 0x206c408 (11 sl), sizeof == 76, align == 4)
@@ -130,7 +128,6 @@ public:
     static void Destroy_eac57320(int a1);
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> static inline uint32_t * Construct(A1 a1, A2 a2) { return ActorGameConditionIsAlive::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, int>::value)), int>::type = 0> static inline void Destroy(A1 a1) { ActorGameConditionIsAlive::Destroy(g4_arg_cast<int>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameConditionIsAlive::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 };
 
 // ActorGameConditionIsAttacked (VT 0x206c448 (11 sl), sizeof == 56, dsize == 53 [TAIL PAD], align == 4)
@@ -198,7 +195,6 @@ public:
     static void Destroy_eac3f560(grapher::ActorBase::Self *a1);
     template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameConditionLanded::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { ActorGameConditionLanded::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameConditionLanded::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 };
 
 // ActorGameConditionStolen (VT 0x206c508 (11 sl), sizeof == 60, dsize == 57 [TAIL PAD], align == 4)
@@ -222,9 +218,7 @@ public:
     static void Destroy(grapher::ActorBase::Self *a1);
     static int CreateInstance_eabc9cf0(int a1, int a2, int a3);
     static void Destroy_eac50450(grapher::ActorBase::Self *a1);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int CreateInstance_eabc9cf0(A1 a1, A2 a2, A3 a3) { return ActorGameConditionStolen::CreateInstance_eabc9cf0(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { ActorGameConditionStolen::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameConditionStolen::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 };
 
 // ActorGameConditionWantedLevel (VT 0x206c548 (11 sl), sizeof == 64, dsize == 61 [TAIL PAD], align == 4)
@@ -249,9 +243,7 @@ public:
     static void Destroy(grapher::ActorBase::Self *a1);
     static int CreateInstance_eabc9de0(int a1, int a2, int a3);
     static void Destroy_eac3f530(grapher::ActorBase::Self *a1);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> static inline void Destroy_eac3f530(A1 a1) { ActorGameConditionWantedLevel::Destroy_eac3f530(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { ActorGameConditionWantedLevel::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameConditionWantedLevel::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 };
 
 // ActorGameConditionWithin (VT 0x206c588 (11 sl), sizeof == 76, align == 4)

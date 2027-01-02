@@ -149,7 +149,6 @@ public:
 
             static void Destroy(glitch::video::IImageLoader::IDataReader::IOutputBufferPolicy::Self *self);
             static void Destroy_eadfd130(glitch::video::IImageLoader::IDataReader::IOutputBufferPolicy::Self *self);
-            template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> static inline void Destroy(A1 a1, A2, A3, A4, A5, A6) { glitch::video::IImageLoader::IDataReader::IOutputBufferPolicy::Destroy(g4_arg_cast<glitch::video::IImageLoader::IDataReader::IOutputBufferPolicy::Self *>(a1)); }
         };
 
         IDataReader() = default;
@@ -201,7 +200,6 @@ public:
         static int Construct(int a1, int a2, int a3, char a4, char a5);
         static void Destroy(glitch::video::IImageLoader::CPackedContiguousMipmapChainDataReader::Self *self);
         static void Destroy_eae54790(glitch::video::IImageLoader::CPackedContiguousMipmapChainDataReader::Self *self);
-        template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, unsigned int *>::value && g4_can_pass<A4, uint8_t *>::value)), int>::type = 0> static inline int readNextImageImpl(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::video::IImageLoader::CPackedContiguousMipmapChainDataReader::readNextImageImpl(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<unsigned int *>(a3), g4_arg_cast<uint8_t *>(a4)); }
     };
 
     IImageLoader() = default;
@@ -445,8 +443,6 @@ public:
     static glitch::video::CImageWriterDDS::Self * Construct(glitch::video::CImageWriterDDS::Self *self);
     static void Destroy(glitch::video::CImageWriterDDS::Self *self);
     static void Destroy_eae54400(glitch::video::CImageWriterDDS::Self *self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::video::CImageWriterDDS::Self *>::value)), int>::type = 0> static inline glitch::video::CImageWriterDDS::Self * Construct(A1 a1) { return glitch::video::CImageWriterDDS::Construct(g4_arg_cast<glitch::video::CImageWriterDDS::Self *>(a1)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::video::CImageWriterDDS::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> static inline int isAWriteableFileExtension(A1 a1, A2 a2) { return glitch::video::CImageWriterDDS::isAWriteableFileExtension(g4_arg_cast<glitch::video::CImageWriterDDS::Self *>(a1), g4_arg_cast<char *>(a2)); }
 };
 
 class CImageWriterJPG : public IImageWriter {
@@ -465,7 +461,6 @@ public:
     static glitch::video::CImageWriterJPG::Self * Construct(glitch::video::CImageWriterJPG::Self *self);
     static void Destroy(glitch::video::CImageWriterJPG::Self *self);
     static void Destroy_eae54430(glitch::video::CImageWriterJPG::Self *self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::video::CImageWriterJPG::Self *>::value)), int>::type = 0> static inline void Destroy_eae54430(A1 a1) { glitch::video::CImageWriterJPG::Destroy_eae54430(g4_arg_cast<glitch::video::CImageWriterJPG::Self *>(a1)); }
 };
 
 class CImageWriterKTX : public IImageWriter {
@@ -500,8 +495,6 @@ public:
     static glitch::video::CImageWriterPNG::Self * Construct(glitch::video::CImageWriterPNG::Self *self);
     static void Destroy(glitch::video::CImageWriterPNG::Self *self);
     static void Destroy_eae54490(glitch::video::CImageWriterPNG::Self *self);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int *>::value)), int>::type = 0> static inline int writeImage(A1 a1, A2 a2, A3 a3) { return glitch::video::CImageWriterPNG::writeImage(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int *>(a3)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::video::CImageWriterPNG::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> static inline int isAWriteableFileExtension(A1 a1, A2 a2) { return glitch::video::CImageWriterPNG::isAWriteableFileExtension(g4_arg_cast<glitch::video::CImageWriterPNG::Self *>(a1), g4_arg_cast<char *>(a2)); }
 };
 
 class CImageWriterPVR : public IImageWriter {
@@ -517,7 +510,6 @@ public:
     static glitch::video::CImageWriterPVR::Self * Construct(glitch::video::CImageWriterPVR::Self *self);
     static void Destroy(glitch::video::CImageWriterPVR::Self *self);
     static void Destroy_eae544c0(glitch::video::CImageWriterPVR::Self *self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::video::CImageWriterPVR::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { glitch::video::CImageWriterPVR::Destroy(g4_arg_cast<glitch::video::CImageWriterPVR::Self *>(a1)); }
 };
 
 namespace detail {

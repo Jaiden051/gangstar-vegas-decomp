@@ -7307,7 +7307,7 @@ int sub_AAA140(uint32_t *a1, char *a2)
 // Function: xmldata::DataManager::LogError  (binary VA: 0xaaa7e0)
 // Original: xmldata::DataManager::LogError
 // ----------------------------------------------------------------------------
-int xmldata::DataManager::LogError(char *format, ...)
+int xmldata::DataManager::LogError(const char *format, ...)
 {
   char s[2052];
   va_list va;
@@ -37914,11 +37914,11 @@ LABEL_10:
 // Function: sub_AFC4B0  (binary VA: 0xafc4b0)
 // Original: sub_AFC4B0
 // ----------------------------------------------------------------------------
-int sub_AFC4B0(uint32_t *a1, char *s)
+int sub_AFC4B0(uint32_t *a1, const char *s)
 {
-  char *v2;
+  const char *v2;
   size_t v3;
-  char *v4;
+  const char *v4;
   unsigned int v5;
   int v6;
   uint32_t *v7;

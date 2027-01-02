@@ -550,7 +550,6 @@ public:
     static glitch::io::CGlfFileSystem::Self * createXMLReaderUTF8(glitch::io::CGlfFileSystem::Self *self, const boost::intrusive_ptr<glitch::io::IReadFile> *a2, boost::intrusive_ptr<glitch::io::IReadFile> *a3);
     static volatile int32_t ** createXMLReaderUTF8(volatile int32_t **self, const char *a2, const char *a3);
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, char *>::value && g4_can_pass<A4, char>::value)), int>::type = 0> static inline int open(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::io::CGlfFileSystem::open(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<char>(a4)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, volatile int32_t ***>::value)), int>::type = 0> static inline void Destroy(A1 a1) { glitch::io::CGlfFileSystem::Destroy(g4_arg_cast<volatile int32_t ***>(a1)); }
 };
 
 class CZipReader : public glitch::IReferenceCounted {
@@ -584,7 +583,6 @@ public:
     static int scanHeaders(glitch::io::CZipReader::Self *self);
     static void init(glitch::io::CZipReader::Self *self, bool a2, bool a3, bool a4, unsigned int a5);
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::io::CZipReader::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value) || (g4_can_pass<A1, glitch::io::CZipReader::Self *>::value && g4_can_pass<A2, glitch::io::CZipReader::Self *>::value && g4_can_pass<A3, char *>::value)), int>::type = 0> static inline glitch::io::CZipReader::Self * openFile(A1 a1, A2 a2, A3 a3) { return glitch::io::CZipReader::openFile(g4_arg_cast<glitch::io::CZipReader::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::io::CZipReader::Self *>::value && g4_can_pass<A2, void *>::value)), int>::type = 0> static inline void scanCDHeaders(A1 a1, A2 a2) { glitch::io::CZipReader::scanCDHeaders(g4_arg_cast<glitch::io::CZipReader::Self *>(a1), g4_arg_cast<void *>(a2)); }
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, glitch::io::CZipReader::Self *>::value && g4_can_pass<A2, const boost::intrusive_ptr<glitch::io::IReadFile> *>::value && g4_can_pass<A3, bool>::value && g4_can_pass<A4, bool>::value && g4_can_pass<A5, unsigned int>::value && g4_can_pass<A6, bool>::value && g4_can_pass<A7, bool>::value)), int>::type = 0> static inline glitch::io::CZipReader::Self * Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { return glitch::io::CZipReader::Construct(g4_arg_cast<glitch::io::CZipReader::Self *>(a1), g4_arg_cast<const boost::intrusive_ptr<glitch::io::IReadFile> *>(a2), g4_arg_cast<bool>(a3), g4_arg_cast<bool>(a4), g4_arg_cast<unsigned int>(a5), g4_arg_cast<bool>(a6), g4_arg_cast<bool>(a7)); }
 };
 
@@ -652,7 +650,6 @@ public:
     static int findFile(glitch::io::CPakReader::Self *self, const char *a2);
     static glitch::io::CPakReader::Self * openFile(glitch::io::CPakReader::Self *self, glitch::io::CPakReader::Self *a2, char *a3);
     static int scanLocalHeader(glitch::io::CPakReader::Self *self);
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, glitch::io::CPakReader::Self *>::value && g4_can_pass<A2, const boost::intrusive_ptr<glitch::io::IReadFile> *>::value && g4_can_pass<A3, bool>::value && g4_can_pass<A4, bool>::value && g4_can_pass<A5, bool>::value)), int>::type = 0> static inline glitch::io::CPakReader::Self * Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return glitch::io::CPakReader::Construct(g4_arg_cast<glitch::io::CPakReader::Self *>(a1), g4_arg_cast<const boost::intrusive_ptr<glitch::io::IReadFile> *>(a2), g4_arg_cast<bool>(a3), g4_arg_cast<bool>(a4), g4_arg_cast<bool>(a5)); }
 };
 
 class IFileReadCallBack {
@@ -924,7 +921,6 @@ public:
 
     static void Destroy(glitch::io::IAttributesWriter::Self *self);
     static void Destroy_eaefb260(glitch::io::IAttributesWriter::Self *self);
-    template <typename A1, typename A2, typename A3> static inline void Destroy_eaefb260(A1 a1, A2, A3) { glitch::io::IAttributesWriter::Destroy_eaefb260(g4_arg_cast<glitch::io::IAttributesWriter::Self *>(a1)); }
 };
 
 class CBinaryAttributesReader : public IAttributesReader {
@@ -1003,8 +999,6 @@ public:
     static int Construct(int a1, int *a2, char a3, int a4);
     static int writeGroup(glitch::io::CXMLAttributesWriter::Self *self, glitch::io::IAttributes::Self *a2, int a3, int a4, int a5, int a6, int a7);
     template <typename... Args> static inline int write(Args... a) { return g4_recovered_call<int, 2>(&g4r_ef6460, a...); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, char>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::io::CXMLAttributesWriter::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<char>(a3), g4_arg_cast<int>(a4)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, volatile int32_t **>::value)), int>::type = 0> static inline void Destroy(A1 a1) { glitch::io::CXMLAttributesWriter::Destroy(g4_arg_cast<volatile int32_t **>(a1)); }
 };
 
 class CAttributes : public IAttributes {
@@ -1027,8 +1021,6 @@ public:
         static volatile int32_t * getContext(glitch::io::CAttributes::CContext::Self *self, char *s, bool a3);
         static void Destroy(glitch::io::CAttributes::CContext::Self *self);
         static void Destroy_eaeb5080(glitch::io::CAttributes::CContext::Self *self);
-        template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::io::CAttributes::CContext::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { glitch::io::CAttributes::CContext::Destroy(g4_arg_cast<glitch::io::CAttributes::CContext::Self *>(a1)); }
-        template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::io::CAttributes::CContext::Self *>::value)), int>::type = 0> static inline volatile int32_t ** clear(A1 a1) { return glitch::io::CAttributes::CContext::clear(g4_arg_cast<glitch::io::CAttributes::CContext::Self *>(a1)); }
     };
     CAttributes() = default;
     ~CAttributes() override;
@@ -1428,7 +1420,6 @@ public:
     static volatile int32_t * setAttribute(glitch::io::CAttributes::Self *self, char *a2, const glitch::core::triangle3d<float> *a3);
     static int setAttribute(int ***self, const char *a2, wchar_t *a3);
     static volatile int32_t * addString(glitch::io::CAttributes::Self *self, const char *a2, const wchar_t *a3, bool a4);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t **>::value && g4_can_pass<A3, uint8_t>::value)), int>::type = 0> static inline uint32_t * Construct(A1 a1, A2 a2, A3 a3) { return glitch::io::CAttributes::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t **>(a2), g4_arg_cast<uint8_t>(a3)); }
 };
 
 class IAttribute : public glitch::IReferenceCounted {

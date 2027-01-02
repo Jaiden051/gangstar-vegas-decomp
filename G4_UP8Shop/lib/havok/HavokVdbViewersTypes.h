@@ -84,7 +84,6 @@ public:
     static int registerViewer();
     static uint32_t * create(int a1);
     static void (**ConstructLegacy(uint32_t *a1, int a2))(::hkpActiveContactPointViewer::Self *) __asm__("_ZN27hkpActiveContactPointViewer27hkpActiveContactPointViewerEPji");
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**ConstructLegacy(A1 a1, A2 a2))(::hkpActiveContactPointViewer::Self *) { return ConstructLegacy(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1> static inline int registerViewer(A1) { return hkpActiveContactPointViewer::registerViewer(); }
 };
 
@@ -193,7 +192,6 @@ public:
     static int registerViewer();
     static uint32_t * create(int a1);
     static void (**ConstructLegacy(uint32_t *a1, int a2))(::hkpInactiveContactPointViewer::Self *) __asm__("_ZN29hkpInactiveContactPointViewer29hkpInactiveContactPointViewerEPji");
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**ConstructLegacy(A1 a1, A2 a2))(::hkpInactiveContactPointViewer::Self *) { return ConstructLegacy(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1> static inline int registerViewer(A1) { return hkpInactiveContactPointViewer::registerViewer(); }
 };
 
@@ -221,9 +219,7 @@ public:
     static int registerViewer();
     static uint32_t * create(int a1);
     static void (**ConstructLegacy(uint32_t *a1, int a2))(::hkpInconsistentWindingViewer::Self *) __asm__("_ZN28hkpInconsistentWindingViewer28hkpInconsistentWindingViewerEPji");
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**ConstructLegacy(A1 a1, A2 a2))(::hkpInconsistentWindingViewer::Self *) { return ConstructLegacy(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1> static inline int registerViewer(A1) { return hkpInconsistentWindingViewer::registerViewer(); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpInconsistentWindingViewer::Self *>::value)), int>::type = 0> static inline int init(A1 a1) { return hkpInconsistentWindingViewer::init(g4_arg_cast<hkpInconsistentWindingViewer::Self *>(a1)); }
 };
 
 // hkpMidphaseViewer (32D-4: sizeof=56, dsize=56, align=4; _ZTV17hkpMidphaseViewer @ 0x20a3660, 148B, 29 slots, 4 subs)
@@ -247,7 +243,6 @@ public:
     static int registerViewer();
     static int Construct(uint32_t *a1, int a2);
     static uint32_t * create(int a1);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpMidphaseViewer::Self *>::value && g4_can_pass<A2, hkpWorld::Self *>::value)), int>::type = 0> static inline int worldAddedCallback(A1 a1, A2 a2) { return hkpMidphaseViewer::worldAddedCallback(g4_arg_cast<hkpMidphaseViewer::Self *>(a1), g4_arg_cast<hkpWorld::Self *>(a2)); }
     template <typename A1> static inline int registerViewer(A1) { return hkpMidphaseViewer::registerViewer(); }
 };
 
@@ -275,9 +270,7 @@ public:
     static void Destroy_ea1846620(hkpMousePickingViewer::Self *self);
     static hkpWorld::Self * consumeCommand(hkDisplaySerializeIStream::Self **self, uint8_t a2);
     static void (**ConstructLegacy(uint32_t *a1, int a2))(::hkpMousePickingViewer::Self *) __asm__("_ZN21hkpMousePickingViewer21hkpMousePickingViewerEPji");
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**ConstructLegacy(A1 a1, A2 a2))(::hkpMousePickingViewer::Self *) { return ConstructLegacy(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1> static inline int registerViewer(A1) { return hkpMousePickingViewer::registerViewer(); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpMousePickingViewer::Self *>::value)), int>::type = 0> static inline hkpWorld::Self * releaseObject(A1 a1) { return hkpMousePickingViewer::releaseObject(g4_arg_cast<hkpMousePickingViewer::Self *>(a1)); }
 };
 
 // hkpPhantomDisplayViewer (32D-4: sizeof=60, dsize=60, align=4; _ZTV23hkpPhantomDisplayViewer @ 0x20a3d60, 192B, 38 slots, 5 subs)
@@ -309,7 +302,6 @@ public:
     static int worldAddedCallback(hkpPhantomDisplayViewer::Self *self, hkpWorld::Self *a2);
     static char phantomAddedCallback(hkpPhantomDisplayViewer::Self *self, hkpPhantomDisplayViewer::Self **a2);
     static void (**ConstructLegacy(uint32_t *a1, uint32_t *a2))(::hkpPhantomDisplayViewer::Self *) __asm__("_ZN23hkpPhantomDisplayViewer23hkpPhantomDisplayViewerEPjS0_");
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value), int>::type = 0> static inline void (**ConstructLegacy(A1 a1, A2 a2))(::hkpPhantomDisplayViewer::Self *) { return ConstructLegacy(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }
     template <typename A1> static inline int registerViewer(A1) { return hkpPhantomDisplayViewer::registerViewer(); }
 };
 
@@ -343,7 +335,6 @@ public:
     static int init(hkpRigidBodyCentreOfMassViewer::Self *self);
     static hkpWorld::Self * worldAddedCallback(hkpRigidBodyCentreOfMassViewer::Self *self, hkpWorld::Self *a2);
     static void (**ConstructLegacy(uint32_t *a1, uint32_t *a2))(::hkpRigidBodyCentreOfMassViewer::Self *) __asm__("_ZN30hkpRigidBodyCentreOfMassViewer30hkpRigidBodyCentreOfMassViewerEPjS0_");
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value), int>::type = 0> static inline void (**ConstructLegacy(A1 a1, A2 a2))(::hkpRigidBodyCentreOfMassViewer::Self *) { return ConstructLegacy(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }
     template <typename A1> static inline int registerViewer(A1) { return hkpRigidBodyCentreOfMassViewer::registerViewer(); }
 };
 
@@ -377,7 +368,6 @@ public:
     static hkpWorld::Self * init(hkpRigidBodyInertiaViewer::Self *self);
     static hkpWorld::Self * worldAddedCallback(hkpRigidBodyInertiaViewer::Self *self, hkpWorld::Self *a2);
     static void (**ConstructLegacy(uint32_t *a1, int a2))(::hkpRigidBodyInertiaViewer::Self *) __asm__("_ZN25hkpRigidBodyInertiaViewer25hkpRigidBodyInertiaViewerEPji");
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**ConstructLegacy(A1 a1, A2 a2))(::hkpRigidBodyInertiaViewer::Self *) { return ConstructLegacy(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1> static inline int registerViewer(A1) { return hkpRigidBodyInertiaViewer::registerViewer(); }
 };
 
@@ -404,7 +394,6 @@ public:
     static int registerViewer();
     static uint32_t * create(int a1);
     static void (**ConstructLegacy(uint32_t *a1, int a2))(::hkpRigidBodyLocalFrameViewer::Self *) __asm__("_ZN28hkpRigidBodyLocalFrameViewer28hkpRigidBodyLocalFrameViewerEPji");
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**ConstructLegacy(A1 a1, A2 a2))(::hkpRigidBodyLocalFrameViewer::Self *) { return ConstructLegacy(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1> static inline int registerViewer(A1) { return hkpRigidBodyLocalFrameViewer::registerViewer(); }
 };
 
@@ -522,7 +511,6 @@ public:
     static uint8_t * pickObject(uint8_t *sret, hkpSingleBodyConstraintViewer::Self *self, uint64_t id, const hkVector4f::Self *worldPos);
     static hkpSingleBodyConstraintViewer::Self * consumeCommand(hkDisplaySerializeIStream::Self **self, uint8_t a2);
     template <typename A1> static inline int registerViewer(A1) { return hkpSingleBodyConstraintViewer::registerViewer(); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpSingleBodyConstraintViewer::Self *>::value)), int>::type = 0> static inline void Destroy_ea184b9d0(A1 a1) { hkpSingleBodyConstraintViewer::Destroy_ea184b9d0(g4_arg_cast<hkpSingleBodyConstraintViewer::Self *>(a1)); }
 };
 
 // hkpSweptTransformDisplayViewer (32D-4: sizeof=64, dsize=64, align=4; _ZTV30hkpSweptTransformDisplayViewer @ 0x20a3320, 200B, 40 slots, 5 subs)
@@ -620,7 +608,6 @@ public:
     static signed int displayCountForBody(int *a1, unsigned int a2, int a3);
     static signed int postSimulationCallback(hkpToiCountViewer::Self *self, hkpWorld::Self *a2);
     static void (**ConstructLegacy(uint32_t *a1, int a2))(::hkpToiCountViewer::Self *) __asm__("_ZN17hkpToiCountViewer17hkpToiCountViewerEPji");
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**ConstructLegacy(A1 a1, A2 a2))(::hkpToiCountViewer::Self *) { return ConstructLegacy(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1> static inline int registerViewer(A1) { return hkpToiCountViewer::registerViewer(); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpToiCountViewer::Self *>::value)), int>::type = 0> static inline int getDisplayPositionFromGravityVector(A1 a1) { return hkpToiCountViewer::getDisplayPositionFromGravityVector(g4_arg_cast<hkpToiCountViewer::Self *>(a1)); }
 };
@@ -653,7 +640,6 @@ public:
     static int registerViewer();
     static uint32_t * create(uint32_t *a1);
     static void (**ConstructLegacy(uint32_t *a1, uint32_t *a2))(::hkpVehicleViewer::Self *) __asm__("_ZN16hkpVehicleViewer16hkpVehicleViewerEPjS0_");
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value), int>::type = 0> static inline void (**ConstructLegacy(A1 a1, A2 a2))(::hkpVehicleViewer::Self *) { return ConstructLegacy(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }
     template <typename A1> static inline int registerViewer(A1) { return hkpVehicleViewer::registerViewer(); }
 };
 
@@ -702,6 +688,4 @@ public:
     static uint32_t * createBinaryTagfile(int a1);
     static uint32_t * createXmlTagfile(int a1);
     template <typename A1> static inline int registerViewer(A1) { return hkpWorldSnapshotViewer::registerViewer(); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpWorldSnapshotViewer::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkpWorldSnapshotViewer::Destroy(g4_arg_cast<hkpWorldSnapshotViewer::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpWorldSnapshotViewer::Self *>::value)), int>::type = 0> static inline int getProcessTag(A1 a1) { return hkpWorldSnapshotViewer::getProcessTag(g4_arg_cast<hkpWorldSnapshotViewer::Self *>(a1)); }
 };

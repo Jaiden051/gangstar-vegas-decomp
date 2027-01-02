@@ -5769,7 +5769,7 @@ LABEL_23:
 // Function: g4_std::basic_string_char_char_traits_char_SA_77cf59::opAssign  (binary VA: 0xf13fa0)
 // Original: std::basic_string<char,std::char_traits<char>,glitch::core::SAllocator<char,(glitch::memory::E_MEMORY_HINT)0>>::operator=
 // ----------------------------------------------------------------------------
-const void ** g4_std::basic_string_char_char_traits_char_SA_77cf59::opAssign(const void **self, char *s)
+const void ** g4_std::basic_string_char_char_traits_char_SA_77cf59::opAssign(const void **self, const char *s)
 {
   unsigned int n;
   unsigned int v3;

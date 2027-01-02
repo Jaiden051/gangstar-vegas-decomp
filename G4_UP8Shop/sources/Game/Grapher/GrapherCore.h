@@ -209,28 +209,14 @@ public:
     static inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4) {
         return Construct(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<unsigned int>(a3), static_cast<int>(a4));
     }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5>
-    static inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5) {
-        return Construct(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<uint32_t *>(a4));
-    }
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, uint32_t *>::value && std::is_same<A2, int>::value), int>::type = 0>
-    static inline int Serialize(A1 a1, A2 a2) { return Serialize(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1>
-    static inline ActorVariable::Self *ToString(A1 a1) { return ToString(g4_arg_cast<ActorVariable::Self *>(a1), 0); }
     template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, int>::value), int>::type = 0>
     static inline int SetActorName(A1 a1, A2 a2) { return SetActorName(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename std::enable_if<!(g4_can_pass<A1, ActorVariable::Self *>::value), int>::type = 0>
-    static inline int *GetTypeName(A1 a1) { return GetTypeName(g4_arg_cast<ActorVariable::Self *>(a1)); }
     template <typename A1, typename std::enable_if<!(g4_can_pass<A1, ActorVariable::Self *>::value), int>::type = 0>
     static inline int *GetName(A1 a1) { return GetName(g4_arg_cast<ActorVariable::Self *>(a1)); }
     template <typename A1, typename A2>
     static inline int SetNewFileId(A1 a1, A2) { return SetNewFileId(g4_arg_cast<ActorVariable::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5>
-    static inline int SetNewFileId(A1 a1, A2, A3, A4, A5) { return SetNewFileId(g4_arg_cast<ActorVariable::Self *>(a1)); }
     template <typename A1, typename A2>
     static inline char *FromString(A1 a1, A2 a2) { return FromString(nullptr, g4_arg_cast<int>(a1), g4_arg_cast<const char **>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0>
-    static inline int UnSerialize(A1 a1, A2 a2) { return UnSerialize(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 };
 
 // ============================================================================
@@ -268,8 +254,6 @@ public:
 
     template <typename A1, typename std::enable_if<!(g4_can_pass<A1, ActorContext::Self *>::value), int>::type = 0>
     static inline int RegisterAVar(A1 a1) { return RegisterAVar(g4_arg_cast<ActorContext::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!(g4_can_pass<A1, ActorContext::Self *>::value), int>::type = 0>
-    static inline void UnRegisterAVar(A1 a1) { UnRegisterAVar(g4_arg_cast<ActorContext::Self *>(a1)); }
 };
 
 // ============================================================================
@@ -318,8 +302,6 @@ public:
     template <typename A1, typename A2,
               typename std::enable_if<!(g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, const char **>::value), int>::type = 0>
     static inline int Save(A1 a1, A2 a2) { return Save(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<const char **>(a2)); }
-    template <typename A1, typename A2>
-    static inline void LoadingFinish(A1 a1, A2) { LoadingFinish(g4_arg_cast<ActorFile::Self *>(a1)); }
 };
 
 // ============================================================================
@@ -358,8 +340,6 @@ public:
     static inline char *AddVariable(A1 a1, A2 a2) { return AddVariable(g4_arg_cast<const void **>(a1), g4_arg_cast<ActorVariable::Self *>(a2)); }
     template <typename A1, typename std::enable_if<!(g4_can_pass<A1, void **>::value), int>::type = 0>
     static inline void Destroy(A1 a1) { Destroy(g4_arg_cast<void **>(a1)); }
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0>
-    static inline int SetActorName(A1 a1, A2 a2) { return SetActorName(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, const void **>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, ActorFile::Self *>::value), int>::type = 0>
     static inline ActorVariable::Self *UnSerialize(A1 a1, A2 a2, A3 a3) {
         return UnSerialize(g4_arg_cast<const void **>(a1), g4_arg_cast<int>(a2), g4_arg_cast<ActorFile::Self *>(a3));
@@ -504,34 +484,16 @@ public:
     static inline ActorBase::Self *Construct(A1 a1, unsigned int a2) { return Construct(g4_arg_cast<ActorBase::Self *>(a1), a2); }
     template <typename A1, typename std::enable_if<!std::is_convertible<A1, ActorBase::Self *>::value, int>::type = 0>
     static inline ActorBase::Self *Construct(A1 a1) { return Construct(g4_arg_cast<ActorBase::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3>
-    static inline ActorBase::Self *GetRawValue(A1 a1, A2 a2, A3 a3) {
-        return GetRawValue(g4_arg_cast<ActorBase::Self *>(a1), g4_arg_cast<ActorBase::Self *>(a2), g4_arg_cast<ActorContext::Self *>(a3), nullptr);
-    }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, ActorBase::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, bool>::value), int>::type = 0>
     static inline ActorBase::Self *DBG_IncrementPinConnectionCount(A1 a1, A2 a2, A3 a3) {
         return DBG_IncrementPinConnectionCount(g4_arg_cast<ActorBase::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<bool>(a3));
     }
     template <typename A1, typename std::enable_if<!(g4_can_pass<A1, ActorBase::Self *>::value), int>::type = 0>
     static inline void Destroy(A1 a1) { Destroy(g4_arg_cast<ActorBase::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!(g4_can_pass<A1, ActorBase::Self *>::value), int>::type = 0>
-    static inline int GetDebugName(A1 a1) { return GetDebugName(g4_arg_cast<ActorBase::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, ActorBase::Self *>::value && g4_can_pass<A2, ActorVariable::Self *>::value && g4_can_pass<A3, const ActorContext::Self *>::value), int>::type = 0>
-    static inline long double GetFromVar_double_id_76447b(A1 a1, A2 a2, A3 a3) {
-        return GetFromVar_double_id_76447b(g4_arg_cast<ActorBase::Self *>(a1), g4_arg_cast<ActorVariable::Self *>(a2), g4_arg_cast<const ActorContext::Self *>(a3));
-    }
     template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, ActorBase::Self *>::value && g4_can_pass<A2, int>::value), int>::type = 0>
     static inline int GetVariable(A1 a1, A2 a2) { return GetVariable(g4_arg_cast<ActorBase::Self *>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, ActorBase::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, unsigned int>::value), int>::type = 0>
     static inline unsigned int SetArraySize(A1 a1, A2 a2, A3 a3) { return SetArraySize(g4_arg_cast<ActorBase::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<unsigned int>(a3)); }
-    template <typename A1, typename A2>
-    static inline int SetNewFileId(A1 a1, A2) { return SetNewFileId(g4_arg_cast<ActorBase::Self *>(a1)); }
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0>
-    static inline int SetGraphName(A1 a1, A2 a2) { return SetGraphName(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, void **>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, ActorFile::Self *>::value), int>::type = 0>
-    static inline unsigned int UnSerializeConnections(A1 a1, A2 a2, A3 a3) {
-        return UnSerializeConnections(g4_arg_cast<void **>(a1), g4_arg_cast<int>(a2), g4_arg_cast<ActorFile::Self *>(a3));
-    }
 };
 
 // ============================================================================
@@ -731,40 +693,18 @@ public:
     static inline char *RegisterActorForManualEvent(A1 a1, A2 a2, A3 a3, A4 a4) { return RegisterActorForManualEvent(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<char **>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<int>(a4)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, ActorManager::Self *>::value && g4_can_pass<A2, ActorBase::Self *>::value && g4_can_pass<A3, ActorContext::Self *>::value), int>::type = 0>
     static inline void RemoveFromUpdateList(A1 a1, A2 a2, A3 a3) { RemoveFromUpdateList(g4_arg_cast<ActorManager::Self *>(a1), g4_arg_cast<ActorBase::Self *>(a2), g4_arg_cast<ActorContext::Self *>(a3)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, void **>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value), int>::type = 0>
-    static inline int NewActor(A1 a1, A2 a2, A3 a3, A4 a4) { return NewActor(g4_arg_cast<int>(a1), g4_arg_cast<void **>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, ActorManager::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, char *>::value), int>::type = 0>
-    static inline ActorFile::Self *Serialize(A1 a1, A2 a2, A3 a3) { return Serialize(g4_arg_cast<ActorManager::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<char *>(a3)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, ActorManager::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, ActorContext::Self *>::value), int>::type = 0>
-    static inline ActorFile::Self *Unload(A1 a1, A2 a2, A3 a3) { return Unload(g4_arg_cast<ActorManager::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<ActorContext::Self *>(a3)); }
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!(g4_can_pass<A1, ActorManager::Self *>::value && g4_can_pass<A2, std::vector<GLFUtils::FileListEntry> *>::value && g4_can_pass<A3, bool>::value && g4_can_pass<A4, char>::value && g4_can_pass<A5, char>::value), int>::type = 0>
     static inline int LoadActorFiles(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return LoadActorFiles(g4_arg_cast<ActorManager::Self *>(a1), g4_arg_cast<std::vector<GLFUtils::FileListEntry> *>(a2), g4_arg_cast<bool>(a3), g4_arg_cast<char>(a4), g4_arg_cast<char>(a5)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(g4_can_pass<A1, ActorFile::Self ***>::value && g4_can_pass<A2, char ***>::value && g4_can_pass<A3, bool>::value && g4_can_pass<A4, char *>::value), int>::type = 0>
     static inline int LoadActorsFromFilesList(A1 a1, A2 a2, A3 a3, A4 a4) { return LoadActorsFromFilesList(g4_arg_cast<ActorFile::Self ***>(a1), g4_arg_cast<char ***>(a2), g4_arg_cast<bool>(a3), g4_arg_cast<char *>(a4)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename Extra1, typename... ExtraRest>
-    static inline int LoadActorsFromFilesList(A1 a1, A2 a2, A3 a3, A4 a4, Extra1, ExtraRest...) { return LoadActorsFromFilesList(g4_arg_cast<ActorFile::Self ***>(a1), g4_arg_cast<char ***>(a2), g4_arg_cast<bool>(a3), g4_arg_cast<char *>(a4)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, ActorFile::Self ***>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, bool>::value), int>::type = 0>
     static inline int LoadFile(A1 a1, A2 a2, A3 a3) { return LoadFile(g4_arg_cast<ActorFile::Self ***>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<bool>(a3)); }
-    template <typename A1, typename A2>
-    static inline int LoadFile(A1 a1, A2 a2) { return LoadFile(g4_arg_cast<ActorFile::Self ***>(a1), g4_arg_cast<char *>(a2), false); }
-    template <typename A1, typename A2, typename A3, typename Extra1, typename... ExtraRest>
-    static inline int LoadFile(A1 a1, A2 a2, A3 a3, Extra1, ExtraRest...) { return LoadFile(g4_arg_cast<ActorFile::Self ***>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<bool>(a3)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(g4_can_pass<A1, ActorManager::Self *>::value && g4_can_pass<A2, ActorBase::Self *>::value && g4_can_pass<A3, ActorBase::Self **>::value && g4_can_pass<A4, ActorContext::Self *>::value), int>::type = 0>
     static inline ActorBase::Self **QueueEvent(A1 a1, A2 a2, A3 a3, A4 a4) { return QueueEvent(g4_arg_cast<ActorManager::Self *>(a1), g4_arg_cast<ActorBase::Self *>(a2), g4_arg_cast<ActorBase::Self **>(a3), g4_arg_cast<ActorContext::Self *>(a4)); }
-    template <typename A1, typename A2, typename A3>
-    static inline ActorBase::Self **QueueEvent(A1 a1, A2 a2, A3 a3) { return QueueEvent(g4_arg_cast<ActorManager::Self *>(a1), g4_arg_cast<ActorBase::Self *>(a2), g4_arg_cast<ActorBase::Self **>(a3), nullptr); }
-    template <typename A1, typename A2, typename A3, typename A4, typename Extra1, typename... ExtraRest>
-    static inline ActorBase::Self **QueueEvent(A1 a1, A2 a2, A3 a3, A4 a4, Extra1, ExtraRest...) { return QueueEvent(g4_arg_cast<ActorManager::Self *>(a1), g4_arg_cast<ActorBase::Self *>(a2), g4_arg_cast<ActorBase::Self **>(a3), g4_arg_cast<ActorContext::Self *>(a4)); }
     template <typename A1, typename std::enable_if<!(g4_can_pass<A1, ActorFile::Self ***>::value), int>::type = 0>
     static inline int Reload(A1 a1) { return Reload(g4_arg_cast<ActorFile::Self ***>(a1)); }
-    template <typename A1, typename Extra1, typename... ExtraRest>
-    static inline int Reload(A1 a1, Extra1, ExtraRest...) { return Reload(g4_arg_cast<ActorFile::Self ***>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, ActorManager::Self *>::value && g4_can_pass<A2, ActorBase::Self *>::value), int>::type = 0>
     static inline int UnloadActor(A1 a1, A2 a2) { UnloadActor(g4_arg_cast<ActorManager::Self *>(a1), g4_arg_cast<ActorBase::Self *>(a2)); return 0; }
-    template <typename A1>
-    static inline int UnloadActor(A1 a1) { UnloadActor(g4_arg_cast<ActorManager::Self *>(a1), nullptr); return 0; }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest>
-    static inline int UnloadActor(A1 a1, A2 a2, Extra1, ExtraRest...) { UnloadActor(g4_arg_cast<ActorManager::Self *>(a1), g4_arg_cast<ActorBase::Self *>(a2)); return 0; }
 };
 
 } // namespace grapher

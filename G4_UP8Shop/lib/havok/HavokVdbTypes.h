@@ -112,7 +112,6 @@ public:
     static int buildGeometry(hkDisplayCapsule::Self *self);
     static int getWireframeGeometry(hkDisplayCapsule::Self *self, hkArrayBase<hkVector4f::Self> *a2, hkMemoryAllocator::Self *a3);
     static void Construct(hkDisplayCapsule::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, float a4, int a5, int a6);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkDisplayCapsule::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkDisplayCapsule::Destroy(g4_arg_cast<hkDisplayCapsule::Self *>(a1)); }
 };
 
 // hkDisplayCone (29A-9: sizeof=144, dsize=140, align=16; _ZTV 0x20a8f60 (36B, 7 slots))
@@ -141,7 +140,6 @@ public:
     static long double getHeight(hkDisplayCone::Self *self);
     static long double getAngle(hkDisplayCone::Self *self);
     static int getNumSegments(hkDisplayCone::Self *self);
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, hkDisplayCone::Self *>::value && g4_can_pass<A2, float>::value && g4_can_pass<A3, float>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, const hkVector4f::Self *>::value && g4_can_pass<A6, const hkVector4f::Self *>::value)), int>::type = 0> static inline hkDisplayCone::Self * setParameters(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return hkDisplayCone::setParameters(g4_arg_cast<hkDisplayCone::Self *>(a1), g4_arg_cast<float>(a2), g4_arg_cast<float>(a3), g4_arg_cast<int>(a4), g4_arg_cast<const hkVector4f::Self *>(a5), g4_arg_cast<const hkVector4f::Self *>(a6)); }
 };
 
 // hkDisplayConvex (29A-9: sizeof=96, dsize=84, align=16; _ZTV 0x20a8da0 (36B, 7 slots))
@@ -250,7 +248,6 @@ public:
     static hkLifoAllocator::Self * displayLocalSpacePose(hkDebugDisplayHandler::Self *self, int a2, int16_t *a3, const hkQsTransformf::Self *a4, const hkQsTransformf::Self *a5, unsigned int a6, int a7, int a8);
     static hkDebugDisplayHandler::Self * addGeometryHash(hkDebugDisplayHandler::Self *self, const hkReferencedObject::Self *a2, hkDisplayGeometryBuilder::Self *a3, const uint64_t *a4, unsigned int a5, int a6, int a7);
     static hkDebugDisplayHandler::Self * addGeometryLazily(hkDebugDisplayHandler::Self *self, const hkReferencedObject::Self *a2, hkDisplayGeometryBuilder::Self *a3, const hkTransformf::Self *a4, int a5, int a6, void *a7, hkDebugDisplayHandler::Self *a8);
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6> static inline float * displayStar(A1 a1, A2 a2, A3 a3, A4, A5, A6) { return hkDebugDisplayHandler::displayStar(g4_arg_cast<hkDebugDisplayHandler::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<float>(a3)); }
 };
 
 // hkDisplayMesh (29A-9: sizeof=112, dsize=100, align=16; _ZTV 0x20a8fa0 (36B, 7 slots))
@@ -467,7 +464,6 @@ public:
     static void consumeCommand();
     static void step();
     static void Destroy_ea1846860(hkProcess::Self *self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkProcess::Self *>::value)), int>::type = 0> static inline bool isOk(A1 a1) { return hkProcess::isOk(g4_arg_cast<hkProcess::Self *>(a1)); }
 };
 
 // hkCommandRouter (29A-9: sizeof=24, dsize=24, align=4; _ZTV 0x20a85a8 (28B, 5 slots))
@@ -620,11 +616,6 @@ public:
     static void Destroy_ea18eff10(hkProcessContext::Self *self);
     static int addThreadPoolTimers(uint32_t *a1, int a2, int a3, int a4, int a5, int a6);
     static int syncTimers(uint32_t *a1, int a2);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkProcessContext::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkProcessContext::Destroy(g4_arg_cast<hkProcessContext::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3> static inline void Destroy(A1 a1, A2, A3) { hkProcessContext::Destroy(g4_arg_cast<hkProcessContext::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3> static inline void Destroy_ea18eff10(A1 a1, A2, A3) { hkProcessContext::Destroy_ea18eff10(g4_arg_cast<hkProcessContext::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3> static inline int syncTimers(A1 a1, A2 a2, A3) { return hkProcessContext::syncTimers(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename A3> static inline hkProcessContext::Self * setOwner(A1 a1, A2 a2, A3) { return hkProcessContext::setOwner(g4_arg_cast<hkProcessContext::Self *>(a1), g4_arg_cast<void *>(a2)); }
 };
 
 // hkProcessFactory (32D-1: sizeof=28, dsize=28, align=4; _ZTV 0x20a89e0 (28B, 5 slots))
@@ -643,8 +634,6 @@ public:
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int registerProcess(A1 a1, A2 a2, A3 a3) { return hkProcessFactory::registerProcess(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkProcessFactory::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> static inline int getProcessId(A1 a1, A2 a2) { return hkProcessFactory::getProcessId(g4_arg_cast<hkProcessFactory::Self *>(a1), g4_arg_cast<char *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkProcessFactory::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline unsigned int getProcessName(A1 a1, A2 a2) { return hkProcessFactory::getProcessName(g4_arg_cast<hkProcessFactory::Self *>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename A3> static inline unsigned int getProcessName(A1 a1, A2 a2, A3) { return hkProcessFactory::getProcessName(g4_arg_cast<hkProcessFactory::Self *>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename A3> static inline void Construct(A1 a1, A2, A3) { hkProcessFactory::Construct(g4_arg_cast<hkProcessFactory::Self *>(a1)); }
 };
 
 // hkProcessHandler (32D-1: sizeof=4, dsize=4, align=4; _ZTV 0x20a85e0 (48B, 10 slots))

@@ -18,12 +18,7 @@ namespace DataManager
     int GenerateCppFile(int a1, int a2, uint32_t *a3);
     int GenerateDataManagerFiles(int a1, int a2, uint32_t *a3);
     int * GetInstance();
-    int LogError(char *format, ...);
-    template <typename... Args>
-    inline int LogError(const char *fmt, Args... args) {
-        int (*real)(char *, ...) = &LogError;
-        return real(const_cast<char *>(fmt), args...);
-    }
+    int LogError(const char *format, ...);
 #ifndef G4_XMLDATA_DATAMANAGER_LOAD_DECLARED
 #define G4_XMLDATA_DATAMANAGER_LOAD_DECLARED
     int Load(int *a1, const char *path = nullptr, int flags = 0);

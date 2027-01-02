@@ -195,7 +195,7 @@ int gameswf::SpriteInstance::dump(gameswf::SpriteInstance::Self *self, gameswf::
 int gameswf::SpriteInstance::removeDisplayObject(gameswf::SpriteInstance::Self *self, gameswf::Character::Self *a2)
 {
   gameswf::Character::invalidateBitmapCache(self);
-  return gameswf::DisplayList::removeDisplayObject((gameswf::SpriteInstance::Self *)((char *)self + 212), a2);
+  return gameswf::DisplayList::removeDisplayObject((gameswf::DisplayList::Self *)((char *)self + 212), a2);
 }
 
 // ----------------------------------------------------------------------------

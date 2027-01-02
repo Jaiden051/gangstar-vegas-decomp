@@ -46959,7 +46959,7 @@ int sub_A7A840(int a1)
 // Function: sub_A7A910  (binary VA: 0xa7a910)
 // Original: sub_A7A910
 // ----------------------------------------------------------------------------
-int sub_A7A910(const void *a1_raw, char *a2, const void *a3_ptr)
+int sub_A7A910(const void *a1_raw, const char *a2, const void *a3_ptr)
 {
   int a3 = (int)(uintptr_t)a3_ptr;
   const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
@@ -54351,7 +54351,7 @@ int ** sub_A8ADE0(int *a1)
 // Function: sub_A8AE30  (binary VA: 0xa8ae30)
 // Original: sub_A8AE30
 // ----------------------------------------------------------------------------
-int sub_A8AE30(int a1, char *a2, int a3)
+int sub_A8AE30(int a1, const char *a2, int a3)
 {
   int v3;
   int v4;

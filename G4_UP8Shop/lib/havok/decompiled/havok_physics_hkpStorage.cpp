@@ -188,9 +188,9 @@ uint32_t * hkpStorageExtendedMeshShape::Construct(uint32_t *a1, uint32_t *a2)
 // Function: hkpStorageExtendedMeshShape::Construct  (binary VA: 0x16bb820)
 // Original: hkpStorageExtendedMeshShape::hkpStorageExtendedMeshShape
 // ----------------------------------------------------------------------------
-void hkpStorageExtendedMeshShape::Construct(hkpStorageExtendedMeshShape::Self *self, int64_t a2)
+void hkpStorageExtendedMeshShape::Construct(hkpStorageExtendedMeshShape::Self *self, float a2, int a3)
 {
-  hkpExtendedMeshShape::Construct(self, *(float *)&a2, SHIDWORD(a2));
+  hkpExtendedMeshShape::Construct(self, a2, a3);
   *((uint32_t *)self + 60) = 0;
   *((uint32_t *)self + 4) = ((uint32_t)(uintptr_t)&off_209A584);
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_209A508);

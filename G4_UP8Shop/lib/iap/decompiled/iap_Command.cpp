@@ -452,7 +452,7 @@ int iap::Command::ExecuteAction(iap::Command::Self *self, char *a2)
 // Function: iap::Command::Execute  (binary VA: 0x153b5e0)
 // Original: iap::Command::Execute
 // ----------------------------------------------------------------------------
-int iap::Command::Execute(iap::Command::Self *self, const iap::Rule::Self *a2, char *a3, char *s)
+int iap::Command::Execute(iap::Command::Self *self, const iap::Rule::Self *a2, const char *a3, const char *s)
 {
   int v4;
   size_t v5;

@@ -213,7 +213,7 @@ chatv2::Utils::Self * chatv2::Utils::SetLogVerbosity(chatv2::Utils::Self *self)
 // Function: chatv2::Utils::Log  (binary VA: 0x1238430)
 // Original: chatv2::Utils::Log
 // ----------------------------------------------------------------------------
-char * chatv2::Utils::Log(unsigned int a1, int a2, int a3, char *a4, int a5, int a6)
+char * chatv2::Utils::Log(unsigned int a1, int a2, int a3, const char *a4, int a5, int a6)
 {
   return (char *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_1238430)((uint32_t)a1, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5, (uint32_t)a6);
 }

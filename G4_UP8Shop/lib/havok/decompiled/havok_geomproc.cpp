@@ -215,18 +215,6 @@ template <typename A1, typename A2, typename A3> static inline void *g4_HashTabl
 namespace hkgpConvexHullImpl {
   int *clearHorizon(uint32_t *a1, int *a2, int **a3, unsigned int *a4);
 }
-namespace hkGeometryProcessing {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5>
-  inline hkGeometryProcessing::Self *squaredDistanceFromPointToLine(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) {
-    return squaredDistanceFromPointToLine(
-      g4_arg_cast<hkGeometryProcessing::Self *>(a1),
-      g4_arg_cast<const hkVector4f::Self *>(a2),
-      g4_arg_cast<const hkVector4f::Self *>(a3),
-      g4_arg_cast<const hkVector4f::Self *>(a4),
-      g4_arg_cast<hkVector4f::Self *>(a5),
-      nullptr);
-  }
-}
 
 inline hkMemoryAllocator::Self *sub_16236B0() { return nullptr; }
 template <typename P> inline void sub_16237A0(P p) { ::sub_16237A0((uint32_t *)(uintptr_t)p); }

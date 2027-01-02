@@ -5061,7 +5061,7 @@ uint32_t *sub_16908A0()
     nullptr,
     0,
     0);
-  hkpListShape::Construct(&v1, 0);
+  hkpListShape::Construct((int)(uintptr_t)&v1, 0);
   hkpListShapeTypeInfo[1] = (uint32_t)(uintptr_t)("!hkpListShape");
   hkpListShapeTypeInfo[2] = (uint32_t)(uintptr_t)(((int (*)(int, int))sub_1690830));
   hkpListShapeTypeInfo[3] = (uint32_t)(uintptr_t)(((int (*)(int (***)(uint32_t)))sub_1690810));
@@ -5262,7 +5262,7 @@ uint32_t *sub_1692B90()
     nullptr,
     0,
     0);
-  hkpTriangleShape::ConstructLegacy(&v1, 0);
+  hkpTriangleShape::ConstructLegacy((int)(uintptr_t)&v1, 0);
   hkpTriangleShapeTypeInfo[1] = (uint32_t)(uintptr_t)("!hkpTriangleShape");
   hkpTriangleShapeTypeInfo[2] = (uint32_t)(uintptr_t)(((int (*)(int, int))sub_1692B40));
   hkpTriangleShapeTypeInfo[3] = (uint32_t)(uintptr_t)(((int (*)(int (***)(uint32_t)))sub_1692B20));
@@ -5364,7 +5364,7 @@ uint32_t *sub_1692D90()
     nullptr,
     0,
     0);
-  hkpBvTreeShape::ConstructLegacy(&v1, 0);
+  hkpBvTreeShape::ConstructLegacy((int)(uintptr_t)&v1, 0);
   hkpMoppBvTreeShapeTypeInfo[1] = (uint32_t)(uintptr_t)("!hkpMoppBvTreeShape");
   hkpMoppBvTreeShapeTypeInfo[2] = (uint32_t)(uintptr_t)(((void (** (*)(int, int a2))(hkpSingleShapeContainer::Self *__hidden))sub_1692CA0));
   hkpMoppBvTreeShapeTypeInfo[3] = (uint32_t)(uintptr_t)(((int (*)(int (***)(uint32_t)))sub_1692C80));
@@ -5464,7 +5464,7 @@ uint32_t *sub_16933F0()
     nullptr,
     0,
     0);
-  hkpMultiSphereShape::Construct(&v1, 0);
+  hkpMultiSphereShape::Construct((int)(uintptr_t)&v1, 0);
   hkpMultiSphereShapeTypeInfo[1] = (uint32_t)(uintptr_t)("!hkpMultiSphereShape");
   hkpMultiSphereShapeTypeInfo[2] = (uint32_t)(uintptr_t)(((int (*)(int, int))sub_16933A0));
   hkpMultiSphereShapeTypeInfo[3] = (uint32_t)(uintptr_t)(((int (*)(int (***)(uint32_t)))sub_1693380));
@@ -5670,7 +5670,7 @@ uint32_t *sub_1693730()
     nullptr,
     0,
     0);
-  hkpShape::ConstructLegacy(&v1, 0);
+  hkpShape::ConstructLegacy((int)(uintptr_t)&v1, 0);
   hkpSphereRepShapeTypeInfo[1] = (uint32_t)(uintptr_t)("!hkpSphereRepShape");
   hkpSphereRepShapeTypeInfo[2] = (uint32_t)(uintptr_t)(((int (** (*)(int, int a2))(int))sub_16936D0));
   hkpSphereRepShapeTypeInfo[3] = (uint32_t)(uintptr_t)(((int (*)(int (***)(uint32_t)))sub_16936B0));
@@ -5727,7 +5727,7 @@ uint32_t *sub_1693890()
     nullptr,
     0,
     6u);
-  hkpConvexVerticesShape::Construct(&v1, 0);
+  hkpConvexVerticesShape::Construct((int)(uintptr_t)&v1, 0);
   hkpConvexVerticesShapeTypeInfo[1] = (uint32_t)(uintptr_t)("!hkpConvexVerticesShape");
   hkpConvexVerticesShapeTypeInfo[2] = (uint32_t)(uintptr_t)(((int (*)(int, int))sub_1693840));
   hkpConvexVerticesShapeTypeInfo[3] = (uint32_t)(uintptr_t)(((int (*)(int (***)(uint32_t)))sub_1693820));
@@ -5810,7 +5810,7 @@ uint32_t *sub_1693AC0()
     nullptr,
     0,
     0);
-  hkpCapsuleShape::Construct(&v1, 0);
+  hkpCapsuleShape::Construct((int)(uintptr_t)&v1, 0);
   hkpCapsuleShapeTypeInfo[1] = (uint32_t)(uintptr_t)("!hkpCapsuleShape");
   hkpCapsuleShapeTypeInfo[2] = (uint32_t)(uintptr_t)(((int (*)(int, int))sub_1693A70));
   hkpCapsuleShapeTypeInfo[3] = (uint32_t)(uintptr_t)(((int (*)(int (***)(uint32_t)))sub_1693A50));
@@ -5956,7 +5956,7 @@ uint32_t *sub_1696AB0()
     nullptr,
     0,
     0);
-  hkpBoxShape::Construct(&v1, 0);
+  hkpBoxShape::Construct((int)(uintptr_t)&v1, 0);
   hkpBoxShapeTypeInfo[1] = (uint32_t)(uintptr_t)("!hkpBoxShape");
   hkpBoxShapeTypeInfo[2] = (uint32_t)(uintptr_t)(((int (*)(int, int))sub_1696A60));
   hkpBoxShapeTypeInfo[3] = (uint32_t)(uintptr_t)(((int (*)(int (***)(uint32_t)))sub_1696A40));
@@ -6039,7 +6039,7 @@ uint32_t *sub_1696F10()
     nullptr,
     0,
     1u);
-  hkpShape::ConstructLegacy(&v1, 0);
+  hkpShape::ConstructLegacy((int)(uintptr_t)&v1, 0);
   hkpShapeTypeInfo[1] = (uint32_t)(uintptr_t)("!hkpShape");
   hkpShapeTypeInfo[2] = (uint32_t)(uintptr_t)(((int (*)(int, int))sub_1696EC0));
   hkpShapeTypeInfo[3] = (uint32_t)(uintptr_t)(((int (*)(int (***)(uint32_t)))sub_1696EA0));
@@ -6770,7 +6770,7 @@ uint32_t *sub_169AD00()
     nullptr,
     0,
     0);
-  hkpMultiRayShape::Construct(&v1, 0);
+  hkpMultiRayShape::Construct((int)(uintptr_t)&v1, 0);
   hkpMultiRayShapeTypeInfo[1] = (uint32_t)(uintptr_t)("!hkpMultiRayShape");
   hkpMultiRayShapeTypeInfo[2] = (uint32_t)(uintptr_t)(((int (*)(int, int))sub_169AC90));
   hkpMultiRayShapeTypeInfo[3] = (uint32_t)(uintptr_t)(((int (*)(int (***)(uint32_t)))sub_169AC70));
@@ -7288,7 +7288,7 @@ uint32_t *sub_169BAC0()
     nullptr,
     0,
     0);
-  hkpConvexListShape::Construct(&v1, 0);
+  hkpConvexListShape::Construct((int)(uintptr_t)&v1, 0);
   hkpConvexListShapeTypeInfo[1] = (uint32_t)(uintptr_t)("!hkpConvexListShape");
   hkpConvexListShapeTypeInfo[2] = (uint32_t)(uintptr_t)(((int (*)(int, int))sub_169BA70));
   hkpConvexListShapeTypeInfo[3] = (uint32_t)(uintptr_t)(((int (*)(int (***)(uint32_t)))sub_169BA50));
@@ -7676,7 +7676,7 @@ uint32_t *sub_16A38C0()
     nullptr,
     0,
     0);
-  hkpConvexTranslateShape::ConstructLegacy(&v1, 0);
+  hkpConvexTranslateShape::ConstructLegacy((int)(uintptr_t)&v1, 0);
   hkpConvexTranslateShapeTypeInfo[1] = (uint32_t)(uintptr_t)("!hkpConvexTranslateShape");
   hkpConvexTranslateShapeTypeInfo[2] = (uint32_t)(uintptr_t)(((int (*)(int, int))sub_16A3870));
   hkpConvexTranslateShapeTypeInfo[3] = (uint32_t)(uintptr_t)(((int (*)(int (***)(uint32_t)))sub_16A3850));
@@ -9050,7 +9050,7 @@ uint32_t *sub_16B4970()
     nullptr,
     0,
     0);
-  hkpTransformShape::Construct(&v1, 0);
+  hkpTransformShape::Construct((int)(uintptr_t)&v1, 0);
   hkpTransformShapeTypeInfo[1] = (uint32_t)(uintptr_t)("!hkpTransformShape");
   hkpTransformShapeTypeInfo[2] = (uint32_t)(uintptr_t)(((int (*)(int, int))sub_16B4920));
   hkpTransformShapeTypeInfo[3] = (uint32_t)(uintptr_t)(((int (*)(int (***)(uint32_t)))sub_16B4900));
@@ -9107,7 +9107,7 @@ uint32_t *sub_16B4AD0()
     nullptr,
     0,
     2u);
-  hkpConvexTransformShape::Construct(&v1, 0);
+  hkpConvexTransformShape::Construct((int)(uintptr_t)&v1, 0);
   hkpConvexTransformShapeTypeInfo[1] = (uint32_t)(uintptr_t)("!hkpConvexTransformShape");
   hkpConvexTransformShapeTypeInfo[2] = (uint32_t)(uintptr_t)(((int (*)(int, int))sub_16B4A80));
   hkpConvexTransformShapeTypeInfo[3] = (uint32_t)(uintptr_t)(((int (*)(int (***)(uint32_t)))sub_16B4A60));
@@ -9164,7 +9164,7 @@ uint32_t *sub_16B66B0()
     nullptr,
     0,
     0);
-  hkpBvShape::Construct(&v1, 0);
+  hkpBvShape::Construct((int)(uintptr_t)&v1, 0);
   hkpBvShapeTypeInfo[1] = (uint32_t)(uintptr_t)("!hkpBvShape");
   hkpBvShapeTypeInfo[2] = (uint32_t)(uintptr_t)(((int (*)(int, int))sub_16B6660));
   hkpBvShapeTypeInfo[3] = (uint32_t)(uintptr_t)(((int (*)(int (***)(uint32_t)))sub_16B6640));
@@ -9553,7 +9553,7 @@ uint32_t *sub_16C1EF0()
     nullptr,
     0,
     0xBu);
-  hkpCompressedMeshShape::Construct(&v1, 0);
+  hkpCompressedMeshShape::Construct((int)(uintptr_t)&v1, 0);
   hkpCompressedMeshShapeTypeInfo[1] = (uint32_t)(uintptr_t)("!hkpCompressedMeshShape");
   hkpCompressedMeshShapeTypeInfo[2] = (uint32_t)(uintptr_t)(((int (*)(int, int))sub_16C1CD0));
   hkpCompressedMeshShapeTypeInfo[3] = (uint32_t)(uintptr_t)(((int (*)(int (***)(uint32_t)))sub_16C1CB0));

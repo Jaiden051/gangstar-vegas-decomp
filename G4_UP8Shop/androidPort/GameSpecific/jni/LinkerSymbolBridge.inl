@@ -271,7 +271,7 @@ __asm__(
   "  b _Z10sub_77CEB0i\n"
   ".thumb\n"
 );
-// explicit map -> _ZN13g4_std_compat11string_findEPjPcjj
+// explicit map -> _ZN13g4_std_compat11string_findEPjPKcjj
 __asm__(
   ".section .text.g4_bridge_12,\"ax\",%progbits\n"
   ".syntax unified\n"
@@ -280,7 +280,7 @@ __asm__(
   ".globl _ZN6g4_std6string4findEPjPcjj\n"
   ".type _ZN6g4_std6string4findEPjPcjj, %function\n"
   "_ZN6g4_std6string4findEPjPcjj:\n"
-  "  b _ZN13g4_std_compat11string_findEPjPcjj\n"
+  "  b _ZN13g4_std_compat11string_findEPjPKcjj\n"
   ".thumb\n"
 );
 // explicit map -> _Z11sub_19048F0Pj

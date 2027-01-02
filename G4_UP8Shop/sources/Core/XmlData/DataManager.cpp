@@ -7720,11 +7720,11 @@ int xmldata::DataManager::Unload(uint32_t *a1)
 // ============================================================================
 // Schema Descriptor Registration Helper (0xafc3f0) in libGangstar4.so
 // ============================================================================
-int sub_AFC3F0(uint32_t *a1, char *s)
+int sub_AFC3F0(uint32_t *a1, const char *s)
 {
-  char *v2;
+  const char *v2;
   size_t v3;
-  char *v4;
+  const char *v4;
   unsigned int v5;
   int v6;
   uint32_t *v7;

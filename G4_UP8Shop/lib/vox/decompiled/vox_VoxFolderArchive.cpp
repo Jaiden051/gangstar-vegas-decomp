@@ -294,7 +294,7 @@ LABEL_39:
 // Function: vox::VoxFolderArchive::Construct  (binary VA: 0x100db10)
 // Original: vox::VoxFolderArchive::VoxFolderArchive
 // ----------------------------------------------------------------------------
-vox::VoxFolderArchive::Self * vox::VoxFolderArchive::Construct(vox::VoxFolderArchive::Self *self, char *s, unsigned int a3, const char **a4, bool a5, char *a6)
+vox::VoxFolderArchive::Self * vox::VoxFolderArchive::Construct(vox::VoxFolderArchive::Self *self, const char *s, unsigned int a3, const char **a4, bool a5, const char *a6)
 {
   return (vox::VoxFolderArchive::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_100db10)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)s, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)a5, (uint32_t)(uintptr_t)a6);
 }

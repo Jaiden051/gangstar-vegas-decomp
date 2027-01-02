@@ -6679,7 +6679,7 @@ int * sub_1937D00(int *a1, int *a2)
 // Function: g4_std::string::find  (binary VA: 0x1937d50)
 // Original: std::string::find
 // ----------------------------------------------------------------------------
-int g4_std_compat::string_find(uint32_t *a1, char *a2, unsigned int a3, unsigned int a4)
+int g4_std_compat::string_find(uint32_t *a1, const char *a2, unsigned int a3, unsigned int a4)
 {
   unsigned int v4;
   unsigned int v5;

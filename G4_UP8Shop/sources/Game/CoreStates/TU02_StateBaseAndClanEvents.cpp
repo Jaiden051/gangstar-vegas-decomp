@@ -35386,7 +35386,7 @@ uint32_t * g4_std::Rb_tree_unsigned_int_pair_unsign_cdf969::M_copy(int a1, int *
 // Function: sub_5A5890  (binary VA: 0x5a5890)
 // Original: sub_5A5890
 // ----------------------------------------------------------------------------
-int sub_5A5890(char *s, unsigned int a2)
+int sub_5A5890(const char *s, unsigned int a2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_5a5890)((uint32_t)(uintptr_t)s, (uint32_t)a2);
 }

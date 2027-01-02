@@ -233,10 +233,6 @@ public:
     static Self *Construct(Self *self, const Self *a2);
     template <typename... A>
     static inline int Construct(A...) { return 0; }
-    template <typename A1, typename A2>
-    static inline int what(A1 a1, A2) {
-        return boost::system::system_error::what(g4_arg_cast<boost::system::system_error::Self *>(a1));
-    }
 };
 
 } // namespace system
@@ -362,18 +358,6 @@ public:
     static void DestroyDeleting(boost::condition_error::Self *self);
     template <typename... A>
     static inline void Destroy(A...) {}
-    template <typename A1, typename A2>
-    static inline void DestroyDeleting(A1 a1, A2) {
-        boost::condition_error::DestroyDeleting(g4_arg_cast<boost::condition_error::Self *>(a1));
-    }
-    template <typename A1, typename A2, typename A3>
-    static inline void DestroyDeleting(A1 a1, A2, A3) {
-        boost::condition_error::DestroyDeleting(g4_arg_cast<boost::condition_error::Self *>(a1));
-    }
-    template <typename A1, typename A2, typename A3, typename A4>
-    static inline void DestroyDeleting(A1 a1, A2, A3, A4) {
-        boost::condition_error::DestroyDeleting(g4_arg_cast<boost::condition_error::Self *>(a1));
-    }
 };
 
 // [33B-2] boost::bad_function_call (0x20495a0, 20 B _ZTV, 3 slots, sizeof=8) [anon x86]
@@ -604,16 +588,6 @@ public:
     static int shutdown_service(pthread_mutex_t *self);
     static inline void deregister_descriptor(void *, int, void *, bool) {}
     static void DestroyDeleting(boost::asio::detail::epoll_reactor::Self *self);
-    template <typename A1, typename A2>
-    static inline void DestroyDeleting(A1 a1, A2) {
-        boost::asio::detail::epoll_reactor::DestroyDeleting(
-            g4_arg_cast<boost::asio::detail::epoll_reactor::Self *>(a1));
-    }
-    template <typename A1, typename A2, typename A3>
-    static inline void DestroyDeleting(A1 a1, A2, A3) {
-        boost::asio::detail::epoll_reactor::DestroyDeleting(
-            g4_arg_cast<boost::asio::detail::epoll_reactor::Self *>(a1));
-    }
 };
 
 // Zero-PCH stand-in for resolver_service_base::work_io_service_runner (4 B) because

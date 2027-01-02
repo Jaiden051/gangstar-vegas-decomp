@@ -133,7 +133,6 @@ public:
     static int calcAabbCache(uint32_t *a1, uint32_t *a2, int a3);
     static int calcAabbCache(hkp3AxisSweep::Self *self, const hkAabb::Self *a2, char *a3);
     static uint16_t * defragment(hkp3AxisSweep::Self *self);
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, unsigned int *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, hkMemoryAllocator::Self *>::value && g4_can_pass<A5, uint32_t *>::value && g4_can_pass<A6, int>::value)), int>::type = 0> static inline int querySingleAabb(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return hkp3AxisSweep::querySingleAabb(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<hkMemoryAllocator::Self *>(a4), g4_arg_cast<uint32_t *>(a5), g4_arg_cast<int>(a6)); }
 };
 
 // hkpBinaryAction (32B-3: sizeof=32, dsize=32, align=4; _ZTV15hkpBinaryAction @ 0x20b2180, 48B, 10 slots)
@@ -161,7 +160,6 @@ public:
     static void Construct(hkpBinaryAction::Self *self, hkpEntity::Self *a2, hkpEntity::Self *a3, unsigned int a4);
     static hkpWorld::Self * setEntityA(hkpWorld::Self **self, hkpEntity::Self *a2);
     static hkpWorld::Self * setEntityB(hkpWorld::Self **self, hkpEntity::Self *a2);
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkpBinaryAction::Self *>::value && g4_can_pass<A2, hkpEntity::Self *>::value && g4_can_pass<A3, hkpEntity::Self *>::value && g4_can_pass<A4, unsigned int>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2, A3 a3, A4 a4) { hkpBinaryAction::Construct(g4_arg_cast<hkpBinaryAction::Self *>(a1), g4_arg_cast<hkpEntity::Self *>(a2), g4_arg_cast<hkpEntity::Self *>(a3), g4_arg_cast<unsigned int>(a4)); }
 };
 
 // hkpAngularDashpotAction (32B-3: sizeof=64, dsize=56, x86_align=16 (Phase2 align=4); _ZTV23hkpAngularDashpotAction @ 0x20a1b00, 48B, 10 slots)
@@ -209,7 +207,6 @@ public:
     static void Construct(hkpFirstPersonGun::Self *self);
     static float * calcVelocityToTarget(hkpFirstPersonGun::Self *self, const hkVector4f::Self *a2, const hkVector4f::Self *a3, float a4, float *a5);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpFirstPersonGun::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1) { hkpFirstPersonGun::Construct(g4_arg_cast<hkpFirstPersonGun::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, hkpFirstPersonGun::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, const hkVector4f::Self *>::value && g4_can_pass<A4, float>::value && g4_can_pass<A5, float *>::value)), int>::type = 0> static inline float * calcVelocityToTarget(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return hkpFirstPersonGun::calcVelocityToTarget(g4_arg_cast<hkpFirstPersonGun::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkVector4f::Self *>(a3), g4_arg_cast<float>(a4), g4_arg_cast<float *>(a5)); }
     template <typename... Args> static inline int sweepSphere(Args...) { return 0; }
 };
 
@@ -230,7 +227,6 @@ public:
     static void Destroy_ea183b180(hkpBallGun::Self *self);
     static void Construct(hkpBallGun::Self *self, int a2);
     template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, hkpBallGun::Self *>::value && std::is_same<A2, int>::value), int>::type = 0> static inline void Construct(A1 a1, A2 a2) { hkpBallGun::Construct(g4_arg_cast<hkpBallGun::Self *>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpBallGun::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkpBallGun::Destroy(g4_arg_cast<hkpBallGun::Self *>(a1)); }
 };
 
 // hkpBoxMotion (32B-1: sizeof=288, dsize=288, x86_align=16 (Phase2 align=4); _ZTV12hkpBoxMotion @ 0x20a0160, 132B, 31 slots)
@@ -273,7 +269,6 @@ public:
     static hkpBoxMotion::Self * applyAngularImpulse(hkpBoxMotion::Self *self, const hkVector4f::Self *a2);
     static int setInertiaLocal(hkpBoxMotion::Self *self, const hkMatrix3f::Self *a2);
     static void Construct(hkpBoxMotion::Self *self, const hkVector4f::Self *a2, const hkQuaternionf::Self *a3);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpBoxMotion::Self *>::value && g4_can_pass<A2, const hkMatrix3f::Self *>::value)), int>::type = 0> static inline hkpBoxMotion::Self * setInertiaInvLocal(A1 a1, A2 a2) { return hkpBoxMotion::setInertiaInvLocal(g4_arg_cast<hkpBoxMotion::Self *>(a1), g4_arg_cast<const hkMatrix3f::Self *>(a2)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpBoxMotion::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, const hkQuaternionf::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2, A3 a3) { hkpBoxMotion::Construct(g4_arg_cast<hkpBoxMotion::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkQuaternionf::Self *>(a3)); }
 };
 
@@ -461,11 +456,6 @@ public:
     static void collideEntitiesNarrowPhaseDiscrete(int a1, int a2, int a3, int a4, int a5);
     static hkpWorld::Self * collideEntitiesDiscrete(int a1, hkpSimulation::Self *a2, hkpEntity::Self **a3, hkpWorld::Self *a4, int *a5, int a6);
     static void resetCollisionInformationForEntities(int a1, hkpEntityAabbUtil::Self *a2, hkpEntity::Self **a3, int a4, char a5);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpSimulation::Self *>::value && g4_can_pass<A2, hkpWorld::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2) { hkpSimulation::Construct(g4_arg_cast<hkpSimulation::Self *>(a1), g4_arg_cast<hkpWorld::Self *>(a2)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpSimulation::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkpSimulation::Destroy(g4_arg_cast<hkpSimulation::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, char *>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value)), int>::type = 0> static inline void processAgentsOfEntities(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7) { hkpSimulation::processAgentsOfEntities(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<char *>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpSimulation::Self *>::value)), int>::type = 0> static inline int reCollideAfterStepFailure(A1 a1) { return hkpSimulation::reCollideAfterStepFailure(g4_arg_cast<hkpSimulation::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpSimulation::Self *>::value)), int>::type = 0> static inline long double snapSimulateTimeAndGetTimeToAdvanceTo(A1 a1) { return hkpSimulation::snapSimulateTimeAndGetTimeToAdvanceTo(g4_arg_cast<hkpSimulation::Self *>(a1)); }
 };
 
 // hkpContinuousSimulation (32B-1: sizeof=80, dsize=80, align=4; _ZTV23hkpContinuousSimulation @ 0x209f300, 104B, 24 slots)
@@ -587,8 +577,6 @@ public:
     // Legacy decompiled static members & shims (zero-mangling-churn)
     static void Destroy(hkpWorldMaintenanceMgr::Self *self);
     static void Destroy_ea173f740(hkpWorldMaintenanceMgr::Self *self);
-    template <typename A1, typename A2> static inline void Destroy(A1 a1, A2) { hkpWorldMaintenanceMgr::Destroy(g4_arg_cast<hkpWorldMaintenanceMgr::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3> static inline void Destroy_ea173f740(A1 a1, A2, A3) { hkpWorldMaintenanceMgr::Destroy_ea173f740(g4_arg_cast<hkpWorldMaintenanceMgr::Self *>(a1)); }
 };
 
 // hkpDefaultWorldMaintenanceMgr (32B-1: sizeof=16, dsize=16, align=4; _ZTV29hkpDefaultWorldMaintenanceMgr @ 0x209f1c0, 40B, 8 slots)
@@ -637,9 +625,7 @@ public:
     static hkpSimulationIsland::Self * mergeConstraintInfo(hkpSimulationIsland::Self *self, hkpSimulationIsland::Self *a2);
     static void markForWrite();
     template <typename A1> static inline void isValid(A1) { hkpSimulationIsland::isValid(); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpSimulationIsland::Self *>::value && g4_can_pass<A2, hkpEntity::Self *>::value)), int>::type = 0> static inline hkpSimulationIsland::Self * internalRemoveEntity(A1 a1, A2 a2) { return hkpSimulationIsland::internalRemoveEntity(g4_arg_cast<hkpSimulationIsland::Self *>(a1), g4_arg_cast<hkpEntity::Self *>(a2)); }
     template <typename A1> static inline void markForWrite(A1) { hkpSimulationIsland::markForWrite(); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpSimulationIsland::Self *>::value && g4_can_pass<A2, hkpSimulationIsland::Self *>::value)), int>::type = 0> static inline hkpSimulationIsland::Self * mergeConstraintInfo(A1 a1, A2 a2) { return hkpSimulationIsland::mergeConstraintInfo(g4_arg_cast<hkpSimulationIsland::Self *>(a1), g4_arg_cast<hkpSimulationIsland::Self *>(a2)); }
 };
 
 // hkpDefaultWorldMemoryWatchDog (32B-1: sizeof=12, dsize=12, align=4; _ZTV29hkpDefaultWorldMemoryWatchDog @ 0x20a02c0, 40B, 8 slots)
@@ -683,7 +669,6 @@ public:
     static uint32_t * unregisterCollision(uint32_t *a1, int a2, int a3, int a4);
     static int fireContactPointEventsForCollision(uint32_t *a1, int (***a2)(uint32_t, uint32_t *), int a3);
     static int postSimulationCallback(hkpEndOfStepCallbackUtil::Self *self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpEndOfStepCallbackUtil::Self *>::value)), int>::type = 0> static inline int postSimulationCallback(A1 a1) { return hkpEndOfStepCallbackUtil::postSimulationCallback(g4_arg_cast<hkpEndOfStepCallbackUtil::Self *>(a1)); }
 };
 
 // hkpFixedRigidMotion (32B-1: sizeof=288, dsize=288, x86_align=16 (Phase2 align=4); _ZTV19hkpFixedRigidMotion @ 0x20a06a0, 144B, 34 slots)
@@ -704,7 +689,6 @@ public:
     static void Destroy(hkpFixedRigidMotion::Self *self);
     static void Destroy_ea1775e00(hkpFixedRigidMotion::Self *self);
     static void Construct(hkpFixedRigidMotion::Self *self, const hkVector4f::Self *a2, const hkQuaternionf::Self *a3);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpFixedRigidMotion::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, const hkQuaternionf::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2, A3 a3) { hkpFixedRigidMotion::Construct(g4_arg_cast<hkpFixedRigidMotion::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkQuaternionf::Self *>(a3)); }
 };
 
 // hkpGravityGun (32B-3: sizeof=96, dsize=96, x86_align=16 (Phase2 align=4); _ZTV13hkpGravityGun @ 0x20a38e0, 52B, 11 slots)
@@ -731,7 +715,6 @@ public:
     static void gravityGunStep(__m128 *self, float a2, const hkTransformf::Self *a3, const hkpRigidBody::Self *a4);
     static void stepGun(hkpGravityGun::Self *self, float a2, hkpWorld::Self *a3, const hkpRigidBody::Self *a4, const hkTransformf::Self *a5, bool a6, bool a7);
     static void (**Construct(int a1, int a2))(hkpGravityGun::Self * self);
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**Construct(A1 a1, A2 a2))(hkpGravityGun::Self * self) { return Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 };
 
 // hkpGunProjectile (32B-3: sizeof=28, dsize=28, align=4; _ZTV16hkpGunProjectile @ 0x20a41a0, 84B, 17 slots)
@@ -760,7 +743,6 @@ public:
     static hkpGunProjectile::Self * update(hkpGunProjectile::Self *self, float a2);
     static uint32_t * setHitListening(hkpGunProjectile::Self *self, bool a2);
     static int flyTrue(hkpGunProjectile::Self *self, hkpRigidBody::Self *a2, float a3);
-    template <typename A1, typename A2, typename A3, typename A4, typename A5> static inline hkpWorld::Self * onDestroy(A1 a1, A2, A3, A4, A5) { return hkpGunProjectile::onDestroy(g4_arg_cast<hkpGunProjectile::Self *>(a1)); }
 };
 
 // hkpHingeLimitsData (32B-1: sizeof=160, dsize=160, x86_align=16 (Phase2 align=4); _ZTV18hkpHingeLimitsData @ 0x209d4a0, 108B, 25 slots)
@@ -821,11 +803,8 @@ public:
     static void Destroy_ea1747df0(hkpUnaryAction::Self *self);
     static void Construct(hkpUnaryAction::Self *self, hkpEntity::Self *a2, unsigned int a3);
     static hkpWorld::Self * setEntity(hkpWorld::Self **self, hkpEntity::Self *a2);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpUnaryAction::Self *>::value && g4_can_pass<A2, hkpEntity::Self *>::value && g4_can_pass<A3, unsigned int>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2, A3 a3) { hkpUnaryAction::Construct(g4_arg_cast<hkpUnaryAction::Self *>(a1), g4_arg_cast<hkpEntity::Self *>(a2), g4_arg_cast<unsigned int>(a3)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpUnaryAction::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkpUnaryAction::Destroy(g4_arg_cast<hkpUnaryAction::Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpUnaryAction::Self *>::value)), int>::type = 0> static inline hkpWorld::Self * entityRemovedCallback(A1 a1) { return hkpUnaryAction::entityRemovedCallback(g4_arg_cast<hkpUnaryAction::Self *>(a1)); }
     template <typename A1, typename A2> static inline hkpWorld::Self * entityRemovedCallback(A1 a1, A2) { return hkpUnaryAction::entityRemovedCallback(g4_arg_cast<hkpUnaryAction::Self *>(a1)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpWorld::Self **>::value && g4_can_pass<A2, hkpEntity::Self *>::value)), int>::type = 0> static inline hkpWorld::Self * setEntity(A1 a1, A2 a2) { return hkpUnaryAction::setEntity(g4_arg_cast<hkpWorld::Self **>(a1), g4_arg_cast<hkpEntity::Self *>(a2)); }
 };
 
 // hkpMotorAction (32B-2: sizeof=64, dsize=57, x86_align=16 (Phase2 align=4); _ZTV14hkpMotorAction @ 0x20a1900, 48B, 10 slots)
@@ -860,7 +839,6 @@ public:
     static uint32_t * fireGun(hkpMountedBallGun::Self *self, hkpWorld::Self *a2, const hkTransformf::Self *a3);
     static void Construct(hkpMountedBallGun::Self *self, int a2);
     static void (**Construct(int a1, int a2))(hkpMountedBallGun::Self * self);
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**Construct(A1 a1, A2 a2))(hkpMountedBallGun::Self * self) { return Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 };
 
 // hkpMouseSpringAction (32B-3: sizeof=96, dsize=96, x86_align=16 (Phase2 align=4); _ZTV20hkpMouseSpringAction @ 0x20a1940, 48B, 10 slots)
@@ -1000,7 +978,6 @@ public:
     static void collidableRemovedCallback();
     static void Destroy_ea1868a10(hkpRejectChassisListener::Self *self);
     static void * staticClass();
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpRejectChassisListener::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkpRejectChassisListener::Destroy(g4_arg_cast<hkpRejectChassisListener::Self *>(a1)); }
 };
 
 // hkpReorientAction (32B-3: sizeof=80, dsize=72, x86_align=16 (Phase2 align=4); _ZTV17hkpReorientAction @ 0x20a3b00, 48B, 10 slots)
@@ -1110,7 +1087,6 @@ public:
     static void Destroy_ea17316a0(hkpThinBoxMotion::Self *self);
     static void * staticClass();
     static void Construct(hkpThinBoxMotion::Self *self, const hkVector4f::Self *a2, const hkQuaternionf::Self *a3);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpThinBoxMotion::Self *>::value && g4_can_pass<A2, const hkVector4f::Self *>::value && g4_can_pass<A3, const hkQuaternionf::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2, A3 a3) { hkpThinBoxMotion::Construct(g4_arg_cast<hkpThinBoxMotion::Self *>(a1), g4_arg_cast<const hkVector4f::Self *>(a2), g4_arg_cast<const hkQuaternionf::Self *>(a3)); }
 };
 
 // hkpTriggerVolume (32B-1: sizeof=68, dsize=68, align=4; _ZTV16hkpTriggerVolume @ 0x20a1780, 168B, 34 slots)
@@ -1156,8 +1132,6 @@ public:
     static int updateOverlaps(hkpTriggerVolume::Self *self);
     static void * staticClass();
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpTriggerVolume::Self *>::value && g4_can_pass<A2, hkpWorld::Self **>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2) { hkpTriggerVolume::Construct(g4_arg_cast<hkpTriggerVolume::Self *>(a1), g4_arg_cast<hkpWorld::Self **>(a2)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpTriggerVolume::Self *>::value)), int>::type = 0> static inline int triggerBodyLeftBroadphase(A1 a1) { return hkpTriggerVolume::triggerBodyLeftBroadphase(g4_arg_cast<hkpTriggerVolume::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpTriggerVolume::Self *>::value)), int>::type = 0> static inline int triggerBodyLeftWorld(A1 a1) { return hkpTriggerVolume::triggerBodyLeftWorld(g4_arg_cast<hkpTriggerVolume::Self *>(a1)); }
 };
 
 // hkpTyremarksWheel (32B-1: sizeof=28, dsize=28, align=4; _ZTV17hkpTyremarksWheel @ 0x20a53b8, 28B, 5 slots)
@@ -1235,5 +1209,4 @@ public:
     static hkLifoAllocator::Self * applyAction(hkpVehicleInstance::Self *a1, int a2);
     static void * staticClass();
     static void (**Construct(uint32_t *a1, int a2))(Self * self);
-    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void (**Construct(A1 a1, A2 a2))(Self * self) { return Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
 };

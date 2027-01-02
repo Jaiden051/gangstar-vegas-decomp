@@ -4137,7 +4137,7 @@ LABEL_4:
 // Function: Json::Value::size  (binary VA: 0x11a2870)
 // Original: Json::Value::size
 // ----------------------------------------------------------------------------
-int Json::Value::size(Json::Value::Self *self)
+int Json::Value::size(const Json::Value::Self *self)
 {
   char v1;
   int result;
@@ -4250,7 +4250,7 @@ void * Json::Value::opIndex(Json::Value::Self *a1, const char **a2)
 // Function: Json::Value::isMember  (binary VA: 0x11a2b30)
 // Original: Json::Value::isMember
 // ----------------------------------------------------------------------------
-bool Json::Value::isMember(Json::Value::Self *self, char *a2)
+bool Json::Value::isMember(Json::Value::Self *self, const char *a2)
 {
   return (uintptr_t *)(intptr_t)(Json::Value::opIndex(self, (const char *)a2)) != &Json::Value::null;
 }

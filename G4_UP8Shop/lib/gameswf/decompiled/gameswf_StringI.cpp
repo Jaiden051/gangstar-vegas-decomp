@@ -6,7 +6,7 @@
 // Function: gameswf::StringI::opEq  (binary VA: 0x1107aa0)
 // Original: gameswf::StringI::operator==
 // ----------------------------------------------------------------------------
-bool gameswf::StringI::opEq(gameswf::StringI::Self *self, char *a2)
+bool gameswf::StringI::opEq(gameswf::StringI::Self *self, const char *a2)
 {
   gameswf::String::Self *v2;
 

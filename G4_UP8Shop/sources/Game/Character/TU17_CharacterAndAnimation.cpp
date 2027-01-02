@@ -62479,7 +62479,7 @@ int sub_A0CCA0(int *a1)
 // Function: sub_A14880  (binary VA: 0xa14880)
 // Original: sub_A14880
 // ----------------------------------------------------------------------------
-int sub_A14880(int a1, char *a2, int a3)
+int sub_A14880(int a1, const char *a2, int a3)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_a14880)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }

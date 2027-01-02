@@ -207,7 +207,6 @@ public:
     static pthread_mutex_t * PrintDebug(pthread_mutex_t **self);
     static void Destroy(pthread_mutex_t **self);
     static void Destroy_ea10380c0(pthread_mutex_t **self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, pthread_mutex_t **>::value)), int>::type = 0> static inline void Destroy_ea10380c0(A1 a1) { vox::DataObj::Destroy_ea10380c0(g4_arg_cast<pthread_mutex_t **>(a1)); }
 };
 
 // [VOX-1] vox::VoxCallback (0x208d900, 3 slots, 1 pure, sizeof=4, dsize=4, align=4)
@@ -329,7 +328,6 @@ public:
     static void Reset(vox::RandomGroup::Self *self, int a2);
     static void Construct(char **self, vox::RandomGroup::Self *a2);
     static int GetGroupElementPosition(vox::RandomGroup::Self *self);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, char **>::value && g4_can_pass<A2, vox::RandomGroup::Self *>::value) || (g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2) { vox::RandomGroup::Construct(g4_arg_cast<char **>(a1), g4_arg_cast<vox::RandomGroup::Self *>(a2)); }
 };
 
 // [VOX-1] vox::SequentialGroup (0x208d168, 10 slots, 0 pure, sizeof=52, dsize=52, align=4)
@@ -440,7 +438,6 @@ public:
         static int64_t Subset(int64_t self, int a2);
         static vox::FileArchive::FileRange::Self * Subset(vox::FileArchive::FileRange::Self *self, vox::FileArchive::FileRange::Self *a2);
         static struct vox::FileArchive::FileRange::Self *Construct(vox::FileArchive::FileRange::Self *self) __asm__("_ZN3vox11FileArchive9FileRange9FileRangeEPNS1_4SelfE");
-        template <typename A1, typename A2, typename A3> static inline int64_t Subset(A1 a1, A2 a2, A3 a3) { return vox::FileArchive::FileRange::Subset((int64_t)g4_pack64(a1, a2), g4_arg_cast<int>(a3)); }
     };
 
     virtual ~FileArchive(); // [0] D1: 0x100d520, [1] D0: 0x100d550
@@ -571,9 +568,7 @@ public:
     static void Destroy_ea100d770(vox::VoxFolderArchive::Self *self);
     static vox::VoxFolderArchive::Self * getFilenameWithoutPath(vox::VoxFolderArchive::Self *self);
     static int getFileInfo(vox::VoxFolderArchive::Self *self, vox::VoxFolderArchive::Self *s, const char **a3, vox::FileArchive::FileRange::Self *a4);
-    static vox::VoxFolderArchive::Self * Construct(vox::VoxFolderArchive::Self *self, char *s, unsigned int a3, const char **a4, bool a5, char *a6);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, vox::VoxFolderArchive::Self *>::value)), int>::type = 0> static inline vox::VoxFolderArchive::Self * getFilenameWithoutPath(A1 a1) { return vox::VoxFolderArchive::getFilenameWithoutPath(g4_arg_cast<vox::VoxFolderArchive::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, vox::VoxFolderArchive::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, unsigned int>::value && g4_can_pass<A4, const char **>::value && g4_can_pass<A5, bool>::value && g4_can_pass<A6, char *>::value)), int>::type = 0> static inline vox::VoxFolderArchive::Self * Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return vox::VoxFolderArchive::Construct(g4_arg_cast<vox::VoxFolderArchive::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<unsigned int>(a3), g4_arg_cast<const char **>(a4), g4_arg_cast<bool>(a5), g4_arg_cast<char *>(a6)); }
+    static vox::VoxFolderArchive::Self * Construct(vox::VoxFolderArchive::Self *self, const char *s, unsigned int a3, const char **a4, bool a5, const char *a6);
 };
 
 // [VOX-2] vox::CZipReader (0x208d828, 10 slots, 0 pure, sizeof=60, dsize=58, align=4)
@@ -607,7 +602,6 @@ public:
     static void Destroy_ea1015cf0(void **self);
     static int isValid(vox::CZipReader::Self *self);
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!(std::is_same<A1, vox::CZipReader::Self *>::value && std::is_same<A2, vox::FileInterface::Self *>::value && std::is_same<A3, vox::FileArchive::FileRange::Self *>::value && std::is_same<A4, bool>::value && std::is_same<A5, bool>::value && std::is_same<A6, char *>::value), int>::type = 0> static inline void Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { vox::CZipReader::Construct(g4_arg_cast<vox::CZipReader::Self *>(a1), g4_arg_cast<vox::FileInterface::Self *>(a2), g4_arg_cast<vox::FileArchive::FileRange::Self *>(a3), g4_arg_cast<bool>(a4), g4_arg_cast<bool>(a5), g4_arg_cast<char *>(a6)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, vox::CZipReader::Self *>::value)), int>::type = 0> static inline bool scanLocalHeader(A1 a1) { return vox::CZipReader::scanLocalHeader(g4_arg_cast<vox::CZipReader::Self *>(a1)); }
 };
 
 // [VOX-2] vox::VoxArchive (0x208dc08, 10 slots, 0 pure, sizeof=104, dsize=104, align=4)
@@ -645,8 +639,6 @@ public:
     static int isValid(vox::VoxArchive::Self *self);
     static int getFileCount(vox::VoxArchive::Self *self);
     template <typename A1, typename A2> static inline int isVoxArchiveFormat(A1 a1, A2) { return vox::VoxArchive::isVoxArchiveFormat(g4_arg_cast<vox::VoxArchive::Self *>(a1)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, vox::VoxArchive::Self *>::value && g4_can_pass<A2, vox::VoxArchive::Self *>::value)), int>::type = 0> static inline int collisionCheck(A1 a1, A2 a2) { return vox::VoxArchive::collisionCheck(g4_arg_cast<vox::VoxArchive::Self *>(a1), g4_arg_cast<vox::VoxArchive::Self *>(a2)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, vox::VoxArchive::Self *>::value)), int>::type = 0> static inline int isValid(A1 a1) { return vox::VoxArchive::isValid(g4_arg_cast<vox::VoxArchive::Self *>(a1)); }
     static vox::VoxArchive::Self * Construct( vox::VoxArchive::Self *self, vox::FileInterface::Self *a2, const vox::FileArchive::FileRange::Self *a3, bool a4, bool a5, bool a6, const char *a7);
         template <typename... A> static inline vox::VoxArchive::Self * Construct(A&&... a) { return g4_adapt_call(static_cast<vox::VoxArchive::Self * (*)(vox::VoxArchive::Self *, vox::FileInterface::Self *, const vox::FileArchive::FileRange::Self *, bool, bool, bool, const char *)>(&Construct), a...); } // was a catch-all stub returning 0; real definition exists
 };
@@ -715,11 +707,10 @@ public:
 
     // Legacy static data/methods/shims migrated verbatim from VoxLegacyDecls.h
     static int DestroyCursor(vox::StreamCFile::Self *self, vox::StreamCursorInterface::Self *a2);
-    static vox::StreamCFile::Self * Construct(vox::StreamCFile::Self *self, char *s);
+    static vox::StreamCFile::Self * Construct(vox::StreamCFile::Self *self, const char *s);
     static int CreateNewCursor(vox::StreamCFile::Self *self);
     static void Destroy(vox::StreamCFile::Self *self);
     static void Destroy_ea103c1c0(vox::StreamCFile::Self *self);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, vox::StreamCFile::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> static inline vox::StreamCFile::Self * Construct(A1 a1, A2 a2) { return vox::StreamCFile::Construct(g4_arg_cast<vox::StreamCFile::Self *>(a1), g4_arg_cast<char *>(a2)); }
 };
 
 // [VOX-2] vox::StreamCFileCursor (0x208d9e8, 13 slots, 0 pure, sizeof=20, dsize=17, align=4)
@@ -772,7 +763,6 @@ public:
     static void Destroy(void **self);
     static void Destroy_ea103c4b0(void **self);
     static int Construct(int a1, int a2);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, void **>::value)), int>::type = 0> static inline void Destroy(A1 a1) { vox::StreamMemoryBuffer::Destroy(g4_arg_cast<void **>(a1)); }
 };
 
 // [VOX-2] vox::StreamMemoryBufferCursor (0x208da88, 13 slots, 0 pure, sizeof=12, dsize=12, align=4)
@@ -801,7 +791,6 @@ public:
     static int Tell(vox::StreamMemoryBufferCursor::Self *self);
     static void Destroy(vox::StreamMemoryBufferCursor::Self *self);
     static void Destroy_ea103cc30(vox::StreamMemoryBufferCursor::Self *self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, vox::StreamMemoryBufferCursor::Self *>::value)), int>::type = 0> static inline int Tell(A1 a1) { return vox::StreamMemoryBufferCursor::Tell(g4_arg_cast<vox::StreamMemoryBufferCursor::Self *>(a1)); }
 };
 
 // [VOX-2] vox::StreamNativeSegmentCursor (0x208db28, 13 slots, 0 pure, sizeof=16, dsize=16, align=4)
@@ -1244,7 +1233,6 @@ public:
     static void Destroy(void **self);
     static void Destroy_eafedb20(void **self);
     static int CreateNewCursor(vox::DecoderNative::Self *self, vox::StreamCursorInterface::Self *a2);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, vox::DecoderNative::Self *>::value)), int>::type = 0> static inline vox::DecoderNative::Self * Construct(A1 a1) { return vox::DecoderNative::Construct(g4_arg_cast<vox::DecoderNative::Self *>(a1)); }
 };
 
 // [VOX-3] vox::VoxMSWavSubDecoder (0x208cee0, 5 slots, 3 pure, sizeof=48, dsize=48, align=4)
@@ -1264,8 +1252,6 @@ public:
     static void Destroy_eafe7fd0(vox::VoxMSWavSubDecoder::Self *self);
     static void GoToNextDataChunk(vox::VoxMSWavSubDecoder::Self *self);
     static vox::VoxMSWavSubDecoder::Self * SetDataSize(vox::VoxMSWavSubDecoder::Self *self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, vox::VoxMSWavSubDecoder::Self *>::value)), int>::type = 0> static inline void GoToNextDataChunk(A1 a1) { vox::VoxMSWavSubDecoder::GoToNextDataChunk(g4_arg_cast<vox::VoxMSWavSubDecoder::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, vox::VoxMSWavSubDecoder::Self *>::value)), int>::type = 0> static inline vox::VoxMSWavSubDecoder::Self * SetDataSize(A1 a1) { return vox::VoxMSWavSubDecoder::SetDataSize(g4_arg_cast<vox::VoxMSWavSubDecoder::Self *>(a1)); }
 };
 
 // [VOX-3] vox::VoxMSWavSubDecoderPCM (0x208cf38, 5 slots, 0 pure, sizeof=60, dsize=60, align=4)
@@ -1291,7 +1277,6 @@ public:
     static int Read24Bits(vox::VoxMSWavSubDecoderPCM::Self *self, uint8_t *a2, int a3);
     static int Decode24Bits(vox::VoxMSWavSubDecoderPCM::Self *self, uint8_t *a2, int a3);
     static int Decode(vox::VoxMSWavSubDecoderPCM::Self *self, char *a2, int a3);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, vox::VoxMSWavSubDecoderPCM::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2, A3 a3) { vox::VoxMSWavSubDecoderPCM::Construct(g4_arg_cast<vox::VoxMSWavSubDecoderPCM::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 };
 
 // [VOX-3] vox::VoxMSWavSubDecoderIMAADPCM (0x208cec0, 5 slots, 0 pure, sizeof=140, dsize=140, align=4)
@@ -1335,7 +1320,6 @@ public:
     static int DecodeBlock(vox::VoxMSWavSubDecoderMSADPCM::Self *self, void *a2, int a3, int a4, int a5, int a6, int a7, int16_t *a8, int16_t *a9, int a10, int a11, int16_t a12, int a13, int a14);
     static int Decode(vox::VoxMSWavSubDecoderMSADPCM::Self *self, char *a2, int a3);
     static int Seek(int16_t a1, int a2, int a3, vox::VoxMSWavSubDecoderMSADPCM::Self *self, unsigned int a5);
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int16_t>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, vox::VoxMSWavSubDecoderMSADPCM::Self *>::value && g4_can_pass<A5, unsigned int>::value)), int>::type = 0> static inline int Seek(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return vox::VoxMSWavSubDecoderMSADPCM::Seek(g4_arg_cast<int16_t>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<vox::VoxMSWavSubDecoderMSADPCM::Self *>(a4), g4_arg_cast<unsigned int>(a5)); }
 };
 
 // [VOX-3] vox::VoxNativeSubDecoder (0x208d1c8, 14 slots, 10 pure, sizeof=368, dsize=366, align=4)
@@ -1394,11 +1378,8 @@ public:
     static int Decode(vox::VoxNativeSubDecoder::Self *self, int16_t *a2, int a3);
     static void Destroy(vox::VoxNativeSubDecoder::Self *self);
     static void Destroy_eaff8120(vox::VoxNativeSubDecoder::Self *self);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint8_t *>::value)), int>::type = 0> static inline int CopySegmentState(A1 a1, A2 a2, A3 a3) { return vox::VoxNativeSubDecoder::CopySegmentState(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint8_t *>(a3)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, vox::VoxNativeSubDecoder::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int EmulateDecode(A1 a1, A2 a2) { return vox::VoxNativeSubDecoder::EmulateDecode(g4_arg_cast<vox::VoxNativeSubDecoder::Self *>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, vox::VoxNativeSubDecoder::Self *>::value && g4_can_pass<A2, int>::value) || (g4_can_pass<A1, vox::NativePlaylistsManager::Self **>::value && g4_can_pass<A2, vox::NativePlaylistsManager::Self **>::value)), int>::type = 0> static inline int SetState(A1 a1, A2 a2) { return vox::VoxNativeSubDecoder::SetState(g4_arg_cast<vox::VoxNativeSubDecoder::Self *>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, int>::value && g4_can_pass<A9, int>::value && g4_can_pass<A10, int>::value)), int>::type = 0> static inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10 a10) { return vox::VoxNativeSubDecoder::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<int>(a8), g4_arg_cast<int>(a9), g4_arg_cast<int>(a10)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, vox::VoxNativeSubDecoder::Self *>::value)), int>::type = 0> static inline void UpdateSegmentsStates(A1 a1) { vox::VoxNativeSubDecoder::UpdateSegmentsStates(g4_arg_cast<vox::VoxNativeSubDecoder::Self *>(a1)); }
 };
 
 // [VOX-3] vox::DecoderNativeCursor (0x208d068, 16 slots, 0 pure, sizeof=116, dsize=113, align=4)
@@ -1437,7 +1418,6 @@ public:
     static void SetInteractiveMusicState(vox::VoxNativeSubDecoder::Self **self, char *src);
     static int ParseFile(vox::DecoderNativeCursor::Self *self);
     static void Construct(int a1, int a2, int a3);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, vox::DecoderNativeCursor::Self *>::value)), int>::type = 0> static inline void Reset(A1 a1) { vox::DecoderNativeCursor::Reset(g4_arg_cast<vox::DecoderNativeCursor::Self *>(a1)); }
 };
 
 // [VOX-3] vox::VoxNativeSubDecoderPCM (0x208d3c8, 14 slots, 0 pure, sizeof=368, dsize=366, align=4)
@@ -1474,8 +1454,6 @@ public:
     static void ReleaseDecodingBuffer();
     static void SetDecodingBufferToSegmentPosition();
     static void (**Construct(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10))(::vox::VoxNativeSubDecoderPCM::Self *);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, vox::NativePlaylistsManager::Self **>::value && g4_can_pass<A2, vox::NativePlaylistsManager::Self **>::value)), int>::type = 0> static inline void GetState(A1 a1, A2 a2) { vox::VoxNativeSubDecoderPCM::GetState(g4_arg_cast<vox::NativePlaylistsManager::Self **>(a1), g4_arg_cast<vox::NativePlaylistsManager::Self **>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, vox::NativePlaylistsManager::Self **>::value && g4_can_pass<A2, vox::NativePlaylistsManager::Self **>::value)), int>::type = 0> static inline void SetState(A1 a1, A2 a2) { vox::VoxNativeSubDecoderPCM::SetState(g4_arg_cast<vox::NativePlaylistsManager::Self **>(a1), g4_arg_cast<vox::NativePlaylistsManager::Self **>(a2)); }
 };
 
 // [VOX-3] vox::VoxNativeSubDecoderIMAADPCM (0x208d248, 15 slots, 0 pure, sizeof=448, dsize=448, align=4)
@@ -1515,10 +1493,6 @@ public:
     static void GetState(vox::NativePlaylistsManager::Self **self, vox::NativePlaylistsManager::Self **a2);
     static void SetState(vox::NativePlaylistsManager::Self **self, vox::NativePlaylistsManager::Self **a2);
     static int Seek();
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, vox::VoxNativeSubDecoderIMAADPCM::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { vox::VoxNativeSubDecoderIMAADPCM::Destroy(g4_arg_cast<vox::VoxNativeSubDecoderIMAADPCM::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, vox::VoxNativeSubDecoderIMAADPCM::Self *>::value)), int>::type = 0> static inline void Destroy_eaff8450(A1 a1) { vox::VoxNativeSubDecoderIMAADPCM::Destroy_eaff8450(g4_arg_cast<vox::VoxNativeSubDecoderIMAADPCM::Self *>(a1)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, vox::NativePlaylistsManager::Self **>::value && g4_can_pass<A2, vox::NativePlaylistsManager::Self **>::value)), int>::type = 0> static inline void GetState(A1 a1, A2 a2) { vox::VoxNativeSubDecoderIMAADPCM::GetState(g4_arg_cast<vox::NativePlaylistsManager::Self **>(a1), g4_arg_cast<vox::NativePlaylistsManager::Self **>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, vox::NativePlaylistsManager::Self **>::value && g4_can_pass<A2, vox::NativePlaylistsManager::Self **>::value)), int>::type = 0> static inline void SetState(A1 a1, A2 a2) { vox::VoxNativeSubDecoderIMAADPCM::SetState(g4_arg_cast<vox::NativePlaylistsManager::Self **>(a1), g4_arg_cast<vox::NativePlaylistsManager::Self **>(a2)); }
 };
 
 // [VOX-3] vox::VoxNativeSubDecoderMSADPCM (0x208d348, 15 slots, 0 pure, sizeof=424, dsize=424, align=4)
@@ -1563,10 +1537,6 @@ public:
     static void GetState(vox::NativePlaylistsManager::Self **self, vox::NativePlaylistsManager::Self **a2);
     static void SetState(vox::NativePlaylistsManager::Self **self, vox::NativePlaylistsManager::Self **a2);
     static int Seek();
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, vox::VoxNativeSubDecoderMSADPCM::Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int DecodeCurrentSegmentWithOffset(A1 a1, A2 a2, A3 a3) { return vox::VoxNativeSubDecoderMSADPCM::DecodeCurrentSegmentWithOffset(g4_arg_cast<vox::VoxNativeSubDecoderMSADPCM::Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int>(a3)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> static inline int EmulateDecodeBlock(A1 a1, A2 a2) { return vox::VoxNativeSubDecoderMSADPCM::EmulateDecodeBlock(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, vox::NativePlaylistsManager::Self **>::value && g4_can_pass<A2, vox::NativePlaylistsManager::Self **>::value)), int>::type = 0> static inline void GetState(A1 a1, A2 a2) { vox::VoxNativeSubDecoderMSADPCM::GetState(g4_arg_cast<vox::NativePlaylistsManager::Self **>(a1), g4_arg_cast<vox::NativePlaylistsManager::Self **>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, vox::NativePlaylistsManager::Self **>::value && g4_can_pass<A2, vox::NativePlaylistsManager::Self **>::value)), int>::type = 0> static inline void SetState(A1 a1, A2 a2) { vox::VoxNativeSubDecoderMSADPCM::SetState(g4_arg_cast<vox::NativePlaylistsManager::Self **>(a1), g4_arg_cast<vox::NativePlaylistsManager::Self **>(a2)); }
 };
 
 // [VOX-3] vox::VoxNativeSubDecoderMPC (0x208d2c8, 14 slots, 0 pure, sizeof=396, dsize=396, align=4)
@@ -1607,8 +1577,6 @@ public:
     static int Seek();
     static void ReleaseDecodingBuffer();
     static void SetDecodingBufferToSegmentPosition();
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, vox::NativePlaylistsManager::Self **>::value && g4_can_pass<A2, vox::NativePlaylistsManager::Self **>::value)), int>::type = 0> static inline void GetState(A1 a1, A2 a2) { vox::VoxNativeSubDecoderMPC::GetState(g4_arg_cast<vox::NativePlaylistsManager::Self **>(a1), g4_arg_cast<vox::NativePlaylistsManager::Self **>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, vox::NativePlaylistsManager::Self **>::value && g4_can_pass<A2, vox::NativePlaylistsManager::Self **>::value)), int>::type = 0> static inline void SetState(A1 a1, A2 a2) { vox::VoxNativeSubDecoderMPC::SetState(g4_arg_cast<vox::NativePlaylistsManager::Self **>(a1), g4_arg_cast<vox::NativePlaylistsManager::Self **>(a2)); }
 };
 
 // [VOX-3] vox::NativeSubDecoderState (0x208d1a8, 2 slots, 0 pure, sizeof=324, dsize=324, align=4)
@@ -1624,7 +1592,6 @@ public:
     static void Destroy(vox::NativePlaylistsManager::Self **self);
     static void Destroy_eaff4d90(vox::NativePlaylistsManager::Self **self);
     static vox::NativeSubDecoderState::Self * Construct(vox::NativeSubDecoderState::Self *self, vox::NativePlaylistsManager::Self *a2);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, vox::NativePlaylistsManager::Self **>::value)), int>::type = 0> static inline void Destroy_eaff4d90(A1 a1) { vox::NativeSubDecoderState::Destroy_eaff4d90(g4_arg_cast<vox::NativePlaylistsManager::Self **>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, vox::NativeSubDecoderState::Self *>::value && g4_can_pass<A2, vox::NativePlaylistsManager::Self *>::value)), int>::type = 0> static inline vox::NativeSubDecoderState::Self * Construct(A1 a1, A2 a2) { return vox::NativeSubDecoderState::Construct(g4_arg_cast<vox::NativeSubDecoderState::Self *>(a1), g4_arg_cast<vox::NativePlaylistsManager::Self *>(a2)); }
 };
 
@@ -1737,8 +1704,6 @@ public:
     static int SetBankPresetByName(vox::ReverbHQC::Self *self, char *a2, float a3);
     static long double GetTailDecayTime(vox::ReverbHQC::Self *self);
     static void Update(vox::ReverbHQC::Self *self, const int *a2, int *s, int a4);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, vox::ReverbHQC::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1) { vox::ReverbHQC::Construct(g4_arg_cast<vox::ReverbHQC::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, vox::ReverbHQC::Self *>::value)), int>::type = 0> static inline int CreateDelayLines(A1 a1) { return vox::ReverbHQC::CreateDelayLines(g4_arg_cast<vox::ReverbHQC::Self *>(a1)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, vox::ReverbHQC::Self *>::value && g4_can_pass<A2, vox::ReverbHQParameters::Self *>::value && g4_can_pass<A3, float>::value)), int>::type = 0> static inline int SetParameters(A1 a1, A2 a2, A3 a3) { return vox::ReverbHQC::SetParameters(g4_arg_cast<vox::ReverbHQC::Self *>(a1), g4_arg_cast<vox::ReverbHQParameters::Self *>(a2), g4_arg_cast<float>(a3)); }
 };
 
@@ -1842,10 +1807,7 @@ public:
     static void SetMixingSampleRate(vox::MiniBusManager::Self *self, int a2);
     static int Serialize(int a1, int a2);
     template <typename A1> static inline vox::MiniBusManager::Self * GetInstance(A1) { return vox::MiniBusManager::GetInstance(); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, vox::MiniAuxBus::Self ***>::value && std::is_same<A2, int *>::value && std::is_same<A3, int>::value), int>::type = 0> static inline void FillBuffer(A1 a1, A2 a2, A3 a3) { vox::MiniBusManager::FillBuffer(g4_arg_cast<vox::MiniAuxBus::Self ***>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, vox::MiniAuxBus::Self ***>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, vox::CustomDSP::Self *>::value)), int>::type = 0> static inline int AttachDSP(A1 a1, A2 a2, A3 a3) { return vox::MiniBusManager::AttachDSP(g4_arg_cast<vox::MiniAuxBus::Self ***>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<vox::CustomDSP::Self *>(a3)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, vox::MiniBusManager::Self *>::value)), int>::type = 0> static inline vox::MiniBusManager::Self * Construct(A1 a1) { return vox::MiniBusManager::Construct(g4_arg_cast<vox::MiniBusManager::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, void ***>::value)), int>::type = 0> static inline void Destroy(A1 a1) { vox::MiniBusManager::Destroy(g4_arg_cast<void ***>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline void DetachDataGeneratorFromBus(A1 a1, A2 a2) { vox::MiniBusManager::DetachDataGeneratorFromBus(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
 };
 
@@ -1878,7 +1840,6 @@ public:
     static void Destroy_ea1037fd0(vox::DriverSourceParam::Self *self);
     static struct vox::DriverSourceParam::Self *Construct(vox::DriverSourceParam::Self *self);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, vox::DriverSourceParam::Self *>::value)), int>::type = 0> static inline auto Construct(A1 a1) { return ::vox::DriverSourceParam::Construct(g4_arg_cast<vox::DriverSourceParam::Self *>(a1)); }
-    template <typename A1, typename Extra1, typename... ExtraRest> static inline auto Construct(A1 a1, Extra1, ExtraRest...) { return ::vox::DriverSourceParam::Construct(g4_arg_cast<vox::DriverSourceParam::Self *>(a1)); }
 };
 
 // [VOX-4] vox::DriverSourceInterface (0x208d528, 25 slots, 18 pure, sizeof=4, dsize=4, align=4)
@@ -2015,7 +1976,6 @@ public:
     static void Update(pthread_mutex_t **self, float a2);
     static void SetInteractiveMusicState(vox::EmitterObj::Self *self, char *s, bool a3, bool a4);
     template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, int>::value && std::is_same<A3, uint32_t *>::value), int>::type = 0> static inline pthread_mutex_t * Set3DParameterfv(A1 a1, A2 a2, A3 a3) { return vox::EmitterObj::Set3DParameterfv(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8> static inline void Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8) { vox::EmitterObj::Construct(g4_arg_cast<vox::EmitterObj::Self *>(a1), (int64_t)g4_pack64(a2, a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<vox::DriverSourceParam::Self *>(a6), g4_arg_cast<vox::DriverSourceInterface::Self *>(a7), g4_arg_cast<vox::DataObj::Self *>(a8)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, uint32_t *>::value)), int>::type = 0> static inline int NeedToSendStateChangedCallback(A1 a1, A2 a2, A3 a3, A4 a4) { return vox::EmitterObj::NeedToSendStateChangedCallback(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<uint32_t *>(a4)); }
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, vox::EmitterObj::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, char *>::value && g4_can_pass<A6, char *>::value)), int>::type = 0> static inline int Serialize(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return vox::EmitterObj::Serialize(g4_arg_cast<vox::EmitterObj::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<char *>(a5), g4_arg_cast<char *>(a6)); }
 };
@@ -2103,7 +2063,6 @@ public:
     static void FillBufferMono16Biquad(vox::DriverCallbackSourceInterface::Self *self, int *a2, int a3);
     static void FillBuffer(vox::DriverCallbackSourceInterface::Self *self, int *a2, int a3);
     static int GetBufferCount(vox::DriverCallbackSourceInterface::Self *self);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, vox::DriverCallbackSourceInterface::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline void SetByteOffset(A1 a1, A2 a2) { vox::DriverCallbackSourceInterface::SetByteOffset(g4_arg_cast<vox::DriverCallbackSourceInterface::Self *>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename A2> static inline int SetDriverCallbackPeriod(A1 a1, A2) { return vox::DriverCallbackSourceInterface::SetDriverCallbackPeriod(g4_arg_cast<vox::DriverCallbackSourceInterface::Self *>(a1)); }
     template <typename A1, typename A2> static inline void SetDriverSampleRate(A1 a1, A2) { vox::DriverCallbackSourceInterface::SetDriverSampleRate(g4_arg_cast<vox::DriverCallbackSourceInterface::Self *>(a1)); }
 };
@@ -2269,7 +2228,6 @@ public:
     static void RecordCallbackOSL();
     static void UpdateAT();
     static void UpdateOSL();
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, vox::DriverAndroid::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1) { vox::DriverAndroid::Construct(g4_arg_cast<vox::DriverAndroid::Self *>(a1)); }
 };
 
 void VerifyVoxLayouts();

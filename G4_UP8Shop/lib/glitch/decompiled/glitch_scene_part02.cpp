@@ -23085,11 +23085,12 @@ LABEL_17:
     (glitch::collada::CColladaDatabase::Self *)"ShadowProjection.bdae",
     nullptr);
   v24 = nullptr;
-  glitch::collada::CColladaDatabase::constructEffect(
+  glitch::collada::CColladaDatabase::constructEffectByName(
     (int)(uintptr_t)(&v23),
     (glitch::collada::CColladaDatabase::Self *)v27,
     a2,
-    "ShadowProjection");
+    const_cast<char *>("ShadowProjection"),
+    reinterpret_cast<uint32_t *>(&v24));
   if ( v24 != nullptr )
     sub_5459C0((uint32_t *)((char *)v24 + *(uint32_t *)(*v24 - 16)));
   glitch::video::CMaterial::allocate(&v25, (volatile int32_t **)&v23, nullptr, 0);
@@ -23240,11 +23241,12 @@ LABEL_17:
     (glitch::collada::CColladaDatabase::Self *)"ShadowProjection.bdae",
     nullptr);
   v26 = nullptr;
-  glitch::collada::CColladaDatabase::constructEffect(
+  glitch::collada::CColladaDatabase::constructEffectByName(
     (int)(uintptr_t)(&v25),
     (glitch::collada::CColladaDatabase::Self *)v29,
     a3,
-    "ShadowProjection");
+    const_cast<char *>("ShadowProjection"),
+    reinterpret_cast<uint32_t *>(&v26));
   if ( v26 != nullptr )
     sub_5459C0((uint32_t *)((char *)v26 + *(uint32_t *)(*v26 - 16)));
   glitch::video::CMaterial::allocate(&v27, (volatile int32_t **)&v25, nullptr, 0);

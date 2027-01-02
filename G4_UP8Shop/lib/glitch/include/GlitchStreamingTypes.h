@@ -591,10 +591,6 @@ public:
     static int decodeImpl(Self *self, const char *a2, unsigned int a3, unsigned int a4, const void *a5, std::vector<SCommandAndRegisterer::Self, glitch::core::SAllocator<SCommandAndRegisterer::Self, 0>> *a6);
     static int setEnableImpl(int a1, unsigned int a2, int a3, int a4);
     static int getGeometricInfoImpl(Self *self, const char *a2, const SCommandAndRegisterer::Self *a3, const SCommandAndRegisterer::Self *a4, std::vector<SGeometricInfo, glitch::core::SAllocator<SGeometricInfo, 0>> *a5);
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value)), int>::type = 0>
-    static inline int addImpl(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return addImpl(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value)), int>::type = 0>
-    static inline int removeImpl(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return removeImpl(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
     template <typename... Args> static inline int process(Args... a) { return g4_recovered_call<int, 2>(&g4r_ce10e0, a...); }
 
     CStreamingPackage() = default;

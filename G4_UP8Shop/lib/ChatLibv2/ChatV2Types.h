@@ -180,11 +180,8 @@ public:
     static chatv2::Core::ArionExecutor::Self * GetResponseFactory(chatv2::Core::ArionExecutor::Self *self, int a2);
     static char * GetUser(chatv2::Core::ArionExecutor::Self *self);
     static void OnHTTPResponseReceived(int a1, int a2, int a3);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, chatv2::Core::ArionExecutor::Self *>::value)), int>::type = 0> static inline char * GetUser(A1 a1) { return chatv2::Core::ArionExecutor::GetUser(g4_arg_cast<chatv2::Core::ArionExecutor::Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, chatv2::Core::ArionExecutor::Self *>::value)), int>::type = 0> static inline void Start(A1 a1) { chatv2::Core::ArionExecutor::Start(g4_arg_cast<chatv2::Core::ArionExecutor::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int SetClientID(A1 a1, A2 a2) { return chatv2::Core::ArionExecutor::SetClientID(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, chatv2::Core::ArionExecutor::Self *>::value)), int>::type = 0> static inline chatv2::Core::ArionExecutor::Self * Construct(A1 a1) { return chatv2::Core::ArionExecutor::Construct(g4_arg_cast<chatv2::Core::ArionExecutor::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, chatv2::Core::ArionExecutor::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { chatv2::Core::ArionExecutor::Destroy(g4_arg_cast<chatv2::Core::ArionExecutor::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int Mute(A1 a1, A2 a2) { return chatv2::Core::ArionExecutor::Mute(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, chatv2::Core::ArionExecutor::Self *>::value)), int>::type = 0> static inline int UnMute(A1 a1) { return chatv2::Core::ArionExecutor::UnMute(g4_arg_cast<chatv2::Core::ArionExecutor::Self *>(a1)); }
 };
@@ -369,7 +366,6 @@ public:
     static int (**Construct(uint32_t *a1, int a2, int a3, int a4, uint8_t a5))(chatv2::Connectivity::IClient::Self *, int) __asm__("_ZN6chatv212Connectivity11HTTPSClient11HTTPSClientEPjiiih");
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, chatv2::Connectivity::HTTPSClient::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { chatv2::Connectivity::HTTPSClient::Destroy(g4_arg_cast<chatv2::Connectivity::HTTPSClient::Self *>(a1)); }
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, uint8_t>::value)), int>::type = 0> static inline auto Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return ::chatv2::Connectivity::HTTPSClient::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<uint8_t>(a5)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename Extra1, typename... ExtraRest> static inline auto Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, Extra1, ExtraRest...) { return ::chatv2::Connectivity::HTTPSClient::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<uint8_t>(a5)); }
 };
 
 } // namespace Connectivity
@@ -722,7 +718,6 @@ public:
     static int Parse(chatv2::Responses::MessageArionResponse::Self *self, rapidjson::GenericDocument<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *a2);
     static chatv2::Core::ArionUser::Self *Construct( uint32_t *a1, int a2, int a3, int a4);
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline auto Construct(A1 a1, A2 a2, A3 a3, A4 a4) { return ::chatv2::Responses::MessageArionResponse::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename Extra1, typename... ExtraRest> static inline auto Construct(A1 a1, A2 a2, A3 a3, A4 a4, Extra1, ExtraRest...) { return ::chatv2::Responses::MessageArionResponse::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 };
 
 // 24. chatv2::Responses::ReportUserResponse (off_2092990, 3 slots, sizeof == 20, align == 4)
@@ -741,8 +736,6 @@ public:
     static int Execute(chatv2::Responses::ReportUserResponse::Self *self);
     static void Parse();
     static Self *Construct( Self *self, chatv2::Core::ArionExecutor::Self *a2);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, chatv2::Responses::ReportUserResponse::Self *>::value && g4_can_pass<A2, ::ArionExecutor *>::value) || (g4_can_pass<A1, chatv2::Responses::ReportUserResponse::Self *>::value && g4_can_pass<A2, chatv2::Core::ArionExecutor::Self *>::value)), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) { return ::chatv2::Responses::ReportUserResponse::Construct(g4_arg_cast<chatv2::Responses::ReportUserResponse::Self *>(a1), g4_arg_cast<::ArionExecutor *>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest> static inline auto Construct(A1 a1, A2 a2, Extra1, ExtraRest...) { return ::chatv2::Responses::ReportUserResponse::Construct(g4_arg_cast<chatv2::Responses::ReportUserResponse::Self *>(a1), g4_arg_cast<::ArionExecutor *>(a2)); }
 };
 
 // 25. chatv2::Responses::RoomInfoArionResponse (off_2092718, 3 slots, sizeof == 40, align == 4)
@@ -762,8 +755,6 @@ public:
     static int Execute(chatv2::Responses::RoomInfoArionResponse::Self *self);
     static uint32_t * Construct(uint32_t *a1, int a2, int a3, int a4);
     static int Parse(chatv2::Responses::RoomInfoArionResponse::Self *self, rapidjson::GenericDocument<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *a2);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, chatv2::Responses::RoomInfoArionResponse::Self *>::value && g4_can_pass<A2, rapidjson::GenericDocument<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *>::value)), int>::type = 0> static inline int Parse(A1 a1, A2 a2) { return chatv2::Responses::RoomInfoArionResponse::Parse(g4_arg_cast<chatv2::Responses::RoomInfoArionResponse::Self *>(a1), g4_arg_cast<rapidjson::GenericDocument<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *>(a2)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline uint32_t * Construct(A1 a1, A2 a2, A3 a3, A4 a4) { return chatv2::Responses::RoomInfoArionResponse::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 };
 
 // 26. chatv2::Responses::SubscribeArionResponse (off_2092730, 3 slots, sizeof == 32, align == 4)
@@ -818,7 +809,6 @@ public:
     static chatv2::Responses::ArionResponseFactory::Self * SetArionExecutor(chatv2::Responses::ArionResponseFactory::Self *self, chatv2::Core::ArionExecutor::Self *a2);
     static chatv2::Responses::SubscribeArionResponse::Self ** CreateSubscribeResponse(chatv2::Responses::SubscribeArionResponse::Self **a1, int a2, int a3, int a4, int a5, rapidjson::GenericDocument<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *a6);
     static void CreateResponseFromHTTP(int a1, chatv2::Requests::IArionServerRequest::Self **a2, chatv2::Connectivity::HTTPResponse::Self **a3);
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, chatv2::Responses::SubscribeArionResponse::Self **>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, rapidjson::GenericDocument<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *>::value)), int>::type = 0> static inline chatv2::Responses::SubscribeArionResponse::Self ** CreateSubscribeResponse(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return chatv2::Responses::ArionResponseFactory::CreateSubscribeResponse(g4_arg_cast<chatv2::Responses::SubscribeArionResponse::Self **>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<rapidjson::GenericDocument<rapidjson::UTF8<char>, rapidjson::MemoryPoolAllocator<rapidjson::CrtAllocator>> *>(a6)); }
 };
 
 } // namespace Responses

@@ -196,30 +196,20 @@ public:
     }
 
     // Legacy template shims
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, int16_t>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int *>::value)), int>::type = 0>
-    static inline int addURLToResolve(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return addURLToResolve(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int16_t>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int *>(a5)); }
     template <typename A1, typename A2>
     static inline int onRegisterSceneNodeInternal(A1 a1, A2) { return onRegisterSceneNodeInternal(g4_arg_cast<Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, const glitch::collada::CColladaDatabase::Self *>::value)), int>::type = 0>
     static inline auto Construct(A1 a1, A2 a2) { return Construct(g4_arg_cast<Self *>(a1), g4_arg_cast<const glitch::collada::CColladaDatabase::Self *>(a2)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, const glitch::collada::CColladaDatabase::Self *>::value && g4_can_pass<A3, uint32_t *>::value)), int>::type = 0>
     static inline auto Construct(A1 a1, A2 a2, A3 a3) { return Construct(g4_arg_cast<Self *>(a1), g4_arg_cast<const glitch::collada::CColladaDatabase::Self *>(a2), g4_arg_cast<uint32_t *>(a3)); }
-    template <typename A1, typename A2, typename A3, typename Extra1, typename... ExtraRest>
-    static inline auto Construct(A1 a1, A2 a2, A3 a3, Extra1, ExtraRest...) { return Construct(g4_arg_cast<Self *>(a1), g4_arg_cast<const glitch::collada::CColladaDatabase::Self *>(a2), g4_arg_cast<uint32_t *>(a3)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, unsigned int>::value && g4_can_pass<A3, int>::value)), int>::type = 0>
-    static inline auto getMaterial(A1 a1, A2 a2, A3 a3) { return getMaterial(g4_arg_cast<Self *>(a1), g4_arg_cast<unsigned int>(a2), g4_arg_cast<int>(a3)); }
     struct glitch_collada_CRootSceneNode_getMaterial_ovl4 {
         template <typename A1, typename A2, typename A3, typename A4> static inline auto call(std::true_type, A1 a1, A2 a2, A3 a3, A4 a4) { return CRootSceneNode::getMaterial(g4_arg_cast<glitch::video::CMaterial::Self **>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<glitch::video::IVideoDriver::Self *>(a3), g4_arg_cast<int>(a4)); }
         template <typename A1, typename A2, typename A3, typename A4> static inline auto call(std::false_type, A1 a1, A2 a2, A3 a3, A4 a4) { return CRootSceneNode::getMaterial(g4_arg_cast<Self *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<char **>(a3), g4_arg_cast<int>(a4)); }
     };
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, glitch::video::CMaterial::Self **>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, glitch::video::IVideoDriver::Self *>::value && g4_can_pass<A4, int>::value) || (g4_can_pass<A1, Self *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, char **>::value && g4_can_pass<A4, int>::value)), int>::type = 0>
     static inline auto getMaterial(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch_collada_CRootSceneNode_getMaterial_ovl4::call(std::integral_constant<bool, ((std::is_pointer<typename std::decay<A1>::type>::value && std::is_pointer<typename std::remove_pointer<typename std::decay<A1>::type>::type>::value))>{}, a1, a2, a3, a4); }
-    template <typename A1, typename A2, typename A3, typename A4, typename Extra1, typename... ExtraRest>
-    static inline auto getMaterial(A1 a1, A2 a2, A3 a3, A4 a4, Extra1, ExtraRest...) { return getMaterial(g4_arg_cast<glitch::video::CMaterial::Self **>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<glitch::video::IVideoDriver::Self *>(a3), g4_arg_cast<int>(a4)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Self *>::value && g4_can_pass<A2, const glitch::video::CMaterial::Self *>::value)), int>::type = 0>
     static inline auto removeMaterial(A1 a1, A2 a2) { return removeMaterial(g4_arg_cast<Self *>(a1), g4_arg_cast<const glitch::video::CMaterial::Self *>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest>
-    static inline auto removeMaterial(A1 a1, A2 a2, Extra1, ExtraRest...) { return removeMaterial(g4_arg_cast<Self *>(a1), g4_arg_cast<const glitch::video::CMaterial::Self *>(a2)); }
 };
 
 // 3. glitch::collada::CMeshSceneNode (x86 _ZTV 0x20746c0, 376 B, 3 subs, 73 pri slots, _ZTT 44 B, 3 ZTCs, sizeof=288, nvsize=276)
@@ -326,10 +316,6 @@ struct CBillboardSceneNode : public CSceneNode {
     static int getBillboardOrientation(CBillboardSceneNode *self);
     static int computeBoundingBox(CBillboardSceneNode *self);
     static char *getTransformedBoundingBox(CBillboardSceneNode *self);
-    template <typename A, typename std::enable_if<!std::is_convertible<A, CBillboardSceneNode *>::value, int>::type = 0>
-    static inline int getBillboardType(A a) { return getBillboardType(g4_arg_cast<CBillboardSceneNode *>(a)); }
-    template <typename A, typename std::enable_if<!std::is_convertible<A, CBillboardSceneNode *>::value, int>::type = 0>
-    static inline int getBillboardOrientation(A a) { return getBillboardOrientation(g4_arg_cast<CBillboardSceneNode *>(a)); }
     template <typename P, typename A2, typename A3, typename A4>
     static inline int Construct(P p, A2 a2, A3 a3, A4 a4) { return Construct((glitch::scene::ISceneNode::Self *)(uintptr_t)p, (int *)(uintptr_t)a2, (uint32_t *)(uintptr_t)a3, (int)(uintptr_t)a4); }
     template <typename P, typename A2, typename A3>
@@ -449,30 +435,18 @@ public:
     static unsigned int setCategoryModule(glitch::collada::CModularSkinnedMesh::Self **self, char *a2, char *a3, bool a4);
 
     // Legacy template shims
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self **>::value)), int>::type = 0>
-    static inline int getCategoryCount(A1 a1) { return getCategoryCount(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self **>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self **>::value && g4_can_pass<A2, char *>::value)), int>::type = 0>
     static inline int getCategoryId(A1 a1, A2 a2) { return getCategoryId(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self **>(a1), g4_arg_cast<char *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self **>::value && g4_can_pass<A2, int>::value)), int>::type = 0>
-    static inline int getCategoryModuleCount(A1 a1, A2 a2) { return getCategoryModuleCount(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self **>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self **>::value && g4_can_pass<A2, int>::value)), int>::type = 0>
     static inline int getCategoryName(A1 a1, A2 a2) { return getCategoryName(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self **>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self **>::value && g4_can_pass<A2, int>::value)), int>::type = 0>
-    static inline int getCurrentModuleId(A1 a1, A2 a2) { return getCurrentModuleId(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self **>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self **>::value && g4_can_pass<A2, int>::value)), int>::type = 0>
     static inline int getCurrentModuleName(A1 a1, A2 a2) { return getCurrentModuleName(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self **>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self **>::value && g4_can_pass<A2, char *>::value)), int>::type = 0>
     static inline int getModuleId(A1 a1, A2 a2) { return getModuleId(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self **>(a1), g4_arg_cast<char *>(a2)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self **>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, char *>::value)), int>::type = 0>
-    static inline int getModuleId(A1 a1, A2 a2, A3 a3) { return getModuleId(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self **>(a1), g4_arg_cast<int>(a2), g4_arg_cast<char *>(a3)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self **>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0>
-    static inline int getModuleName(A1 a1, A2 a2, A3 a3) { return getModuleName(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self **>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self **>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, bool>::value) || (g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self **>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, char *>::value && g4_can_pass<A4, bool>::value)), int>::type = 0>
     static inline unsigned int setCategoryModule(A1 a1, A2 a2, A3 a3, A4 a4) { return setCategoryModule(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self **>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<bool>(a4)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::collada::CModularSkinnedMesh::Self **>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0>
     static inline auto deserializeAttributes(A1 a1, A2 a2, A3 a3) { return deserializeAttributes(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self **>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-    template <typename A1, typename A2, typename A3, typename Extra1, typename... ExtraRest>
-    static inline auto deserializeAttributes(A1 a1, A2 a2, A3 a3, Extra1, ExtraRest...) { return deserializeAttributes(g4_arg_cast<glitch::collada::CModularSkinnedMesh::Self **>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 };
 
 // 9. glitch::collada::CCameraSceneNode (x86 _ZTV 0x2073260, 496 B, 4 subs, 98 pri slots, _ZTT 68 B, 5 ZTCs, sizeof=880, nvsize=868)
@@ -597,12 +571,8 @@ public:
     static int onRegisterSceneNodeInternal(Self *self, const void *a2);
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value) || std::is_convertible<A2, glitch::io::SAttributeReadWriteOptions *>::value), int>::type = 0>
     static inline auto deserializeAttributes(A1 a1, A2 a2) { return deserializeAttributes(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest>
-    static inline auto deserializeAttributes(A1 a1, A2 a2, Extra1, ExtraRest...) { return deserializeAttributes(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value) || std::is_convertible<A2, glitch::io::SAttributeReadWriteOptions *>::value), int>::type = 0>
     static inline auto serializeAttributes(A1 a1, A2 a2) { return serializeAttributes(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename Extra1, typename... ExtraRest>
-    static inline auto serializeAttributes(A1 a1, A2 a2, Extra1, ExtraRest...) { return serializeAttributes(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
 };
 
 // 13. glitch::collada::CParticleSystemEmitterSceneNode (x86 _ZTV 0x2076940, 368 B, 3 subs, 71 pri slots, _ZTT 32 B, 2 ZTCs, sizeof=352, nvsize=340)
@@ -659,8 +629,6 @@ public:
     static int onAnimate(glitch::collada::ps::CParticleSystem::Self **self, float a2);
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, glitch::IObject::Self *>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value)), int>::type = 0>
     static inline glitch::collada::CRootSceneNode::Self *Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return Construct(g4_arg_cast<glitch::IObject::Self *>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, g4_cxa_guard_t **>::value)), int>::type = 0>
-    static inline int initParticleSystem(A1 a1, A2 a2, A3 a3, A4 a4) { return initParticleSystem(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<g4_cxa_guard_t **>(a4)); }
 };
 
 // 14. glitch::collada::CForceSceneNode (x86 _ZTV 0x2076ca0, 376 B, 3 subs, 73 pri slots, _ZTT 32 B, 2 ZTCs, sizeof=304, nvsize=292, nv_dsize=289 TAILPAD!)
@@ -705,8 +673,6 @@ public:
     static inline int serializeAttributes(A1 a1, A2 a2) { return serializeAttributes(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline int Destroy(A1 a1) { Destroy(g4_arg_cast<Self *>(a1)); return 0; }
-    template <typename A1, typename Extra1, typename... ExtraRest>
-    static inline int Destroy(A1 a1, Extra1, ExtraRest...) { Destroy(g4_arg_cast<Self *>(a1)); return 0; }
 };
 
 // 15. glitch::collada::CDeflectorForceSceneNode (x86 _ZTV 0x20765e0, 376 B, 3 subs, 73 pri slots, _ZTT 44 B, 3 ZTCs, sizeof=336, nvsize=324)
@@ -732,8 +698,6 @@ public:
     static inline int Construct(A1 a1, A2 a2, A3 a3) { return Construct(g4_arg_cast<glitch::IObject::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline int Destroy(A1 a1) { Destroy(g4_arg_cast<Self *>(a1)); return 0; }
-    template <typename A1, typename Extra1, typename... ExtraRest>
-    static inline int Destroy(A1 a1, Extra1, ExtraRest...) { Destroy(g4_arg_cast<Self *>(a1)); return 0; }
 };
 
 // 16. glitch::collada::CGravityForceSceneNode (x86 _ZTV 0x20771a0, 376 B, 3 subs, 73 pri slots, _ZTT 44 B, 3 ZTCs, sizeof=320, nvsize=308)
@@ -759,8 +723,6 @@ public:
     static inline int Construct(A1 a1, A2 a2, A3 a3) { return Construct(g4_arg_cast<glitch::IObject::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline int Destroy(A1 a1) { Destroy(g4_arg_cast<Self *>(a1)); return 0; }
-    template <typename A1, typename Extra1, typename... ExtraRest>
-    static inline int Destroy(A1 a1, Extra1, ExtraRest...) { Destroy(g4_arg_cast<Self *>(a1)); return 0; }
 };
 
 // 17. glitch::collada::CVortexForceSceneNode (x86 _ZTV 0x20776a0, 376 B, 3 subs, 73 pri slots, _ZTT 44 B, 3 ZTCs, sizeof=364, nvsize=352)
@@ -790,8 +752,6 @@ public:
     static inline int Construct(A1 a1, A2 a2, A3 a3) { return Construct(g4_arg_cast<glitch::IObject::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline int Destroy(A1 a1) { Destroy(g4_arg_cast<Self *>(a1)); return 0; }
-    template <typename A1, typename Extra1, typename... ExtraRest>
-    static inline int Destroy(A1 a1, Extra1, ExtraRest...) { Destroy(g4_arg_cast<Self *>(a1)); return 0; }
 };
 
 // 18. glitch::collada::CWindForceSceneNode (x86 _ZTV 0x2077ba0, 376 B, 3 subs, 73 pri slots, _ZTT 44 B, 3 ZTCs, sizeof=332, nvsize=320)
@@ -817,8 +777,6 @@ public:
     static inline int Construct(A1 a1, A2 a2, A3 a3) { return Construct(g4_arg_cast<glitch::IObject::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline int Destroy(A1 a1) { Destroy(g4_arg_cast<Self *>(a1)); return 0; }
-    template <typename A1, typename Extra1, typename... ExtraRest>
-    static inline int Destroy(A1 a1, Extra1, ExtraRest...) { Destroy(g4_arg_cast<Self *>(a1)); return 0; }
 };
 
 } // namespace collada

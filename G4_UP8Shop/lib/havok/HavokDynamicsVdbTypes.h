@@ -53,7 +53,6 @@ public:
     static int findWorld(hkpPhysicsContext::Self *self, hkpWorld::Self *a2);
     static void addWorldAddedListener(hkpPhysicsContext::Self *self, hkpPhysicsContextWorldListener::Self *a2);
     static void removeWorldAddedListener(hkpPhysicsContext::Self *self, hkpPhysicsContextWorldListener::Self *a2);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpPhysicsContext::Self *>::value && g4_can_pass<A2, hkpPhantom::Self *>::value)), int>::type = 0> static inline int phantomRemovedCallback(A1 a1, A2 a2) { return hkpPhysicsContext::phantomRemovedCallback(g4_arg_cast<hkpPhysicsContext::Self *>(a1), g4_arg_cast<hkpPhantom::Self *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpPhysicsContext::Self *>::value && g4_can_pass<A2, hkpPhysicsContextWorldListener::Self *>::value)), int>::type = 0> static inline void removeWorldAddedListener(A1 a1, A2 a2) { hkpPhysicsContext::removeWorldAddedListener(g4_arg_cast<hkpPhysicsContext::Self *>(a1), g4_arg_cast<hkpPhysicsContextWorldListener::Self *>(a2)); }
     template <typename A1> static inline int registerAllPhysicsProcesses(A1) { return hkpPhysicsContext::registerAllPhysicsProcesses(); }
 };
@@ -66,7 +65,6 @@ public:
         struct Self { uint8_t opaque[256]; };
         static Self *Construct( Self *self);
         template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpConvexRadiusBuilder::hkpConvexRadiusBuilderEnvironment::Self *>::value)), int>::type = 0> static inline auto Construct(A1 a1) { return ::hkpConvexRadiusBuilder::hkpConvexRadiusBuilderEnvironment::Construct(g4_arg_cast<hkpConvexRadiusBuilder::hkpConvexRadiusBuilderEnvironment::Self *>(a1)); }
-        template <typename A1, typename Extra1, typename... ExtraRest> static inline auto Construct(A1 a1, Extra1, ExtraRest...) { return ::hkpConvexRadiusBuilder::hkpConvexRadiusBuilderEnvironment::Construct(g4_arg_cast<hkpConvexRadiusBuilder::hkpConvexRadiusBuilderEnvironment::Self *>(a1)); }
     };
     ~hkpConvexRadiusBuilder() override; // [0] D1=0x1854430
     void vslot_05_buildDisplayGeometries(const void *a0, void *a1) override; // [5] 0x1857010

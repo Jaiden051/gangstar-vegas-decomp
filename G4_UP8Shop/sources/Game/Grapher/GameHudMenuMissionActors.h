@@ -205,7 +205,6 @@ public:
     static void * Construct_eac4fb40(grapher::ActorBase::Self *a1, unsigned int a2);
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value)), int>::type = 0> static inline void * Construct(A1 a1, A2 a2) { return ActorGameHudSetObjective::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { ActorGameHudSetObjective::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameHudSetObjective::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 };
 
 // ActorGameHudSetWarning (VT 0x206ca88 (11 sl), sizeof == 64, dsize == 62 [TAIL PAD], align == 4)
@@ -234,7 +233,6 @@ public:
     static int CreateInstance_eabcafb0(int a1, int a2, int a3);
     static void Destroy_eac3f290(grapher::ActorBase::Self *a1);
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { ActorGameHudSetWarning::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int CreateInstance(A1 a1, A2 a2, A3 a3) { return ActorGameHudSetWarning::CreateInstance(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 };
 
 // ActorGameHUDSetVarText (VT 0x206cac8 (11 sl), sizeof == 52, align == 4)

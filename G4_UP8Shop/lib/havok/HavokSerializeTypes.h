@@ -19,8 +19,6 @@ public:
     static void Destroy(hkBuiltinTypeRegistry::Self *self);
     static int addType(hkBuiltinTypeRegistry::Self *self, const hkTypeInfo *a2, const hkClass::Self *a3);
     static void Destroy_ea1884b30(hkBuiltinTypeRegistry::Self *self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkBuiltinTypeRegistry::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkBuiltinTypeRegistry::Destroy(g4_arg_cast<hkBuiltinTypeRegistry::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkBuiltinTypeRegistry::Self *>::value && g4_can_pass<A2, const hkTypeInfo *>::value && g4_can_pass<A3, const hkClass::Self *>::value)), int>::type = 0> static inline int addType(A1 a1, A2 a2, A3 a3) { return hkBuiltinTypeRegistry::addType(g4_arg_cast<hkBuiltinTypeRegistry::Self *>(a1), g4_arg_cast<const hkTypeInfo *>(a2), g4_arg_cast<const hkClass::Self *>(a3)); }
 };
 
 // hkClassNameRegistry (29A-5: sizeof=8, dsize=8, align=4; _ZTV 0x20a6660 (40B, 8 slots))
@@ -397,8 +395,6 @@ public:
     static void Destroy(hkDynamicClassNameRegistry::Self *self);
     static void Destroy_ea1884b90(hkDynamicClassNameRegistry::Self *self);
     static bool * getClasses(int a1, hkMemoryAllocator::Self *a2);
-    template <typename A1, typename A2, typename A3, typename A4> static inline void Destroy(A1 a1, A2, A3, A4) { hkDynamicClassNameRegistry::Destroy(g4_arg_cast<hkDynamicClassNameRegistry::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename A4> static inline int registerClass(A1 a1, A2 a2, A3 a3, A4) { return hkDynamicClassNameRegistry::registerClass(g4_arg_cast<hkDynamicClassNameRegistry::Self *>(a1), g4_arg_cast<const hkClass::Self *>(a2), g4_arg_cast<hkString::Self *>(a3)); }
 };
 
 // hkDefaultClassNameRegistry (29A-5: sizeof=28, dsize=28, align=4; _ZTV 0x20a66e0 (60B, 13 slots))
@@ -431,10 +427,8 @@ public:
     static int writeZero(int a1, hkOArchive::Self *a2, hkClassMember::Self *a3, const void **a4);
     static int saveBody(int a1, hkString::Self *a2, hkClass::Self *a3, hkOArchive::Self *a4, hkClass::Self *a5, const void **a6);
     static int saveExtras(uint8_t *a1, int a2, hkClass::Self *a3, hkOArchive::Self *a4, hkClass::Self *a5, int a6, int a7, uint32_t *a8, const void **a9, int a10);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkObjectCopier::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkObjectCopier::Destroy(g4_arg_cast<hkObjectCopier::Self *>(a1)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline int Construct(A1 a1, A2 a2, A3 a3, A4 a4) { return hkObjectCopier::Construct(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<int>(a4)); }
     template <typename... Args> static inline int copyObject(Args...) { return 0; }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, hkClass::Self *>::value && g4_can_pass<A4, hkOArchive::Self *>::value && g4_can_pass<A5, hkClass::Self *>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, uint32_t *>::value && g4_can_pass<A9, const void **>::value && g4_can_pass<A10, int>::value)), int>::type = 0> static inline int saveExtras(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10 a10) { return hkObjectCopier::saveExtras(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<hkClass::Self *>(a3), g4_arg_cast<hkOArchive::Self *>(a4), g4_arg_cast<hkClass::Self *>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<uint32_t *>(a8), g4_arg_cast<const void **>(a9), g4_arg_cast<int>(a10)); }
 };
 
 // hkObjectWriter (29A-5: sizeof=8, dsize=8, align=4; _ZTV 0x20a7f80 (36B, 7 slots))
@@ -466,9 +460,6 @@ public:
     static hkParserBuffer::Self * match(hkParserBuffer::Self *self, hkParserBuffer::Self *a2, char *a3, int a4);
     static hkParserBuffer::Self * match(hkParserBuffer::Self *self, char *a2, hkString::Self *a3);
     static hkParserBuffer::Self * matchAndConsume(hkParserBuffer::Self *self, char *a2, hkString::Self *a3);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkParserBuffer::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkParserBuffer::Destroy(g4_arg_cast<hkParserBuffer::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkParserBuffer::Self *>::value)), int>::type = 0> static inline int bufferCommit(A1 a1) { return hkParserBuffer::bufferCommit(g4_arg_cast<hkParserBuffer::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkParserBuffer::Self *>::value)), int>::type = 0> static inline uint8_t * lexemeCommit(A1 a1) { return hkParserBuffer::lexemeCommit(g4_arg_cast<hkParserBuffer::Self *>(a1)); }
 };
 
 // hkPlatformObjectWriter (29A-5: sizeof=16, dsize=16, align=4; _ZTV 0x20a7fe0 (36B, 7 slots))
@@ -497,10 +488,7 @@ public:
     static void Destroy_ea18bb810(hkPlatformObjectWriter::Self *self);
     static int getLayout(hkPlatformObjectWriter::Self *self);
     static hkPlatformObjectWriter::Self * writeObject(hkPlatformObjectWriter::Self *self, hkPlatformObjectWriter::Cache::Self **a2, uint8_t *a3, const hkClass::Self *a4, hkRelocationInfo::Self *a5, int a6);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkPlatformObjectWriter::Self *>::value)), int>::type = 0> static inline int getLayout(A1 a1) { return hkPlatformObjectWriter::getLayout(g4_arg_cast<hkPlatformObjectWriter::Self *>(a1)); }
     static hkPlatformObjectWriter::Cache::Self *Construct( hkPlatformObjectWriter::Self *a1, int a2, int a3, int a4);
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, hkPlatformObjectWriter::Self *>::value && g4_can_pass<A2, hkPlatformObjectWriter::Cache::Self **>::value && g4_can_pass<A3, uint8_t *>::value && g4_can_pass<A4, const hkClass::Self *>::value && g4_can_pass<A5, hkRelocationInfo::Self *>::value && g4_can_pass<A6, int>::value)), int>::type = 0> static inline hkPlatformObjectWriter::Self * writeObject(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return hkPlatformObjectWriter::writeObject(g4_arg_cast<hkPlatformObjectWriter::Self *>(a1), g4_arg_cast<hkPlatformObjectWriter::Cache::Self **>(a2), g4_arg_cast<uint8_t *>(a3), g4_arg_cast<const hkClass::Self *>(a4), g4_arg_cast<hkRelocationInfo::Self *>(a5), g4_arg_cast<int>(a6)); }
-    template <typename A1, typename A2, typename A3> static inline int getLayout(A1 a1, A2, A3) { return hkPlatformObjectWriter::getLayout(g4_arg_cast<hkPlatformObjectWriter::Self *>(a1)); }
 };
 
 // hkResource (29A-5: sizeof=8, dsize=8, align=4; _ZTV 0x20a6560 (48B, 10 slots))
@@ -831,7 +819,6 @@ public:
     static int Construct(uint32_t *a1, uint32_t *a2);
     static int setClassNameRegistry(hkObjectResource::Self *self, const hkClassNameRegistry::Self *a2);
     static int setTypeInfoRegistry(hkObjectResource::Self *self, const hkTypeInfoRegistry::Self *a2);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> static inline int Construct(A1 a1, A2 a2) { return hkObjectResource::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<uint32_t *>(a2)); }
 };
 
 // hkPackfileData (29A-5: sizeof=112, dsize=112, align=4; _ZTV 0x20a8100 (48B, 10 slots))
@@ -920,9 +907,6 @@ public:
     static hkTypeManager::Type::Self * getType(hkTypeManager::Self *a1, char a2, hkString::Self *a3, int a4);
     static char getTerminalLegacyType(hkTypeManager::Type::Self **self, hkTypeManager::Type::Self *a2);
     static int getLegacyType(hkTypeManager::Type::Self ***self, hkTypeManager::Type::Self *a2, const char **a3);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkTypeManager::Type::Self **>::value && g4_can_pass<A2, hkString::Self *>::value)), int>::type = 0> static inline int addClass(A1 a1, A2 a2) { return hkTypeManager::addClass(g4_arg_cast<hkTypeManager::Type::Self **>(a1), g4_arg_cast<hkString::Self *>(a2)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkTypeManager::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1) { hkTypeManager::Construct(g4_arg_cast<hkTypeManager::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkTypeManager::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkTypeManager::Destroy(g4_arg_cast<hkTypeManager::Self *>(a1)); }
 };
 
 // VecArrayImplementation (29A-6: sizeof=32, dsize=32, align=4; _ZTV 0x20a7720 (168B, 40 slots))
@@ -1478,7 +1462,6 @@ public:
     static int removeClass(hkDataWorldDict::ObjectTracker::Self **self, hkDataClassDict::Self **a2);
     static void Destroy(hkDataWorldDict::Self *self);
     static void Destroy_ea18b2b90(hkDataWorldDict::Self *self);
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, hkDataWorldDict::Self *>::value && std::is_same<A2, const hkClass::Self *>::value), int>::type = 0> static inline hkCachedHashMap<hkStringMapOperations, hkContainerHeapAllocator::Self> * wrapClass(A1 a1, A2 a2) { return hkDataWorldDict::wrapClass(g4_arg_cast<hkDataWorldDict::Self *>(a1), g4_arg_cast<const hkClass::Self *>(a2)); }
     static void (***newObject( Self *self, const hkDataClass::Self *a2, bool a3))(hkDataObjectDict::Self * self);
 };
 
@@ -1597,7 +1580,6 @@ public:
     static void Construct(StructArrayImplementation::Self *self, hkDataWorldDict::Self *a2, hkTypeManager::Type::Self *a3, const hkDataClassDict::Self *a4, int a5);
     static int addMember(int a1, int a2, int a3);
     static int findOrAdd(uint32_t *a1, uint32_t *a2);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, int>::value && std::is_same<A3, int>::value), int>::type = 0> static inline int addMember(A1 a1, A2 a2, A3 a3) { return StructArrayImplementation::addMember(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 };
 
 // hkVersionPatchManager (29A-5: sizeof=44, dsize=44, align=4; _ZTV 0x20a7ea0 (28B, 5 slots))
@@ -1712,8 +1694,6 @@ public:
     static int wrapObject(hkDataWorldNative::Self *self, void *a2, const hkClass::Self *a3);
     static void Destroy(hkDataWorldNative::Self *self);
     static void Destroy_ea18a5d40(hkDataWorldNative::Self *self);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char>::value)), int>::type = 0> static inline int Construct(A1 a1, A2 a2) { return hkDataWorldNative::Construct(g4_arg_cast<int>(a1), g4_arg_cast<char>(a2)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkDataWorldNative::Self *>::value && g4_can_pass<A2, hkVariantDataUtil::Self *>::value && g4_can_pass<A3, const hkClass::Self *>::value)), int>::type = 0> static inline hkClass::Self * setContents(A1 a1, A2 a2, A3 a3) { return hkDataWorldNative::setContents(g4_arg_cast<hkDataWorldNative::Self *>(a1), g4_arg_cast<hkVariantDataUtil::Self *>(a2), g4_arg_cast<const hkClass::Self *>(a3)); }
 };
 
 // hkPackfileWriter (29A-5: sizeof=224, dsize=224, align=4; _ZTV 0x20a80a0 (60B, 13 slots))
@@ -1760,8 +1740,6 @@ public:
     static void addObject(hkPackfileWriter::Self *self, unsigned int a2, const hkClass::Self *a3, const hkVtableClassRegistry::Self *a4, hkPackfileWriter::AddObjectListener::Self *a5, char *a6);
     static unsigned int setContentsWithRegistry(hkPackfileWriter::Self *self, const void *a2, const hkClass::Self *a3, const hkVtableClassRegistry::Self *a4, hkPackfileWriter::AddObjectListener::Self *a5);
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, hkMemoryAllocator::Self *>::value)), int>::type = 0> static inline int Construct(A1 a1, A2 a2) { return hkPackfileWriter::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<hkMemoryAllocator::Self *>(a2)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkPackfileWriter::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkPackfileWriter::Destroy(g4_arg_cast<hkPackfileWriter::Self *>(a1)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkPackfileWriter::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> static inline int addSection(A1 a1, A2 a2) { return hkPackfileWriter::addSection(g4_arg_cast<hkPackfileWriter::Self *>(a1), g4_arg_cast<char *>(a2)); }
 };
 
 // hkBinaryPackfileWriter (29A-5: sizeof=228, dsize=228, align=4; _ZTV 0x20a6aa0 (60B, 13 slots))
@@ -1779,7 +1757,6 @@ public:
     static int Construct(hkPackfileWriter::Self *a1, int a2);
     static char * fillSectionTags(int a1, int a2);
     static int writeClassName(int a1, int a2, hkClass::Self *a3, int a4);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkPackfileWriter::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int Construct(A1 a1, A2 a2) { return hkBinaryPackfileWriter::Construct(g4_arg_cast<hkPackfileWriter::Self *>(a1), g4_arg_cast<int>(a2)); }
     template <typename... Args> static inline int save(Args...) { return 0; }
 };
 
@@ -1811,8 +1788,6 @@ public:
     static int lexQuotedString(hkXmlLexAnalyzer::Self *self);
     static int matchInBrackets(hkXmlLexAnalyzer::Self *self);
     static int advance(hkXmlLexAnalyzer::Self *self);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkXmlLexAnalyzer::Self *>::value && g4_can_pass<A2, hkStreamReader::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2) { hkXmlLexAnalyzer::Construct(g4_arg_cast<hkXmlLexAnalyzer::Self *>(a1), g4_arg_cast<hkStreamReader::Self *>(a2)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkXmlLexAnalyzer::Self *>::value)), int>::type = 0> static inline int advance(A1 a1) { return hkXmlLexAnalyzer::advance(g4_arg_cast<hkXmlLexAnalyzer::Self *>(a1)); }
 };
 
 // hkXmlParser (29A-5: sizeof=24, dsize=24, align=4; _ZTV 0x20a8480 (40B, 8 slots))
@@ -1914,7 +1889,6 @@ public:
     static hkXmlStreamParser::Self * getRealAttribute(hkXmlStreamParser::Self *self, const char *a2, hkSubString::Self *a3, float *a4);
     static hkXmlStreamParser::Self * needsDecode(hkXmlStreamParser::Self *self, const hkSubString::Self *a2);
     static hkXmlStreamParser::Self * decodeString(hkXmlStreamParser::Self *self, const hkSubString::Self *a2, hkStringBuf::Self *a3);
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkXmlStreamParser::Self *>::value && g4_can_pass<A2, const char *>::value && g4_can_pass<A3, hkSubString::Self *>::value && g4_can_pass<A4, uint32_t *>::value)), int>::type = 0> static inline hkXmlStreamParser::Self * getValue(A1 a1, A2 a2, A3 a3, A4 a4) { return hkXmlStreamParser::getValue(g4_arg_cast<hkXmlStreamParser::Self *>(a1), g4_arg_cast<const char *>(a2), g4_arg_cast<hkSubString::Self *>(a3), g4_arg_cast<uint32_t *>(a4)); }
 };
 
 // hkXmlTagfileReader (29A-5: sizeof=8, dsize=8, align=4; _ZTV 0x20a6860 (32B, 6 slots))
@@ -1928,7 +1902,6 @@ public:
     static void Destroy_ea1891b50(hkXmlTagfileReader::Self *self);
     static hkXmlTagfileReader::Self * load(hkXmlTagfileReader::Self *self, hkStreamReader::Self *a2, hkDataWorld::Self *a3, int a4);
     static uint32_t * readHeader(uint32_t *a1, int a2, hkStreamReader::Self *a3, char **a4);
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, hkStreamReader::Self *>::value && g4_can_pass<A4, char **>::value)), int>::type = 0> static inline uint32_t * readHeader(A1 a1, A2 a2, A3 a3, A4 a4) { return hkXmlTagfileReader::readHeader(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<hkStreamReader::Self *>(a3), g4_arg_cast<char **>(a4)); }
 };
 
 // hkXmlTagfileWriter (29A-5: sizeof=8, dsize=8, align=4; _ZTV 0x20a69e0 (32B, 6 slots))

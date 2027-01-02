@@ -236,25 +236,15 @@ namespace glotv3 { namespace TrackingManager {
   void (*ViaGlwt2Threads( int a1, int a2, glotv3::TrackingManager::Self *self, pthread_mutex_t **a4))();
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glotv3::TrackingManager::Self *>::value)), int>::type = 0> inline glotv3::TrackingManager::Self * getInstance(A1 a1) { return glotv3::TrackingManager::getInstance(g4_arg_cast<glotv3::TrackingManager::Self *>(a1)); }
 } }
-template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename A7, typename A8, typename A9, typename A10, typename A11, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, char>::value && g4_can_pass<A3, char>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, int>::value && g4_can_pass<A6, int>::value && g4_can_pass<A7, int>::value && g4_can_pass<A8, int>::value && g4_can_pass<A9, uint32_t *>::value && g4_can_pass<A10, glotv3::EventValue::Self *>::value && g4_can_pass<A11, int>::value)), int>::type = 0> inline int sub_506A60(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6, A7 a7, A8 a8, A9 a9, A10 a10, A11 a11) { return ::sub_506A60(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<char>(a2), g4_arg_cast<char>(a3), g4_arg_cast<int>(a4), g4_arg_cast<int>(a5), g4_arg_cast<int>(a6), g4_arg_cast<int>(a7), g4_arg_cast<int>(a8), g4_arg_cast<uint32_t *>(a9), g4_arg_cast<glotv3::EventValue::Self *>(a10), g4_arg_cast<int>(a11)); }
 namespace glotv3 { namespace TrackingManager {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value)), int>::type = 0> inline int AddEvent(A1 a1, A2 a2) { return glotv3::TrackingManager::AddEvent(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2)); }
   template <typename A1> inline void Update(A1) { glotv3::TrackingManager::Update(); }
-} }
-namespace boost { namespace detail { namespace sp_counted_impl_pda_glotv3_EventOfInstallRef_1ad983 {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, void *>::value)), int>::type = 0> inline int get_deleter(A1 a1, A2 a2) { return boost::detail::sp_counted_impl_pda_glotv3_EventOfInstallRef_1ad983::get_deleter(g4_arg_cast<int>(a1), g4_arg_cast<void *>(a2)); }
-} } }
-namespace glotv3 { namespace Reader {
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glotv3::Reader::Self *>::value)), int>::type = 0> inline int64_t size(A1 a1) { return glotv3::Reader::size(g4_arg_cast<glotv3::Reader::Self *>(a1)); }
 } }
 namespace glotv3 {
   namespace SingletonMutexedProcessor {
-  template <typename A1, typename A2> inline void WriteToLibSpy(A1 a1, A2 a2) { glotv3::SingletonMutexedProcessor::WriteToLibSpy(0, 0, 0, g4_arg_cast<int>(a1), g4_arg_cast<glotv3::Event::Self **>(a2)); }
   } // namespace SingletonMutexedProcessor
 } // namespace glotv3
 namespace glotv3 {
   namespace EventList {
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, glotv3::Event::Self **>::value)), int>::type = 0> inline char * addEvent(A1 a1, A2 a2) { return glotv3::EventList::addEvent(g4_arg_cast<int>(a1), g4_arg_cast<glotv3::Event::Self **>(a2)); }
   } // namespace EventList
 } // namespace glotv3
 namespace glotv3 { namespace Reader {

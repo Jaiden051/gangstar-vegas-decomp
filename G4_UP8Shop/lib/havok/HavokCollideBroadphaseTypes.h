@@ -54,12 +54,7 @@ public:
     static void * staticClass();
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpPhantom::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkpPhantom::Destroy(g4_arg_cast<hkpPhantom::Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpPhantom::Self *>::value)), int>::type = 0> static inline int deallocateInternalArrays(A1 a1) { return hkpPhantom::deallocateInternalArrays(g4_arg_cast<hkpPhantom::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpPhantom::Self *>::value)), int>::type = 0> static inline int firePhantomShapeSet(A1 a1) { return hkpPhantom::firePhantomShapeSet(g4_arg_cast<hkpPhantom::Self *>(a1)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpPhantom::Self *>::value && g4_can_pass<A2, const hkAabb::Self *>::value)), int>::type = 0> static inline unsigned int setBoundingVolumeData(A1 a1, A2 a2) { return hkpPhantom::setBoundingVolumeData(g4_arg_cast<hkpPhantom::Self *>(a1), g4_arg_cast<const hkAabb::Self *>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpPhantom::Self *>::value && g4_can_pass<A2, const hkAabb::Self *>::value)), int>::type = 0> static inline int updateBroadPhase(A1 a1, A2 a2) { return hkpPhantom::updateBroadPhase(g4_arg_cast<hkpPhantom::Self *>(a1), g4_arg_cast<const hkAabb::Self *>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpPhantom::Self *>::value && g4_can_pass<A2, hkpPhantomOverlapListener::Self *>::value)), int>::type = 0> static inline int removePhantomOverlapListener(A1 a1, A2 a2) { return hkpPhantom::removePhantomOverlapListener(g4_arg_cast<hkpPhantom::Self *>(a1), g4_arg_cast<hkpPhantomOverlapListener::Self *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpPhantom::Self *>::value && g4_can_pass<A2, hkpPhantomOverlapListener::Self *>::value)), int>::type = 0> static inline int addPhantomOverlapListener(A1 a1, A2 a2) { return hkpPhantom::addPhantomOverlapListener(g4_arg_cast<hkpPhantom::Self *>(a1), g4_arg_cast<hkpPhantomOverlapListener::Self *>(a2)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpPhantom::Self *>::value)), int>::type = 0> static inline int firePhantomRemoved(A1 a1) { return hkpPhantom::firePhantomRemoved(g4_arg_cast<hkpPhantom::Self *>(a1)); }
 };
 
 // hkpAabbPhantom (32A-2: sizeof=208, dsize=205, x86_align=16 (Phase2 align=4); _ZTV14hkpAabbPhantom @ 0x209f4c0, 76B, 17 slots)
@@ -101,7 +96,6 @@ public:
     static int castRay(uint32_t *a1, int a2, hkVector4f::Self *a3);
     static int linearCast(uint32_t *a1, uint32_t *a2, float *a3, int a4, int a5);
     static hkpAabbPhantom::Self * ensureDeterministicOrder(hkpAabbPhantom::Self *self);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value) || (g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, hkVector4f::Self *>::value)), int>::type = 0> static inline int castRay(A1 a1, A2 a2, A3 a3) { return hkpAabbPhantom::castRay(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 };
 
 // hkpBroadPhase (32A-2: sizeof=32, dsize=32, align=4; _ZTV13hkpBroadPhase @ 0x209be80, 140B, 33 slots)
@@ -143,7 +137,6 @@ public:
     static void Destroy(void *self);
     static int lockImplementation(void *self);
     static int unlockImplementation(void *self);
-    template <typename A1, typename A2> static inline int unlockImplementation(A1 a1, A2) { return hkpBroadPhase::unlockImplementation(g4_arg_cast<void *>(a1)); }
     template <typename... Args> static inline int Construct(Args... a) { return g4_recovered_call<int, 4>(&g4r_1708100, a...); }
     static uintptr_t s_createTreeBroadPhaseFunction;
     template <typename... Args> static inline int s_updateTreeBroadPhaseFunction32(Args...) { return 0; }
@@ -212,7 +205,6 @@ public:
     static void Construct(hkpShapePhantom::Self *self, const hkpShape::Self *a2, const hkTransformf::Self *a3);
     static const hkTransformf::Self * setTransform(hkpShapePhantom::Self *self, const hkTransformf::Self *a2);
     static int setPosition(hkpShapePhantom::Self *self, const hkVector4f::Self *a2, float a3);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpShapePhantom::Self *>::value && g4_can_pass<A2, const hkpShape::Self *>::value && g4_can_pass<A3, const hkTransformf::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1, A2 a2, A3 a3) { hkpShapePhantom::Construct(g4_arg_cast<hkpShapePhantom::Self *>(a1), g4_arg_cast<const hkpShape::Self *>(a2), g4_arg_cast<const hkTransformf::Self *>(a3)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpShapePhantom::Self *>::value)), int>::type = 0> static inline int deallocateInternalArrays(A1 a1) { return hkpShapePhantom::deallocateInternalArrays(g4_arg_cast<hkpShapePhantom::Self *>(a1)); }
 };
 
@@ -275,9 +267,7 @@ public:
     static int constraintAddedCallback(hkpCollisionCallbackUtil::Self *self, void *a2) __asm__("_ZN24hkpCollisionCallbackUtil23constraintAddedCallbackEPNS_4SelfEPN21hkpConstraintInstance4SelfE");
     static void Destroy(hkpCollisionCallbackUtil::Self *self);
     static void Destroy_ea177cf60(hkpCollisionCallbackUtil::Self *self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpCollisionCallbackUtil::Self *>::value)), int>::type = 0> static inline void Destroy_ea177cf60(A1 a1) { hkpCollisionCallbackUtil::Destroy_ea177cf60(g4_arg_cast<hkpCollisionCallbackUtil::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpCollisionCallbackUtil::Self *>::value && g4_can_pass<A2, void *>::value)), int>::type = 0> static inline int constraintRemovedCallback(A1 a1, A2 a2) { return hkpCollisionCallbackUtil::constraintRemovedCallback(g4_arg_cast<hkpCollisionCallbackUtil::Self *>(a1), g4_arg_cast<void *>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkpCollisionCallbackUtil::Self *>::value && g4_can_pass<A2, hkpWorld::Self *>::value)), int>::type = 0> static inline hkpWorld::Self * performDetachments(A1 a1, A2 a2) { return hkpCollisionCallbackUtil::performDetachments(g4_arg_cast<hkpCollisionCallbackUtil::Self *>(a1), g4_arg_cast<hkpWorld::Self *>(a2)); }
 };
 
 // hkpContactMgrFactory (32A-2: sizeof=8, dsize=8, align=4; _ZTV20hkpContactMgrFactory @ 0x209f0a0, 32B, 6 slots)
@@ -317,11 +307,6 @@ public:
     static void getClosestPoints(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
     static void getPenetrations(int a1, int a2, int a3, int a4, int a5, int a6, int a7);
     static int initCollisionQualityInfo(uint8_t *a1, int a2);
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline int registerCollisionAgent(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpCollisionDispatcher::registerCollisionAgent(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int * registerAlternateShapeType(A1 a1, A2 a2, A3 a3) { return hkpCollisionDispatcher::registerAlternateShapeType(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline int registerCollisionAgent2(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpCollisionDispatcher::registerCollisionAgent2(g4_arg_cast<int *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint8_t>::value)), int>::type = 0> static inline int setEnableChecks(A1 a1, A2 a2) { return hkpCollisionDispatcher::setEnableChecks(g4_arg_cast<int>(a1), g4_arg_cast<uint8_t>(a2)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline int registerAgent3(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpCollisionDispatcher::registerAgent3(g4_arg_cast<int>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4)); }
 };
 
 // hkpCollisionFilter (32A-2: sizeof=48, dsize=48, align=4; _ZTV18hkpCollisionFilter @ 0x2099980, 144B, 26 slots)
@@ -343,7 +328,6 @@ public:
     static void Destroy(hkpCollisionFilter::Self *self);
     static void Destroy_ea169af40(hkpCollisionFilter::Self *self);
     static void Construct(hkpCollisionFilter::Self *self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpCollisionFilter::Self *>::value)), int>::type = 0> static inline void Construct(A1 a1) { hkpCollisionFilter::Construct(g4_arg_cast<hkpCollisionFilter::Self *>(a1)); }
 };
 
 // hkpCollisionFilterList (32A-2: sizeof=60, dsize=60, align=4; _ZTV22hkpCollisionFilterList @ 0x209bb00, 144B, 26 slots)
@@ -437,11 +421,6 @@ public:
     static int clearAll(hkpPairCollisionFilter::Self *self);
     static int enableCollisionsBetween(hkpPairCollisionFilter::Self *self, const hkpEntity::Self *a2, const hkpEntity::Self *a3);
     static int disableCollisionsBetween(hkpPairCollisionFilter::Self *self, const hkpEntity::Self *a2, const hkpEntity::Self *a3);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpPairCollisionFilter::Self *>::value && g4_can_pass<A2, const hkpEntity::Self *>::value && g4_can_pass<A3, const hkpEntity::Self *>::value)), int>::type = 0> static inline int disableCollisionsBetween(A1 a1, A2 a2, A3 a3) { return hkpPairCollisionFilter::disableCollisionsBetween(g4_arg_cast<hkpPairCollisionFilter::Self *>(a1), g4_arg_cast<const hkpEntity::Self *>(a2), g4_arg_cast<const hkpEntity::Self *>(a3)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpPairCollisionFilter::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { hkpPairCollisionFilter::Destroy(g4_arg_cast<hkpPairCollisionFilter::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpPairCollisionFilter::Self *>::value)), int>::type = 0> static inline int clearAll(A1 a1) { return hkpPairCollisionFilter::clearAll(g4_arg_cast<hkpPairCollisionFilter::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpPairCollisionFilter::Self *>::value && g4_can_pass<A2, const hkpEntity::Self *>::value && g4_can_pass<A3, const hkpEntity::Self *>::value)), int>::type = 0> static inline int enableCollisionsBetween(A1 a1, A2 a2, A3 a3) { return hkpPairCollisionFilter::enableCollisionsBetween(g4_arg_cast<hkpPairCollisionFilter::Self *>(a1), g4_arg_cast<const hkpEntity::Self *>(a2), g4_arg_cast<const hkpEntity::Self *>(a3)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, hkpPairCollisionFilter::Self *>::value && g4_can_pass<A2, const hkpEntity::Self *>::value && g4_can_pass<A3, const hkpEntity::Self *>::value && g4_can_pass<A4, const hkpEntity::Self *>::value) || (g4_can_pass<A1, hkpPairCollisionFilter::Self *>::value && g4_can_pass<A2, const hkpCollidable::Self *>::value && g4_can_pass<A3, const hkpCollidable::Self *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline hkpPairCollisionFilter::Self * isCollisionEnabled(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpPairCollisionFilter::isCollisionEnabled(g4_arg_cast<hkpPairCollisionFilter::Self *>(a1), g4_arg_cast<const hkpEntity::Self *>(a2), g4_arg_cast<const hkpEntity::Self *>(a3), g4_arg_cast<const hkpEntity::Self *>(a4)); }
 };
 
 // hkpConstraintCollisionFilter (32A-2: sizeof=68, dsize=68, align=4; _ZTV28hkpConstraintCollisionFilter @ 0x209f540, 200B, 38 slots)
@@ -737,7 +716,6 @@ public:
     static int createContactMgr(int a1);
     static void Destroy(hkpNullContactMgrFactory::Self *self);
     static void Destroy_ea1733450(hkpNullContactMgrFactory::Self *self);
-    template <typename A1, typename std::enable_if<!((g4_can_pass<A1, hkpNullContactMgrFactory::Self *>::value)), int>::type = 0> static inline void Destroy_ea1733450(A1 a1) { hkpNullContactMgrFactory::Destroy_ea1733450(g4_arg_cast<hkpNullContactMgrFactory::Self *>(a1)); }
 };
 
 // hkpPhantomBroadPhaseListener (32A-2: sizeof=12, dsize=12, align=4; _ZTV28hkpPhantomBroadPhaseListener @ 0x20a0760, 60B, 11 slots)
@@ -833,7 +811,6 @@ public:
     static int addToiImpl(int *a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int *a9, uint8_t *a10);
     static int addContactPointImpl(int a1, int a2, int a3, int a4, int a5, int a6, float *a7);
     static void Construct(hkpReportContactMgr::Self *self, hkpWorld::Self *a2, hkpRigidBody::Self *a3, hkpRigidBody::Self *a4);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, char>::value)), int>::type = 0> static inline int confirmToi(A1 a1, A2 a2, A3 a3) { return hkpReportContactMgr::confirmToi(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<char>(a3)); }
 };
 
 // hkpSimpleConstraintContactMgr (32A-2: sizeof=128, dsize=128, align=4; _ZTV29hkpSimpleConstraintContactMgr @ 0x20a0820, 96B, 22 slots)
@@ -883,7 +860,6 @@ public:
     static int removeContactPointImpl(hkpSimpleConstraintContactMgr::Self *self, uint16_t a2, hkpConstraintOwner::Self *a3);
     static void Destroy(hkpWorldCallbackUtil::Self **self);
     static void Destroy_ea1777bc0(hkpWorldCallbackUtil::Self **self);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, hkpSimpleConstraintContactMgr::Self *>::value && g4_can_pass<A2, uint16_t>::value && g4_can_pass<A3, hkpConstraintOwner::Self *>::value)), int>::type = 0> static inline int removeContactPointImpl(A1 a1, A2 a2, A3 a3) { return hkpSimpleConstraintContactMgr::removeContactPointImpl(g4_arg_cast<hkpSimpleConstraintContactMgr::Self *>(a1), g4_arg_cast<uint16_t>(a2), g4_arg_cast<hkpConstraintOwner::Self *>(a3)); }
 };
 
 // hkpSimpleContactConstraintData (32A-2: sizeof=48, dsize=48, align=4; _ZTV30hkpSimpleContactConstraintData @ 0x209ffe0, 116B, 27 slots)
@@ -913,7 +889,6 @@ public:
     static void Construct(hkpSimpleContactConstraintData::Self *self, void *a2, hkpRigidBody::Self *a3, hkpRigidBody::Self *a4) __asm__("_ZN30hkpSimpleContactConstraintData9ConstructEPNS_4SelfEPN21hkpConstraintInstance4SelfEPN12hkpRigidBody4SelfES7_");
     static char * getSimpleConstraintContactMgr(hkpSimpleContactConstraintData::Self *self);
     static int freeContactPoint(hkpSimpleContactConstraintData::Self *self, hkpConstraintOwner::Self *a2, uint16_t a3);
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, uint32_t *>::value && std::is_same<A3, uint32_t *>::value && std::is_same<A4, int *>::value), int>::type = 0> static inline int allocateContactPoint(A1 a1, A2 a2, A3 a3, A4 a4) { return hkpSimpleContactConstraintData::allocateContactPoint(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<int *>(a4)); }
 };
 
 // hkpSimpleShapePhantom (32A-2: sizeof=352, dsize=349, x86_align=16 (Phase2 align=4); _ZTV21hkpSimpleShapePhantom @ 0x20a04a0, 92B, 21 slots)
