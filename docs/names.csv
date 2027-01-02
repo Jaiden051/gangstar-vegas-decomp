@@ -158,3 +158,17 @@ x86_va,old_name,new_name,evidence,confidence
 0xc22a90,sub_C22A90,Stream::~Stream,Stream D1 dtor at off_206B7E8 +0x00; already implemented in Game/IO/Stream.cpp,high
 0xc22ab0,sub_C22AB0,Stream::Size,Stream::Size vtable +0x24 (off_206B7E8); already implemented in Game/IO/Stream.cpp,high
 0xc22ac0,sub_C22AC0,Stream::~Stream,Stream D0 deleting dtor at off_206B7E8 +0x04; already implemented in Game/IO/Stream.cpp,high
+0x137d870,g4r_137d870,savemanager::CloudSave::CloudSave,"ELF symbol _ZN11savemanager9CloudSaveC1ERKS0_ (copy ctor); migrated from recovered_havok.c",high
+0x137e850,g4r_137e850,savemanager::SaveGameManager::SaveGameManager,"ELF symbol _ZN11savemanager15SaveGameManagerC1Ev; initializes SavesStorageWrapper vptr, m_mutex, and Gaia::GetInstance()",high
+0x137e8e0,g4r_137e8e0,savemanager::SaveGameManager::Initialize,"ELF symbol _ZN11savemanager15SaveGameManager10InitializeESs; sets backupSaveFile.dat and m_isInitialized",high
+0x137e940,g4r_137e940,savemanager::SaveGameManager::Encrypt_MAC_DES,"ELF symbol _ZN11savemanager15SaveGameManager15Encrypt_MAC_DESEPcRKSs (sret ret 0x4); migrated from recovered_bulk.c",high
+0x1381330,g4r_1381330,savemanager::SaveGameManager::RestoreCloudSave,"ELF symbol _ZN11savemanager15SaveGameManager16RestoreCloudSaveERKSsPNS_9CloudSaveEbPFvNS_6OpCodeERSt6vectorIS4_SaIS4_EEiPvESA_; migrated from recovered_bulk.c",high
+0x1381800,g4r_1381800,savemanager::SaveGameManager::RestoreCustomerCareSave,"ELF symbol _ZN11savemanager15SaveGameManager23RestoreCustomerCareSaveERKN4Json5ValueERSsbPFvNS_6OpCodeERSt6vectorIPNS_9CloudSaveESaIS9_EEiPvESD_; migrated from recovered_havok.c",high
+0x1382810,g4r_1382810,savemanager::SaveGameManager::RestoreCloudSave,"ELF symbol _ZN11savemanager15SaveGameManager16RestoreCloudSaveERKSsN4gaia18BaseServiceManager11CredentialsES2_bPFvNS_6OpCodeERSt6vectorIPNS_9CloudSaveESaIS9_EEiPvESD_; migrated from recovered_bulk.c",high
+0x1383860,g4r_1383860,savemanager::SaveGameManager::~SaveGameManager,"ELF symbol _ZN11savemanager15SaveGameManagerD1Ev; deletes CloudSave/async threads, decrements Gaia refcount, destroys m_mutex",high
+0x1383a20,g4r_1383a20,savemanager::SaveGameManager::ResetCloud,"ELF symbol _ZN11savemanager15SaveGameManager10ResetCloudEv; migrated from recovered_havok.c",high
+0x13840a0,g4r_13840a0,savemanager::SaveGameManager::UploadSaveToCloud,"ELF symbol _ZN11savemanager15SaveGameManager17UploadSaveToCloudEPNS_9CloudSaveE; migrated from recovered_bulk.c",high
+0x1385010,g4r_1385010,savemanager::SaveGameManager::GetCloudSaves,"ELF symbol _ZN11savemanager15SaveGameManager13GetCloudSavesERiRSt6vectorIPNS_9CloudSaveESaIS4_EEbPFvNS_6OpCodeES7_iPvESA_; migrated from recovered_havok.c",high
+0x1385af0,g4r_1385af0,savemanager::SaveGameManager::PerformAsyncAction,"ELF symbol _ZN11savemanager15SaveGameManager18PerformAsyncActionEPvS1_ (static 2-arg thread callback); migrated from recovered_bulk.c",high
+0x1386100,g4r_1386100,savemanager::SaveGameManager::GenerateCustomerCareLink,"ELF symbol _ZN11savemanager15SaveGameManager24GenerateCustomerCareLinkERKSsS2_S2_bNS0_9E_BanTypeERSs; migrated from recovered_bulk.c",high
+0x1387e40,g4r_1387e40,savemanager::IStorageWrapper::char2pathString_t,"ELF symbol _ZN11savemanager15IStorageWrapper17char2pathString_tERKSsRSbIwSt11char_traitsIwESaIwEE; migrated from recovered_havok.c",high
