@@ -369,7 +369,7 @@ void FPSCamera::init(LevelObject *target, int /*dir*/, bool /*snap*/)
         const uint32_t aimTarget = targetWords[574];
         if (aimTarget != 0)
         {
-            G4_VCALL<void>(aimTarget, 52, &lookPos);
+            lookPos = G4_VCALL<G4Vec3f>(aimTarget, 52);
         }
         else
         {

@@ -659,12 +659,10 @@ void DirectionIndicator::UpdateValues(int dt, TargetInfo &info)
 
     const char *mcName = info.m_mcName.m_data;
 
-    G4Vec3f targetPos{};
-    G4_VCALL<void>(info.m_targetHandle, 52, &targetPos);
+    const G4Vec3f targetPos = G4_VCALL<G4Vec3f>(info.m_targetHandle, 52);
 
     const int player = GetPlayerCharacterInt();
-    G4Vec3f playerPos{};
-    G4_VCALL<void>(player, 52, &playerPos);
+    const G4Vec3f playerPos = G4_VCALL<G4Vec3f>(player, 52);
 
     const float dx = playerPos.x - targetPos.x;
     const float dy = playerPos.y - targetPos.y;
@@ -681,8 +679,7 @@ void DirectionIndicator::UpdateValues(int dt, TargetInfo &info)
 
     const float proximityRatio = std::fmax((m_maxDistance - static_cast<float>(distMeters)) / m_maxDistance, 0.0f);
 
-    G4Vec3f screenTargetPos{};
-    G4_VCALL<void>(info.m_targetHandle, 52, &screenTargetPos);
+    G4Vec3f screenTargetPos = G4_VCALL<G4Vec3f>(info.m_targetHandle, 52);
     const uint8_t *targetBytes = reinterpret_cast<const uint8_t *>(info.m_targetHandle);
     const bool clampToScreen = (*reinterpret_cast<const int32_t *>(targetBytes + 204) != 7);
     screenTargetPos.z = (info.m_maxHealth + screenTargetPos.z) - (std::fmin(proximityRatio, 1.0f) * info.m_field10);

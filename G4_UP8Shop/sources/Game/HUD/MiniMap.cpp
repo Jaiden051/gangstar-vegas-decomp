@@ -124,8 +124,7 @@ float FindClosestGpsSegmentInternal(uint32_t routeIdx, uint32_t *outSegIdx, floa
     const auto *route = reinterpret_cast<const GpsRouteData *>(static_cast<uintptr_t>(routeRaw));
 
     const int player = sub_8F0680();
-    G4Vec3f playerPos{};
-    G4_VCALL<void>(player, 52, &playerPos);
+    const G4Vec3f playerPos = G4_VCALL<G4Vec3f>(player, 52);
 
     float minDistSq = kInitialMinDistSq;
     const uint32_t *segBegin = route->nodesBegin;
@@ -232,8 +231,7 @@ void UpdateGpsRouteWithDt(MiniMap *self, void *currentZone, int32_t &gpsTimerMs,
             AppendGpsPointNode(pointList, static_cast<float>(imgWidth) * mapPt[0], static_cast<float>(imgHeight) * mapPt[1]);
         }
 
-        G4Vec3f targetPos{};
-        G4_VCALL<void>(route->targetObj, 52, &targetPos);
+        const G4Vec3f targetPos = G4_VCALL<G4Vec3f>(route->targetObj, 52);
         sub_78D980(zoneInt, &targetPos.x, mapPt, 1);
         AppendGpsPointNode(pointList, static_cast<float>(imgWidth) * mapPt[0], static_cast<float>(imgHeight) * mapPt[1]);
 
@@ -379,8 +377,7 @@ void MiniMap::update(int dt)
     if (m_mapTargetHandle == 0 || !isVisible())
         return;
 
-    G4Vec3f targetPos{};
-    G4_VCALL<void>(m_mapTargetHandle, 52, &targetPos);
+    const G4Vec3f targetPos = G4_VCALL<G4Vec3f>(m_mapTargetHandle, 52);
 
     if (m_isZoomTransitioning
         && m_currentZone != nullptr
@@ -390,8 +387,7 @@ void MiniMap::update(int dt)
     }
 
     // Rotate player arrow from target's 2D forward vector relative to map north basis (m_field90, m_currentZoomScale).
-    G4Vec3f targetFwd{};
-    G4_VCALL<void>(m_mapTargetHandle, 296, &targetFwd);
+    G4Vec3f targetFwd = G4_VCALL<G4Vec3f>(m_mapTargetHandle, 296);
     targetFwd.z = 0.0f;
     Normalize2D(targetFwd.x, targetFwd.y);
 
@@ -742,8 +738,7 @@ void MiniMap::UpdateSingleIcon(void *levelObj, const float *playerPos)
     const int objInt = static_cast<int>(reinterpret_cast<uintptr_t>(levelObj)); // G4_PTR32
     const bool isPinnedEdgeIcon = ((sub_C163D0(objInt) & 0x10) != 0);
 
-    G4Vec3f objPos{};
-    G4_VCALL<void>(levelObj, 52, &objPos);
+    const G4Vec3f objPos = G4_VCALL<G4Vec3f>(levelObj, 52);
 
     const float dx = objPos.x - playerPos[0];
     const float dy = objPos.y - playerPos[1];
@@ -756,15 +751,13 @@ void MiniMap::UpdateSingleIcon(void *levelObj, const float *playerPos)
     if (dist < m_worldToMapScale)
     {
         float mapPos[2]{ 0.0f, 0.0f };
-        G4Vec3f posAgain{};
-        G4_VCALL<void>(levelObj, 52, &posAgain);
+        const G4Vec3f posAgain = G4_VCALL<G4Vec3f>(levelObj, 52);
         sub_78D980(zoneInt, &posAgain.x, mapPos, 0);
         m_swfMinimapHud->UpdateIcon(mapPos, levelObj, isPinnedEdgeIcon, rotationDeg);
     }
     else if (isPinnedEdgeIcon)
     {
-        G4Vec3f posAgain{};
-        G4_VCALL<void>(levelObj, 52, &posAgain);
+        const G4Vec3f posAgain = G4_VCALL<G4Vec3f>(levelObj, 52);
         float dirX = posAgain.x - playerPos[0];
         float dirY = posAgain.y - playerPos[1];
         float dirZ = posAgain.z - playerPos[2];
