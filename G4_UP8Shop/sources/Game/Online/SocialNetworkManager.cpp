@@ -4,845 +4,560 @@
 #include "gameswf/GameSwfLegacyDecls.h"
 #include "sociallib/SocialLibLegacyDecls.h"
 
-extern "C" void g4r_5254f0(void);
+#include <cstring>
 
-// ----------------------------------------------------------------------------
-// Function: sub_524DA0  (binary VA: 0x524da0)
-// Original: sub_524DA0
-// ----------------------------------------------------------------------------
-void online::socialNetwork::SocialNetworkManager::SetRunningState(int32_t a2)
+namespace {
+
+using online::socialNetwork::SNLink;
+
+constexpr int32_t kSnsFlagNone        = 0x40000000;
+constexpr int32_t kSnsFlagInvalid     = static_cast<int32_t>(0x80000000u);
+constexpr int32_t kSnsFlagGameloft    = 2;
+constexpr int32_t kSnsFlagFacebook    = 4;
+constexpr int32_t kSnsFlagGameCenter  = 8;
+constexpr int32_t kSnsFlagGooglePlus  = 16;
+constexpr int32_t kSnsFlagWeibo       = 64;
+
+constexpr int32_t kPermissionTypeRead    = 1;
+constexpr int32_t kPermissionTypePublish = 2;
+
+constexpr uint32_t kMaxStateHistoryEntries = 20;
+constexpr size_t   kDequeNodeBytes         = 512;
+
+// 8-byte credential pair passed to Gaia login/link wrappers (m_userId, m_accessToken).
+struct SnsCredentialPair {
+    void *m_userId;
+    void *m_accessToken;
+};
+
+struct RawStringVector {
+    char **m_begin;
+    char **m_end;
+    void  *m_cap;
+};
+
+sociallib::ClientSNSInterface::Self *GetOrCreateClientSns()
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int v2;
-  int *v4;
-  int v5;
-
-  *(uint32_t *)(a1 + 168) = a2;
-  v2 = *(uint32_t *)(a1 + 328);
-  if ( (unsigned int)((((((int32_t)(*(uint32_t *)(a1 + 356) - *(uint32_t *)(a1 + 340))) >> 2) - 1) << 7)
-                    + (((int32_t)(*(uint32_t *)(a1 + 344) - *(uint32_t *)(a1 + 348))) >> 2)
-                    + (((int32_t)(*(uint32_t *)(a1 + 336) - v2)) >> 2)) > 0x14 )
-  {
-    if ( v2 == *(uint32_t *)(a1 + 336) - 4 )
+    auto *client = reinterpret_cast<sociallib::ClientSNSInterface::Self *>(
+        static_cast<uintptr_t>(dword_20D2420));
+    if (client == nullptr)
     {
-      opDelete(*(void **)(a1 + 332));
-      v4 = (int *)(*(uint32_t *)(a1 + 340) + 4);
-      *(uint32_t *)(a1 + 340) = (uint32_t)(uintptr_t)(v4);
-      v5 = *v4;
-      *(uint32_t *)(a1 + 332) = *v4;
-      *(uint32_t *)(a1 + 328) = v5;
-      *(uint32_t *)(a1 + 336) = v5 + 512;
+        client = reinterpret_cast<sociallib::ClientSNSInterface::Self *>(
+            static_cast<uintptr_t>(opNew(0x24u)));
+        sociallib::ClientSNSInterface::Construct(client);
+        dword_20D2420 = static_cast<int>(reinterpret_cast<uintptr_t>(client));
     }
-    else
-    {
-      *(uint32_t *)(a1 + 328) = v2 + 4;
-    }
-  }
-  g4_std::deque_online_socialNetwork_Soc_e93ba4::push_back(a1 + 320, a1 + 168);
+    return client;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_524E90  (binary VA: 0x524e90)
-// Original: sub_524E90
-// ----------------------------------------------------------------------------
+// Returns the game's Gaia manager singleton (unk_20D2580), or nullptr if destroyed.
+gaia::Gaia::Self *GetGaiaManagerSingleton()
+{
+    if (byte_20D2560 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2560)) != 0)
+    {
+        sub_56E5D0(&unk_20D2580);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2560));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_57A380), &unk_20D2580, &unk_20D1280);
+    }
+    if (byte_20D2584 != 0)
+        return nullptr;
+    return reinterpret_cast<gaia::Gaia::Self *>(&unk_20D2580);
+}
+
+// Boundary wrapper for Decision D-03: TU02::sub_581BD0 still carries a phantom
+// leading long double parameter from Hex-Rays; x86 0x525560 passes only (gaia).
+void CallGaiaAction581BD0(gaia::Gaia::Self *gaiaManager)
+{
+    sub_581BD0(0.0L, static_cast<int>(reinterpret_cast<uintptr_t>(gaiaManager)));
+}
+
+int32_t MapSnsFlagToGaiaProvider(int32_t snsFlag)
+{
+    if (snsFlag == kSnsFlagGooglePlus)
+        return 13;
+    if (snsFlag == kSnsFlagWeibo)
+        return 19;
+    if (snsFlag == kSnsFlagFacebook)
+        return 0;
+    return 20;
+}
+
+int32_t MapSnsFlagToClientSns(int32_t snsFlag, bool mapWeiboToTwo)
+{
+    switch (snsFlag)
+    {
+    case kSnsFlagGameloft:
+        return 6;
+    case kSnsFlagFacebook:
+        return 4;
+    case kSnsFlagGameCenter:
+        return 7;
+    case kSnsFlagGooglePlus:
+        return 5;
+    case kSnsFlagWeibo:
+        return mapWeiboToTwo ? 2 : 1;
+    default:
+        return 1;
+    }
+}
+
+SNLink *FindSnsLinkByFlag(G4VectorRaw &linksVec, int32_t snsFlag)
+{
+    auto *it = static_cast<SNLink *>(linksVec.m_start);
+    auto *end = static_cast<SNLink *>(linksVec.m_finish);
+    for (; it != end; ++it)
+    {
+        if (it->m_snsTypeFlag == snsFlag)
+            return it;
+    }
+    return nullptr;
+}
+
+bool IsLinkConnected(const SNLink *link)
+{
+    return static_cast<uint8_t>(sub_561CD0(static_cast<int>(reinterpret_cast<uintptr_t>(link)))) != 0;
+}
+
+bool HasAnyActiveLink(const G4VectorRaw &linksVec, bool onlineActive)
+{
+    if (!onlineActive)
+        return false;
+    auto *it = static_cast<const SNLink *>(linksVec.m_start);
+    auto *end = static_cast<const SNLink *>(linksVec.m_finish);
+    for (; it != end; ++it)
+    {
+        if (IsLinkConnected(it))
+            return true;
+    }
+    return false;
+}
+
+} // namespace
+
+// Binary VA: 0x524da0
+void online::socialNetwork::SocialNetworkManager::SetRunningState(int32_t state)
+{
+    m_runningState = state;
+
+    // Pop oldest state if the 4-byte-element deque already holds more than 20 entries.
+    const auto startNode = reinterpret_cast<uintptr_t>(m_stateHistoryDeque.m_start.m_node);
+    const auto finishNode = reinterpret_cast<uintptr_t>(m_stateHistoryDeque.m_finish.m_node);
+    const auto startCur = reinterpret_cast<uintptr_t>(m_stateHistoryDeque.m_start.m_cur);
+    const auto startLast = reinterpret_cast<uintptr_t>(m_stateHistoryDeque.m_start.m_last);
+    const auto finishCur = reinterpret_cast<uintptr_t>(m_stateHistoryDeque.m_finish.m_cur);
+    const auto finishFirst = reinterpret_cast<uintptr_t>(m_stateHistoryDeque.m_finish.m_first);
+
+    const uint32_t entryCount =
+        static_cast<uint32_t>(((static_cast<int32_t>(finishNode - startNode) >> 2) - 1) << 7) +
+        static_cast<uint32_t>(static_cast<int32_t>(finishCur - finishFirst) >> 2) +
+        static_cast<uint32_t>(static_cast<int32_t>(startLast - startCur) >> 2);
+
+    if (entryCount > kMaxStateHistoryEntries)
+    {
+        if (startCur == startLast - sizeof(int32_t))
+        {
+            opDelete(m_stateHistoryDeque.m_start.m_first);
+            void **nextNode = m_stateHistoryDeque.m_start.m_node + 1;
+            m_stateHistoryDeque.m_start.m_node = nextNode;
+            void *newBuf = *nextNode;
+            m_stateHistoryDeque.m_start.m_first = newBuf;
+            m_stateHistoryDeque.m_start.m_cur = newBuf;
+            m_stateHistoryDeque.m_start.m_last = static_cast<uint8_t *>(newBuf) + kDequeNodeBytes;
+        }
+        else
+        {
+            m_stateHistoryDeque.m_start.m_cur =
+                static_cast<uint8_t *>(m_stateHistoryDeque.m_start.m_cur) + sizeof(int32_t);
+        }
+    }
+
+    g4_std::deque_online_socialNetwork_Soc_e93ba4::push_back(&m_stateHistoryDeque, &m_runningState);
+}
+
+// Binary VA: 0x524e90
 void online::socialNetwork::SocialNetworkManager::RestoreRunningState()
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  SetRunningState(*(uint32_t *)(a1 + 516));
+    SetRunningState(m_savedRunningState);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_524EB0  (binary VA: 0x524eb0)
-// Original: sub_524EB0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x524eb0
 void online::socialNetwork::SocialNetworkManager::OnPermissionStatusRetrieved(const void *event)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int a2 = static_cast<int>(reinterpret_cast<uintptr_t>(event));
-  sociallib::ClientSNSInterface::Self *v2;
-  int PermissionStatus;
-  int result;
-  bool v5;
-  int v6;
-  void *v7;
-  uint8_t v8[24];
+    const int32_t permissionStatus =
+        sociallib::ClientSNSInterface::retrievePermissionStatus(GetOrCreateClientSns());
+    const int32_t permissionType = *reinterpret_cast<const int32_t *>(
+        static_cast<const uint8_t *>(event) + 0x7c);
 
-  v2 = (sociallib::ClientSNSInterface::Self *)dword_20D2420;
-  if ( dword_20D2420 == 0 )
-  {
-    v2 = (sociallib::ClientSNSInterface::Self *)opNew(0x24u);
-    sociallib::ClientSNSInterface::Construct(v2);
-    dword_20D2420 = (int)(uintptr_t)(v2);
-  }
-  PermissionStatus = sociallib::ClientSNSInterface::retrievePermissionStatus(v2);
-  result = *(uint32_t *)(a2 + 124);
-  if ( result == 1 )
-  {
-    *(uint32_t *)(a1 + 408) = PermissionStatus;
-  }
-  else if ( result == 2 )
-  {
-    *(uint32_t *)(a1 + 404) = PermissionStatus;
-    if ( PermissionStatus == 2 && (uint8_t)sub_5020B0(a1) != 0 )
+    if (permissionType == kPermissionTypeRead)
     {
-      if ( byte_20D2D50 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2D50) != 0 )
-      {
-        sub_7D7730(&unk_20D2D60);
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2D50);
-        __cxa_atexit((void (*)(void *))sub_77E4C0, &unk_20D2D60, &unk_20D1280);
-      }
-      v7 = nullptr;
-      if ( byte_20D2D64 == 0 )
-        v7 = &unk_20D2D60;
-      sub_79A420(v7, 29);
-      *(uint32_t *)(a1 + 516) = *(uint32_t *)(a1 + 168);
-      { SetRunningState(26); return; }
+        m_readPermissionStatus = permissionStatus;
+        return;
+    }
+
+    if (permissionType != kPermissionTypePublish)
+        return;
+
+    m_publishPermissionStatus = permissionStatus;
+    if (permissionStatus == 2 &&
+        static_cast<uint8_t>(sub_5020B0(static_cast<int>(reinterpret_cast<uintptr_t>(this)))) != 0)
+    {
+        if (byte_20D2D50 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2D50)) != 0)
+        {
+            sub_7D7730(&unk_20D2D60);
+            _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2D50));
+            __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_77E4C0), &unk_20D2D60, &unk_20D1280);
+        }
+        void *popupMgr = (byte_20D2D64 == 0) ? &unk_20D2D60 : nullptr;
+        sub_79A420(popupMgr, 29);
+        m_savedRunningState = m_runningState;
+        SetRunningState(26);
+        return;
+    }
+
+    m_hasPublishPermission = m_hasPublishPermission && (permissionStatus == 1);
+    const int eventTarget = static_cast<int>(reinterpret_cast<uintptr_t>(sub_6E54F0()));
+    uint8_t eventScratch[24];
+    sub_6E54B0(eventScratch);
+    sub_6F5DF0(eventScratch, eventTarget);
+    sub_6D4B90(eventScratch);
+    sub_501310(static_cast<int>(reinterpret_cast<uintptr_t>(this)));
+}
+
+// Binary VA: 0x525050
+void online::socialNetwork::SocialNetworkManager::RequestRelinkAccount()
+{
+    SetRunningState(21);
+
+    SNLink *link = FindSnsLinkByFlag(m_snsLinks, m_relinkSnsType);
+    if (link == nullptr)
+    {
+        SetRunningState(0);
+        return;
+    }
+
+    gaia::Gaia::Self *gaiaMgr = GetGaiaManagerSingleton();
+    const int32_t gaiaProvider = MapSnsFlagToGaiaProvider(m_relinkSnsType);
+    sub_581D90(
+        gaiaMgr,
+        gaiaProvider,
+        static_cast<int>(reinterpret_cast<uintptr_t>(&link->m_userId)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&link->m_accessToken)),
+        1);
+}
+
+// Binary VA: 0x525190
+void online::socialNetwork::SocialNetworkManager::RequestLinkAccount()
+{
+    SetRunningState(20);
+
+    SNLink *link = FindSnsLinkByFlag(m_snsLinks, m_relinkSnsType);
+    if (link == nullptr)
+    {
+        SetRunningState(0);
+        return;
+    }
+
+    gaia::Gaia::Self *gaiaMgr = GetGaiaManagerSingleton();
+    const int32_t gaiaProvider = MapSnsFlagToGaiaProvider(m_relinkSnsType);
+    sub_581D90(
+        gaiaMgr,
+        gaiaProvider,
+        static_cast<int>(reinterpret_cast<uintptr_t>(&link->m_userId)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&link->m_accessToken)),
+        0);
+}
+
+// Binary VA: 0x5252d0
+void online::socialNetwork::SocialNetworkManager::Unknown_5252D0()
+{
+    auto *gaiaMgr = GetGaiaManagerSingleton();
+    if (reinterpret_cast<const uint8_t *>(gaiaMgr)[5] == 0)
+    {
+        SetRunningState(19);
+        return;
+    }
+    sub_580EB0(gaiaMgr);
+    SetRunningState(12);
+}
+
+// Binary VA: 0x5253b0
+void online::socialNetwork::SocialNetworkManager::FetchFriends(int32_t snsFlags)
+{
+    if (snsFlags == kSnsFlagWeibo)
+    {
+        SetRunningState(0);
+        return;
+    }
+
+    SetRunningState(10);
+    const int32_t clientSns = MapSnsFlagToClientSns(snsFlags, /*mapWeiboToTwo=*/false);
+
+    RawStringVector filterIds = { nullptr, nullptr, nullptr };
+    sociallib::ClientSNSInterface::getFriends(GetOrCreateClientSns(), clientSns, 2, &filterIds);
+
+    for (char **it = filterIds.m_begin; it != filterIds.m_end; ++it)
+        g4_std::string::Destroy(it);
+    if (filterIds.m_begin != nullptr)
+        opDelete(filterIds.m_begin);
+}
+
+// Binary VA: 0x5254f0
+void online::socialNetwork::SocialNetworkManager::Unknown_5254F0()
+{
+    auto *gaiaMgr = GetGaiaManagerSingleton();
+    if (reinterpret_cast<const uint8_t *>(gaiaMgr)[5] == 0)
+    {
+        SetRunningState(19);
+        return;
+    }
+    CallGaiaAction581BD0(gaiaMgr);
+    SetRunningState(8);
+}
+
+// Binary VA: 0x5255d0
+void online::socialNetwork::SocialNetworkManager::RequestLinkSecondaryNetwork(int32_t targetSnsFlags)
+{
+    // Locate the currently active primary network.
+    SNLink *primaryLink = nullptr;
+    auto *it = static_cast<SNLink *>(m_snsLinks.m_start);
+    auto *end = static_cast<SNLink *>(m_snsLinks.m_finish);
+    for (; it != end; ++it)
+    {
+        if (IsLinkConnected(it) && it->m_isPrimary && m_flagA5)
+        {
+            primaryLink = it;
+            break;
+        }
+    }
+
+    if (primaryLink == nullptr || primaryLink->m_snsTypeFlag == kSnsFlagInvalid)
+    {
+        SetRunningState(0);
+        return;
+    }
+
+    const int32_t primarySnsFlags = primaryLink->m_snsTypeFlag;
+
+    // Confirm the target network is connected.
+    bool targetConnected = false;
+    for (SNLink *scan = static_cast<SNLink *>(m_snsLinks.m_start);
+         scan != static_cast<SNLink *>(m_snsLinks.m_finish);
+         ++scan)
+    {
+        if (scan->m_snsTypeFlag == targetSnsFlags && IsLinkConnected(scan))
+        {
+            targetConnected = true;
+            break;
+        }
+    }
+
+    if (!targetConnected)
+    {
+        SetRunningState(0);
+        return;
+    }
+
+    SnsCredentialPair creds;
+    SNLink *targetLink = FindSnsLinkByFlag(m_snsLinks, targetSnsFlags);
+    if (targetLink == nullptr)
+    {
+        creds.m_userId = &unk_213B814;
+        creds.m_accessToken = &unk_213B814;
     }
     else
     {
-      v5 = PermissionStatus == 1;
-      if ( *(uint8_t *)(a1 + 372) == 0 )
-        v5 = false;
-      *(uint8_t *)(a1 + 372) = v5;
-      v6 = (int)(uintptr_t)(sub_6E54F0());
-      sub_6E54B0(v8);
-      sub_6F5DF0(v8, v6);
-      sub_6D4B90(v8);
-      { sub_501310(a1); return; }
+        g4_std::string::construct_copy(&creds.m_userId, &targetLink->m_userId);
+        g4_std::string::construct_copy(&creds.m_accessToken, &targetLink->m_accessToken);
     }
-  }
-  return;
+
+    const int32_t primaryProvider = MapSnsFlagToGaiaProvider(primarySnsFlags);
+    const int32_t targetProvider = MapSnsFlagToGaiaProvider(targetSnsFlags);
+    gaia::Gaia::Self *gaiaMgr = GetGaiaManagerSingleton();
+
+    sub_5810D0(gaiaMgr, primaryProvider, targetProvider, &creds);
+    m_field110 = 0;
+    SetRunningState(14);
+
+    g4_std::string::Destroy(&creds.m_accessToken);
+    g4_std::string::Destroy(&creds.m_userId);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_525050  (binary VA: 0x525050)
-// Original: sub_525050
-// ----------------------------------------------------------------------------
-void online::socialNetwork::SocialNetworkManager::RequestRelinkAccount()
+// Binary VA: 0x525870
+void online::socialNetwork::SocialNetworkManager::RequestUid(int32_t snsFlags)
 {
-  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
-  int v1;
-  int v2;
-  int v3;
-  gaia::Gaia::Self *v4;
-  int v5;
-  int v6;
-  int v7;
+    void *emptyStr0 = &unk_213B814;
+    void *emptyStr1 = &unk_213B814;
+    void *emptyStr2 = &unk_213B814;
+    void *emptyStr3 = &unk_213B814;
 
-  SetRunningState(21);
-  v1 = a1[4];
-  v2 = a1[5];
-  v3 = a1[59];
-  if ( v1 == v2 )
-    { SetRunningState(0); return; }
-  while ( v3 != *(uint32_t *)(v1 + 4) )
-  {
-    v1 += 28;
-    if ( v1 == v2 )
-      { SetRunningState(0); return; }
-  }
-  if ( v1 == 0 )
-    { SetRunningState(0); return; }
-  if ( byte_20D2560 == 0 )
-  {
-    if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2560) != 0 )
-    {
-      sub_56E5D0(&unk_20D2580);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2560);
-      __cxa_atexit((void (*)(void *))sub_57A380, &unk_20D2580, &unk_20D1280);
-    }
-    v3 = a1[59];
-  }
-  v4 = (gaia::Gaia::Self *)&unk_20D2580;
-  v5 = v1 + 12;
-  if ( byte_20D2584 != 0 )
-    v4 = nullptr;
-  v6 = v1 + 16;
-  v7 = 13;
-  if ( v3 != 16 )
-  {
-    LOBYTE(v7) = 19;
-    if ( v3 != 64 )
-    {
-      LOBYTE(v7) = 20;
-      if ( v3 == 4 )
-        v7 = 0;
-    }
-  }
-  { sub_581D90(v4, v7, v5, v6, 1); return; }
+    m_fieldC8 = 0;
+    m_pendingSnsType = static_cast<uint32_t>(kSnsFlagNone);
+    g4_std::string::assign_str(&m_pendingLoginStrings[0], &emptyStr0);
+    g4_std::string::assign_str(&m_pendingLoginStrings[1], &emptyStr1);
+    g4_std::string::assign_str(&m_pendingLoginStrings[2], &emptyStr2);
+    g4_std::string::assign_str(&m_pendingLoginStrings[3], &emptyStr3);
+    m_isPrimaryLogin = false;
+    m_flagE1 = false;
+
+    g4_std::string::Destroy(&emptyStr3);
+    g4_std::string::Destroy(&emptyStr2);
+    g4_std::string::Destroy(&emptyStr1);
+    g4_std::string::Destroy(&emptyStr0);
+
+    m_pendingSnsType = static_cast<uint32_t>(snsFlags);
+    m_isPrimaryLogin = !HasAnyActiveLink(m_snsLinks, m_flagA5);
+
+    if (snsFlags == kSnsFlagGooglePlus)
+        m_flagE1 = m_flag190;
+
+    const int32_t clientSns = MapSnsFlagToClientSns(snsFlags, /*mapWeiboToTwo=*/true);
+    sociallib::ClientSNSInterface::getUid(
+        static_cast<int>(reinterpret_cast<uintptr_t>(GetOrCreateClientSns())),
+        clientSns);
+    SetRunningState(1);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_525190  (binary VA: 0x525190)
-// Original: sub_525190
-// ----------------------------------------------------------------------------
-void online::socialNetwork::SocialNetworkManager::RequestLinkAccount()
+// Binary VA: 0x525aa0
+void online::socialNetwork::SocialNetworkManager::OnSnsLoggedIn(int32_t snsFlags)
 {
-  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
-  int v1;
-  int v2;
-  int v3;
-  gaia::Gaia::Self *v4;
-  int v5;
-  int v6;
-  int v7;
+    if (m_snsLinks.m_start == m_snsLinks.m_finish)
+        return;
 
-  SetRunningState(20);
-  v1 = a1[4];
-  v2 = a1[5];
-  v3 = a1[59];
-  if ( v1 == v2 )
-    { SetRunningState(0); return; }
-  while ( v3 != *(uint32_t *)(v1 + 4) )
-  {
-    v1 += 28;
-    if ( v1 == v2 )
-      { SetRunningState(0); return; }
-  }
-  if ( v1 == 0 )
-    { SetRunningState(0); return; }
-  if ( byte_20D2560 == 0 )
-  {
-    if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2560) != 0 )
+    const bool hadActiveLink = HasAnyActiveLink(m_snsLinks, m_flagA5);
+    SNLink *link = FindSnsLinkByFlag(m_snsLinks, snsFlags);
+    if (link == nullptr)
+        return;
+
+    link->m_isLoggedIn = true;
+    link->m_isPrimary = !hadActiveLink;
+    link->m_isSecondary = hadActiveLink;
+
+    RequestUid(snsFlags);
+
+    if (snsFlags != kSnsFlagFacebook)
+        return;
+
+    if (byte_20D2450 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2450)) != 0)
     {
-      sub_56E5D0(&unk_20D2580);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2560);
-      __cxa_atexit((void (*)(void *))sub_57A380, &unk_20D2580, &unk_20D1280);
+        sub_557B70(&unk_20D2460);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2450));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_550A70), &unk_20D2460, &unk_20D1280);
     }
-    v3 = a1[59];
-  }
-  v4 = (gaia::Gaia::Self *)&unk_20D2580;
-  v5 = v1 + 12;
-  if ( byte_20D2584 != 0 )
-    v4 = nullptr;
-  v6 = v1 + 16;
-  v7 = 13;
-  if ( v3 != 16 )
-  {
-    LOBYTE(v7) = 19;
-    if ( v3 != 64 )
+    auto *onlineSvc = (byte_20D2464 == 0) ? reinterpret_cast<uint32_t *>(&unk_20D2460) : nullptr;
+    uintptr_t trackingObj = 0;
+    if (static_cast<uint8_t>(sub_557AC0(1)) != 0)
+        trackingObj = static_cast<uintptr_t>(onlineSvc[42]);
+    if (*reinterpret_cast<uint8_t *>(trackingObj + 188) != 0)
     {
-      LOBYTE(v7) = 20;
-      if ( v3 == 4 )
-        v7 = 0;
+        *reinterpret_cast<uint32_t *>(trackingObj + 172) = 1;
+        *reinterpret_cast<uint8_t *>(trackingObj + 188) = 0;
     }
-  }
-  { sub_581D90(v4, v7, v5, v6, 0); return; }
-}
 
-// ----------------------------------------------------------------------------
-// Function: sub_5252D0  (binary VA: 0x5252d0)
-// Original: sub_5252D0
-// ----------------------------------------------------------------------------
-void online::socialNetwork::SocialNetworkManager::Unknown_5252D0()
-{
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  uint8_t *v1;
+    sociallib::ClientSNSInterface::hasPermission(GetOrCreateClientSns(), kSnsFlagFacebook, kPermissionTypeRead);
+    sociallib::ClientSNSInterface::hasPermission(GetOrCreateClientSns(), kSnsFlagFacebook, kPermissionTypePublish);
 
-  if ( byte_20D2560 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2560) != 0 )
-  {
-    sub_56E5D0(&unk_20D2580);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2560);
-    __cxa_atexit((void (*)(void *))sub_57A380, &unk_20D2580, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D2584 == 0 )
-    v1 = (uint8_t *)(&unk_20D2580);
-  if ( v1[5] == 0 )
-    { SetRunningState(19); return; }
-  sub_580EB0(v1);
-  { SetRunningState(12); return; }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_5253B0  (binary VA: 0x5253b0)
-// Original: sub_5253B0
-// ----------------------------------------------------------------------------
-void online::socialNetwork::SocialNetworkManager::FetchFriends(int32_t a2)
-{
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int v2;
-  sociallib::ClientSNSInterface::Self *v3;
-  char *v4;
-  char *v5;
-  char *v6;
-  union {
-    alignas(16) uint8_t _g4_raw[12];
-    char *_m0;
-    struct { uint8_t _p[4]; char *_m; } _s1;
-    struct { uint8_t _p[8]; int _m; } _s2;
-  } _g4_u0;
-  char *&v7 = _g4_u0._m0;
-  char *&v8 = _g4_u0._s1._m;
-  int &v9 = _g4_u0._s2._m;
-
-  if ( a2 == 64 )
-  {
-    SetRunningState(0);
-  }
-  else
-  {
-    SetRunningState(10);
-    v2 = 7;
-    if ( a2 != 8 )
+    if (!m_fbFirstLoginNotified)
     {
-      if ( a2 <= 8 )
-      {
-        LOWORD(v2) = 6;
-        if ( a2 != 2 )
+        if (byte_20D2C40 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2C40)) != 0)
         {
-          LOWORD(v2) = 4;
-          if ( a2 != 4 )
-            v2 = 1;
-        }
-      }
-      else
-      {
-        v2 = 5;
-        if ( a2 != 16 )
-          v2 = 1;
-      }
-    }
-    v3 = (sociallib::ClientSNSInterface::Self *)dword_20D2420;
-    v7 = nullptr;
-    v8 = nullptr;
-    v9 = 0;
-    if ( dword_20D2420 == 0 )
-    {
-      v3 = (sociallib::ClientSNSInterface::Self *)opNew(0x24u);
-      sociallib::ClientSNSInterface::Construct(v3);
-      dword_20D2420 = (int)(uintptr_t)(v3);
-    }
-    sociallib::ClientSNSInterface::getFriends(v3, v2, 2, &v7);
-    v4 = v8;
-    v5 = v7;
-    if ( v8 != v7 )
-    {
-      do
-      {
-        v6 = v5;
-        v5 += 4;
-        g4_std::string::Destroy(v6);
-      }
-      while ( v4 != v5 );
-      v5 = v7;
-    }
-    if ( v5 != nullptr )
-      opDelete(v5);
-  }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_5254F0  (binary VA: 0x5254f0)
-// Original: sub_5254F0
-// ----------------------------------------------------------------------------
-void online::socialNetwork::SocialNetworkManager::Unknown_5254F0()
-{
-  reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_5254f0)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)));
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_5255D0  (binary VA: 0x5255d0)
-// Original: sub_5255D0
-// ----------------------------------------------------------------------------
-void online::socialNetwork::SocialNetworkManager::RequestLinkSecondaryNetwork(int32_t a2)
-{
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int v2;
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  int v11;
-  int v12;
-  gaia::Gaia::Self *v13;
-  int v14;
-  int v15;
-  int v16;
-  union {
-    alignas(16) uint8_t _g4_raw[28];
-    void *_m0;
-    struct { uint8_t _p[4]; uint32_t _m[6]; } _s1;
-  } _g4_u0;
-  void *&v17 = _g4_u0._m0;
-  uint32_t (&v18)[6] = _g4_u0._s1._m;
-
-  v2 = a1;
-  v3 = *(uint32_t *)(a1 + 16);
-  if ( v3 == *(uint32_t *)(a1 + 20) )
-    { SetRunningState(0); return; }
-  while ( (uint8_t)sub_561CD0(v3) == 0 || *(uint8_t *)(v3 + 9) == 0 || *(uint8_t *)(a1 + 165) == 0 )
-  {
-    v3 += 28;
-    if ( v3 == *(uint32_t *)(a1 + 20) )
-      { SetRunningState(0); return; }
-  }
-  v4 = *(uint32_t *)(v3 + 4);
-  if ( v4 == 0x80000000 )
-    { SetRunningState(0); return; }
-  v5 = *(uint32_t *)(a1 + 16);
-  v6 = *(uint32_t *)(a1 + 20);
-  if ( v5 == v6 )
-    { SetRunningState(0); return; }
-  v16 = v4;
-  while ( 1 )
-  {
-    while ( a2 != *(uint32_t *)(v5 + 4) )
-    {
-      v5 += 28;
-      if ( v5 == v6 )
-        goto LABEL_20;
-    }
-    if ( (uint8_t)sub_561CD0(v5) != 0 )
-      break;
-    v5 += 28;
-    v6 = *(uint32_t *)(a1 + 20);
-    if ( v5 == v6 )
-    {
-LABEL_20:
-      v2 = a1;
-      { SetRunningState(0); return; }
-    }
-  }
-  v7 = v16;
-  v8 = *(uint32_t *)(a1 + 16);
-  v9 = *(uint32_t *)(a1 + 20);
-  if ( v8 == v9 )
-    goto LABEL_21;
-  while ( a2 != *(uint32_t *)(v8 + 4) )
-  {
-    v8 += 28;
-    if ( v8 == v9 )
-      goto LABEL_21;
-  }
-  if ( v8 == 0 )
-  {
-LABEL_21:
-    v17 = &unk_213B814;
-    v18[0] = (uint32_t)(uintptr_t)(&unk_213B814);
-  }
-  else
-  {
-    g4_std::string::construct_copy(&v17, v8 + 12);
-    g4_std::string::construct_copy(v18, v8 + 16);
-    v7 = v16;
-  }
-  v11 = 13;
-  if ( v7 != 16 )
-  {
-    LOBYTE(v11) = 19;
-    if ( v7 != 64 )
-    {
-      LOBYTE(v11) = 20;
-      if ( v7 == 4 )
-        v11 = 0;
-    }
-  }
-  v12 = 13;
-  if ( a2 != 16 )
-  {
-    LOWORD(v12) = 19;
-    if ( a2 != 64 )
-    {
-      LOWORD(v12) = 20;
-      if ( a2 == 4 )
-        v12 = 0;
-    }
-  }
-  if ( byte_20D2560 == 0 )
-  {
-    v15 = v11;
-    v14 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2560);
-    v11 = v15;
-    if ( v14 != 0 )
-    {
-      sub_56E5D0(&unk_20D2580);
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2560);
-      __cxa_atexit((void (*)(void *))sub_57A380, &unk_20D2580, &unk_20D1280);
-      v11 = v15;
-    }
-  }
-  v13 = nullptr;
-  if ( byte_20D2584 == 0 )
-    v13 = (gaia::Gaia::Self *)&unk_20D2580;
-  sub_5810D0(v13, v11, v12, &v17);
-  *(uint32_t *)(a1 + 272) = 0;
-  SetRunningState(14);
-  g4_std::string::Destroy(v18);
-  g4_std::string::Destroy(&v17);
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_525870  (binary VA: 0x525870)
-// Original: sub_525870
-// ----------------------------------------------------------------------------
-void online::socialNetwork::SocialNetworkManager::RequestUid(int32_t a2)
-{
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int v2;
-  bool v3;
-  char v4;
-  int v5;
-  int v6;
-  sociallib::ClientSNSInterface::Self *v8;
-  void *v9;
-  void *v10;
-  void *v11;
-  void *v12;
-  char v13;
-  char v14;
-
-  v9 = &unk_213B814;
-  v10 = &unk_213B814;
-  *(uint32_t *)(a1 + 200) = 0;
-  *(uint32_t *)(a1 + 204) = 0x40000000;
-  v11 = &unk_213B814;
-  v12 = &unk_213B814;
-  v13 = 0;
-  v14 = 0;
-  g4_std::string::assign_str(a1 + 208, &v9);
-  g4_std::string::assign_str(a1 + 212, &v10);
-  g4_std::string::assign_str(a1 + 216, &v11);
-  g4_std::string::assign_str(a1 + 220, &v12);
-  *(uint8_t *)(a1 + 224) = v13;
-  *(uint8_t *)(a1 + 225) = v14;
-  g4_std::string::Destroy(&v12);
-  g4_std::string::Destroy(&v11);
-  g4_std::string::Destroy(&v10);
-  g4_std::string::Destroy(&v9);
-  v2 = *(uint32_t *)(a1 + 16);
-  v3 = *(uint32_t *)(a1 + 20) == v2;
-  *(uint32_t *)(a1 + 204) = a2;
-  v4 = 1;
-  if ( v3 )
-  {
-LABEL_5:
-    *(uint8_t *)(a1 + 224) = v4;
-    if ( a2 == 16 )
-      goto LABEL_13;
-  }
-  else
-  {
-    do
-    {
-      if ( (uint8_t)sub_561CD0(v2) != 0 && *(uint8_t *)(a1 + 165) != 0 )
-      {
-        v4 = 0;
-        goto LABEL_5;
-      }
-      v2 += 28;
-    }
-    while ( v2 != *(uint32_t *)(a1 + 20) );
-    *(uint8_t *)(a1 + 224) = 1;
-    if ( a2 == 16 )
-    {
-LABEL_13:
-      *(uint8_t *)(a1 + 225) = *(uint8_t *)(a1 + 400);
-      v6 = dword_20D2420;
-      v5 = 5;
-      if ( dword_20D2420 == 0 )
-        goto LABEL_14;
-      goto LABEL_10;
-    }
-  }
-  v5 = 7;
-  if ( a2 != 8 )
-  {
-    if ( a2 > 8 )
-    {
-      v5 = 2;
-      if ( a2 == 64 )
-        goto LABEL_9;
-      goto LABEL_17;
-    }
-    LOWORD(v5) = 6;
-    if ( a2 != 2 )
-    {
-      LOWORD(v5) = 4;
-      if ( a2 != 4 )
-LABEL_17:
-        v5 = 1;
-    }
-  }
-LABEL_9:
-  v6 = dword_20D2420;
-  if ( dword_20D2420 == 0 )
-  {
-LABEL_14:
-    v8 = (sociallib::ClientSNSInterface::Self *)opNew(0x24u);
-    sociallib::ClientSNSInterface::Construct(v8);
-    v6 = (int)(uintptr_t)(v8);
-    dword_20D2420 = (int)(uintptr_t)(v8);
-  }
-LABEL_10:
-  sociallib::ClientSNSInterface::getUid(v6, v5);
-  { SetRunningState(1); return; }
-}
-
-// ----------------------------------------------------------------------------
-// Function: sub_525AA0  (binary VA: 0x525aa0)
-// Original: sub_525AA0
-// ----------------------------------------------------------------------------
-void online::socialNetwork::SocialNetworkManager::OnSnsLoggedIn(int32_t a2)
-{
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int v2;
-  int v3;
-  int v4;
-  char v5; // si
-  char v6;
-  uint32_t *v7;
-  char v8;
-  int v9;
-  sociallib::ClientSNSInterface::Self *v10;
-  sociallib::ClientSNSInterface::Self *v11;
-  bool v12;
-  int *v13;
-
-  v2 = *(uint32_t *)(a1 + 16);
-  if ( v2 != *(uint32_t *)(a1 + 20) )
-  {
-    do
-    {
-      if ( (uint8_t)sub_561CD0(v2) != 0 && *(uint8_t *)(a1 + 165) != 0 )
-      {
-        v3 = *(uint32_t *)(a1 + 16);
-        v4 = *(uint32_t *)(a1 + 20);
-        v5 = 0;
-        v6 = 1;
-        goto LABEL_5;
-      }
-      v2 += 28;
-      v4 = *(uint32_t *)(a1 + 20);
-    }
-    while ( v2 != v4 );
-    v3 = *(uint32_t *)(a1 + 16);
-    v5 = 1;
-    v6 = 0;
-LABEL_5:
-    if ( v4 != v3 )
-    {
-      while ( *(uint32_t *)(v3 + 4) != a2 )
-      {
-        v3 += 28;
-        if ( v3 == v4 )
-          return;
-      }
-      *(uint8_t *)v3 = 1;
-      *(uint8_t *)(v3 + 9) = v5;
-      *(uint8_t *)(v3 + 10) = v6;
-      RequestUid(a2);
-      if ( a2 == 4 )
-      {
-        if ( byte_20D2450 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2450) != 0 )
-        {
-          sub_557B70(&unk_20D2460);
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2450);
-          __cxa_atexit((void (*)(void *))sub_550A70, &unk_20D2460, &unk_20D1280);
-        }
-        v7 = nullptr;
-        if ( byte_20D2464 == 0 )
-          v7 = (uint32_t *)(&unk_20D2460);
-        v8 = sub_557AC0(1);
-        v9 = 0;
-        if ( v8 != 0 )
-          v9 = v7[42];
-        if ( *(uint8_t *)(v9 + 188) != 0 )
-        {
-          *(uint32_t *)(v9 + 172) = 1;
-          *(uint8_t *)(v9 + 188) = 0;
-        }
-        v10 = (sociallib::ClientSNSInterface::Self *)dword_20D2420;
-        if ( dword_20D2420 == 0 )
-        {
-          v10 = (sociallib::ClientSNSInterface::Self *)opNew(0x24u);
-          sociallib::ClientSNSInterface::Construct(v10);
-          dword_20D2420 = (int)(uintptr_t)(v10);
-        }
-        sociallib::ClientSNSInterface::hasPermission(v10, 4, 1);
-        v11 = (sociallib::ClientSNSInterface::Self *)dword_20D2420;
-        if ( dword_20D2420 == 0 )
-        {
-          v11 = (sociallib::ClientSNSInterface::Self *)opNew(0x24u);
-          sociallib::ClientSNSInterface::Construct(v11);
-          dword_20D2420 = (int)(uintptr_t)(v11);
-        }
-        sociallib::ClientSNSInterface::hasPermission(v11, 4, 2);
-        if ( *(uint8_t *)(a1 + 196) == 0 )
-        {
-          if ( byte_20D2C40 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2C40) != 0 )
-          {
             sub_7A0040(&dword_20D2C60);
-            _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2C40);
-            __cxa_atexit((void (*)(void *))sub_7AE4A0, &dword_20D2C60, &unk_20D1280);
-          }
-          v12 = byte_20D2CF0 == 0;
-          *(uint8_t *)(a1 + 196) = 1;
-          if ( v12 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2CF0) != 0 )
-          {
-            sub_6E55D0(&dword_20D2D00);
-            _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2CF0);
-            __cxa_atexit((void (*)(void *))sub_6D4BF0, &dword_20D2D00, &unk_20D1280);
-          }
-          v13 = nullptr;
-          if ( byte_20D2D0C == 0 )
-            v13 = (int *)(&dword_20D2D00);
-          sub_6E5770(v13, 0);
+            _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2C40));
+            __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_7AE4A0), &dword_20D2C60, &unk_20D1280);
         }
-      }
+        m_fbFirstLoginNotified = true;
+        if (byte_20D2CF0 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2CF0)) != 0)
+        {
+            sub_6E55D0(&dword_20D2D00);
+            _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2CF0));
+            __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_6D4BF0), &dword_20D2D00, &unk_20D1280);
+        }
+        int *notifier = (byte_20D2D0C == 0) ? reinterpret_cast<int *>(&dword_20D2D00) : nullptr;
+        sub_6E5770(notifier, 0);
     }
-  }
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_525D70  (binary VA: 0x525d70)
-// Original: sub_525D70
-// ----------------------------------------------------------------------------
+// Binary VA: 0x525d70
 void online::socialNetwork::SocialNetworkManager::LoginGaiaWithPrimarySns()
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int v1;
-  int v2;
-  int v4;
-  int v5;
-  int v6;
-  gaia::Gaia::Self *v7;
-  int v8;
-  union {
-    alignas(16) uint8_t _g4_raw[16];
-    void *_m0;
-    struct { uint8_t _p[4]; uint32_t _m[3]; } _s1;
-  } _g4_u0;
-  void *&v9 = _g4_u0._m0;
-  uint32_t (&v10)[3] = _g4_u0._s1._m;
-  alignas(16) void *v11;
-  uint32_t v12[6];
+    int32_t primarySnsFlags = kSnsFlagInvalid;
+    auto *it = static_cast<SNLink *>(m_snsLinks.m_start);
+    auto *end = static_cast<SNLink *>(m_snsLinks.m_finish);
+    for (; it != end; ++it)
+    {
+        if (IsLinkConnected(it) && it->m_isPrimary)
+        {
+            primarySnsFlags = it->m_snsTypeFlag;
+            break;
+        }
+    }
 
-  v1 = 0x80000000;
-  if ( *(uint32_t *)(a1 + 16) != *(uint32_t *)(a1 + 20) )
-  {
-    v2 = *(uint32_t *)(a1 + 16);
-    do
+    SnsCredentialPair creds = { &unk_213B814, &unk_213B814 };
+
+    const bool isSupportedPrimary =
+        primarySnsFlags == kSnsFlagGameloft ||
+        primarySnsFlags == kSnsFlagFacebook ||
+        primarySnsFlags == kSnsFlagGooglePlus ||
+        primarySnsFlags == kSnsFlagWeibo;
+
+    if (!isSupportedPrimary)
     {
-      if ( (uint8_t)sub_561CD0(v2) != 0 && *(uint8_t *)(v2 + 9) != 0 )
-      {
-        v1 = *(uint32_t *)(v2 + 4);
-        goto LABEL_6;
-      }
-      v2 += 28;
+        SetRunningState(0);
     }
-    while ( v2 != *(uint32_t *)(a1 + 20) );
-    v1 = 0x80000000;
-  }
-LABEL_6:
-  v9 = &unk_213B814;
-  v10[0] = (uint32_t)(uintptr_t)(&unk_213B814);
-  if ( v1 != 4 )
-  {
-    if ( v1 > 4 )
+    else
     {
-      if ( v1 != 16 && v1 != 64 )
-        goto LABEL_9;
+        SnsCredentialPair tempCreds;
+        SNLink *primaryLink = FindSnsLinkByFlag(m_snsLinks, primarySnsFlags);
+        if (primaryLink == nullptr)
+        {
+            tempCreds.m_userId = &unk_213B814;
+            tempCreds.m_accessToken = &unk_213B814;
+        }
+        else
+        {
+            g4_std::string::construct_copy(&tempCreds.m_userId, &primaryLink->m_userId);
+            g4_std::string::construct_copy(&tempCreds.m_accessToken, &primaryLink->m_accessToken);
+        }
+
+        g4_std::string::assign_str(&creds.m_userId, &tempCreds.m_userId);
+        g4_std::string::assign_str(&creds.m_accessToken, &tempCreds.m_accessToken);
+        g4_std::string::Destroy(&tempCreds.m_accessToken);
+        g4_std::string::Destroy(&tempCreds.m_userId);
+
+        SetRunningState(5);
+        const int32_t gaiaProvider = MapSnsFlagToGaiaProvider(primarySnsFlags);
+        gaia::Gaia::Self *gaiaMgr = GetGaiaManagerSingleton();
+        sub_581F20(gaiaMgr, gaiaProvider, &creds);
     }
-    else if ( v1 != 2 )
-    {
-LABEL_9:
-      SetRunningState(0);
-      goto LABEL_10;
-    }
-  }
-  v4 = *(uint32_t *)(a1 + 16);
-  v5 = *(uint32_t *)(a1 + 20);
-  if ( v4 == v5 )
-    goto LABEL_31;
-  while ( v1 != *(uint32_t *)(v4 + 4) )
-  {
-    v4 += 28;
-    if ( v4 == v5 )
-      goto LABEL_31;
-  }
-  if ( v4 == 0 )
-  {
-LABEL_31:
-    v11 = &unk_213B814;
-    v12[0] = (uint32_t)(uintptr_t)(&unk_213B814);
-  }
-  else
-  {
-    v8 = v4;
-    g4_std::string::construct_copy(&v11, v4 + 12);
-    g4_std::string::construct_copy(v12, v8 + 16);
-  }
-  g4_std::string::assign_str(&v9, &v11);
-  g4_std::string::assign_str(v10, v12);
-  g4_std::string::Destroy(v12);
-  g4_std::string::Destroy(&v11);
-  SetRunningState(5);
-  v6 = 13;
-  if ( v1 != 16 )
-  {
-    LOWORD(v6) = 19;
-    if ( v1 != 64 )
-    {
-      LOWORD(v6) = 20;
-      if ( v1 == 4 )
-        v6 = 0;
-    }
-  }
-  if ( byte_20D2560 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2560) != 0 )
-  {
-    sub_56E5D0(&unk_20D2580);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2560);
-    __cxa_atexit((void (*)(void *))sub_57A380, &unk_20D2580, &unk_20D1280);
-  }
-  v7 = nullptr;
-  if ( byte_20D2584 == 0 )
-    v7 = (gaia::Gaia::Self *)&unk_20D2580;
-  sub_581F20(v7, v6, &v9);
-LABEL_10:
-  g4_std::string::Destroy(v10);
-  g4_std::string::Destroy(&v9);
+
+    g4_std::string::Destroy(&creds.m_accessToken);
+    g4_std::string::Destroy(&creds.m_userId);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_525FD0  (binary VA: 0x525fd0)
-// Original: sub_525FD0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x525fd0
 void online::socialNetwork::SocialNetworkManager::OnUidRetrievedForPrimaryLogin(int32_t unusedArg)
 {
-  (void)unusedArg;
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  char *v1;
-  void *v2;
-  int result;
-  union { gaia::Gaia::Self *v4; gaia::Gaia::Self *v5; };
-  alignas(16) int v6[4];
+    (void)unusedArg;
 
-  gaia::Gaia::GetInstance(v4);
-  if ( (uint8_t)gaia::Gaia::IsInitialized(v5) != 0 )
-    SetRunningState(3);
-  else
-    SetRunningState(4);
-  memset(v6, 0, 12);
-  v1 = (char *)(uintptr_t)(off_20BB820[0]);
-  if ( byte_20D2B90 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2B90) != 0 )
-  {
-    sub_793360(&unk_20D2B98);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2B90);
-    __cxa_atexit((void (*)(void *))sub_77D630, &unk_20D2B98, &unk_20D1280);
-  }
-  v2 = nullptr;
-  if ( byte_20D2B9C == 0 )
-    v2 = &unk_20D2B98;
-  sub_7B8B70(v2, v1, v6, 0);
-  result = v6[0];
-  if ( v6[0] != 0 )
-    sub_4EB870(v6[0]);
-    return;
-  return;
+    // Both Gaia::GetInstance and Gaia::IsInitialized are 0-arg static methods in x86 (0x525ff5/0x525ffa).
+    gaia::Gaia::GetInstance(static_cast<gaia::Gaia::Self *>(nullptr));
+    if (static_cast<uint8_t>(gaia::Gaia::IsInitialized(static_cast<gaia::Gaia::Self *>(nullptr))) != 0)
+        SetRunningState(3);
+    else
+        SetRunningState(4);
+
+    int32_t eventParams[4];
+    std::memset(eventParams, 0, 12);
+
+    char *eventName = reinterpret_cast<char *>(static_cast<uintptr_t>(off_20BB820[0]));
+    if (byte_20D2B90 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2B90)) != 0)
+    {
+        sub_793360(&unk_20D2B98);
+        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D2B90));
+        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_77D630), &unk_20D2B98, &unk_20D1280);
+    }
+    void *eventDispatcher = (byte_20D2B9C == 0) ? &unk_20D2B98 : nullptr;
+    sub_7B8B70(eventDispatcher, eventName, eventParams, 0);
+
+    if (eventParams[0] != 0)
+        sub_4EB870(eventParams[0]);
 }
-
-

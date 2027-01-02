@@ -31337,7 +31337,6 @@ int32_t g4r_776670(int32_t g4p_a1, int32_t g4p_a2);
 uint32_t g4r_18ad670(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3);
 int32_t g4r_104e680(char * g4p_src, int32_t g4p_a2);
 void g4r_18a0680(uint32_t * g4p_this);
-int32_t g4r_524680(int32_t * g4p_a1, int32_t g4p_a2);
 int32_t g4r_b83680(int32_t g4p_arg0, uint32_t * g4p_a2);
 void g4r_1856680(uint32_t * g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
 int32_t g4r_b89680(int32_t g4p_a1, uint32_t g4p_a2);
@@ -32024,7 +32023,6 @@ uint32_t * g4r_11a3fb0(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3
 uint32_t * g4r_18316b0(uint32_t * g4p_this, uint32_t * g4p_a2, uint32_t * g4p_a3);
 void g4r_580eb0(uint32_t * g4p_a1);
 uint32_t * g4r_10b44b0(uint32_t * g4p_this, char * g4p_s);
-int32_t g4r_5249b0(int32_t g4p_a1, int32_t g4p_a2);
 uint32_t * g4r_13f64c0(uint32_t * g4p_this, int32_t g4p_a2);
 void g4r_580bc0(uint32_t * g4p_a1);
 void g4r_11550c0(int32_t g4p_a1);
@@ -32048,7 +32046,6 @@ void g4r_cca7e0(uint32_t * g4p_a1, int32_t g4p_a2, uint32_t * g4p_a3, int32_t g4
 uint32_t * g4r_14cfae0(uint32_t * g4p_this, uint32_t * g4p_a2, char * g4p_a3);
 int32_t g4r_15929e0(uint32_t * g4p_this, int32_t g4p_a2, int32_t g4p_a3);
 int32_t g4r_1645ee0(uint32_t * g4p_a1, uint32_t * g4p_a2, int32_t g4p_arg8, int32_t * g4p_a4, int32_t g4p_a5);
-int32_t g4r_5243e0(int32_t g4p_a1, int32_t g4p_a2, char * g4p_length, int32_t g4p_a4);
 void g4r_1324ef0(uint32_t * g4p_a1);
 int32_t g4r_4f5af0(int32_t g4p_a1, char * * g4p_a2);
 int32_t g4r_872ff0(uint32_t * g4p_a1, int32_t * g4p_a2, uint32_t * g4p_v4);
@@ -446657,57 +446654,6 @@ void g4r_18a0680(uint32_t * g4p_this)
 }
 #undef this
 
-// x86 VA 0x524680  sub_524680  (sp fixes: )
-int32_t g4r_524680(int32_t * g4p_a1, int32_t g4p_a2)
-{
-  unsigned char _g4sf[80] __attribute__((aligned(16)));
-  __builtin_memset(_g4sf, 0, sizeof(_g4sf));
-  G4R_ENTER(0x524680u);
-#define a1 (*(int32_t * *)(_g4sf + 64))
-#define a2 (*(int32_t *)(_g4sf + 68))
-  int32_t result;
-  uint32_t * v3;
-  int32_t v4;
-  uint32_t n;
-  int32_t v6;
-#define v7 (*(int32_t *)(_g4sf + 12))
-#define v8 (*(int32_t *)(_g4sf + 24))
-#define v9 (*(int32_t *)(_g4sf + 28))
-  a1 = g4p_a1;
-  a2 = g4p_a2;
-  v8 = *(_DWORD *)(a2 + 4);
-  v7 = *(_DWORD *)(*(_DWORD *)(a2 + 12) - 12);
-  result = 0;
-  if ( *a1 + 12 <= (unsigned int)a1[3] )
-  {
-    v3 = (_DWORD *)(a1[2] + *a1);
-    *v3 = &G4D_2058860;
-    v3[1] = v8;
-    v3[2] = v9;
-    v4 = *a1;
-    *a1 += 12;
-    if ( v4 + 16 <= (unsigned int)a1[3] )
-    {
-      *(_DWORD *)(a1[2] + v4 + 12) = v7;
-      n = v7 + 1;
-      v6 = *a1 + 4;
-      *a1 = v6;
-      if ( v6 + v7 + 1 <= (unsigned int)a1[3] )
-      {
-        G4C_4bc77c((void *)(a1[2] + v6), *(const void **)(a2 + 12), n);
-        *a1 += n;
-        return 1;
-      }
-    }
-  }
-  return result;
-}
-#undef a1
-#undef a2
-#undef v7
-#undef v8
-#undef v9
-
 // x86 VA 0xb83680  sub_B83680  (sp fixes: )
 int32_t g4r_b83680(int32_t g4p_arg0, uint32_t * g4p_a2)
 {
@@ -532389,47 +532335,6 @@ LABEL_17:
 #undef v29
 #undef v30
 
-// x86 VA 0x5249b0  sub_5249B0  (sp fixes: )
-int32_t g4r_5249b0(int32_t g4p_a1, int32_t g4p_a2)
-{
-  unsigned char _g4sf[1056] __attribute__((aligned(16)));
-  __builtin_memset(_g4sf, 0, sizeof(_g4sf));
-  G4R_ENTER(0x5249b0u);
-#define a1 (*(int32_t *)(_g4sf + 1040))
-#define a2 (*(int32_t *)(_g4sf + 1044))
-  uint32_t * v2;
-  int32_t result;
-#define filename (*(char (*)[1036])(_g4sf + 0))
-  a1 = g4p_a1;
-  a2 = g4p_a2;
-  if ( *(_DWORD *)(a1 + 8) != 0 )
-  {
-    G4C_4bcaac(*(void **)a1, *(_DWORD *)(a1 + 4));
-    G4C_4bc72c(*(FILE **)(a1 + 8));
-    *(_DWORD *)(a1 + 8) = 0;
-  }
-  G4C_cbc550(
-    (int32_t *)filename,
-    (char *)(const char *)1024,
-    (_BYTE *)2,
-    (unsigned int)G4D_1b1ab63,
-    a2);
-  v2 = (unsigned int *)G4C_4bc71c(filename, G4D_1b14ed7);
-  *(_DWORD *)(a1 + 8) = v2;
-  result = 0;
-  if ( v2 != ((uint8_t *)0x0ul) )
-  {
-    G4C_4bca6c((g4r_blob148 *)v2, 0, 2);
-    *(_DWORD *)(a1 + 4) = G4C_4bca7c(*(FILE **)(a1 + 8));
-    G4C_4bca6c(*(FILE **)(a1 + 8), 0, 0);
-    return 1;
-  }
-  return result;
-}
-#undef a1
-#undef a2
-#undef filename
-
 // x86 VA 0x13f64c0  _ZNK10glwebtools4Json17ValueIteratorBase3keyEv  (sp fixes: )
 uint32_t * g4r_13f64c0(uint32_t * g4p_this, int32_t g4p_a2)
 {
@@ -535358,71 +535263,6 @@ int32_t g4r_1645ee0(uint32_t * g4p_a1, uint32_t * g4p_a2, int32_t g4p_arg8, int3
 #undef v20
 #undef v21
 #undef v22
-
-// x86 VA 0x5243e0  sub_5243E0  (sp fixes: )
-int32_t g4r_5243e0(int32_t g4p_a1, int32_t g4p_a2, char * g4p_length, int32_t g4p_a4)
-{
-  unsigned char _g4sf[1104] __attribute__((aligned(16)));
-  __builtin_memset(_g4sf, 0, sizeof(_g4sf));
-  G4R_ENTER(0x5243e0u);
-#define a1 (*(int32_t *)(_g4sf + 1088))
-#define a2 (*(int32_t *)(_g4sf + 1092))
-#define length (*(char * *)(_g4sf + 1096))
-#define a4 (*(int32_t *)(_g4sf + 1100))
-  uint32_t HomeDirEv;
-  int32_t v5;
-  int32_t v6;
-  int32_t v7;
-  int32_t v8;
-  uint32_t * v9;
-  int32_t v10;
-  int32_t v11;
-  char * v12;
-#define modes (*(char * *)(_g4sf + 4))
-#define filename (*(char (*)[1052])(_g4sf + 32))
-  a1 = g4p_a1;
-  a2 = g4p_a2;
-  length = g4p_length;
-  a4 = g4p_a4;
-  HomeDirEv = G4C_cbe490();
-  G4C_cbc550((int32_t *)filename, (char *)(const char *)1024, (_BYTE *)2, HomeDirEv, a2);
-  if ( a4 == 1 && (unsigned __int8)G4C_cbe580((void *)filename) != 0 )
-  {
-    *(_DWORD *)G4C_4bc7bc(v6, v5) = 0;
-    *(_DWORD *)(a1 + 20) = G4C_4bc71c(filename, (const char *)&G4D_1b152a5);
-  }
-  else
-  {
-    *(_DWORD *)G4C_4bc7bc(v6, v5) = 0;
-    *(_DWORD *)(a1 + 20) = G4C_4bc71c(filename, (const char *)&G4D_1b1abe3);
-  }
-  v9 = (_DWORD *)G4C_4bc7bc(v8, v7);
-  G4C_c88010((void *)G4D_1b95d38, filename, *v9);
-  v10 = *(_DWORD *)(a1 + 20);
-  if ( v10 != 0 )
-  {
-    v11 = G4C_4bcb5c(*(__int16 *)(v10 + 14), (int32_t)length);
-    v12 = G4D_1b1abd3;
-    if ( v11 != 0 )
-      v12 = G4D_1b1abdb;
-    G4C_c88010((void *)G4D_1b1abe7, length, v12);
-    G4C_4bca6c(*(FILE **)(a1 + 20), 0, 2);
-    *(_DWORD *)(a1 + 12) = G4C_4bca7c(*(FILE **)(a1 + 20));
-    G4C_4bca6c(*(FILE **)(a1 + 20), 0, 0);
-    return 1;
-  }
-  else
-  {
-    G4C_c88010((void *)G4D_1b1abfb, modes);
-    return 0;
-  }
-}
-#undef a1
-#undef a2
-#undef length
-#undef a4
-#undef modes
-#undef filename
 
 // x86 VA 0x1324ef0  _ZN6glotv315TrackingManager7ViaGaiaEN4gaia11GaiaRequestE  (sp fixes: )
 void g4r_1324ef0(uint32_t * g4p_a1)

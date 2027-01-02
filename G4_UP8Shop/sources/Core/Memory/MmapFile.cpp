@@ -1,308 +1,289 @@
 #include "Core/Memory/MmapFile.h"
 #include "Core/Utils/DecompTypes.h"
+
+#include <cerrno>
 #include <cstdio>
 #include <cstring>
 #include <sys/mman.h>
+#include <unistd.h>
 
-extern "C" void g4r_5243e0(void);
-extern "C" void g4r_5249b0(void);
-extern "C" void g4r_524680(void);
+namespace {
 
-// ----------------------------------------------------------------------------
-// Function: sub_524220  (binary VA: 0x524220)
-// Original: sub_524220
-// ----------------------------------------------------------------------------
-Core::Memory::MmapFile::MmapFile()
+constexpr size_t kMmapPathBufferSize = 1024;
+constexpr size_t kMmapRecordMaxStringBytes = 4096;
+
+// Wire layout written by MmapFile::WriteRecord / ReadRecord:
+// 12-byte Persistence::Block header (vtable off_2058860, m_id, reserved)
+// followed by 4-byte string length and NUL-terminated string payload.
+struct MmapRecordHeader {
+    void    *vptr;     // +0x00 (&off_2058860)
+    int32_t  id;       // +0x04
+    uint32_t reserved; // +0x08
+};
+
+struct MmapRecordView {
+    void    *vptr;      // +0x00
+    int32_t  id;        // +0x04
+    uint32_t reserved;  // +0x08
+    char    *textData;  // +0x0c (GNU COW std::string data pointer)
+};
+
+size_t AlignToPageSize(uint32_t size, int32_t pageSize)
 {
-  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
-  int v2;
-
-  *a1 = 0;
-  v2 = _page_size;
-  a1[1] = 0;
-  a1[2] = 0;
-  a1[3] = 0;
-  a1[4] = v2;
+    if (size == 0)
+        return 0;
+    const uint32_t page = static_cast<uint32_t>(pageSize);
+    return (size + page - 1u) & ~(page - 1u);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_524260  (binary VA: 0x524260)
-// Original: sub_524260
-// ----------------------------------------------------------------------------
+} // namespace
+
+// Binary VA: 0x524220
+Core::Memory::MmapFile::MmapFile()
+    : m_writeOffset(0)
+    , m_readOffset(0)
+    , m_mappedBase(nullptr)
+    , m_mappedSize(0)
+    , m_pageSize(_page_size)
+{
+    // Original v1.8.2f behavior: leaves m_file (+0x14) uninitialized until OpenBackingFile().
+}
+
+// Binary VA: 0x524260
 void Core::Memory::MmapFile::Close()
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int result;
-
-  if ( *(uint32_t *)(a1 + 20) != 0 )
-  {
-    munmap(*(void **)(a1 + 8), *(uint32_t *)(a1 + 12));
-    result = fclose(*(FILE **)(a1 + 20));
-    *(uint32_t *)(a1 + 20) = 0;
-  }
-  
+    if (m_file != nullptr)
+    {
+        munmap(m_mappedBase, m_mappedSize);
+        std::fclose(m_file);
+        m_file = nullptr;
+    }
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_5242C0  (binary VA: 0x5242c0)
-// Original: sub_5242C0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x5242c0
 Core::Memory::MmapFile::~MmapFile()
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int result;
-
-  result = *(uint32_t *)(a1 + 20);
-  if ( result != 0 )
-  {
-    munmap(*(void **)(a1 + 8), *(uint32_t *)(a1 + 12));
-    result = fclose(*(FILE **)(a1 + 20));
-    *(uint32_t *)(a1 + 20) = 0;
-  }
-  
+    Close();
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_524320  (binary VA: 0x524320)
-// Original: sub_524320
-// ----------------------------------------------------------------------------
-int Core::Memory::MmapFile::SyncRange(uint32_t a2, uint32_t a3)
+// Binary VA: 0x524320
+int Core::Memory::MmapFile::SyncRange(uint32_t offset, uint32_t size)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  size_t len;
-
-  len = 0;
-  if ( a3 != 0 )
-    len = -*(uint32_t *)(a1 + 16) & (*(uint32_t *)(a1 + 16) + a3 - 1);
-  return msync((void *)(*(uint32_t *)(a1 + 8) + a2), len, 2);
+    const size_t alignedLen = AlignToPageSize(size, m_pageSize);
+    return msync(static_cast<uint8_t *>(m_mappedBase) + offset, alignedLen, MS_SYNC);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_524380  (binary VA: 0x524380)
-// Original: sub_524380
-// ----------------------------------------------------------------------------
+// Binary VA: 0x524380
 int Core::Memory::MmapFile::SyncAll()
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  size_t len;
-  int v2;
-
-  len = 0;
-  v2 = *(uint32_t *)(a1 + 12);
-  if ( v2 != 0 )
-    len = (v2 + *(uint32_t *)(a1 + 16) - 1) & -*(uint32_t *)(a1 + 16);
-  return msync(*(void **)(a1 + 8), len, 2);
+    const size_t alignedLen = AlignToPageSize(m_mappedSize, m_pageSize);
+    return msync(m_mappedBase, alignedLen, MS_SYNC);
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_5243E0  (binary VA: 0x5243e0)
-// Original: sub_5243E0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x5243e0
 bool Core::Memory::MmapFile::OpenBackingFile(const char *relPath, int32_t length, int32_t openExisting)
 {
-  return reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_5243e0)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(relPath)), static_cast<uint32_t>(length), static_cast<uint32_t>(openExisting)) != 0;
+    char fullPath[kMmapPathBufferSize];
+    const char *homeDir = reinterpret_cast<const char *>(static_cast<uintptr_t>(glf::fs::GetHomeDir()));
+    glf::VJoinPath(fullPath, kMmapPathBufferSize, 2, homeDir, relPath);
+
+    if (openExisting == 1 &&
+        static_cast<uint8_t>(glf::fs::DoesFileExist(reinterpret_cast<glf::fs::Self *>(fullPath))) != 0)
+    {
+        errno = 0;
+        m_file = std::fopen(fullPath, "r+b");
+    }
+    else
+    {
+        errno = 0;
+        m_file = std::fopen(fullPath, "w+b");
+    }
+
+    glf::Console::Println(
+        reinterpret_cast<glf::Console::Self *>(const_cast<char *>("create mmap file in %s (errno %d)\n")),
+        fullPath,
+        errno);
+
+    if (m_file == nullptr)
+    {
+        glf::Console::Println(
+            reinterpret_cast<glf::Console::Self *>(const_cast<char *>("fail !!\n")));
+        return false;
+    }
+
+    const int truncResult = ftruncate(fileno(m_file), static_cast<off_t>(length));
+    glf::Console::Println(
+        reinterpret_cast<glf::Console::Self *>(const_cast<char *>("truncate to %d %s!\n")),
+        length,
+        truncResult == 0 ? "success" : "failure");
+
+    std::fseek(m_file, 0, SEEK_END);
+    m_mappedSize = static_cast<uint32_t>(std::ftell(m_file));
+    std::fseek(m_file, 0, SEEK_SET);
+    return true;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_524570  (binary VA: 0x524570)
-// Original: sub_524570
-// ----------------------------------------------------------------------------
-bool Core::Memory::MmapFile::Open(const char *a2, int32_t length, int32_t a4)
+// Binary VA: 0x524570
+bool Core::Memory::MmapFile::Open(const char *relPath, int32_t length, int32_t openExisting)
 {
-  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
-  void *v5;
-  int v6;
+    if (!OpenBackingFile(relPath, length, openExisting))
+        return false;
 
-  if ( !OpenBackingFile(a2, length, a4) )
-    return 0;
-  v5 = mmap(nullptr, a1[3], 3, 1, fileno((FILE *)(uintptr_t)a1[5]), 0);
-  a1[2] = (uint32_t)(uintptr_t)(v5);
-  printf("create mmap handle 0x%08x\n", v5);
-  return a1[2] != 0;
+    m_mappedBase = mmap(nullptr, m_mappedSize, PROT_READ | PROT_WRITE, MAP_SHARED, fileno(m_file), 0);
+    std::printf("create mmap handle 0x%08x\n", m_mappedBase);
+    return m_mappedBase != nullptr;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_524620  (binary VA: 0x524620)
-// Original: sub_524620
-// ----------------------------------------------------------------------------
-bool Core::Memory::MmapFile::Write(const void *src, size_t n)
+// Binary VA: 0x524620
+bool Core::Memory::MmapFile::Write(const void *src, size_t size)
 {
-  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
-  int result;
+    if (m_writeOffset + size > m_mappedSize)
+        return false;
 
-  result = 0;
-  if ( n + *a1 <= a1[3] )
-  {
-    memcpy((void *)(a1[2] + *a1), src, n);
-    *a1 += n;
-    return 1;
-  }
-  return result;
+    std::memcpy(static_cast<uint8_t *>(m_mappedBase) + m_writeOffset, src, size);
+    m_writeOffset += static_cast<uint32_t>(size);
+    return true;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_524680  (binary VA: 0x524680)
-// Original: sub_524680
-// ----------------------------------------------------------------------------
+// Binary VA: 0x524680
 bool Core::Memory::MmapFile::WriteRecord(const void *record)
 {
-  return reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_524680)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(record))) != 0;
+    const auto *view = static_cast<const MmapRecordView *>(record);
+    const uint32_t textLen = static_cast<uint32_t>(reinterpret_cast<const int32_t *>(view->textData)[-3]);
+
+    if (m_writeOffset + sizeof(MmapRecordHeader) > m_mappedSize)
+        return false;
+
+    auto *headerOut = reinterpret_cast<MmapRecordHeader *>(
+        static_cast<uint8_t *>(m_mappedBase) + m_writeOffset);
+    headerOut->vptr = &off_2058860;
+    headerOut->id = view->id;
+    headerOut->reserved = 0;
+    m_writeOffset += static_cast<uint32_t>(sizeof(MmapRecordHeader));
+
+    if (m_writeOffset + sizeof(uint32_t) > m_mappedSize)
+        return false;
+
+    std::memcpy(static_cast<uint8_t *>(m_mappedBase) + m_writeOffset, &textLen, sizeof(uint32_t));
+    m_writeOffset += static_cast<uint32_t>(sizeof(uint32_t));
+
+    const uint32_t textBytesWithNull = textLen + 1u;
+    if (m_writeOffset + textBytesWithNull > m_mappedSize)
+        return false;
+
+    std::memcpy(static_cast<uint8_t *>(m_mappedBase) + m_writeOffset, view->textData, textBytesWithNull);
+    m_writeOffset += textBytesWithNull;
+    return true;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_524750  (binary VA: 0x524750)
-// Original: sub_524750
-// ----------------------------------------------------------------------------
-bool Core::Memory::MmapFile::Read(void *dest, size_t n)
+// Binary VA: 0x524750
+bool Core::Memory::MmapFile::Read(void *dest, size_t size)
 {
-  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
-  int result;
-  int v4;
+    if (m_readOffset + size > m_mappedSize)
+        return false;
 
-  result = 0;
-  v4 = a1[1];
-  if ( n + v4 <= a1[3] )
-  {
-    memcpy(dest, (const void *)(a1[2] + v4), n);
-    a1[1] += n;
-    return 1;
-  }
-  return result;
+    std::memcpy(dest, static_cast<const uint8_t *>(m_mappedBase) + m_readOffset, size);
+    m_readOffset += static_cast<uint32_t>(size);
+    return true;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_5247B0  (binary VA: 0x5247b0)
-// Original: sub_5247B0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x5247b0
 bool Core::Memory::MmapFile::ReadRecord(void *record)
 {
-  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
-  int a2 = static_cast<int>(reinterpret_cast<uintptr_t>(record));
-  int result;
-  int v3;
-  int v4;
-  uint32_t *v5;
-  int v6;
-  int v7;
-  int v8;
-  int v9;
-  size_t v10;
-  bool v11; // cc
-  unsigned int v12;
-  size_t v13;
-  int v14;
-  uint8_t v15_alloc;
-  alignas(4) uint32_t v15_str;
-  alignas(4) uint32_t v16[2];
-  int v17;
-  int v18;
-  alignas(4) char dest[4096];
+    auto *view = static_cast<MmapRecordView *>(record);
 
-  v16[1] = (uint32_t)(uintptr_t)(&off_2058860);
-  result = 0;
-  v3 = a1[1];
-  v4 = v3 + 12;
-  if ( (unsigned int)(v3 + 12) <= a1[3] )
-  {
-    v5 = (uint32_t *)(a1[2] + v3);
-    v16[1] = *v5;
-    v17 = v5[1];
-    v6 = v17;
-    v7 = v5[2];
-    a1[1] = v4;
-    v18 = v7;
-    *(uint32_t *)(a2 + 4) = v6;
-    v8 = a1[1];
-    v12 = a1[3];
-    v9 = v8 + 4;
-    if ( v8 + 4 <= v12 )
-    {
-      v14 = a1[2];
-      v15_str = *(uint32_t *)(v14 + v8);
-      v10 = v15_str + 1;
-      v11 = (unsigned int)(v15_str + 1) <= 0x1000;
-      a1[1] = v9;
-      if ( !v11 )
-        v10 = 4096;
-      v13 = v10 + v9;
-      if ( v12 >= v10 + v9 )
-      {
-        memcpy(dest, (const void *)(v14 + v9), v10);
-        a1[1] = v13;
-        g4_std::string::construct_from_cstr((int)(uintptr_t)(v16), dest, (int)(uintptr_t)(&v15_alloc));
-        g4_std::string::assign_str(a2 + 12, v16);
-        g4_std::string::Destroy(v16);
-        return 1;
-      }
-    }
-  }
-  return result;
+    if (m_readOffset + sizeof(MmapRecordHeader) > m_mappedSize)
+        return false;
+
+    const auto *headerIn = reinterpret_cast<const MmapRecordHeader *>(
+        static_cast<const uint8_t *>(m_mappedBase) + m_readOffset);
+    view->id = headerIn->id;
+    m_readOffset += static_cast<uint32_t>(sizeof(MmapRecordHeader));
+
+    if (m_readOffset + sizeof(uint32_t) > m_mappedSize)
+        return false;
+
+    uint32_t textLen = 0;
+    std::memcpy(&textLen, static_cast<const uint8_t *>(m_mappedBase) + m_readOffset, sizeof(uint32_t));
+    m_readOffset += static_cast<uint32_t>(sizeof(uint32_t));
+
+    size_t copyBytes = static_cast<size_t>(textLen) + 1u;
+    if (copyBytes > kMmapRecordMaxStringBytes)
+        copyBytes = kMmapRecordMaxStringBytes;
+
+    if (m_readOffset + copyBytes > m_mappedSize)
+        return false;
+
+    char textBuf[kMmapRecordMaxStringBytes];
+    std::memcpy(textBuf, static_cast<const uint8_t *>(m_mappedBase) + m_readOffset, copyBytes);
+    m_readOffset += static_cast<uint32_t>(copyBytes);
+
+    uint8_t allocTag;
+    uint32_t tempString[1];
+    g4_std::string::construct_from_cstr(
+        static_cast<int>(reinterpret_cast<uintptr_t>(tempString)),
+        textBuf,
+        static_cast<int>(reinterpret_cast<uintptr_t>(&allocTag)));
+    g4_std::string::assign_str(&view->textData, tempString);
+    g4_std::string::Destroy(tempString);
+    return true;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_5248D0  (binary VA: 0x5248d0)
-// Original: sub_5248D0
-// ----------------------------------------------------------------------------
-bool Core::Memory::MmapFile::Peek(void *dest, size_t n)
+// Binary VA: 0x5248d0
+bool Core::Memory::MmapFile::Peek(void *dest, size_t size)
 {
-  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
-  int result;
-  int v4;
+    if (m_readOffset + size > m_mappedSize)
+        return false;
 
-  result = 0;
-  v4 = a1[1];
-  if ( n + v4 <= a1[3] )
-  {
-    memcpy(dest, (const void *)(a1[2] + v4), n);
-    return 1;
-  }
-  return result;
+    std::memcpy(dest, static_cast<const uint8_t *>(m_mappedBase) + m_readOffset, size);
+    return true;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_524950  (binary VA: 0x524950)
-// Original: sub_524950
-// ----------------------------------------------------------------------------
+// Binary VA: 0x524930
+Core::Memory::MmapReadOnlyFile::MmapReadOnlyFile()
+    : m_mappedBase(nullptr)
+    , m_mappedSize(0)
+    , m_file(nullptr)
+{
+}
+
+// Binary VA: 0x524950
 void Core::Memory::MmapReadOnlyFile::Close()
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int result;
-
-  result = *(uint32_t *)(a1 + 8);
-  if ( result != 0 )
-  {
-    munmap(*(void **)a1, *(uint32_t *)(a1 + 4));
-    result = fclose(*(FILE **)(a1 + 8));
-    *(uint32_t *)(a1 + 8) = 0;
-  }
-  
+    if (m_file != nullptr)
+    {
+        munmap(m_mappedBase, m_mappedSize);
+        std::fclose(m_file);
+        m_file = nullptr;
+    }
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_5249B0  (binary VA: 0x5249b0)
-// Original: sub_5249B0
-// ----------------------------------------------------------------------------
+// Binary VA: 0x5249b0
 bool Core::Memory::MmapReadOnlyFile::OpenBackingFile(const char *relPath)
 {
-  return reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_5249b0)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(this)), static_cast<uint32_t>(reinterpret_cast<uintptr_t>(relPath))) != 0;
+    Close();
+
+    char fullPath[kMmapPathBufferSize];
+    glf::VJoinPath(fullPath, kMmapPathBufferSize, 2, ".", relPath);
+
+    m_file = std::fopen(fullPath, "rb");
+    if (m_file == nullptr)
+        return false;
+
+    std::fseek(m_file, 0, SEEK_END);
+    m_mappedSize = static_cast<uint32_t>(std::ftell(m_file));
+    std::fseek(m_file, 0, SEEK_SET);
+    return true;
 }
 
-// ----------------------------------------------------------------------------
-// Function: sub_524D30  (binary VA: 0x524d30)
-// Original: sub_524D30
-// ----------------------------------------------------------------------------
+// Binary VA: 0x524d30
 Core::Memory::MmapReadOnlyFile::~MmapReadOnlyFile()
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int result;
-
-  result = *(uint32_t *)(a1 + 8);
-  if ( result != 0 )
-  {
-    munmap(*(void **)a1, *(uint32_t *)(a1 + 4));
-    result = fclose(*(FILE **)(a1 + 8));
-    *(uint32_t *)(a1 + 8) = 0;
-  }
-  
+    Close();
 }
 
+// Binary VA: 0x524d90
+bool Core::Memory::MmapReadOnlyFile::IsMapped() const
+{
+    return m_mappedBase != nullptr;
+}

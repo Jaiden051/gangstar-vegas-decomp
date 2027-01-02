@@ -16,9 +16,11 @@ x86_va,old_name,new_name,evidence,confidence
 0x524750,sub_524750,Core::Memory::MmapFile::Read,Bounds-checked memcpy from m_mappedBase + m_readOffset (+0x04) and advances m_readOffset,high
 0x5247b0,sub_5247B0,Core::Memory::MmapFile::ReadRecord,Reads 12-byte off_2058860 header + length + <=4096 B string from mapped buffer,medium
 0x5248d0,sub_5248D0,Core::Memory::MmapFile::Peek,Bounds-checked memcpy from m_mappedBase + m_readOffset without advancing m_readOffset,high
+0x524930,sub_524930,Core::Memory::MmapReadOnlyFile::MmapReadOnlyFile,Zeroes 12-byte MmapReadOnlyFile (0 x86 callers),high
 0x524950,sub_524950,Core::Memory::MmapReadOnlyFile::Close,Unmaps m_mappedBase (+0x00) and closes FILE* m_file (+0x08),high
 0x5249b0,sub_5249B0,Core::Memory::MmapReadOnlyFile::OpenBackingFile,"Migrated from g4r_5249b0; closes old file, VJoinPath('.', relPath), fopen rb, fseek/ftell",high
 0x524d30,sub_524D30,Core::Memory::MmapReadOnlyFile::~MmapReadOnlyFile,Destructor unmapping m_mappedBase and closing m_file,high
+0x524d90,sub_524D90,Core::Memory::MmapReadOnlyFile::IsMapped,Returns m_mappedBase != nullptr (0 x86 callers),high
 0x524da0,sub_524DA0,online::socialNetwork::SocialNetworkManager::SetRunningState,"Sets m_runningState (+0xa8) and pushes to deque<SocialNetworkManager::RunningState> (+0x140, cap 20)",high
 0x524e90,sub_524E90,online::socialNetwork::SocialNetworkManager::RestoreRunningState,Calls SetRunningState(m_savedRunningState) (+0x204),high
 0x524eb0,sub_524EB0,online::socialNetwork::SocialNetworkManager::OnPermissionStatusRetrieved,Reads ClientSNSInterface::retrievePermissionStatus() and updates read/publish permission fields (+0x194/+0x198),high

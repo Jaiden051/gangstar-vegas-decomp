@@ -2812,7 +2812,7 @@ extern char g4sym_520cc0[] __asm__("_Z10sub_520CC0PPN6glitch5video9CMaterial4Sel
 extern char g4sym_524da0[] __asm__("_ZN6online13socialNetwork20SocialNetworkManager15SetRunningStateEi");
 extern char g4sym_524eb0[] __asm__("_ZN6online13socialNetwork20SocialNetworkManager27OnPermissionStatusRetrievedEPKv");
 extern char g4sym_5253b0[] __asm__("_ZN6online13socialNetwork20SocialNetworkManager12FetchFriendsEi");
-extern char g4sym_5254f0[] __asm__("_Z10sub_5254F0i");
+extern char g4sym_5254f0[] __asm__("_ZN6online13socialNetwork20SocialNetworkManager14Unknown_5254F0Ev");
 extern char g4sym_5255d0[] __asm__("_ZN6online13socialNetwork20SocialNetworkManager27RequestLinkSecondaryNetworkEi");
 extern char g4sym_525d70[] __asm__("_ZN6online13socialNetwork20SocialNetworkManager23LoginGaiaWithPrimarySnsEv");
 extern char g4sym_525fd0[] __asm__("_ZN6online13socialNetwork20SocialNetworkManager29OnUidRetrievedForPrimaryLoginEi");
@@ -8233,8 +8233,7 @@ extern char g4rx_515710[] __asm__("g4r_515710");
 #define G4C_524da0 ((int32_t (*)())((void *)g4sym_524da0))
 #define G4C_524eb0 ((int32_t (*)(int32_t, int32_t))((void *)g4sym_524eb0))
 #define G4C_5253b0 ((int32_t (*)(int32_t, int32_t))((void *)g4sym_5253b0))
-extern char g4rx_5254f0[] __asm__("g4r_5254f0");
-#define G4C_5254f0 ((int32_t (*)(int32_t))((void *)g4rx_5254f0))
+#define G4C_5254f0 ((int32_t (*)(int32_t))((void *)g4sym_5254f0))
 #define G4C_5255d0 ((int32_t (*)(int32_t, int32_t))((void *)g4sym_5255d0))
 #define G4C_525d70 ((int32_t (*)(int32_t))((void *)g4sym_525d70))
 #define G4C_525fd0 ((int32_t (*)(int32_t, int32_t))((void *)g4sym_525fd0))
@@ -18496,7 +18495,7 @@ extern char g4rx_1a812f0[] __asm__("g4r_1a812f0");
 #define G4V_524da0 ((void *)g4sym_524da0)
 #define G4V_524eb0 ((void *)g4sym_524eb0)
 #define G4V_5253b0 ((void *)g4sym_5253b0)
-#define G4V_5254f0 ((void *)g4rx_5254f0)
+#define G4V_5254f0 ((void *)g4sym_5254f0)
 #define G4V_5255d0 ((void *)g4sym_5255d0)
 #define G4V_525d70 ((void *)g4sym_525d70)
 #define G4V_525fd0 ((void *)g4sym_525fd0)

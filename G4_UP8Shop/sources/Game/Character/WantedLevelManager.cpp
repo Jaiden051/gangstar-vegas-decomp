@@ -35,21 +35,6 @@ Character *GetPlayerCharacter()
     return reinterpret_cast<Character *>(static_cast<uintptr_t>(sub_8F0680()));
 }
 
-void InitSecureInt32(G4SecureInt32 &slot, int32_t value)
-{
-    (new (((void *)(uintptr_t)(reinterpret_cast<uint32_t *>(&slot)))) G4SecureInt32(value));
-}
-
-int32_t ReadSecureInt32(const G4SecureInt32 &slot)
-{
-    return ((const G4SecureInt32 *)(uintptr_t)(const_cast<G4SecureInt32 *>(&slot)))->GetRawValue();
-}
-
-void WriteSecureInt32(G4SecureInt32 &slot, int32_t value)
-{
-    (&(((G4SecureInt32 *)(uintptr_t)(&slot))->operator=(value)));
-}
-
 void PokeHudElement(CHudManager *hudManager, int32_t elementId)
 {
     sub_82A560(static_cast<int>(reinterpret_cast<uintptr_t>(hudManager)), elementId);
@@ -177,7 +162,7 @@ WantedLevelManager::WantedLevelManager()
     : glf::Singleton<WantedLevelManager>()
     , IUpdatable()
     , m_currentStarLevel(0)
-    , m_secureStarLevel()
+    , m_secureStarLevel(0)
     , m_previousStarLevel(0)
     , m_activePursuerCount(0)
     , m_escalationTimerMs(0)
@@ -201,7 +186,6 @@ WantedLevelManager::WantedLevelManager()
     , m_crimeAlertPos{0.0f, 0.0f, 0.0f}
     , m_crimeAlertTimestampMs(0)
 {
-    InitSecureInt32(m_secureStarLevel, 0);
     RefreshPoliceConnectionsModifier();
 }
 
@@ -243,10 +227,10 @@ bool WantedLevelManager::IsMaxLevel(int32_t level) const
 // Binary VA: 0x971f30
 int32_t WantedLevelManager::GetWantedLevel() const
 {
-    // Original v1.8.2f behavior: decodes G4SecureInt32 a second time after bounds validation.
-    const int32_t storedLevel = ReadSecureInt32(m_secureStarLevel);
+    // Original v1.8.2f behavior: reads G4SecureInt32 a second time after bounds validation.
+    const int32_t storedLevel = m_secureStarLevel.GetRawValue();
     if (IsValidLevel(storedLevel))
-        return ReadSecureInt32(m_secureStarLevel);
+        return m_secureStarLevel.GetRawValue();
     return 0;
 }
 
@@ -279,7 +263,7 @@ void WantedLevelManager::SetWantedLevel(int32_t targetLevel)
     if (targetLevel == m_currentStarLevel)
         return;
 
-    WriteSecureInt32(m_secureStarLevel, targetLevel);
+    m_secureStarLevel = targetLevel;
     m_currentStarLevel = targetLevel;
     m_escalationTimerMs = 0;
 
