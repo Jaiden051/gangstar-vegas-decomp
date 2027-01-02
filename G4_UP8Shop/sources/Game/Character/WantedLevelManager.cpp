@@ -1,9 +1,82 @@
 #include "Core/Utils/DecompTypes.h"
 #include "Game/Character/WantedLevelManager.h"
 #include "Game/Character/Character.h"
+#include "Game/CoreStates/Wave24GameManagers.h"
+#include "Game/HUD/CHudManager.h"
+#include "Game/Online/OnlineManagers.h"
+#include "Game/Rendering/WorldAndRenderManagers.h"
+#include "Game/Spawn/SpawnManagers.h"
 #include "Core/XmlData/XmlDataSchemas.h"
 
+#include <algorithm>
+#include <cmath>
 #include <new>
+
+namespace {
+
+constexpr float    kMetersToCentimeters              = 100.0f;
+constexpr float    kCentimetersToMeters              = 0.01f;
+constexpr float    kDefaultDecayTimeoutMs            = 30000.0f;
+constexpr int32_t  kStuckCopDespawnTimeoutMs         = 15000;
+constexpr float    kStuckCopMoveThresholdSqCm        = 25.0f;
+constexpr uint32_t kRecentCrimeAlertDurationMs       = 10000u;
+constexpr float    kRecentCrimeAlertRadiusSqCm       = 25000000.0f; // (50 m * 100 cm/m)^2
+constexpr int32_t  kHudElementIdWantedMeter          = 37;
+constexpr int32_t  kStatCounterMaxWantedLevelReached = 116;
+constexpr int32_t  kOnlineFeatureTracking            = 1;
+
+// spawn_groups.xml.bin entries (12-byte stride; +0x08 holds the group name string).
+struct SpawnGroupNameEntry {
+    uint32_t    vptr;
+    uint32_t    loadedFlags;
+    const char *name;
+};
+static_assert(sizeof(SpawnGroupNameEntry) == 12, "SpawnGroupNameEntry stride mismatch");
+
+Character *GetPlayerCharacter()
+{
+    return reinterpret_cast<Character *>(static_cast<uintptr_t>(sub_8F0680()));
+}
+
+float DistanceSquared3D(const G4Vec3f &a, const G4Vec3f &b)
+{
+    const float dx = a.x - b.x;
+    const float dy = a.y - b.y;
+    const float dz = a.z - b.z;
+    return (dy * dy + dx * dx) + dz * dz;
+}
+
+float Distance3D(const G4Vec3f &a, const G4Vec3f &b)
+{
+    return std::sqrt(DistanceSquared3D(a, b));
+}
+
+float ClampUnitFloat(float value)
+{
+    return std::min(std::max(value, 0.0f), 1.0f);
+}
+
+int32_t ClampToValidWantedIndex(int32_t level)
+{
+    const uint32_t count = xmldata::WantedLevelTable::Count();
+    if (level >= 0 && static_cast<uint32_t>(level) < count)
+        return level;
+    return 0;
+}
+
+const char *LookupSpawnGroupName(int32_t spawnGroupNameId)
+{
+    const auto *entries = reinterpret_cast<const SpawnGroupNameEntry *>(
+        static_cast<uintptr_t>(dword_20D8F70));
+    return entries[spawnGroupNameId].name;
+}
+
+uint32_t GetGameTimeMs()
+{
+    return static_cast<uint32_t>(dword_20DDD80);
+}
+
+} // namespace
 
 void WantedLevelManager::DestroyAtExit(void *p)
 {
@@ -54,7 +127,7 @@ WantedLevelManager::WantedLevelManager()
     , m_crimeHeat(0)
     , m_savedCrimeHeat(0)
     , m_lockTimerMs(-1)
-    , m_decayTimeoutMs(30000.0f)
+    , m_decayTimeoutMs(kDefaultDecayTimeoutMs)
     , m_decayTimerMs(0.0f)
     , m_evasionTimerMs(0.0f)
     , m_unknown44(false)
@@ -70,18 +143,7 @@ WantedLevelManager::WantedLevelManager()
     , m_crimeAlertTimestampMs(0)
 {
     sub_BDECE0(reinterpret_cast<uint32_t *>(&m_wantedPoints), 0);
-
-    if (byte_20D4D00 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4D00)) != 0)
-    {
-        sub_8155A0(&unk_20D4D20);
-        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D4D00));
-        __cxa_atexit(reinterpret_cast<void (*)(void *)>(sub_7F9D00), &unk_20D4D20, &unk_20D1280);
-    }
-    void *tweakMgr = (byte_20D4D24 == 0) ? static_cast<void *>(&unk_20D4D20) : nullptr;
-    m_policeConnectionsMod = static_cast<float>(sub_8182E0(
-        tweakMgr,
-        const_cast<char *>("Wanted_PoliceConnections"),
-        0));
+    RefreshPoliceConnectionsModifier();
 }
 
 // Binary VA: 0x968680
@@ -107,1248 +169,538 @@ WantedLevelManager *WantedLevelManager::GetInstance()
 }
 
 // Binary VA: 0x971ee0
-bool WantedLevelManager::IsValidLevel(int32_t a2) const
+bool WantedLevelManager::IsValidLevel(int32_t level) const
 {
-  bool result;
-
-  result = false;
-  if ( a2 >= 0 )
-    return a2 < (unsigned int)dword_20D94A0;
-  return result;
+    return level >= 0 && static_cast<uint32_t>(level) < xmldata::WantedLevelTable::Count();
 }
 
 // Binary VA: 0x971f10
-bool WantedLevelManager::IsMaxLevel(int32_t a2) const
+bool WantedLevelManager::IsMaxLevel(int32_t level) const
 {
-  return a2 == dword_20D94A0 - 1;
+    return level == static_cast<int32_t>(xmldata::WantedLevelTable::Count()) - 1;
 }
 
 // Binary VA: 0x971f30
 int32_t WantedLevelManager::GetWantedLevel() const
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int v1;
-  int result;
-
-  v1 = sub_BDEDA0(a1 + 16);
-  result = 0;
-  if ( v1 >= 0 && v1 < (unsigned int)dword_20D94A0 )
-    return sub_BDEDA0(a1 + 16);
-  return result;
+    const int32_t storedLevel = sub_BDEDA0(const_cast<G4SecureInt32 *>(&m_wantedPoints));
+    if (IsValidLevel(storedLevel))
+        return sub_BDEDA0(const_cast<G4SecureInt32 *>(&m_wantedPoints));
+    return 0;
 }
 
 // Binary VA: 0x971f80
-void WantedLevelManager::SetWantedLevel(int32_t a2)
+void WantedLevelManager::SetWantedLevel(int32_t targetLevel)
 {
-  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
-  int v2;
-  int v3;
-  int v4;
-  bool v5;
-  int *v6;
-  uint32_t *v7;
-  unsigned int v8;
-  uint32_t *v9;
-  bool v10;
-  unsigned int v11;
-  int v12;
-  int v13;
-  int v14;
-  void *obj;
-  int v17;
-  uint32_t v18[6];
+    const int32_t targetMinMayhem = GetMinMayhemPointsForLevel(targetLevel);
+    const int32_t currentLevel = GetWantedLevel();
 
-  v17 = 0;
-  if ( a2 >= 0 && a2 < (unsigned int)dword_20D94A0 )
-    v17 = *(uint32_t *)(dword_20D9490 + 60 * a2 + 8);
-  v2 = sub_BDEDA0(a1 + 4);
-  if ( v2 >= 0 && v2 < (unsigned int)dword_20D94A0 )
-  {
-    if ( a2 > (int32_t)(sub_BDEDA0(a1 + 4)) )
+    // Keep m_crimeHeat within the threshold floor/ceiling of the new star tier.
+    if (targetLevel > currentLevel)
     {
-LABEL_7:
-      v3 = v17;
-      if ( (int32_t)a1[11] >= v17 )
-        goto LABEL_8;
-LABEL_35:
-      a1[11] = v3;
-      goto LABEL_8;
+        if (m_crimeHeat < targetMinMayhem)
+            m_crimeHeat = targetMinMayhem;
     }
-  }
-  else if ( a2 > 0 )
-  {
-    goto LABEL_7;
-  }
-  v12 = sub_BDEDA0(a1 + 4);
-  v13 = 0;
-  if ( v12 >= 0 && v12 < (unsigned int)dword_20D94A0 )
-    v13 = sub_BDEDA0(a1 + 4);
-  if ( a2 < v13 )
-  {
-    v3 = v17;
-    if ( (int32_t)a1[11] > v17 )
-      goto LABEL_35;
-  }
-LABEL_8:
-  v4 = a1[3];
-  if ( v4 >= 0 && v4 < (unsigned int)dword_20D94A0 )
-  {
-    if ( a2 > 0 && v4 == 0 )
+    else if (targetLevel < currentLevel)
     {
-      obj = (void *)sub_8F0680();
-      (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)obj + 52))(v18, (uint32_t)(uintptr_t)(obj));
-      a1[20] = v18[0];
-      a1[21] = v18[1];
-      a1[22] = v18[2];
-      v4 = a1[3];
+        if (m_crimeHeat > targetMinMayhem)
+            m_crimeHeat = targetMinMayhem;
     }
-    if ( a2 != v4 )
+
+    if (!IsValidLevel(m_currentStarLevel))
+        return;
+
+    // Anchor the police search radius at the player's current position when first becoming wanted.
+    if (targetLevel > 0 && m_currentStarLevel == 0)
+        m_lastKnownPlayerPos = GetPlayerCharacter()->GetPosition();
+
+    if (targetLevel == m_currentStarLevel)
+        return;
+
+    sub_BDEE30(&m_wantedPoints, targetLevel);
+    m_currentStarLevel = targetLevel;
+    m_escalationTimerMs = 0;
+
+    // Notify the HUD WantedMeter widget (slot 37) to refresh stars and warning glow.
+    CHudManager *hudManager = CHudManager::GetInstance();
+    sub_82A560(static_cast<int>(reinterpret_cast<uintptr_t>(hudManager)), kHudElementIdWantedMeter);
+
+    if (IsMaxLevel(targetLevel))
     {
-      sub_BDEE30(a1 + 4, a2);
-      v5 = byte_20D4980 == 0;
-      a1[3] = a2;
-      a1[8] = 0;
-      if ( v5 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
-      {
-        sub_82DAB0((int)(uintptr_t)(&dword_20D49A0));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
-        __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
-      }
-      v6 = nullptr;
-      if ( byte_20D49A8 == 0 )
-        v6 = (int *)(&dword_20D49A0);
-      sub_82A560((int)(uintptr_t)(v6), 37);
-      if ( a2 == dword_20D94A0 - 1 )
-      {
-        v14 = sub_8F0680();
-        sub_8F3C20(v14, 116, 1);
-      }
-      if ( byte_20D2450 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2450) != 0 )
-      {
-        sub_557B70((int)(uintptr_t)(&unk_20D2460));
-        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2450);
-        __cxa_atexit((void (*)(void *))sub_550A70, &unk_20D2460, &unk_20D1280);
-      }
-      v7 = nullptr;
-      if ( byte_20D2464 == 0 )
-        v7 = (uint32_t *)(&unk_20D2460);
-      v4 = sub_557AC0(1);
-      if ( (uint8_t)v4 != 0 && v7[42] != 0 )
-      {
-        v8 = a1[3];
-        if ( byte_20D2450 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D2450) != 0 )
-        {
-          sub_557B70((int)(uintptr_t)(&unk_20D2460));
-          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D2450);
-          __cxa_atexit((void (*)(void *))sub_550A70, &unk_20D2460, &unk_20D1280);
-        }
-        v9 = nullptr;
-        if ( byte_20D2464 == 0 )
-          v9 = (uint32_t *)(&unk_20D2460);
-        v10 = sub_557AC0(1);
-        v11 = 0;
-        if ( v10 )
-          v11 = v9[42];
-        v4 = sub_515770(__SPAIR64__(v8, v11), 0);
-      }
+        Character *player = GetPlayerCharacter();
+        sub_8F3C20(static_cast<int>(reinterpret_cast<uintptr_t>(player)), kStatCounterMaxWantedLevelReached, 1);
     }
-  }
-  return;
+
+    // Report new wanted level to online telemetry when tracking is enabled.
+    online::OnlineServiceManager *onlineMgr = online::OnlineServiceManager::GetInstance();
+    if (sub_557AC0(kOnlineFeatureTracking) != 0 && onlineMgr->m_fieldsA4[1] != 0)
+    {
+        const uint32_t trackingPayload = onlineMgr->m_fieldsA4[1];
+        sub_515770(__SPAIR64__(static_cast<uint32_t>(m_currentStarLevel), trackingPayload), 0);
+    }
 }
 
 // Binary VA: 0x972300, thunk -8: 0x9722f0
-void WantedLevelManager::update(int a2)
+void WantedLevelManager::update(int deltaMs)
 {
-  const void *a1_ptr = this;
-  auto *mgr = const_cast<WantedLevelManager *>(reinterpret_cast<const WantedLevelManager *>(a1_ptr));
-  const int dt = a2;
-
-  int ret = 0;
-  int32_t cooldown = mgr->m_lockTimerMs;
-  if ( cooldown > 0 )
-  {
-    ret = cooldown - dt;
-    mgr->m_lockTimerMs = ret;
-    if ( ret > 0 )
-      return;
-    mgr->m_isLevelLocked = false;
-  }
-
-  if ( mgr->m_needsAnchorPos )
-  {
-    auto *player = reinterpret_cast<Character *>(static_cast<uintptr_t>(sub_8F0680()));
-    const G4Vec3f anchorPos = player->GetPosition();
-    mgr->m_needsAnchorPos = false;
-    mgr->m_lastKnownPlayerPos = anchorPos;
-  }
-
-  auto *player = reinterpret_cast<Character *>(static_cast<uintptr_t>(sub_8F0680()));
-  const G4Vec3f playerPos = player->GetPosition();
-  const int wantedTable = dword_20D9490;
-  const float dy = playerPos.y - mgr->m_lastKnownPlayerPos.y;
-  const float dx = playerPos.x - mgr->m_lastKnownPlayerPos.x;
-  const float dz = playerPos.z - mgr->m_lastKnownPlayerPos.z;
-  const float distFromAnchor = fsqrt((dy * dy + dx * dx) + dz * dz);
-
-  ret = sub_BDEDA0(&mgr->m_wantedPoints);
-  int tableEntryOffset = 0;
-  if ( ret >= 0 && static_cast<unsigned int>(ret) < static_cast<unsigned int>(dword_20D94A0) )
-  {
-    ret = sub_BDEDA0(&mgr->m_wantedPoints);
-    tableEntryOffset = 60 * ret;
-  }
-
-  int32_t starLevel = 0;
-  if ( static_cast<float>(*reinterpret_cast<const int *>(wantedTable + tableEntryOffset + 12)) * 100.0f >= distFromAnchor )
-  {
-    mgr->m_isEvading = false;
-    mgr->m_decayTimerMs = 0.0f;
-    mgr->m_evasionTimerMs = 0.0f;
-    starLevel = mgr->m_currentStarLevel;
-    goto LABEL_12;
-  }
-
-  if ( mgr->m_isLevelLocked )
-    return;
-
-  starLevel = mgr->m_currentStarLevel;
-  if ( starLevel > 0 )
-  {
-    if ( !mgr->m_isEvading )
+    // Count down any scripted wanted-level lock before normal pursuit logic runs.
+    if (m_lockTimerMs > 0)
     {
-      if ( mgr->m_activePursuerCount == 0 )
-      {
-        mgr->m_isEvading = true;
-        mgr->m_evasionTimerMs = 0.0f;
-        goto LABEL_13;
-      }
-      goto LABEL_21;
+        m_lockTimerMs -= deltaMs;
+        if (m_lockTimerMs > 0)
+            return;
+        m_isLevelLocked = false;
     }
-    const float evasionTimer = mgr->m_evasionTimerMs;
-    float evasionDuration = 0.0f;
-    if ( static_cast<unsigned int>(starLevel) < static_cast<unsigned int>(dword_20D94A0) )
-      evasionDuration = static_cast<float>(static_cast<int>(static_cast<float>(*reinterpret_cast<const int *>(dword_20D9490 + 60 * starLevel + 24)) * mgr->m_policeConnectionsMod));
-    if ( evasionTimer >= evasionDuration )
-      goto LABEL_EVADED;
-    mgr->m_evasionTimerMs = static_cast<float>(dt) * mgr->m_timeScale + evasionTimer;
-    goto LABEL_12;
-  }
 
-  if ( !mgr->m_isEvading )
-  {
-LABEL_21:
-    const float decayTimer = mgr->m_decayTimerMs;
-    if ( decayTimer >= mgr->m_decayTimeoutMs )
+    if (m_needsAnchorPos)
     {
-      mgr->m_crimeHeat = 0;
-      mgr->SetWantedLevel( 0);
-      mgr->m_decayTimerMs = 0.0f;
-      starLevel = mgr->m_currentStarLevel;
+        m_lastKnownPlayerPos = GetPlayerCharacter()->GetPosition();
+        m_needsAnchorPos = false;
+    }
+
+    const G4Vec3f playerPos = GetPlayerCharacter()->GetPosition();
+    const float distanceFromAnchorCm = Distance3D(playerPos, m_lastKnownPlayerPos);
+
+    // XML Radius is authored in meters; world coordinates are in centimeters.
+    const int32_t activeIndex = ClampToValidWantedIndex(GetWantedLevel());
+    const float searchRadiusCm =
+        static_cast<float>(xmldata::WantedLevelTable::Get(activeIndex).Radius) * kMetersToCentimeters;
+    const float scaledDeltaMs = static_cast<float>(deltaMs) * m_timeScale;
+
+    bool skipZeroLevelGuard = false;
+    if (distanceFromAnchorCm <= searchRadiusCm)
+    {
+        // Still inside the police search radius: reset evasion and idle decay timers.
+        m_isEvading = false;
+        m_decayTimerMs = 0.0f;
+        m_evasionTimerMs = 0.0f;
     }
     else
     {
-      mgr->m_decayTimerMs = static_cast<float>(dt) * mgr->m_timeScale + decayTimer;
-    }
-    goto LABEL_12;
-  }
+        if (m_isLevelLocked)
+            return;
 
-  {
-    const float evasionTimer = mgr->m_evasionTimerMs;
-    float evasionDuration = 0.0f;
-    if ( starLevel >= 0 && static_cast<unsigned int>(starLevel) < static_cast<unsigned int>(dword_20D94A0) )
-      evasionDuration = static_cast<float>(static_cast<int>(static_cast<float>(*reinterpret_cast<const int *>(dword_20D9490 + 60 * starLevel + 24)) * mgr->m_policeConnectionsMod));
-    if ( evasionTimer < evasionDuration )
+        if (m_isEvading)
+        {
+            // Evasion active: once EscapeTimeout (scaled by Police Connections) elapses,
+            // credit the escape stat counter and clear the wanted level.
+            const float escapeTimeoutMs = static_cast<float>(GetEscapeTimeoutMs(m_currentStarLevel));
+            if (m_evasionTimerMs >= escapeTimeoutMs)
+            {
+                const int32_t escapedLevel = GetWantedLevel();
+                if (escapedLevel > 0)
+                {
+                    const int32_t statId = xmldata::WantedLevelTable::Get(escapedLevel).StatCounter_Escape;
+                    Character *player = GetPlayerCharacter();
+                    sub_8F3C20(static_cast<int>(reinterpret_cast<uintptr_t>(player)), statId, 1);
+                }
+                m_crimeHeat = 0;
+                SetWantedLevel(0);
+                m_isEvading = false;
+                m_hasActiveAlert = false;
+                m_evasionTimerMs = 0.0f;
+            }
+            else
+            {
+                m_evasionTimerMs += scaledDeltaMs;
+            }
+        }
+        else if (m_currentStarLevel > 0 && m_activePursuerCount == 0)
+        {
+            // Left search radius with no active pursuers: enter evasion mode.
+            m_isEvading = true;
+            m_evasionTimerMs = 0.0f;
+            skipZeroLevelGuard = true;
+        }
+        else
+        {
+            // Pursuers still active (or star level 0): decay heat after m_decayTimeoutMs (30 s).
+            if (m_decayTimerMs >= m_decayTimeoutMs)
+            {
+                m_crimeHeat = 0;
+                SetWantedLevel(0);
+                m_decayTimerMs = 0.0f;
+            }
+            else
+            {
+                m_decayTimerMs += scaledDeltaMs;
+            }
+        }
+    }
+
+    // Advance auto-escalation timer while wanted; promote star level at AutoIncreaseTimer.
+    if (!skipZeroLevelGuard && m_currentStarLevel <= 0)
     {
-      mgr->m_evasionTimerMs = static_cast<float>(dt) * mgr->m_timeScale + evasionTimer;
-      goto LABEL_12;
+        m_escalationTimerMs = 0;
     }
-  }
-
-LABEL_EVADED:
-  {
-    const int pointsLevel = sub_BDEDA0(&mgr->m_wantedPoints);
-    if ( pointsLevel >= 0 && static_cast<unsigned int>(pointsLevel) < static_cast<unsigned int>(dword_20D94A0) )
+    else
     {
-      const int curPointsLevel = sub_BDEDA0(&mgr->m_wantedPoints);
-      if ( curPointsLevel > 0 && static_cast<unsigned int>(curPointsLevel) < static_cast<unsigned int>(dword_20D94A0) )
-      {
-        const int evadeStatId = *reinterpret_cast<const int *>(dword_20D9490 + 60 * curPointsLevel + 56);
-        const int playerAddr = sub_8F0680();
-        sub_8F3C20(playerAddr, evadeStatId, 1);
-      }
+        m_escalationTimerMs = static_cast<int32_t>(scaledDeltaMs + static_cast<float>(m_escalationTimerMs));
+        if (m_escalationTimerMs < 0)
+            m_escalationTimerMs = 0;
     }
-    mgr->m_crimeHeat = 0;
-    mgr->SetWantedLevel( 0);
-    mgr->m_isEvading = false;
-    mgr->m_hasActiveAlert = false;
-    mgr->m_evasionTimerMs = 0.0f;
-    starLevel = mgr->m_currentStarLevel;
-  }
 
-LABEL_12:
-  int escalationTimer;
-  if ( starLevel <= 0 )
-  {
-LABEL_23:
-    mgr->m_escalationTimerMs = 0;
-    escalationTimer = 0;
-    goto LABEL_14;
-  }
-LABEL_13:
-  escalationTimer = static_cast<int>(static_cast<float>(dt) * mgr->m_timeScale + static_cast<float>(mgr->m_escalationTimerMs));
-  mgr->m_escalationTimerMs = escalationTimer;
-  if ( escalationTimer < 0 )
-    goto LABEL_23;
-LABEL_14:
-  ret = *reinterpret_cast<const int *>(dword_20D9490 + 60 * starLevel + 20);
-  if ( ret != 0 && escalationTimer >= ret )
-    mgr->SetWantedLevel(starLevel + 1);
-  return;
+    const int32_t autoIncreaseMs = xmldata::WantedLevelTable::Get(m_currentStarLevel).AutoIncreaseTimer;
+    if (autoIncreaseMs != 0 && m_escalationTimerMs >= autoIncreaseMs)
+        SetWantedLevel(m_currentStarLevel + 1);
 }
 
 // Binary VA: 0x972630
-void WantedLevelManager::ForceWantedLevel(int32_t a2)
+void WantedLevelManager::ForceWantedLevel(int32_t level)
 {
-  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
-  char result;
-  int v3;
+    if (!IsValidLevel(level))
+        return;
 
-  result = a2;
-  if ( a2 >= 0 && a2 < (unsigned int)dword_20D94A0 )
-  {
-    v3 = *(uint32_t *)(dword_20D9490 + 60 * a2 + 8);
-    *((uint8_t *)a1 + 69) = 0;
-    a1[11] = v3;
-    return;
-  }
-  return;
+    m_isEvading = false;
+    m_crimeHeat = xmldata::WantedLevelTable::Get(level).MayhemPoints;
+    SetWantedLevel(level);
 }
 
 // Binary VA: 0x9726a0
-void WantedLevelManager::DecreaseWantedLevel(int32_t a2)
+void WantedLevelManager::DecreaseWantedLevel(int32_t levelsToDrop)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int result;
-  unsigned int v3;
-  int v4;
-  float v5; // xmm1_4
-  float v6; // xmm2_4
+    const int32_t targetLevel = m_currentStarLevel - levelsToDrop;
+    if (!IsValidLevel(targetLevel))
+        return;
 
-  result = *(uint32_t *)(a1 + 12);
-  v3 = result - a2;
-  if ( result - a2 >= 0 && v3 < dword_20D94A0 )
-  {
-    if ( result < 0 )
-    {
-      v4 = dword_20D9490;
-      v5 = 0.0;
-    }
-    else
-    {
-      v4 = dword_20D9490;
-      if ( dword_20D94A0 > (unsigned int)result )
-        v5 = (float)(int)(float)((float)*(int *)(dword_20D9490 + 60 * result + 24) * *(float *)(a1 + 76));
-      else
-        v5 = 0.0;
-    }
-    *(uint32_t *)(a1 + 44) = *(uint32_t *)(v4 + 60 * v3 + 8);
-    this->SetWantedLevel( v3);
-    result = *(uint32_t *)(a1 + 12);
-    v6 = 0.0;
-    if ( result >= 0 && result < (unsigned int)dword_20D94A0 )
-    {
-      result = (int)(float)((float)*(int *)(dword_20D9490 + 60 * result + 24) * *(float *)(a1 + 76));
-      v6 = (float)result;
-    }
-    *(float *)(a1 + 64) = *(float *)(a1 + 64) - fmaxf(v5 - v6, 0.0);
-  }
-  return;
+    const float prevTimeoutMs = static_cast<float>(GetEscapeTimeoutMs(m_currentStarLevel));
+    m_crimeHeat = xmldata::WantedLevelTable::Get(targetLevel).MayhemPoints;
+    SetWantedLevel(targetLevel);
+
+    const float nextTimeoutMs = static_cast<float>(GetEscapeTimeoutMs(m_currentStarLevel));
+    m_evasionTimerMs -= std::fmax(prevTimeoutMs - nextTimeoutMs, 0.0f);
 }
 
 // Binary VA: 0x9727c0
 void WantedLevelManager::ResetWantedLevel()
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  char result;
-
-  *(uint8_t *)(a1 + 70) = 0;
-  this->SetWantedLevel(0);
-  *(uint32_t *)(a1 + 24) = 0;
-  *(uint32_t *)(a1 + 28) = 0;
-  *(uint32_t *)(a1 + 32) = 0;
-  *(uint32_t *)(a1 + 44) = 0;
-  *(uint8_t *)(a1 + 72) = 0;
-  return;
+    m_isLevelLocked = false;
+    SetWantedLevel(0);
+    m_previousStarLevel = 0;
+    m_activePursuerCount = 0;
+    m_escalationTimerMs = 0;
+    m_crimeHeat = 0;
+    m_hasActiveAlert = false;
 }
 
 // Binary VA: 0x972810
 void WantedLevelManager::RestoreSavedCrimeHeat()
 {
-  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
-  int v1;
-  unsigned int v2;
-  int *i;
-  int v4;
-
-  v1 = a1[12];
-  a1[11] = v1;
-  if ( v1 <= 0 )
-    this->SetWantedLevel( 0);
-  v2 = dword_20D94A0 - 1;
-  if ( (int32_t)(dword_20D94A0 - 1) >= 0 )
-  {
-    for ( i = (int *)(dword_20D9490 + 60 * dword_20D94A0 - 52); ; i -= 15 )
-    {
-      v4 = 0;
-      if ( dword_20D94A0 > v2 )
-        v4 = *i;
-      if ( (int32_t)a1[11] >= v4 )
-        break;
-      if ( (--v2 & 0x80000000) != 0 )
-        return;
-    }
-    this->SetWantedLevel(v2);
-  }
-  return;
+    m_crimeHeat = m_savedCrimeHeat;
+    UpdateLevelFromCrimeHeat();
 }
 
 // Binary VA: 0x9728a0
 void WantedLevelManager::UpdateLevelFromCrimeHeat()
 {
-  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
-  unsigned int v1;
-  int *i;
-  int v3;
+    if (m_crimeHeat <= 0)
+        SetWantedLevel(0);
 
-  if ( (int)a1[11] <= 0 )
-    this->SetWantedLevel( 0);
-  v1 = dword_20D94A0 - 1;
-  if ( (int32_t)(dword_20D94A0 - 1) >= 0 )
-  {
-    for ( i = (int *)(dword_20D9490 + 60 * dword_20D94A0 - 52); ; i -= 15 )
+    const int32_t maxLevel = static_cast<int32_t>(xmldata::WantedLevelTable::Count()) - 1;
+    for (int32_t level = maxLevel; level >= 0; --level)
     {
-      v3 = 0;
-      if ( dword_20D94A0 > v1 )
-        v3 = *i;
-      if ( (int32_t)a1[11] >= v3 )
-        break;
-      if ( (--v1 & 0x80000000) != 0 )
-        return;
+        if (m_crimeHeat >= xmldata::WantedLevelTable::Get(level).MayhemPoints)
+        {
+            SetWantedLevel(level);
+            return;
+        }
     }
-    this->SetWantedLevel(v1);
-  }
-  return;
 }
 
 // Binary VA: 0x972930
-void WantedLevelManager::ForceAndLockWantedLevel(int32_t a2, int32_t a3)
+void WantedLevelManager::ForceAndLockWantedLevel(int32_t level, int32_t lockDurationMs)
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int result;
-  int v4;
+    if (!IsValidLevel(level))
+        return;
 
-  result = a2;
-  if ( a2 >= 0 && a2 < (unsigned int)dword_20D94A0 )
-  {
-    *(uint32_t *)(a1 + 24) = *(uint32_t *)(a1 + 12);
-    v4 = *(uint32_t *)(dword_20D9490 + 60 * a2 + 8);
-    *(uint8_t *)(a1 + 69) = 0;
-    *(uint32_t *)(a1 + 44) = v4;
-    this->SetWantedLevel( a2);
-    *(uint8_t *)(a1 + 70) = 1;
-    *(uint32_t *)(a1 + 52) = a3;
-    return;
-  }
-  return;
+    m_previousStarLevel = m_currentStarLevel;
+    m_isEvading = false;
+    m_crimeHeat = xmldata::WantedLevelTable::Get(level).MayhemPoints;
+    SetWantedLevel(level);
+    m_isLevelLocked = true;
+    m_lockTimerMs = lockDurationMs;
 }
 
 // Binary VA: 0x9729a0
 void WantedLevelManager::UnlockWantedLevel()
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  *(uint8_t *)(a1 + 70) = 0;
-  return;
+    m_isLevelLocked = false;
 }
 
 // Binary VA: 0x9729b0
 bool WantedLevelManager::CanActorTriggerWanted(const LevelObject *actor) const
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int a2 = static_cast<int>(reinterpret_cast<uintptr_t>(actor));
-  int result;
-
-  result = 1;
-  if ( *(uint8_t *)(a1 + 73) == 0 )
-    return (sub_C16830(a2) ^ 1) != 0;
-  return result;
+    if (m_allowMissionActorsCrime)
+        return true;
+    return sub_C16830(static_cast<int>(reinterpret_cast<uintptr_t>(actor))) == 0;
 }
 
 // Binary VA: 0x972a00
 int32_t WantedLevelManager::GetCurrentEscapeTimeoutMs() const
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int v1;
-  int v2;
-  unsigned int v3;
-  int result;
-
-  v1 = sub_BDEDA0(a1 + 16);
-  if ( v1 < 0 )
-  {
-    v2 = 0;
-    result = 0;
-    if ( dword_20D94A0 != 0 )
-      return (int)(float)((float)*(int *)(dword_20D9490 + 60 * v2 + 24) * *(float *)(a1 + 76));
-  }
-  else
-  {
-    v2 = 0;
-    v3 = dword_20D94A0;
-    if ( v1 < (unsigned int)dword_20D94A0 )
-    {
-      v2 = sub_BDEDA0(a1 + 16);
-      result = 0;
-      if ( v2 < 0 )
-        return result;
-      v3 = dword_20D94A0;
-    }
-    result = 0;
-    if ( v2 < v3 )
-      return (int)(float)((float)*(int *)(dword_20D9490 + 60 * v2 + 24) * *(float *)(a1 + 76));
-  }
-  return result;
+    if (xmldata::WantedLevelTable::Count() == 0)
+        return 0;
+    return GetEscapeTimeoutMs(GetWantedLevel());
 }
 
 // Binary VA: 0x972ab0
 bool WantedLevelManager::IsEscapeTimerActive() const
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int v1;
-  int v2;
-  unsigned int v3;
-  bool result;
-
-  v1 = sub_BDEDA0(a1 + 16);
-  if ( v1 < 0 )
-  {
-    result = false;
-    if ( dword_20D94A0 != 0 )
-      return (int)*(float *)(a1 + 64) > 0;
-  }
-  else
-  {
-    v2 = 0;
-    v3 = dword_20D94A0;
-    if ( v1 < (unsigned int)dword_20D94A0 )
-    {
-      v2 = sub_BDEDA0(a1 + 16);
-      result = false;
-      if ( v2 < 0 )
-        return result;
-      v3 = dword_20D94A0;
-    }
-    result = false;
-    if ( v2 < v3 )
-      return (int)*(float *)(a1 + 64) > 0;
-  }
-  return result;
+    if (xmldata::WantedLevelTable::Count() == 0)
+        return false;
+    // Preserves original v1.8.2f truncation before comparison (drives WantedMeter "frozen" state).
+    return static_cast<int32_t>(m_evasionTimerMs) > 0;
 }
 
 // Binary VA: 0x972b50
-int32_t WantedLevelManager::GetEscapeTimeoutMs(int32_t a2) const
+int32_t WantedLevelManager::GetEscapeTimeoutMs(int32_t level) const
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int result;
-
-  result = 0;
-  if ( a2 >= 0 && a2 < (unsigned int)dword_20D94A0 )
-    return (int)(float)((float)*(int *)(dword_20D9490 + 60 * a2 + 24) * *(float *)(a1 + 76));
-  return result;
+    if (!IsValidLevel(level))
+        return 0;
+    const float baseTimeoutMs = static_cast<float>(xmldata::WantedLevelTable::Get(level).EscapeTimeout);
+    return static_cast<int32_t>(baseTimeoutMs * m_policeConnectionsMod);
 }
 
 // Binary VA: 0x972b90
 bool WantedLevelManager::DoesCurrentLevelRamTarget() const
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int v1;
-  int v2;
-  unsigned int v3;
-  int result;
-
-  v1 = sub_BDEDA0(a1 + 16);
-  if ( v1 < 0 )
-  {
-    v2 = 0;
-    result = 0;
-    if ( dword_20D94A0 != 0 )
-      return 0 != *(uint8_t *)(dword_20D9490 + 60 * v2 + 52);
-  }
-  else
-  {
-    v2 = 0;
-    v3 = dword_20D94A0;
-    if ( v1 < (unsigned int)dword_20D94A0 )
-    {
-      v2 = sub_BDEDA0(a1 + 16);
-      result = 0;
-      if ( v2 < 0 )
-        return result;
-      v3 = dword_20D94A0;
-    }
-    result = 0;
-    if ( v3 > v2 )
-      return 0 != *(uint8_t *)(dword_20D9490 + 60 * v2 + 52);
-  }
-  return result;
+    if (xmldata::WantedLevelTable::Count() == 0)
+        return false;
+    return DoesLevelRamTarget(GetWantedLevel());
 }
 
 // Binary VA: 0x972c30
-bool WantedLevelManager::DoesLevelRamTarget(int32_t a2) const
+bool WantedLevelManager::DoesLevelRamTarget(int32_t level) const
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int result;
-
-  result = 0;
-  if ( a2 >= 0 && a2 < (unsigned int)dword_20D94A0 )
-    return 0 != *(uint8_t *)(dword_20D9490 + 60 * a2 + 52);
-  return result;
+    if (!IsValidLevel(level))
+        return false;
+    return xmldata::WantedLevelTable::Get(level).WantsToRamTarget;
 }
 
 // Binary VA: 0x972c70
 void WantedLevelManager::RefreshPoliceConnectionsModifier()
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  void *v1;
-
-  if ( byte_20D4D00 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D00) != 0 )
-  {
-    sub_8155A0(&unk_20D4D20);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D00);
-    __cxa_atexit((void (*)(void *))sub_7F9D00, &unk_20D4D20, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D4D24 == 0 )
-    v1 = &unk_20D4D20;
-  *(float *)(a1 + 76) = sub_8182E0((int)(uintptr_t)(v1), "Wanted_PoliceConnections", 0);
-  return;
+    AbilityManager *abilityMgr = AbilityManager::GetInstance();
+    m_policeConnectionsMod = static_cast<float>(sub_8182E0(
+        static_cast<int>(reinterpret_cast<uintptr_t>(abilityMgr)),
+        const_cast<char *>("Wanted_PoliceConnections"),
+        0));
 }
 
 // Binary VA: 0x972d30
 void WantedLevelManager::NotifyPlayerSpotted(const Character *spotter)
 {
-  (void)spotter;
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  *(uint8_t *)(a1 + 71) = 1;
-  *(uint8_t *)(a1 + 72) = 1;
-  return;
+    (void)spotter;
+    m_needsAnchorPos = true;
+    m_hasActiveAlert = true;
 }
 
 // Binary VA: 0x972d40
+// TODO(va:0x972d40): 0-caller SysV sret stub returning empty string (likely compiled-out debug info getter).
 void WantedLevelManager::Unknown_972D40(void *outString) const
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(outString));
-  int v2;
-
-  g4_std::string::construct_from_cstr(a1, (char *)&unk_1B15112, (int)(uintptr_t)(&v2));
-  return;
+    int allocatorTag;
+    g4_std::string::construct_from_cstr(
+        static_cast<int>(reinterpret_cast<uintptr_t>(outString)),
+        reinterpret_cast<char *>(&unk_1B15112),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&allocatorTag)));
 }
 
 // Binary VA: 0x972da0
 int32_t WantedLevelManager::GetCurrentMaxCops() const
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int v1;
-  int v2;
-  int v3;
-
-  v1 = dword_20D9490;
-  v2 = sub_BDEDA0(a1 + 16);
-  v3 = 0;
-  if ( v2 >= 0 && v2 < (unsigned int)dword_20D94A0 )
-    v3 = 60 * sub_BDEDA0(a1 + 16);
-  return *(uint32_t *)(v1 + v3 + 32);
+    return xmldata::WantedLevelTable::Get(ClampToValidWantedIndex(GetWantedLevel())).NumCops;
 }
 
 // Binary VA: 0x972e10
 float WantedLevelManager::GetCurrentVehicleCopRatio() const
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  uint8_t *v1;
-  float v2; // xmm0_4
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  int v8;
-  float v9; // xmm0_4
-  int v10;
-  int v11;
-  g4_cxa_guard_t *v12;
+    // Indoors (World::m_flagB8 == !Location::isInterior == false) disables vehicle cop spawns.
+    World *world = World::GetInstance();
+    Character *player = GetPlayerCharacter();
+    if (!world->m_flagB8 || player == nullptr)
+        return 0.0f;
 
-  if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
-  {
-    sub_5BEF40(&unk_20D4D80);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
-    __cxa_atexit((void (*)(void *))sub_5BEE10, &unk_20D4D80, &unk_20D1280);
-  }
-  v1 = nullptr;
-  if ( byte_20D4D84 == 0 )
-    v1 = (uint8_t *)(&unk_20D4D80);
-  v2 = 0.0;
-  if ( v1[184] != 0 )
-  {
-    v2 = 0.0;
-    if ( sub_8F0680() != 0 )
-    {
-      v4 = sub_8F0680();
-      v5 = G4_VCALL<int>(v4, 456);
-      v6 = dword_20D9490;
-      v12 = (g4_cxa_guard_t *)(a1 + 16);
-      if ( v5 != 0 )
-      {
-        v7 = sub_BDEDA0(v12);
-        v8 = 0;
-        if ( v7 >= 0 && v7 < (unsigned int)dword_20D94A0 )
-          v8 = 60 * sub_BDEDA0(a1 + 16);
-        v9 = *(float *)(v6 + v8 + 40);
-      }
-      else
-      {
-        v10 = sub_BDEDA0(v12);
-        v11 = 0;
-        if ( v10 >= 0 && v10 < (unsigned int)dword_20D94A0 )
-          v11 = 60 * sub_BDEDA0(a1 + 16);
-        v9 = *(float *)(v6 + v11 + 36);
-      }
-      return fminf(fmaxf(v9 + *(float *)(a1 + 92), 0.0), 1.0);
-    }
-  }
-  return v2;
+    const auto &cfg = xmldata::WantedLevelTable::Get(ClampToValidWantedIndex(GetWantedLevel()));
+    const float baseRatio = (player->getVehicle() != nullptr)
+        ? cfg.RatioInVehicleIfInVehicle
+        : cfg.RatioInVehicleIfOnFoot;
+    return ClampUnitFloat(baseRatio + m_vehicleCopRatioBias);
 }
 
 // Binary VA: 0x972f80
 float WantedLevelManager::GetCurrentOnFootCopRatio() const
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  uint8_t *v1;
-  float result; // fst7
-  int v3;
-  int v4;
-  int v5;
-  int v6;
-  int v7;
-  float v8; // xmm0_4
-  int v9;
-  int v10;
-  g4_cxa_guard_t *v11;
-
-  if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
-  {
-    sub_5BEF40(&unk_20D4D80);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
-    __cxa_atexit((void (*)(void *))sub_5BEE10, &unk_20D4D80, &unk_20D1280);
-  }
-  v1 = nullptr;
-  result = 1.0f;
-  if ( byte_20D4D84 == 0 )
-    v1 = (uint8_t *)(&unk_20D4D80);
-  if ( v1[184] != 0 )
-  {
-    result = 1.0f;
-    if ( sub_8F0680() != 0 )
-    {
-      v3 = sub_8F0680();
-      v4 = G4_VCALL<int>(v3, 456);
-      v5 = dword_20D9490;
-      v11 = (g4_cxa_guard_t *)(a1 + 16);
-      if ( v4 != 0 )
-      {
-        v6 = sub_BDEDA0(v11);
-        v7 = 0;
-        if ( v6 >= 0 && v6 < (unsigned int)dword_20D94A0 )
-          v7 = 60 * sub_BDEDA0(a1 + 16);
-        v8 = *(float *)(v5 + v7 + 40);
-      }
-      else
-      {
-        v9 = sub_BDEDA0(v11);
-        v10 = 0;
-        if ( v9 >= 0 && v9 < (unsigned int)dword_20D94A0 )
-          v10 = 60 * sub_BDEDA0(a1 + 16);
-        v8 = *(float *)(v5 + v10 + 36);
-      }
-      return (float)(1.0 - fminf(fmaxf(v8 + *(float *)(a1 + 92), 0.0), 1.0));
-    }
-  }
-  return result;
+    return 1.0f - GetCurrentVehicleCopRatio();
 }
 
 // Binary VA: 0x973100
 int32_t WantedLevelManager::GetTargetOnFootCopCount() const
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  uint8_t *v5;
-  float v6; // xmm1_4
-  int v7;
-  int *v8;
-  int v10;
-  int v11;
-  int v12;
-  int v13;
-  float v14; // xmm0_4
-  int v15;
-  int v16;
-  g4_cxa_guard_t *v17;
+    const int32_t maxCops = GetCurrentMaxCops();
+    const float onFootRatio = GetCurrentOnFootCopRatio();
+    const int32_t desiredOnFoot = static_cast<int32_t>(static_cast<float>(maxCops) * onFootRatio + 0.5f);
 
-  v1 = a1 + 16;
-  v2 = dword_20D9490;
-  v3 = sub_BDEDA0(a1 + 16);
-  if ( v3 >= 0 && v3 < (unsigned int)dword_20D94A0 )
-  {
-    v4 = *(uint32_t *)(v2 + 60 * sub_BDEDA0(v1) + 32);
-    if ( byte_20D4D70 != 0 )
-      goto LABEL_4;
-  }
-  else
-  {
-    v4 = *(uint32_t *)(v2 + 32);
-    if ( byte_20D4D70 != 0 )
-      goto LABEL_4;
-  }
-  if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
-  {
-    sub_5BEF40(&unk_20D4D80);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
-    __cxa_atexit((void (*)(void *))sub_5BEE10, &unk_20D4D80, &unk_20D1280);
-  }
-LABEL_4:
-  v5 = nullptr;
-  if ( byte_20D4D84 == 0 )
-    v5 = (uint8_t *)(&unk_20D4D80);
-  v6 = 1.0;
-  if ( v5[184] != 0 )
-  {
-    v6 = 1.0;
-    if ( sub_8F0680() != 0 )
-    {
-      v10 = sub_8F0680();
-      v11 = G4_VCALL<int>(v10, 456);
-      v17 = (g4_cxa_guard_t *)dword_20D9490;
-      if ( v11 != 0 )
-      {
-        v12 = sub_BDEDA0(v1);
-        v13 = 0;
-        if ( v12 >= 0 && v12 < (unsigned int)dword_20D94A0 )
-          v13 = 15 * sub_BDEDA0(v1);
-        v14 = *(float *)&v17[v13 + 10];
-      }
-      else
-      {
-        v15 = sub_BDEDA0(v1);
-        v16 = 0;
-        if ( v15 >= 0 && v15 < (unsigned int)dword_20D94A0 )
-          v16 = 15 * sub_BDEDA0(v1);
-        v14 = *(float *)&v17[v16 + 9];
-      }
-      v6 = 1.0 - fminf(fmaxf(v14 + *(float *)(a1 + 92), 0.0), 1.0);
-    }
-  }
-  v7 = (int)(float)((float)((float)v4 * v6) + 0.5);
-  if ( byte_20D5C00 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5C00) != 0 )
-  {
-    sub_76C650((int)(uintptr_t)(&dword_20D5C20));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5C00);
-    __cxa_atexit((void (*)(void *))sub_76F420, &dword_20D5C20, &unk_20D1280);
-  }
-  v8 = nullptr;
-  if ( byte_20D5C24 == 0 )
-    v8 = (int *)(&dword_20D5C20);
-  if ( v8[14] <= v7 )
-    return v8[14];
-  return v7;
+    // Clamp against PerfProfile maxSpawnCivilians (SpawnManager::m_taskQueuesB[0] at +0x38).
+    SpawnManager *spawnMgr = SpawnManager::GetInstance();
+    const int32_t maxCivilians = static_cast<int32_t>(spawnMgr->m_taskQueuesB[0]);
+    return std::min(desiredOnFoot, maxCivilians);
 }
 
 // Binary VA: 0x973370
 int32_t WantedLevelManager::GetTargetVehicleCopCount() const
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int v1;
-  int v2;
-  int v3;
-  int v4;
-  uint8_t *v5;
-  int v6;
-  char v7;
-  char v8;
-  int *v9;
-  int *v10;
-  int result;
-  int v12;
-  int v13;
-  int v14;
-  int v15;
-  int v16;
-  float v17; // xmm0_4
-  int v18;
-  int v19;
-  int v20;
-  int *v21;
-  alignas(16) int v22;
+    const int32_t maxCops = GetCurrentMaxCops();
+    const float vehicleRatio = GetCurrentVehicleCopRatio();
+    const int32_t desiredVehicles = (vehicleRatio > 0.0f)
+        ? static_cast<int32_t>(vehicleRatio * static_cast<float>(maxCops) + 0.5f)
+        : 0;
 
-  v1 = dword_20D9490;
-  v2 = a1 + 16;
-  v3 = sub_BDEDA0(a1 + 16);
-  v4 = 0;
-  if ( v3 >= 0 && v3 < (unsigned int)dword_20D94A0 )
-    v4 = 60 * sub_BDEDA0(v2);
-  v20 = *(uint32_t *)(v1 + v4 + 32);
-  if ( byte_20D4D70 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4D70) != 0 )
-  {
-    sub_5BEF40(&unk_20D4D80);
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4D70);
-    __cxa_atexit((void (*)(void *))sub_5BEE10, &unk_20D4D80, &unk_20D1280);
-  }
-  v5 = (uint8_t *)(&unk_20D4D80);
-  if ( byte_20D4D84 != 0 )
-    v5 = nullptr;
-  v6 = 0;
-  if ( v5[184] == 0 || (v6 = 0, sub_8F0680() == 0) )
-  {
-    v7 = byte_20D5C00;
-    v22 = 0;
-    if ( byte_20D5C00 != 0 )
-      goto LABEL_9;
-    goto LABEL_26;
-  }
-  v12 = sub_8F0680();
-  v13 = G4_VCALL<int>(v12, 456);
-  v14 = dword_20D9490;
-  if ( v13 != 0 )
-  {
-    v15 = sub_BDEDA0(v2);
-    v16 = 0;
-    if ( v15 >= 0 && v15 < (unsigned int)dword_20D94A0 )
-      v16 = 60 * sub_BDEDA0(v2);
-    v17 = *(float *)(v14 + v16 + 40);
-  }
-  else
-  {
-    v18 = sub_BDEDA0(v2);
-    v19 = 0;
-    if ( v18 >= 0 && v18 < (unsigned int)dword_20D94A0 )
-      v19 = 60 * sub_BDEDA0(v2);
-    v17 = *(float *)(v14 + v19 + 36);
-  }
-  v7 = byte_20D5C00;
-  v6 = (int)(float)((float)(fminf(fmaxf(v17 + *(float *)(a1 + 92), 0.0), 1.0) * (float)v20) + 0.5);
-  v22 = v6;
-  if ( byte_20D5C00 == 0 )
-  {
-LABEL_26:
-    if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5C00) != 0 )
-    {
-      sub_76C650((int)(uintptr_t)(&dword_20D5C20));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5C00);
-      __cxa_atexit((void (*)(void *))sub_76F420, &dword_20D5C20, &unk_20D1280);
-    }
-    v7 = byte_20D5C00;
-  }
-LABEL_9:
-  v8 = byte_20D5C24;
-  v9 = nullptr;
-  if ( byte_20D5C24 == 0 )
-    v9 = (int *)(&dword_20D5C20);
-  v21 = &v22;
-  if ( v9[15] <= v6 )
-  {
-    v6 = v9[15];
-    v21 = v9 + 15;
-  }
-  if ( v7 == 0 )
-  {
-    if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5C00) != 0 )
-    {
-      sub_76C650((int)(uintptr_t)(&dword_20D5C20));
-      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5C00);
-      __cxa_atexit((void (*)(void *))sub_76F420, &dword_20D5C20, &unk_20D1280);
-    }
-    v8 = byte_20D5C24;
-    v6 = *v21;
-  }
-  v10 = nullptr;
-  if ( v8 == 0 )
-    v10 = (int *)(&dword_20D5C20);
-  result = v10[14];
-  if ( v6 <= result )
-    return v6;
-  return result;
+    // Clamp against both PerfProfile maxSpawnVehicles (+0x3c) and maxSpawnCivilians (+0x38).
+    SpawnManager *spawnMgr = SpawnManager::GetInstance();
+    const int32_t maxVehicles = static_cast<int32_t>(spawnMgr->m_taskQueuesB[1]);
+    const int32_t maxCivilians = static_cast<int32_t>(spawnMgr->m_taskQueuesB[0]);
+    return std::min(std::min(desiredVehicles, maxVehicles), maxCivilians);
 }
 
 // Binary VA: 0x973650
-int32_t WantedLevelManager::GetMinMayhemPointsForLevel(int32_t a2) const
+int32_t WantedLevelManager::GetMinMayhemPointsForLevel(int32_t level) const
 {
-  int result;
-
-  result = 0;
-  if ( a2 >= 0 && a2 < (unsigned int)dword_20D94A0 )
-    return *(uint32_t *)(dword_20D9490 + 60 * a2 + 8);
-  return result;
+    if (!IsValidLevel(level))
+        return 0;
+    return xmldata::WantedLevelTable::Get(level).MayhemPoints;
 }
 
 // Binary VA: 0x973680
 int32_t WantedLevelManager::GetMinMayhemPoints() const
 {
-  int result;
-
-  result = 0;
-  if ( dword_20D94A0 != 0 )
-    return *(uint32_t *)(dword_20D9490 + 8);
-  return result;
+    if (xmldata::WantedLevelTable::Count() == 0)
+        return 0;
+    return xmldata::WantedLevelTable::Get(0).MayhemPoints;
 }
 
 // Binary VA: 0x9736b0
 int32_t WantedLevelManager::GetMaxMayhemPoints() const
 {
-  int result;
-  unsigned int v1;
-
-  result = 0;
-  v1 = dword_20D94A0 - 1;
-  if ( (int32_t)(dword_20D94A0 - 1) >= 0 && dword_20D94A0 > v1 )
-    return *(uint32_t *)(dword_20D9490 + 60 * v1 + 8);
-  return result;
+    const int32_t maxLevel = GetMaxWantedLevel();
+    if (!IsValidLevel(maxLevel))
+        return 0;
+    return xmldata::WantedLevelTable::Get(maxLevel).MayhemPoints;
 }
 
 // Binary VA: 0x973700
 int32_t WantedLevelManager::GetMaxWantedLevel() const
 {
-  return dword_20D94A0 - 1;
+    return static_cast<int32_t>(xmldata::WantedLevelTable::Count()) - 1;
 }
 
 // Binary VA: 0x973720
-void *WantedLevelManager::PickRandomSpawnFromGroupId(int32_t a2) const
+void *WantedLevelManager::PickRandomSpawnFromGroupId(int32_t spawnGroupNameId) const
 {
-  void *v2;
-  void *v3;
-  int v5;
-  const char *v6[4];
+    int allocatorTag;
+    const char *groupNameStr[4];
+    g4_std::string::construct_from_cstr(
+        static_cast<int>(reinterpret_cast<uintptr_t>(groupNameStr)),
+        const_cast<char *>(LookupSpawnGroupName(spawnGroupNameId)),
+        static_cast<int>(reinterpret_cast<uintptr_t>(&allocatorTag)));
 
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v6), *(char **)(dword_20D8F70 + 12 * a2 + 8), (int)(uintptr_t)(&v5));
-  if ( byte_20D5110 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5110) != 0 )
-  {
-    sub_8F71A0((int)(uintptr_t)(&unk_20D5118));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5110);
-    __cxa_atexit((void (*)(void *))sub_8E88B0, &unk_20D5118, &unk_20D1280);
-  }
-  v2 = nullptr;
-  if ( byte_20D511C == 0 )
-    v2 = &unk_20D5118;
-  v3 = sub_8F7270((int)(uintptr_t)(v2), v6);
-  g4_std::string::Destroy(v6);
-  return v3;
+    SpawnGroupManager *groupMgr = SpawnGroupManager::GetInstance();
+    void *pickedSpawn = sub_8F7270(static_cast<int>(reinterpret_cast<uintptr_t>(groupMgr)), groupNameStr);
+    g4_std::string::Destroy(groupNameStr);
+    return pickedSpawn;
 }
 
 // Binary VA: 0x973810
 void *WantedLevelManager::PickRandomOnFootCopSpawn() const
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int v1;
-  int v2;
-  int v3;
-  void *v4;
-  void *v5;
-  int v7;
-  const char *v8[4];
-
-  v1 = dword_20D9490;
-  v2 = sub_BDEDA0(a1 + 16);
-  v3 = 0;
-  if ( v2 >= 0 && v2 < (unsigned int)dword_20D94A0 )
-    v3 = 60 * sub_BDEDA0(a1 + 16);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v8), *(char **)(dword_20D8F70 + 12 * *(uint32_t *)(v1 + v3 + 44) + 8), (int)(uintptr_t)(&v7));
-  if ( byte_20D5110 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5110) != 0 )
-  {
-    sub_8F71A0((int)(uintptr_t)(&unk_20D5118));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5110);
-    __cxa_atexit((void (*)(void *))sub_8E88B0, &unk_20D5118, &unk_20D1280);
-  }
-  v4 = nullptr;
-  if ( byte_20D511C == 0 )
-    v4 = &unk_20D5118;
-  v5 = sub_8F7270((int)(uintptr_t)(v4), v8);
-  g4_std::string::Destroy(v8);
-  return v5;
+    const int32_t spawnGroupId =
+        xmldata::WantedLevelTable::Get(ClampToValidWantedIndex(GetWantedLevel())).OnFootSpawns;
+    return PickRandomSpawnFromGroupId(spawnGroupId);
 }
 
 // Binary VA: 0x973930
 void *WantedLevelManager::PickRandomVehicleCopSpawn() const
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int v1;
-  int v2;
-  int v3;
-  void *v4;
-  void *v5;
-  int v7;
-  const char *v8[4];
-
-  v1 = dword_20D9490;
-  v2 = sub_BDEDA0(a1 + 16);
-  v3 = 0;
-  if ( v2 >= 0 && v2 < (unsigned int)dword_20D94A0 )
-    v3 = 60 * sub_BDEDA0(a1 + 16);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)(v8), *(char **)(dword_20D8F70 + 12 * *(uint32_t *)(v1 + v3 + 48) + 8), (int)(uintptr_t)(&v7));
-  if ( byte_20D5110 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5110) != 0 )
-  {
-    sub_8F71A0((int)(uintptr_t)(&unk_20D5118));
-    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5110);
-    __cxa_atexit((void (*)(void *))sub_8E88B0, &unk_20D5118, &unk_20D1280);
-  }
-  v4 = nullptr;
-  if ( byte_20D511C == 0 )
-    v4 = &unk_20D5118;
-  v5 = sub_8F7270((int)(uintptr_t)(v4), v8);
-  g4_std::string::Destroy(v8);
-  return v5;
+    const int32_t spawnGroupId =
+        xmldata::WantedLevelTable::Get(ClampToValidWantedIndex(GetWantedLevel())).VehicleSpawns;
+    return PickRandomSpawnFromGroupId(spawnGroupId);
 }
 
 // Binary VA: 0x973a50
-const char *WantedLevelManager::GetSpawnGroupName(int32_t a2) const
+const char *WantedLevelManager::GetSpawnGroupName(int32_t spawnGroupNameId) const
 {
-  return *reinterpret_cast<const char *const *>(dword_20D8F70 + 12 * a2 + 8);
+    return LookupSpawnGroupName(spawnGroupNameId);
 }
 
 // Binary VA: 0x973a80
 float WantedLevelManager::GetCurrentSearchRadiusMeters() const
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int v1;
-  int v2;
-  int v3;
-
-  v1 = dword_20D9490;
-  v2 = sub_BDEDA0(a1 + 16);
-  v3 = 0;
-  if ( v2 >= 0 && v2 < (unsigned int)dword_20D94A0 )
-    v3 = 60 * sub_BDEDA0(a1 + 16);
-  return (float)*(int *)(v1 + v3 + 12);
+    return static_cast<float>(
+        xmldata::WantedLevelTable::Get(ClampToValidWantedIndex(GetWantedLevel())).Radius);
 }
 
 // Binary VA: 0x973af0
 int32_t WantedLevelManager::GetStuckDespawnTimeoutMs() const
 {
-  return 15000;
+    return kStuckCopDespawnTimeoutMs;
 }
 
 // Binary VA: 0x973b00
 float WantedLevelManager::GetStuckDespawnMoveThresholdSqCm() const
 {
-  return 25.0f;
+    return kStuckCopMoveThresholdSqCm;
 }
 
 // Binary VA: 0x973b20
 float WantedLevelManager::GetCurrentStuckDespawnRadiusSqCm() const
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int v1;
-  int v2;
-  int v3;
-  float v4; // xmm0_4
-
-  v1 = dword_20D9490;
-  v2 = sub_BDEDA0(a1 + 16);
-  v3 = 0;
-  if ( v2 >= 0 && v2 < (unsigned int)dword_20D94A0 )
-    v3 = 60 * sub_BDEDA0(a1 + 16);
-  v4 = (float)*(int *)(v1 + v3 + 16) * 100.0;
-  return (float)(v4 * v4);
+    const float radiusMeters = static_cast<float>(
+        xmldata::WantedLevelTable::Get(ClampToValidWantedIndex(GetWantedLevel())).StuckDespawnRadius);
+    return MetersToSquaredCentimeters(radiusMeters);
 }
 
 // Binary VA: 0x973ba0
 bool WantedLevelManager::ShouldCurrentLevelSpawnRoadBlocks() const
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int v1;
-  int v2;
-  int v3;
-
-  v1 = dword_20D9490;
-  v2 = sub_BDEDA0(a1 + 16);
-  v3 = 0;
-  if ( v2 >= 0 && v2 < (unsigned int)dword_20D94A0 )
-    v3 = 60 * sub_BDEDA0(a1 + 16);
-  return 0 != *(uint8_t *)(v1 + v3 + 53);
+    return xmldata::WantedLevelTable::Get(ClampToValidWantedIndex(GetWantedLevel())).SpawnRoadBlocks;
 }
 
 // Binary VA: 0x973c10
-float WantedLevelManager::MetersToSquaredCentimeters(float a1)
+float WantedLevelManager::MetersToSquaredCentimeters(float meters)
 {
-  return (float)((float)(100.0 * a1) * (float)(100.0 * a1));
+    const float cm = meters * kMetersToCentimeters;
+    return cm * cm;
 }
 
 // Binary VA: 0x973c40
-float WantedLevelManager::SquaredCentimetersToMeters(float a1)
+float WantedLevelManager::SquaredCentimetersToMeters(float distSqCm)
 {
-  return (float)(fsqrt(a1) * 0.01f);
+    return std::sqrt(distSqCm) * kCentimetersToMeters;
 }
 
 // Binary VA: 0x973c70
 void WantedLevelManager::RecordCrimeAlert()
 {
-  uint32_t *a1 = reinterpret_cast<uint32_t *>(this);
-  int result;
-  int v2;
-  uint32_t v3[4];
-
-  v2 = sub_8F0680();
-  (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)v2 + 52))(v3, (uint32_t)(uintptr_t)(v2));
-  a1[24] = v3[0];
-  a1[25] = v3[1];
-  a1[26] = v3[2];
-  result = dword_20DDD80;
-  a1[27] = dword_20DDD80;
-  return;
+    m_crimeAlertPos = GetPlayerCharacter()->GetPosition();
+    m_crimeAlertTimestampMs = GetGameTimeMs();
 }
 
 // Binary VA: 0x973ce0
 void WantedLevelManager::ClearCrimeAlert()
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  *(uint32_t *)(a1 + 108) = 0;
-  return;
+    m_crimeAlertTimestampMs = 0;
 }
 
 // Binary VA: 0x973cf0
 bool WantedLevelManager::IsWithinRecentCrimeAlert(const GameObjectInterface *entity) const
 {
-  int a1 = static_cast<int>(reinterpret_cast<uintptr_t>(this));
-  int a2 = static_cast<int>(reinterpret_cast<uintptr_t>(entity));
-  bool result;
-  int v3;
-  union {
-    alignas(4) uint8_t _g4_raw[12];
-    float _m0;
-    struct { uint8_t _p[4]; float _m; } _s1;
-    struct { uint8_t _p[8]; float _m; } _s2;
-  } _g4_u0;
-  float &v4 = _g4_u0._m0;
-  float &v5 = _g4_u0._s1._m;
-  float &v6 = _g4_u0._s2._m;
+    if (m_crimeAlertTimestampMs == 0)
+        return false;
+    if (m_crimeAlertTimestampMs + kRecentCrimeAlertDurationMs <= GetGameTimeMs())
+        return false;
 
-  result = false;
-  v3 = *(uint32_t *)(a1 + 108);
-  if ( v3 != 0 && v3 + 10000 > (unsigned int)dword_20DDD80 )
-  {
-    (*(void (**)(float *, uint32_t))(*(uint32_t *)a2 + 52))(&v4, (uint32_t)(uintptr_t)(a2));
-    return (float)((float)((float)((float)(v5 - *(float *)(a1 + 100)) * (float)(v5 - *(float *)(a1 + 100)))
-                         + (float)((float)(v4 - *(float *)(a1 + 96)) * (float)(v4 - *(float *)(a1 + 96))))
-                 + (float)((float)(v6 - *(float *)(a1 + 104)) * (float)(v6 - *(float *)(a1 + 104)))) < 25000000.0;
-  }
-  return result;
+    const G4Vec3f entityPos = const_cast<GameObjectInterface *>(entity)->GetPosition();
+    return DistanceSquared3D(entityPos, m_crimeAlertPos) < kRecentCrimeAlertRadiusSqCm;
 }
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===

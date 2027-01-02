@@ -17224,7 +17224,6 @@ int32_t g4r_a20580(int32_t g4p_a1);
 int32_t g4r_a207f0(int32_t g4p_a1);
 int32_t g4r_a209e0(int32_t g4p_a1);
 int32_t g4r_a20cc0(int32_t g4p_a1);
-int32_t g4r_a21680(int32_t g4p_a1);
 int32_t g4r_a22a40(int32_t g4p_a1);
 int32_t g4r_a231c0(int32_t g4p_a1);
 int32_t g4r_a23300(int32_t g4p_a1);
@@ -56761,33 +56760,6 @@ int32_t g4r_a20cc0(int32_t g4p_a1)
 #define a1 (*(int32_t *)(_g4sf + 4))
   a1 = g4p_a1;
   *(_BYTE *)(a1 + 4) = 0;
-  return a1;
-}
-#undef a1
-
-// x86 VA 0xa21680  sub_A21680  (sp fixes: )
-int32_t g4r_a21680(int32_t g4p_a1)
-{
-  unsigned char _g4sf[16] __attribute__((aligned(16)));
-  __builtin_memset(_g4sf, 0, sizeof(_g4sf));
-  G4R_ENTER(0xa21680u);
-#define a1 (*(int32_t *)(_g4sf + 4))
-  a1 = g4p_a1;
-  *(_BYTE *)(a1 + 4) = 0;
-  *(_DWORD *)(a1 + 8) = 0;
-  *(_DWORD *)(a1 + 12) = 0;
-  *(_DWORD *)(a1 + 16) = 999999;
-  *(_DWORD *)(a1 + 20) = 0;
-  *(_DWORD *)(a1 + 24) = 0;
-  *(_DWORD *)(a1 + 28) = 7500;
-  *(_DWORD *)(a1 + 32) = 0;
-  *(_DWORD *)(a1 + 36) = 1063675494;
-  *(_DWORD *)(a1 + 40) = 1065353216;
-  *(_DWORD *)(a1 + 44) = -1;
-  *(_DWORD *)(a1 + 48) = -1;
-  *(_BYTE *)(a1 + 52) = 0;
-  *(_BYTE *)(a1 + 53) = 1;
-  *(_DWORD *)(a1 + 56) = -1;
   return a1;
 }
 #undef a1
@@ -170029,7 +170001,6 @@ const void *g4_recovered_fn_target_vslots(uint32_t va)
     case 0xa207f0u: return (const void *)&g4r_a207f0;
     case 0xa209e0u: return (const void *)&g4r_a209e0;
     case 0xa20cc0u: return (const void *)&g4r_a20cc0;
-    case 0xa21680u: return (const void *)&g4r_a21680;
     case 0xa22a40u: return (const void *)&g4r_a22a40;
     case 0xa231c0u: return (const void *)&g4r_a231c0;
     case 0xa23300u: return (const void *)&g4r_a23300;

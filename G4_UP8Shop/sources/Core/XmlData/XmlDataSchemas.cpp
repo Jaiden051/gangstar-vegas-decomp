@@ -2,6 +2,8 @@
 
 #include "Core/Utils/DecompTypes.h"
 
+#include <new>
+
 extern "C" {
 int32_t g4r_a18a70(const void *g4p_a1);
 int32_t g4r_a1e6b0(const void *g4p_a1);
@@ -14,8 +16,6 @@ int32_t g4r_a20580(const void *g4p_a1);
 int32_t g4r_a207f0(const void *g4p_a1);
 int32_t g4r_a209e0(const void *g4p_a1);
 int32_t g4r_a20cc0(const void *g4p_a1);
-int32_t g4r_a21680(const void *g4p_a1);
-void g4r_a54de0(void);
 int32_t g4r_a22a40(const void *g4p_a1);
 int32_t g4r_a231c0(const void *g4p_a1);
 int32_t g4r_a23300(const void *g4p_a1);
@@ -1117,49 +1117,59 @@ void WantedLevel::VerifyLayout() {
     static_assert(offsetof(WantedLevel, StatCounter_Escape) == 0x38, "WantedLevel::StatCounter_Escape");
 }
 
-// Binary VA: 0xa21680
+// Binary VA: 0xa21680 (migrated from recovered_vslots.c g4r_a21680)
 void WantedLevel::Init() {
-    g4r_a21680(this);
+    m_isLoaded                = false;
+    MayhemPoints              = 0;
+    Radius                    = 0;
+    StuckDespawnRadius        = 999999;
+    AutoIncreaseTimer         = 0;
+    EscapeTimeout             = 0;
+    FrozenEscapedTime         = 7500;
+    NumCops                   = 0;
+    RatioInVehicleIfOnFoot    = 0.9f;
+    RatioInVehicleIfInVehicle = 1.0f;
+    OnFootSpawns              = -1;
+    VehicleSpawns             = -1;
+    WantsToRamTarget          = false;
+    SpawnRoadBlocks           = true;
+    StatCounter_Escape        = -1;
 }
 
 // Binary VA: 0xa216f0
 void WantedLevel::Load(StreamBase *stream) {
-    uint8_t *a1 = reinterpret_cast<uint8_t *>(this);
-    void *a2 = stream;
-    uint8_t v3[13];
+    if (m_isLoaded)
+        Unload();
+    m_isLoaded = true;
 
-    if ( a1[4] != 0 )
-        G4_VCALL<void>(a1, 8);
-    a1[4] = 1;
-    G4_VCALL<void>(a2, 40, a1 + 8, 4);
-    G4_VCALL<void>(a2, 40, a1 + 12, 4);
-    G4_VCALL<void>(a2, 40, a1 + 16, 4);
-    G4_VCALL<void>(a2, 40, a1 + 20, 4);
-    G4_VCALL<void>(a2, 40, a1 + 24, 4);
-    G4_VCALL<void>(a2, 40, a1 + 28, 4);
-    G4_VCALL<void>(a2, 40, a1 + 32, 4);
-    G4_VCALL<void>(a2, 40, a1 + 36, 4);
-    G4_VCALL<void>(a2, 40, a1 + 40, 4);
-    G4_VCALL<void>(a2, 40, a1 + 44, 4);
-    G4_VCALL<void>(a2, 40, a1 + 48, 4);
-    G4_VCALL<void>(a2, 40, v3, 1);
-    a1[52] = v3[0] != 0;
-    G4_VCALL<void>(a2, 40, v3, 1);
-    a1[53] = v3[0] != 0;
-    G4_VCALL<int>(a2, 40, a1 + 56, 4);
+    stream->ReadAs(MayhemPoints);
+    stream->ReadAs(Radius);
+    stream->ReadAs(StuckDespawnRadius);
+    stream->ReadAs(AutoIncreaseTimer);
+    stream->ReadAs(EscapeTimeout);
+    stream->ReadAs(FrozenEscapedTime);
+    stream->ReadAs(NumCops);
+    stream->ReadAs(RatioInVehicleIfOnFoot);
+    stream->ReadAs(RatioInVehicleIfInVehicle);
+    stream->ReadAs(OnFootSpawns);
+    stream->ReadAs(VehicleSpawns);
+
+    uint8_t flagByte = 0;
+    stream->Read(&flagByte, 1);
+    WantsToRamTarget = (flagByte != 0);
+
+    stream->Read(&flagByte, 1);
+    SpawnRoadBlocks = (flagByte != 0);
+
+    stream->ReadAs(StatCounter_Escape);
 }
 
 // Binary VA: 0xa34760
 void WantedLevel::Unload() {
-    uint8_t *a1 = reinterpret_cast<uint8_t *>(this);
-    void *(**v2)(void *);
-
-    if ( *(uint8_t *)(a1 + 4) != 0 )
-    {
-        v2 = *(void *(***)(void *))a1;
-        *(uint8_t *)(a1 + 4) = 0;
-        (*v2)(a1);
-    }
+    if (!m_isLoaded)
+        return;
+    m_isLoaded = false;
+    Init();
 }
 
 void MayhemAction::Init() {
@@ -1935,40 +1945,46 @@ void VerifyXmlDataSchemaLayouts() {
 
 } // namespace structures
 
-// Binary VA: 0xa54de0
+// Binary VA: 0xa54de0 (migrated from recovered_flagged.c g4r_a54de0)
 void WantedLevelTable::Load(StreamBase *stream) {
-    reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_a54de0)(static_cast<uint32_t>(reinterpret_cast<uintptr_t>(stream)));
+    Unload();
+
+    uint32_t count = 0;
+    stream->ReadAs(count);
+    if (count == 0)
+        return;
+
+    // Allocates raw array without a C++ array cookie via sub_4EBC30(..., 1)
+    // to match opDeleteArray in WantedLevelTable::Unload().
+    void *rawMem = reinterpret_cast<void *>(static_cast<uintptr_t>(
+        sub_4EBC30(sizeof(structures::WantedLevel) * count, 1)));
+    auto *entries = static_cast<structures::WantedLevel *>(rawMem);
+    for (uint32_t i = 0; i < count; ++i)
+        new (&entries[i]) structures::WantedLevel();
+
+    dword_20D9490 = static_cast<int>(reinterpret_cast<uintptr_t>(entries));
+    dword_20D94A0 = static_cast<int>(count);
+
+    for (uint32_t i = 0; i < count; ++i)
+    {
+        entries[i].Init();
+        entries[i].Load(stream);
+    }
 }
 
 // Binary VA: 0xa54f30
 void WantedLevelTable::Unload() {
-    char *v0;
-    int v1;
-    unsigned int v2;
-    char *v3;
+    structures::WantedLevel *entries = Entries();
+    if (entries == nullptr)
+        return;
 
-    v0 = (char *)dword_20D9490;
-    if ( dword_20D9490 != 0 )
-    {
-        if ( dword_20D94A0 == 0 )
-            goto LABEL_6;
-        v1 = 0;
-        v2 = 0;
-        do
-        {
-            v3 = &v0[v1];
-            ++v2;
-            v1 += 60;
-            G4_VCALL<void>(v3, 8);
-            v0 = (char *)dword_20D9490;
-        }
-        while ( dword_20D94A0 > v2 );
-        if ( dword_20D9490 != 0 )
-LABEL_6:
-            opDeleteArray(v0);
-        dword_20D9490 = 0;
-        dword_20D94A0 = 0;
-    }
+    const uint32_t count = Count();
+    for (uint32_t i = 0; i < count; ++i)
+        entries[i].Unload();
+
+    opDeleteArray(entries);
+    dword_20D9490 = 0;
+    dword_20D94A0 = 0;
 }
 
 structures::WantedLevel *WantedLevelTable::Entries() {

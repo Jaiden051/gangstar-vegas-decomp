@@ -1,9 +1,11 @@
 #include "Core/Utils/DecompTypes.h"
-#include <new>
+#include "Core/XmlData/XmlDataSchemas.h"
 #include "Game/Character/WantedLevelManager.h"
 #include "Game/HUD/HudWidgets.h"
+#include "Game/HUD/Wave30SwfSubclasses.h"
 
 #include <cstring>
+#include <new>
 
 extern "C" {
 int32_t g4r_80c950(void *g4p_a1);
@@ -11,15 +13,9 @@ int32_t g4r_80c950(void *g4p_a1);
 
 namespace {
 
-inline int *GetWantedManagerSingleton()
+inline IGraphicHUD *AsGraphicHud(uint32_t rawHud)
 {
-    if (byte_20D3BA0 == 0 && _cxa_guard_acquire(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D3BA0)) != 0)
-    {
-        new (&dword_20D3BC0) WantedLevelManager();
-        _cxa_guard_release(reinterpret_cast<g4_cxa_guard_t *>(&byte_20D3BA0));
-        __cxa_atexit(&WantedLevelManager::DestroyAtExit, &dword_20D3BC0, &unk_20D1280);
-    }
-    return (byte_20D3BC4 == 0) ? reinterpret_cast<int *>(&dword_20D3BC0) : nullptr;
+    return reinterpret_cast<IGraphicHUD *>(static_cast<uintptr_t>(rawHud));
 }
 
 inline void postProgressButtonEvent(uint32_t eventAction, int32_t buttonType, int32_t durationMs, int32_t extraParam)
@@ -63,7 +59,7 @@ WantedMeter::WantedMeter(GraphicHUD *hud, const char *name)
     g4_std::string::construct_from_cstr(
         reinterpret_cast<uint32_t *>(&m_warningGlowName),
         const_cast<char *>("WarningBloodyInnerGlow_mc"));
-    m_maxWantedLevel = dword_20D94A0;
+    m_maxWantedLevel = static_cast<int32_t>(xmldata::WantedLevelTable::Count());
 }
 
 // Binary VA: 0x80d8f0 (D1) / 0x80df10 (D0)
@@ -76,93 +72,83 @@ WantedMeter::~WantedMeter()
 void WantedMeter::update(int dt)
 {
     (void)dt;
-    int *wantedMgr = GetWantedManagerSingleton();
-    if (reinterpret_cast<WantedLevelManager *>(wantedMgr)->GetWantedLevel() <= 0)
+    WantedLevelManager *wantedMgr = WantedLevelManager::GetInstance();
+    if (wantedMgr->GetWantedLevel() <= 0)
         return;
 
     bool isFrozenOnHud = false;
-    uint32_t ig = getIGraphicHud();
-    if (ig != 0)
-        isFrozenOnHud = (G4_VCALL<int>(ig, 76, "frozen", m_name, 0, 0) > 0);
+    if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+        isFrozenOnHud = (ig->GetValue("frozen", m_name, nullptr, false) > 0);
 
-    int *wantedMgr2 = GetWantedManagerSingleton();
-    bool isFrozenNow = (static_cast<uint8_t>(reinterpret_cast<WantedLevelManager *>(wantedMgr2)->IsEscapeTimerActive()) != 0);
-    if (isFrozenNow)
+    // Sync the SWF "frozen" indicator (blinking stars) with the active evasion timer.
+    const bool isEscaping = WantedLevelManager::GetInstance()->IsEscapeTimerActive();
+    if (isEscaping != isFrozenOnHud)
     {
-        if (!isFrozenOnHud)
-        {
-            uint32_t ig2 = getIGraphicHud();
-            if (ig2 != 0)
-                G4_VCALL<void>(ig2, 40, "frozen", 1065353216, m_name, 0);
-        }
-    }
-    else if (isFrozenOnHud)
-    {
-        uint32_t ig2 = getIGraphicHud();
-        if (ig2 != 0)
-            G4_VCALL<void>(ig2, 40, "frozen", 0, m_name, 0);
+        if (IGraphicHUD *ig = AsGraphicHud(getIGraphicHud()))
+            ig->SetValue("frozen", isEscaping ? 1.0f : 0.0f, m_name, nullptr);
     }
 }
 
 // Binary VA: 0x7fd190
 void WantedMeter::Poke()
 {
-    int *wantedMgr = GetWantedManagerSingleton();
-    int wantedLevel = reinterpret_cast<WantedLevelManager *>(wantedMgr)->GetWantedLevel();
+    const int32_t wantedLevel = WantedLevelManager::GetInstance()->GetWantedLevel();
 
+    IGraphicHUD *ig = AsGraphicHud(getIGraphicHud());
     bool glowVisible = false;
-    uint32_t ig = getIGraphicHud();
-    if (ig != 0)
+    if (ig != nullptr)
     {
-        glowVisible = (static_cast<uint8_t>(G4_VCALL<int>(ig, 16, m_name, m_warningGlowName.m_data)) != 0);
-        ig = getIGraphicHud();
+        glowVisible = ig->IsVisible(m_name, m_warningGlowName.m_data);
+        ig = AsGraphicHud(getIGraphicHud());
     }
 
     if (wantedLevel > 0)
     {
-        if (ig == 0 || G4_VCALL<uint8_t>(ig, 16, m_name, 0) == 0)
+        if (ig == nullptr || !ig->IsVisible(m_name, nullptr))
             show();
+
         if (!glowVisible)
         {
-            ig = getIGraphicHud();
-            if (ig == 0)
+            ig = AsGraphicHud(getIGraphicHud());
+            if (ig == nullptr)
                 return;
-            G4_VCALL<void>(ig, 12, m_name, 1, m_warningGlowName.m_data);
+            ig->SetVisible(m_name, true, m_warningGlowName.m_data);
         }
-        ig = getIGraphicHud();
-        if (ig == 0)
+
+        ig = AsGraphicHud(getIGraphicHud());
+        if (ig == nullptr)
             return;
 
-        float ratio = static_cast<float>(wantedLevel) / static_cast<float>(m_maxWantedLevel);
-        uint32_t ratioBits = 0;
-        std::memcpy(&ratioBits, &ratio, sizeof(ratioBits));
-        G4_VCALL<void>(ig, 48, m_name, ratioBits, m_warningGlowName.m_data);
+        // Scale the bloody inner-glow alpha linearly with wanted stars / max level count.
+        const float glowAlpha = static_cast<float>(wantedLevel) / static_cast<float>(m_maxWantedLevel);
+        ig->SetTransparency(m_name, glowAlpha, m_warningGlowName.m_data);
 
-        ig = getIGraphicHud();
-        if (ig != 0)
-            G4_VCALL<void>(ig, 40, "value", static_cast<float>(wantedLevel), m_name, 0);
+        if (IGraphicHUD *igValue = AsGraphicHud(getIGraphicHud()))
+            igValue->SetValue("value", static_cast<float>(wantedLevel), m_name, nullptr);
         return;
     }
 
     if (glowVisible)
     {
-        if (ig == 0)
+        if (ig == nullptr)
             return;
-        G4_VCALL<void>(ig, 12, m_name, 0, m_warningGlowName.m_data);
-        ig = getIGraphicHud();
-        if (ig == 0)
+        ig->SetVisible(m_name, false, m_warningGlowName.m_data);
+
+        ig = AsGraphicHud(getIGraphicHud());
+        if (ig == nullptr)
             return;
-        G4_VCALL<void>(ig, 40, "frozen", static_cast<uint32_t>(0), m_name, 0);
-        ig = getIGraphicHud();
+        ig->SetValue("frozen", 0.0f, m_name, nullptr);
+        ig = AsGraphicHud(getIGraphicHud());
     }
 
-    if (ig == 0)
+    if (ig == nullptr)
         return;
-    if (G4_VCALL<uint8_t>(ig, 16, m_name, 0) != 0)
+
+    if (ig->IsVisible(m_name, nullptr))
         hide();
-    ig = getIGraphicHud();
-    if (ig != 0)
-        G4_VCALL<void>(ig, 40, "value", static_cast<float>(wantedLevel), m_name, 0);
+
+    if (IGraphicHUD *igValue = AsGraphicHud(getIGraphicHud()))
+        igValue->SetValue("value", static_cast<float>(wantedLevel), m_name, nullptr);
 }
 
 // Binary VA: 0x7f3f50
