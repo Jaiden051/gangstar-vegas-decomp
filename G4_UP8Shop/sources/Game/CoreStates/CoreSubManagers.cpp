@@ -4,55 +4,7 @@
 
 #include <cstring>
 
-extern "C" int32_t g4r_732e40(void *g4p_a1);
-
-namespace {
-
-template <typename Base>
-struct TailProbe : public Base {
-    uint8_t m_probe;
-};
-
-} // namespace
-
-// ============================================================================
-// 1. SwfManager
-// ============================================================================
-
-void SwfManager::VerifyLayout()
-{
-    static_assert(sizeof(G4SharedPtrRaw) == 0x08, "G4SharedPtrRaw size mismatch");
-    static_assert(alignof(G4SharedPtrRaw) == 4, "G4SharedPtrRaw align mismatch");
-    static_assert(sizeof(SwfManager) == 0x38, "SwfManager size mismatch");
-    static_assert(alignof(SwfManager) == 4, "SwfManager align mismatch");
-    static_assert(offsetof(SwfManager, m_menus) == 0x00, "SwfManager::m_menus");
-    static_assert(offsetof(SwfManager, m_menuStack) == 0x28, "SwfManager::m_menuStack");
-    static_assert(offsetof(SwfManager, m_needUnload) == 0x34, "SwfManager::m_needUnload");
-    static_assert(offsetof(SwfManager, m_isVideoPlayerLoaded) == 0x35, "SwfManager::m_isVideoPlayerLoaded");
-    static_assert(offsetof(TailProbe<SwfManager>, m_probe) == 0x36, "SwfManager dsize must be 54");
-}
-
-// Binary VA: 0x732ce0
-SwfManager *SwfManager::GetInstance()
-{
-    return reinterpret_cast<SwfManager *>(
-        static_cast<uintptr_t>(*reinterpret_cast<uint32_t *>(dword_20DDDC0 + 912)));
-}
-
-// Binary VA: 0x732d00
-SwfManager::SwfManager()
-    : m_menus{{nullptr, nullptr}, {nullptr, nullptr}, {nullptr, nullptr}, {nullptr, nullptr}, {nullptr, nullptr}}
-    , m_menuStack{nullptr, nullptr, nullptr}
-    , m_needUnload(false)
-    , m_isVideoPlayerLoaded(false)
-{
-}
-
-// Binary VA: 0x732e40 -> g4r_732e40 (non-virtual, zero vptr clash)
-SwfManager::~SwfManager()
-{
-    g4r_732e40(this);
-}
+// Note: SwfManager moved to Game/HUD/SwfManager.cpp (Stage 1 Wave 2A).
 
 // ============================================================================
 // 2. SideMissionManager

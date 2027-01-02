@@ -1,4 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
+#include "Game/HUD/GraphicHUD.h"
+#include <new>
 #include "VoxLegacyDecls.h"
 #include "Game/HUD/HudButtons.h"
 
@@ -617,6 +621,648 @@ void WeaponSelector::OpenMenu(const char *menuName, int category)
     int itemCount = sub_5B5830(GetPlayerProfileSingleton(), category);
     sub_7A08C0(GetMenuManagerSingleton(), const_cast<char *>(menuName), 1, itemCount, category, -1);
 }
+
+
+// ============================================================================
+// Moved verbatim from TU11_SwfHudAndMinimap.cpp (Stage 1 Wave 2A Move)
+// ============================================================================
+extern "C" void g4r_800f00(void);
+gameswf::Self * sub_7FA610(int a1, void *a2, int a3);
+gameswf::Self * sub_7FA710(int a1, int a2, int a3);
+gameswf::Self * sub_7FA7B0(void *a1, int a2, int a3);
+gameswf::Self * sub_7FA880(int a1, int a2);
+gameswf::Self * sub_7FF870(int a1, int a2, int a3);
+gameswf::Self * sub_8017D0(int *a1);
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F3B70  (binary VA: 0x7f3b70)
+// Original: sub_7F3B70
+// ----------------------------------------------------------------------------
+int sub_7F3B70(void *a1)
+{
+  reinterpret_cast<LevelUpButton *>(a1)->LevelUpButton::OnHide();
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F3EA0  (binary VA: 0x7f3ea0)
+// Original: sub_7F3EA0
+// ----------------------------------------------------------------------------
+int sub_7F3EA0(void *a1, int a2)
+{
+  reinterpret_cast<StepSlider *>(a1)->StepSlider::OnProcessTouch(a2);
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F3F10  (binary VA: 0x7f3f10)
+// Original: sub_7F3F10
+// ----------------------------------------------------------------------------
+int sub_7F3F10(void *a1)
+{
+  reinterpret_cast<ThrowButton *>(a1)->ThrowButton::updateFont();
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F3F30  (binary VA: 0x7f3f30)
+// Original: sub_7F3F30
+// ----------------------------------------------------------------------------
+int sub_7F3F30(void *a1)
+{
+  reinterpret_cast<ThrowButton *>(a1)->ThrowButton::OnShow();
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F3F70  (binary VA: 0x7f3f70)
+// Original: sub_7F3F70
+// ----------------------------------------------------------------------------
+void *sub_7F3F70(uint32_t *a1)
+{
+  reinterpret_cast<WeaponSelector *>(a1)->WeaponSelector::updateFont();
+  return a1;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F4950  (binary VA: 0x7f4950)
+// Original: sub_7F4950
+// ----------------------------------------------------------------------------
+int sub_7F4950(int a1)
+{
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7f4950)((uint32_t)a1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F4A90  (binary VA: 0x7f4a90)
+// Original: sub_7F4A90
+// ----------------------------------------------------------------------------
+void sub_7F4A90(void *a1)
+{
+  reinterpret_cast<SprintButton *>(a1)->SprintButton::Press();
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F4E50  (binary VA: 0x7f4e50)
+// Original: sub_7F4E50
+// ----------------------------------------------------------------------------
+int sub_7F4E50(void *a1, unsigned int a2)
+{
+  reinterpret_cast<WeaponSelector *>(a1)->WeaponSelector::OnProcessTouch(static_cast<int>(a2));
+  return static_cast<int>(a2);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F5F10  (binary VA: 0x7f5f10)
+// Original: sub_7F5F10
+// ----------------------------------------------------------------------------
+int sub_7F5F10(int a1)
+{
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7f5f10)((uint32_t)a1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F6FE0  (binary VA: 0x7f6fe0)
+// Original: sub_7F6FE0
+// ----------------------------------------------------------------------------
+int sub_7F6FE0(uint32_t *a1)
+{
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7f6fe0)((uint32_t)(uintptr_t)a1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F7340  (binary VA: 0x7f7340)
+// Original: sub_7F7340
+// ----------------------------------------------------------------------------
+int sub_7F7340(int a1, int a2)
+{
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_7f7340)((uint32_t)a1, (uint32_t)a2);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F7780  (binary VA: 0x7f7780)
+// Original: sub_7F7780
+// ----------------------------------------------------------------------------
+int sub_7F7780(void *a1)
+{
+  reinterpret_cast<LevelUpButton *>(a1)->LevelUpButton::OnShow();
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F7AA0  (binary VA: 0x7f7aa0)
+// Original: sub_7F7AA0
+// ----------------------------------------------------------------------------
+void sub_7F7AA0(uint32_t *a1)
+{
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_7f7aa0)((uint32_t)(uintptr_t)a1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F7D70  (binary VA: 0x7f7d70)
+// Original: sub_7F7D70
+// ----------------------------------------------------------------------------
+int sub_7F7D70(uint32_t *a1)
+{
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7f7d70)((uint32_t)(uintptr_t)a1);
+}
+
+
+
+// ============================================================================
+// ----------------------------------------------------------------------------
+// Function: sub_7F8520  (binary VA: 0x7f8520)
+// Original: sub_7F8520
+// ----------------------------------------------------------------------------
+int sub_7F8520(uint32_t *a1, int a2, int a3, int (**a4)(int), int a5, int a6, int a7, int a8, int a9)
+{
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_7f8520)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F89C0  (binary VA: 0x7f89c0)
+// Original: sub_7F89C0
+// ----------------------------------------------------------------------------
+int sub_7F89C0(int a1)
+{
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7f89c0)((uint32_t)a1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FA610  (binary VA: 0x7fa610)
+// Original: sub_7FA610
+// ----------------------------------------------------------------------------
+gameswf::Self * sub_7FA610(int a1, void *a2, int a3)
+{
+  return (gameswf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7fa610)((uint32_t)a3);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FA710  (binary VA: 0x7fa710)
+// Original: sub_7FA710
+// ----------------------------------------------------------------------------
+gameswf::Self * sub_7FA710(int a1, int a2, int a3)
+{
+  return (gameswf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7fa710)((uint32_t)a1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FA7B0  (binary VA: 0x7fa7b0)
+// Original: sub_7FA7B0
+// ----------------------------------------------------------------------------
+gameswf::Self * sub_7FA7B0(void *a1, int a2, int a3)
+{
+  (void)a2;
+  (void)a3;
+  static_cast<ParachuteButton *>(a1)->ParachuteButton::update(0);
+  return nullptr;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FA880  (binary VA: 0x7fa880)
+// Original: sub_7FA880
+// ----------------------------------------------------------------------------
+gameswf::Self * sub_7FA880(int a1, int a2)
+{
+  return (gameswf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_7fa880)((uint32_t)a1, (uint32_t)a2);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FAED0  (binary VA: 0x7faed0)
+// Original: sub_7FAED0
+// ----------------------------------------------------------------------------
+void sub_7FAED0(void *a1)
+{
+  reinterpret_cast<WeaponSelector *>(a1)->WeaponSelector::update(0);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FAF40  (binary VA: 0x7faf40)
+// Original: sub_7FAF40
+// ----------------------------------------------------------------------------
+int sub_7FAF40(uint32_t *a1)
+{
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7faf40)((uint32_t)(uintptr_t)a1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FCDB0  (binary VA: 0x7fcdb0)
+// Original: sub_7FCDB0
+// ----------------------------------------------------------------------------
+unsigned int sub_7FCDB0(uint32_t *a1)
+{
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7fcdb0)((uint32_t)(uintptr_t)a1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FCE70  (binary VA: 0x7fce70)
+// Original: sub_7FCE70
+// ----------------------------------------------------------------------------
+uint8_t * sub_7FCE70(uint32_t *a1)
+{
+  return (uint8_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7fce70)((uint32_t)(uintptr_t)a1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FCEE0  (binary VA: 0x7fcee0)
+// Original: sub_7FCEE0
+// ----------------------------------------------------------------------------
+unsigned int sub_7FCEE0(uint32_t *a1)
+{
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7fcee0)((uint32_t)(uintptr_t)a1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FCF70  (binary VA: 0x7fcf70)
+// Original: sub_7FCF70
+// ----------------------------------------------------------------------------
+uint32_t * sub_7FCF70(uint32_t *a1)
+{
+  reinterpret_cast<LevelUpButton *>(a1)->LevelUpButton::CheckShowOnHUDChange();
+  return a1;
+}
+
+// Address:   0x7fd910 (size: 125 bytes)
+// Symbol:    sub_7FD910
+// Demangled: sub_7FD910
+// ============================================================================
+int (**sub_7FD910(int a1, int a2, char *a3, int a4))(int)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) LevelUpButton(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      a3,
+      static_cast<EvVButton::ButtonType::Type>(a4));
+  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205AAF4));
+}
+// ----------------------------------------------------------------------------
+// Function: sub_7FD990  (binary VA: 0x7fd990)
+// Original: sub_7FD990
+// ----------------------------------------------------------------------------
+int sub_7FD990(int *a1)
+{
+  int v1;
+  int v2;
+  int v3;
+  int v5[4];
+
+  v1 = a1[3];
+  *((uint8_t *)a1 + 116) = 1;
+  if ( v1 != 0 )
+  {
+    v2 = *(uint32_t *)(v1 + 4);
+    if ( v2 != 0 )
+      G4_VCALL<void>(v2, 12, a1 + 6, 0, 0);
+  }
+  v3 = *a1;
+  a1[2] &= 0xFFFFFFFC;
+  (*(void (**)(int *))(v3 + 84))(a1);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)(v5) + 1, "is visible : No by code", (int)(uintptr_t)(v5));
+  return ((g4_std::string::Destroy((char *)v5 + 1)), (int)0);
+}
+
+// Address:   0x7ff7f0 (size: 124 bytes)
+// Symbol:    sub_7FF7F0
+// Demangled: sub_7FF7F0
+// ============================================================================
+int (**sub_7FF7F0(uint32_t *a1, int a2, char *a3, int a4))(int)
+{
+  new (a1) ParachuteButton(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      a3,
+      static_cast<EvVButton::ButtonType::Type>(a4));
+  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205AC74));
+}
+// ----------------------------------------------------------------------------
+// Function: sub_7FF870  (binary VA: 0x7ff870)
+// Original: sub_7FF870
+// ----------------------------------------------------------------------------
+gameswf::Self * sub_7FF870(int a1, int a2, int a3)
+{
+  return (gameswf::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7ff870)((uint32_t)a1);
+}
+
+
+
+// ============================================================================
+// Address:   0x7ffa70 (size: 103 bytes)
+// Symbol:    sub_7FFA70
+// Demangled: sub_7FFA70
+// ============================================================================
+int (**sub_7FFA70(uint32_t *a1, void *a2, char *a3))(int)
+{
+  new (a1) Radio(static_cast<GraphicHUD *>(a2), a3);
+  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205AD74));
+}
+// ----------------------------------------------------------------------------
+// Function: sub_800F00  (binary VA: 0x800f00)
+// Original: sub_800F00
+// ----------------------------------------------------------------------------
+int sub_800F00(uint32_t *a1, int a2, char *a3, int a4)
+{
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_800f00)((uint32_t)(uintptr_t)a1, (uint32_t)a2, (uint32_t)(uintptr_t)a3, (uint32_t)a4);
+}
+
+
+
+// ============================================================================
+// Address:   0x800fa0 (size: 122 bytes)
+// Symbol:    sub_800FA0
+// Demangled: sub_800FA0
+// ============================================================================
+int (**sub_800FA0(int a1, int a2, char *a3, int a4, char a5))(int)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) SprintButton(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      a3,
+      static_cast<EvVButton::ButtonType::Type>(a4),
+      a5 != 0);
+  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205B174));
+}
+// ----------------------------------------------------------------------------
+// Function: sub_801330  (binary VA: 0x801330)
+// Original: sub_801330
+// ----------------------------------------------------------------------------
+int sub_801330(uint32_t *a1, int a2, char *a3, int a4, char a5)
+{
+  new (a1) ThrowButton(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      a3,
+      static_cast<EvVButton::ButtonType::Type>(a4),
+      a5 != 0);
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_801620  (binary VA: 0x801620)
+// Original: sub_801620
+// ----------------------------------------------------------------------------
+int sub_801620(void *a1, void *a2, char *a3)
+{
+  new (a1) WeaponSelector(
+      static_cast<GraphicHUD *>(a2), a3);
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_8016C0  (binary VA: 0x8016c0)
+// Original: sub_8016C0
+// ----------------------------------------------------------------------------
+int sub_8016C0(int a1, int a2)
+{
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_8016c0)((uint32_t)a1, (uint32_t)a2);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_8017D0  (binary VA: 0x8017d0)
+// Original: sub_8017D0
+// ----------------------------------------------------------------------------
+gameswf::Self * sub_8017D0(int *a1)
+{
+  gameswf::Self *result;
+
+  result = (gameswf::Self *)G4_VCALL<int>(a1, 40);
+  if ( (uint8_t)(uintptr_t)(result) == 0 )
+  {
+    result = (gameswf::Self *)a1[26];
+    if ( result != nullptr )
+    {
+      result = (gameswf::Self *)sub_5B1A00((const void *)(uintptr_t)(a1[26]));
+      if ( (uint8_t)(uintptr_t)(result) != 0 )
+        return sub_7FA880((int)(uintptr_t)(a1), (int)(uintptr_t)(a1));
+    }
+  }
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_801830  (binary VA: 0x801830)
+// Original: sub_801830
+// ----------------------------------------------------------------------------
+void sub_801830(void *a1, char *a2, int a3)
+{
+  static_cast<WeaponSelector *>(a1)->WeaponSelector::OpenMenu(a2, a3);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_801A50  (binary VA: 0x801a50)
+// Original: sub_801A50
+// ----------------------------------------------------------------------------
+void sub_801A50(int a1)
+{
+  reinterpret_cast<void (*)(uint32_t)>(&g4r_801a50)((uint32_t)a1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_80CE70  (binary VA: 0x80ce70)
+// Original: sub_80CE70
+// ----------------------------------------------------------------------------
+int sub_80CE70(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, float a19, int a20, float a21, int a22, float a23)
+{
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_80ce70)((uint32_t)a1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_80D0D0  (binary VA: 0x80d0d0)
+// Original: sub_80D0D0
+// ----------------------------------------------------------------------------
+int sub_80D0D0(int a1, int a2, char *a3, int a4, char a5)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) StepSlider(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      a3,
+      static_cast<EvVButton::ButtonType::Type>(a4),
+      a5 != 0);
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_80DAC0  (binary VA: 0x80dac0)
+// Original: sub_80DAC0
+// ----------------------------------------------------------------------------
+void sub_80DAC0(uint32_t *a1)
+{
+  auto *self = reinterpret_cast<Radio *>(a1);
+  self->Radio::~Radio();
+  opDelete(self);
+}
+
+// Address:   0x80dc60 (size: 34 bytes)
+// Symbol:    sub_80DC60
+// Demangled: sub_80DC60
+// ============================================================================
+int (**sub_80DC60(uint32_t *a1))(int)
+{
+  reinterpret_cast<Radio *>(a1)->Radio::~Radio();
+  return nullptr;
+}
+
+
+// ============================================================================
+// Address:   0x80dc90 (size: 34 bytes)
+// Symbol:    sub_80DC90
+// Demangled: sub_80DC90
+// ============================================================================
+int (**sub_80DC90(uint32_t *a1))(int)
+{
+  reinterpret_cast<WeaponSelector *>(a1)->WeaponSelector::~WeaponSelector();
+  return nullptr;
+}
+// ----------------------------------------------------------------------------
+// Function: sub_80DD10  (binary VA: 0x80dd10)
+// Original: sub_80DD10
+// ----------------------------------------------------------------------------
+void sub_80DD10(uint32_t *a1)
+{
+  auto *self = reinterpret_cast<WeaponSelector *>(a1);
+  self->WeaponSelector::~WeaponSelector();
+  opDelete(self);
+}
+
+// Address:   0x80dee0 (size: 34 bytes)
+// Symbol:    sub_80DEE0
+// Demangled: sub_80DEE0
+// ============================================================================
+int (**sub_80DEE0(uint32_t *a1))(int)
+{
+  reinterpret_cast<SprintButton *>(a1)->SprintButton::~SprintButton();
+  return nullptr;
+}
+// ----------------------------------------------------------------------------
+// Function: sub_80DF70  (binary VA: 0x80df70)
+// Original: sub_80DF70
+// ----------------------------------------------------------------------------
+void sub_80DF70(uint32_t *a1)
+{
+  auto *self = reinterpret_cast<ParachuteButton *>(a1);
+  self->ParachuteButton::~ParachuteButton();
+  opDelete(self);
+}
+
+
+
+// ============================================================================
+// Address:   0x80dfc0 (size: 34 bytes)
+// Symbol:    sub_80DFC0
+// Demangled: sub_80DFC0
+// ============================================================================
+int (**sub_80DFC0(uint32_t *a1))(int)
+{
+  reinterpret_cast<SocialButton *>(a1)->SocialButton::~SocialButton();
+  return nullptr;
+}
+
+
+// ============================================================================
+// Address:   0x80e020 (size: 34 bytes)
+// Symbol:    sub_80E020
+// Demangled: sub_80E020
+// ============================================================================
+int (**sub_80E020(uint32_t *a1))(int)
+{
+  reinterpret_cast<ParachuteButton *>(a1)->ParachuteButton::~ParachuteButton();
+  return nullptr;
+}
+
+
+// ============================================================================
+// Address:   0x80e050 (size: 34 bytes)
+// Symbol:    sub_80E050
+// Demangled: sub_80E050
+// ============================================================================
+int (**sub_80E050(uint32_t *a1))(int)
+{
+  reinterpret_cast<LevelUpButton *>(a1)->LevelUpButton::~LevelUpButton();
+  return nullptr;
+}
+
+
+// ============================================================================
+// ----------------------------------------------------------------------------
+// Function: sub_80E130  (binary VA: 0x80e130)
+// Original: sub_80E130
+// ----------------------------------------------------------------------------
+void sub_80E130(uint32_t *a1)
+{
+  auto *self = reinterpret_cast<LevelUpButton *>(a1);
+  self->LevelUpButton::~LevelUpButton();
+  opDelete(self);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_80E180  (binary VA: 0x80e180)
+// Original: sub_80E180
+// ----------------------------------------------------------------------------
+void sub_80E180(uint32_t *a1)
+{
+  auto *self = reinterpret_cast<SocialButton *>(a1);
+  self->SocialButton::~SocialButton();
+  opDelete(self);
+}
+
+// Address:   0x80e220 (size: 122 bytes)
+// Symbol:    sub_80E220
+// Demangled: sub_80E220
+// ============================================================================
+int (**sub_80E220(uint32_t *a1))(int)
+{
+  reinterpret_cast<ThrowButton *>(a1)->ThrowButton::~ThrowButton();
+  return nullptr;
+}
+
+
+// ============================================================================
+// Address:   0x80e2a0 (size: 107 bytes)
+// Symbol:    sub_80E2A0
+// Demangled: sub_80E2A0
+// ============================================================================
+int (**sub_80E2A0(uint32_t *a1))(int)
+{
+  reinterpret_cast<StepSlider *>(a1)->StepSlider::~StepSlider();
+  return nullptr;
+}
+// ----------------------------------------------------------------------------
+// Function: sub_80E310  (binary VA: 0x80e310)
+// Original: sub_80E310
+// ----------------------------------------------------------------------------
+void sub_80E310(uint32_t *a1)
+{
+  auto *self = reinterpret_cast<SprintButton *>(a1);
+  self->SprintButton::~SprintButton();
+  opDelete(self);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_80E360  (binary VA: 0x80e360)
+// Original: sub_80E360
+// ----------------------------------------------------------------------------
+void sub_80E360(uint32_t *a1)
+{
+  auto *self = reinterpret_cast<StepSlider *>(a1);
+  self->StepSlider::~StepSlider();
+  opDelete(self);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_80E490  (binary VA: 0x80e490)
+// Original: sub_80E490
+// ----------------------------------------------------------------------------
+void sub_80E490(uint32_t *a1)
+{
+  auto *self = reinterpret_cast<ThrowButton *>(a1);
+  self->ThrowButton::~ThrowButton();
+  opDelete(self);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_80F040  (binary VA: 0x80f040)
+// Original: sub_80F040
+// ----------------------------------------------------------------------------
+int sub_80F040(uint32_t *a1, int a2)
+{
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_80f040)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
+}
+
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
 #include "Core/Utils/G4VtableBind.h"

@@ -11,7 +11,6 @@
 extern "C" int32_t g4r_5eca40(void *g4p_a1);
 extern "C" int32_t g4r_6020a0(void *g4p_a1, int32_t g4p_a2, uint32_t *g4p_a3);
 extern "C" int32_t g4r_7b6610(void *g4p_a1);
-extern "C" void g4r_812060(uint32_t *g4p_a1, void *g4p_a2);
 
 namespace {
 
@@ -38,27 +37,6 @@ void registerXmlStringProp(WorldPart *self, const char *name, G4CowStringSlot &f
         &field,
         &emptyStr);
     g4_std::string::Destroy(&emptyStr);
-}
-
-void destroySwfMinimapEntries(G4VectorRaw &vec)
-{
-    char *cur = static_cast<char *>(vec.m_start);
-    char *const end = static_cast<char *>(vec.m_finish);
-    while (cur != end)
-    {
-        sub_5F76C0(reinterpret_cast<uint32_t *>(cur + 40), 0);
-        gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(cur));
-        cur += 52;
-    }
-}
-
-void freeSwfMinimapVector(G4VectorRaw &vec)
-{
-    destroySwfMinimapEntries(vec);
-    if (vec.m_start != nullptr)
-    {
-        opDelete(vec.m_start);
-    }
 }
 
 } // namespace
@@ -325,82 +303,8 @@ bool MediaPlayerAndroid::isFinish()
     return true;
 }
 
-// ============================================================================
-// IGraphicHUD / GraphicHUD / SwfMinimapHud
-// ============================================================================
-
-void IGraphicHUD::VerifyLayout()
-{
-    static_assert(sizeof(G4Rectf) == 0x10, "G4Rectf size mismatch");
-    static_assert(alignof(G4Rectf) == 4, "G4Rectf align mismatch");
-    static_assert(sizeof(IGraphicHUD) == 0x04, "IGraphicHUD size mismatch");
-    static_assert(alignof(IGraphicHUD) == 4, "IGraphicHUD align mismatch");
-}
-
-// Binary VA: 0x818810 (D1) / 0x818b00 (D0)
-IGraphicHUD::~IGraphicHUD()
-{
-}
-
-void GraphicHUD::VerifyLayout()
-{
-    static_assert(sizeof(GraphicHUD) == 0x08, "GraphicHUD size mismatch");
-    static_assert(alignof(GraphicHUD) == 4, "GraphicHUD align mismatch");
-    static_assert(offsetof(GraphicHUD, m_impl) == 0x04, "GraphicHUD::m_impl offset mismatch");
-}
-
-// Binary VA: 0x801ba0
-GraphicHUD::GraphicHUD(IGraphicHUD *impl)
-    : m_impl(impl)
-{
-}
-
-// Binary VA: 0x7f3fe0 (D1) / 0x7f4190 (D0)
-GraphicHUD::~GraphicHUD()
-{
-}
-
-void SwfMinimapHud::VerifyLayout()
-{
-    static_assert(sizeof(G4SwfCharHandleRaw) == 0x24, "G4SwfCharHandleRaw size mismatch");
-    static_assert(alignof(G4SwfCharHandleRaw) == 4, "G4SwfCharHandleRaw align mismatch");
-    static_assert(sizeof(G4SwfMinimapPool) == 0x34, "G4SwfMinimapPool size mismatch");
-    static_assert(alignof(G4SwfMinimapPool) == 4, "G4SwfMinimapPool align mismatch");
-    static_assert(sizeof(SwfMinimapHud) == 0x94, "SwfMinimapHud size mismatch");
-    static_assert(alignof(SwfMinimapHud) == 4, "SwfMinimapHud align mismatch");
-    static_assert(offsetof(SwfMinimapHud, m_iconPool0) == 0x04, "SwfMinimapHud::m_iconPool0 offset mismatch");
-    static_assert(offsetof(SwfMinimapHud, m_iconPool1) == 0x38, "SwfMinimapHud::m_iconPool1 offset mismatch");
-    static_assert(offsetof(SwfMinimapHud, m_graphicHud) == 0x6c, "SwfMinimapHud::m_graphicHud offset mismatch");
-    static_assert(offsetof(SwfMinimapHud, m_rootHandle) == 0x70, "SwfMinimapHud::m_rootHandle offset mismatch");
-}
-
-// Binary VA: 0x812060 [g4r]
-SwfMinimapHud::SwfMinimapHud(IGraphicHUD *hud)
-{
-    uint32_t *const words = reinterpret_cast<uint32_t *>(this);
-    const uint32_t savedVptr = words[0];
-
-    g4r_812060(words, hud);
-
-    words[0] = savedVptr;
-}
-
-// Binary VA: 0x80e610 (D1) / 0x80e760 (D0)
-SwfMinimapHud::~SwfMinimapHud()
-{
-    destroySwfMinimapEntries(m_iconPool0.m_entries);
-    m_iconPool0.m_entries.m_finish = m_iconPool0.m_entries.m_start;
-
-    destroySwfMinimapEntries(m_iconPool1.m_entries);
-    m_iconPool1.m_entries.m_finish = m_iconPool1.m_entries.m_start;
-
-    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&m_rootHandle));
-    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&m_iconPool1.m_container));
-    freeSwfMinimapVector(m_iconPool1.m_entries);
-
-    gameswf::CharacterHandle::Destroy(reinterpret_cast<gameswf::CharacterHandle::Self *>(&m_iconPool0.m_container));
-    freeSwfMinimapVector(m_iconPool0.m_entries);
-}
+// Note: IGraphicHUD, GraphicHUD, and SwfMinimapHud moved to
+// Game/HUD/GraphicHUD.cpp and Game/HUD/SwfMinimapHud.cpp (Stage 1 Wave 2A).
 
 // ============================================================================
 // VFX
@@ -479,9 +383,6 @@ G4_BIND_VTABLE(off_204A724, _ZTV9WorldPart, 36); // [ZTV] 0x204a724
 G4_BIND_VTABLE(off_204A738, _ZTVN6glitch5scene21IOnBatchEventCallbackE, 8); // [ZTV] 0x204a738
 G4_BIND_VTABLE(off_204A750, _ZTV20OnBatchEventCallback, 8); // [ZTV] 0x204a750
 G4_BIND_VTABLE(off_205A260, _ZTV3VFX, 8); // [ZTV] 0x205a260
-G4_BIND_VTABLE(off_205B208, _ZTV13SwfMinimapHud, 8); // [ZTV] 0x205b208
-G4_BIND_VTABLE(off_205B428, _ZTV10GraphicHUD, 8); // [ZTV] 0x205b428
-G4_BIND_VTABLE(off_205B6A8, _ZTV11IGraphicHUD, 8); // [ZTV] 0x205b6a8
 G4_BIND_VTABLE(off_206B1D8, _ZTV18MediaPlayerAndroid, 8); // [ZTV] 0x206b1d8
-// Bound 10 in-TU GlobalSymbols off_XXXX aliases
+// Bound 7 in-TU GlobalSymbols off_XXXX aliases
 // === P3A_VTABLE_BIND_END ===

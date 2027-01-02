@@ -1,8 +1,12 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
+#include "Game/HUD/GraphicHUD.h"
+#include <new>
 #include "Core/XmlData/XmlDataSchemas.h"
 #include "Game/Character/WantedLevelManager.h"
 #include "Game/HUD/HudWidgets.h"
-#include "Game/HUD/Wave30SwfSubclasses.h"
+#include "Game/HUD/SwfHud.h"
 
 #include <cstring>
 #include <new>
@@ -255,6 +259,332 @@ void ProgressButton::OnProcessTouchRelease(int touchId)
     (void)touchId;
     postProgressButtonEvent(2u, static_cast<int32_t>(m_buttonType), m_touchDurationMs, m_extraParam);
 }
+
+
+// ============================================================================
+// Moved verbatim from TU11_SwfHudAndMinimap.cpp (Stage 1 Wave 2A Move)
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F3F50  (binary VA: 0x7f3f50)
+// Original: sub_7F3F50
+// ----------------------------------------------------------------------------
+int sub_7F3F50(void *a1)
+{
+  reinterpret_cast<WantedMeter *>(a1)->WantedMeter::CheckShowOnHUDChange();
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F6520  (binary VA: 0x7f6520)
+// Original: sub_7F6520
+// ----------------------------------------------------------------------------
+int sub_7F6520(void *a1)
+{
+  reinterpret_cast<WantedMeter *>(a1)->WantedMeter::update(0);
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F6A40  (binary VA: 0x7f6a40)
+// Original: sub_7F6A40
+// ----------------------------------------------------------------------------
+int sub_7F6A40(uint32_t *a1)
+{
+  reinterpret_cast<ProgressButton *>(a1)->ProgressButton::OnProcessTouchRelease(0);
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F7520  (binary VA: 0x7f7520)
+// Original: sub_7F7520
+// ----------------------------------------------------------------------------
+int sub_7F7520(uint32_t *a1, int a2)
+{
+  reinterpret_cast<ProgressButton *>(a1)->ProgressButton::update(a2);
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FD190  (binary VA: 0x7fd190)
+// Original: sub_7FD190
+// ----------------------------------------------------------------------------
+int sub_7FD190(int *a1)
+{
+  reinterpret_cast<WantedMeter *>(a1)->WantedMeter::Poke();
+  return 0;
+}
+
+// Address:   0x7ff910 (size: 118 bytes)
+// Symbol:    sub_7FF910
+// Demangled: sub_7FF910
+// ============================================================================
+int (**sub_7FF910(uint32_t *a1, int a2, char *a3, int a4, char a5))(int)
+{
+  new (a1) ProgressButton(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      a3,
+      static_cast<EvVButton::ButtonType::Type>(a4),
+      a5 != 0);
+  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205ACF4));
+}
+// ----------------------------------------------------------------------------
+// Function: sub_7FF990  (binary VA: 0x7ff990)
+// Original: sub_7FF990
+// ----------------------------------------------------------------------------
+int sub_7FF990(void *a1_raw, int a2)
+{
+  uint8_t *a1 = static_cast<uint8_t *>(a1_raw);
+  int result;
+
+  result = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
+  if ( result != 0 )
+    return G4_VCALL<int>(result, 40, "value", (float)a2, a1 + 24, "progress");
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FFA00  (binary VA: 0x7ffa00)
+// Original: sub_7FFA00
+// ----------------------------------------------------------------------------
+int sub_7FFA00(int a1)
+{
+  int v1;
+
+  v1 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
+  if ( v1 != 0 )
+    return G4_VCALL<int>(v1, 76, "value", a1 + 24, "progress", 0);
+  else
+    return -1;
+}
+
+
+
+// ============================================================================
+// Address:   0x800d60 (size: 96 bytes)
+// Symbol:    sub_800D60
+// Demangled: sub_800D60
+// ============================================================================
+int (**sub_800D60(uint32_t *a1, void *a2, char *a3))(int)
+{
+  new (a1) SlideSelector(static_cast<GraphicHUD *>(a2), a3);
+  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205AEF4));
+}
+
+
+// ============================================================================
+// Address:   0x800dc0 (size: 99 bytes)
+// Symbol:    sub_800DC0
+// Demangled: sub_800DC0
+// ============================================================================
+int (**sub_800DC0(uint32_t *a1, void *a2, char *a3, char a4, char a5, uint8_t a6))(int)
+{
+  new (a1) SniperHUD(
+      static_cast<GraphicHUD *>(a2), a3, a4 != 0, a5 != 0, a6 != 0);
+  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205AF74));
+}
+
+
+// ============================================================================
+// Address:   0x800e30 (size: 96 bytes)
+// Symbol:    sub_800E30
+// Demangled: sub_800E30
+// ============================================================================
+int (**sub_800E30(uint32_t *a1, void *a2, char *a3))(int)
+{
+  new (a1) SniperZoom(static_cast<GraphicHUD *>(a2), a3);
+  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205AFF4));
+}
+
+
+// ============================================================================
+// Address:   0x800e90 (size: 100 bytes)
+// Symbol:    sub_800E90
+// Demangled: sub_800E90
+// ============================================================================
+int (**sub_800E90(void *a1, void *a2, char *a3))(int)
+{
+  new (a1) SniperCrosshair(
+      static_cast<GraphicHUD *>(a2), a3);
+  return (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_205B074));
+}
+// ----------------------------------------------------------------------------
+// Function: sub_801520  (binary VA: 0x801520)
+// Original: sub_801520
+// ----------------------------------------------------------------------------
+int sub_801520(uint32_t *a1, void *a2, char *a3)
+{
+  new (a1) WantedMeter(static_cast<GraphicHUD *>(a2), a3);
+  return dword_20D94A0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_8015A0  (binary VA: 0x8015a0)
+// Original: sub_8015A0
+// ----------------------------------------------------------------------------
+int sub_8015A0(int a1, uint8_t a2)
+{
+  int result;
+
+  result = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
+  if ( result != 0 )
+    return G4_VCALL<int>(result, 40, "frozen", (float)((float)0 * 65536.0) + (float)a2, a1 + 24, 0);
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_80C950  (binary VA: 0x80c950)
+// Original: sub_80C950
+// ----------------------------------------------------------------------------
+int sub_80C950(int a1)
+{
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_80c950)((uint32_t)a1);
+}
+
+// Address:   0x80d8f0 (size: 73 bytes)
+// Symbol:    sub_80D8F0
+// Demangled: sub_80D8F0
+// ============================================================================
+int (**sub_80D8F0(uint32_t *a1))(int)
+{
+  reinterpret_cast<WantedMeter *>(a1)->WantedMeter::~WantedMeter();
+  return nullptr;
+}
+
+
+// ============================================================================
+// Address:   0x80d940 (size: 34 bytes)
+// Symbol:    sub_80D940
+// Demangled: sub_80D940
+// ============================================================================
+int (**sub_80D940(uint32_t *a1))(int)
+{
+  reinterpret_cast<SniperHUD *>(a1)->SniperHUD::~SniperHUD();
+  return nullptr;
+}
+
+
+// ============================================================================
+// Address:   0x80d970 (size: 34 bytes)
+// Symbol:    sub_80D970
+// Demangled: sub_80D970
+// ============================================================================
+int (**sub_80D970(uint32_t *a1))(int)
+{
+  reinterpret_cast<SlideSelector *>(a1)->SlideSelector::~SlideSelector();
+  return nullptr;
+}
+
+
+// ============================================================================
+// ----------------------------------------------------------------------------
+// Function: sub_80DA70  (binary VA: 0x80da70)
+// Original: sub_80DA70
+// ----------------------------------------------------------------------------
+void sub_80DA70(uint32_t *a1)
+{
+  auto *self = reinterpret_cast<SniperCrosshair *>(a1);
+  self->SniperCrosshair::~SniperCrosshair();
+  opDelete(self);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_80DB60  (binary VA: 0x80db60)
+// Original: sub_80DB60
+// ----------------------------------------------------------------------------
+void sub_80DB60(uint32_t *a1)
+{
+  auto *self = reinterpret_cast<SniperHUD *>(a1);
+  self->SniperHUD::~SniperHUD();
+  opDelete(self);
+}
+
+
+
+// ============================================================================
+// Address:   0x80dbb0 (size: 34 bytes)
+// Symbol:    sub_80DBB0
+// Demangled: sub_80DBB0
+// ============================================================================
+int (**sub_80DBB0(uint32_t *a1))(int)
+{
+  reinterpret_cast<SniperCrosshair *>(a1)->SniperCrosshair::~SniperCrosshair();
+  return nullptr;
+}
+
+
+// ============================================================================
+// Address:   0x80dbe0 (size: 34 bytes)
+// Symbol:    sub_80DBE0
+// Demangled: sub_80DBE0
+// ============================================================================
+int (**sub_80DBE0(uint32_t *a1))(int)
+{
+  reinterpret_cast<SniperZoom *>(a1)->SniperZoom::~SniperZoom();
+  return nullptr;
+}
+// ----------------------------------------------------------------------------
+// Function: sub_80DC10  (binary VA: 0x80dc10)
+// Original: sub_80DC10
+// ----------------------------------------------------------------------------
+void sub_80DC10(uint32_t *a1)
+{
+  auto *self = reinterpret_cast<SniperZoom *>(a1);
+  self->SniperZoom::~SniperZoom();
+  opDelete(self);
+}
+
+
+
+// ============================================================================
+// ----------------------------------------------------------------------------
+// Function: sub_80DCC0  (binary VA: 0x80dcc0)
+// Original: sub_80DCC0
+// ----------------------------------------------------------------------------
+void sub_80DCC0(uint32_t *a1)
+{
+  auto *self = reinterpret_cast<SlideSelector *>(a1);
+  self->SlideSelector::~SlideSelector();
+  opDelete(self);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_80DF10  (binary VA: 0x80df10)
+// Original: sub_80DF10
+// ----------------------------------------------------------------------------
+void sub_80DF10(uint32_t *a1)
+{
+  auto *self = reinterpret_cast<WantedMeter *>(a1);
+  self->WantedMeter::~WantedMeter();
+  opDelete(self);
+}
+
+// Address:   0x80dff0 (size: 34 bytes)
+// Symbol:    sub_80DFF0
+// Demangled: sub_80DFF0
+// ============================================================================
+int (**sub_80DFF0(uint32_t *a1))(int)
+{
+  reinterpret_cast<ProgressButton *>(a1)->ProgressButton::~ProgressButton();
+  return nullptr;
+}
+
+
+// ============================================================================
+// ----------------------------------------------------------------------------
+// Function: sub_80E1D0  (binary VA: 0x80e1d0)
+// Original: sub_80E1D0
+// ----------------------------------------------------------------------------
+void sub_80E1D0(uint32_t *a1)
+{
+  auto *self = reinterpret_cast<ProgressButton *>(a1);
+  self->ProgressButton::~ProgressButton();
+  opDelete(self);
+}
+
+
+
+// ============================================================================
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
 #include "Core/Utils/G4VtableBind.h"

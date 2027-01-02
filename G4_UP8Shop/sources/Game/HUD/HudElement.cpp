@@ -1,4 +1,8 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
+#include "Game/HUD/GraphicHUD.h"
+#include <new>
 #include "Game/HUD/HudElement.h"
 
 #include <cstring>
@@ -480,6 +484,846 @@ void HudElement::AttachObject(LevelObject *obj)
 {
     g4r_80edd0(this, obj);
 }
+
+
+// ============================================================================
+// Moved verbatim from TU11_SwfHudAndMinimap.cpp (Stage 1 Wave 2A Move)
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Function: nullsub_266  (binary VA: 0x7f3b38)
+// Original: nullsub_266
+// ----------------------------------------------------------------------------
+void nullsub_266()
+{
+  ;
+}
+
+// ----------------------------------------------------------------------------
+// Function: nullsub_267  (binary VA: 0x7f3b48)
+// Original: nullsub_267
+// ----------------------------------------------------------------------------
+void nullsub_267()
+{
+  ;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F3B50  (binary VA: 0x7f3b50)
+// Original: HudElement::lock(bool)
+// ----------------------------------------------------------------------------
+int sub_7F3B50(int a1, char a2)
+{
+  reinterpret_cast<HudElement *>(static_cast<uintptr_t>(a1))->HudElement::lock(a2 != 0);
+  return a1;
+}
+
+// ----------------------------------------------------------------------------
+// Function: nullsub_268  (binary VA: 0x7f4008)
+// Original: nullsub_268
+// ----------------------------------------------------------------------------
+void nullsub_268()
+{
+  ;
+}
+
+// ----------------------------------------------------------------------------
+// Function: nullsub_269  (binary VA: 0x7f4018)
+// Original: nullsub_269
+// ----------------------------------------------------------------------------
+void nullsub_269()
+{
+  ;
+}
+
+// ----------------------------------------------------------------------------
+// Function: nullsub_270  (binary VA: 0x7f4028)
+// Original: nullsub_270
+// ----------------------------------------------------------------------------
+void nullsub_270()
+{
+  ;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F60A0  (binary VA: 0x7f60a0)
+// Original: HudElement::HudElement(GraphicHUD*, const char*, bool, nullptr, bool, bool) [constprop]
+// ----------------------------------------------------------------------------
+char * sub_7F60A0(int a1, int a2, char *src, char a4, char a5, char *a6)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) HudElement(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      src,
+      a4 != 0,
+      nullptr,
+      a5 != 0,
+      (reinterpret_cast<uintptr_t>(a6) & 0xFFu) != 0);
+  return nullptr;
+}
+
+
+
+// ============================================================================
+// ----------------------------------------------------------------------------
+// Function: sub_7F6410  (binary VA: 0x7f6410)
+// Original: non-virtual thunk to HudElement::processTouchRelease(int)
+// ----------------------------------------------------------------------------
+int sub_7F6410(int a1, int a2)
+{
+  reinterpret_cast<HudElement *>(static_cast<uintptr_t>(a1) - 4u)->HudElement::processTouchRelease(a2);
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F6420  (binary VA: 0x7f6420)
+// Original: HudElement::processTouchRelease(int)
+// ----------------------------------------------------------------------------
+int sub_7F6420(int *a1, int a2)
+{
+  reinterpret_cast<HudElement *>(a1)->HudElement::processTouchRelease(a2);
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F8910  (binary VA: 0x7f8910)
+// Original: sub_7F8910
+// ----------------------------------------------------------------------------
+bool sub_7F8910()
+{
+  int *v0;
+  int v1;
+  bool result;
+
+  if ( byte_20D4980 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
+  {
+    sub_82DAB0(&dword_20D49A0);
+    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
+    __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
+  }
+  v0 = nullptr;
+  if ( byte_20D49A8 == 0 )
+    v0 = (int *)(&dword_20D49A0);
+  v1 = *(uint32_t *)(v0[3] + 112);
+  result = false;
+  if ( v1 != 0 )
+    return (*(uint8_t *)(v1 + 58) & 0x20) != 0;
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FC920  (binary VA: 0x7fc920)
+// Original: HudElement::HudElement(GraphicHUD*, const char*, bool, const char*, bool, bool)
+// ----------------------------------------------------------------------------
+char * sub_7FC920(int a1, int a2, char *src, char a4, void *a5, char a6, char *a7)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) HudElement(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      src,
+      a4 != 0,
+      reinterpret_cast<const char *>(a5),
+      a6 != 0,
+      (reinterpret_cast<uintptr_t>(a7) & 0xFFu) != 0);
+  return nullptr;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FCB30  (binary VA: 0x7fcb30)
+// Original: HudElement::SetAlpha(float)
+// ----------------------------------------------------------------------------
+void sub_7FCB30(int a1, int a2)
+{
+  reinterpret_cast<HudElement *>(static_cast<uintptr_t>(a1))->HudElement::SetAlpha(COERCE_FLOAT(a2));
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FCB80  (binary VA: 0x7fcb80)
+// Original: HudElement::blink(bool, bool)
+// ----------------------------------------------------------------------------
+int sub_7FCB80(uint32_t *a1, uint8_t a2, uint8_t a3)
+{
+  reinterpret_cast<HudElement *>(a1)->HudElement::blink(a2 != 0, a3 != 0);
+  return a2;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FCBE0  (binary VA: 0x7fcbe0)
+// Original: HudElement::hide()
+// ----------------------------------------------------------------------------
+int sub_7FCBE0(int *a1)
+{
+  reinterpret_cast<HudElement *>(a1)->HudElement::hide();
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FCC60  (binary VA: 0x7fcc60)
+// Original: HudElement::show()
+// ----------------------------------------------------------------------------
+unsigned int sub_7FCC60(uint32_t *a1)
+{
+  reinterpret_cast<HudElement *>(a1)->HudElement::show();
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FD3D0  (binary VA: 0x7fd3d0)
+// Original: HudElement::GetCurrentPosition(int, int) const
+// ----------------------------------------------------------------------------
+int sub_7FD3D0(int a1, int a2, int a3, int a4)
+{
+  G4Vector2i pos = reinterpret_cast<const HudElement *>(static_cast<uintptr_t>(a2))->HudElement::GetCurrentPosition(a3, a4);
+  std::memcpy(reinterpret_cast<void *>(static_cast<uintptr_t>(a1)), &pos, sizeof(pos));
+  return a1;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FD410  (binary VA: 0x7fd410)
+// Original: HudElement::SetCurrentPosition(int, int)
+// ----------------------------------------------------------------------------
+int sub_7FD410(uint32_t *a1, int a2, int a3)
+{
+  reinterpret_cast<HudElement *>(a1)->HudElement::SetCurrentPosition(a2, a3);
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FD4D0  (binary VA: 0x7fd4d0)
+// Original: HudElement::ResetPositionToDefault()
+// ----------------------------------------------------------------------------
+int sub_7FD4D0(uint32_t *a1)
+{
+  reinterpret_cast<HudElement *>(a1)->HudElement::ResetPositionToDefault();
+  return static_cast<int>(reinterpret_cast<uintptr_t>(a1));
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FD530  (binary VA: 0x7fd530)
+// Original: HudElement::ShowHighlight()
+// ----------------------------------------------------------------------------
+int sub_7FD530(uint32_t *a1)
+{
+  reinterpret_cast<HudElement *>(a1)->HudElement::ShowHighlight();
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FD590  (binary VA: 0x7fd590)
+// Original: non-virtual thunk to HudElement::processTouch(int)
+// ----------------------------------------------------------------------------
+int sub_7FD590(int a1, int a2)
+{
+  reinterpret_cast<HudElement *>(static_cast<uintptr_t>(a1) - 4u)->HudElement::processTouch(a2);
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FD5A0  (binary VA: 0x7fd5a0)
+// Original: HudElement::processTouch(int)
+// ----------------------------------------------------------------------------
+int sub_7FD5A0(uint32_t *a1, int a2)
+{
+  reinterpret_cast<HudElement *>(a1)->HudElement::processTouch(a2);
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FD660  (binary VA: 0x7fd660)
+// Original: HudElement::HideHighlight()
+// ----------------------------------------------------------------------------
+int sub_7FD660(uint32_t *a1)
+{
+  reinterpret_cast<HudElement *>(a1)->HudElement::HideHighlight();
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FD6C0  (binary VA: 0x7fd6c0)
+// Original: HudElement::Blink()
+// ----------------------------------------------------------------------------
+int sub_7FD6C0(uint32_t *a1)
+{
+  reinterpret_cast<HudElement *>(a1)->HudElement::Blink();
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FD720  (binary VA: 0x7fd720)
+// Original: HudElement::SetFeatureId(int)
+// ----------------------------------------------------------------------------
+int sub_7FD720(int a1, int a2)
+{
+  reinterpret_cast<HudElement *>(static_cast<uintptr_t>(a1))->HudElement::SetFeatureId(a2);
+  return *reinterpret_cast<int *>(static_cast<uintptr_t>(a1) + 96u);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FD760  (binary VA: 0x7fd760)
+// Original: HudElement::GetFeatureKey(bool) const
+// ----------------------------------------------------------------------------
+const char * sub_7FD760(int a1, char a2)
+{
+  return reinterpret_cast<const HudElement *>(static_cast<uintptr_t>(a1))->HudElement::GetFeatureKey(a2 != 0);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FD7F0  (binary VA: 0x7fd7f0)
+// Original: HudElement::IsFeatureEnabled() const
+// ----------------------------------------------------------------------------
+int sub_7FD7F0(int a1)
+{
+  return reinterpret_cast<const HudElement *>(static_cast<uintptr_t>(a1))->HudElement::IsFeatureEnabled() ? 1 : 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FD8E0  (binary VA: 0x7fd8e0)
+// Original: HudElement::DBG_SetVisibilitySource(const std::string&)
+// ----------------------------------------------------------------------------
+void sub_7FD8E0()
+{
+  ;
+}
+
+// ----------------------------------------------------------------------------
+// Function: nullsub_271  (binary VA: 0x7fd908)
+// Original: nullsub_271
+// ----------------------------------------------------------------------------
+void nullsub_271()
+{
+  ;
+}
+
+
+
+// ============================================================================
+// ----------------------------------------------------------------------------
+// Function: sub_80D500  (binary VA: 0x80d500)
+// Original: HudElement::DetachObject(LevelObject*)
+// ----------------------------------------------------------------------------
+void sub_80D500(uint32_t *a1, int a2)
+{
+  reinterpret_cast<HudElement *>(a1)->HudElement::DetachObject(
+      reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)));
+}
+
+// Address:   0x80d840 (size: 176 bytes)
+// Symbol:    sub_80D840
+// Demangled: HudElement::~HudElement() [D1]
+// ============================================================================
+int (**sub_80D840(uint32_t *a1))(int)
+{
+  reinterpret_cast<HudElement *>(a1)->HudElement::~HudElement();
+  return nullptr;
+}
+
+
+// ============================================================================
+// ----------------------------------------------------------------------------
+// Function: sub_80DA00  (binary VA: 0x80da00)
+// Original: HudElement::~HudElement() [D0]
+// ----------------------------------------------------------------------------
+void sub_80DA00(uint32_t *a1)
+{
+  reinterpret_cast<HudElement *>(a1)->HudElement::~HudElement();
+  opDelete(a1);
+}
+
+
+
+// ============================================================================
+// ----------------------------------------------------------------------------
+// Function: sub_80ED10  (binary VA: 0x80ed10)
+// Original: sub_80ED10
+// ----------------------------------------------------------------------------
+char * sub_80ED10(int a1)
+{
+  char *v1;
+  char *result;
+  char *v3;
+  int v4;
+  int v5;
+  char *v6;
+
+  v1 = *(char **)(a1 + 64);
+  result = *(char **)(a1 + 68);
+  while ( v1 != result )
+  {
+    if ( *(uint32_t *)v1 != 0 )
+    {
+      v1 += 8;
+    }
+    else
+    {
+      v3 = v1 + 8;
+      if ( v1 + 8 != result )
+      {
+        v4 = (result - v3) >> 3;
+        if ( v4 > 0 )
+        {
+          do
+          {
+            v5 = *(uint32_t *)v3 + 12;
+            if ( *(uint32_t *)v3 == 0 )
+              v5 = 0;
+            sub_5F76C0((uint32_t *)v3 - 2, v5);
+            g4_std::string::assign_str(v3 - 4, v3 + 4);
+            --v4;
+            v3 += 8;
+          }
+          while ( v4 != 0 );
+          result = *(char **)(a1 + 68);
+        }
+      }
+      v6 = result - 8;
+      *(uint32_t *)(a1 + 68) = (uint32_t)(uintptr_t)(result - 8);
+      g4_std::string::Destroy(result - 4);
+      sub_5F76C0(v6, 0);
+      result = *(char **)(a1 + 68);
+    }
+  }
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_80EDD0  (binary VA: 0x80edd0)
+// Original: HudElement::AttachObject(LevelObject*)
+// ----------------------------------------------------------------------------
+int sub_80EDD0(uint32_t *a1, int a2)
+{
+  reinterpret_cast<HudElement *>(a1)->HudElement::AttachObject(
+      reinterpret_cast<LevelObject *>(static_cast<uintptr_t>(a2)));
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: nullsub_274  (binary VA: 0x8186b8)
+// Original: nullsub_274
+// ----------------------------------------------------------------------------
+void nullsub_274()
+{
+  ;
+}
+
+// ----------------------------------------------------------------------------
+// Function: nullsub_275  (binary VA: 0x8186c8)
+// Original: nullsub_275
+// ----------------------------------------------------------------------------
+void nullsub_275()
+{
+  ;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_8186D0  (binary VA: 0x8186d0)
+// Original: HudElement::isVisible() const
+// ----------------------------------------------------------------------------
+int sub_8186D0(int a1)
+{
+  return reinterpret_cast<const HudElement *>(static_cast<uintptr_t>(a1))->HudElement::isVisible() ? 1 : 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_8186E0  (binary VA: 0x8186e0)
+// Original: HudElement::isBlinking() const
+// ----------------------------------------------------------------------------
+bool sub_8186E0(int a1)
+{
+  return reinterpret_cast<const HudElement *>(static_cast<uintptr_t>(a1))->HudElement::isBlinking();
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_8186F0  (binary VA: 0x8186f0)
+// Original: HudElement::isLocked() const
+// ----------------------------------------------------------------------------
+bool sub_8186F0(int a1)
+{
+  return reinterpret_cast<const HudElement *>(static_cast<uintptr_t>(a1))->HudElement::isLocked();
+}
+
+// ----------------------------------------------------------------------------
+// Function: nullsub_276  (binary VA: 0x818708)
+// Original: nullsub_276
+// ----------------------------------------------------------------------------
+void nullsub_276()
+{
+  ;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_818710  (binary VA: 0x818710)
+// Original: non-virtual thunk to HudElement::isUsed(int) const
+// ----------------------------------------------------------------------------
+int sub_818710(int a1)
+{
+  return reinterpret_cast<const HudElement *>(static_cast<uintptr_t>(a1) - 4u)->HudElement::isUsed(0) ? 1 : 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_818720  (binary VA: 0x818720)
+// Original: HudElement::isUsed(int) const
+// ----------------------------------------------------------------------------
+bool sub_818720(int a1)
+{
+  return reinterpret_cast<const HudElement *>(static_cast<uintptr_t>(a1))->HudElement::isUsed(0);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_818730  (binary VA: 0x818730)
+// Original: HudElement::setUsed(bool)
+// ----------------------------------------------------------------------------
+int sub_818730(int a1, char a2)
+{
+  reinterpret_cast<HudElement *>(static_cast<uintptr_t>(a1))->HudElement::setUsed(a2 != 0);
+  return a1;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_818750  (binary VA: 0x818750)
+// Original: HudElement::GetTargetName() const
+// ----------------------------------------------------------------------------
+int sub_818750()
+{
+  return static_cast<int>(reinterpret_cast<uintptr_t>(HudElement::GetTargetNameDefault()));
+}
+
+// ----------------------------------------------------------------------------
+// Function: nullsub_277  (binary VA: 0x818768)
+// Original: nullsub_277
+// ----------------------------------------------------------------------------
+void nullsub_277()
+{
+  ;
+}
+
+// ----------------------------------------------------------------------------
+// Function: nullsub_278  (binary VA: 0x818778)
+// Original: nullsub_278
+// ----------------------------------------------------------------------------
+void nullsub_278()
+{
+  ;
+}
+
+// ----------------------------------------------------------------------------
+// Function: nullsub_279  (binary VA: 0x818788)
+// Original: nullsub_279
+// ----------------------------------------------------------------------------
+void nullsub_279()
+{
+  ;
+}
+
+// ----------------------------------------------------------------------------
+// Function: nullsub_280  (binary VA: 0x818798)
+// Original: nullsub_280
+// ----------------------------------------------------------------------------
+void nullsub_280()
+{
+  ;
+}
+
+// ----------------------------------------------------------------------------
+// Function: nullsub_281  (binary VA: 0x8187a8)
+// Original: nullsub_281
+// ----------------------------------------------------------------------------
+void nullsub_281()
+{
+  ;
+}
+
+// ----------------------------------------------------------------------------
+// Function: nullsub_282  (binary VA: 0x8187b8)
+// Original: nullsub_282
+// ----------------------------------------------------------------------------
+void nullsub_282()
+{
+  ;
+}
+
+// ----------------------------------------------------------------------------
+// Function: nullsub_283  (binary VA: 0x8187c8)
+// Original: nullsub_283
+// ----------------------------------------------------------------------------
+void nullsub_283()
+{
+  ;
+}
+
+// ----------------------------------------------------------------------------
+// Function: nullsub_284  (binary VA: 0x8187d8)
+// Original: nullsub_284
+// ----------------------------------------------------------------------------
+void nullsub_284()
+{
+  ;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_8187E0  (binary VA: 0x8187e0)
+// Original: HudElement::OnGetCurrentPosition(int, int) const
+// ----------------------------------------------------------------------------
+uint32_t * sub_8187E0(uint32_t *a1, int a2, int a3, int a4)
+{
+  G4Vector2i pos = reinterpret_cast<const HudElement *>(static_cast<uintptr_t>(a2))->HudElement::OnGetCurrentPosition(a3, a4);
+  std::memcpy(a1, &pos, sizeof(pos));
+  return a1;
+}
+
+// ----------------------------------------------------------------------------
+// Function: g4_std::vector_pair_Gangstar_Handle_Lev_496130::erase  (binary VA: 0x81a7d0)
+// Original: std::vector<std::pair<Gangstar::Handle<LevelObject,false>,std::string>,GameAllocator<std::pair<Gangstar::Handle<LevelObject,false>,std::string>>>::erase
+// ----------------------------------------------------------------------------
+uint32_t * g4_std::vector_pair_Gangstar_Handle_Lev_496130::erase(uint32_t *a1, int a2, int a3)
+{
+  uint32_t *v3;
+  int v4;
+  int v5;
+  int v6;
+  uint32_t *v7;
+
+  v3 = (uint32_t *)(a3 + 8);
+  v4 = *(uint32_t *)(a2 + 4);
+  if ( v4 != a3 + 8 )
+  {
+    v5 = (v4 - (int)(uintptr_t)(v3)) >> 3;
+    if ( v5 > 0 )
+    {
+      do
+      {
+        v6 = *v3 + 12;
+        if ( *v3 == 0 )
+          v6 = 0;
+        sub_5F76C0(v3 - 2, v6);
+        g4_std::string::assign_str(v3 - 1, v3 + 1);
+        --v5;
+        v3 += 2;
+      }
+      while ( v5 != 0 );
+      v4 = *(uint32_t *)(a2 + 4);
+    }
+  }
+  v7 = (uint32_t *)(v4 - 8);
+  *(uint32_t *)(a2 + 4) = v4 - 8;
+  g4_std::string::Destroy(v4 - 4);
+  sub_5F76C0(v7, 0);
+  *a1 = a3;
+  return a1;
+}
+
+
+
+// ============================================================================
+// ----------------------------------------------------------------------------
+// Function: g4_std::vector_pair_Gangstar_Handle_Lev_496130::M_insert_aux  (binary VA: 0x81aa70)
+// Original: std::vector<std::pair<Gangstar::Handle<LevelObject,false>,std::string>,GameAllocator<std::pair<Gangstar::Handle<LevelObject,false>,std::string>>>::_M_insert_aux
+// ----------------------------------------------------------------------------
+void g4_std::vector_pair_Gangstar_Handle_Lev_496130::M_insert_aux(int *a1, uint32_t *a2, uint32_t *a3)
+{
+  uint32_t *v3;
+  uint32_t *v4;
+  int v5;
+  int v6;
+  int v7;
+  int v8;
+  int v9;
+  int i;
+  int v11;
+  int v12;
+  int v13;
+  int v14;
+  char *v15;
+  unsigned int v16;
+  int v17;
+  int v18;
+  uint32_t *v19;
+  uint32_t *v20;
+  int v21;
+  int *v22;
+  uint32_t *v23;
+  uint32_t *v24;
+  int v25;
+  int v26;
+  int v27;
+  unsigned int v28;
+  uint32_t *v29;
+  union { int v30; int v31; uint32_t *v32; };
+  size_t v33;
+  uint32_t *v34;
+  uint32_t *v35;
+  int v36;
+  alignas(16) int v37;
+  alignas(4) uint8_t v38[24];
+
+  v3 = a2;
+  v4 = (uint32_t *)a1[1];
+  if ( v4 != (uint32_t *)a1[2] )
+  {
+    v5 = 0;
+    if ( v4 != nullptr )
+    {
+      v6 = *(v4 - 2);
+      *v4 = 0;
+      if ( v6 != 0 )
+        v5 = v6 + 12;
+      sub_5F76C0(v4, v5);
+      g4_std::string::construct_copy(v4 + 1, v4 - 1);
+      v5 = a1[1];
+    }
+    v37 = 0;
+    a1[1] = v5 + 8;
+    v7 = 0;
+    if ( *a3 != 0 )
+      v7 = *a3 + 12;
+    sub_5F76C0(&v37, v7);
+    g4_std::string::construct_copy(v38, a3 + 1);
+    v36 = a1[1];
+    v8 = (v36 - 16 - (int)(uintptr_t)(a2)) >> 3;
+    if ( v8 > 0 )
+    {
+      v9 = v36 - 8;
+      for ( i = v36 - 24; ; i = v36 - 24 )
+      {
+        v11 = v9 - 8;
+        v12 = *(uint32_t *)(i + v9 - 8 - v36 + 16);
+        v30 = v9;
+        v13 = v12 + 12;
+        if ( v12 == 0 )
+          v13 = 0;
+        sub_5F76C0((uint32_t *)(v9 - 8), v13);
+        g4_std::string::assign_str(v30 - 4, v30 - 12);
+        if ( --v8 == 0 )
+          break;
+        v9 = v11;
+      }
+    }
+    v14 = 0;
+    if ( v37 != 0 )
+      v14 = v37 + 12;
+    sub_5F76C0(a2, v14);
+    g4_std::string::assign_str(a2 + 1, v38);
+    g4_std::string::Destroy(v38);
+    sub_5F76C0(&v37, 0);
+    return;
+  }
+  v15 = (char *)*a1;
+  v16 = ((int)(uintptr_t)(v4) - *a1) >> 3;
+  if ( v16 != 0 )
+  {
+    v28 = 2 * v16;
+    if ( v16 > 2 * v16 || v28 > 0x1FFFFFFF )
+    {
+      v33 = 0xFFFFFFFE;
+      v17 = ((char *)a2 - v15) >> 3;
+    }
+    else
+    {
+      v17 = ((char *)a2 - v15) >> 3;
+      v33 = 4 * v16;
+      if ( v28 == 0 )
+      {
+        v34 = nullptr;
+        v19 = (uint32_t *)&byte_8;
+        v18 = 0;
+        goto LABEL_20;
+      }
+    }
+  }
+  else
+  {
+    v33 = 2;
+    v17 = ((char *)a2 - v15) >> 3;
+  }
+  v31 = v17;
+  v18 = sub_4EB830(v33 * 4);
+  v34 = (uint32_t *)v18;
+  v19 = (uint32_t *)(v18 + 8);
+  v17 = v31;
+LABEL_20:
+  v20 = (uint32_t *)(v18 + 8 * v17);
+  if ( v20 != nullptr )
+  {
+    *v20 = 0;
+    v32 = v20;
+    v21 = 0;
+    if ( *a3 != 0 )
+      v21 = *a3 + 12;
+    sub_5F76C0(v20, v21);
+    g4_std::string::construct_copy(v32 + 1, a3 + 1);
+  }
+  v22 = a1;
+  if ( (uint32_t *)*a1 != a2 )
+  {
+    v23 = v34;
+    v24 = (uint32_t *)*a1;
+    do
+    {
+      if ( v23 != nullptr )
+      {
+        *v23 = 0;
+        v25 = *v24 + 12;
+        if ( *v24 == 0 )
+          v25 = 0;
+        sub_5F76C0(v23, v25);
+        g4_std::string::construct_copy(v23 + 1, v24 + 1);
+      }
+      v24 += 2;
+      v23 += 2;
+    }
+    while ( v24 != a2 );
+    v3 = a2;
+    v19 = v23 + 2;
+    v22 = a1;
+  }
+  v35 = (uint32_t *)v22[1];
+  if ( v35 != a2 )
+  {
+    do
+    {
+      if ( v19 != nullptr )
+      {
+        *v19 = 0;
+        v26 = *v3 + 12;
+        if ( *v3 == 0 )
+          v26 = 0;
+        sub_5F76C0(v19, v26);
+        g4_std::string::construct_copy(v19 + 1, v3 + 1);
+      }
+      v3 += 2;
+      v19 += 2;
+    }
+    while ( v35 != v3 );
+    v35 = (uint32_t *)a1[1];
+  }
+  v27 = *a1;
+  if ( (uint32_t *)*a1 != v35 )
+  {
+    do
+    {
+      g4_std::string::Destroy(v27 + 4);
+      v29 = (uint32_t *)v27;
+      v27 += 8;
+      sub_5F76C0(v29, 0);
+    }
+    while ( v35 != (uint32_t *)v27 );
+    v27 = *a1;
+  }
+  if ( v27 != 0 )
+    sub_4EB870(v27);
+  a1[1] = (int)(uintptr_t)(v19);
+  *a1 = (int)(uintptr_t)(v34);
+  a1[2] = (int)(uintptr_t)(&v34[v33]);
+}
+
+// ----------------------------------------------------------------------------
+// Function: g4_std::map_int_int_f837c9::Destroy  (binary VA: 0x81bf70)
+// Original: std::map<int,int>::~map
+// ----------------------------------------------------------------------------
+void g4_std::map_int_int_f837c9::Destroy(std::map<int,int> *self)
+{
+  g4_std::Rb_tree_int_pair_int_const_int_S_bf339a::M_erase(
+    self,
+    *((uint32_t **)self + 2));
+}
+
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
 #include "Core/Utils/G4VtableBind.h"

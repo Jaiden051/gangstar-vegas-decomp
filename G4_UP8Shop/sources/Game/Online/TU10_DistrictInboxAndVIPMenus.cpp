@@ -15,7 +15,7 @@
 #include "iap/IapLegacyDecls.h"
 #include "sociallib/SocialLibLegacyDecls.h"
 #include "Game/CoreStates/CoreAppBridges.h"
-#include "Game/HUD/Wave30SwfSubclasses.h"
+#include "Game/HUD/SwfHud.h"
 #include "Game/CoreStates/CoreUtilDebugTweaker.h"
 #include "Game/CoreStates/DebugTabsAndTweaks.h"
 #include "Game/CoreStates/TweakerSystem.h"

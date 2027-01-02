@@ -1,13 +1,11 @@
 #pragma once
-// Phase 2 Wave 30D_SwfHost + Wave 30C-1: GameSwf-derived Game Subclasses (3 net new _ZTV classes).
+// GameSwf-derived HUD & Flash host classes (formerly Wave30SwfSubclasses.h):
 //   1. SwfHostInterface      (base: gameswf::HostInterface,              _ZTV 0x205a380, 40 B, sizeof=4)
 //   2. Game::MenuFlashBase   (base: gameswf::FlashFX,                    _ZTV 0x205a2e0, 120 B, sizeof=372)
 //   3. Game::SwfHud          (MI: IGraphicHUD@+0 + Game::MenuFlashBase@+4, _ZTV 0x205b440, 212 B, sizeof=500)
-// Note: gameswf::RenderFX::EventListener (_ZTV 0x205a500, 32 B) ALREADY LANDED in
-//       G4_UP8Shop/lib/gameswf/GameSwfCharacterTypes.{h,cpp}; its legacy TU10 D1/D0 are bridged in TU10.
 // 100% ZERO-PCH header; ground truth: build_work/lib/x86/libGangstar4.so (v1.8.2f x86).
 
-#include "Game/CoreStates/CoreAppBridges.h"
+#include "Game/HUD/GraphicHUD.h"
 #include "gameswf/GameSwfLegacyDecls.h"
 
 #include <cstddef>
@@ -19,9 +17,7 @@ struct G4SwfRbTreeRaw {
 };
 
 // ============================================================================
-// 1. SwfHostInterface (Wave 30D_SwfHost: sizeof=4, dsize=4, align=4; _ZTV 0x205a380, 40 B, 8 slots)
-//    x86 proof of sizeof=4: global dword_20D6250 (TU10:286) is immediately followed at +4
-//    by unrelated bool byte_20D6254 (TU09:15255), and D1/D0 (0x774460/0x779ad0) touch only vptr.
+// 1. SwfHostInterface (sizeof=4, dsize=4, align=4; _ZTV 0x205a380, 40 B, 8 slots)
 // ============================================================================
 class SwfHostInterface : public gameswf::HostInterface {
 public:
@@ -38,9 +34,8 @@ public:
 namespace Game {
 
 // ============================================================================
-// 2. Game::MenuFlashBase (Wave 30C-1: sizeof=372, dsize=372, align=4;
+// 2. Game::MenuFlashBase (sizeof=372, dsize=372, align=4;
 //    _ZTV 0x205a2e0, 120 B: sub0 ott=0 [20 slots], sub1 ott=-340 [6 slots])
-//    Inherits slots [2..18] identically from gameswf::FlashFX; overrides D1/D0 + [19].
 // ============================================================================
 class MenuFlashBase : public gameswf::FlashFX {
 public:
@@ -50,7 +45,7 @@ public:
 };
 
 // ============================================================================
-// 3. Game::SwfHud (Wave 30C-1: sizeof=500, dsize=500, align=4;
+// 3. Game::SwfHud (sizeof=500, dsize=500, align=4;
 //    _ZTV 0x205b440, 212 B: sub0 ott=0 [21], sub1 ott=-4 [20], sub2 ott=-344 [6])
 //    MI layout: IGraphicHUD @ +0 (4 B), Game::MenuFlashBase @ +4 (372 B; EventListener @ +344),
 //    derived fields @ +376..+499 (124 B, verified from g4r_8020e0 ctor & opNew(0x1f4)).

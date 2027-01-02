@@ -1,4 +1,9 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
+#include "GlitchVideoLegacyDecls.h"
+#include "gameswf/GameSwfLegacyDecls.h"
+#include "Game/HUD/GraphicHUD.h"
+#include <new>
 #include "Game/HUD/HudTouchControls.h"
 
 #include <cmath>
@@ -461,6 +466,1042 @@ float SlideControl::GetSlidePosition() const
 {
     return m_value;
 }
+
+
+// ============================================================================
+// Moved verbatim from TU11_SwfHudAndMinimap.cpp (Stage 1 Wave 2A Move)
+// ============================================================================
+extern "C" void g4r_7fa290(void);
+extern "C" void g4r_80ba60(void);
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F3D40  (binary VA: 0x7f3d40)
+// Original: sub_7F3D40
+// ----------------------------------------------------------------------------
+int sub_7F3D50(const void *a1, unsigned int a2);
+int sub_7F3D40(const void *a1, int a2)
+{
+  return sub_7F3D50(static_cast<const uint8_t *>(a1) - 4, static_cast<unsigned int>(a2));
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F3D50  (binary VA: 0x7f3d50)
+// Original: sub_7F3D50
+// ----------------------------------------------------------------------------
+int sub_7F3D50(const void *a1, unsigned int a2)
+{
+  return static_cast<const HudScreen *>(a1)->HudScreen::isUsed(static_cast<int>(a2)) ? 1 : 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F3D70  (binary VA: 0x7f3d70)
+// Original: sub_7F3D70
+// ----------------------------------------------------------------------------
+int sub_7F3D70(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12)
+{
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_7f3d70)((uint32_t)a1, (uint32_t)a2);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F3E70  (binary VA: 0x7f3e70)
+// Original: sub_7F3E70
+// ----------------------------------------------------------------------------
+uint32_t * sub_7F3E70(uint32_t *a1)
+{
+  reinterpret_cast<SlideControl *>(a1)->SlideControl::ResetPosition();
+  return a1;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F4B40  (binary VA: 0x7f4b40)
+// Original: sub_7F4B40
+// ----------------------------------------------------------------------------
+void sub_7F4B40(void *a1)
+{
+  reinterpret_cast<SlideControl *>(a1)->SlideControl::Press();
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F4C00  (binary VA: 0x7f4c00)
+// Original: sub_7F4C00
+// ----------------------------------------------------------------------------
+int sub_7F4C00(int a1)
+{
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_7f4c00)((uint32_t)a1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F5DD0  (binary VA: 0x7f5dd0)
+// Original: sub_7F5DD0
+// ----------------------------------------------------------------------------
+uint8_t * sub_7F5DD0(uint32_t *a1, char a2)
+{
+  reinterpret_cast<HudScreen *>(a1)->HudScreen::lock(a2 != 0);
+  return nullptr;
+}
+
+// Address:   0x7f8030 (size: 345 bytes)
+// Symbol:    sub_7F8030
+// Demangled: sub_7F8030
+// ============================================================================
+int (**sub_7F8030(void *a1))(int)
+{
+  reinterpret_cast<SlideControl *>(a1)->SlideControl::OnProcessTouchRelease(0);
+  return nullptr;
+}
+// ----------------------------------------------------------------------------
+// Function: sub_7F8AE0  (binary VA: 0x7f8ae0)
+// Original: sub_7F8AE0
+// ----------------------------------------------------------------------------
+int * sub_7F8AE0(const void *a1_ptr)
+{
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int v1;
+  int *result;
+  int v3;
+  int v4;
+  int v5;
+  unsigned int v6;
+  float v7; // xmm0_4
+  unsigned int v8;
+  bool v9;
+  int *v10;
+  int v11;
+  int v12;
+  int v13;
+  int v14;
+  uint32_t v15[4];
+
+  result = *(int **)(a1 + 8);
+  if ( ((uint8_t)(uintptr_t)(result) & 1) == 0 )
+    return result;
+  if ( ((uint8_t)(uintptr_t)(result) & 2) != 0 )
+  {
+    v1 = *(uint32_t *)(a1 + 156);
+    if ( v1 == 0 )
+    {
+      v3 = *(uint32_t *)(a1 + 108);
+      if ( (int32_t)(*(uint32_t *)(a1 + 164) - *(uint32_t *)(a1 + 128)) <= v3 )
+        v3 = *(uint32_t *)(a1 + 164) - *(uint32_t *)(a1 + 128);
+      if ( v3 < (int32_t)*(uint32_t *)(a1 + 104) )
+        v3 = *(uint32_t *)(a1 + 104);
+      v4 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
+      if ( v4 != 0 )
+        (*(void (**)(uint32_t, const char *, float, int, const char *))(*(uint32_t *)v4 + 40))(
+          *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4),
+          "x",
+          (float)(int32_t)((v3 - *(uint32_t *)(a1 + 120))),
+          a1 + 24,
+          "SlideButton_mc");
+      v5 = *(uint32_t *)(a1 + 112);
+      *(uint32_t *)(a1 + 116) = v3;
+      v6 = v5 - v3;
+      v7 = 0.0;
+      if ( v5 != 0 )
+        v7 = (float)(int)__builtin_abs(v6) / (float)v5;
+      v8 = v6 >> 31;
+      v9 = byte_20D5480 == 0;
+      *(uint8_t *)(a1 + 173) = v8;
+      *(float *)(a1 + 160) = v7;
+      v15[1] = 9;
+      v15[0] = (uint32_t)(uintptr_t)(&off_205B680);
+      LOBYTE(v15[2]) = v8;
+      *(float *)&v15[3] = v7;
+      if ( v9 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D5480) != 0 )
+      {
+        sub_A6BF60(&dword_20D54A0);
+        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D5480);
+        __cxa_atexit((void (*)(void *))sub_A732E0, &dword_20D54A0, &unk_20D1280);
+      }
+      v10 = nullptr;
+      if ( byte_20D54A8 == 0 )
+        v10 = (int *)(&dword_20D54A0);
+      return (int *)sub_A736A0(v10, v15);
+    }
+  }
+  else if ( *(uint32_t *)(a1 + 156) != 1 )
+  {
+    return result;
+  }
+  v11 = *(uint32_t *)(a1 + 108);
+  if ( (int32_t)(*(uint32_t *)(a1 + 168) - *(uint32_t *)(a1 + 132)) <= v11 )
+    v11 = *(uint32_t *)(a1 + 168) - *(uint32_t *)(a1 + 132);
+  if ( v11 < (int32_t)*(uint32_t *)(a1 + 104) )
+    v11 = *(uint32_t *)(a1 + 104);
+  v12 = *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4);
+  if ( v12 != 0 )
+    (*(void (**)(uint32_t, const char *, float, int, const char *))(*(uint32_t *)v12 + 40))(
+      *(uint32_t *)(*(uint32_t *)(a1 + 12) + 4),
+      "y",
+      (float)(int32_t)((v11 - *(uint32_t *)(a1 + 124))),
+      a1 + 24,
+      "SlideButton_mc");
+  v13 = *(uint32_t *)(a1 + 112);
+  *(uint32_t *)(a1 + 116) = v11;
+  v9 = byte_20D4980 == 0;
+  *(float *)(a1 + 160) = (float)(v13 - v11) / (float)*(int *)(a1 + 152);
+  if ( v9 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980) != 0 )
+  {
+    sub_82DAB0(&dword_20D49A0);
+    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
+    __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
+  }
+  result = nullptr;
+  if ( byte_20D49A8 == 0 )
+    result = (int *)(&dword_20D49A0);
+  if ( *((uint8_t *)result + 72) == 0 )
+  {
+    v14 = sub_8F0680(v1);
+    return (int *)G4_VCALL<int>(v14, 396, *(uint32_t *)(a1 + 160));
+  }
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FA290  (binary VA: 0x7fa290)
+// Original: sub_7FA290
+// ----------------------------------------------------------------------------
+bool sub_7FA290(int a1, uint32_t *a2, int a3)
+{
+  return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_7fa290)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FFAE0  (binary VA: 0x7ffae0)
+// Original: sub_7FFAE0
+// ----------------------------------------------------------------------------
+unsigned int sub_7FFAE0(void *a1, void *a2, char *a3, void *a4)
+{
+  new (a1) HudScreen(
+      static_cast<GraphicHUD *>(a2),
+      a3,
+      static_cast<HudElement *>(a4));
+  return 0u;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FFD10  (binary VA: 0x7ffd10)
+// Original: sub_7FFD10
+// ----------------------------------------------------------------------------
+bool sub_7FFD10(uint32_t *a1, int a2, int a3)
+{
+  return reinterpret_cast<HudScreen *>(a1)->HudScreen::GetTouchScreenAction(a2, a3);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FFE70  (binary VA: 0x7ffe70)
+// Original: sub_7FFE70
+// ----------------------------------------------------------------------------
+uint8_t * sub_7FFE70(uint32_t *a1)
+{
+  uint8_t *result;
+
+  result = (uint8_t *)a1[35];
+  if ( *result != 0 )
+  {
+    G4_VCALL<void>(a1, 52, 0);
+    result = (uint8_t *)a1[35];
+    if ( result[32] == 0 )
+    {
+LABEL_3:
+      if ( result[64] == 0 )
+        goto LABEL_4;
+      goto LABEL_8;
+    }
+  }
+  else if ( result[32] == 0 )
+  {
+    goto LABEL_3;
+  }
+  G4_VCALL<void>(a1, 52, 1);
+  result = (uint8_t *)a1[35];
+  if ( result[64] == 0 )
+  {
+LABEL_4:
+    if ( result[96] == 0 )
+      return result;
+    return (uint8_t *)G4_VCALL<int>(a1, 52, 3);
+  }
+LABEL_8:
+  G4_VCALL<void>(a1, 52, 2);
+  result = (uint8_t *)a1[35];
+  if ( result[96] != 0 )
+    return (uint8_t *)G4_VCALL<int>(a1, 52, 3);
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7FFF10  (binary VA: 0x7fff10)
+// Original: sub_7FFF10
+// ----------------------------------------------------------------------------
+bool sub_7FFF10(int a1, int a2, uint32_t *a3)
+{
+  void *v3;
+
+  if ( a2 == 0 )
+    return false;
+  if ( byte_20D4E40 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
+  {
+    sub_9C9CC0(&unk_20D4E60);
+    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
+    __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
+  }
+  v3 = nullptr;
+  if ( byte_20D4E64 == 0 )
+    v3 = &unk_20D4E60;
+  return sub_974E20(v3) != 0 && sub_7FA290(a2, a3, a1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_800000  (binary VA: 0x800000)
+// Original: sub_800000
+// ----------------------------------------------------------------------------
+char sub_800000(int a1, int a2)
+{
+  int v2;
+  void *v3;
+  int v5;
+  __m128i v6;
+
+  LOBYTE(v2) = 0;
+  v6 = *(__m128i *)(a1 + 108);
+  if ( a2 != 0 )
+  {
+    if ( byte_20D4E40 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
+    {
+      sub_9C9CC0(&unk_20D4E60);
+      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
+      __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
+    }
+    v3 = nullptr;
+    if ( byte_20D4E64 == 0 )
+      v3 = &unk_20D4E60;
+    v2 = sub_974E20(v3);
+    if ( v2 != 0 )
+      v2 = sub_7FA290(a2, &v6, v5);
+  }
+  return v2;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_8000D0  (binary VA: 0x8000d0)
+// Original: sub_8000D0
+// ----------------------------------------------------------------------------
+char sub_8000D0(int a1, int a2)
+{
+  int v2;
+  void *v3;
+  int v5;
+  __m128i v6;
+
+  LOBYTE(v2) = 0;
+  v6 = *(__m128i *)(a1 + 124);
+  if ( a2 != 0 )
+  {
+    if ( byte_20D4E40 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
+    {
+      sub_9C9CC0(&unk_20D4E60);
+      _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
+      __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
+    }
+    v3 = nullptr;
+    if ( byte_20D4E64 == 0 )
+      v3 = &unk_20D4E60;
+    v2 = sub_974E20(v3);
+    if ( v2 != 0 )
+      v2 = sub_7FA290(a2, &v6, v5);
+  }
+  return v2;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_800320  (binary VA: 0x800320)
+// Original: sub_800320
+// ----------------------------------------------------------------------------
+int sub_800320(uint32_t *a1)
+{
+  float v1; // xmm3_4
+  float v2; // xmm1_4
+  float v3; // xmm2_4
+  int v4;
+  float v5; // xmm0_4
+  int result;
+  int v7;
+  alignas(8) int v8;
+  int v9;
+
+  sub_B9D330(dword_20DDDC0, &v8, &v9);
+  v1 = (float)(v9 >> 1);
+  v2 = (float)(100 * (v9 >> 1)) * 0.01f;
+  v3 = (float)(v8 >> 1);
+  v4 = (int)(float)(v1 - v2);
+  v5 = (float)(100 * (v8 >> 1)) * 0.01f;
+  result = (int)(float)(v2 + v1);
+  a1[28] = v4;
+  a1[30] = result;
+  a1[32] = v4;
+  a1[34] = result;
+  v7 = (int)(float)(v5 + v3);
+  a1[27] = (int)(float)(v3 - v5);
+  a1[29] = v7;
+  a1[31] = (int)(float)(v3 - v5);
+  a1[33] = v7;
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_8003F0  (binary VA: 0x8003f0)
+// Original: sub_8003F0
+// ----------------------------------------------------------------------------
+uint32_t * sub_8003F0(uint8_t *a1, int a2)
+{
+  return (uint32_t *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_8003f0)((uint32_t)(uintptr_t)a1, (uint32_t)a2);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_8006A0  (binary VA: 0x8006a0)
+// Original: sub_8006A0
+// ----------------------------------------------------------------------------
+uint32_t * sub_8006A0()
+{
+  char v0;
+  uint32_t *result;
+  uint32_t **v2;
+
+  if ( byte_20D4E40 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
+  {
+    sub_9C9CC0(&unk_20D4E60);
+    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
+    __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
+  }
+  v0 = byte_20D4E64;
+  result = nullptr;
+  if ( byte_20D4E64 == 0 )
+    result = (uint32_t *)(&unk_20D4E60);
+  if ( result[5] != 0 )
+  {
+    if ( byte_20D4E40 == 0 )
+    {
+      if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
+      {
+        sub_9C9CC0(&unk_20D4E60);
+        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
+        __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
+      }
+      v0 = byte_20D4E64;
+    }
+    result = nullptr;
+    if ( v0 == 0 )
+      result = (uint32_t *)(&unk_20D4E60);
+    if ( result[5] != 0 )
+    {
+      if ( byte_20D4E40 == 0 )
+      {
+        if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
+        {
+          sub_9C9CC0(&unk_20D4E60);
+          _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
+          __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
+        }
+        v0 = byte_20D4E64;
+      }
+      v2 = nullptr;
+      if ( v0 == 0 )
+        v2 = (uint32_t **)&unk_20D4E60;
+      return (uint32_t *)(*(int (**)(uint32_t *))(*v2[5] + 44))(v2[5]);
+    }
+  }
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_800830  (binary VA: 0x800830)
+// Original: sub_800830
+// ----------------------------------------------------------------------------
+void sub_800830()
+{
+  ;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_800840  (binary VA: 0x800840)
+// Original: sub_800840
+// ----------------------------------------------------------------------------
+void sub_800840(uint32_t *a1)
+{
+  int v1;
+  int v2;
+  int v3;
+  int v4;
+  int v5;
+  int v6;
+  int v7;
+  int v8;
+  int v9;
+  int v10;
+  int v11;
+  int v12;
+  int v13;
+  int v14;
+  int v15;
+  int v16;
+  int v17;
+  int v18;
+  int v19;
+  int v20;
+  int v21; // kr04_4
+  int v22;
+  int v23;
+
+  v1 = a1[3];
+  if ( v1 != 0 )
+  {
+    v2 = *(uint32_t *)(v1 + 4);
+    v3 = -1;
+    if ( a1[39] != 0 )
+    {
+      if ( v2 != 0 )
+      {
+        v3 = G4_VCALL<int>(v2, 76, "height", a1 + 6, "bg", 0);
+        v1 = a1[3];
+      }
+      a1[38] = v3;
+      v4 = *(uint32_t *)(v1 + 4);
+      v5 = 0;
+      if ( v4 != 0 )
+      {
+        v6 = G4_VCALL<int>(v4, 76, "height", a1 + 6, "SlideButton_mc", 0);
+        v1 = a1[3];
+        v5 = v6 / 2;
+      }
+      a1[33] = v5;
+      v7 = *(uint32_t *)(v1 + 4);
+      v8 = -1;
+      if ( v7 != 0 )
+      {
+        v8 = G4_VCALL<int>(v7, 76, "y", a1 + 6, 0, 0);
+        v5 = a1[33];
+        v1 = a1[3];
+      }
+      v9 = a1[38];
+      a1[31] = v8;
+      v10 = v8 + v9;
+      a1[26] = v8 - v5;
+      v11 = a1[39];
+      v12 = v10 - v5;
+      a1[28] = v12;
+      a1[27] = v12;
+      v13 = a1[29];
+      if ( v11 == 0 )
+      {
+LABEL_10:
+        v14 = *(uint32_t *)(v1 + 4);
+        if ( v14 != 0 )
+          G4_VCALL<void>(v14, 40, "x", (float)(v13 - a1[30]), a1 + 6, "SlideButton_mc");
+LABEL_12:
+        a1[29] = v13;
+        return;
+      }
+    }
+    else
+    {
+      if ( v2 != 0 )
+      {
+        v3 = G4_VCALL<int>(v2, 76, "width", a1 + 6, "bg", 0);
+        v1 = a1[3];
+      }
+      a1[38] = v3;
+      v15 = *(uint32_t *)(v1 + 4);
+      v16 = 0;
+      if ( v15 != 0 )
+      {
+        v17 = (*(int (**)(uint32_t, const char *, uint32_t *, const char *, uint32_t))(*(uint32_t *)v15 + 76))(
+                *(uint32_t *)(v1 + 4),
+                "width",
+                a1 + 6,
+                "SlideButton_mc",
+                0);
+        v1 = a1[3];
+        v16 = v17 / 2;
+      }
+      a1[32] = v16;
+      v18 = *(uint32_t *)(v1 + 4);
+      v19 = -1;
+      if ( v18 != 0 )
+      {
+        v19 = G4_VCALL<int>(v18, 76, "x", a1 + 6, 0, 0);
+        v1 = a1[3];
+      }
+      a1[30] = v19;
+      v20 = a1[38];
+      a1[27] = v20;
+      a1[26] = 0;
+      v21 = v20;
+      v22 = a1[39];
+      v13 = v21 / 2;
+      a1[28] = v21 / 2;
+      a1[29] = v21 / 2;
+      if ( v22 == 0 )
+        goto LABEL_10;
+    }
+    v23 = *(uint32_t *)(v1 + 4);
+    if ( v23 != 0 )
+      G4_VCALL<void>(v23, 40, "y", (float)(v13 - a1[31]), a1 + 6, "SlideButton_mc");
+    goto LABEL_12;
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_800AD0  (binary VA: 0x800ad0)
+// Original: sub_800AD0
+// ----------------------------------------------------------------------------
+int sub_800AD0(int a1, int a2, char *a3, int a4)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) SlideControl(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      a3,
+      static_cast<SlideControl::SlideControlMode>(a4));
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_800BE0  (binary VA: 0x800be0)
+// Original: sub_800BE0
+// ----------------------------------------------------------------------------
+int sub_800BE0(uint32_t *a1, int a2, int a3)
+{
+  reinterpret_cast<SlideControl *>(a1)->SlideControl::SetSlideControl(a2, a3);
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_800CB0  (binary VA: 0x800cb0)
+// Original: sub_800CB0
+// ----------------------------------------------------------------------------
+void *sub_800CB0(void *a1, float a2)
+{
+  static_cast<SlideControl *>(a1)->SlideControl::SetSlidePosition(a2);
+  return a1;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_800D50  (binary VA: 0x800d50)
+// Original: sub_800D50
+// ----------------------------------------------------------------------------
+long double sub_800D50(const void *a1)
+{
+  return static_cast<long double>(
+      static_cast<const SlideControl *>(a1)->SlideControl::GetSlidePosition());
+}
+
+
+
+// ============================================================================
+// ----------------------------------------------------------------------------
+// Function: sub_808BB0  (binary VA: 0x808bb0)
+// Original: sub_808BB0
+// ----------------------------------------------------------------------------
+void sub_808BB0(const void *a1_ptr, unsigned int a2)
+{
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int16_t *v2;
+  int v3;
+  int16_t v4;
+  bool v5;
+  int16_t *v6;
+  char v7;
+  int v8;
+  uint8_t *v9;
+  int16_t *v10;
+  uint32_t *v11;
+  int *v12;
+  int v13;
+  unsigned int v14;
+  char v15;
+  char v16;
+  int v17;
+  void *lpdso_handle;
+  union {
+    int16_t *v19;
+    int16_t *v20;
+    int16_t *v21;
+    int16_t *v22;
+    int16_t *v23;
+  };
+  union { int16_t v24; uint32_t *v25; unsigned int v26; };
+  g4_cxa_guard_t *v27;
+  alignas(16) uint16_t v28[8];
+
+  if ( a2 > 3 )
+    return;
+  v2 = (int16_t *)G4_VCALL<int>(dword_20D42C0, 56, a2);
+  if ( v2 == nullptr )
+    return;
+  v3 = *(uint32_t *)(a1 + 140) + 32 * a2;
+  v24 = v2[1];
+  *(uint16_t *)(v3 + 12) = *v2;
+  *(uint16_t *)(v3 + 14) = v24;
+  v19 = v2;
+  (*(void (**)(uint16_t *, int, int))(*(uint32_t *)dword_20D42C0 + 68))(v28, (int)(uintptr_t)(dword_20D42C0), (int)(uintptr_t)(a2));
+  v4 = v28[1];
+  v5 = v28[0] == 0;
+  *(uint16_t *)(v3 + 20) = v28[0];
+  *(uint16_t *)(v3 + 22) = v4;
+  v6 = v19;
+  if ( !v5 || v4 != 0 )
+  {
+    v7 = G4_VCALL<int>(a1, 40);
+    v6 = v19;
+    if ( v7 == 0 )
+    {
+      if ( *(uint8_t *)(v3 + 1) == 0 )
+        *(uint8_t *)(v3 + 1) = 1;
+      if ( a2 == *(uint32_t *)(a1 + 148) )
+        (*(void (**)(uint32_t, unsigned int))(**(uint32_t **)(a1 + 104) + 48))(*(uint32_t *)(a1 + 104), a2);
+      else
+        sub_8003F0((uint8_t *)a1, v3);
+      goto LABEL_12;
+    }
+  }
+  if ( *(uint8_t *)v3 != 0 )
+  {
+LABEL_12:
+    v8 = *(uint32_t *)(v3 + 12);
+    *(uint8_t *)v3 = 1;
+    *(uint32_t *)(v3 + 16) = v8;
+    return;
+  }
+  *(uint32_t *)(v3 + 8) = dword_20DDD80;
+  v20 = v6;
+  v9 = sub_5BC940();
+  v10 = v20;
+  if ( *(uint8_t *)(v9 + 4) == 0 )
+  {
+    v15 = (*(int (**)(uint32_t))(**(uint32_t **)(a1 + 104) + 32))(*(uint32_t *)(a1 + 104));
+    v10 = v20;
+    if ( v15 == 0 )
+      goto LABEL_22;
+LABEL_28:
+    v21 = v10;
+    v14 = sub_7FFD10((uint32_t *)a1, *v10, v10[1]);
+    v26 = v14;
+    v10 = v21;
+    if ( v14 > 1 )
+      goto LABEL_12;
+    goto LABEL_23;
+  }
+  v11 = *(uint32_t **)(a1 + 104);
+  v25 = v11;
+  if ( v11[24] != -1 )
+  {
+    if ( byte_20D4980 == 0 )
+    {
+      v17 = _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4980);
+      v10 = v20;
+      if ( v17 != 0 )
+      {
+        sub_82DAB0(&dword_20D49A0);
+        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4980);
+        __cxa_atexit((void (*)(void *))sub_835490, &dword_20D49A0, &unk_20D1280);
+        v10 = v20;
+      }
+    }
+    v12 = nullptr;
+    if ( byte_20D49A8 == 0 )
+      v12 = (int *)(&dword_20D49A0);
+    if ( *((uint8_t *)v12 + 74) == 0 )
+    {
+      v13 = v25[24];
+      if ( v13 < 0 || v13 >= (unsigned int)dword_20D9320 || *(uint8_t *)(dword_20D9310 + 20 * v13 + 16) == 0 )
+        goto LABEL_22;
+    }
+    v11 = *(uint32_t **)(a1 + 104);
+  }
+  v22 = v10;
+  v16 = G4_VCALL<int>(v11, 32);
+  v10 = v22;
+  if ( v16 != 0 )
+    goto LABEL_28;
+LABEL_22:
+  v26 = 0;
+  v14 = 0;
+LABEL_23:
+  v27 = (g4_cxa_guard_t *)(v14 + 36);
+  if ( *(int *)(a1 + 4 * (v14 + 36)) >= 0 )
+    goto LABEL_12;
+  if ( v26 != 1 )
+  {
+LABEL_25:
+    *(uint32_t *)(a1 + 4 * (uint32_t)(uintptr_t)(v27)) = a2;
+    *(uint32_t *)(v3 + 24) = v26;
+    goto LABEL_12;
+  }
+  v23 = v10;
+  if ( (*(uint8_t (**)(uint32_t))(**(uint32_t **)(a1 + 104) + 40))(*(uint32_t *)(a1 + 104)) == 0
+    && *((uint8_t *)sub_5EE750() + 69) != 0 )
+  {
+    lpdso_handle = (void *)v23[1];
+    sub_7FD410(*(uint32_t **)(a1 + 104), *v23, v23[1]);
+    sub_7FD530(*(uint32_t **)(a1 + 104));
+    if ( *(uint8_t *)(dword_20D9B70 + 8) == 0 )
+      sub_7FCC60(*(uint32_t **)(a1 + 104));
+    (*(void (**)(uint32_t, unsigned int, void *))(**(uint32_t **)(a1 + 104) + 48))(
+      *(uint32_t *)(a1 + 104),
+      a2,
+      lpdso_handle);
+    goto LABEL_25;
+  }
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_808F10  (binary VA: 0x808f10)
+// Original: sub_808F10
+// ----------------------------------------------------------------------------
+int sub_808F10()
+{
+  return (int)reinterpret_cast<uint32_t (*)()>(&g4r_808f10)();
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_8092B0  (binary VA: 0x8092b0)
+// Original: sub_8092B0
+// ----------------------------------------------------------------------------
+int sub_8092B0(void *a1, unsigned int a2)
+{
+  reinterpret_cast<HudScreen *>(a1)->HudScreen::OnProcessTouchRelease(static_cast<int>(a2));
+  return static_cast<int>(a2);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_80BA60  (binary VA: 0x80ba60)
+// Original: sub_80BA60
+// ----------------------------------------------------------------------------
+int sub_80BA60(int a1, int *a2, int a3, int a4, int a5, int a6, int a7, char *a8, char *a9, int a10, int a11, int a12, int a13, int a14, int a15, int a16, int a17, int a18, int a19)
+{
+  // the lift lost track of this frame (locals read as arguments): use the recovered body
+  return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_80ba60)((uint32_t)a1, (uint32_t)(uintptr_t)a2);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_80C1A0  (binary VA: 0x80c1a0)
+// Original: sub_80C1A0
+// ----------------------------------------------------------------------------
+uint32_t * sub_80C1A0(const void *a1_ptr, int a2, int a3)
+{
+  int a1 = (int)(uintptr_t)a1_ptr;
+  int v3;
+  uint32_t *v4;
+  uint32_t *result;
+  int v6;
+  int v7;
+  char v8;
+  uint32_t *v9;
+  uint32_t **v10;
+  uint32_t *v11;
+  int v12;
+  void *v13;
+  uint8_t v14; // di
+  void *obj;
+  uint32_t v16[2];
+  uint32_t v17[6];
+
+  if ( byte_20D4E40 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
+  {
+    sub_9C9CC0(&unk_20D4E60);
+    _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
+    __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
+  }
+  v4 = nullptr;
+  if ( byte_20D4E64 == 0 )
+    v4 = (uint32_t *)(&unk_20D4E60);
+  result = (uint32_t *)v4[5];
+  if ( result != nullptr )
+  {
+    v6 = sub_8F0680(v3);
+    result = (uint32_t *)G4_VCALL<int>(v6, 568);
+    if ( (uint8_t)(uintptr_t)(result) == 0 )
+    {
+      if ( byte_20D4E40 == 0 && _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
+      {
+        sub_9C9CC0(&unk_20D4E60);
+        _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
+        __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
+      }
+      v8 = byte_20D4E64;
+      v9 = nullptr;
+      if ( byte_20D4E64 == 0 )
+        v9 = (uint32_t *)(&unk_20D4E60);
+      if ( v9[5] != 0 )
+      {
+        if ( byte_20D4E40 == 0 )
+        {
+          if ( _cxa_guard_acquire((g4_cxa_guard_t *)&byte_20D4E40) != 0 )
+          {
+            sub_9C9CC0(&unk_20D4E60);
+            _cxa_guard_release((g4_cxa_guard_t *)&byte_20D4E40);
+            __cxa_atexit((void (*)(void *))sub_992750, &unk_20D4E60, &unk_20D1280);
+          }
+          v8 = byte_20D4E64;
+        }
+        v10 = nullptr;
+        if ( v8 == 0 )
+          v10 = (uint32_t **)&unk_20D4E60;
+        v11 = (uint32_t *)(*(int (**)(uint32_t *))(*v10[5] + 12))(v10[5]);
+        v17[0] = *v11;
+        v17[1] = v11[1];
+        v17[2] = v11[2];
+      }
+      else
+      {
+        obj = (void *)sub_8F0680(v7);
+        (*(void (**)(uint32_t *, uint32_t))(*(uint32_t *)obj + 52))(v17, (uint32_t)(uintptr_t)(obj));
+      }
+      v16[0] = a2;
+      v16[1] = a3;
+      v12 = sub_80BDB0(a1, v16, v17);
+      if ( v12 != 0 )
+      {
+        if ( *(uint8_t *)(v6 + 2408) != 0 && v12 == *(uint32_t *)(v6 + 2296) )
+        {
+          return (uint32_t *)G4_VCALL<int>(v6, 464, 1);
+        }
+        else
+        {
+          sub_90DA60(v6, v12, 1);
+          v13 = sub_5F2A60();
+          result = (uint32_t *)sub_9742A0(v13, 0);
+          if ( (uint8_t)(uintptr_t)(result) != 0 )
+          {
+            result = (uint32_t *)(sub_5F2A60());
+            result[2] = *(uint32_t *)(dword_20DA1B0 + 60);
+          }
+        }
+      }
+      else
+      {
+        v14 = *(uint8_t *)(v6 + 2408);
+        if ( *(uint32_t *)(v6 + 2296) != 0 )
+          sub_8F1F90(v6, 0, 1, 1);
+        return (uint32_t *)G4_VCALL<int>(v6, 464, v14);
+      }
+    }
+  }
+  return result;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_80C490  (binary VA: 0x80c490)
+// Original: sub_80C490
+// ----------------------------------------------------------------------------
+unsigned int sub_80C490(int a1)
+{
+  return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t)>(&g4r_80c490)((uint32_t)a1);
+}
+
+// Address:   0x80d9a0 (size: 90 bytes)
+// Symbol:    sub_80D9A0
+// Demangled: sub_80D9A0
+// ============================================================================
+int (**sub_80D9A0(void *a1))(int)
+{
+  static_cast<HudScreen *>(a1)->HudScreen::~HudScreen();
+  return nullptr;
+}
+// ----------------------------------------------------------------------------
+// Function: sub_80E520  (binary VA: 0x80e520)
+// Original: sub_80E520
+// ----------------------------------------------------------------------------
+void sub_80E520(void *a1)
+{
+  auto *self = reinterpret_cast<HudScreen *>(a1);
+  self->HudScreen::~HudScreen();
+  opDelete(self);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_818830  (binary VA: 0x818830)
+// Original: sub_818830
+// ----------------------------------------------------------------------------
+uint32_t * sub_818830(uint32_t *a1)
+{
+  *a1 = (uint32_t)(uintptr_t)(&off_204B178);
+  return a1;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_818850  (binary VA: 0x818850)
+// Original: sub_818850
+// ----------------------------------------------------------------------------
+uint32_t * sub_818850(uint32_t *a1)
+{
+  *a1 = (uint32_t)(uintptr_t)(&off_204B178);
+  return a1;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_818870  (binary VA: 0x818870)
+// Original: sub_818870
+// ----------------------------------------------------------------------------
+uint32_t * sub_818870(uint32_t *a1)
+{
+  *a1 = (uint32_t)(uintptr_t)(&off_204B178);
+  return a1;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_818A70  (binary VA: 0x818a70)
+// Original: sub_818A70
+// ----------------------------------------------------------------------------
+void sub_818A70(uint32_t *a1)
+{
+  *a1 = (uint32_t)(uintptr_t)(&off_204B178);
+  opDelete(a1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_818AA0  (binary VA: 0x818aa0)
+// Original: sub_818AA0
+// ----------------------------------------------------------------------------
+void sub_818AA0(uint32_t *a1)
+{
+  *a1 = (uint32_t)(uintptr_t)(&off_204B178);
+  opDelete(a1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_818AD0  (binary VA: 0x818ad0)
+// Original: sub_818AD0
+// ----------------------------------------------------------------------------
+void sub_818AD0(uint32_t *a1)
+{
+  *a1 = (uint32_t)(uintptr_t)(&off_204B178);
+  opDelete(a1);
+}
+
+// Address:   0x81a880 (size: 34 bytes)
+// Symbol:    sub_81A880
+// Demangled: sub_81A880
+// ============================================================================
+int (**sub_81A880(uint32_t *a1))(int)
+{
+  reinterpret_cast<SlideControl *>(a1)->SlideControl::~SlideControl();
+  return nullptr;
+}
+
+
+// ============================================================================
+// ----------------------------------------------------------------------------
+// Function: sub_81A950  (binary VA: 0x81a950)
+// Original: sub_81A950
+// ----------------------------------------------------------------------------
+void sub_81A950(uint32_t *a1)
+{
+  auto *self = reinterpret_cast<SlideControl *>(a1);
+  self->SlideControl::~SlideControl();
+  opDelete(self);
+}
+
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
 #include "Core/Utils/G4VtableBind.h"

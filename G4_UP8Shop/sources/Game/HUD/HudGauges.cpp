@@ -1,4 +1,7 @@
 #include "Core/Utils/DecompTypes.h"
+#include "GlfLegacyDecls.h"
+#include "Game/HUD/GraphicHUD.h"
+#include <new>
 #include "Game/HUD/HudGauges.h"
 
 // Recovered bodies (sources/Recovered)
@@ -111,6 +114,184 @@ void RespectBar::Poke()
 {
     g4r_7f6710(this);
 }
+
+
+// ============================================================================
+// Moved verbatim from TU11_SwfHudAndMinimap.cpp (Stage 1 Wave 2A Move)
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F6710  (binary VA: 0x7f6710)
+// Original: RespectBar::Poke()
+// ----------------------------------------------------------------------------
+int sub_7F6710(int a1)
+{
+  reinterpret_cast<RespectBar *>(static_cast<uintptr_t>(a1))->RespectBar::Poke();
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F7620  (binary VA: 0x7f7620)
+// Original: HealthBar::Poke()
+// ----------------------------------------------------------------------------
+int sub_7F7620(int a1)
+{
+  reinterpret_cast<HealthBar *>(static_cast<uintptr_t>(a1))->HealthBar::Poke();
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F8190  (binary VA: 0x7f8190)
+// Original: ArmorBar::update(int)
+// ----------------------------------------------------------------------------
+void sub_7F8190(int a1, int a2)
+{
+  reinterpret_cast<ArmorBar *>(static_cast<uintptr_t>(a1))->ArmorBar::update(a2);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F8210  (binary VA: 0x7f8210)
+// Original: RespectBar::update(int)
+// ----------------------------------------------------------------------------
+void sub_7F8210(int a1, int a2)
+{
+  reinterpret_cast<RespectBar *>(static_cast<uintptr_t>(a1))->RespectBar::update(a2);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F8810  (binary VA: 0x7f8810)
+// Original: ArmorBar::OnShow()
+// ----------------------------------------------------------------------------
+int sub_7F8810(uint32_t *a1)
+{
+  reinterpret_cast<ArmorBar *>(a1)->ArmorBar::OnShow();
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_7F96B0  (binary VA: 0x7f96b0)
+// Original: HealthBar::update(int)
+// ----------------------------------------------------------------------------
+void sub_7F96B0(int a1, int a2)
+{
+  reinterpret_cast<HealthBar *>(static_cast<uintptr_t>(a1))->HealthBar::update(a2);
+}
+
+// Address:   0x7fc7a0 (size: 118 bytes)
+// Symbol:    sub_7FC7A0
+// Demangled: HealthBar::HealthBar(GraphicHUD*, const char*)
+// ============================================================================
+int (**sub_7FC7A0(int a1, int a2, char *a3))(int)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) HealthBar(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      a3);
+  return nullptr;
+}
+
+
+// ============================================================================
+// Address:   0x7fc820 (size: 114 bytes)
+// Symbol:    sub_7FC820
+// Demangled: ArmorBar::ArmorBar(GraphicHUD*, const char*)
+// ============================================================================
+int (**sub_7FC820(int a1, int a2, char *a3))(int)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) ArmorBar(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      a3);
+  return nullptr;
+}
+
+
+// ============================================================================
+// Address:   0x7fc8a0 (size: 114 bytes)
+// Symbol:    sub_7FC8A0
+// Demangled: RespectBar::RespectBar(GraphicHUD*, const char*)
+// ============================================================================
+int (**sub_7FC8A0(int a1, int a2, char *a3))(int)
+{
+  new (reinterpret_cast<void *>(static_cast<uintptr_t>(a1))) RespectBar(
+      reinterpret_cast<GraphicHUD *>(static_cast<uintptr_t>(a2)),
+      a3);
+  return nullptr;
+}
+// ----------------------------------------------------------------------------
+// Function: sub_7FCF90  (binary VA: 0x7fcf90)
+// Original: ArmorBar::Poke()
+// ----------------------------------------------------------------------------
+int sub_7FCF90(int a1)
+{
+  reinterpret_cast<ArmorBar *>(static_cast<uintptr_t>(a1))->ArmorBar::Poke();
+  return 0;
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_80DB10  (binary VA: 0x80db10)
+// Original: HealthBar::~HealthBar() [D0]
+// ----------------------------------------------------------------------------
+void sub_80DB10(uint32_t *a1)
+{
+  reinterpret_cast<HealthBar *>(a1)->HealthBar::~HealthBar();
+  opDelete(a1);
+}
+
+// Address:   0x80ddb0 (size: 34 bytes)
+// Symbol:    sub_80DDB0
+// Demangled: RespectBar::~RespectBar() [D1]
+// ============================================================================
+int (**sub_80DDB0(uint32_t *a1))(int)
+{
+  reinterpret_cast<RespectBar *>(a1)->RespectBar::~RespectBar();
+  return nullptr;
+}
+
+
+// ============================================================================
+// Address:   0x80dde0 (size: 34 bytes)
+// Symbol:    sub_80DDE0
+// Demangled: ArmorBar::~ArmorBar() [D1]
+// ============================================================================
+int (**sub_80DDE0(uint32_t *a1))(int)
+{
+  reinterpret_cast<ArmorBar *>(a1)->ArmorBar::~ArmorBar();
+  return nullptr;
+}
+
+
+// ============================================================================
+// Address:   0x80de10 (size: 34 bytes)
+// Symbol:    sub_80DE10
+// Demangled: HealthBar::~HealthBar() [D1]
+// ============================================================================
+int (**sub_80DE10(uint32_t *a1))(int)
+{
+  reinterpret_cast<HealthBar *>(a1)->HealthBar::~HealthBar();
+  return nullptr;
+}
+// ----------------------------------------------------------------------------
+// Function: sub_80DE40  (binary VA: 0x80de40)
+// Original: RespectBar::~RespectBar() [D0]
+// ----------------------------------------------------------------------------
+void sub_80DE40(uint32_t *a1)
+{
+  reinterpret_cast<RespectBar *>(a1)->RespectBar::~RespectBar();
+  opDelete(a1);
+}
+
+// ----------------------------------------------------------------------------
+// Function: sub_80DE90  (binary VA: 0x80de90)
+// Original: ArmorBar::~ArmorBar() [D0]
+// ----------------------------------------------------------------------------
+void sub_80DE90(uint32_t *a1)
+{
+  reinterpret_cast<ArmorBar *>(a1)->ArmorBar::~ArmorBar();
+  opDelete(a1);
+}
+
+
+
+// ============================================================================
 
 // === P3A_VTABLE_BIND_BEGIN (Slice 3A-8: Core Game & CoreStates) ===
 #include "Core/Utils/G4VtableBind.h"
