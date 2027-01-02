@@ -273,15 +273,3 @@ int32_t g4r_d76b70(uint32_t * g4p_this)
 }
 #undef this
 
-/* === P3C6B_RETIRED_DISPATCH_BEGIN === */
-#if 0
-const void *g4_recovered_fn_target_collada_nodes(uint32_t va)
-{
-  switch (va) {
-    case 0xd76a30u: return (const void *)&g4r_d76a30;
-    case 0xd76b70u: return (const void *)&g4r_d76b70;
-    default: return 0;
-  }
-}
-#endif
-/* === P3C6B_RETIRED_DISPATCH_END === */

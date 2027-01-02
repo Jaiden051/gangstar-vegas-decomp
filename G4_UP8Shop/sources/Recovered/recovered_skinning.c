@@ -1431,18 +1431,3 @@ LABEL_19:
 #undef v50
 #undef v51
 
-/* === P3C6B_RETIRED_DISPATCH_BEGIN === */
-#if 0
-const void *g4_recovered_fn_target_skinning(uint32_t va)
-{
-  switch (va) {
-    case 0xd74530u: return (const void *)&g4r_d74530;
-    case 0xd74410u: return (const void *)&g4r_d74410;
-    case 0xd6dc40u: return (const void *)&g4r_d6dc40;
-    case 0xd6dbb0u: return (const void *)&g4r_d6dbb0;
-    case 0xd767b0u: return (const void *)&g4r_d767b0;
-    default: return 0;
-  }
-}
-#endif
-/* === P3C6B_RETIRED_DISPATCH_END === */

@@ -2907,20 +2907,3 @@ LABEL_27:
 #undef v58
 #undef v59
 
-/* === P3C6B_RETIRED_DISPATCH_BEGIN === */
-#if 0
-const void *g4_recovered_fn_target_ssl(uint32_t va)
-{
-  switch (va) {
-    case 0x13072d0u: return (const void *)&g4r_13072d0;
-    case 0x13079d0u: return (const void *)&g4r_13079d0;
-    case 0x1308be0u: return (const void *)&g4r_1308be0;
-    case 0x130b090u: return (const void *)&g4r_130b090;
-    case 0x12f0d80u: return (const void *)&g4r_12f0d80;
-    case 0x12f1340u: return (const void *)&g4r_12f1340;
-    case 0x12f1f10u: return (const void *)&g4r_12f1f10;
-    default: return 0;
-  }
-}
-#endif
-/* === P3C6B_RETIRED_DISPATCH_END === */

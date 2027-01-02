@@ -386,7 +386,6 @@ void g4r_11ada50(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
 void g4r_11adb70(int32_t * g4p_a1, int32_t * g4p_a2);
 void g4r_11adc10(int32_t g4p_a1, int32_t * g4p_a2);
 int32_t g4r_11adc80(int16_t * g4p_a1);
-int32_t g4r_11afd40(int16_t * g4p_a1, int32_t g4p_a2);
 int32_t g4r_11b93a0(uint32_t * g4p_a1);
 int32_t g4r_11b93e0(int32_t g4p_a1, int32_t g4p_a2, int32_t g4p_a3);
 int32_t g4r_11b9410(int32_t g4p_a1);
@@ -1091,21 +1090,6 @@ int32_t g4r_11adc80(int16_t * g4p_a1)
 #undef v15
 #undef v16
 #undef v17
-
-// x86 VA 0x11afd40  FT_Outline_Embolden  (sp fixes: )
-int32_t g4r_11afd40(int16_t * g4p_a1, int32_t g4p_a2)
-{
-  unsigned char _g4sf[16] __attribute__((aligned(16)));
-  __builtin_memset(_g4sf, 0, sizeof(_g4sf));
-  G4R_ENTER(0x11afd40u);
-#define a1 (*(int16_t * *)(_g4sf + 0))
-#define a2 (*(int32_t *)(_g4sf + 4))
-  a1 = g4p_a1;
-  a2 = g4p_a2;
-  return G4C_11af900(a1, a2, a2);
-}
-#undef a1
-#undef a2
 
 // x86 VA 0x11b93a0  sub_11B93A0  (sp fixes: )
 int32_t g4r_11b93a0(uint32_t * g4p_a1)
@@ -8056,73 +8040,3 @@ LABEL_50:
 #undef v249
 #undef v250
 
-/* === P3C6B_RETIRED_DISPATCH_BEGIN === */
-#if 0
-const void *g4_recovered_fn_target_freetype(uint32_t va)
-{
-  switch (va) {
-    case 0x11ad0d0u: return (const void *)&g4r_11ad0d0;
-    case 0x11ad770u: return (const void *)&g4r_11ad770;
-    case 0x11ada50u: return (const void *)&g4r_11ada50;
-    case 0x11adb70u: return (const void *)&g4r_11adb70;
-    case 0x11adc10u: return (const void *)&g4r_11adc10;
-    case 0x11adc80u: return (const void *)&g4r_11adc80;
-    case 0x11afd40u: return (const void *)&g4r_11afd40;
-    case 0x11b93a0u: return (const void *)&g4r_11b93a0;
-    case 0x11b93e0u: return (const void *)&g4r_11b93e0;
-    case 0x11b9410u: return (const void *)&g4r_11b9410;
-    case 0x11b9440u: return (const void *)&g4r_11b9440;
-    case 0x11b94b0u: return (const void *)&g4r_11b94b0;
-    case 0x11b9a40u: return (const void *)&g4r_11b9a40;
-    case 0x11b9a80u: return (const void *)&g4r_11b9a80;
-    case 0x11b9be0u: return (const void *)&g4r_11b9be0;
-    case 0x11b9c40u: return (const void *)&g4r_11b9c40;
-    case 0x11b9ce0u: return (const void *)&g4r_11b9ce0;
-    case 0x11b9e50u: return (const void *)&g4r_11b9e50;
-    case 0x11ba400u: return (const void *)&g4r_11ba400;
-    case 0x11bb000u: return (const void *)&g4r_11bb000;
-    case 0x11bc160u: return (const void *)&g4r_11bc160;
-    case 0x11d5a00u: return (const void *)&g4r_11d5a00;
-    case 0x11d62c0u: return (const void *)&g4r_11d62c0;
-    case 0x11d6350u: return (const void *)&g4r_11d6350;
-    case 0x11d6520u: return (const void *)&g4r_11d6520;
-    case 0x11d65d0u: return (const void *)&g4r_11d65d0;
-    case 0x11d6610u: return (const void *)&g4r_11d6610;
-    case 0x11d6670u: return (const void *)&g4r_11d6670;
-    case 0x11d6980u: return (const void *)&g4r_11d6980;
-    case 0x11d6d10u: return (const void *)&g4r_11d6d10;
-    case 0x11d6d90u: return (const void *)&g4r_11d6d90;
-    case 0x11d6f80u: return (const void *)&g4r_11d6f80;
-    case 0x11d7030u: return (const void *)&g4r_11d7030;
-    case 0x11d73a0u: return (const void *)&g4r_11d73a0;
-    case 0x11d78c0u: return (const void *)&g4r_11d78c0;
-    case 0x11d7a00u: return (const void *)&g4r_11d7a00;
-    case 0x11d7ab0u: return (const void *)&g4r_11d7ab0;
-    case 0x11d81f0u: return (const void *)&g4r_11d81f0;
-    case 0x11d85c0u: return (const void *)&g4r_11d85c0;
-    case 0x11da1d0u: return (const void *)&g4r_11da1d0;
-    case 0x11da450u: return (const void *)&g4r_11da450;
-    case 0x11da4e0u: return (const void *)&g4r_11da4e0;
-    case 0x11da560u: return (const void *)&g4r_11da560;
-    case 0x11da5e0u: return (const void *)&g4r_11da5e0;
-    case 0x11dd350u: return (const void *)&g4r_11dd350;
-    case 0x11e0700u: return (const void *)&g4r_11e0700;
-    case 0x11e3990u: return (const void *)&g4r_11e3990;
-    case 0x11e3bb0u: return (const void *)&g4r_11e3bb0;
-    case 0x11e4250u: return (const void *)&g4r_11e4250;
-    case 0x11e4280u: return (const void *)&g4r_11e4280;
-    case 0x11e4da0u: return (const void *)&g4r_11e4da0;
-    case 0x11e5c90u: return (const void *)&g4r_11e5c90;
-    case 0x11e6170u: return (const void *)&g4r_11e6170;
-    case 0x11e8e40u: return (const void *)&g4r_11e8e40;
-    case 0x11f2694u: return (const void *)&g4r_11f2694;
-    case 0x11f294fu: return (const void *)&g4r_11f294f;
-    case 0x11f2ae9u: return (const void *)&g4r_11f2ae9;
-    case 0x11f3680u: return (const void *)&g4r_11f3680;
-    case 0x11f7df0u: return (const void *)&g4r_11f7df0;
-    case 0x11fe980u: return (const void *)&g4r_11fe980;
-    default: return 0;
-  }
-}
-#endif
-/* === P3C6B_RETIRED_DISPATCH_END === */

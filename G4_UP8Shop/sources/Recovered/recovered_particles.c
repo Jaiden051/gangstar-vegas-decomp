@@ -1316,14 +1316,3 @@ LABEL_54:
 #undef v292
 #undef v293
 
-/* === P3C6B_RETIRED_DISPATCH_BEGIN === */
-#if 0
-const void *g4_recovered_fn_target_bake(uint32_t va)
-{
-  switch (va) {
-    case 0xd24760u: return (const void *)&g4r_d24760;
-    default: return 0;
-  }
-}
-#endif
-/* === P3C6B_RETIRED_DISPATCH_END === */
