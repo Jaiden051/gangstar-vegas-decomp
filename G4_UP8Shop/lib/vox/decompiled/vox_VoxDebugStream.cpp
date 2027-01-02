@@ -32,31 +32,13 @@ vox::VoxDebugStream::Self * vox::VoxDebugStream::ProcessCommand(vox::VoxDebugStr
   int v13;
   int v14;
   int v15;
-  typedef vox::block_allocator::Self *_g4_t_v16;
-  typedef vox::JsonObject::Self *_g4_t_v17;
-  typedef uint32_t _g4_t_v18[3];
-  typedef int _g4_t_v19;
-  typedef char *_g4_t_v20;
-  typedef char *_g4_t_v21;
-  typedef uint8_t _g4_t_v22[20];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (8u + sizeof(_g4_t_v16)) > _g4_s0 ? (8u + sizeof(_g4_t_v16)) : _g4_s0,
-    _g4_s2 = (32u + sizeof(_g4_t_v17)) > _g4_s1 ? (32u + sizeof(_g4_t_v17)) : _g4_s1,
-    _g4_s3 = (52u + sizeof(_g4_t_v18)) > _g4_s2 ? (52u + sizeof(_g4_t_v18)) : _g4_s2,
-    _g4_s4 = (64u + sizeof(_g4_t_v19)) > _g4_s3 ? (64u + sizeof(_g4_t_v19)) : _g4_s3,
-    _g4_s5 = (68u + sizeof(_g4_t_v20)) > _g4_s4 ? (68u + sizeof(_g4_t_v20)) : _g4_s4,
-    _g4_s6 = (72u + sizeof(_g4_t_v21)) > _g4_s5 ? (72u + sizeof(_g4_t_v21)) : _g4_s5,
-    _g4_s7 = (76u + sizeof(_g4_t_v22)) > _g4_s6 ? (76u + sizeof(_g4_t_v22)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 8u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 32u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 52u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 64u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 68u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 72u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 76u);
+  vox::block_allocator::Self *v16;
+  vox::JsonObject::Self *v17;
+  uint32_t v18[1];
+  int v19;
+  char *v20;
+  char *v21;
+  alignas(4) uint8_t v22[8];
 
   while ( 1 )
   {

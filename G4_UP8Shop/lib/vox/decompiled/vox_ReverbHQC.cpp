@@ -1775,16 +1775,8 @@ int vox::ReverbHQC::LoadParameterBank(void **self, char *a2)
 // ----------------------------------------------------------------------------
 int vox::ReverbHQC::SetBankPresetByName(vox::ReverbHQC::Self *self, char *a2, float a3)
 {
-  typedef uint8_t _g4_t_PresetByName;
-  typedef uint8_t _g4_t_v5[92];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_PresetByName)) > _g4_s0 ? (12u + sizeof(_g4_t_PresetByName)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v5)) > _g4_s1 ? (20u + sizeof(_g4_t_v5)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_PresetByName &PresetByName = *reinterpret_cast<_g4_t_PresetByName *>(_g4_sf + 12u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 20u);
+  uint8_t PresetByName;
+  alignas(4) uint8_t v5[92];
 
   vox::ReverbHQParameters::ReverbHQParameters((vox::ReverbHQParameters::Self *)v5);
   PresetByName = vox::ReverbHQPresetBank::getPresetByName(

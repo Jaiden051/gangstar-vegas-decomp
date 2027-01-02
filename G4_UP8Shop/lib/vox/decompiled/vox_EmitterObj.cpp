@@ -300,16 +300,8 @@ void vox::EmitterObj::Update3D(vox::EmitterObj::Self *self)
   char *v2;
   bool v3;
   int v4;
-  typedef int _g4_t_v5;
-  typedef uint32_t _g4_t_v6[6];
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v5)) > _g4_s0 ? (0u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v6)) > _g4_s1 ? (4u + sizeof(_g4_t_v6)) : _g4_s1
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s2];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 0u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
+  int v5;
+  uint32_t v6[3];
 
   vox::VoxThread::GetCurThreadId();
   sub_BA06A0();
@@ -2486,55 +2478,17 @@ int vox::EmitterObj::LoadAsync(vox::EmitterObj::Self *self)
   int i;
   int v28;
   int *v29;
-  typedef int _g4_t_v30;
-  typedef uint8_t _g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef uint32_t *_g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef int _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef uint32_t *_g4_t_v38;
-  typedef uint32_t *_g4_t_v39;
-  typedef uint32_t *_g4_t_v40;
-  typedef void *_g4_t_v41;
-  typedef uint32_t *_g4_t_v42;
-  typedef uint32_t *_g4_t_v43;
-  typedef uint32_t _g4_t_v44[7];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v30)) > _g4_s0 ? (0u + sizeof(_g4_t_v30)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v31)) > _g4_s1 ? (8u + sizeof(_g4_t_v31)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v32)) > _g4_s2 ? (16u + sizeof(_g4_t_v32)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v33)) > _g4_s3 ? (16u + sizeof(_g4_t_v33)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v34)) > _g4_s4 ? (20u + sizeof(_g4_t_v34)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v35)) > _g4_s5 ? (24u + sizeof(_g4_t_v35)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v36)) > _g4_s6 ? (32u + sizeof(_g4_t_v36)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v37)) > _g4_s7 ? (36u + sizeof(_g4_t_v37)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v38)) > _g4_s8 ? (40u + sizeof(_g4_t_v38)) : _g4_s8,
-    _g4_s10 = (44u + sizeof(_g4_t_v39)) > _g4_s9 ? (44u + sizeof(_g4_t_v39)) : _g4_s9,
-    _g4_s11 = (48u + sizeof(_g4_t_v40)) > _g4_s10 ? (48u + sizeof(_g4_t_v40)) : _g4_s10,
-    _g4_s12 = (52u + sizeof(_g4_t_v41)) > _g4_s11 ? (52u + sizeof(_g4_t_v41)) : _g4_s11,
-    _g4_s13 = (56u + sizeof(_g4_t_v42)) > _g4_s12 ? (56u + sizeof(_g4_t_v42)) : _g4_s12,
-    _g4_s14 = (60u + sizeof(_g4_t_v43)) > _g4_s13 ? (60u + sizeof(_g4_t_v43)) : _g4_s13,
-    _g4_s15 = (64u + sizeof(_g4_t_v44)) > _g4_s14 ? (64u + sizeof(_g4_t_v44)) : _g4_s14
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 0u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 8u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 16u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 16u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 20u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 24u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 32u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 36u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 40u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 44u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 48u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 52u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 56u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 60u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 64u);
+  int v30;
+  uint8_t v31;
+  int v32;
+  int v33;
+  uint32_t *v34;
+  int v35;
+  int v36;
+  int v37;
+  uint32_t *tmpVec1[3];
+  uint32_t *tmpVec2[3];
+  uint32_t v44[4];
 
   CurThreadId = vox::VoxThread::GetCurThreadId();
   sub_BA06A0();
@@ -2630,7 +2584,7 @@ LABEL_8:
       if ( (*(uint8_t (**)(uint32_t))(**((uint32_t **)self + 89) + 56))(*((uint32_t *)self + 89)) != 0 )
       {
         *((uint32_t *)self + 85) = 1;
-        v39 = nullptr;
+        tmpVec1[1] = nullptr;
         v21 = (uint32_t *)VoxAllocInternal(
                           4u,
                           0,
@@ -2638,17 +2592,17 @@ LABEL_8:
                           (int)(uintptr_t)("internal_new"),
                           181);
         v22 = v21 + 1;
-        v38 = v21;
-        v40 = v21 + 1;
+        tmpVec1[0] = v21;
+        tmpVec1[2] = v21 + 1;
         if ( v21 != nullptr )
         {
           *v21 = 0;
-          v22 = v40;
+          v22 = tmpVec1[2];
         }
-        v39 = v22;
-        sub_1021430((int)(uintptr_t)(self) + 324, (int)(uintptr_t)(&v38));
-        v19 = v38;
-        if ( v38 != nullptr )
+        tmpVec1[1] = v22;
+        sub_1021430((int)(uintptr_t)(self) + 324, (int)(uintptr_t)(tmpVec1));
+        v19 = tmpVec1[0];
+        if ( tmpVec1[0] != nullptr )
           goto LABEL_31;
       }
       else
@@ -2713,7 +2667,7 @@ LABEL_32:
       *((uint32_t *)self + 85) = 1;
       if ( G4_VCALL<uint8_t>(v16, 56) != 0 )
       {
-        v42 = nullptr;
+        tmpVec2[1] = nullptr;
         v17 = (uint32_t *)VoxAllocInternal(
                           4u,
                           0,
@@ -2721,17 +2675,17 @@ LABEL_32:
                           (int)(uintptr_t)("internal_new"),
                           181);
         v18 = v17 + 1;
-        v41 = v17;
-        v43 = v17 + 1;
+        tmpVec2[0] = v17;
+        tmpVec2[2] = v17 + 1;
         if ( v17 != nullptr )
         {
           *v17 = 0;
-          v18 = v43;
+          v18 = tmpVec2[2];
         }
-        v42 = v18;
-        sub_1021430((int)(uintptr_t)(self) + 324, (int)(uintptr_t)(&v41));
-        v19 = v41;
-        if ( v41 != nullptr )
+        tmpVec2[1] = v18;
+        sub_1021430((int)(uintptr_t)(self) + 324, (int)(uintptr_t)(tmpVec2));
+        v19 = tmpVec2[0];
+        if ( tmpVec2[0] != nullptr )
         {
 LABEL_31:
           VoxFreeInternal(v19);

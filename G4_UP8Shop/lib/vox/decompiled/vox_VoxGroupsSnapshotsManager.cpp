@@ -1080,55 +1080,23 @@ int vox::VoxGroupsSnapshotsManager::LoadPresetsConfiguration(vox::VoxGroupsSnaps
   int v14;
   size_t n;
   int *v16;
-  typedef uint32_t *_g4_t_v17;
-  typedef unsigned int _g4_t_v18;
-  typedef int *_g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef void *_g4_t_dest;
-  typedef int _g4_t_v22;
-  typedef void *_g4_t_v23[2];
-  typedef char _g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef int _g4_t_v27;
-  typedef int _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef uint32_t _g4_t_v31[9];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v17)) > _g4_s0 ? (0u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v18)) > _g4_s1 ? (0u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_v19)) > _g4_s2 ? (0u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v20)) > _g4_s3 ? (8u + sizeof(_g4_t_v20)) : _g4_s3,
-    _g4_s5 = (12u + sizeof(_g4_t_dest)) > _g4_s4 ? (12u + sizeof(_g4_t_dest)) : _g4_s4,
-    _g4_s6 = (16u + sizeof(_g4_t_v22)) > _g4_s5 ? (16u + sizeof(_g4_t_v22)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v23)) > _g4_s6 ? (36u + sizeof(_g4_t_v23)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v24)) > _g4_s7 ? (44u + sizeof(_g4_t_v24)) : _g4_s7,
-    _g4_s9 = (48u + sizeof(_g4_t_v25)) > _g4_s8 ? (48u + sizeof(_g4_t_v25)) : _g4_s8,
-    _g4_s10 = (52u + sizeof(_g4_t_v26)) > _g4_s9 ? (52u + sizeof(_g4_t_v26)) : _g4_s9,
-    _g4_s11 = (56u + sizeof(_g4_t_v27)) > _g4_s10 ? (56u + sizeof(_g4_t_v27)) : _g4_s10,
-    _g4_s12 = (60u + sizeof(_g4_t_v28)) > _g4_s11 ? (60u + sizeof(_g4_t_v28)) : _g4_s11,
-    _g4_s13 = (64u + sizeof(_g4_t_v29)) > _g4_s12 ? (64u + sizeof(_g4_t_v29)) : _g4_s12,
-    _g4_s14 = (68u + sizeof(_g4_t_v30)) > _g4_s13 ? (68u + sizeof(_g4_t_v30)) : _g4_s13,
-    _g4_s15 = (72u + sizeof(_g4_t_v31)) > _g4_s14 ? (72u + sizeof(_g4_t_v31)) : _g4_s14
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 0u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 0u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 0u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 8u);
-  _g4_t_dest &dest = *reinterpret_cast<_g4_t_dest *>(_g4_sf + 12u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 16u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 36u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 44u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 48u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 52u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 56u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 60u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 64u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 68u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 72u);
+  uint32_t *v17;
+  unsigned int v18;
+  int *v19;
+  int v20;
+  void *dest;
+  int v22;
+  struct {
+    void *f0[2];
+    char f8;
+    int f12;
+    int f16;
+    int f20;
+    int f24;
+    int f28;
+    int f32;
+    uint32_t list[2];
+  } snapshot;
 
   v3 = *(vox::VoxGroupsSnapshotsManager::Self **)self;
   if ( *(vox::VoxGroupsSnapshotsManager::Self **)self != self )
@@ -1153,18 +1121,18 @@ int vox::VoxGroupsSnapshotsManager::LoadPresetsConfiguration(vox::VoxGroupsSnaps
       if ( i == nullptr )
         return 1;
     }
-    vox::VoxGroupsSnapshot::VoxGroupsSnapshot((vox::VoxGroupsSnapshot::Self *)v23);
-    if ( (uint8_t)vox::VoxGroupsSnapshot::SetSnapshotData((char **)v23, i, a3) != 0 )
+    vox::VoxGroupsSnapshot::VoxGroupsSnapshot((vox::VoxGroupsSnapshot::Self *)&snapshot);
+    if ( (uint8_t)vox::VoxGroupsSnapshot::SetSnapshotData((char **)&snapshot, i, a3) != 0 )
     {
       v7 = VoxAllocInternal(0x34u, 0, (int)(uintptr_t)("../../../../../lib/vox/include/vox_memory.h"), (int)(uintptr_t)("internal_new"), 181);
       v20 = v7;
       if ( v7 != -8 )
       {
-        src = (uint8_t *)(v23[0]);
-        if ( *((int *)v23[0] - 1) < 0 )
+        src = (uint8_t *)(snapshot.f0[0]);
+        if ( *((int *)snapshot.f0[0] - 1) < 0 )
         {
-          v11 = *((uint32_t *)v23[0] - 3);
-          v12 = *((uint32_t *)v23[0] - 2);
+          v11 = *((uint32_t *)snapshot.f0[0] - 3);
+          v12 = *((uint32_t *)snapshot.f0[0] - 2);
           if ( v11 > 0x3FFFFFFC )
             sub_1900180("basic_string::_S_create");
           if ( v11 > v12 && v11 < 2 * v12 )
@@ -1211,24 +1179,24 @@ int vox::VoxGroupsSnapshotsManager::LoadPresetsConfiguration(vox::VoxGroupsSnaps
           }
           src = (uint8_t *)(dest);
         }
-        else if ( (char *)v23[0] - 12 != (char *)g4_empty_rep_vox )
+        else if ( (char *)snapshot.f0[0] - 12 != (char *)g4_empty_rep_vox )
         {
-          __sync_add_and_fetch((volatile int32_t *)v23[0] - 1, 1u);
+          __sync_add_and_fetch((volatile int32_t *)snapshot.f0[0] - 1, 1u);
         }
         *(uint32_t *)(v20 + 8) = (uint32_t)(uintptr_t)(src);
-        *(void **)(v20 + 12) = v23[1];
-        *(uint8_t *)(v20 + 16) = v24;
-        *(uint32_t *)(v20 + 20) = v25;
-        *(uint32_t *)(v20 + 24) = v26;
-        *(uint32_t *)(v20 + 28) = v27;
-        *(uint32_t *)(v20 + 32) = v28;
-        *(uint32_t *)(v20 + 36) = v29;
-        *(uint32_t *)(v20 + 40) = v30;
+        *(void **)(v20 + 12) = snapshot.f0[1];
+        *(uint8_t *)(v20 + 16) = snapshot.f8;
+        *(uint32_t *)(v20 + 20) = snapshot.f12;
+        *(uint32_t *)(v20 + 24) = snapshot.f16;
+        *(uint32_t *)(v20 + 28) = snapshot.f20;
+        *(uint32_t *)(v20 + 32) = snapshot.f24;
+        *(uint32_t *)(v20 + 36) = snapshot.f28;
+        *(uint32_t *)(v20 + 40) = snapshot.f32;
         v7 = v20;
-        v9 = (uint32_t *)v31[0];
+        v9 = (uint32_t *)snapshot.list[0];
         *(uint32_t *)(v20 + 44) = v20 + 44;
         *(uint32_t *)(v20 + 48) = v20 + 44;
-        if ( v9 != v31 )
+        if ( v9 != snapshot.list )
         {
           do
           {
@@ -1250,13 +1218,13 @@ int vox::VoxGroupsSnapshotsManager::LoadPresetsConfiguration(vox::VoxGroupsSnaps
             sub_1901920(v10, v20 + 44);
             v9 = (uint32_t *)*v9;
           }
-          while ( v9 != v31 );
+          while ( v9 != snapshot.list );
           v7 = v20;
         }
       }
       sub_1901920(v7, self);
     }
-    vox::VoxGroupsSnapshot::Destroy((vox::VoxGroupsSnapshot::Self *)v23);
+    vox::VoxGroupsSnapshot::Destroy((vox::VoxGroupsSnapshot::Self *)&snapshot);
   }
   return 1;
 }
@@ -1286,37 +1254,15 @@ int vox::VoxGroupsSnapshotsManager::LoadSnapshotConfiguration(vox::VoxGroupsSnap
   void *v10;
   vox::Self *v12;
   const vox::JsonObject::Self *v13;
-  typedef int (*_g4_t_v14)(int, int, int, int);
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef uint8_t _g4_t_v17;
-  typedef int _g4_t_v18[3];
-  typedef int _g4_t_v19;
-  typedef char *_g4_t_v20;
-  typedef char *_g4_t_v21;
-  typedef uint8_t _g4_t_v22[20];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v14)) > _g4_s0 ? (0u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v15)) > _g4_s1 ? (4u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v16)) > _g4_s2 ? (8u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (15u + sizeof(_g4_t_v17)) > _g4_s3 ? (15u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v18)) > _g4_s4 ? (32u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v19)) > _g4_s5 ? (44u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v20)) > _g4_s6 ? (48u + sizeof(_g4_t_v20)) : _g4_s6,
-    _g4_s8 = (52u + sizeof(_g4_t_v21)) > _g4_s7 ? (52u + sizeof(_g4_t_v21)) : _g4_s7,
-    _g4_s9 = (56u + sizeof(_g4_t_v22)) > _g4_s8 ? (56u + sizeof(_g4_t_v22)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 0u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 4u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 8u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 15u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 32u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 44u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 48u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 52u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 56u);
+  int (*v14)(int, int, int, int);
+  int v15;
+  int v16;
+  uint8_t v17;
+  int v18[1];
+  int v19;
+  char *v20;
+  char *v21;
+  alignas(4) uint8_t v22[8];
 
   v17 = 0;
   if ( a2 != nullptr && a3 != nullptr )

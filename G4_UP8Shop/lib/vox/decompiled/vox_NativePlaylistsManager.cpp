@@ -157,19 +157,9 @@ void vox::NativePlaylistsManager::SetState(vox::NativePlaylistsManager::Self *se
 void vox::NativePlaylistsManager::TransposePlaylistParameters(vox::NativePlaylistsManager::Self *self, int a2, int a3)
 {
   int v3;
-  typedef vox::VoxThread::Self *_g4_t_v4;
-  typedef uint32_t *_g4_t_v5;
-  typedef uint32_t _g4_t_v6[10];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (0u + sizeof(_g4_t_v4)) > _g4_s0 ? (0u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v5)) > _g4_s1 ? (28u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (36u + sizeof(_g4_t_v6)) > _g4_s2 ? (36u + sizeof(_g4_t_v6)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 0u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 28u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 36u);
+  vox::VoxThread::Self *v4;
+  uint32_t *v5;
+  uint32_t v6[10];
 
   vox::VoxThread::GetCurThreadId(v4);
   sub_BA06A0();

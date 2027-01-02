@@ -346,22 +346,10 @@ void vox::NativePlaylist::SetState(uint32_t *a1, uint32_t *a2)
   vox::SegmentGroup::Self *v7;
   bool v8;
   int v9;
-  typedef vox::SegmentGroup::Self *_g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef uint8_t _g4_t_v12[24];
-  typedef uint8_t _g4_t_v13[72];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (0u + sizeof(_g4_t_v10)) > _g4_s0 ? (0u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v11)) > _g4_s1 ? (20u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v12)) > _g4_s2 ? (44u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (68u + sizeof(_g4_t_v13)) > _g4_s3 ? (68u + sizeof(_g4_t_v13)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 0u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 20u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 44u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 68u);
+  vox::SegmentGroup::Self *v10;
+  int v11;
+  alignas(4) uint8_t v12[24];
+  alignas(4) uint8_t v13[56];
 
   vox::VoxThread::GetCurThreadId(v10);
   sub_BA06A0();

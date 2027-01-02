@@ -1907,100 +1907,38 @@ vox::FileLimited::Self * vox::FileSystemInterface::OpenFile(void *a1_ptr, char *
   void *v46;
   int v47;
   int v48;
-  typedef void *_g4_t_v49;
-  typedef void *_g4_t_v50;
-  typedef uint32_t *_g4_t_v51;
-  typedef uint32_t *_g4_t_v52;
-  typedef void *_g4_t_v53;
-  typedef uint32_t *_g4_t_v54;
-  typedef uint32_t *_g4_t_v55;
-  typedef unsigned int _g4_t_v56;
-  typedef unsigned int _g4_t_v57;
-  typedef unsigned int _g4_t_v58;
-  typedef unsigned int _g4_t_v59;
-  typedef unsigned int _g4_t_v60;
-  typedef unsigned int _g4_t_v61;
-  typedef int _g4_t_v62;
-  typedef uint32_t *_g4_t_v63;
-  typedef int _g4_t_v64;
-  typedef char *_g4_t_dest;
-  typedef void *_g4_t_desta;
-  typedef char *_g4_t_destb;
-  typedef void *_g4_t_destc;
-  typedef char *_g4_t_destd;
-  typedef size_t _g4_t_v70;
-  typedef size_t _g4_t_v71;
-  typedef vox::FileLimited::Self *_g4_t_v72;
-  typedef char *_g4_t_v73;
-  typedef uint8_t *_g4_t_v74;
-  typedef char *_g4_t_v75;
-  typedef char _g4_t_v76[4];
-  typedef int _g4_t_v77;
-  typedef int _g4_t_v78;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (4u + sizeof(_g4_t_v49)) > _g4_s0 ? (4u + sizeof(_g4_t_v49)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v50)) > _g4_s1 ? (4u + sizeof(_g4_t_v50)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v51)) > _g4_s2 ? (4u + sizeof(_g4_t_v51)) : _g4_s2,
-    _g4_s4 = (4u + sizeof(_g4_t_v52)) > _g4_s3 ? (4u + sizeof(_g4_t_v52)) : _g4_s3,
-    _g4_s5 = (4u + sizeof(_g4_t_v53)) > _g4_s4 ? (4u + sizeof(_g4_t_v53)) : _g4_s4,
-    _g4_s6 = (4u + sizeof(_g4_t_v54)) > _g4_s5 ? (4u + sizeof(_g4_t_v54)) : _g4_s5,
-    _g4_s7 = (4u + sizeof(_g4_t_v55)) > _g4_s6 ? (4u + sizeof(_g4_t_v55)) : _g4_s6,
-    _g4_s8 = (8u + sizeof(_g4_t_v56)) > _g4_s7 ? (8u + sizeof(_g4_t_v56)) : _g4_s7,
-    _g4_s9 = (8u + sizeof(_g4_t_v57)) > _g4_s8 ? (8u + sizeof(_g4_t_v57)) : _g4_s8,
-    _g4_s10 = (8u + sizeof(_g4_t_v58)) > _g4_s9 ? (8u + sizeof(_g4_t_v58)) : _g4_s9,
-    _g4_s11 = (8u + sizeof(_g4_t_v59)) > _g4_s10 ? (8u + sizeof(_g4_t_v59)) : _g4_s10,
-    _g4_s12 = (8u + sizeof(_g4_t_v60)) > _g4_s11 ? (8u + sizeof(_g4_t_v60)) : _g4_s11,
-    _g4_s13 = (12u + sizeof(_g4_t_v61)) > _g4_s12 ? (12u + sizeof(_g4_t_v61)) : _g4_s12,
-    _g4_s14 = (12u + sizeof(_g4_t_v62)) > _g4_s13 ? (12u + sizeof(_g4_t_v62)) : _g4_s13,
-    _g4_s15 = (12u + sizeof(_g4_t_v63)) > _g4_s14 ? (12u + sizeof(_g4_t_v63)) : _g4_s14,
-    _g4_s16 = (12u + sizeof(_g4_t_v64)) > _g4_s15 ? (12u + sizeof(_g4_t_v64)) : _g4_s15,
-    _g4_s17 = (16u + sizeof(_g4_t_dest)) > _g4_s16 ? (16u + sizeof(_g4_t_dest)) : _g4_s16,
-    _g4_s18 = (16u + sizeof(_g4_t_desta)) > _g4_s17 ? (16u + sizeof(_g4_t_desta)) : _g4_s17,
-    _g4_s19 = (16u + sizeof(_g4_t_destb)) > _g4_s18 ? (16u + sizeof(_g4_t_destb)) : _g4_s18,
-    _g4_s20 = (16u + sizeof(_g4_t_destc)) > _g4_s19 ? (16u + sizeof(_g4_t_destc)) : _g4_s19,
-    _g4_s21 = (16u + sizeof(_g4_t_destd)) > _g4_s20 ? (16u + sizeof(_g4_t_destd)) : _g4_s20,
-    _g4_s22 = (20u + sizeof(_g4_t_v70)) > _g4_s21 ? (20u + sizeof(_g4_t_v70)) : _g4_s21,
-    _g4_s23 = (20u + sizeof(_g4_t_v71)) > _g4_s22 ? (20u + sizeof(_g4_t_v71)) : _g4_s22,
-    _g4_s24 = (20u + sizeof(_g4_t_v72)) > _g4_s23 ? (20u + sizeof(_g4_t_v72)) : _g4_s23,
-    _g4_s25 = (20u + sizeof(_g4_t_v73)) > _g4_s24 ? (20u + sizeof(_g4_t_v73)) : _g4_s24,
-    _g4_s26 = (24u + sizeof(_g4_t_v74)) > _g4_s25 ? (24u + sizeof(_g4_t_v74)) : _g4_s25,
-    _g4_s27 = (32u + sizeof(_g4_t_v75)) > _g4_s26 ? (32u + sizeof(_g4_t_v75)) : _g4_s26,
-    _g4_s28 = (36u + sizeof(_g4_t_v76)) > _g4_s27 ? (36u + sizeof(_g4_t_v76)) : _g4_s27,
-    _g4_s29 = (40u + sizeof(_g4_t_v77)) > _g4_s28 ? (40u + sizeof(_g4_t_v77)) : _g4_s28,
-    _g4_s30 = (44u + sizeof(_g4_t_v78)) > _g4_s29 ? (44u + sizeof(_g4_t_v78)) : _g4_s29
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s30];
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 4u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 4u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 4u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 4u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 4u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 4u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 4u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 8u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 8u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 8u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 8u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 8u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 12u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 12u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 12u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 12u);
-  _g4_t_dest &dest = *reinterpret_cast<_g4_t_dest *>(_g4_sf + 16u);
-  _g4_t_desta &desta = *reinterpret_cast<_g4_t_desta *>(_g4_sf + 16u);
-  _g4_t_destb &destb = *reinterpret_cast<_g4_t_destb *>(_g4_sf + 16u);
-  _g4_t_destc &destc = *reinterpret_cast<_g4_t_destc *>(_g4_sf + 16u);
-  _g4_t_destd &destd = *reinterpret_cast<_g4_t_destd *>(_g4_sf + 16u);
-  _g4_t_v70 &v70 = *reinterpret_cast<_g4_t_v70 *>(_g4_sf + 20u);
-  _g4_t_v71 &v71 = *reinterpret_cast<_g4_t_v71 *>(_g4_sf + 20u);
-  _g4_t_v72 &v72 = *reinterpret_cast<_g4_t_v72 *>(_g4_sf + 20u);
-  _g4_t_v73 &v73 = *reinterpret_cast<_g4_t_v73 *>(_g4_sf + 20u);
-  _g4_t_v74 &v74 = *reinterpret_cast<_g4_t_v74 *>(_g4_sf + 24u);
-  _g4_t_v75 &v75 = *reinterpret_cast<_g4_t_v75 *>(_g4_sf + 32u);
-  _g4_t_v76 &v76 = *reinterpret_cast<_g4_t_v76 *>(_g4_sf + 36u);
-  _g4_t_v77 &v77 = *reinterpret_cast<_g4_t_v77 *>(_g4_sf + 40u);
-  _g4_t_v78 &v78 = *reinterpret_cast<_g4_t_v78 *>(_g4_sf + 44u);
+  void *v49;
+  void *v50;
+  uint32_t *v51;
+  uint32_t *v52;
+  void *v53;
+  uint32_t *v54;
+  uint32_t *v55;
+  unsigned int v56;
+  unsigned int v57;
+  unsigned int v58;
+  unsigned int v59;
+  unsigned int v60;
+  unsigned int v61;
+  int v62;
+  uint32_t *v63;
+  int v64;
+  char *dest;
+  void *desta;
+  char *destb;
+  void *destc;
+  char *destd;
+  size_t v70;
+  size_t v71;
+  vox::FileLimited::Self *v72;
+  char *v73;
+  uint8_t *v74;
+  char *v75;
+  struct {
+    char isValid;
+    int offset;
+    int size;
+  } fileRange;
 
   v3 = *(uint32_t **)(a1 + 8);
   if ( v3 != nullptr )
@@ -2288,7 +2226,7 @@ LABEL_26:
   if ( *v13 == 0 )
     goto LABEL_52;
 LABEL_32:
-  vox::FileArchive::FileRange::Construct((vox::FileArchive::FileRange::Self *)v76);
+  vox::FileArchive::FileRange::Construct((vox::FileArchive::FileRange::Self *)&fileRange);
   if ( (*(uint8_t (**)(uint32_t, uint8_t *, char **, char *))(**(uint32_t **)(*(uint32_t *)(*(uint32_t *)(a1 + 8)
                                                                                                   + 8)
                                                                                       + 4 * v20)
@@ -2296,14 +2234,14 @@ LABEL_32:
          *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 8) + 8) + 4 * v20),
          src,
          &v75,
-         v76) != 0 )
+         (char *)&fileRange) != 0 )
   {
     v24 = G4_MEM_CALL((uintptr_t)((*(uintptr_t *)unk_20E2070)), v75, a3);
     v16 = v24;
     if ( v24 != 0 )
     {
       v50 = (void *)v24;
-      if ( v76[0] != 0 )
+      if ( fileRange.isValid != 0 )
       {
         v72 = (vox::FileLimited::Self *)VoxAllocInternal(
                                     0x14u,
@@ -2311,7 +2249,7 @@ LABEL_32:
                                     (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_filesystem.cpp"),
                                     (int)(uintptr_t)("_OpenFile"),
                                     203);
-        vox::FileLimited::Construct(v72, v50, src, v77, v78);
+        vox::FileLimited::Construct(v72, v50, src, fileRange.offset, fileRange.size);
       }
       else
       {
@@ -2393,19 +2331,19 @@ LABEL_36:
     if ( *v63 == 0 )
       goto LABEL_112;
 LABEL_101:
-    vox::FileArchive::FileRange::Construct((vox::FileArchive::FileRange::Self *)v76);
+    vox::FileArchive::FileRange::Construct((vox::FileArchive::FileRange::Self *)&fileRange);
     if ( (*(uint8_t (**)(uint32_t, uint8_t *, char **, char *))(**(uint32_t **)(*(uint32_t *)(*(uint32_t *)(a1 + 8) + 8)
                                                                                         + 4 * v43)
                                                                           + 12))(
            *(uint32_t *)(*(uint32_t *)(*(uint32_t *)(a1 + 8) + 8) + 4 * v43),
            src,
            &v75,
-           v76) != 0 )
+           (char *)&fileRange) != 0 )
     {
       v46 = (void *)G4_MEM_CALL((uintptr_t)((*(uintptr_t *)unk_20E2070)), v75, a3);
       if ( v46 != nullptr )
       {
-        if ( v76[0] != 0 )
+        if ( fileRange.isValid != 0 )
         {
           v72 = (vox::FileLimited::Self *)VoxAllocInternal(
                                       0x14u,
@@ -2413,7 +2351,7 @@ LABEL_101:
                                       (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/vox/src/vox_filesystem.cpp"),
                                       (int)(uintptr_t)("_OpenFile"),
                                       243);
-          vox::FileLimited::Construct(v72, v46, src, v77, v78);
+          vox::FileLimited::Construct(v72, v46, src, fileRange.offset, fileRange.size);
           v47 = *(uint32_t *)(a1 + 8);
           v42 = *(uint32_t **)(v47 + 8);
           v44 = *(uint32_t *)(v47 + 12);

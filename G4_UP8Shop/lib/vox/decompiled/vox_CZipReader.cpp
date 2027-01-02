@@ -828,94 +828,32 @@ int vox::CZipReader::getFileInfo(vox::CZipReader::Self *self, char *s, int *a3, 
   int v40;
   int v41;
   int v42;
-  typedef int64_t _g4_t_v44 __attribute__((aligned(1)));
-  typedef uint8_t *_g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef size_t _g4_t_v47;
-  typedef size_t _g4_t_v48;
-  typedef size_t _g4_t_v49;
-  typedef uint8_t _g4_t_v50;
-  typedef size_t _g4_t_v51;
-  typedef size_t _g4_t_v52;
-  typedef uint8_t _g4_t_v53;
-  typedef int _g4_t_v54;
-  typedef char *_g4_t_v55;
-  typedef int _g4_t_v56;
-  typedef size_t _g4_t_v57;
-  typedef uint8_t _g4_t_v58;
-  typedef int _g4_t_v59;
-  typedef size_t _g4_t_v60;
-  typedef unsigned int _g4_t_v61;
-  typedef uint8_t *_g4_t_v62;
-  typedef size_t _g4_t_v63;
-  typedef char *_g4_t_v64;
-  typedef uint8_t *_g4_t_v65;
-  typedef size_t *_g4_t_v66;
-  typedef uint8_t *_g4_t_v67;
-  typedef uint8_t *_g4_t_v68;
-  typedef int _g4_t_v69;
-  typedef int _g4_t_v70;
-  typedef int _g4_t_v71;
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v44)) > _g4_s0 ? (12u + sizeof(_g4_t_v44)) : _g4_s0,
-    _g4_s2 = (60u + sizeof(_g4_t_v45)) > _g4_s1 ? (60u + sizeof(_g4_t_v45)) : _g4_s1,
-    _g4_s3 = (64u + sizeof(_g4_t_v46)) > _g4_s2 ? (64u + sizeof(_g4_t_v46)) : _g4_s2,
-    _g4_s4 = (64u + sizeof(_g4_t_v47)) > _g4_s3 ? (64u + sizeof(_g4_t_v47)) : _g4_s3,
-    _g4_s5 = (64u + sizeof(_g4_t_v48)) > _g4_s4 ? (64u + sizeof(_g4_t_v48)) : _g4_s4,
-    _g4_s6 = (64u + sizeof(_g4_t_v49)) > _g4_s5 ? (64u + sizeof(_g4_t_v49)) : _g4_s5,
-    _g4_s7 = (64u + sizeof(_g4_t_v50)) > _g4_s6 ? (64u + sizeof(_g4_t_v50)) : _g4_s6,
-    _g4_s8 = (64u + sizeof(_g4_t_v51)) > _g4_s7 ? (64u + sizeof(_g4_t_v51)) : _g4_s7,
-    _g4_s9 = (64u + sizeof(_g4_t_v52)) > _g4_s8 ? (64u + sizeof(_g4_t_v52)) : _g4_s8,
-    _g4_s10 = (64u + sizeof(_g4_t_v53)) > _g4_s9 ? (64u + sizeof(_g4_t_v53)) : _g4_s9,
-    _g4_s11 = (68u + sizeof(_g4_t_v54)) > _g4_s10 ? (68u + sizeof(_g4_t_v54)) : _g4_s10,
-    _g4_s12 = (68u + sizeof(_g4_t_v55)) > _g4_s11 ? (68u + sizeof(_g4_t_v55)) : _g4_s11,
-    _g4_s13 = (68u + sizeof(_g4_t_v56)) > _g4_s12 ? (68u + sizeof(_g4_t_v56)) : _g4_s12,
-    _g4_s14 = (68u + sizeof(_g4_t_v57)) > _g4_s13 ? (68u + sizeof(_g4_t_v57)) : _g4_s13,
-    _g4_s15 = (68u + sizeof(_g4_t_v58)) > _g4_s14 ? (68u + sizeof(_g4_t_v58)) : _g4_s14,
-    _g4_s16 = (68u + sizeof(_g4_t_v59)) > _g4_s15 ? (68u + sizeof(_g4_t_v59)) : _g4_s15,
-    _g4_s17 = (68u + sizeof(_g4_t_v60)) > _g4_s16 ? (68u + sizeof(_g4_t_v60)) : _g4_s16,
-    _g4_s18 = (76u + sizeof(_g4_t_v61)) > _g4_s17 ? (76u + sizeof(_g4_t_v61)) : _g4_s17,
-    _g4_s19 = (76u + sizeof(_g4_t_v62)) > _g4_s18 ? (76u + sizeof(_g4_t_v62)) : _g4_s18,
-    _g4_s20 = (76u + sizeof(_g4_t_v63)) > _g4_s19 ? (76u + sizeof(_g4_t_v63)) : _g4_s19,
-    _g4_s21 = (80u + sizeof(_g4_t_v64)) > _g4_s20 ? (80u + sizeof(_g4_t_v64)) : _g4_s20,
-    _g4_s22 = (88u + sizeof(_g4_t_v65)) > _g4_s21 ? (88u + sizeof(_g4_t_v65)) : _g4_s21,
-    _g4_s23 = (88u + sizeof(_g4_t_v66)) > _g4_s22 ? (88u + sizeof(_g4_t_v66)) : _g4_s22,
-    _g4_s24 = (88u + sizeof(_g4_t_v67)) > _g4_s23 ? (88u + sizeof(_g4_t_v67)) : _g4_s23,
-    _g4_s25 = (92u + sizeof(_g4_t_v68)) > _g4_s24 ? (92u + sizeof(_g4_t_v68)) : _g4_s24,
-    _g4_s26 = (96u + sizeof(_g4_t_v69)) > _g4_s25 ? (96u + sizeof(_g4_t_v69)) : _g4_s25,
-    _g4_s27 = (100u + sizeof(_g4_t_v70)) > _g4_s26 ? (100u + sizeof(_g4_t_v70)) : _g4_s26,
-    _g4_s28 = (104u + sizeof(_g4_t_v71)) > _g4_s27 ? (104u + sizeof(_g4_t_v71)) : _g4_s27
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s28];
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 12u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 60u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 64u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 64u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 64u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 64u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 64u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 64u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 64u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 64u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 68u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 68u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 68u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 68u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 68u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 68u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 68u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 76u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 76u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 76u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 80u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 88u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 88u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 88u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 92u);
-  _g4_t_v69 &v69 = *reinterpret_cast<_g4_t_v69 *>(_g4_sf + 96u);
-  _g4_t_v70 &v70 = *reinterpret_cast<_g4_t_v70 *>(_g4_sf + 100u);
-  _g4_t_v71 &v71 = *reinterpret_cast<_g4_t_v71 *>(_g4_sf + 104u);
+  int64_t v44;
+  uint8_t *v45;
+  int v46;
+  size_t v47;
+  size_t v48;
+  size_t v49;
+  uint8_t v50;
+  size_t v51;
+  size_t v52;
+  uint8_t v53;
+  int v54;
+  char *v55;
+  int v56;
+  size_t v57;
+  uint8_t v58;
+  int v59;
+  size_t v60;
+  unsigned int v61;
+  uint8_t *v62;
+  size_t v63;
+  char *v64;
+  uint8_t *v65;
+  size_t *v66;
+  uint8_t *v67;
+  uint8_t *v68;
+  int fileRange[3];
 
   if ( s == nullptr )
     sub_18FFFD0("basic_string::_S_construct null not valid");
@@ -966,7 +904,7 @@ LABEL_10:
   }
 LABEL_12:
   v68 = (uint8_t *)v9;
-  vox::FileArchive::FileRange::Construct((vox::FileArchive::FileRange::Self *)&v69);
+  vox::FileArchive::FileRange::Construct((vox::FileArchive::FileRange::Self *)fileRange);
   if ( *((uint8_t *)self + 29) != 0 )
     vox::CZipReader::deletePathFromFilename(self, &v68);
   v10 = v68;
@@ -1218,16 +1156,16 @@ LABEL_68:
       {
         v41 = *((uint32_t *)v64 + 8);
         v42 = *((uint32_t *)v64 + 15);
-        v69 = *((uint32_t *)self + 4);
-        v70 = *((uint32_t *)self + 5);
-        v71 = *((uint32_t *)self + 6);
+        fileRange[0] = *((uint32_t *)self + 4);
+        fileRange[1] = *((uint32_t *)self + 5);
+        fileRange[2] = *((uint32_t *)self + 6);
         HIDWORD(v44) = v41;
-        LODWORD(v44) = (uint32_t)(uintptr_t)(&v69);
+        LODWORD(v44) = (uint32_t)(uintptr_t)(fileRange);
         vox::FileArchive::FileRange::Subset(v44, v42);
         v10 = v68;
         v30 = 1;
-        *a3 = v70;
-        *a4 = v71;
+        *a3 = fileRange[1];
+        *a4 = fileRange[2];
       }
     }
   }
@@ -1277,156 +1215,65 @@ int vox::CZipReader::ImportHeader(vox::CZipReader::Self *self, vox::ZipTableSeri
   unsigned int v30;
   int v31;
   int v32;
-  typedef int _g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef unsigned int _g4_t_v36;
-  typedef unsigned int _g4_t_v37;
-  typedef unsigned int _g4_t_v38;
-  typedef unsigned int _g4_t_v39;
-  typedef char *_g4_t_v40;
-  typedef char *_g4_t_v41;
-  typedef char *_g4_t_v42;
-  typedef char *_g4_t_v43;
-  typedef char *_g4_t_v44;
-  typedef char *_g4_t_v45;
-  typedef char *_g4_t_v46;
-  typedef char *_g4_t_v47;
-  typedef char *_g4_t_v48;
-  typedef unsigned int _g4_t_v49;
-  typedef void *_g4_t_v50;
-  typedef unsigned int _g4_t_v51;
-  typedef void *_g4_t_v52;
-  typedef unsigned int _g4_t_v53;
-  typedef void *_g4_t_v54;
-  typedef int _g4_t_v55;
-  typedef int16_t _g4_t_v56;
-  typedef uint32_t *_g4_t_v57;
-  typedef char *_g4_t_v58;
-  typedef char *_g4_t_v59;
-  typedef char *_g4_t_v60;
-  typedef uint32_t *_g4_t_v61;
-  typedef uint32_t *_g4_t_v62;
-  typedef uint32_t *_g4_t_v63;
-  typedef int16_t _g4_t_v64;
-  typedef int _g4_t_v65;
-  typedef int _g4_t_v66;
-  typedef int _g4_t_v67;
-  typedef char *_g4_t_v68;
-  typedef char *_g4_t_v69;
-  typedef char *_g4_t_v70;
-  typedef int _g4_t_v71;
-  typedef int _g4_t_v72;
-  typedef char *_g4_t_v73;
-  typedef char *_g4_t_v74;
-  typedef char *_g4_t_v75;
-  typedef int _g4_t_v76;
-  typedef int _g4_t_v77;
-  typedef int _g4_t_v78;
-  typedef char *_g4_t_v79;
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v33)) > _g4_s0 ? (0u + sizeof(_g4_t_v33)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v34)) > _g4_s1 ? (0u + sizeof(_g4_t_v34)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_v35)) > _g4_s2 ? (0u + sizeof(_g4_t_v35)) : _g4_s2,
-    _g4_s4 = (4u + sizeof(_g4_t_v36)) > _g4_s3 ? (4u + sizeof(_g4_t_v36)) : _g4_s3,
-    _g4_s5 = (4u + sizeof(_g4_t_v37)) > _g4_s4 ? (4u + sizeof(_g4_t_v37)) : _g4_s4,
-    _g4_s6 = (4u + sizeof(_g4_t_v38)) > _g4_s5 ? (4u + sizeof(_g4_t_v38)) : _g4_s5,
-    _g4_s7 = (4u + sizeof(_g4_t_v39)) > _g4_s6 ? (4u + sizeof(_g4_t_v39)) : _g4_s6,
-    _g4_s8 = (8u + sizeof(_g4_t_v40)) > _g4_s7 ? (8u + sizeof(_g4_t_v40)) : _g4_s7,
-    _g4_s9 = (8u + sizeof(_g4_t_v41)) > _g4_s8 ? (8u + sizeof(_g4_t_v41)) : _g4_s8,
-    _g4_s10 = (8u + sizeof(_g4_t_v42)) > _g4_s9 ? (8u + sizeof(_g4_t_v42)) : _g4_s9,
-    _g4_s11 = (8u + sizeof(_g4_t_v43)) > _g4_s10 ? (8u + sizeof(_g4_t_v43)) : _g4_s10,
-    _g4_s12 = (8u + sizeof(_g4_t_v44)) > _g4_s11 ? (8u + sizeof(_g4_t_v44)) : _g4_s11,
-    _g4_s13 = (8u + sizeof(_g4_t_v45)) > _g4_s12 ? (8u + sizeof(_g4_t_v45)) : _g4_s12,
-    _g4_s14 = (12u + sizeof(_g4_t_v46)) > _g4_s13 ? (12u + sizeof(_g4_t_v46)) : _g4_s13,
-    _g4_s15 = (12u + sizeof(_g4_t_v47)) > _g4_s14 ? (12u + sizeof(_g4_t_v47)) : _g4_s14,
-    _g4_s16 = (12u + sizeof(_g4_t_v48)) > _g4_s15 ? (12u + sizeof(_g4_t_v48)) : _g4_s15,
-    _g4_s17 = (12u + sizeof(_g4_t_v49)) > _g4_s16 ? (12u + sizeof(_g4_t_v49)) : _g4_s16,
-    _g4_s18 = (12u + sizeof(_g4_t_v50)) > _g4_s17 ? (12u + sizeof(_g4_t_v50)) : _g4_s17,
-    _g4_s19 = (12u + sizeof(_g4_t_v51)) > _g4_s18 ? (12u + sizeof(_g4_t_v51)) : _g4_s18,
-    _g4_s20 = (12u + sizeof(_g4_t_v52)) > _g4_s19 ? (12u + sizeof(_g4_t_v52)) : _g4_s19,
-    _g4_s21 = (12u + sizeof(_g4_t_v53)) > _g4_s20 ? (12u + sizeof(_g4_t_v53)) : _g4_s20,
-    _g4_s22 = (12u + sizeof(_g4_t_v54)) > _g4_s21 ? (12u + sizeof(_g4_t_v54)) : _g4_s21,
-    _g4_s23 = (16u + sizeof(_g4_t_v55)) > _g4_s22 ? (16u + sizeof(_g4_t_v55)) : _g4_s22,
-    _g4_s24 = (24u + sizeof(_g4_t_v56)) > _g4_s23 ? (24u + sizeof(_g4_t_v56)) : _g4_s23,
-    _g4_s25 = (24u + sizeof(_g4_t_v57)) > _g4_s24 ? (24u + sizeof(_g4_t_v57)) : _g4_s24,
-    _g4_s26 = (24u + sizeof(_g4_t_v58)) > _g4_s25 ? (24u + sizeof(_g4_t_v58)) : _g4_s25,
-    _g4_s27 = (24u + sizeof(_g4_t_v59)) > _g4_s26 ? (24u + sizeof(_g4_t_v59)) : _g4_s26,
-    _g4_s28 = (24u + sizeof(_g4_t_v60)) > _g4_s27 ? (24u + sizeof(_g4_t_v60)) : _g4_s27,
-    _g4_s29 = (24u + sizeof(_g4_t_v61)) > _g4_s28 ? (24u + sizeof(_g4_t_v61)) : _g4_s28,
-    _g4_s30 = (24u + sizeof(_g4_t_v62)) > _g4_s29 ? (24u + sizeof(_g4_t_v62)) : _g4_s29,
-    _g4_s31 = (24u + sizeof(_g4_t_v63)) > _g4_s30 ? (24u + sizeof(_g4_t_v63)) : _g4_s30,
-    _g4_s32 = (30u + sizeof(_g4_t_v64)) > _g4_s31 ? (30u + sizeof(_g4_t_v64)) : _g4_s31,
-    _g4_s33 = (32u + sizeof(_g4_t_v65)) > _g4_s32 ? (32u + sizeof(_g4_t_v65)) : _g4_s32,
-    _g4_s34 = (36u + sizeof(_g4_t_v66)) > _g4_s33 ? (36u + sizeof(_g4_t_v66)) : _g4_s33,
-    _g4_s35 = (40u + sizeof(_g4_t_v67)) > _g4_s34 ? (40u + sizeof(_g4_t_v67)) : _g4_s34,
-    _g4_s36 = (44u + sizeof(_g4_t_v68)) > _g4_s35 ? (44u + sizeof(_g4_t_v68)) : _g4_s35,
-    _g4_s37 = (48u + sizeof(_g4_t_v69)) > _g4_s36 ? (48u + sizeof(_g4_t_v69)) : _g4_s36,
-    _g4_s38 = (52u + sizeof(_g4_t_v70)) > _g4_s37 ? (52u + sizeof(_g4_t_v70)) : _g4_s37,
-    _g4_s39 = (56u + sizeof(_g4_t_v71)) > _g4_s38 ? (56u + sizeof(_g4_t_v71)) : _g4_s38,
-    _g4_s40 = (60u + sizeof(_g4_t_v72)) > _g4_s39 ? (60u + sizeof(_g4_t_v72)) : _g4_s39,
-    _g4_s41 = (64u + sizeof(_g4_t_v73)) > _g4_s40 ? (64u + sizeof(_g4_t_v73)) : _g4_s40,
-    _g4_s42 = (68u + sizeof(_g4_t_v74)) > _g4_s41 ? (68u + sizeof(_g4_t_v74)) : _g4_s41,
-    _g4_s43 = (72u + sizeof(_g4_t_v75)) > _g4_s42 ? (72u + sizeof(_g4_t_v75)) : _g4_s42,
-    _g4_s44 = (76u + sizeof(_g4_t_v76)) > _g4_s43 ? (76u + sizeof(_g4_t_v76)) : _g4_s43,
-    _g4_s45 = (80u + sizeof(_g4_t_v77)) > _g4_s44 ? (80u + sizeof(_g4_t_v77)) : _g4_s44,
-    _g4_s46 = (84u + sizeof(_g4_t_v78)) > _g4_s45 ? (84u + sizeof(_g4_t_v78)) : _g4_s45,
-    _g4_s47 = (88u + sizeof(_g4_t_v79)) > _g4_s46 ? (88u + sizeof(_g4_t_v79)) : _g4_s46
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s47];
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 0u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 0u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 0u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 4u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 4u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 4u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 4u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 8u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 8u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 8u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 8u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 8u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 8u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 12u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 12u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 12u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 12u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 12u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 12u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 12u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 12u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 12u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 16u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 24u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 24u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 24u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 24u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 24u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 24u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 24u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 24u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 30u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 32u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 36u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 40u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 44u);
-  _g4_t_v69 &v69 = *reinterpret_cast<_g4_t_v69 *>(_g4_sf + 48u);
-  _g4_t_v70 &v70 = *reinterpret_cast<_g4_t_v70 *>(_g4_sf + 52u);
-  _g4_t_v71 &v71 = *reinterpret_cast<_g4_t_v71 *>(_g4_sf + 56u);
-  _g4_t_v72 &v72 = *reinterpret_cast<_g4_t_v72 *>(_g4_sf + 60u);
-  _g4_t_v73 &v73 = *reinterpret_cast<_g4_t_v73 *>(_g4_sf + 64u);
-  _g4_t_v74 &v74 = *reinterpret_cast<_g4_t_v74 *>(_g4_sf + 68u);
-  _g4_t_v75 &v75 = *reinterpret_cast<_g4_t_v75 *>(_g4_sf + 72u);
-  _g4_t_v76 &v76 = *reinterpret_cast<_g4_t_v76 *>(_g4_sf + 76u);
-  _g4_t_v77 &v77 = *reinterpret_cast<_g4_t_v77 *>(_g4_sf + 80u);
-  _g4_t_v78 &v78 = *reinterpret_cast<_g4_t_v78 *>(_g4_sf + 84u);
-  _g4_t_v79 &v79 = *reinterpret_cast<_g4_t_v79 *>(_g4_sf + 88u);
+  int v33;
+  int v34;
+  int v35;
+  unsigned int v36;
+  unsigned int v37;
+  unsigned int v38;
+  unsigned int v39;
+  char *v40;
+  char *v41;
+  char *v42;
+  char *v43;
+  char *v44;
+  char *v45;
+  char *v46;
+  char *v47;
+  char *v48;
+  unsigned int v49;
+  void *v50;
+  unsigned int v51;
+  void *v52;
+  unsigned int v53;
+  void *v54;
+  int v55;
+  int16_t v56;
+  uint32_t *v57;
+  char *v58;
+  char *v59;
+  char *v60;
+  uint32_t *v61;
+  uint32_t *v62;
+  uint32_t *v63;
+  int16_t v64;
+  int v65;
+  int v66;
+  int v67;
+  struct {
+    char *zipFileName;
+    char *simpleFileName;
+    char *path;
+    int fileDataPos;
+    uint32_t sig;
+    uint16_t versionNeeded;
+    uint16_t bitFlag;
+    uint16_t compressionMethod;
+    uint16_t modTime;
+    uint16_t modDate;
+    uint16_t pad1E;
+    int crc32;
+    uint32_t compressedSize;
+    uint32_t uncompressedSize;
+    int16_t filenameLen;
+    int16_t extraLen;
+  } entry;
 
   v2 = 0;
-  v68 = (char *)(byte_20E1FB4);
-  v69 = (char *)(byte_20E1FB4);
-  v70 = (char *)(byte_20E1FB4);
+  entry.zipFileName = (char *)(byte_20E1FB4);
+  entry.simpleFileName = (char *)(byte_20E1FB4);
+  entry.path = (char *)(byte_20E1FB4);
+  entry.pad1E = 0;
   if ( vox::ZipTableSerializer::GetStatus(a2) == 0 )
   {
     vox::ZipTableSerializer::ReadInt(a2, &v65);
@@ -1445,17 +1292,17 @@ LABEL_44:
       vox::ZipTableSerializer::Read(a2, byte_20E2080, v66);
       byte_20E2080[v66] = 0;
       v7 = (char *)(&byte_20E2080[strlen(byte_20E2080)]);
-      v8 = v68;
+      v8 = entry.zipFileName;
       v9 = v7 - (char *)(byte_20E2080);
       if ( (unsigned int)(v7 - (char *)(byte_20E2080)) > 0x3FFFFFFC )
         sub_1900180("basic_string::assign");
-      if ( v68 > (char *)(uintptr_t)(byte_20E2080) || &v68[*((uint32_t *)v68 - 3)] < (char *)(uintptr_t)(byte_20E2080) || *((int *)v68 - 1) > 0 )
+      if ( entry.zipFileName > (char *)(uintptr_t)(byte_20E2080) || &entry.zipFileName[*((uint32_t *)entry.zipFileName - 3)] < (char *)(uintptr_t)(byte_20E2080) || *((int *)entry.zipFileName - 1) > 0 )
       {
-        v10 = *((uint32_t *)v68 - 2);
+        v10 = *((uint32_t *)entry.zipFileName - 2);
         if ( v9 <= v10 )
         {
           v11 = v7 - (char *)(byte_20E2080);
-          if ( *((int *)v68 - 1) > 0 )
+          if ( *((int *)entry.zipFileName - 1) > 0 )
             goto LABEL_16;
         }
         else
@@ -1482,14 +1329,14 @@ LABEL_16:
                             181);
           v57[1] = v36;
           v57[2] = 0;
-          v14 = v68 - 12;
-          if ( v68 - 12 != (char *)g4_empty_rep_vox
-            && __sync_fetch_and_add((volatile int32_t *)v68 - 1, 0xFFFFFFFF) <= 0 )
+          v14 = entry.zipFileName - 12;
+          if ( entry.zipFileName - 12 != (char *)g4_empty_rep_vox
+            && __sync_fetch_and_add((volatile int32_t *)entry.zipFileName - 1, 0xFFFFFFFF) <= 0 )
           {
             VoxFreeInternal(v14);
           }
           v8 = (char *)(v57 + 3);
-          v68 = (char *)(v57 + 3);
+          entry.zipFileName = (char *)(v57 + 3);
         }
         if ( v8 - 12 != (char *)g4_empty_rep_vox )
         {
@@ -1500,34 +1347,34 @@ LABEL_16:
         if ( v9 != 0 )
         {
           if ( v9 == 1 )
-            *v68 = byte_20E2080[0];
+            *entry.zipFileName = byte_20E2080[0];
           else
-            memcpy(v68, byte_20E2080, v9);
+            memcpy(entry.zipFileName, byte_20E2080, v9);
         }
         goto LABEL_25;
       }
-      if ( v9 <= byte_20E2080 - (uint8_t *)(v68) )
+      if ( v9 <= byte_20E2080 - (uint8_t *)(entry.zipFileName) )
       {
         if ( v9 != 1 )
         {
-          memcpy(v68, byte_20E2080, v9);
-          v8 = v68;
+          memcpy(entry.zipFileName, byte_20E2080, v9);
+          v8 = entry.zipFileName;
           goto LABEL_51;
         }
       }
       else
       {
-        if ( byte_20E2080 == (uint8_t *)(uintptr_t)(v68) )
+        if ( byte_20E2080 == (uint8_t *)(uintptr_t)(entry.zipFileName) )
           goto LABEL_51;
         if ( v9 != 1 )
         {
-          memmove(v68, byte_20E2080, v9);
-          v8 = v68;
+          memmove(entry.zipFileName, byte_20E2080, v9);
+          v8 = entry.zipFileName;
           goto LABEL_51;
         }
       }
-      *v68 = byte_20E2080[0];
-      v8 = v68;
+      *entry.zipFileName = byte_20E2080[0];
+      v8 = entry.zipFileName;
 LABEL_51:
       if ( v8 - 12 != (char *)g4_empty_rep_vox )
       {
@@ -1536,35 +1383,35 @@ LABEL_51:
         v8[v9] = 0;
       }
 LABEL_25:
-      vox::ZipTableSerializer::ReadInt(a2, &v71);
-      v72 = 84167761;
-      LOWORD(v73) = -1;
+      vox::ZipTableSerializer::ReadInt(a2, &entry.fileDataPos);
+      entry.sig = 84167761;
+      entry.versionNeeded = 0xFFFFu;
       vox::ZipTableSerializer::ReadShort(a2, &v64);
-      HIWORD(v73) = v64;
+      entry.bitFlag = (uint16_t)v64;
       vox::ZipTableSerializer::ReadShort(a2, &v64);
-      LOWORD(v74) = v64;
-      HIWORD(v74) = -1;
-      LOWORD(v75) = -1;
-      v76 = -1;
+      entry.compressionMethod = (uint16_t)v64;
+      entry.modTime = 0xFFFFu;
+      entry.modDate = 0xFFFFu;
+      entry.crc32 = -1;
       vox::ZipTableSerializer::ReadInt(a2, &v67);
-      v77 = v67;
+      entry.compressedSize = (uint32_t)v67;
       vox::ZipTableSerializer::ReadInt(a2, &v67);
-      v78 = v67;
-      LOWORD(v79) = v66;
+      entry.uncompressedSize = (uint32_t)v67;
+      entry.filenameLen = (int16_t)v66;
       vox::ZipTableSerializer::ReadShort(a2, &v64);
-      HIWORD(v79) = v64;
-      vox::CZipReader::extractFilename((int)(uintptr_t)(self), (int)(uintptr_t)(&v68));
-      v15 = (char **)sub_1011F90((uint32_t *)self + 8, &v69);
-      v16 = v68;
+      entry.extraLen = v64;
+      vox::CZipReader::extractFilename((int)(uintptr_t)(self), (int)(uintptr_t)(&entry));
+      v15 = (char **)sub_1011F90((uint32_t *)self + 8, &entry.simpleFileName);
+      v16 = entry.zipFileName;
       v17 = v15;
       v46 = *v15;
       v58 = *v15 - 12;
-      if ( v68 - 12 != v58 )
+      if ( entry.zipFileName - 12 != v58 )
       {
-        if ( *((int *)v68 - 1) < 0 )
+        if ( *((int *)entry.zipFileName - 1) < 0 )
         {
-          v29 = *((uint32_t *)v68 - 3);
-          v53 = *((uint32_t *)v68 - 2);
+          v29 = *((uint32_t *)entry.zipFileName - 3);
+          v53 = *((uint32_t *)entry.zipFileName - 2);
           if ( v29 > 0x3FFFFFFC )
 LABEL_120:
             sub_1900180("basic_string::_S_create");
@@ -1577,7 +1424,7 @@ LABEL_120:
             if ( v30 <= 0x3FFFFFFC )
               v29 = v30;
           }
-          v42 = v68;
+          v42 = entry.zipFileName;
           v39 = v29;
           v31 = VoxAllocInternal(
                   v29 + 13,
@@ -1609,9 +1456,9 @@ LABEL_120:
           v46 = *v17;
           v58 = *v17 - 12;
         }
-        else if ( v68 - 12 != (char *)g4_empty_rep_vox )
+        else if ( entry.zipFileName - 12 != (char *)g4_empty_rep_vox )
         {
-          __sync_add_and_fetch((volatile int32_t *)v68 - 1, 1u);
+          __sync_add_and_fetch((volatile int32_t *)entry.zipFileName - 1, 1u);
           v46 = *v15;
           v58 = *v15 - 12;
         }
@@ -1625,14 +1472,14 @@ LABEL_120:
         *v17 = v16;
       }
       v47 = v17[1];
-      v18 = v69;
+      v18 = entry.simpleFileName;
       v59 = v47 - 12;
-      if ( v69 - 12 != v47 - 12 )
+      if ( entry.simpleFileName - 12 != v47 - 12 )
       {
-        if ( *((int *)v69 - 1) < 0 )
+        if ( *((int *)entry.simpleFileName - 1) < 0 )
         {
-          v21 = *((uint32_t *)v69 - 3);
-          v49 = *((uint32_t *)v69 - 2);
+          v21 = *((uint32_t *)entry.simpleFileName - 3);
+          v49 = *((uint32_t *)entry.simpleFileName - 2);
           if ( v21 > 0x3FFFFFFC )
             goto LABEL_120;
           if ( v21 > v49 && v21 < 2 * v49 )
@@ -1644,7 +1491,7 @@ LABEL_120:
             if ( v22 <= 0x3FFFFFFC )
               v21 = v22;
           }
-          v40 = v69;
+          v40 = entry.simpleFileName;
           v37 = v21;
           v23 = VoxAllocInternal(
                   v21 + 13,
@@ -1676,9 +1523,9 @@ LABEL_120:
           v47 = v17[1];
           v59 = v47 - 12;
         }
-        else if ( v69 - 12 != (char *)g4_empty_rep_vox )
+        else if ( entry.simpleFileName - 12 != (char *)g4_empty_rep_vox )
         {
-          __sync_add_and_fetch((volatile int32_t *)v69 - 1, 1u);
+          __sync_add_and_fetch((volatile int32_t *)entry.simpleFileName - 1, 1u);
           v47 = v17[1];
           v59 = v47 - 12;
         }
@@ -1692,14 +1539,14 @@ LABEL_120:
         v17[1] = v18;
       }
       v48 = v17[2];
-      v19 = v70;
+      v19 = entry.path;
       v60 = v48 - 12;
-      if ( v70 - 12 != v48 - 12 )
+      if ( entry.path - 12 != v48 - 12 )
       {
-        if ( *((int *)v70 - 1) < 0 )
+        if ( *((int *)entry.path - 1) < 0 )
         {
-          v25 = *((uint32_t *)v70 - 3);
-          v51 = *((uint32_t *)v70 - 2);
+          v25 = *((uint32_t *)entry.path - 3);
+          v51 = *((uint32_t *)entry.path - 2);
           if ( v25 > 0x3FFFFFFC )
             goto LABEL_120;
           if ( v25 > v51 && v25 < 2 * v51 )
@@ -1711,7 +1558,7 @@ LABEL_120:
             if ( v26 <= 0x3FFFFFFC )
               v25 = v26;
           }
-          v41 = v70;
+          v41 = entry.path;
           v38 = v25;
           v27 = VoxAllocInternal(
                   v25 + 13,
@@ -1743,9 +1590,9 @@ LABEL_120:
           v48 = v17[2];
           v60 = v48 - 12;
         }
-        else if ( v70 - 12 != (char *)g4_empty_rep_vox )
+        else if ( entry.path - 12 != (char *)g4_empty_rep_vox )
         {
-          __sync_add_and_fetch((volatile int32_t *)v70 - 1, 1u);
+          __sync_add_and_fetch((volatile int32_t *)entry.path - 1, 1u);
           v48 = v17[2];
           v60 = v48 - 12;
         }
@@ -1759,36 +1606,28 @@ LABEL_120:
         v17[2] = v19;
       }
       ++v55;
-      v17[3] = (char *)v71;
-      v17[4] = (char *)v72;
-      v17[5] = v73;
-      v17[6] = v74;
-      v17[7] = v75;
-      v17[8] = (char *)v76;
-      v17[9] = (char *)v77;
-      v17[10] = (char *)v78;
+      memcpy(v17 + 3, &entry.fileDataPos, 36u);
       v20 = v65 <= v55;
-      v17[11] = v79;
       if ( v20 )
         goto LABEL_44;
     }
   }
 LABEL_2:
-  v3 = v70 - 12;
-  if ( v70 - 12 != (char *)g4_empty_rep_vox
-    && __sync_fetch_and_add((volatile int32_t *)v70 - 1, 0xFFFFFFFF) <= 0 )
+  v3 = entry.path - 12;
+  if ( entry.path - 12 != (char *)g4_empty_rep_vox
+    && __sync_fetch_and_add((volatile int32_t *)entry.path - 1, 0xFFFFFFFF) <= 0 )
   {
     VoxFreeInternal(v3);
   }
-  v4 = v69 - 12;
-  if ( v69 - 12 != (char *)g4_empty_rep_vox
-    && __sync_fetch_and_add((volatile int32_t *)v69 - 1, 0xFFFFFFFF) <= 0 )
+  v4 = entry.simpleFileName - 12;
+  if ( entry.simpleFileName - 12 != (char *)g4_empty_rep_vox
+    && __sync_fetch_and_add((volatile int32_t *)entry.simpleFileName - 1, 0xFFFFFFFF) <= 0 )
   {
     VoxFreeInternal(v4);
   }
-  v5 = v68 - 12;
-  if ( v68 - 12 != (char *)g4_empty_rep_vox
-    && __sync_fetch_and_add((volatile int32_t *)v68 - 1, 0xFFFFFFFF) <= 0 )
+  v5 = entry.zipFileName - 12;
+  if ( entry.zipFileName - 12 != (char *)g4_empty_rep_vox
+    && __sync_fetch_and_add((volatile int32_t *)entry.zipFileName - 1, 0xFFFFFFFF) <= 0 )
   {
     VoxFreeInternal(v5);
   }
@@ -1892,31 +1731,13 @@ void vox::CZipReader::Construct(vox::CZipReader::Self *self, vox::FileInterface:
   const char *FilePath;
   int v15;
   const char *v16;
-  typedef int _g4_t_v17;
-  typedef size_t _g4_t_v18;
-  typedef size_t _g4_t_v19;
-  typedef size_t _g4_t_v20;
-  typedef unsigned int _g4_t_v21;
-  typedef char *_g4_t_v22;
-  typedef uint8_t _g4_t_v23[48];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (0u + sizeof(_g4_t_v17)) > _g4_s0 ? (0u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v18)) > _g4_s1 ? (4u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v19)) > _g4_s2 ? (4u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (4u + sizeof(_g4_t_v20)) > _g4_s3 ? (4u + sizeof(_g4_t_v20)) : _g4_s3,
-    _g4_s5 = (8u + sizeof(_g4_t_v21)) > _g4_s4 ? (8u + sizeof(_g4_t_v21)) : _g4_s4,
-    _g4_s6 = (8u + sizeof(_g4_t_v22)) > _g4_s5 ? (8u + sizeof(_g4_t_v22)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v23)) > _g4_s6 ? (28u + sizeof(_g4_t_v23)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 0u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 4u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 4u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 4u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 8u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 8u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 28u);
+  int v17;
+  size_t v18;
+  size_t v19;
+  size_t v20;
+  unsigned int v21;
+  char *v22;
+  alignas(4) uint8_t v23[32];
 
   *(uint32_t *)self = ((uint32_t)(uintptr_t)&off_208D828);
   *((uint32_t *)self + 1) = (uint32_t)(uintptr_t)(a2);

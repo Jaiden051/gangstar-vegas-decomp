@@ -51,22 +51,8 @@ int vox::ReverbHQPresetBank::getPreset(vox::ReverbHQPresetBank::Self *self, int 
   uint16_t *v14;
   char *v15;
   char v16;
-  typedef char _g4_t_v17;
-  typedef char _g4_t_v18;
-  typedef char _g4_t_v19;
-  typedef char _g4_t_v20;
-  enum : size_t {
-    _g4_s0 = 288u,
-    _g4_s1 = (8u + sizeof(_g4_t_v17)) > _g4_s0 ? (8u + sizeof(_g4_t_v17)) : _g4_s0,
-    _g4_s2 = (9u + sizeof(_g4_t_v18)) > _g4_s1 ? (9u + sizeof(_g4_t_v18)) : _g4_s1,
-    _g4_s3 = (100u + sizeof(_g4_t_v19)) > _g4_s2 ? (100u + sizeof(_g4_t_v19)) : _g4_s2,
-    _g4_s4 = (101u + sizeof(_g4_t_v20)) > _g4_s3 ? (101u + sizeof(_g4_t_v20)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 8u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 9u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 100u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 101u);
+  alignas(4) char defaultPresetA[92];
+  alignas(4) char defaultPresetB[92];
 
   v3 = *((uint32_t *)self + 1);
   v4 = a3;
@@ -108,26 +94,26 @@ int vox::ReverbHQPresetBank::getPreset(vox::ReverbHQPresetBank::Self *self, int 
       LOBYTE(v8[v7]) = v9[v7 * 2];
       return 1;
     }
-    vox::ReverbHQParameters::ReverbHQParameters((vox::ReverbHQParameters::Self *)&v19);
-    v11 = &v19;
+    vox::ReverbHQParameters::ReverbHQParameters((vox::ReverbHQParameters::Self *)defaultPresetB);
+    v11 = defaultPresetB;
     v12 = 89;
     if ( ((uint8_t)(uintptr_t)a3 & 1) != 0 )
     {
-      v11 = &v20;
-      *(uint8_t *)a3 = v19;
+      v11 = &defaultPresetB[1];
+      *(uint8_t *)a3 = defaultPresetB[0];
       v4 = (vox::ReverbHQParameters::Self *)((char *)a3 + 1);
       v12 = 88;
     }
   }
   else
   {
-    vox::ReverbHQParameters::ReverbHQParameters((vox::ReverbHQParameters::Self *)&v17);
-    v11 = &v17;
+    vox::ReverbHQParameters::ReverbHQParameters((vox::ReverbHQParameters::Self *)defaultPresetA);
+    v11 = defaultPresetA;
     v12 = 89;
     if ( ((uint8_t)(uintptr_t)a3 & 1) != 0 )
     {
-      v11 = &v18;
-      *(uint8_t *)a3 = v17;
+      v11 = &defaultPresetA[1];
+      *(uint8_t *)a3 = defaultPresetA[0];
       v4 = (vox::ReverbHQParameters::Self *)((char *)a3 + 1);
       v12 = 88;
     }
@@ -175,34 +161,20 @@ int vox::ReverbHQPresetBank::getPresetByName(vox::ReverbHQPresetBank::Self *self
   uint16_t *v16;
   char *v17;
   char v18;
-  typedef char _g4_t_v19;
-  typedef char _g4_t_v20;
-  typedef char _g4_t_v21;
-  typedef char _g4_t_v22;
-  enum : size_t {
-    _g4_s0 = 288u,
-    _g4_s1 = (8u + sizeof(_g4_t_v19)) > _g4_s0 ? (8u + sizeof(_g4_t_v19)) : _g4_s0,
-    _g4_s2 = (9u + sizeof(_g4_t_v20)) > _g4_s1 ? (9u + sizeof(_g4_t_v20)) : _g4_s1,
-    _g4_s3 = (100u + sizeof(_g4_t_v21)) > _g4_s2 ? (100u + sizeof(_g4_t_v21)) : _g4_s2,
-    _g4_s4 = (101u + sizeof(_g4_t_v22)) > _g4_s3 ? (101u + sizeof(_g4_t_v22)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 8u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 9u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 100u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 101u);
+  alignas(4) char defaultPresetA[92];
+  alignas(4) char defaultPresetB[92];
 
   v3 = *((char **)self + 1);
   if ( v3 == nullptr )
   {
-    vox::ReverbHQParameters::ReverbHQParameters((vox::ReverbHQParameters::Self *)&v19);
+    vox::ReverbHQParameters::ReverbHQParameters((vox::ReverbHQParameters::Self *)defaultPresetA);
     v12 = a3;
-    v13 = &v19;
+    v13 = defaultPresetA;
     v14 = 89;
     if ( ((uint8_t)(uintptr_t)a3 & 1) != 0 )
     {
-      v13 = &v20;
-      *(uint8_t *)a3 = v19;
+      v13 = &defaultPresetA[1];
+      *(uint8_t *)a3 = defaultPresetA[0];
       v12 = (vox::ReverbHQParameters::Self *)((char *)a3 + 1);
       v14 = 88;
     }
@@ -213,14 +185,14 @@ int vox::ReverbHQPresetBank::getPresetByName(vox::ReverbHQPresetBank::Self *self
   if ( *(int *)self <= 0 )
   {
 LABEL_15:
-    vox::ReverbHQParameters::ReverbHQParameters((vox::ReverbHQParameters::Self *)&v21);
+    vox::ReverbHQParameters::ReverbHQParameters((vox::ReverbHQParameters::Self *)defaultPresetB);
     v12 = a3;
-    v13 = &v21;
+    v13 = defaultPresetB;
     v14 = 89;
     if ( ((uint8_t)(uintptr_t)a3 & 1) != 0 )
     {
-      v13 = &v22;
-      *(uint8_t *)a3 = v21;
+      v13 = &defaultPresetB[1];
+      *(uint8_t *)a3 = defaultPresetB[0];
       v12 = (vox::ReverbHQParameters::Self *)((char *)a3 + 1);
       v14 = 88;
     }

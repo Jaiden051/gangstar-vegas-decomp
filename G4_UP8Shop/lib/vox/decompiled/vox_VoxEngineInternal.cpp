@@ -1788,22 +1788,10 @@ int vox::VoxEngineInternal::GetEmitterObject(vox::VoxEngineInternal::Self *self,
   int v4;
   int result;
   int64_t v6; // rax
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef uint32_t _g4_t_v10[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v8)) > _g4_s1 ? (12u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v9)) > _g4_s2 ? (24u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v10)) > _g4_s3 ? (28u + sizeof(_g4_t_v10)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 24u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
+  int v7;
+  int v8;
+  int v9;
+  uint32_t v10[1];
 
   G4_VCALL<void>(a2, 16, &v9, v10);
   if ( *((uint32_t *)self + v10[0] + 171) != v9
@@ -1959,22 +1947,10 @@ int vox::VoxEngineInternal::GetDataObject(vox::HandlableContainer::Self *a1, int
   int v4;
   int result;
   int64_t v6; // rax
-  typedef int _g4_t_v7;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef uint32_t _g4_t_v10[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v7)) > _g4_s0 ? (12u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v8)) > _g4_s1 ? (12u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v9)) > _g4_s2 ? (24u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v10)) > _g4_s3 ? (28u + sizeof(_g4_t_v10)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 12u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 24u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
+  int v7;
+  int v8;
+  int v9;
+  uint32_t v10[1];
 
   G4_VCALL<void>(a2, 16, &v9, v10);
   if ( *((uint32_t *)a1 + v10[0] + 171) != v9 || (result = (*(int (**)(int *))(*a2 + 12))(a2)) == 0 )
@@ -2374,55 +2350,21 @@ vox::VoxEngineInternal::Self * vox::VoxEngineInternal::ConvertToRawSource(vox::V
   int v10;
   int v11;
   unsigned int Group;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef int _g4_t_v16;
-  typedef vox::AccessController::Self *_g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20[2];
-  typedef char _g4_t_v21;
-  typedef char _g4_t_v22;
-  typedef unsigned int _g4_t_v23;
-  typedef unsigned int _g4_t_v24;
-  typedef unsigned int _g4_t_v25;
-  typedef unsigned int _g4_t_v26;
-  typedef uint32_t _g4_t_v27[8];
-  typedef uint8_t _g4_t_v28[60];
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (8u + sizeof(_g4_t_v14)) > _g4_s0 ? (8u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v15)) > _g4_s1 ? (12u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v16)) > _g4_s2 ? (16u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v17)) > _g4_s3 ? (20u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v18)) > _g4_s4 ? (24u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v19)) > _g4_s5 ? (28u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (36u + sizeof(_g4_t_v20)) > _g4_s6 ? (36u + sizeof(_g4_t_v20)) : _g4_s6,
-    _g4_s8 = (44u + sizeof(_g4_t_v21)) > _g4_s7 ? (44u + sizeof(_g4_t_v21)) : _g4_s7,
-    _g4_s9 = (45u + sizeof(_g4_t_v22)) > _g4_s8 ? (45u + sizeof(_g4_t_v22)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v23)) > _g4_s9 ? (48u + sizeof(_g4_t_v23)) : _g4_s9,
-    _g4_s11 = (52u + sizeof(_g4_t_v24)) > _g4_s10 ? (52u + sizeof(_g4_t_v24)) : _g4_s10,
-    _g4_s12 = (56u + sizeof(_g4_t_v25)) > _g4_s11 ? (56u + sizeof(_g4_t_v25)) : _g4_s11,
-    _g4_s13 = (60u + sizeof(_g4_t_v26)) > _g4_s12 ? (60u + sizeof(_g4_t_v26)) : _g4_s12,
-    _g4_s14 = (64u + sizeof(_g4_t_v27)) > _g4_s13 ? (64u + sizeof(_g4_t_v27)) : _g4_s13,
-    _g4_s15 = (96u + sizeof(_g4_t_v28)) > _g4_s14 ? (96u + sizeof(_g4_t_v28)) : _g4_s14
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 12u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 16u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 20u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 24u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 28u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 36u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 44u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 45u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 48u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 52u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 56u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 60u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 64u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 96u);
+  int v14;
+  int v15;
+  int v16;
+  vox::AccessController::Self *v17;
+  int v18;
+  int v19;
+  struct {
+    int dataPtr;
+    int dataSize;
+    char flag0;
+    char flag1;
+  } memBufDesc;
+  unsigned int audioFormat[4];
+  uint32_t v27[8];
+  alignas(4) uint8_t v28[32];
 
   v17 = (vox::AccessController::Self *)((vox::DataHandle::Self *)((char *)a2 + 76));
   vox::AccessController::GetReadAccess((vox::DataHandle::Self *)((char *)a2 + 76));
@@ -2470,31 +2412,31 @@ vox::VoxEngineInternal::Self * vox::VoxEngineInternal::ConvertToRawSource(vox::V
         G4_VCALL<void>(v8, 44, 0);
         v11 = G4_VCALL<int>(v8, 16, v19, v9);
       }
-      v26 = 0;
-      v25 = 0;
-      v24 = 0;
-      v23 = v8[1];
-      v24 = v8[2];
-      v25 = v8[3];
-      v26 = v8[4];
+      audioFormat[3] = 0;
+      audioFormat[2] = 0;
+      audioFormat[1] = 0;
+      audioFormat[0] = v8[1];
+      audioFormat[1] = v8[2];
+      audioFormat[2] = v8[3];
+      audioFormat[3] = v8[4];
       v14 = v11;
       G4_VCALL<void>(v16, 20, v8);
       G4_VCALL<void>(v15, 24, v18);
       vox::AccessController::ReleaseReadAccess(v17);
       if ( v19 != 0 )
       {
-        v20[1] = v14;
-        v21 = 0;
-        v20[0] = v19;
-        v22 = 1;
+        memBufDesc.dataSize = v14;
+        memBufDesc.flag0 = 0;
+        memBufDesc.dataPtr = v19;
+        memBufDesc.flag1 = 1;
         Group = vox::DataObj::GetGroup((pthread_mutex_t **)v4);
         vox::VoxEngineInternal::LoadDataSource(
           (vox::VoxEngineInternal::Self *)v28,
           a2,
           0,
-          (int)(uintptr_t)(v20),
+          (int)(uintptr_t)(&memBufDesc),
           0,
-          (unsigned int)(uintptr_t)(&v23),
+          (unsigned int)(uintptr_t)(audioFormat),
           Group);
         vox::DataHandle::opAssign((vox::DataHandle::Self *)v27, (const vox::DataHandle::Self *)v28);
         vox::DataHandle::Destroy((vox::DataHandle::Self *)v28);
@@ -2522,31 +2464,13 @@ LABEL_13:
 vox::VoxEngineInternal::Self * vox::VoxEngineInternal::LoadDataSource(vox::VoxEngineInternal::Self *self, const vox::data_source::CreationSettings::Self *a2, int *a3)
 {
   int v3;
-  typedef vox::DataHandle::Self *_g4_t_v5;
-  typedef uint8_t _g4_t_v6[32];
-  typedef uint8_t _g4_t_v7[32];
-  typedef uint8_t _g4_t_v8[32];
-  typedef uint8_t _g4_t_v9[32];
-  typedef uint8_t _g4_t_v10[32];
-  typedef uint8_t _g4_t_v11[44];
-  enum : size_t {
-    _g4_s0 = 304u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v6)) > _g4_s1 ? (16u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (48u + sizeof(_g4_t_v7)) > _g4_s2 ? (48u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (80u + sizeof(_g4_t_v8)) > _g4_s3 ? (80u + sizeof(_g4_t_v8)) : _g4_s3,
-    _g4_s5 = (112u + sizeof(_g4_t_v9)) > _g4_s4 ? (112u + sizeof(_g4_t_v9)) : _g4_s4,
-    _g4_s6 = (144u + sizeof(_g4_t_v10)) > _g4_s5 ? (144u + sizeof(_g4_t_v10)) : _g4_s5,
-    _g4_s7 = (176u + sizeof(_g4_t_v11)) > _g4_s6 ? (176u + sizeof(_g4_t_v11)) : _g4_s6
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s7];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 16u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 48u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 80u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 112u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 144u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 176u);
+  vox::DataHandle::Self *v5;
+  alignas(4) uint8_t v6[32];
+  alignas(4) uint8_t v7[32];
+  alignas(4) uint8_t v8[32];
+  alignas(4) uint8_t v9[32];
+  alignas(4) uint8_t v10[32];
+  alignas(4) uint8_t v11[32];
 
   *((uint32_t *)self + 1) = -1;
   *((uint32_t *)self + 2) = -1;
@@ -2824,25 +2748,11 @@ int vox::VoxEngineInternal::GetAllDataSources(vox::VoxEngineInternal::Self *self
   vox::DataHandle::Self *v5;
   int v6;
   vox::DataHandle::Self *v7;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef uint8_t _g4_t_v12[32];
-  typedef uint8_t _g4_t_v13[60];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (12u + sizeof(_g4_t_v9)) > _g4_s0 ? (12u + sizeof(_g4_t_v9)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v10)) > _g4_s1 ? (12u + sizeof(_g4_t_v10)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v11)) > _g4_s2 ? (28u + sizeof(_g4_t_v11)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v12)) > _g4_s3 ? (32u + sizeof(_g4_t_v12)) : _g4_s3,
-    _g4_s5 = (64u + sizeof(_g4_t_v13)) > _g4_s4 ? (64u + sizeof(_g4_t_v13)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 12u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 12u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 28u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 32u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 64u);
+  int v9;
+  int v10;
+  int v11;
+  alignas(4) uint8_t v12[32];
+  alignas(4) uint8_t v13[32];
 
   v3 = 0;
   vox::AccessController::GetReadAccess((vox::VoxEngineInternal::Self *)((char *)self + 76));
@@ -4699,10 +4609,7 @@ vox::VoxEngineInternal::Self * vox::VoxEngineInternal::CreateEmitterAsync(vox::V
   char v27;
   vox::DriverSourceInterface::Self *v28;
   vox::AccessController::Self *v29;
-  alignas(16) int v30;
-  int v31;
-  int v32;
-  int v33;
+  int32_t audioFormat[4];
   alignas(16) uint8_t v34[44];
 
   v29 = (vox::AccessController::Self *)((vox::DataHandle::Self *)((char *)a2 + 76));
@@ -4712,29 +4619,29 @@ vox::VoxEngineInternal::Self * vox::VoxEngineInternal::CreateEmitterAsync(vox::V
     goto LABEL_13;
   if ( *((uint32_t *)a2 + 170) == 0 )
   {
-    v30 = *(uint32_t *)(DataObject + 36);
-    v31 = *(uint32_t *)(DataObject + 40);
-    v32 = *(uint32_t *)(DataObject + 44);
-    v33 = *(uint32_t *)(DataObject + 48);
+    audioFormat[0] = *(uint32_t *)(DataObject + 36);
+    audioFormat[1] = *(uint32_t *)(DataObject + 40);
+    audioFormat[2] = *(uint32_t *)(DataObject + 44);
+    audioFormat[3] = *(uint32_t *)(DataObject + 48);
     goto LABEL_13;
   }
   v19 = (vox::DataObj::Self *)DataObject;
   if ( (uint8_t)vox::DataObj::IsReady((pthread_mutex_t **)DataObject) != 0 )
   {
     v15 = *((uint32_t *)a2 + 170);
-    v30 = *((uint32_t *)v19 + 9);
-    v31 = *((uint32_t *)v19 + 10);
-    v32 = *((uint32_t *)v19 + 11);
-    v33 = *((uint32_t *)v19 + 12);
+    audioFormat[0] = *((uint32_t *)v19 + 9);
+    audioFormat[1] = *((uint32_t *)v19 + 10);
+    audioFormat[2] = *((uint32_t *)v19 + 11);
+    audioFormat[3] = *((uint32_t *)v19 + 12);
     if ( v15 == 0 )
       goto LABEL_13;
-    if ( v30 <= 0 )
+    if ( audioFormat[0] <= 0 )
       goto LABEL_13;
     v16 = G4_VCALL<int>(v15, 60);
     v28 = (vox::DriverSourceInterface::Self *)v16;
     if ( v16 == 0 )
       goto LABEL_13;
-    G4_VCALL<void>(v16, 8, &v30, (int)(uintptr_t)(a4) + 160);
+    G4_VCALL<void>(v16, 8, audioFormat, (int)(uintptr_t)(a4) + 160);
     v27 = 0;
     v5 = v19;
   }
@@ -5004,150 +4911,55 @@ void vox::VoxEngineInternal::UpdateDebugStream(vox::VoxDebugStreamManager::Self 
   uint32_t *v54;
   uint32_t *v55;
   int v56;
-  typedef char *_g4_t_na;
-  typedef size_t _g4_t_n;
-  typedef size_t _g4_t_nb;
-  typedef size_t _g4_t_nc;
-  typedef int _g4_t_Group;
-  typedef unsigned int _g4_t_v62;
-  typedef unsigned int _g4_t_v63;
-  typedef unsigned int _g4_t_v64;
-  typedef uint32_t *_g4_t_v65;
-  typedef uint32_t *_g4_t_StreamList;
-  typedef int _g4_t_v67;
-  typedef uint32_t *_g4_t_v68;
-  typedef double _g4_t_v69 __attribute__((aligned(1)));
-  typedef double _g4_t_v70 __attribute__((aligned(1)));
-  typedef double _g4_t_v71 __attribute__((aligned(1)));
-  typedef double _g4_t_v72 __attribute__((aligned(1)));
-  typedef int _g4_t_v73;
-  typedef int _g4_t_v74;
-  typedef int _g4_t_v75;
-  typedef vox::VoxEngineInternal::Self *_g4_t_v76;
-  typedef uint32_t _g4_t_v77[3];
-  typedef uint32_t _g4_t_v78[4];
-  typedef uint32_t _g4_t_v79[2];
-  typedef uint32_t *_g4_t_v80;
-  typedef uint32_t *_g4_t_v81;
-  typedef int _g4_t_v82;
-  typedef int (**_g4_t_v83)(int);
-  typedef int _g4_t_v84;
-  typedef int (**_g4_t_v85)(int);
-  typedef uint32_t _g4_t_v86[3];
-  typedef uint8_t *_g4_t_v87;
-  typedef void *_g4_t_src;
-  typedef uint8_t *_g4_t_v89;
-  typedef int _g4_t_v90;
-  typedef char _g4_t_v91[4];
-  typedef int _g4_t_v92;
-  typedef uint32_t *_g4_t_v93;
-  typedef uint32_t _g4_t_v94[29];
-  typedef char _g4_t_v95;
-  typedef char _g4_t_v96;
-  typedef int _g4_t_v97;
-  typedef int _g4_t_v98;
-  typedef int _g4_t_v99;
-  typedef int _g4_t_v100;
-  typedef void *_g4_t_v101[2];
-  typedef void *_g4_t_v102[8];
-  enum : size_t {
-    _g4_s0 = 416u,
-    _g4_s1 = (0u + sizeof(_g4_t_na)) > _g4_s0 ? (0u + sizeof(_g4_t_na)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_n)) > _g4_s1 ? (0u + sizeof(_g4_t_n)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_nb)) > _g4_s2 ? (0u + sizeof(_g4_t_nb)) : _g4_s2,
-    _g4_s4 = (0u + sizeof(_g4_t_nc)) > _g4_s3 ? (0u + sizeof(_g4_t_nc)) : _g4_s3,
-    _g4_s5 = (4u + sizeof(_g4_t_Group)) > _g4_s4 ? (4u + sizeof(_g4_t_Group)) : _g4_s4,
-    _g4_s6 = (4u + sizeof(_g4_t_v62)) > _g4_s5 ? (4u + sizeof(_g4_t_v62)) : _g4_s5,
-    _g4_s7 = (4u + sizeof(_g4_t_v63)) > _g4_s6 ? (4u + sizeof(_g4_t_v63)) : _g4_s6,
-    _g4_s8 = (4u + sizeof(_g4_t_v64)) > _g4_s7 ? (4u + sizeof(_g4_t_v64)) : _g4_s7,
-    _g4_s9 = (8u + sizeof(_g4_t_v65)) > _g4_s8 ? (8u + sizeof(_g4_t_v65)) : _g4_s8,
-    _g4_s10 = (12u + sizeof(_g4_t_StreamList)) > _g4_s9 ? (12u + sizeof(_g4_t_StreamList)) : _g4_s9,
-    _g4_s11 = (20u + sizeof(_g4_t_v67)) > _g4_s10 ? (20u + sizeof(_g4_t_v67)) : _g4_s10,
-    _g4_s12 = (24u + sizeof(_g4_t_v68)) > _g4_s11 ? (24u + sizeof(_g4_t_v68)) : _g4_s11,
-    _g4_s13 = (28u + sizeof(_g4_t_v69)) > _g4_s12 ? (28u + sizeof(_g4_t_v69)) : _g4_s12,
-    _g4_s14 = (28u + sizeof(_g4_t_v70)) > _g4_s13 ? (28u + sizeof(_g4_t_v70)) : _g4_s13,
-    _g4_s15 = (36u + sizeof(_g4_t_v71)) > _g4_s14 ? (36u + sizeof(_g4_t_v71)) : _g4_s14,
-    _g4_s16 = (36u + sizeof(_g4_t_v72)) > _g4_s15 ? (36u + sizeof(_g4_t_v72)) : _g4_s15,
-    _g4_s17 = (44u + sizeof(_g4_t_v73)) > _g4_s16 ? (44u + sizeof(_g4_t_v73)) : _g4_s16,
-    _g4_s18 = (48u + sizeof(_g4_t_v74)) > _g4_s17 ? (48u + sizeof(_g4_t_v74)) : _g4_s17,
-    _g4_s19 = (48u + sizeof(_g4_t_v75)) > _g4_s18 ? (48u + sizeof(_g4_t_v75)) : _g4_s18,
-    _g4_s20 = (52u + sizeof(_g4_t_v76)) > _g4_s19 ? (52u + sizeof(_g4_t_v76)) : _g4_s19,
-    _g4_s21 = (64u + sizeof(_g4_t_v77)) > _g4_s20 ? (64u + sizeof(_g4_t_v77)) : _g4_s20,
-    _g4_s22 = (84u + sizeof(_g4_t_v78)) > _g4_s21 ? (84u + sizeof(_g4_t_v78)) : _g4_s21,
-    _g4_s23 = (100u + sizeof(_g4_t_v79)) > _g4_s22 ? (100u + sizeof(_g4_t_v79)) : _g4_s22,
-    _g4_s24 = (108u + sizeof(_g4_t_v80)) > _g4_s23 ? (108u + sizeof(_g4_t_v80)) : _g4_s23,
-    _g4_s25 = (112u + sizeof(_g4_t_v81)) > _g4_s24 ? (112u + sizeof(_g4_t_v81)) : _g4_s24,
-    _g4_s26 = (116u + sizeof(_g4_t_v82)) > _g4_s25 ? (116u + sizeof(_g4_t_v82)) : _g4_s25,
-    _g4_s27 = (120u + sizeof(_g4_t_v83)) > _g4_s26 ? (120u + sizeof(_g4_t_v83)) : _g4_s26,
-    _g4_s28 = (124u + sizeof(_g4_t_v84)) > _g4_s27 ? (124u + sizeof(_g4_t_v84)) : _g4_s27,
-    _g4_s29 = (128u + sizeof(_g4_t_v85)) > _g4_s28 ? (128u + sizeof(_g4_t_v85)) : _g4_s28,
-    _g4_s30 = (132u + sizeof(_g4_t_v86)) > _g4_s29 ? (132u + sizeof(_g4_t_v86)) : _g4_s29,
-    _g4_s31 = (144u + sizeof(_g4_t_v87)) > _g4_s30 ? (144u + sizeof(_g4_t_v87)) : _g4_s30,
-    _g4_s32 = (148u + sizeof(_g4_t_src)) > _g4_s31 ? (148u + sizeof(_g4_t_src)) : _g4_s31,
-    _g4_s33 = (152u + sizeof(_g4_t_v89)) > _g4_s32 ? (152u + sizeof(_g4_t_v89)) : _g4_s32,
-    _g4_s34 = (156u + sizeof(_g4_t_v90)) > _g4_s33 ? (156u + sizeof(_g4_t_v90)) : _g4_s33,
-    _g4_s35 = (160u + sizeof(_g4_t_v91)) > _g4_s34 ? (160u + sizeof(_g4_t_v91)) : _g4_s34,
-    _g4_s36 = (164u + sizeof(_g4_t_v92)) > _g4_s35 ? (164u + sizeof(_g4_t_v92)) : _g4_s35,
-    _g4_s37 = (168u + sizeof(_g4_t_v93)) > _g4_s36 ? (168u + sizeof(_g4_t_v93)) : _g4_s36,
-    _g4_s38 = (172u + sizeof(_g4_t_v94)) > _g4_s37 ? (172u + sizeof(_g4_t_v94)) : _g4_s37,
-    _g4_s39 = (288u + sizeof(_g4_t_v95)) > _g4_s38 ? (288u + sizeof(_g4_t_v95)) : _g4_s38,
-    _g4_s40 = (289u + sizeof(_g4_t_v96)) > _g4_s39 ? (289u + sizeof(_g4_t_v96)) : _g4_s39,
-    _g4_s41 = (292u + sizeof(_g4_t_v97)) > _g4_s40 ? (292u + sizeof(_g4_t_v97)) : _g4_s40,
-    _g4_s42 = (296u + sizeof(_g4_t_v98)) > _g4_s41 ? (296u + sizeof(_g4_t_v98)) : _g4_s41,
-    _g4_s43 = (300u + sizeof(_g4_t_v99)) > _g4_s42 ? (300u + sizeof(_g4_t_v99)) : _g4_s42,
-    _g4_s44 = (304u + sizeof(_g4_t_v100)) > _g4_s43 ? (304u + sizeof(_g4_t_v100)) : _g4_s43,
-    _g4_s45 = (308u + sizeof(_g4_t_v101)) > _g4_s44 ? (308u + sizeof(_g4_t_v101)) : _g4_s44,
-    _g4_s46 = (316u + sizeof(_g4_t_v102)) > _g4_s45 ? (316u + sizeof(_g4_t_v102)) : _g4_s45
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s46];
-  _g4_t_na &na = *reinterpret_cast<_g4_t_na *>(_g4_sf + 0u);
-  _g4_t_n &n = *reinterpret_cast<_g4_t_n *>(_g4_sf + 0u);
-  _g4_t_nb &nb = *reinterpret_cast<_g4_t_nb *>(_g4_sf + 0u);
-  _g4_t_nc &nc = *reinterpret_cast<_g4_t_nc *>(_g4_sf + 0u);
-  _g4_t_Group &Group = *reinterpret_cast<_g4_t_Group *>(_g4_sf + 4u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 4u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 4u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 4u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 8u);
-  _g4_t_StreamList &StreamList = *reinterpret_cast<_g4_t_StreamList *>(_g4_sf + 12u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 20u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 24u);
-  _g4_t_v69 &v69 = *reinterpret_cast<_g4_t_v69 *>(_g4_sf + 28u);
-  _g4_t_v70 &v70 = *reinterpret_cast<_g4_t_v70 *>(_g4_sf + 28u);
-  _g4_t_v71 &v71 = *reinterpret_cast<_g4_t_v71 *>(_g4_sf + 36u);
-  _g4_t_v72 &v72 = *reinterpret_cast<_g4_t_v72 *>(_g4_sf + 36u);
-  _g4_t_v73 &v73 = *reinterpret_cast<_g4_t_v73 *>(_g4_sf + 44u);
-  _g4_t_v74 &v74 = *reinterpret_cast<_g4_t_v74 *>(_g4_sf + 48u);
-  _g4_t_v75 &v75 = *reinterpret_cast<_g4_t_v75 *>(_g4_sf + 48u);
-  _g4_t_v76 &v76 = *reinterpret_cast<_g4_t_v76 *>(_g4_sf + 52u);
-  _g4_t_v77 &v77 = *reinterpret_cast<_g4_t_v77 *>(_g4_sf + 64u);
-  _g4_t_v78 &v78 = *reinterpret_cast<_g4_t_v78 *>(_g4_sf + 84u);
-  _g4_t_v79 &v79 = *reinterpret_cast<_g4_t_v79 *>(_g4_sf + 100u);
-  _g4_t_v80 &v80 = *reinterpret_cast<_g4_t_v80 *>(_g4_sf + 108u);
-  _g4_t_v81 &v81 = *reinterpret_cast<_g4_t_v81 *>(_g4_sf + 112u);
-  _g4_t_v82 &v82 = *reinterpret_cast<_g4_t_v82 *>(_g4_sf + 116u);
-  _g4_t_v83 &v83 = *reinterpret_cast<_g4_t_v83 *>(_g4_sf + 120u);
-  _g4_t_v84 &v84 = *reinterpret_cast<_g4_t_v84 *>(_g4_sf + 124u);
-  _g4_t_v85 &v85 = *reinterpret_cast<_g4_t_v85 *>(_g4_sf + 128u);
-  _g4_t_v86 &v86 = *reinterpret_cast<_g4_t_v86 *>(_g4_sf + 132u);
-  _g4_t_v87 &v87 = *reinterpret_cast<_g4_t_v87 *>(_g4_sf + 144u);
-  _g4_t_src &src = *reinterpret_cast<_g4_t_src *>(_g4_sf + 148u);
-  _g4_t_v89 &v89 = *reinterpret_cast<_g4_t_v89 *>(_g4_sf + 152u);
-  _g4_t_v90 &v90 = *reinterpret_cast<_g4_t_v90 *>(_g4_sf + 156u);
-  _g4_t_v91 &v91 = *reinterpret_cast<_g4_t_v91 *>(_g4_sf + 160u);
-  _g4_t_v92 &v92 = *reinterpret_cast<_g4_t_v92 *>(_g4_sf + 164u);
-  _g4_t_v93 &v93 = *reinterpret_cast<_g4_t_v93 *>(_g4_sf + 168u);
-  _g4_t_v94 &v94 = *reinterpret_cast<_g4_t_v94 *>(_g4_sf + 172u);
-  _g4_t_v95 &v95 = *reinterpret_cast<_g4_t_v95 *>(_g4_sf + 288u);
-  _g4_t_v96 &v96 = *reinterpret_cast<_g4_t_v96 *>(_g4_sf + 289u);
-  _g4_t_v97 &v97 = *reinterpret_cast<_g4_t_v97 *>(_g4_sf + 292u);
-  _g4_t_v98 &v98 = *reinterpret_cast<_g4_t_v98 *>(_g4_sf + 296u);
-  _g4_t_v99 &v99 = *reinterpret_cast<_g4_t_v99 *>(_g4_sf + 300u);
-  _g4_t_v100 &v100 = *reinterpret_cast<_g4_t_v100 *>(_g4_sf + 304u);
-  _g4_t_v101 &v101 = *reinterpret_cast<_g4_t_v101 *>(_g4_sf + 308u);
-  _g4_t_v102 &v102 = *reinterpret_cast<_g4_t_v102 *>(_g4_sf + 316u);
+  char *na;
+  size_t n;
+  size_t nb;
+  size_t nc;
+  int Group;
+  unsigned int v62;
+  unsigned int v63;
+  unsigned int v64;
+  uint32_t *v65;
+  uint32_t *StreamList;
+  int v67;
+  uint32_t *v68;
+  double v69;
+  double v70;
+  double v71;
+  double v72;
+  int v73;
+  int v74;
+  int v75;
+  vox::VoxEngineInternal::Self *v76;
+  uint32_t v77[1];
+  uint32_t v78[1];
+  uint32_t v79[1];
+  uint32_t *v80;
+  uint32_t *v81;
+  struct {
+    int precision;
+    int (**istream_vptr)(int);
+    int gcount;
+    int (**ostream_vptr)(int);
+    uint32_t strbuf_hdr[3];
+    uint8_t *in_end;
+    void *out_beg;
+    uint8_t *out_cur;
+    int out_end;
+    char loc[4];
+    int mode;
+    uint32_t *str;
+    uint32_t ios_base[29];
+    char fill;
+    char fill_init;
+    int rdbuf;
+    int ctype;
+    int num_put;
+    int num_get;
+    void *list1[2];
+    void *list2[2];
+  } serializer;
 
-  v102[4] = &self;
   v76 = (vox::VoxEngineInternal::Self *)self;
   v1 = *(self + 191);
   if ( v1 != nullptr )
@@ -5185,133 +4997,133 @@ void vox::VoxEngineInternal::UpdateDebugStream(vox::VoxDebugStreamManager::Self 
         if ( *(uint32_t *)(v3 + 48) <= i || v4 < *(uint32_t *)(v3 + 40) )
           goto LABEL_99;
         *(uint32_t *)(v3 + 44) = 0;
-        v82 = 6;
-        sub_1900810(v94);
-        v94[28] = 0;
-        v95 = 0;
-        v96 = 0;
-        v97 = 0;
-        v98 = 0;
-        v99 = 0;
-        v94[0] = (uint32_t)(uintptr_t)(&off_20AA2C0);
-        v100 = 0;
-        v83 = (int (**)(int))(uintptr_t)(&off_20AAF2C);
-        *(int (***)(int))((char *)&v83 + (uint32_t)*(&off_20AAF2C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF40);
-        v84 = 0;
-        sub_19119D0((char *)&v83 + (uint32_t)(uintptr_t)(*(v83 - 3)), 0);
-        v85 = (int (**)(int))(uintptr_t)(&off_20AAEEC);
-        *(uint32_t *)((char *)&v86[-1] + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
-        sub_19119D0((char *)&v86[-1] + (uint32_t)(uintptr_t)(*(v85 - 3)), 0);
-        v83 = (int (**)(int))(uintptr_t)(&off_20AAF6C);
-        *(int (***)(int))((char *)&v83 + (uint32_t)*(&off_20AAF6C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF94);
-        v86[1] = 0;
-        v86[2] = 0;
-        v87 = nullptr;
-        src = nullptr;
-        v89 = nullptr;
-        v90 = 0;
-        v83 = (int (**)(int))(uintptr_t)(&off_20AAFEC);
-        v94[0] = (uint32_t)(uintptr_t)(&off_20AB014);
-        v85 = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
-        v86[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
-        sub_1903A70(v91);
-        v92 = 24;
-        v86[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-        v93 = &dword_213B814;
-        sub_19119D0(v94, v86);
-        v101[0] = v101;
-        v101[1] = v101;
-        v102[0] = v102;
-        v102[1] = v102;
-        v74 = v82;
-        *(uint32_t *)((char *)v86 + (uint32_t)(uintptr_t)(*(v85 - 3))) = v82;
-        if ( v102[0] != v102 && *((uint8_t *)v102[0] + 8) != 0 )
+        serializer.precision = 6;
+        sub_1900810(serializer.ios_base);
+        serializer.ios_base[28] = 0;
+        serializer.fill = 0;
+        serializer.fill_init = 0;
+        serializer.rdbuf = 0;
+        serializer.ctype = 0;
+        serializer.num_put = 0;
+        serializer.ios_base[0] = (uint32_t)(uintptr_t)(&off_20AA2C0);
+        serializer.num_get = 0;
+        serializer.istream_vptr = (int (**)(int))(uintptr_t)(&off_20AAF2C);
+        *(int (***)(int))((char *)&serializer.istream_vptr + (uint32_t)*(&off_20AAF2C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF40);
+        serializer.gcount = 0;
+        sub_19119D0((char *)&serializer.istream_vptr + (uint32_t)(uintptr_t)(*(serializer.istream_vptr - 3)), 0);
+        serializer.ostream_vptr = (int (**)(int))(uintptr_t)(&off_20AAEEC);
+        *(uint32_t *)((char *)&serializer.ostream_vptr + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
+        sub_19119D0((char *)&serializer.ostream_vptr + (uint32_t)(uintptr_t)(*(serializer.ostream_vptr - 3)), 0);
+        serializer.istream_vptr = (int (**)(int))(uintptr_t)(&off_20AAF6C);
+        *(int (***)(int))((char *)&serializer.istream_vptr + (uint32_t)*(&off_20AAF6C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF94);
+        serializer.strbuf_hdr[1] = 0;
+        serializer.strbuf_hdr[2] = 0;
+        serializer.in_end = nullptr;
+        serializer.out_beg = nullptr;
+        serializer.out_cur = nullptr;
+        serializer.out_end = 0;
+        serializer.istream_vptr = (int (**)(int))(uintptr_t)(&off_20AAFEC);
+        serializer.ios_base[0] = (uint32_t)(uintptr_t)(&off_20AB014);
+        serializer.ostream_vptr = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
+        serializer.strbuf_hdr[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
+        sub_1903A70(serializer.loc);
+        serializer.mode = 24;
+        serializer.strbuf_hdr[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
+        serializer.str = &dword_213B814;
+        sub_19119D0(serializer.ios_base, serializer.strbuf_hdr);
+        serializer.list1[0] = serializer.list1;
+        serializer.list1[1] = serializer.list1;
+        serializer.list2[0] = serializer.list2;
+        serializer.list2[1] = serializer.list2;
+        v74 = serializer.precision;
+        *(uint32_t *)((char *)serializer.strbuf_hdr + (uint32_t)(uintptr_t)(*(serializer.ostream_vptr - 3))) = serializer.precision;
+        if ( serializer.list2[0] != serializer.list2 && *((uint8_t *)serializer.list2[0] + 8) != 0 )
         {
-          if ( v101[0] == v101 )
+          if ( serializer.list1[0] == serializer.list1 )
             goto LABEL_21;
-          if ( *((uint8_t *)v101[0] + 8) != 0 )
-            *((uint8_t *)v101[0] + 8) = 0;
+          if ( *((uint8_t *)serializer.list1[0] + 8) != 0 )
+            *((uint8_t *)serializer.list1[0] + 8) = 0;
           else
-            g4_std_compat::ostream_write(&v85, ",", 1);
+            g4_std_compat::ostream_write(&serializer.ostream_vptr, ",", 1);
         }
-        v8 = v101[0];
+        v8 = serializer.list1[0];
         v9 = opNew(0xCu);
         if ( v9 != -8 )
           *(uint8_t *)(v9 + 8) = 1;
         sub_1901920(v9, v8);
-        v10 = v102[0];
+        v10 = serializer.list2[0];
         v11 = opNew(0xCu);
         if ( v11 != -8 )
           *(uint8_t *)(v11 + 8) = 0;
         sub_1901920(v11, v10);
-        g4_std_compat::ostream_write(&v85, "{", 1);
-        v74 = v82;
+        g4_std_compat::ostream_write(&serializer.ostream_vptr, "{", 1);
+        v74 = serializer.precision;
 LABEL_21:
-        v82 = 12;
+        serializer.precision = 12;
         v71 = *(double *)((char *)v76 + 780);
         v69 = *(double *)((char *)v76 + 772);
-        *(uint32_t *)((char *)v86 + (uint32_t)(uintptr_t)(*(v85 - 3))) = 12;
-        if ( v101[0] != v101 )
+        *(uint32_t *)((char *)serializer.strbuf_hdr + (uint32_t)(uintptr_t)(*(serializer.ostream_vptr - 3))) = 12;
+        if ( serializer.list1[0] != serializer.list1 )
         {
-          if ( *((uint8_t *)v101[0] + 8) != 0 )
-            *((uint8_t *)v101[0] + 8) = 0;
+          if ( *((uint8_t *)serializer.list1[0] + 8) != 0 )
+            *((uint8_t *)serializer.list1[0] + 8) = 0;
           else
-            g4_std_compat::ostream_write(&v85, ",", 1);
-          g4_std_compat::ostream_write(&v85, "\"", 1);
-          g4_std_compat::ostream_write(&v85, "update_begin_timestamp", 22);
-          g4_std_compat::ostream_write(&v85, "\":", 2);
-          g4_std::ostream::op_shl_double(&v85, COERCE__INT64(v71 - v69));
+            g4_std_compat::ostream_write(&serializer.ostream_vptr, ",", 1);
+          g4_std_compat::ostream_write(&serializer.ostream_vptr, "\"", 1);
+          g4_std_compat::ostream_write(&serializer.ostream_vptr, "update_begin_timestamp", 22);
+          g4_std_compat::ostream_write(&serializer.ostream_vptr, "\":", 2);
+          g4_std::ostream::op_shl_double(&serializer.ostream_vptr, COERCE__INT64(v71 - v69));
           v72 = *(double *)((char *)v76 + 788);
           v70 = *(double *)((char *)v76 + 772);
-          if ( v101[0] != v101 )
+          if ( serializer.list1[0] != serializer.list1 )
           {
-            if ( *((uint8_t *)v101[0] + 8) != 0 )
-              *((uint8_t *)v101[0] + 8) = 0;
+            if ( *((uint8_t *)serializer.list1[0] + 8) != 0 )
+              *((uint8_t *)serializer.list1[0] + 8) = 0;
             else
-              g4_std_compat::ostream_write(&v85, ",", 1);
-            g4_std_compat::ostream_write(&v85, "\"", 1);
-            g4_std_compat::ostream_write(&v85, "update_end_timestamp", 20);
-            g4_std_compat::ostream_write(&v85, "\":", 2);
-            g4_std::ostream::op_shl_double(&v85, COERCE__INT64(v72 - v70));
+              g4_std_compat::ostream_write(&serializer.ostream_vptr, ",", 1);
+            g4_std_compat::ostream_write(&serializer.ostream_vptr, "\"", 1);
+            g4_std_compat::ostream_write(&serializer.ostream_vptr, "update_end_timestamp", 20);
+            g4_std_compat::ostream_write(&serializer.ostream_vptr, "\":", 2);
+            g4_std::ostream::op_shl_double(&serializer.ostream_vptr, COERCE__INT64(v72 - v70));
           }
         }
-        v82 = v74;
-        *(uint32_t *)((char *)v86 + (uint32_t)(uintptr_t)(*(v85 - 3))) = v74;
-        if ( v101[0] == v101 )
+        serializer.precision = v74;
+        *(uint32_t *)((char *)serializer.strbuf_hdr + (uint32_t)(uintptr_t)(*(serializer.ostream_vptr - 3))) = v74;
+        if ( serializer.list1[0] == serializer.list1 )
         {
-          v12 = v101;
+          v12 = serializer.list1;
         }
         else
         {
-          if ( *((uint8_t *)v101[0] + 8) != 0 )
-            *((uint8_t *)v101[0] + 8) = 0;
+          if ( *((uint8_t *)serializer.list1[0] + 8) != 0 )
+            *((uint8_t *)serializer.list1[0] + 8) = 0;
           else
-            g4_std_compat::ostream_write(&v85, ",", 1);
-          g4_std_compat::ostream_write(&v85, "\"", 1);
-          g4_std_compat::ostream_write(&v85, "components", 10);
-          g4_std_compat::ostream_write(&v85, "\":", 2);
-          v12 = (void **)v101[0];
+            g4_std_compat::ostream_write(&serializer.ostream_vptr, ",", 1);
+          g4_std_compat::ostream_write(&serializer.ostream_vptr, "\"", 1);
+          g4_std_compat::ostream_write(&serializer.ostream_vptr, "components", 10);
+          g4_std_compat::ostream_write(&serializer.ostream_vptr, "\":", 2);
+          v12 = (void **)serializer.list1[0];
         }
-        if ( v102[0] != v102 && *((uint8_t *)v102[0] + 8) != 0 )
+        if ( serializer.list2[0] != serializer.list2 && *((uint8_t *)serializer.list2[0] + 8) != 0 )
         {
-          if ( v12 == v101 )
+          if ( v12 == serializer.list1 )
             goto LABEL_43;
           if ( *((uint8_t *)v12 + 8) != 0 )
             *((uint8_t *)v12 + 8) = 0;
           else
-            g4_std_compat::ostream_write(&v85, ",", 1);
-          v12 = (void **)v101[0];
+            g4_std_compat::ostream_write(&serializer.ostream_vptr, ",", 1);
+          v12 = (void **)serializer.list1[0];
         }
         v13 = opNew(0xCu);
         if ( v13 != -8 )
           *(uint8_t *)(v13 + 8) = 1;
         sub_1901920(v13, v12);
-        v14 = v102[0];
+        v14 = serializer.list2[0];
         v15 = opNew(0xCu);
         if ( v15 != -8 )
           *(uint8_t *)(v15 + 8) = 0;
         sub_1901920(v15, v14);
-        g4_std_compat::ostream_write(&v85, "{", 1);
+        g4_std_compat::ostream_write(&serializer.ostream_vptr, "{", 1);
 LABEL_43:
         v75 = *(uint32_t *)(v3 + 28);
         v67 = v3 + 20;
@@ -5331,18 +5143,18 @@ LABEL_43:
                   v56 = *((uint32_t *)v76 + 53);
                   if ( v56 != 0 )
                   {
-                    if ( v101[0] != v101 )
+                    if ( serializer.list1[0] != serializer.list1 )
                     {
-                      if ( *((uint8_t *)v101[0] + 8) != 0 )
-                        *((uint8_t *)v101[0] + 8) = 0;
+                      if ( *((uint8_t *)serializer.list1[0] + 8) != 0 )
+                        *((uint8_t *)serializer.list1[0] + 8) = 0;
                       else
-                        g4_std_compat::ostream_write(&v85, ",", 1);
-                      g4_std_compat::ostream_write(&v85, "\"", 1);
-                      g4_std_compat::ostream_write(&v85, "priority_banks", 14);
-                      g4_std_compat::ostream_write(&v85, "\":", 2);
+                        g4_std_compat::ostream_write(&serializer.ostream_vptr, ",", 1);
+                      g4_std_compat::ostream_write(&serializer.ostream_vptr, "\"", 1);
+                      g4_std_compat::ostream_write(&serializer.ostream_vptr, "priority_banks", 14);
+                      g4_std_compat::ostream_write(&serializer.ostream_vptr, "\":", 2);
                       v56 = *((uint32_t *)v76 + 53);
                     }
-                    vox::PriorityBankManager::Serialize(v56, &v82, *(uint32_t *)(v75 + 20), *(uint32_t *)(v75 + 24));
+                    vox::PriorityBankManager::Serialize(v56, &serializer.precision, *(uint32_t *)(v75 + 20), *(uint32_t *)(v75 + 24));
                   }
                 }
               }
@@ -5351,76 +5163,76 @@ LABEL_43:
                 v51 = *((uint32_t *)v76 + 54);
                 if ( v51 != 0 )
                 {
-                  if ( v101[0] != v101 )
+                  if ( serializer.list1[0] != serializer.list1 )
                   {
-                    if ( *((uint8_t *)v101[0] + 8) != 0 )
-                      *((uint8_t *)v101[0] + 8) = 0;
+                    if ( *((uint8_t *)serializer.list1[0] + 8) != 0 )
+                      *((uint8_t *)serializer.list1[0] + 8) = 0;
                     else
-                      g4_std_compat::ostream_write(&v85, ",", 1);
-                    g4_std_compat::ostream_write(&v85, "\"", 1);
-                    g4_std_compat::ostream_write(&v85, "groups", 6);
-                    g4_std_compat::ostream_write(&v85, "\":", 2);
+                      g4_std_compat::ostream_write(&serializer.ostream_vptr, ",", 1);
+                    g4_std_compat::ostream_write(&serializer.ostream_vptr, "\"", 1);
+                    g4_std_compat::ostream_write(&serializer.ostream_vptr, "groups", 6);
+                    g4_std_compat::ostream_write(&serializer.ostream_vptr, "\":", 2);
                     v51 = *((uint32_t *)v76 + 54);
                   }
-                  vox::GroupManager::Serialize(v51, &v82, *(uint32_t *)(v75 + 20), *(uint32_t *)(v75 + 24));
+                  vox::GroupManager::Serialize(v51, &serializer.precision, *(uint32_t *)(v75 + 20), *(uint32_t *)(v75 + 24));
                 }
               }
               goto LABEL_66;
             }
             if ( *((uint32_t *)v76 + 170) != 0 )
             {
-              if ( v101[0] == v101 )
+              if ( serializer.list1[0] == serializer.list1 )
               {
-                v45 = v101;
+                v45 = serializer.list1;
               }
               else
               {
-                if ( *((uint8_t *)v101[0] + 8) != 0 )
-                  *((uint8_t *)v101[0] + 8) = 0;
+                if ( *((uint8_t *)serializer.list1[0] + 8) != 0 )
+                  *((uint8_t *)serializer.list1[0] + 8) = 0;
                 else
-                  g4_std_compat::ostream_write(&v85, ",", 1);
-                g4_std_compat::ostream_write(&v85, "\"", 1);
-                g4_std_compat::ostream_write(&v85, "driver", 6);
-                g4_std_compat::ostream_write(&v85, "\":", 2);
-                v45 = (void **)v101[0];
+                  g4_std_compat::ostream_write(&serializer.ostream_vptr, ",", 1);
+                g4_std_compat::ostream_write(&serializer.ostream_vptr, "\"", 1);
+                g4_std_compat::ostream_write(&serializer.ostream_vptr, "driver", 6);
+                g4_std_compat::ostream_write(&serializer.ostream_vptr, "\":", 2);
+                v45 = (void **)serializer.list1[0];
               }
-              if ( v102[0] == v102 || *((uint8_t *)v102[0] + 8) == 0 )
+              if ( serializer.list2[0] == serializer.list2 || *((uint8_t *)serializer.list2[0] + 8) == 0 )
               {
 LABEL_113:
                 v46 = opNew(0xCu);
                 if ( v46 != -8 )
                   *(uint8_t *)(v46 + 8) = 1;
                 sub_1901920(v46, v45);
-                v47 = v102[0];
+                v47 = serializer.list2[0];
                 v48 = opNew(0xCu);
                 if ( v48 != -8 )
                   *(uint8_t *)(v48 + 8) = 1;
                 sub_1901920(v48, v47);
-                g4_std_compat::ostream_write(&v85, "[", 1);
+                g4_std_compat::ostream_write(&serializer.ostream_vptr, "[", 1);
               }
-              else if ( v45 != v101 )
+              else if ( v45 != serializer.list1 )
               {
                 if ( *((uint8_t *)v45 + 8) != 0 )
                   *((uint8_t *)v45 + 8) = 0;
                 else
-                  g4_std_compat::ostream_write(&v85, ",", 1);
-                v45 = (void **)v101[0];
+                  g4_std_compat::ostream_write(&serializer.ostream_vptr, ",", 1);
+                v45 = (void **)serializer.list1[0];
                 goto LABEL_113;
               }
               (*(void (**)(uint32_t, int *, uint32_t, uint32_t))(**((uint32_t **)v76 + 170) + 76))(
                 *((uint32_t *)v76 + 170),
-                &v82,
+                &serializer.precision,
                 *(uint32_t *)(v75 + 20),
                 *(uint32_t *)(v75 + 24));
-              v49 = v101[0];
-              if ( v101[0] != v101 && v102[0] != v102 )
+              v49 = serializer.list1[0];
+              if ( serializer.list1[0] != serializer.list1 && serializer.list2[0] != serializer.list2 )
               {
-                sub_1901940(v101[0]);
+                sub_1901940(serializer.list1[0]);
                 opDelete(v49);
-                v50 = v102[0];
-                sub_1901940(v102[0]);
+                v50 = serializer.list2[0];
+                sub_1901940(serializer.list2[0]);
                 opDelete(v50);
-                g4_std_compat::ostream_write(&v85, "]", 1);
+                g4_std_compat::ostream_write(&serializer.ostream_vptr, "]", 1);
               }
             }
 LABEL_66:
@@ -5433,42 +5245,42 @@ LABEL_66:
           v17 = v77[0];
           vox::HandlableContainer::end((vox::HandlableContainer::Self *)v77, (int)(uintptr_t)(v76) + 112);
           v73 = v77[0];
-          if ( v101[0] == v101 )
+          if ( serializer.list1[0] == serializer.list1 )
           {
-            v18 = v101;
+            v18 = serializer.list1;
           }
           else
           {
-            if ( *((uint8_t *)v101[0] + 8) != 0 )
-              *((uint8_t *)v101[0] + 8) = 0;
+            if ( *((uint8_t *)serializer.list1[0] + 8) != 0 )
+              *((uint8_t *)serializer.list1[0] + 8) = 0;
             else
-              g4_std_compat::ostream_write(&v85, ",", 1);
-            g4_std_compat::ostream_write(&v85, "\"", 1);
-            g4_std_compat::ostream_write(&v85, "emitters", 8);
-            g4_std_compat::ostream_write(&v85, "\":", 2);
-            v18 = (void **)v101[0];
+              g4_std_compat::ostream_write(&serializer.ostream_vptr, ",", 1);
+            g4_std_compat::ostream_write(&serializer.ostream_vptr, "\"", 1);
+            g4_std_compat::ostream_write(&serializer.ostream_vptr, "emitters", 8);
+            g4_std_compat::ostream_write(&serializer.ostream_vptr, "\":", 2);
+            v18 = (void **)serializer.list1[0];
           }
-          if ( v102[0] == v102 || *((uint8_t *)v102[0] + 8) == 0 )
+          if ( serializer.list2[0] == serializer.list2 || *((uint8_t *)serializer.list2[0] + 8) == 0 )
           {
 LABEL_55:
             v19 = opNew(0xCu);
             if ( v19 != -8 )
               *(uint8_t *)(v19 + 8) = 1;
             sub_1901920(v19, v18);
-            v20 = v102[0];
+            v20 = serializer.list2[0];
             v21 = opNew(0xCu);
             if ( v21 != -8 )
               *(uint8_t *)(v21 + 8) = 1;
             sub_1901920(v21, v20);
-            g4_std_compat::ostream_write(&v85, "[", 1);
+            g4_std_compat::ostream_write(&serializer.ostream_vptr, "[", 1);
           }
-          else if ( v18 != v101 )
+          else if ( v18 != serializer.list1 )
           {
             if ( *((uint8_t *)v18 + 8) != 0 )
               *((uint8_t *)v18 + 8) = 0;
             else
-              g4_std_compat::ostream_write(&v85, ",", 1);
-            v18 = (void **)v101[0];
+              g4_std_compat::ostream_write(&serializer.ostream_vptr, ",", 1);
+            v18 = (void **)serializer.list1[0];
             goto LABEL_55;
           }
           while ( v73 != v17 )
@@ -5481,64 +5293,64 @@ LABEL_55:
             GroupName = (char *)vox::GroupManager::GetGroupName(*((vox::GroupManager::Self **)v76 + 54), Group);
             vox::EmitterObj::Serialize(
               (vox::EmitterObj::Self *)v22,
-              &v82,
+              &serializer.precision,
               *(uint32_t *)(v75 + 20),
               *(uint32_t *)(v75 + 24),
               GroupName,
               na);
             v17 = sub_1904890(v17);
           }
-          v24 = v101[0];
-          if ( v101[0] != v101 && v102[0] != v102 )
+          v24 = serializer.list1[0];
+          if ( serializer.list1[0] != serializer.list1 && serializer.list2[0] != serializer.list2 )
           {
-            sub_1901940(v101[0]);
+            sub_1901940(serializer.list1[0]);
             opDelete(v24);
-            v25 = v102[0];
-            sub_1901940(v102[0]);
+            v25 = serializer.list2[0];
+            sub_1901940(serializer.list2[0]);
             opDelete(v25);
-            g4_std_compat::ostream_write(&v85, "]", 1);
+            g4_std_compat::ostream_write(&serializer.ostream_vptr, "]", 1);
           }
           vox::AccessController::ReleaseReadAccess((vox::VoxEngineInternal::Self *)((char *)v76 + 188));
           goto LABEL_66;
         }
 LABEL_67:
-        v26 = v101[0];
-        if ( v101[0] != v101 && v102[0] != v102 )
+        v26 = serializer.list1[0];
+        if ( serializer.list1[0] != serializer.list1 && serializer.list2[0] != serializer.list2 )
         {
-          sub_1901940(v101[0]);
+          sub_1901940(serializer.list1[0]);
           opDelete(v26);
-          v27 = v102[0];
-          sub_1901940(v102[0]);
+          v27 = serializer.list2[0];
+          sub_1901940(serializer.list2[0]);
           opDelete(v27);
-          g4_std_compat::ostream_write(&v85, "}", 1);
-          v28 = v101[0];
-          if ( v101[0] != v101 && v102[0] != v102 )
+          g4_std_compat::ostream_write(&serializer.ostream_vptr, "}", 1);
+          v28 = serializer.list1[0];
+          if ( serializer.list1[0] != serializer.list1 && serializer.list2[0] != serializer.list2 )
           {
-            sub_1901940(v101[0]);
+            sub_1901940(serializer.list1[0]);
             opDelete(v28);
-            v29 = v102[0];
-            sub_1901940(v102[0]);
+            v29 = serializer.list2[0];
+            sub_1901940(serializer.list2[0]);
             opDelete(v29);
-            g4_std_compat::ostream_write(&v85, "}", 1);
+            g4_std_compat::ostream_write(&serializer.ostream_vptr, "}", 1);
           }
         }
         v78[0] = (uint32_t)(uintptr_t)(&dword_213B814);
         v79[0] = (uint32_t)(uintptr_t)(&dword_213B814);
-        if ( v89 != nullptr )
+        if ( serializer.out_cur != nullptr )
         {
-          v30 = (uint8_t *)(src);
-          if ( v89 > v87 )
+          v30 = (uint8_t *)(serializer.out_beg);
+          if ( serializer.out_cur > serializer.in_end )
           {
-            if ( v89 == src )
+            if ( serializer.out_cur == serializer.out_beg )
             {
               v34 = &dword_213B814;
             }
             else
             {
-              if ( src == nullptr )
+              if ( serializer.out_beg == nullptr )
                 goto LABEL_160;
-              n = v89 - (uint8_t *)src;
-              v31 = (uint32_t *)sub_1938930(v89 - (uint8_t *)src, 0);
+              n = serializer.out_cur - (uint8_t *)serializer.out_beg;
+              v31 = (uint32_t *)sub_1938930(serializer.out_cur - (uint8_t *)serializer.out_beg, 0);
               v32 = n;
               v33 = v31;
               v34 = v31 + 3;
@@ -5569,16 +5381,16 @@ LABEL_141:
             g4_std::string::Rep::M_destroy(v35);
             goto LABEL_81;
           }
-          if ( v87 == src )
+          if ( serializer.in_end == serializer.out_beg )
           {
             v55 = &dword_213B814;
           }
           else
           {
-            if ( src != nullptr )
+            if ( serializer.out_beg != nullptr )
             {
-              nb = v87 - (uint8_t *)src;
-              v52 = (uint32_t *)sub_1938930(v87 - (uint8_t *)src, 0);
+              nb = serializer.in_end - (uint8_t *)serializer.out_beg;
+              v52 = (uint32_t *)sub_1938930(serializer.in_end - (uint8_t *)serializer.out_beg, 0);
               v53 = nb;
               v54 = v52;
               v55 = v52 + 3;
@@ -5588,7 +5400,7 @@ LABEL_141:
             }
             else
             {
-              if ( v87 != nullptr )
+              if ( serializer.in_end != nullptr )
 LABEL_160:
                 sub_18FFFD0("basic_string::_S_construct null not valid");
               v54 = (uint32_t *)sub_1938930(0, 0);
@@ -5615,7 +5427,7 @@ LABEL_136:
             goto LABEL_81;
           goto LABEL_141;
         }
-        g4_std::string::assign_str(v79, &v93);
+        g4_std::string::assign_str(v79, &serializer.str);
 LABEL_81:
         sub_1937C90(v78, v79);
         v36 = (void *)(v79[0] - 12);
@@ -5643,48 +5455,48 @@ LABEL_81:
         {
           g4_std::string::Rep::M_destroy(v39);
         }
-        v40 = (void **)v102[0];
-        if ( v102[0] != v102 )
+        v40 = (void **)serializer.list2[0];
+        if ( serializer.list2[0] != serializer.list2 )
         {
           while ( 1 )
           {
             v41 = (void **)*v40;
             opDelete(v40);
-            if ( v41 == v102 )
+            if ( v41 == serializer.list2 )
               break;
             v40 = v41;
           }
         }
-        v42 = (void **)v101[0];
-        if ( v101[0] != v101 )
+        v42 = (void **)serializer.list1[0];
+        if ( serializer.list1[0] != serializer.list1 )
         {
           while ( 1 )
           {
             v43 = (void **)*v42;
             opDelete(v42);
-            if ( v43 == v101 )
+            if ( v43 == serializer.list1 )
               break;
             v42 = v43;
           }
         }
-        v83 = (int (**)(int))(uintptr_t)(&off_20AAFEC);
-        v94[0] = (uint32_t)(uintptr_t)(&off_20AB014);
-        v85 = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
-        v86[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-        v44 = v93 - 3;
-        if ( v93 - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(v93 - 1, 0xFFFFFFFF) <= 0 )
+        serializer.istream_vptr = (int (**)(int))(uintptr_t)(&off_20AAFEC);
+        serializer.ios_base[0] = (uint32_t)(uintptr_t)(&off_20AB014);
+        serializer.ostream_vptr = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
+        serializer.strbuf_hdr[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
+        v44 = serializer.str - 3;
+        if ( serializer.str - 3 != dword_213B808 && (int32_t)__sync_fetch_and_add(serializer.str - 1, 0xFFFFFFFF) <= 0 )
           g4_std::string::Rep::M_destroy(v44);
-        v86[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
-        sub_1902180(v91);
-        v83 = (int (**)(int))(uintptr_t)(&off_20AAF6C);
-        *(int (***)(int))((char *)&v83 + (uint32_t)*(&off_20AAF6C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF94);
-        v85 = (int (**)(int))(uintptr_t)(&off_20AAEEC);
-        *(uint32_t *)((char *)&v86[-1] + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
-        v83 = (int (**)(int))(uintptr_t)(&off_20AAF2C);
-        *(int (***)(int))((char *)&v83 + (uint32_t)*(&off_20AAF2C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF40);
-        v84 = 0;
-        v94[0] = (uint32_t)(uintptr_t)(&off_20AA2C0);
-        sub_1900B90(v94);
+        serializer.strbuf_hdr[0] = (uint32_t)(uintptr_t)(&off_20AB2C8);
+        sub_1902180(serializer.loc);
+        serializer.istream_vptr = (int (**)(int))(uintptr_t)(&off_20AAF6C);
+        *(int (***)(int))((char *)&serializer.istream_vptr + (uint32_t)*(&off_20AAF6C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF94);
+        serializer.ostream_vptr = (int (**)(int))(uintptr_t)(&off_20AAEEC);
+        *(uint32_t *)((char *)&serializer.ostream_vptr + (uint32_t)*(&off_20AAEEC - 3)) = (uint32_t)(uintptr_t)(&off_20AAF00);
+        serializer.istream_vptr = (int (**)(int))(uintptr_t)(&off_20AAF2C);
+        *(int (***)(int))((char *)&serializer.istream_vptr + (uint32_t)*(&off_20AAF2C - 3)) = (int (**)(int))(uintptr_t)(&off_20AAF40);
+        serializer.gcount = 0;
+        serializer.ios_base[0] = (uint32_t)(uintptr_t)(&off_20AA2C0);
+        sub_1900B90(serializer.ios_base);
 LABEL_99:
         v5 = StreamList == (uint32_t *)*v68;
         v68 = (uint32_t *)*v68;
@@ -5755,37 +5567,15 @@ vox::VoxEngineInternal::Self * vox::VoxEngineInternal::CreateEmitterAsync(vox::V
   int v11;
   int v12;
   int v13;
-  typedef int _g4_t_v14;
-  typedef char _g4_t_v15;
-  typedef vox::DriverSourceInterface::Self *_g4_t_v16;
-  typedef vox::AccessController::Self *_g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_DataObject;
-  typedef uint32_t _g4_t_v20[4];
-  typedef uint32_t _g4_t_v21[4];
-  typedef uint8_t _g4_t_v22[44];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (8u + sizeof(_g4_t_v14)) > _g4_s0 ? (8u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v15)) > _g4_s1 ? (15u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v16)) > _g4_s2 ? (16u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v17)) > _g4_s3 ? (20u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v18)) > _g4_s4 ? (24u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_DataObject)) > _g4_s5 ? (28u + sizeof(_g4_t_DataObject)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v20)) > _g4_s6 ? (32u + sizeof(_g4_t_v20)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v21)) > _g4_s7 ? (48u + sizeof(_g4_t_v21)) : _g4_s7,
-    _g4_s9 = (64u + sizeof(_g4_t_v22)) > _g4_s8 ? (64u + sizeof(_g4_t_v22)) : _g4_s8
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s9];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 8u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 15u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 16u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 20u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 24u);
-  _g4_t_DataObject &DataObject = *reinterpret_cast<_g4_t_DataObject *>(_g4_sf + 28u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 32u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 48u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 64u);
+  int v14;
+  char v15;
+  vox::DriverSourceInterface::Self *v16;
+  vox::AccessController::Self *v17;
+  int v18;
+  int DataObject;
+  uint32_t v20[4];
+  uint32_t v21[4];
+  alignas(4) uint8_t v22[32];
 
   v17 = (vox::AccessController::Self *)((vox::DataHandle::Self *)((char *)a2 + 76));
   vox::AccessController::GetReadAccess((vox::DataHandle::Self *)((char *)a2 + 76));
@@ -5894,55 +5684,21 @@ vox::VoxEngineInternal::Self * vox::VoxEngineInternal::CreateEmitter(vox::VoxEng
   uint64_t FreeEmitterObjectId;
   pthread_mutex_t *Group;
   int v13;
-  typedef int _g4_t_v14;
-  typedef int _g4_t_v15;
-  typedef vox::DecoderCursorInterface::Self *_g4_t_v16;
-  typedef vox::DecoderCursorInterface::Self *_g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef vox::DriverSourceInterface::Self *_g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef pthread_mutex_t *_g4_t_v21;
-  typedef pthread_mutex_t *_g4_t_v22;
-  typedef vox::AccessController::Self *_g4_t_v23;
-  typedef pthread_mutex_t **_g4_t_v24;
-  typedef uint32_t _g4_t_v25[4];
-  typedef uint32_t _g4_t_v26[4];
-  typedef g4_int128_t _g4_t_v27;
-  typedef uint8_t _g4_t_v28[44];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (12u + sizeof(_g4_t_v14)) > _g4_s0 ? (12u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v15)) > _g4_s1 ? (16u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v16)) > _g4_s2 ? (16u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v17)) > _g4_s3 ? (16u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v18)) > _g4_s4 ? (20u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v19)) > _g4_s5 ? (24u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v20)) > _g4_s6 ? (28u + sizeof(_g4_t_v20)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v21)) > _g4_s7 ? (32u + sizeof(_g4_t_v21)) : _g4_s7,
-    _g4_s9 = (36u + sizeof(_g4_t_v22)) > _g4_s8 ? (36u + sizeof(_g4_t_v22)) : _g4_s8,
-    _g4_s10 = (40u + sizeof(_g4_t_v23)) > _g4_s9 ? (40u + sizeof(_g4_t_v23)) : _g4_s9,
-    _g4_s11 = (44u + sizeof(_g4_t_v24)) > _g4_s10 ? (44u + sizeof(_g4_t_v24)) : _g4_s10,
-    _g4_s12 = (48u + sizeof(_g4_t_v25)) > _g4_s11 ? (48u + sizeof(_g4_t_v25)) : _g4_s11,
-    _g4_s13 = (64u + sizeof(_g4_t_v26)) > _g4_s12 ? (64u + sizeof(_g4_t_v26)) : _g4_s12,
-    _g4_s14 = (80u + sizeof(_g4_t_v27)) > _g4_s13 ? (80u + sizeof(_g4_t_v27)) : _g4_s13,
-    _g4_s15 = (96u + sizeof(_g4_t_v28)) > _g4_s14 ? (96u + sizeof(_g4_t_v28)) : _g4_s14
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 16u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 16u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 16u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 20u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 24u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 28u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 32u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 36u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 40u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 44u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 48u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 64u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 80u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 96u);
+  int v14;
+  int v15;
+  vox::DecoderCursorInterface::Self *v16;
+  vox::DecoderCursorInterface::Self *v17;
+  int v18;
+  vox::DriverSourceInterface::Self *v19;
+  int v20;
+  pthread_mutex_t *v21;
+  pthread_mutex_t *v22;
+  vox::AccessController::Self *v23;
+  pthread_mutex_t **v24;
+  uint32_t v25[4];
+  uint32_t v26[4];
+  g4_int128_t v27;
+  alignas(4) uint8_t v28[32];
 
   v23 = (vox::AccessController::Self *)((vox::DataHandle::Self *)((char *)a2 + 76));
   vox::AccessController::GetReadAccess((vox::DataHandle::Self *)((char *)a2 + 76));
@@ -6321,82 +6077,30 @@ void vox::VoxEngineInternal::UpdateEmitters(vox::VoxEngineInternal::Self *self, 
   int v18;
   vox::EmitterObj::Self *v19;
   unsigned int v20;
-  typedef float _g4_t_v21;
-  typedef float _g4_t_v22;
-  typedef vox::EmitterHandle::Self *_g4_t_v23;
-  typedef vox::VoxCallback::Self *_g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef float _g4_t_v26;
-  typedef int _g4_t_j;
-  typedef size_t _g4_t_i;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef char *_g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef unsigned int _g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef int _g4_t_v35;
-  typedef vox::HandlableContainer::Self *_g4_t_v36;
-  typedef vox::AccessController::Self *_g4_t_v37;
-  typedef vox::VoxCallbackManager::Self *_g4_t_v38;
-  typedef uint32_t _g4_t_v39[2];
-  typedef int _g4_t_v40;
-  typedef int _g4_t_v41;
-  typedef int _g4_t_v42;
-  typedef uint8_t _g4_t_v43[32];
-  typedef uint8_t _g4_t_v44[60];
-  enum : size_t {
-    _g4_s0 = 272u,
-    _g4_s1 = (4u + sizeof(_g4_t_v21)) > _g4_s0 ? (4u + sizeof(_g4_t_v21)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v22)) > _g4_s1 ? (4u + sizeof(_g4_t_v22)) : _g4_s1,
-    _g4_s3 = (36u + sizeof(_g4_t_v23)) > _g4_s2 ? (36u + sizeof(_g4_t_v23)) : _g4_s2,
-    _g4_s4 = (40u + sizeof(_g4_t_v24)) > _g4_s3 ? (40u + sizeof(_g4_t_v24)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v25)) > _g4_s4 ? (40u + sizeof(_g4_t_v25)) : _g4_s4,
-    _g4_s6 = (44u + sizeof(_g4_t_v26)) > _g4_s5 ? (44u + sizeof(_g4_t_v26)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_j)) > _g4_s6 ? (44u + sizeof(_g4_t_j)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_i)) > _g4_s7 ? (48u + sizeof(_g4_t_i)) : _g4_s7,
-    _g4_s9 = (48u + sizeof(_g4_t_v29)) > _g4_s8 ? (48u + sizeof(_g4_t_v29)) : _g4_s8,
-    _g4_s10 = (52u + sizeof(_g4_t_v30)) > _g4_s9 ? (52u + sizeof(_g4_t_v30)) : _g4_s9,
-    _g4_s11 = (52u + sizeof(_g4_t_v31)) > _g4_s10 ? (52u + sizeof(_g4_t_v31)) : _g4_s10,
-    _g4_s12 = (56u + sizeof(_g4_t_v32)) > _g4_s11 ? (56u + sizeof(_g4_t_v32)) : _g4_s11,
-    _g4_s13 = (56u + sizeof(_g4_t_v33)) > _g4_s12 ? (56u + sizeof(_g4_t_v33)) : _g4_s12,
-    _g4_s14 = (60u + sizeof(_g4_t_v34)) > _g4_s13 ? (60u + sizeof(_g4_t_v34)) : _g4_s13,
-    _g4_s15 = (60u + sizeof(_g4_t_v35)) > _g4_s14 ? (60u + sizeof(_g4_t_v35)) : _g4_s14,
-    _g4_s16 = (64u + sizeof(_g4_t_v36)) > _g4_s15 ? (64u + sizeof(_g4_t_v36)) : _g4_s15,
-    _g4_s17 = (68u + sizeof(_g4_t_v37)) > _g4_s16 ? (68u + sizeof(_g4_t_v37)) : _g4_s16,
-    _g4_s18 = (80u + sizeof(_g4_t_v38)) > _g4_s17 ? (80u + sizeof(_g4_t_v38)) : _g4_s17,
-    _g4_s19 = (92u + sizeof(_g4_t_v39)) > _g4_s18 ? (92u + sizeof(_g4_t_v39)) : _g4_s18,
-    _g4_s20 = (100u + sizeof(_g4_t_v40)) > _g4_s19 ? (100u + sizeof(_g4_t_v40)) : _g4_s19,
-    _g4_s21 = (104u + sizeof(_g4_t_v41)) > _g4_s20 ? (104u + sizeof(_g4_t_v41)) : _g4_s20,
-    _g4_s22 = (108u + sizeof(_g4_t_v42)) > _g4_s21 ? (108u + sizeof(_g4_t_v42)) : _g4_s21,
-    _g4_s23 = (112u + sizeof(_g4_t_v43)) > _g4_s22 ? (112u + sizeof(_g4_t_v43)) : _g4_s22,
-    _g4_s24 = (144u + sizeof(_g4_t_v44)) > _g4_s23 ? (144u + sizeof(_g4_t_v44)) : _g4_s23
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s24];
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 4u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 4u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 36u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 40u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 40u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 44u);
-  _g4_t_j &j = *reinterpret_cast<_g4_t_j *>(_g4_sf + 44u);
-  _g4_t_i &i = *reinterpret_cast<_g4_t_i *>(_g4_sf + 48u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 48u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 52u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 52u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 56u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 56u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 60u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 60u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 64u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 68u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 80u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 92u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 100u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 104u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 108u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 112u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 144u);
+  float v21;
+  float v22;
+  vox::EmitterHandle::Self *v23;
+  vox::VoxCallback::Self *v24;
+  int v25;
+  float v26;
+  int j;
+  size_t i;
+  int v29;
+  int v30;
+  char *v31;
+  int v32;
+  unsigned int v33;
+  int v34;
+  int v35;
+  vox::HandlableContainer::Self *v36;
+  vox::AccessController::Self *v37;
+  vox::VoxCallbackManager::Self *v38;
+  uint32_t v39[1];
+  int v40;
+  int v41;
+  int v42;
+  alignas(4) uint8_t v43[32];
+  alignas(4) uint8_t v44[32];
 
   vox::VoxThread::GetCurThreadId();
   sub_BA06A0();

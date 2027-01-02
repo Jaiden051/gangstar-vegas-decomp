@@ -324,40 +324,16 @@ int vox::DecoderMSWavCursor::ParseFile(vox::DecoderMSWavCursor::Self *self)
   int v22;
   uint32_t *v23;
   int v24;
-  typedef vox::VoxThread::Self *_g4_t_v25;
-  typedef vox::DecoderMSWavCursor::Self *_g4_t_v26;
-  typedef vox::DecoderMSWavCursor::Self *_g4_t_v27;
-  typedef vox::DecoderMSWavCursor::Self *_g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_CurThreadId;
-  typedef char _g4_t_v32;
-  typedef int _g4_t_v33;
-  typedef uint32_t _g4_t_src[7];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (0u + sizeof(_g4_t_v25)) > _g4_s0 ? (0u + sizeof(_g4_t_v25)) : _g4_s0,
-    _g4_s2 = (44u + sizeof(_g4_t_v26)) > _g4_s1 ? (44u + sizeof(_g4_t_v26)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v27)) > _g4_s2 ? (44u + sizeof(_g4_t_v27)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v28)) > _g4_s3 ? (44u + sizeof(_g4_t_v28)) : _g4_s3,
-    _g4_s5 = (48u + sizeof(_g4_t_v29)) > _g4_s4 ? (48u + sizeof(_g4_t_v29)) : _g4_s4,
-    _g4_s6 = (56u + sizeof(_g4_t_v30)) > _g4_s5 ? (56u + sizeof(_g4_t_v30)) : _g4_s5,
-    _g4_s7 = (64u + sizeof(_g4_t_CurThreadId)) > _g4_s6 ? (64u + sizeof(_g4_t_CurThreadId)) : _g4_s6,
-    _g4_s8 = (71u + sizeof(_g4_t_v32)) > _g4_s7 ? (71u + sizeof(_g4_t_v32)) : _g4_s7,
-    _g4_s9 = (72u + sizeof(_g4_t_v33)) > _g4_s8 ? (72u + sizeof(_g4_t_v33)) : _g4_s8,
-    _g4_s10 = (80u + sizeof(_g4_t_src)) > _g4_s9 ? (80u + sizeof(_g4_t_src)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 0u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 44u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 44u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 44u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 48u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 56u);
-  _g4_t_CurThreadId &CurThreadId = *reinterpret_cast<_g4_t_CurThreadId *>(_g4_sf + 64u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 71u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 72u);
-  _g4_t_src &src = *reinterpret_cast<_g4_t_src *>(_g4_sf + 80u);
+  vox::VoxThread::Self *v25;
+  vox::DecoderMSWavCursor::Self *v26;
+  vox::DecoderMSWavCursor::Self *v27;
+  vox::DecoderMSWavCursor::Self *v28;
+  int v29;
+  int v30;
+  int CurThreadId;
+  char v32;
+  int v33;
+  uint32_t src[2];
 
   v1 = 0;
   CurThreadId = vox::VoxThread::GetCurThreadId(v25);

@@ -276,25 +276,11 @@ size_t vox::DriverAndroid::DoCallbackOSL(vox::DriverAndroid::Self *self)
   int v17;
   int v18;
   int i;
-  typedef int _g4_t_v20;
-  typedef unsigned int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24[9];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v20)) > _g4_s0 ? (0u + sizeof(_g4_t_v20)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v21)) > _g4_s1 ? (4u + sizeof(_g4_t_v21)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v22)) > _g4_s2 ? (8u + sizeof(_g4_t_v22)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v23)) > _g4_s3 ? (12u + sizeof(_g4_t_v23)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v24)) > _g4_s4 ? (24u + sizeof(_g4_t_v24)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 0u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 4u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 8u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 12u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 24u);
+  int v20;
+  unsigned int v21;
+  int v22;
+  int v23;
+  int v24[2];
 
   if ( *((uint32_t *)self + 56) != 0
     || (int)(result = *((uint32_t *)self + 57)) > 0
@@ -403,40 +389,16 @@ int vox::DriverAndroid::InitOSL(vox::DriverAndroid::Self *self)
   int v5;
   int v6;
   int v7;
-  typedef int _g4_t_c;
-  typedef float _g4_t_ca;
-  typedef uint8_t _g4_t_v10[4];
-  typedef uint32_t _g4_t_v11[2];
-  typedef uint32_t _g4_t_v12[2];
-  typedef uint32_t _g4_t_v13[2];
-  typedef uint32_t _g4_t_v14[2];
-  typedef uint32_t _g4_t_v15[3];
-  typedef uint32_t _g4_t_v16[3];
-  typedef uint32_t _g4_t_v17[14];
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (4u + sizeof(_g4_t_c)) > _g4_s0 ? (4u + sizeof(_g4_t_c)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_ca)) > _g4_s1 ? (4u + sizeof(_g4_t_ca)) : _g4_s1,
-    _g4_s3 = (40u + sizeof(_g4_t_v10)) > _g4_s2 ? (40u + sizeof(_g4_t_v10)) : _g4_s2,
-    _g4_s4 = (44u + sizeof(_g4_t_v11)) > _g4_s3 ? (44u + sizeof(_g4_t_v11)) : _g4_s3,
-    _g4_s5 = (52u + sizeof(_g4_t_v12)) > _g4_s4 ? (52u + sizeof(_g4_t_v12)) : _g4_s4,
-    _g4_s6 = (60u + sizeof(_g4_t_v13)) > _g4_s5 ? (60u + sizeof(_g4_t_v13)) : _g4_s5,
-    _g4_s7 = (68u + sizeof(_g4_t_v14)) > _g4_s6 ? (68u + sizeof(_g4_t_v14)) : _g4_s6,
-    _g4_s8 = (76u + sizeof(_g4_t_v15)) > _g4_s7 ? (76u + sizeof(_g4_t_v15)) : _g4_s7,
-    _g4_s9 = (88u + sizeof(_g4_t_v16)) > _g4_s8 ? (88u + sizeof(_g4_t_v16)) : _g4_s8,
-    _g4_s10 = (100u + sizeof(_g4_t_v17)) > _g4_s9 ? (100u + sizeof(_g4_t_v17)) : _g4_s9
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s10];
-  _g4_t_c &c = *reinterpret_cast<_g4_t_c *>(_g4_sf + 4u);
-  _g4_t_ca &ca = *reinterpret_cast<_g4_t_ca *>(_g4_sf + 4u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 40u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 44u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 52u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 60u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 68u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 76u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 88u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 100u);
+  int c;
+  float ca;
+  alignas(4) uint8_t v10[4];
+  uint32_t v11[2];
+  uint32_t v12[2];
+  uint32_t v13[2];
+  uint32_t v14[2];
+  uint32_t v15[3];
+  uint32_t v16[3];
+  uint32_t v17[7];
 
   vox::DriverCallbackSourceInterface::SetDriverSampleRate((vox::DriverCallbackSourceInterface::Self *)&stru_AC44, c);
   vox::DriverCallbackSourceInterface::SetDriverCallbackPeriod((vox::DriverCallbackSourceInterface::Self *)0x3CBE37DF, ca);

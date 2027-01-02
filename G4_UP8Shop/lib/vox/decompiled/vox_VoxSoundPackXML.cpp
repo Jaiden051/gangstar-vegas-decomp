@@ -1061,19 +1061,11 @@ int vox::VoxSoundPackXML::AutoSetupGroups(vox::VoxSoundPackXML::Self *self)
 {
   int result;
   unsigned int v2;
-  typedef vox::VoxEngine::Self *_g4_t_VoxEngine;
-  typedef uint32_t _g4_t_v4[4];
-  typedef char _g4_t_v5;
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_VoxEngine)) > _g4_s0 ? (12u + sizeof(_g4_t_VoxEngine)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v4)) > _g4_s1 ? (28u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (44u + sizeof(_g4_t_v5)) > _g4_s2 ? (44u + sizeof(_g4_t_v5)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_VoxEngine &VoxEngine = *reinterpret_cast<_g4_t_VoxEngine *>(_g4_sf + 12u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 28u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 44u);
+  vox::VoxEngine::Self *VoxEngine;
+  struct {
+    uint32_t fields[4];
+    char enable;
+  } groupSettings;
 
   result = 0;
   if ( *(uint32_t *)self != 0 )
@@ -1085,20 +1077,20 @@ int vox::VoxSoundPackXML::AutoSetupGroups(vox::VoxSoundPackXML::Self *self)
       v2 = 0;
       do
       {
-        v4[0] = 0;
-        v4[1] = 0;
-        v4[2] = 1065353216;
-        v4[3] = 1065353216;
-        v5 = 1;
-        vox::VoxSoundPackXML::GetGroupInfo((int *)self, v2, (int)(uintptr_t)(v4));
+        groupSettings.fields[0] = 0;
+        groupSettings.fields[1] = 0;
+        groupSettings.fields[2] = 1065353216;
+        groupSettings.fields[3] = 1065353216;
+        groupSettings.enable = 1;
+        vox::VoxSoundPackXML::GetGroupInfo((int *)self, v2, (int)(uintptr_t)(&groupSettings));
         if ( v2 != 0 )
         {
-          if ( vox::VoxEngine::AddGroup((int)(uintptr_t)(VoxEngine), (int)(uintptr_t)(v4)) == -1 )
+          if ( vox::VoxEngine::AddGroup((int)(uintptr_t)(VoxEngine), (int)(uintptr_t)(&groupSettings)) == -1 )
             return 0;
         }
         else
         {
-          vox::VoxEngine::ReconfigureGroup((int)(uintptr_t)(VoxEngine), 0, (int)(uintptr_t)(v4));
+          vox::VoxEngine::ReconfigureGroup((int)(uintptr_t)(VoxEngine), 0, (int)(uintptr_t)(&groupSettings));
         }
         ++v2;
       }

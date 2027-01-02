@@ -320,27 +320,11 @@ int vox::VoxArchive::getFileInfo(vox::VoxArchive::Self *self, vox::VoxArchive::S
   int v7;
   int v8;
   int v9;
-  typedef int64_t _g4_t_v10;
-  typedef int _g4_t_v11;
-  typedef int _g4_t_v12;
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  enum : size_t {
-    _g4_s0 = 112u,
-    _g4_s1 = (0u + sizeof(_g4_t_v10)) > _g4_s0 ? (0u + sizeof(_g4_t_v10)) : _g4_s0,
-    _g4_s2 = (16u + sizeof(_g4_t_v11)) > _g4_s1 ? (16u + sizeof(_g4_t_v11)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v12)) > _g4_s2 ? (20u + sizeof(_g4_t_v12)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v13)) > _g4_s3 ? (24u + sizeof(_g4_t_v13)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v14)) > _g4_s4 ? (28u + sizeof(_g4_t_v14)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 0u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 16u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 20u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 24u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 28u);
+  int64_t v10;
+  int v11;
+  int fileRange[3];
 
-  vox::FileArchive::FileRange::Construct((vox::FileArchive::FileRange::Self *)&v12);
+  vox::FileArchive::FileRange::Construct((vox::FileArchive::FileRange::Self *)fileRange);
   if ( *((uint8_t *)self + 4) == 0 )
     return 0;
   if ( (uint8_t)vox::VoxArchive::getHashIndex(self, a2, &v11) == 0 )
@@ -356,14 +340,14 @@ int vox::VoxArchive::getFileInfo(vox::VoxArchive::Self *self, vox::VoxArchive::S
   v7 = *((uint32_t *)self + 8) + 16 * v5;
   v8 = *(uint32_t *)(v7 + 12);
   v9 = *(uint32_t *)(v7 + 8);
-  v12 = *((uint32_t *)self + 16);
-  v13 = *((uint32_t *)self + 17);
-  v14 = *((uint32_t *)self + 18);
+  fileRange[0] = *((uint32_t *)self + 16);
+  fileRange[1] = *((uint32_t *)self + 17);
+  fileRange[2] = *((uint32_t *)self + 18);
   HIDWORD(v10) = v8;
-  LODWORD(v10) = (uint32_t)(uintptr_t)(&v12);
+  LODWORD(v10) = (uint32_t)(uintptr_t)(fileRange);
   vox::FileArchive::FileRange::Subset(v10, v9);
-  *a3 = v13;
-  *a4 = v14;
+  *a3 = fileRange[1];
+  *a4 = fileRange[2];
   return 1;
 }
 
