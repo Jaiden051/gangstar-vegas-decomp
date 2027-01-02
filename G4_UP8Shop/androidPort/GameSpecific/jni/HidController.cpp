@@ -42,19 +42,9 @@ uint32_t * acp_utils::HidController::Init(int a1)
 {
   uint32_t *result;
   int v2;
-  typedef char _g4_t_v3;
-  typedef int _g4_t_v4;
-  typedef char _g4_t_v5[1036];
-  enum : size_t {
-    _g4_s0 = 1152u,
-    _g4_s1 = (11u + sizeof(_g4_t_v3)) > _g4_s0 ? (11u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v4)) > _g4_s1 ? (28u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v5)) > _g4_s2 ? (32u + sizeof(_g4_t_v5)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 11u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 28u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 32u);
+  char v3;
+  int v4;
+  alignas(4) char v5[1036];
 
   result = (uint32_t *)&acp_utils::HidController::s_jVM;
   if ( acp_utils::HidController::s_jVM == 0

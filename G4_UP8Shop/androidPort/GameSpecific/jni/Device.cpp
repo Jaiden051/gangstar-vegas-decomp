@@ -57,13 +57,7 @@ uint64_t Device::GetFreeDiskSpace()
 int DeviceUtils_GetDeviceId(int a1)
 {
   uint32_t *v1;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   v3 = 0;
   v1 = sub_4C0F70(&v3);
@@ -78,13 +72,7 @@ int DeviceUtils_GetDeviceId(int a1)
 int DeviceUtils_GetAndroidId(int a1)
 {
   uint32_t *v1;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   v3 = 1;
   v1 = sub_4C0F70(&v3);
@@ -99,13 +87,7 @@ int DeviceUtils_GetAndroidId(int a1)
 int DeviceUtils_GetSerial(int a1)
 {
   uint32_t *v1;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   v3 = 2;
   v1 = sub_4C0F70(&v3);
@@ -120,13 +102,7 @@ int DeviceUtils_GetSerial(int a1)
 int DeviceUtils_GetSerialNo(int a1)
 {
   uint32_t *v1;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   v3 = 3;
   v1 = sub_4C0F70(&v3);
@@ -141,13 +117,7 @@ int DeviceUtils_GetSerialNo(int a1)
 int DeviceUtils_GetFirmware(int a1)
 {
   uint32_t *v1;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   v3 = 4;
   v1 = sub_4C0F70(&v3);
@@ -162,13 +132,7 @@ int DeviceUtils_GetFirmware(int a1)
 int DeviceUtils_GetMacAddress(int a1)
 {
   uint32_t *v1;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   v3 = 5;
   v1 = sub_4C0F70(&v3);
@@ -183,13 +147,7 @@ int DeviceUtils_GetMacAddress(int a1)
 int DeviceUtils_GetIMEI(int a1)
 {
   uint32_t *v1;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   v3 = 6;
   v1 = sub_4C0F70(&v3);
@@ -204,13 +162,7 @@ int DeviceUtils_GetIMEI(int a1)
 int DeviceUtils_GetHDIDFVStr(int a1)
 {
   uint32_t *v1;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   v3 = 7;
   v1 = sub_4C0F70(&v3);
@@ -225,13 +177,7 @@ int DeviceUtils_GetHDIDFVStr(int a1)
 int DeviceUtils_GetHDIDFVVersion(int a1)
 {
   uint32_t *v1;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   v3 = 8;
   v1 = sub_4C0F70(&v3);
@@ -246,13 +192,7 @@ int DeviceUtils_GetHDIDFVVersion(int a1)
 int DeviceUtils_GetGLDID(int a1)
 {
   uint32_t *v1;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   v3 = 9;
   v1 = sub_4C0F70(&v3);
@@ -267,13 +207,7 @@ int DeviceUtils_GetGLDID(int a1)
 int DeviceUtils_GetDeviceName(int a1)
 {
   uint32_t *v1;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   v3 = 10;
   v1 = sub_4C0F70(&v3);
@@ -288,13 +222,7 @@ int DeviceUtils_GetDeviceName(int a1)
 int DeviceUtils_GetDeviceManufacturer(int a1)
 {
   uint32_t *v1;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   v3 = 12;
   v1 = sub_4C0F70(&v3);
@@ -309,13 +237,7 @@ int DeviceUtils_GetDeviceManufacturer(int a1)
 int DeviceUtils_GetDeviceModel(int a1)
 {
   uint32_t *v1;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   v3 = 13;
   v1 = sub_4C0F70(&v3);
@@ -330,13 +252,7 @@ int DeviceUtils_GetDeviceModel(int a1)
 int DeviceUtils_GetCPUSerial(int a1)
 {
   uint32_t *v1;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   v3 = 11;
   v1 = sub_4C0F70(&v3);
@@ -351,13 +267,7 @@ int DeviceUtils_GetCPUSerial(int a1)
 int DeviceUtils_GetBuildDevice(int a1)
 {
   uint32_t *v1;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   v3 = 14;
   v1 = sub_4C0F70(&v3);
@@ -372,13 +282,7 @@ int DeviceUtils_GetBuildDevice(int a1)
 int DeviceUtils_GetBuildProduct(int a1)
 {
   uint32_t *v1;
-  typedef int _g4_t_v3;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (12u + sizeof(_g4_t_v3)) > _g4_s0 ? (12u + sizeof(_g4_t_v3)) : _g4_s0
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s1];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 12u);
+  int v3;
 
   v3 = 15;
   v1 = sub_4C0F70(&v3);
@@ -764,22 +668,10 @@ int DeviceUtils::HDIDFV(DeviceUtils::Self *self, uint8_t *a2, signed int n)
   const char *s;
   signed int v4;
   size_t v5;
-  typedef uint8_t _g4_t_v7;
-  typedef char _g4_t_v8;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_v10[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (14u + sizeof(_g4_t_v7)) > _g4_s0 ? (14u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v8)) > _g4_s1 ? (15u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v9)) > _g4_s2 ? (24u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v10)) > _g4_s3 ? (28u + sizeof(_g4_t_v10)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 14u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 15u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 24u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
+  uint8_t v7;
+  char v8;
+  int v9;
+  int v10[4];
 
   v9 = 0;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v9, 65542) == -2 )
@@ -964,19 +856,9 @@ DeviceUtils::Self * DeviceUtils::retrieveGoogleAdId(DeviceUtils::Self *self)
   uint32_t *v1;
   uint32_t *v3;
   void *v4;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef int _g4_t_v7;
-  enum : size_t {
-    _g4_s0 = 96u,
-    _g4_s1 = (4u + sizeof(_g4_t_v5)) > _g4_s0 ? (4u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v6)) > _g4_s1 ? (8u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v7)) > _g4_s2 ? (12u + sizeof(_g4_t_v7)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 12u);
+  int v5;
+  int v6;
+  int v7;
 
   if ( DeviceUtils::s_bGoogleAdIdStatus == 3 || DeviceUtils::s_bGoogleAdIdStatus == -1 )
   {
@@ -1485,112 +1367,40 @@ int DeviceUtils_Init(int a1)
   uint32_t *v33;
   void *v34;
   int result;
-  typedef int _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef int _g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef int _g4_t_v41;
-  typedef int _g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef int _g4_t_v44;
-  typedef int _g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef int _g4_t_v47;
-  typedef int _g4_t_v48;
-  typedef int _g4_t_v49;
-  typedef int _g4_t_v50;
-  typedef int _g4_t_v51;
-  typedef int _g4_t_v52;
-  typedef int _g4_t_v53;
-  typedef int _g4_t_v54;
-  typedef int _g4_t_v55;
-  typedef int _g4_t_v56;
-  typedef int _g4_t_v57;
-  typedef int _g4_t_v58;
-  typedef int _g4_t_v59;
-  typedef int _g4_t_v60;
-  typedef int _g4_t_v61;
-  typedef int _g4_t_v62;
-  typedef int _g4_t_v63;
-  typedef int _g4_t_v64;
-  typedef int _g4_t_v65;
-  typedef int _g4_t_v66;
-  typedef int _g4_t_v67;
-  typedef int _g4_t_v68;
-  typedef uint32_t _g4_t_v69[4];
-  enum : size_t {
-    _g4_s0 = 224u,
-    _g4_s1 = (8u + sizeof(_g4_t_v36)) > _g4_s0 ? (8u + sizeof(_g4_t_v36)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v37)) > _g4_s1 ? (12u + sizeof(_g4_t_v37)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v38)) > _g4_s2 ? (16u + sizeof(_g4_t_v38)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v39)) > _g4_s3 ? (20u + sizeof(_g4_t_v39)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v40)) > _g4_s4 ? (24u + sizeof(_g4_t_v40)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v41)) > _g4_s5 ? (28u + sizeof(_g4_t_v41)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v42)) > _g4_s6 ? (32u + sizeof(_g4_t_v42)) : _g4_s6,
-    _g4_s8 = (36u + sizeof(_g4_t_v43)) > _g4_s7 ? (36u + sizeof(_g4_t_v43)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v44)) > _g4_s8 ? (40u + sizeof(_g4_t_v44)) : _g4_s8,
-    _g4_s10 = (44u + sizeof(_g4_t_v45)) > _g4_s9 ? (44u + sizeof(_g4_t_v45)) : _g4_s9,
-    _g4_s11 = (48u + sizeof(_g4_t_v46)) > _g4_s10 ? (48u + sizeof(_g4_t_v46)) : _g4_s10,
-    _g4_s12 = (52u + sizeof(_g4_t_v47)) > _g4_s11 ? (52u + sizeof(_g4_t_v47)) : _g4_s11,
-    _g4_s13 = (56u + sizeof(_g4_t_v48)) > _g4_s12 ? (56u + sizeof(_g4_t_v48)) : _g4_s12,
-    _g4_s14 = (60u + sizeof(_g4_t_v49)) > _g4_s13 ? (60u + sizeof(_g4_t_v49)) : _g4_s13,
-    _g4_s15 = (64u + sizeof(_g4_t_v50)) > _g4_s14 ? (64u + sizeof(_g4_t_v50)) : _g4_s14,
-    _g4_s16 = (68u + sizeof(_g4_t_v51)) > _g4_s15 ? (68u + sizeof(_g4_t_v51)) : _g4_s15,
-    _g4_s17 = (72u + sizeof(_g4_t_v52)) > _g4_s16 ? (72u + sizeof(_g4_t_v52)) : _g4_s16,
-    _g4_s18 = (76u + sizeof(_g4_t_v53)) > _g4_s17 ? (76u + sizeof(_g4_t_v53)) : _g4_s17,
-    _g4_s19 = (80u + sizeof(_g4_t_v54)) > _g4_s18 ? (80u + sizeof(_g4_t_v54)) : _g4_s18,
-    _g4_s20 = (84u + sizeof(_g4_t_v55)) > _g4_s19 ? (84u + sizeof(_g4_t_v55)) : _g4_s19,
-    _g4_s21 = (88u + sizeof(_g4_t_v56)) > _g4_s20 ? (88u + sizeof(_g4_t_v56)) : _g4_s20,
-    _g4_s22 = (92u + sizeof(_g4_t_v57)) > _g4_s21 ? (92u + sizeof(_g4_t_v57)) : _g4_s21,
-    _g4_s23 = (96u + sizeof(_g4_t_v58)) > _g4_s22 ? (96u + sizeof(_g4_t_v58)) : _g4_s22,
-    _g4_s24 = (100u + sizeof(_g4_t_v59)) > _g4_s23 ? (100u + sizeof(_g4_t_v59)) : _g4_s23,
-    _g4_s25 = (104u + sizeof(_g4_t_v60)) > _g4_s24 ? (104u + sizeof(_g4_t_v60)) : _g4_s24,
-    _g4_s26 = (108u + sizeof(_g4_t_v61)) > _g4_s25 ? (108u + sizeof(_g4_t_v61)) : _g4_s25,
-    _g4_s27 = (112u + sizeof(_g4_t_v62)) > _g4_s26 ? (112u + sizeof(_g4_t_v62)) : _g4_s26,
-    _g4_s28 = (116u + sizeof(_g4_t_v63)) > _g4_s27 ? (116u + sizeof(_g4_t_v63)) : _g4_s27,
-    _g4_s29 = (120u + sizeof(_g4_t_v64)) > _g4_s28 ? (120u + sizeof(_g4_t_v64)) : _g4_s28,
-    _g4_s30 = (124u + sizeof(_g4_t_v65)) > _g4_s29 ? (124u + sizeof(_g4_t_v65)) : _g4_s29,
-    _g4_s31 = (128u + sizeof(_g4_t_v66)) > _g4_s30 ? (128u + sizeof(_g4_t_v66)) : _g4_s30,
-    _g4_s32 = (132u + sizeof(_g4_t_v67)) > _g4_s31 ? (132u + sizeof(_g4_t_v67)) : _g4_s31,
-    _g4_s33 = (136u + sizeof(_g4_t_v68)) > _g4_s32 ? (136u + sizeof(_g4_t_v68)) : _g4_s32,
-    _g4_s34 = (140u + sizeof(_g4_t_v69)) > _g4_s33 ? (140u + sizeof(_g4_t_v69)) : _g4_s33
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s34];
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 8u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 12u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 16u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 20u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 24u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 28u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 32u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 36u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 40u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 44u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 48u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 52u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 56u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 60u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 64u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 68u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 72u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 76u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 80u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 84u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 88u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 92u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 96u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 100u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 104u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 108u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 112u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 116u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 120u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 124u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 128u);
-  _g4_t_v67 &v67 = *reinterpret_cast<_g4_t_v67 *>(_g4_sf + 132u);
-  _g4_t_v68 &v68 = *reinterpret_cast<_g4_t_v68 *>(_g4_sf + 136u);
-  _g4_t_v69 &v69 = *reinterpret_cast<_g4_t_v69 *>(_g4_sf + 140u);
+  int v36;
+  int v37;
+  int v38;
+  int v39;
+  int v40;
+  int v41;
+  int v42;
+  int v43;
+  int v44;
+  int v45;
+  int v46;
+  int v47;
+  int v48;
+  int v49;
+  int v50;
+  int v51;
+  int v52;
+  int v53;
+  int v54;
+  int v55;
+  int v56;
+  int v57;
+  int v58;
+  int v59;
+  int v60;
+  int v61;
+  int v62;
+  int v63;
+  int v64;
+  int v65;
+  int v66;
+  int v67;
+  int v68;
+  uint32_t v69[4];
 
   DeviceUtils::init(a1);
   DeviceUtils::DeviceId((DeviceUtils::Self *)&v37);
@@ -1896,30 +1706,16 @@ int CGameConfig::CalculateDevicePower(CGameConfig::Self *self)
   char *v21;
   bool v22;
   char *v23;
-  typedef int _g4_t_v24;
-  typedef int _g4_t_v25[4];
-  typedef int _g4_t_v26[4];
-  typedef char _g4_t_dest[48];
-  typedef char _g4_t_nptr[60];
-  enum : size_t {
-    _g4_s0 = 208u,
-    _g4_s1 = (0u + sizeof(_g4_t_v24)) > _g4_s0 ? (0u + sizeof(_g4_t_v24)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v25)) > _g4_s1 ? (4u + sizeof(_g4_t_v25)) : _g4_s1,
-    _g4_s3 = (20u + sizeof(_g4_t_v26)) > _g4_s2 ? (20u + sizeof(_g4_t_v26)) : _g4_s2,
-    _g4_s4 = (36u + sizeof(_g4_t_dest)) > _g4_s3 ? (36u + sizeof(_g4_t_dest)) : _g4_s3,
-    _g4_s5 = (84u + sizeof(_g4_t_nptr)) > _g4_s4 ? (84u + sizeof(_g4_t_nptr)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 0u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 4u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 20u);
-  _g4_t_dest &dest = *reinterpret_cast<_g4_t_dest *>(_g4_sf + 36u);
-  _g4_t_nptr &nptr = *reinterpret_cast<_g4_t_nptr *>(_g4_sf + 84u);
+  char v24_alloc[2];
+  int v25[4];
+  int v26[4];
+  alignas(4) char dest[48];
+  alignas(4) char nptr[60];
 
   PhoneCPUArchPointer = GetPhoneCPUArchPointer();
-  g4_std::string::construct_from_cstr((int)(uintptr_t)v25, (PhoneCPUArchPointer ? PhoneCPUArchPointer : (char *)""), (int)(uintptr_t)&v24);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)v25, (PhoneCPUArchPointer ? PhoneCPUArchPointer : (char *)""), (int)(uintptr_t)&v24_alloc[0]);
   PhoneCPUPartPointer = GetPhoneCPUPartPointer();
-  g4_std::string::construct_from_cstr((int)(uintptr_t)v26, (PhoneCPUPartPointer ? PhoneCPUPartPointer : (char *)""), (int)(uintptr_t)&v24 + 1);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)v26, (PhoneCPUPartPointer ? PhoneCPUPartPointer : (char *)""), (int)(uintptr_t)&v24_alloc[1]);
   v3 = *((float *)self + 87);
   if ( v3 < 1400000.0 )
   {
@@ -2226,34 +2022,13 @@ CGameConfig::Self * CGameConfig::GetDeviceFamily(CGameConfig::Self *self, CGameC
   char *v41;
   char *v42;
   char *v43;
-  typedef int _g4_t_v44;
-  typedef int _g4_t_v45;
-  typedef int _g4_t_v46;
-  typedef int _g4_t_v47[4];
-  typedef int _g4_t_v48[4];
-  typedef int _g4_t_v49[4];
-  typedef int _g4_t_v50[4];
-  typedef int _g4_t_v51[7];
-  enum : size_t {
-    _g4_s0 = 192u,
-    _g4_s1 = (4u + sizeof(_g4_t_v44)) > _g4_s0 ? (4u + sizeof(_g4_t_v44)) : _g4_s0,
-    _g4_s2 = (14u + sizeof(_g4_t_v45)) > _g4_s1 ? (14u + sizeof(_g4_t_v45)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v46)) > _g4_s2 ? (16u + sizeof(_g4_t_v46)) : _g4_s2,
-    _g4_s4 = (24u + sizeof(_g4_t_v47)) > _g4_s3 ? (24u + sizeof(_g4_t_v47)) : _g4_s3,
-    _g4_s5 = (40u + sizeof(_g4_t_v48)) > _g4_s4 ? (40u + sizeof(_g4_t_v48)) : _g4_s4,
-    _g4_s6 = (56u + sizeof(_g4_t_v49)) > _g4_s5 ? (56u + sizeof(_g4_t_v49)) : _g4_s5,
-    _g4_s7 = (72u + sizeof(_g4_t_v50)) > _g4_s6 ? (72u + sizeof(_g4_t_v50)) : _g4_s6,
-    _g4_s8 = (88u + sizeof(_g4_t_v51)) > _g4_s7 ? (88u + sizeof(_g4_t_v51)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 4u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 14u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 16u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 24u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 40u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 56u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 72u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 88u);
+  int v44;
+  char alloc_dummy[5];
+  int v47[4];
+  int v48[4];
+  int v49[4];
+  int v50[4];
+  int v51[7];
 
   *((uint8_t *)a2 + 60) = 1;
   nativeReloadInfo();
@@ -2276,15 +2051,15 @@ CGameConfig::Self * CGameConfig::GetDeviceFamily(CGameConfig::Self *self, CGameC
   }
   *((uint32_t *)v3 + 8) = v4;
   PhoneGPUNamePointer = GetPhoneGPUNamePointer();
-  g4_std::string::construct_from_cstr((int)(uintptr_t)v47, (PhoneGPUNamePointer ? PhoneGPUNamePointer : (char *)""), (int)(uintptr_t)&v45);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)v47, (PhoneGPUNamePointer ? PhoneGPUNamePointer : (char *)""), (int)(uintptr_t)&alloc_dummy[0]);
   PhoneCPUNamePointer = GetPhoneCPUNamePointer();
-  g4_std::string::construct_from_cstr((int)(uintptr_t)v48, (PhoneCPUNamePointer ? PhoneCPUNamePointer : (char *)""), (int)(uintptr_t)&v45 + 1);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)v48, (PhoneCPUNamePointer ? PhoneCPUNamePointer : (char *)""), (int)(uintptr_t)&alloc_dummy[1]);
   PhoneCPUArchPointer = GetPhoneCPUArchPointer();
-  g4_std::string::construct_from_cstr((int)(uintptr_t)v49, (PhoneCPUArchPointer ? PhoneCPUArchPointer : (char *)""), (int)(uintptr_t)&v46);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)v49, (PhoneCPUArchPointer ? PhoneCPUArchPointer : (char *)""), (int)(uintptr_t)&alloc_dummy[2]);
   PhoneCPUPartPointer = GetPhoneCPUPartPointer();
-  g4_std::string::construct_from_cstr((int)(uintptr_t)v50, (PhoneCPUPartPointer ? PhoneCPUPartPointer : (char *)""), (int)(uintptr_t)&v46 + 1);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)v50, (PhoneCPUPartPointer ? PhoneCPUPartPointer : (char *)""), (int)(uintptr_t)&alloc_dummy[3]);
   RAMProfile = (char *)CGameConfig::GetRAMProfile(a2);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)v51, (RAMProfile ? RAMProfile : (char *)""), (int)(uintptr_t)&v46 + 2);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)v51, (RAMProfile ? RAMProfile : (char *)""), (int)(uintptr_t)&alloc_dummy[4]);
   *(uint32_t *)self = (uint32_t)(uintptr_t)&unk_213B814;
   g4_std::string::clear(self, 0, dword_213B808[0], 0);
   v10 = (char *)v47[0];

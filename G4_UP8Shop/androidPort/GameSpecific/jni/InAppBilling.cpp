@@ -266,19 +266,9 @@ int InAppBilling::restoreTransactions()
   int v0;
   int Data;
   int result;
-  typedef char _g4_t_v3;
-  typedef InAppBilling::Self *_g4_t_v4;
-  typedef uint8_t _g4_t_v5[44];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (15u + sizeof(_g4_t_v3)) > _g4_s0 ? (15u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v4)) > _g4_s1 ? (28u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v5)) > _g4_s2 ? (32u + sizeof(_g4_t_v5)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 15u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 28u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 32u);
+  char v3;
+  InAppBilling::Self *v4;
+  alignas(4) uint8_t v5[44];
 
   v4 = nullptr;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v4, 65542) == -2 )
@@ -409,25 +399,11 @@ int InAppBilling::getLastResults(InAppBilling::Self *self)
   char *v1;
   int BArray;
   int Int;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_Data;
-  typedef char _g4_t_v7;
-  typedef InAppBilling::Self *_g4_t_v8;
-  typedef uint8_t _g4_t_v9[60];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (4u + sizeof(_g4_t_v5)) > _g4_s0 ? (4u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_Data)) > _g4_s1 ? (8u + sizeof(_g4_t_Data)) : _g4_s1,
-    _g4_s3 = (15u + sizeof(_g4_t_v7)) > _g4_s2 ? (15u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v8)) > _g4_s3 ? (28u + sizeof(_g4_t_v8)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_v9)) > _g4_s4 ? (32u + sizeof(_g4_t_v9)) : _g4_s4
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s5];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_Data &Data = *reinterpret_cast<_g4_t_Data *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 15u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 32u);
+  int v5;
+  int Data;
+  char v7;
+  InAppBilling::Self *v8;
+  alignas(4) uint8_t v9[60];
 
   v8 = nullptr;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v8, 65542) == -2 )
@@ -532,19 +508,9 @@ int InAppBilling::buyItem(InAppBilling::Self *self)
   int v1;
   int Data;
   int result;
-  typedef char _g4_t_v4;
-  typedef InAppBilling::Self *_g4_t_v5;
-  typedef uint8_t _g4_t_v6[44];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (15u + sizeof(_g4_t_v4)) > _g4_s0 ? (15u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v5)) > _g4_s1 ? (28u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v6)) > _g4_s2 ? (32u + sizeof(_g4_t_v6)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 15u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 28u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 32u);
+  char v4;
+  InAppBilling::Self *v5;
+  alignas(4) uint8_t v6[44];
 
   v5 = nullptr;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v5, 65542) == -2 )
@@ -588,22 +554,10 @@ int InAppBilling::showDialog()
   int v0;
   int Data;
   int result;
-  typedef char _g4_t_v3;
-  typedef InAppBilling::Self *_g4_t_v4;
-  typedef char _g4_t_v5[24];
-  typedef uint8_t _g4_t_v6[60];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (15u + sizeof(_g4_t_v3)) > _g4_s0 ? (15u + sizeof(_g4_t_v3)) : _g4_s0,
-    _g4_s2 = (20u + sizeof(_g4_t_v4)) > _g4_s1 ? (20u + sizeof(_g4_t_v4)) : _g4_s1,
-    _g4_s3 = (24u + sizeof(_g4_t_v5)) > _g4_s2 ? (24u + sizeof(_g4_t_v5)) : _g4_s2,
-    _g4_s4 = (48u + sizeof(_g4_t_v6)) > _g4_s3 ? (48u + sizeof(_g4_t_v6)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v3 &v3 = *reinterpret_cast<_g4_t_v3 *>(_g4_sf + 15u);
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 20u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 24u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 48u);
+  char v3;
+  InAppBilling::Self *v4;
+  alignas(4) char v5[24];
+  alignas(4) uint8_t v6[60];
 
   v4 = nullptr;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v4, 65542) == -2 )
@@ -652,19 +606,9 @@ int InAppBilling::sendNotifyConfirmation(InAppBilling::Self *self)
   int v1;
   int Data;
   int result;
-  typedef char _g4_t_v4;
-  typedef InAppBilling::Self *_g4_t_v5;
-  typedef uint8_t _g4_t_v6[44];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (15u + sizeof(_g4_t_v4)) > _g4_s0 ? (15u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v5)) > _g4_s1 ? (28u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v6)) > _g4_s2 ? (32u + sizeof(_g4_t_v6)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 15u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 28u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 32u);
+  char v4;
+  InAppBilling::Self *v5;
+  alignas(4) uint8_t v6[44];
 
   v5 = nullptr;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v5, 65542) == -2 )
@@ -708,19 +652,9 @@ int InAppBilling::getItemList(InAppBilling::Self *self)
   int v1;
   int Data;
   int result;
-  typedef char _g4_t_v4;
-  typedef InAppBilling::Self *_g4_t_v5;
-  typedef uint8_t _g4_t_v6[44];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (15u + sizeof(_g4_t_v4)) > _g4_s0 ? (15u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (28u + sizeof(_g4_t_v5)) > _g4_s1 ? (28u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_v6)) > _g4_s2 ? (32u + sizeof(_g4_t_v6)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 15u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 28u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 32u);
+  char v4;
+  InAppBilling::Self *v5;
+  alignas(4) uint8_t v6[44];
 
   v5 = nullptr;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v5, 65542) == -2 )
@@ -1077,429 +1011,131 @@ int InAppBilling::getItemInfoByID(InAppBilling::Self *self, const char *a2)
   void *v258;
   volatile int32_t *v259;
   volatile int32_t *v260;
-  typedef size_t _g4_t_n;
-  typedef size_t _g4_t_na;
-  typedef size_t _g4_t_nb;
-  typedef size_t _g4_t_nc;
-  typedef size_t _g4_t_nd;
-  typedef size_t _g4_t_ne;
-  typedef size_t _g4_t_nf;
-  typedef size_t _g4_t_ng;
-  typedef size_t _g4_t_nh;
-  typedef size_t _g4_t_ni;
-  typedef size_t _g4_t_nj;
-  typedef size_t _g4_t_nk;
-  typedef size_t _g4_t_nl;
-  typedef size_t _g4_t_nm;
-  typedef size_t _g4_t_nn;
-  typedef size_t _g4_t_no;
-  typedef const char *_g4_t_v277;
-  typedef const char *_g4_t_v278;
-  typedef InAppBilling::Self *_g4_t_s1;
-  typedef void *_g4_t_s1a;
-  typedef int _g4_t_v281;
-  typedef int _g4_t_v282;
-  typedef int _g4_t_v283;
-  typedef int _g4_t_v284;
-  typedef int _g4_t_v285;
-  typedef int _g4_t_v286;
-  typedef int _g4_t_v287;
-  typedef int _g4_t_v288;
-  typedef int _g4_t_v289;
-  typedef int _g4_t_v290;
-  typedef int _g4_t_v291;
-  typedef int _g4_t_v292;
-  typedef int _g4_t_v293;
-  typedef int _g4_t_v294;
-  typedef int _g4_t_v295;
-  typedef void *_g4_t_s2;
-  typedef void *_g4_t_s2a;
-  typedef void *_g4_t_s2b;
-  typedef void *_g4_t_s2c;
-  typedef void *_g4_t_s2d;
-  typedef void *_g4_t_s2e;
-  typedef void *_g4_t_s2f;
-  typedef void *_g4_t_s2g;
-  typedef void *_g4_t_s2h;
-  typedef void *_g4_t_s2i;
-  typedef void *_g4_t_s2j;
-  typedef void *_g4_t_s2k;
-  typedef void *_g4_t_s2l;
-  typedef void *_g4_t_s2m;
-  typedef void *_g4_t_s2n;
-  typedef const char *_g4_t_s2o;
-  typedef int _g4_t_v312[4];
-  typedef int _g4_t_v313;
-  typedef int _g4_t_v314;
-  typedef int _g4_t_v315;
-  typedef int _g4_t_v316;
-  typedef int _g4_t_v317;
-  typedef int _g4_t_v318[4];
-  typedef uint32_t _g4_t_v319[4];
-  typedef int _g4_t_v320[4];
-  typedef uint32_t _g4_t_v321[4];
-  typedef int _g4_t_v322[4];
-  typedef uint32_t _g4_t_v323[4];
-  typedef int _g4_t_v324[4];
-  typedef uint32_t _g4_t_v325[4];
-  typedef int _g4_t_v326[4];
-  typedef uint32_t _g4_t_v327[4];
-  typedef int _g4_t_v328[4];
-  typedef uint32_t _g4_t_v329[4];
-  typedef int _g4_t_v330[4];
-  typedef uint32_t _g4_t_v331[4];
-  typedef int _g4_t_v332[4];
-  typedef uint32_t _g4_t_v333[4];
-  typedef int _g4_t_v334[4];
-  typedef uint32_t _g4_t_v335[4];
-  typedef int _g4_t_v336[4];
-  typedef uint32_t _g4_t_v337[4];
-  typedef int _g4_t_v338[4];
-  typedef uint32_t _g4_t_v339[4];
-  typedef int _g4_t_v340[4];
-  typedef uint32_t _g4_t_v341[4];
-  typedef int _g4_t_v342[4];
-  typedef uint32_t _g4_t_v343[4];
-  typedef int _g4_t_v344[4];
-  typedef uint32_t _g4_t_v345[4];
-  typedef int _g4_t_v346[4];
-  typedef uint32_t _g4_t_v347[4];
-  typedef int _g4_t_v348[4];
-  typedef uint32_t _g4_t_v349[4];
-  typedef volatile int32_t *_g4_t_v350;
-  typedef volatile int32_t *_g4_t_v351;
-  typedef volatile int32_t *_g4_t_v352;
-  typedef volatile int32_t *_g4_t_v353;
-  typedef volatile int32_t *_g4_t_v354;
-  typedef volatile int32_t *_g4_t_v355;
-  typedef volatile int32_t *_g4_t_v356;
-  typedef volatile int32_t *_g4_t_v357;
-  typedef volatile int32_t *_g4_t_v358;
-  typedef volatile int32_t *_g4_t_v359;
-  typedef volatile int32_t *_g4_t_v360;
-  typedef volatile int32_t *_g4_t_v361;
-  typedef volatile int32_t *_g4_t_v362;
-  typedef volatile int32_t *_g4_t_v363;
-  typedef volatile int32_t *_g4_t_v364;
-  typedef volatile int32_t *_g4_t_v365;
-  typedef int _g4_t_v366;
-  typedef volatile int32_t *_g4_t_v367;
-  typedef int _g4_t_v368[3];
-  typedef volatile int32_t *_g4_t_v369;
-  typedef int _g4_t_v370[3];
-  typedef volatile int32_t *_g4_t_v371;
-  typedef int _g4_t_v372[3];
-  typedef volatile int32_t *_g4_t_v373;
-  typedef int _g4_t_v374[3];
-  typedef volatile int32_t *_g4_t_v375;
-  typedef int _g4_t_v376[3];
-  typedef volatile int32_t *_g4_t_v377;
-  typedef int _g4_t_v378[3];
-  typedef volatile int32_t *_g4_t_v379;
-  typedef int _g4_t_v380[3];
-  typedef volatile int32_t *_g4_t_v381;
-  typedef int _g4_t_v382[3];
-  typedef volatile int32_t *_g4_t_v383;
-  typedef int _g4_t_v384[3];
-  typedef volatile int32_t *_g4_t_v385;
-  typedef int _g4_t_v386[3];
-  typedef volatile int32_t *_g4_t_v387;
-  typedef int _g4_t_v388[3];
-  typedef volatile int32_t *_g4_t_v389;
-  typedef int _g4_t_v390[3];
-  typedef volatile int32_t *_g4_t_v391;
-  typedef int _g4_t_v392[3];
-  typedef volatile int32_t *_g4_t_v393;
-  typedef int _g4_t_v394[3];
-  typedef volatile int32_t *_g4_t_v395;
-  typedef int _g4_t_v396[3];
-  typedef volatile int32_t *_g4_t_v397;
-  typedef int _g4_t_v398[3];
-  typedef uint32_t _g4_t_v399[14];
-  enum : size_t {
-    _g4_s0 = 1296u,
-    _g4_s1 = (0u + sizeof(_g4_t_n)) > _g4_s0 ? (0u + sizeof(_g4_t_n)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_na)) > _g4_s1 ? (0u + sizeof(_g4_t_na)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_nb)) > _g4_s2 ? (0u + sizeof(_g4_t_nb)) : _g4_s2,
-    _g4_s4 = (0u + sizeof(_g4_t_nc)) > _g4_s3 ? (0u + sizeof(_g4_t_nc)) : _g4_s3,
-    _g4_s5 = (0u + sizeof(_g4_t_nd)) > _g4_s4 ? (0u + sizeof(_g4_t_nd)) : _g4_s4,
-    _g4_s6 = (0u + sizeof(_g4_t_ne)) > _g4_s5 ? (0u + sizeof(_g4_t_ne)) : _g4_s5,
-    _g4_s7 = (0u + sizeof(_g4_t_nf)) > _g4_s6 ? (0u + sizeof(_g4_t_nf)) : _g4_s6,
-    _g4_s8 = (0u + sizeof(_g4_t_ng)) > _g4_s7 ? (0u + sizeof(_g4_t_ng)) : _g4_s7,
-    _g4_s9 = (0u + sizeof(_g4_t_nh)) > _g4_s8 ? (0u + sizeof(_g4_t_nh)) : _g4_s8,
-    _g4_s10 = (0u + sizeof(_g4_t_ni)) > _g4_s9 ? (0u + sizeof(_g4_t_ni)) : _g4_s9,
-    _g4_s11 = (0u + sizeof(_g4_t_nj)) > _g4_s10 ? (0u + sizeof(_g4_t_nj)) : _g4_s10,
-    _g4_s12 = (0u + sizeof(_g4_t_nk)) > _g4_s11 ? (0u + sizeof(_g4_t_nk)) : _g4_s11,
-    _g4_s13 = (0u + sizeof(_g4_t_nl)) > _g4_s12 ? (0u + sizeof(_g4_t_nl)) : _g4_s12,
-    _g4_s14 = (0u + sizeof(_g4_t_nm)) > _g4_s13 ? (0u + sizeof(_g4_t_nm)) : _g4_s13,
-    _g4_s15 = (0u + sizeof(_g4_t_nn)) > _g4_s14 ? (0u + sizeof(_g4_t_nn)) : _g4_s14,
-    _g4_s16 = (0u + sizeof(_g4_t_no)) > _g4_s15 ? (0u + sizeof(_g4_t_no)) : _g4_s15,
-    _g4_s17 = (4u + sizeof(_g4_t_v277)) > _g4_s16 ? (4u + sizeof(_g4_t_v277)) : _g4_s16,
-    _g4_s18 = (8u + sizeof(_g4_t_v278)) > _g4_s17 ? (8u + sizeof(_g4_t_v278)) : _g4_s17,
-    _g4_s19 = (12u + sizeof(_g4_t_s1)) > _g4_s18 ? (12u + sizeof(_g4_t_s1)) : _g4_s18,
-    _g4_s20 = (12u + sizeof(_g4_t_s1a)) > _g4_s19 ? (12u + sizeof(_g4_t_s1a)) : _g4_s19,
-    _g4_s21 = (16u + sizeof(_g4_t_v281)) > _g4_s20 ? (16u + sizeof(_g4_t_v281)) : _g4_s20,
-    _g4_s22 = (16u + sizeof(_g4_t_v282)) > _g4_s21 ? (16u + sizeof(_g4_t_v282)) : _g4_s21,
-    _g4_s23 = (16u + sizeof(_g4_t_v283)) > _g4_s22 ? (16u + sizeof(_g4_t_v283)) : _g4_s22,
-    _g4_s24 = (16u + sizeof(_g4_t_v284)) > _g4_s23 ? (16u + sizeof(_g4_t_v284)) : _g4_s23,
-    _g4_s25 = (16u + sizeof(_g4_t_v285)) > _g4_s24 ? (16u + sizeof(_g4_t_v285)) : _g4_s24,
-    _g4_s26 = (16u + sizeof(_g4_t_v286)) > _g4_s25 ? (16u + sizeof(_g4_t_v286)) : _g4_s25,
-    _g4_s27 = (16u + sizeof(_g4_t_v287)) > _g4_s26 ? (16u + sizeof(_g4_t_v287)) : _g4_s26,
-    _g4_s28 = (16u + sizeof(_g4_t_v288)) > _g4_s27 ? (16u + sizeof(_g4_t_v288)) : _g4_s27,
-    _g4_s29 = (16u + sizeof(_g4_t_v289)) > _g4_s28 ? (16u + sizeof(_g4_t_v289)) : _g4_s28,
-    _g4_s30 = (16u + sizeof(_g4_t_v290)) > _g4_s29 ? (16u + sizeof(_g4_t_v290)) : _g4_s29,
-    _g4_s31 = (16u + sizeof(_g4_t_v291)) > _g4_s30 ? (16u + sizeof(_g4_t_v291)) : _g4_s30,
-    _g4_s32 = (16u + sizeof(_g4_t_v292)) > _g4_s31 ? (16u + sizeof(_g4_t_v292)) : _g4_s31,
-    _g4_s33 = (16u + sizeof(_g4_t_v293)) > _g4_s32 ? (16u + sizeof(_g4_t_v293)) : _g4_s32,
-    _g4_s34 = (16u + sizeof(_g4_t_v294)) > _g4_s33 ? (16u + sizeof(_g4_t_v294)) : _g4_s33,
-    _g4_s35 = (16u + sizeof(_g4_t_v295)) > _g4_s34 ? (16u + sizeof(_g4_t_v295)) : _g4_s34,
-    _g4_s36 = (20u + sizeof(_g4_t_s2)) > _g4_s35 ? (20u + sizeof(_g4_t_s2)) : _g4_s35,
-    _g4_s37 = (20u + sizeof(_g4_t_s2a)) > _g4_s36 ? (20u + sizeof(_g4_t_s2a)) : _g4_s36,
-    _g4_s38 = (20u + sizeof(_g4_t_s2b)) > _g4_s37 ? (20u + sizeof(_g4_t_s2b)) : _g4_s37,
-    _g4_s39 = (20u + sizeof(_g4_t_s2c)) > _g4_s38 ? (20u + sizeof(_g4_t_s2c)) : _g4_s38,
-    _g4_s40 = (20u + sizeof(_g4_t_s2d)) > _g4_s39 ? (20u + sizeof(_g4_t_s2d)) : _g4_s39,
-    _g4_s41 = (20u + sizeof(_g4_t_s2e)) > _g4_s40 ? (20u + sizeof(_g4_t_s2e)) : _g4_s40,
-    _g4_s42 = (20u + sizeof(_g4_t_s2f)) > _g4_s41 ? (20u + sizeof(_g4_t_s2f)) : _g4_s41,
-    _g4_s43 = (20u + sizeof(_g4_t_s2g)) > _g4_s42 ? (20u + sizeof(_g4_t_s2g)) : _g4_s42,
-    _g4_s44 = (20u + sizeof(_g4_t_s2h)) > _g4_s43 ? (20u + sizeof(_g4_t_s2h)) : _g4_s43,
-    _g4_s45 = (20u + sizeof(_g4_t_s2i)) > _g4_s44 ? (20u + sizeof(_g4_t_s2i)) : _g4_s44,
-    _g4_s46 = (20u + sizeof(_g4_t_s2j)) > _g4_s45 ? (20u + sizeof(_g4_t_s2j)) : _g4_s45,
-    _g4_s47 = (20u + sizeof(_g4_t_s2k)) > _g4_s46 ? (20u + sizeof(_g4_t_s2k)) : _g4_s46,
-    _g4_s48 = (20u + sizeof(_g4_t_s2l)) > _g4_s47 ? (20u + sizeof(_g4_t_s2l)) : _g4_s47,
-    _g4_s49 = (20u + sizeof(_g4_t_s2m)) > _g4_s48 ? (20u + sizeof(_g4_t_s2m)) : _g4_s48,
-    _g4_s50 = (20u + sizeof(_g4_t_s2n)) > _g4_s49 ? (20u + sizeof(_g4_t_s2n)) : _g4_s49,
-    _g4_s51 = (20u + sizeof(_g4_t_s2o)) > _g4_s50 ? (20u + sizeof(_g4_t_s2o)) : _g4_s50,
-    _g4_s52 = (24u + sizeof(_g4_t_v312)) > _g4_s51 ? (24u + sizeof(_g4_t_v312)) : _g4_s51,
-    _g4_s53 = (43u + sizeof(_g4_t_v313)) > _g4_s52 ? (43u + sizeof(_g4_t_v313)) : _g4_s52,
-    _g4_s54 = (44u + sizeof(_g4_t_v314)) > _g4_s53 ? (44u + sizeof(_g4_t_v314)) : _g4_s53,
-    _g4_s55 = (48u + sizeof(_g4_t_v315)) > _g4_s54 ? (48u + sizeof(_g4_t_v315)) : _g4_s54,
-    _g4_s56 = (52u + sizeof(_g4_t_v316)) > _g4_s55 ? (52u + sizeof(_g4_t_v316)) : _g4_s55,
-    _g4_s57 = (56u + sizeof(_g4_t_v317)) > _g4_s56 ? (56u + sizeof(_g4_t_v317)) : _g4_s56,
-    _g4_s58 = (140u + sizeof(_g4_t_v318)) > _g4_s57 ? (140u + sizeof(_g4_t_v318)) : _g4_s57,
-    _g4_s59 = (156u + sizeof(_g4_t_v319)) > _g4_s58 ? (156u + sizeof(_g4_t_v319)) : _g4_s58,
-    _g4_s60 = (172u + sizeof(_g4_t_v320)) > _g4_s59 ? (172u + sizeof(_g4_t_v320)) : _g4_s59,
-    _g4_s61 = (188u + sizeof(_g4_t_v321)) > _g4_s60 ? (188u + sizeof(_g4_t_v321)) : _g4_s60,
-    _g4_s62 = (204u + sizeof(_g4_t_v322)) > _g4_s61 ? (204u + sizeof(_g4_t_v322)) : _g4_s61,
-    _g4_s63 = (220u + sizeof(_g4_t_v323)) > _g4_s62 ? (220u + sizeof(_g4_t_v323)) : _g4_s62,
-    _g4_s64 = (236u + sizeof(_g4_t_v324)) > _g4_s63 ? (236u + sizeof(_g4_t_v324)) : _g4_s63,
-    _g4_s65 = (252u + sizeof(_g4_t_v325)) > _g4_s64 ? (252u + sizeof(_g4_t_v325)) : _g4_s64,
-    _g4_s66 = (268u + sizeof(_g4_t_v326)) > _g4_s65 ? (268u + sizeof(_g4_t_v326)) : _g4_s65,
-    _g4_s67 = (284u + sizeof(_g4_t_v327)) > _g4_s66 ? (284u + sizeof(_g4_t_v327)) : _g4_s66,
-    _g4_s68 = (300u + sizeof(_g4_t_v328)) > _g4_s67 ? (300u + sizeof(_g4_t_v328)) : _g4_s67,
-    _g4_s69 = (316u + sizeof(_g4_t_v329)) > _g4_s68 ? (316u + sizeof(_g4_t_v329)) : _g4_s68,
-    _g4_s70 = (332u + sizeof(_g4_t_v330)) > _g4_s69 ? (332u + sizeof(_g4_t_v330)) : _g4_s69,
-    _g4_s71 = (348u + sizeof(_g4_t_v331)) > _g4_s70 ? (348u + sizeof(_g4_t_v331)) : _g4_s70,
-    _g4_s72 = (364u + sizeof(_g4_t_v332)) > _g4_s71 ? (364u + sizeof(_g4_t_v332)) : _g4_s71,
-    _g4_s73 = (380u + sizeof(_g4_t_v333)) > _g4_s72 ? (380u + sizeof(_g4_t_v333)) : _g4_s72,
-    _g4_s74 = (396u + sizeof(_g4_t_v334)) > _g4_s73 ? (396u + sizeof(_g4_t_v334)) : _g4_s73,
-    _g4_s75 = (412u + sizeof(_g4_t_v335)) > _g4_s74 ? (412u + sizeof(_g4_t_v335)) : _g4_s74,
-    _g4_s76 = (428u + sizeof(_g4_t_v336)) > _g4_s75 ? (428u + sizeof(_g4_t_v336)) : _g4_s75,
-    _g4_s77 = (444u + sizeof(_g4_t_v337)) > _g4_s76 ? (444u + sizeof(_g4_t_v337)) : _g4_s76,
-    _g4_s78 = (460u + sizeof(_g4_t_v338)) > _g4_s77 ? (460u + sizeof(_g4_t_v338)) : _g4_s77,
-    _g4_s79 = (476u + sizeof(_g4_t_v339)) > _g4_s78 ? (476u + sizeof(_g4_t_v339)) : _g4_s78,
-    _g4_s80 = (492u + sizeof(_g4_t_v340)) > _g4_s79 ? (492u + sizeof(_g4_t_v340)) : _g4_s79,
-    _g4_s81 = (508u + sizeof(_g4_t_v341)) > _g4_s80 ? (508u + sizeof(_g4_t_v341)) : _g4_s80,
-    _g4_s82 = (524u + sizeof(_g4_t_v342)) > _g4_s81 ? (524u + sizeof(_g4_t_v342)) : _g4_s81,
-    _g4_s83 = (540u + sizeof(_g4_t_v343)) > _g4_s82 ? (540u + sizeof(_g4_t_v343)) : _g4_s82,
-    _g4_s84 = (556u + sizeof(_g4_t_v344)) > _g4_s83 ? (556u + sizeof(_g4_t_v344)) : _g4_s83,
-    _g4_s85 = (572u + sizeof(_g4_t_v345)) > _g4_s84 ? (572u + sizeof(_g4_t_v345)) : _g4_s84,
-    _g4_s86 = (588u + sizeof(_g4_t_v346)) > _g4_s85 ? (588u + sizeof(_g4_t_v346)) : _g4_s85,
-    _g4_s87 = (604u + sizeof(_g4_t_v347)) > _g4_s86 ? (604u + sizeof(_g4_t_v347)) : _g4_s86,
-    _g4_s88 = (620u + sizeof(_g4_t_v348)) > _g4_s87 ? (620u + sizeof(_g4_t_v348)) : _g4_s87,
-    _g4_s89 = (636u + sizeof(_g4_t_v349)) > _g4_s88 ? (636u + sizeof(_g4_t_v349)) : _g4_s88,
-    _g4_s90 = (652u + sizeof(_g4_t_v350)) > _g4_s89 ? (652u + sizeof(_g4_t_v350)) : _g4_s89,
-    _g4_s91 = (668u + sizeof(_g4_t_v351)) > _g4_s90 ? (668u + sizeof(_g4_t_v351)) : _g4_s90,
-    _g4_s92 = (684u + sizeof(_g4_t_v352)) > _g4_s91 ? (684u + sizeof(_g4_t_v352)) : _g4_s91,
-    _g4_s93 = (700u + sizeof(_g4_t_v353)) > _g4_s92 ? (700u + sizeof(_g4_t_v353)) : _g4_s92,
-    _g4_s94 = (716u + sizeof(_g4_t_v354)) > _g4_s93 ? (716u + sizeof(_g4_t_v354)) : _g4_s93,
-    _g4_s95 = (732u + sizeof(_g4_t_v355)) > _g4_s94 ? (732u + sizeof(_g4_t_v355)) : _g4_s94,
-    _g4_s96 = (748u + sizeof(_g4_t_v356)) > _g4_s95 ? (748u + sizeof(_g4_t_v356)) : _g4_s95,
-    _g4_s97 = (764u + sizeof(_g4_t_v357)) > _g4_s96 ? (764u + sizeof(_g4_t_v357)) : _g4_s96,
-    _g4_s98 = (780u + sizeof(_g4_t_v358)) > _g4_s97 ? (780u + sizeof(_g4_t_v358)) : _g4_s97,
-    _g4_s99 = (796u + sizeof(_g4_t_v359)) > _g4_s98 ? (796u + sizeof(_g4_t_v359)) : _g4_s98,
-    _g4_s100 = (812u + sizeof(_g4_t_v360)) > _g4_s99 ? (812u + sizeof(_g4_t_v360)) : _g4_s99,
-    _g4_s101 = (828u + sizeof(_g4_t_v361)) > _g4_s100 ? (828u + sizeof(_g4_t_v361)) : _g4_s100,
-    _g4_s102 = (844u + sizeof(_g4_t_v362)) > _g4_s101 ? (844u + sizeof(_g4_t_v362)) : _g4_s101,
-    _g4_s103 = (860u + sizeof(_g4_t_v363)) > _g4_s102 ? (860u + sizeof(_g4_t_v363)) : _g4_s102,
-    _g4_s104 = (876u + sizeof(_g4_t_v364)) > _g4_s103 ? (876u + sizeof(_g4_t_v364)) : _g4_s103,
-    _g4_s105 = (892u + sizeof(_g4_t_v365)) > _g4_s104 ? (892u + sizeof(_g4_t_v365)) : _g4_s104,
-    _g4_s106 = (904u + sizeof(_g4_t_v366)) > _g4_s105 ? (904u + sizeof(_g4_t_v366)) : _g4_s105,
-    _g4_s107 = (908u + sizeof(_g4_t_v367)) > _g4_s106 ? (908u + sizeof(_g4_t_v367)) : _g4_s106,
-    _g4_s108 = (912u + sizeof(_g4_t_v368)) > _g4_s107 ? (912u + sizeof(_g4_t_v368)) : _g4_s107,
-    _g4_s109 = (924u + sizeof(_g4_t_v369)) > _g4_s108 ? (924u + sizeof(_g4_t_v369)) : _g4_s108,
-    _g4_s110 = (928u + sizeof(_g4_t_v370)) > _g4_s109 ? (928u + sizeof(_g4_t_v370)) : _g4_s109,
-    _g4_s111 = (940u + sizeof(_g4_t_v371)) > _g4_s110 ? (940u + sizeof(_g4_t_v371)) : _g4_s110,
-    _g4_s112 = (944u + sizeof(_g4_t_v372)) > _g4_s111 ? (944u + sizeof(_g4_t_v372)) : _g4_s111,
-    _g4_s113 = (956u + sizeof(_g4_t_v373)) > _g4_s112 ? (956u + sizeof(_g4_t_v373)) : _g4_s112,
-    _g4_s114 = (960u + sizeof(_g4_t_v374)) > _g4_s113 ? (960u + sizeof(_g4_t_v374)) : _g4_s113,
-    _g4_s115 = (972u + sizeof(_g4_t_v375)) > _g4_s114 ? (972u + sizeof(_g4_t_v375)) : _g4_s114,
-    _g4_s116 = (976u + sizeof(_g4_t_v376)) > _g4_s115 ? (976u + sizeof(_g4_t_v376)) : _g4_s115,
-    _g4_s117 = (988u + sizeof(_g4_t_v377)) > _g4_s116 ? (988u + sizeof(_g4_t_v377)) : _g4_s116,
-    _g4_s118 = (992u + sizeof(_g4_t_v378)) > _g4_s117 ? (992u + sizeof(_g4_t_v378)) : _g4_s117,
-    _g4_s119 = (1004u + sizeof(_g4_t_v379)) > _g4_s118 ? (1004u + sizeof(_g4_t_v379)) : _g4_s118,
-    _g4_s120 = (1008u + sizeof(_g4_t_v380)) > _g4_s119 ? (1008u + sizeof(_g4_t_v380)) : _g4_s119,
-    _g4_s121 = (1020u + sizeof(_g4_t_v381)) > _g4_s120 ? (1020u + sizeof(_g4_t_v381)) : _g4_s120,
-    _g4_s122 = (1024u + sizeof(_g4_t_v382)) > _g4_s121 ? (1024u + sizeof(_g4_t_v382)) : _g4_s121,
-    _g4_s123 = (1036u + sizeof(_g4_t_v383)) > _g4_s122 ? (1036u + sizeof(_g4_t_v383)) : _g4_s122,
-    _g4_s124 = (1040u + sizeof(_g4_t_v384)) > _g4_s123 ? (1040u + sizeof(_g4_t_v384)) : _g4_s123,
-    _g4_s125 = (1052u + sizeof(_g4_t_v385)) > _g4_s124 ? (1052u + sizeof(_g4_t_v385)) : _g4_s124,
-    _g4_s126 = (1056u + sizeof(_g4_t_v386)) > _g4_s125 ? (1056u + sizeof(_g4_t_v386)) : _g4_s125,
-    _g4_s127 = (1068u + sizeof(_g4_t_v387)) > _g4_s126 ? (1068u + sizeof(_g4_t_v387)) : _g4_s126,
-    _g4_s128 = (1072u + sizeof(_g4_t_v388)) > _g4_s127 ? (1072u + sizeof(_g4_t_v388)) : _g4_s127,
-    _g4_s129 = (1084u + sizeof(_g4_t_v389)) > _g4_s128 ? (1084u + sizeof(_g4_t_v389)) : _g4_s128,
-    _g4_s130 = (1088u + sizeof(_g4_t_v390)) > _g4_s129 ? (1088u + sizeof(_g4_t_v390)) : _g4_s129,
-    _g4_s131 = (1100u + sizeof(_g4_t_v391)) > _g4_s130 ? (1100u + sizeof(_g4_t_v391)) : _g4_s130,
-    _g4_s132 = (1104u + sizeof(_g4_t_v392)) > _g4_s131 ? (1104u + sizeof(_g4_t_v392)) : _g4_s131,
-    _g4_s133 = (1116u + sizeof(_g4_t_v393)) > _g4_s132 ? (1116u + sizeof(_g4_t_v393)) : _g4_s132,
-    _g4_s134 = (1120u + sizeof(_g4_t_v394)) > _g4_s133 ? (1120u + sizeof(_g4_t_v394)) : _g4_s133,
-    _g4_s135 = (1132u + sizeof(_g4_t_v395)) > _g4_s134 ? (1132u + sizeof(_g4_t_v395)) : _g4_s134,
-    _g4_s136 = (1136u + sizeof(_g4_t_v396)) > _g4_s135 ? (1136u + sizeof(_g4_t_v396)) : _g4_s135,
-    _g4_s137 = (1148u + sizeof(_g4_t_v397)) > _g4_s136 ? (1148u + sizeof(_g4_t_v397)) : _g4_s136,
-    _g4_s138 = (1152u + sizeof(_g4_t_v398)) > _g4_s137 ? (1152u + sizeof(_g4_t_v398)) : _g4_s137,
-    _g4_s139 = (1164u + sizeof(_g4_t_v399)) > _g4_s138 ? (1164u + sizeof(_g4_t_v399)) : _g4_s138
+  size_t n;
+  size_t na;
+  size_t nb;
+  size_t nc;
+  size_t nd;
+  size_t ne;
+  size_t nf;
+  size_t ng;
+  size_t nh;
+  size_t ni;
+  size_t nj;
+  size_t nk;
+  size_t nl;
+  size_t nm;
+  size_t nn;
+  size_t no;
+  const char *v277;
+  const char *v278;
+  InAppBilling::Self *s1;
+  void *s1a;
+  int v281;
+  int v282;
+  int v283;
+  int v284;
+  int v285;
+  int v286;
+  int v287;
+  int v288;
+  int v289;
+  int v290;
+  int v291;
+  int v292;
+  int v293;
+  int v294;
+  int v295;
+  void *s2;
+  void *s2a;
+  void *s2b;
+  void *s2c;
+  void *s2d;
+  void *s2e;
+  void *s2f;
+  void *s2g;
+  void *s2h;
+  void *s2i;
+  void *s2j;
+  void *s2k;
+  void *s2l;
+  void *s2m;
+  void *s2n;
+  const char *s2o;
+  int v312[4];
+  char alloc_dummy[16];
+  int v318[4];
+  uint32_t v319[4];
+  int v320[4];
+  uint32_t v321[4];
+  int v322[4];
+  uint32_t v323[4];
+  int v324[4];
+  uint32_t v325[4];
+  int v326[4];
+  uint32_t v327[4];
+  int v328[4];
+  uint32_t v329[4];
+  int v330[4];
+  uint32_t v331[4];
+  int v332[4];
+  uint32_t v333[4];
+  int v334[4];
+  uint32_t v335[4];
+  int v336[4];
+  uint32_t v337[4];
+  int v338[4];
+  uint32_t v339[4];
+  int v340[4];
+  uint32_t v341[4];
+  int v342[4];
+  uint32_t v343[4];
+  int v344[4];
+  uint32_t v345[4];
+  int v346[4];
+  uint32_t v347[4];
+  int v348[4];
+  uint32_t v349[4];
+  volatile int32_t *v350;
+  volatile int32_t *v351;
+  volatile int32_t *v352;
+  volatile int32_t *v353;
+  volatile int32_t *v354;
+  volatile int32_t *v355;
+  volatile int32_t *v356;
+  volatile int32_t *v357;
+  volatile int32_t *v358;
+  volatile int32_t *v359;
+  volatile int32_t *v360;
+  volatile int32_t *v361;
+  volatile int32_t *v362;
+  volatile int32_t *v363;
+  volatile int32_t *v364;
+  volatile int32_t *v365;
+  int v366;
+  struct alignas(4) StrPair {
+    volatile int32_t *first;
+    int second;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s139];
-  _g4_t_n &n = *reinterpret_cast<_g4_t_n *>(_g4_sf + 0u);
-  _g4_t_na &na = *reinterpret_cast<_g4_t_na *>(_g4_sf + 0u);
-  _g4_t_nb &nb = *reinterpret_cast<_g4_t_nb *>(_g4_sf + 0u);
-  _g4_t_nc &nc = *reinterpret_cast<_g4_t_nc *>(_g4_sf + 0u);
-  _g4_t_nd &nd = *reinterpret_cast<_g4_t_nd *>(_g4_sf + 0u);
-  _g4_t_ne &ne = *reinterpret_cast<_g4_t_ne *>(_g4_sf + 0u);
-  _g4_t_nf &nf = *reinterpret_cast<_g4_t_nf *>(_g4_sf + 0u);
-  _g4_t_ng &ng = *reinterpret_cast<_g4_t_ng *>(_g4_sf + 0u);
-  _g4_t_nh &nh = *reinterpret_cast<_g4_t_nh *>(_g4_sf + 0u);
-  _g4_t_ni &ni = *reinterpret_cast<_g4_t_ni *>(_g4_sf + 0u);
-  _g4_t_nj &nj = *reinterpret_cast<_g4_t_nj *>(_g4_sf + 0u);
-  _g4_t_nk &nk = *reinterpret_cast<_g4_t_nk *>(_g4_sf + 0u);
-  _g4_t_nl &nl = *reinterpret_cast<_g4_t_nl *>(_g4_sf + 0u);
-  _g4_t_nm &nm = *reinterpret_cast<_g4_t_nm *>(_g4_sf + 0u);
-  _g4_t_nn &nn = *reinterpret_cast<_g4_t_nn *>(_g4_sf + 0u);
-  _g4_t_no &no = *reinterpret_cast<_g4_t_no *>(_g4_sf + 0u);
-  _g4_t_v277 &v277 = *reinterpret_cast<_g4_t_v277 *>(_g4_sf + 4u);
-  _g4_t_v278 &v278 = *reinterpret_cast<_g4_t_v278 *>(_g4_sf + 8u);
-  _g4_t_s1 &s1 = *reinterpret_cast<_g4_t_s1 *>(_g4_sf + 12u);
-  _g4_t_s1a &s1a = *reinterpret_cast<_g4_t_s1a *>(_g4_sf + 12u);
-  _g4_t_v281 &v281 = *reinterpret_cast<_g4_t_v281 *>(_g4_sf + 16u);
-  _g4_t_v282 &v282 = *reinterpret_cast<_g4_t_v282 *>(_g4_sf + 16u);
-  _g4_t_v283 &v283 = *reinterpret_cast<_g4_t_v283 *>(_g4_sf + 16u);
-  _g4_t_v284 &v284 = *reinterpret_cast<_g4_t_v284 *>(_g4_sf + 16u);
-  _g4_t_v285 &v285 = *reinterpret_cast<_g4_t_v285 *>(_g4_sf + 16u);
-  _g4_t_v286 &v286 = *reinterpret_cast<_g4_t_v286 *>(_g4_sf + 16u);
-  _g4_t_v287 &v287 = *reinterpret_cast<_g4_t_v287 *>(_g4_sf + 16u);
-  _g4_t_v288 &v288 = *reinterpret_cast<_g4_t_v288 *>(_g4_sf + 16u);
-  _g4_t_v289 &v289 = *reinterpret_cast<_g4_t_v289 *>(_g4_sf + 16u);
-  _g4_t_v290 &v290 = *reinterpret_cast<_g4_t_v290 *>(_g4_sf + 16u);
-  _g4_t_v291 &v291 = *reinterpret_cast<_g4_t_v291 *>(_g4_sf + 16u);
-  _g4_t_v292 &v292 = *reinterpret_cast<_g4_t_v292 *>(_g4_sf + 16u);
-  _g4_t_v293 &v293 = *reinterpret_cast<_g4_t_v293 *>(_g4_sf + 16u);
-  _g4_t_v294 &v294 = *reinterpret_cast<_g4_t_v294 *>(_g4_sf + 16u);
-  _g4_t_v295 &v295 = *reinterpret_cast<_g4_t_v295 *>(_g4_sf + 16u);
-  _g4_t_s2 &s2 = *reinterpret_cast<_g4_t_s2 *>(_g4_sf + 20u);
-  _g4_t_s2a &s2a = *reinterpret_cast<_g4_t_s2a *>(_g4_sf + 20u);
-  _g4_t_s2b &s2b = *reinterpret_cast<_g4_t_s2b *>(_g4_sf + 20u);
-  _g4_t_s2c &s2c = *reinterpret_cast<_g4_t_s2c *>(_g4_sf + 20u);
-  _g4_t_s2d &s2d = *reinterpret_cast<_g4_t_s2d *>(_g4_sf + 20u);
-  _g4_t_s2e &s2e = *reinterpret_cast<_g4_t_s2e *>(_g4_sf + 20u);
-  _g4_t_s2f &s2f = *reinterpret_cast<_g4_t_s2f *>(_g4_sf + 20u);
-  _g4_t_s2g &s2g = *reinterpret_cast<_g4_t_s2g *>(_g4_sf + 20u);
-  _g4_t_s2h &s2h = *reinterpret_cast<_g4_t_s2h *>(_g4_sf + 20u);
-  _g4_t_s2i &s2i = *reinterpret_cast<_g4_t_s2i *>(_g4_sf + 20u);
-  _g4_t_s2j &s2j = *reinterpret_cast<_g4_t_s2j *>(_g4_sf + 20u);
-  _g4_t_s2k &s2k = *reinterpret_cast<_g4_t_s2k *>(_g4_sf + 20u);
-  _g4_t_s2l &s2l = *reinterpret_cast<_g4_t_s2l *>(_g4_sf + 20u);
-  _g4_t_s2m &s2m = *reinterpret_cast<_g4_t_s2m *>(_g4_sf + 20u);
-  _g4_t_s2n &s2n = *reinterpret_cast<_g4_t_s2n *>(_g4_sf + 20u);
-  _g4_t_s2o &s2o = *reinterpret_cast<_g4_t_s2o *>(_g4_sf + 20u);
-  _g4_t_v312 &v312 = *reinterpret_cast<_g4_t_v312 *>(_g4_sf + 24u);
-  _g4_t_v313 &v313 = *reinterpret_cast<_g4_t_v313 *>(_g4_sf + 43u);
-  _g4_t_v314 &v314 = *reinterpret_cast<_g4_t_v314 *>(_g4_sf + 44u);
-  _g4_t_v315 &v315 = *reinterpret_cast<_g4_t_v315 *>(_g4_sf + 48u);
-  _g4_t_v316 &v316 = *reinterpret_cast<_g4_t_v316 *>(_g4_sf + 52u);
-  _g4_t_v317 &v317 = *reinterpret_cast<_g4_t_v317 *>(_g4_sf + 56u);
-  _g4_t_v318 &v318 = *reinterpret_cast<_g4_t_v318 *>(_g4_sf + 140u);
-  _g4_t_v319 &v319 = *reinterpret_cast<_g4_t_v319 *>(_g4_sf + 156u);
-  _g4_t_v320 &v320 = *reinterpret_cast<_g4_t_v320 *>(_g4_sf + 172u);
-  _g4_t_v321 &v321 = *reinterpret_cast<_g4_t_v321 *>(_g4_sf + 188u);
-  _g4_t_v322 &v322 = *reinterpret_cast<_g4_t_v322 *>(_g4_sf + 204u);
-  _g4_t_v323 &v323 = *reinterpret_cast<_g4_t_v323 *>(_g4_sf + 220u);
-  _g4_t_v324 &v324 = *reinterpret_cast<_g4_t_v324 *>(_g4_sf + 236u);
-  _g4_t_v325 &v325 = *reinterpret_cast<_g4_t_v325 *>(_g4_sf + 252u);
-  _g4_t_v326 &v326 = *reinterpret_cast<_g4_t_v326 *>(_g4_sf + 268u);
-  _g4_t_v327 &v327 = *reinterpret_cast<_g4_t_v327 *>(_g4_sf + 284u);
-  _g4_t_v328 &v328 = *reinterpret_cast<_g4_t_v328 *>(_g4_sf + 300u);
-  _g4_t_v329 &v329 = *reinterpret_cast<_g4_t_v329 *>(_g4_sf + 316u);
-  _g4_t_v330 &v330 = *reinterpret_cast<_g4_t_v330 *>(_g4_sf + 332u);
-  _g4_t_v331 &v331 = *reinterpret_cast<_g4_t_v331 *>(_g4_sf + 348u);
-  _g4_t_v332 &v332 = *reinterpret_cast<_g4_t_v332 *>(_g4_sf + 364u);
-  _g4_t_v333 &v333 = *reinterpret_cast<_g4_t_v333 *>(_g4_sf + 380u);
-  _g4_t_v334 &v334 = *reinterpret_cast<_g4_t_v334 *>(_g4_sf + 396u);
-  _g4_t_v335 &v335 = *reinterpret_cast<_g4_t_v335 *>(_g4_sf + 412u);
-  _g4_t_v336 &v336 = *reinterpret_cast<_g4_t_v336 *>(_g4_sf + 428u);
-  _g4_t_v337 &v337 = *reinterpret_cast<_g4_t_v337 *>(_g4_sf + 444u);
-  _g4_t_v338 &v338 = *reinterpret_cast<_g4_t_v338 *>(_g4_sf + 460u);
-  _g4_t_v339 &v339 = *reinterpret_cast<_g4_t_v339 *>(_g4_sf + 476u);
-  _g4_t_v340 &v340 = *reinterpret_cast<_g4_t_v340 *>(_g4_sf + 492u);
-  _g4_t_v341 &v341 = *reinterpret_cast<_g4_t_v341 *>(_g4_sf + 508u);
-  _g4_t_v342 &v342 = *reinterpret_cast<_g4_t_v342 *>(_g4_sf + 524u);
-  _g4_t_v343 &v343 = *reinterpret_cast<_g4_t_v343 *>(_g4_sf + 540u);
-  _g4_t_v344 &v344 = *reinterpret_cast<_g4_t_v344 *>(_g4_sf + 556u);
-  _g4_t_v345 &v345 = *reinterpret_cast<_g4_t_v345 *>(_g4_sf + 572u);
-  _g4_t_v346 &v346 = *reinterpret_cast<_g4_t_v346 *>(_g4_sf + 588u);
-  _g4_t_v347 &v347 = *reinterpret_cast<_g4_t_v347 *>(_g4_sf + 604u);
-  _g4_t_v348 &v348 = *reinterpret_cast<_g4_t_v348 *>(_g4_sf + 620u);
-  _g4_t_v349 &v349 = *reinterpret_cast<_g4_t_v349 *>(_g4_sf + 636u);
-  _g4_t_v350 &v350 = *reinterpret_cast<_g4_t_v350 *>(_g4_sf + 652u);
-  _g4_t_v351 &v351 = *reinterpret_cast<_g4_t_v351 *>(_g4_sf + 668u);
-  _g4_t_v352 &v352 = *reinterpret_cast<_g4_t_v352 *>(_g4_sf + 684u);
-  _g4_t_v353 &v353 = *reinterpret_cast<_g4_t_v353 *>(_g4_sf + 700u);
-  _g4_t_v354 &v354 = *reinterpret_cast<_g4_t_v354 *>(_g4_sf + 716u);
-  _g4_t_v355 &v355 = *reinterpret_cast<_g4_t_v355 *>(_g4_sf + 732u);
-  _g4_t_v356 &v356 = *reinterpret_cast<_g4_t_v356 *>(_g4_sf + 748u);
-  _g4_t_v357 &v357 = *reinterpret_cast<_g4_t_v357 *>(_g4_sf + 764u);
-  _g4_t_v358 &v358 = *reinterpret_cast<_g4_t_v358 *>(_g4_sf + 780u);
-  _g4_t_v359 &v359 = *reinterpret_cast<_g4_t_v359 *>(_g4_sf + 796u);
-  _g4_t_v360 &v360 = *reinterpret_cast<_g4_t_v360 *>(_g4_sf + 812u);
-  _g4_t_v361 &v361 = *reinterpret_cast<_g4_t_v361 *>(_g4_sf + 828u);
-  _g4_t_v362 &v362 = *reinterpret_cast<_g4_t_v362 *>(_g4_sf + 844u);
-  _g4_t_v363 &v363 = *reinterpret_cast<_g4_t_v363 *>(_g4_sf + 860u);
-  _g4_t_v364 &v364 = *reinterpret_cast<_g4_t_v364 *>(_g4_sf + 876u);
-  _g4_t_v365 &v365 = *reinterpret_cast<_g4_t_v365 *>(_g4_sf + 892u);
-  _g4_t_v366 &v366 = *reinterpret_cast<_g4_t_v366 *>(_g4_sf + 904u);
-  _g4_t_v367 &v367 = *reinterpret_cast<_g4_t_v367 *>(_g4_sf + 908u);
-  _g4_t_v368 &v368 = *reinterpret_cast<_g4_t_v368 *>(_g4_sf + 912u);
-  _g4_t_v369 &v369 = *reinterpret_cast<_g4_t_v369 *>(_g4_sf + 924u);
-  _g4_t_v370 &v370 = *reinterpret_cast<_g4_t_v370 *>(_g4_sf + 928u);
-  _g4_t_v371 &v371 = *reinterpret_cast<_g4_t_v371 *>(_g4_sf + 940u);
-  _g4_t_v372 &v372 = *reinterpret_cast<_g4_t_v372 *>(_g4_sf + 944u);
-  _g4_t_v373 &v373 = *reinterpret_cast<_g4_t_v373 *>(_g4_sf + 956u);
-  _g4_t_v374 &v374 = *reinterpret_cast<_g4_t_v374 *>(_g4_sf + 960u);
-  _g4_t_v375 &v375 = *reinterpret_cast<_g4_t_v375 *>(_g4_sf + 972u);
-  _g4_t_v376 &v376 = *reinterpret_cast<_g4_t_v376 *>(_g4_sf + 976u);
-  _g4_t_v377 &v377 = *reinterpret_cast<_g4_t_v377 *>(_g4_sf + 988u);
-  _g4_t_v378 &v378 = *reinterpret_cast<_g4_t_v378 *>(_g4_sf + 992u);
-  _g4_t_v379 &v379 = *reinterpret_cast<_g4_t_v379 *>(_g4_sf + 1004u);
-  _g4_t_v380 &v380 = *reinterpret_cast<_g4_t_v380 *>(_g4_sf + 1008u);
-  _g4_t_v381 &v381 = *reinterpret_cast<_g4_t_v381 *>(_g4_sf + 1020u);
-  _g4_t_v382 &v382 = *reinterpret_cast<_g4_t_v382 *>(_g4_sf + 1024u);
-  _g4_t_v383 &v383 = *reinterpret_cast<_g4_t_v383 *>(_g4_sf + 1036u);
-  _g4_t_v384 &v384 = *reinterpret_cast<_g4_t_v384 *>(_g4_sf + 1040u);
-  _g4_t_v385 &v385 = *reinterpret_cast<_g4_t_v385 *>(_g4_sf + 1052u);
-  _g4_t_v386 &v386 = *reinterpret_cast<_g4_t_v386 *>(_g4_sf + 1056u);
-  _g4_t_v387 &v387 = *reinterpret_cast<_g4_t_v387 *>(_g4_sf + 1068u);
-  _g4_t_v388 &v388 = *reinterpret_cast<_g4_t_v388 *>(_g4_sf + 1072u);
-  _g4_t_v389 &v389 = *reinterpret_cast<_g4_t_v389 *>(_g4_sf + 1084u);
-  _g4_t_v390 &v390 = *reinterpret_cast<_g4_t_v390 *>(_g4_sf + 1088u);
-  _g4_t_v391 &v391 = *reinterpret_cast<_g4_t_v391 *>(_g4_sf + 1100u);
-  _g4_t_v392 &v392 = *reinterpret_cast<_g4_t_v392 *>(_g4_sf + 1104u);
-  _g4_t_v393 &v393 = *reinterpret_cast<_g4_t_v393 *>(_g4_sf + 1116u);
-  _g4_t_v394 &v394 = *reinterpret_cast<_g4_t_v394 *>(_g4_sf + 1120u);
-  _g4_t_v395 &v395 = *reinterpret_cast<_g4_t_v395 *>(_g4_sf + 1132u);
-  _g4_t_v396 &v396 = *reinterpret_cast<_g4_t_v396 *>(_g4_sf + 1136u);
-  _g4_t_v397 &v397 = *reinterpret_cast<_g4_t_v397 *>(_g4_sf + 1148u);
-  _g4_t_v398 &v398 = *reinterpret_cast<_g4_t_v398 *>(_g4_sf + 1152u);
-  _g4_t_v399 &v399 = *reinterpret_cast<_g4_t_v399 *>(_g4_sf + 1164u);
+  static_assert(sizeof(StrPair) == 8, "StrPair size");
+  StrPair p367;
+  StrPair p369;
+  StrPair p371;
+  StrPair p373;
+  StrPair p375;
+  StrPair p377;
+  StrPair p379;
+  StrPair p381;
+  StrPair p383;
+  StrPair p385;
+  StrPair p387;
+  StrPair p389;
+  StrPair p391;
+  StrPair p393;
+  StrPair p395;
+  StrPair p397;
+  uint32_t v399[14];
 
-  v399[10] = (uint32_t)(uintptr_t)&self;
   v277 = a2;
   s1 = self;
   v2 = strlen((const char *)self);
@@ -1515,7 +1151,7 @@ int InAppBilling::getItemInfoByID(InAppBilling::Self *self, const char *a2)
   Char = InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 47);
   InAppBilling::getAttByID((InAppBilling::Self *)v319, s1, Char);
   v5 = (char *)InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 47);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)v318, v5, (int)(uintptr_t)&v313);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)v318, v5, (int)(uintptr_t)&alloc_dummy[0]);
   v278 = v277 + 12;
   v6 = *((uint32_t *)v277 + 4);
   if ( v6 == 0 )
@@ -1523,18 +1159,18 @@ int InAppBilling::getItemInfoByID(InAppBilling::Self *self, const char *a2)
     v281 = (int)(uintptr_t)(v277 + 12);
 LABEL_276:
     v350 = (volatile int32_t *)&unk_213B814;
-    g4_std::string::construct_copy(&v367, v318);
-    g4_std::string::construct_copy(v368, &v350);
-    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v281, (const void **)&v367);
+    g4_std::string::construct_copy(&p367.first, v318);
+    g4_std::string::construct_copy(&p367.second, &v350);
+    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v281, (const void **)&p367.first);
     v281 = v312[0];
-    v213 = (void *)(v368[0] - 12);
-    if ( (void *)(v368[0] - 12) != &unk_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v368[0] - 4), 0xFFFFFFFF) <= 0 )
+    v213 = (void *)(p367.second - 12);
+    if ( (void *)(p367.second - 12) != &unk_213B808
+      && __sync_fetch_and_add((volatile int32_t *)(p367.second - 4), 0xFFFFFFFF) <= 0 )
     {
       g4_std::string::Rep::M_destroy(v213);
     }
-    v214 = v367 - 3;
-    if ( v367 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v367 - 1, 0xFFFFFFFF) <= 0 )
+    v214 = p367.first - 3;
+    if ( p367.first - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(p367.first - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v214);
     v215 = v350 - 3;
     if ( v350 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v350 - 1, 0xFFFFFFFF) <= 0 )
@@ -1597,25 +1233,25 @@ LABEL_17:
   v17 = InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 89);
   InAppBilling::getAttByID((InAppBilling::Self *)v321, s1, v17);
   v18 = (char *)InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 89);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)v320, v18, (int)(uintptr_t)&v314);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)v320, v18, (int)(uintptr_t)&alloc_dummy[1]);
   v19 = *((uint32_t *)v277 + 4);
   if ( v19 == 0 )
   {
     v282 = (int)(uintptr_t)(v277 + 12);
 LABEL_282:
     v351 = (volatile int32_t *)&unk_213B814;
-    g4_std::string::construct_copy(&v369, v320);
-    g4_std::string::construct_copy(v370, &v351);
-    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v282, (const void **)&v369);
+    g4_std::string::construct_copy(&p369.first, v320);
+    g4_std::string::construct_copy(&p369.second, &v351);
+    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v282, (const void **)&p369.first);
     v282 = v312[0];
-    v216 = (void *)(v370[0] - 12);
-    if ( (void *)(v370[0] - 12) != &unk_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v370[0] - 4), 0xFFFFFFFF) <= 0 )
+    v216 = (void *)(p369.second - 12);
+    if ( (void *)(p369.second - 12) != &unk_213B808
+      && __sync_fetch_and_add((volatile int32_t *)(p369.second - 4), 0xFFFFFFFF) <= 0 )
     {
       g4_std::string::Rep::M_destroy(v216);
     }
-    v217 = v369 - 3;
-    if ( v369 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v369 - 1, 0xFFFFFFFF) <= 0 )
+    v217 = p369.first - 3;
+    if ( p369.first - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(p369.first - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v217);
     v218 = v351 - 3;
     if ( v351 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v351 - 1, 0xFFFFFFFF) <= 0 )
@@ -1678,25 +1314,25 @@ LABEL_34:
   v30 = InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 90);
   InAppBilling::getAttByID((InAppBilling::Self *)v323, s1, v30);
   v31 = (char *)InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 90);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)v322, v31, (int)(uintptr_t)&v314 + 1);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)v322, v31, (int)(uintptr_t)&alloc_dummy[2]);
   v32 = *((uint32_t *)v277 + 4);
   if ( v32 == 0 )
   {
     v283 = (int)(uintptr_t)(v277 + 12);
 LABEL_288:
     v352 = (volatile int32_t *)&unk_213B814;
-    g4_std::string::construct_copy(&v371, v322);
-    g4_std::string::construct_copy(v372, &v352);
-    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v283, (const void **)&v371);
+    g4_std::string::construct_copy(&p371.first, v322);
+    g4_std::string::construct_copy(&p371.second, &v352);
+    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v283, (const void **)&p371.first);
     v283 = v312[0];
-    v219 = (void *)(v372[0] - 12);
-    if ( (void *)(v372[0] - 12) != &unk_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v372[0] - 4), 0xFFFFFFFF) <= 0 )
+    v219 = (void *)(p371.second - 12);
+    if ( (void *)(p371.second - 12) != &unk_213B808
+      && __sync_fetch_and_add((volatile int32_t *)(p371.second - 4), 0xFFFFFFFF) <= 0 )
     {
       g4_std::string::Rep::M_destroy(v219);
     }
-    v220 = v371 - 3;
-    if ( v371 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v371 - 1, 0xFFFFFFFF) <= 0 )
+    v220 = p371.first - 3;
+    if ( p371.first - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(p371.first - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v220);
     v221 = v352 - 3;
     if ( v352 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v352 - 1, 0xFFFFFFFF) <= 0 )
@@ -1759,25 +1395,25 @@ LABEL_51:
   v43 = InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 48);
   InAppBilling::getAttByID((InAppBilling::Self *)v325, s1, v43);
   v44 = (char *)InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 48);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)v324, v44, (int)(uintptr_t)&v314 + 2);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)v324, v44, (int)(uintptr_t)&alloc_dummy[3]);
   v45 = *((uint32_t *)v277 + 4);
   if ( v45 == 0 )
   {
     v284 = (int)(uintptr_t)(v277 + 12);
 LABEL_294:
     v353 = (volatile int32_t *)&unk_213B814;
-    g4_std::string::construct_copy(&v373, v324);
-    g4_std::string::construct_copy(v374, &v353);
-    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v284, (const void **)&v373);
+    g4_std::string::construct_copy(&p373.first, v324);
+    g4_std::string::construct_copy(&p373.second, &v353);
+    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v284, (const void **)&p373.first);
     v284 = v312[0];
-    v222 = (void *)(v374[0] - 12);
-    if ( (void *)(v374[0] - 12) != &unk_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v374[0] - 4), 0xFFFFFFFF) <= 0 )
+    v222 = (void *)(p373.second - 12);
+    if ( (void *)(p373.second - 12) != &unk_213B808
+      && __sync_fetch_and_add((volatile int32_t *)(p373.second - 4), 0xFFFFFFFF) <= 0 )
     {
       g4_std::string::Rep::M_destroy(v222);
     }
-    v223 = v373 - 3;
-    if ( v373 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v373 - 1, 0xFFFFFFFF) <= 0 )
+    v223 = p373.first - 3;
+    if ( p373.first - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(p373.first - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v223);
     v224 = v353 - 3;
     if ( v353 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v353 - 1, 0xFFFFFFFF) <= 0 )
@@ -1840,25 +1476,25 @@ LABEL_68:
   v56 = InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 94);
   InAppBilling::getAttByID((InAppBilling::Self *)v327, s1, v56);
   v57 = (char *)InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 94);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)v326, v57, (int)(uintptr_t)&v314 + 3);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)v326, v57, (int)(uintptr_t)&alloc_dummy[4]);
   v58 = *((uint32_t *)v277 + 4);
   if ( v58 == 0 )
   {
     v285 = (int)(uintptr_t)(v277 + 12);
 LABEL_300:
     v354 = (volatile int32_t *)&unk_213B814;
-    g4_std::string::construct_copy(&v375, v326);
-    g4_std::string::construct_copy(v376, &v354);
-    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v285, (const void **)&v375);
+    g4_std::string::construct_copy(&p375.first, v326);
+    g4_std::string::construct_copy(&p375.second, &v354);
+    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v285, (const void **)&p375.first);
     v285 = v312[0];
-    v225 = (void *)(v376[0] - 12);
-    if ( (void *)(v376[0] - 12) != &unk_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v376[0] - 4), 0xFFFFFFFF) <= 0 )
+    v225 = (void *)(p375.second - 12);
+    if ( (void *)(p375.second - 12) != &unk_213B808
+      && __sync_fetch_and_add((volatile int32_t *)(p375.second - 4), 0xFFFFFFFF) <= 0 )
     {
       g4_std::string::Rep::M_destroy(v225);
     }
-    v226 = v375 - 3;
-    if ( v375 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v375 - 1, 0xFFFFFFFF) <= 0 )
+    v226 = p375.first - 3;
+    if ( p375.first - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(p375.first - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v226);
     v227 = v354 - 3;
     if ( v354 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v354 - 1, 0xFFFFFFFF) <= 0 )
@@ -1921,25 +1557,25 @@ LABEL_85:
   v69 = InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 95);
   InAppBilling::getAttByID((InAppBilling::Self *)v329, s1, v69);
   v70 = (char *)InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 95);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)v328, v70, (int)(uintptr_t)&v315);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)v328, v70, (int)(uintptr_t)&alloc_dummy[5]);
   v71 = *((uint32_t *)v277 + 4);
   if ( v71 == 0 )
   {
     v286 = (int)(uintptr_t)(v277 + 12);
 LABEL_306:
     v355 = (volatile int32_t *)&unk_213B814;
-    g4_std::string::construct_copy(&v377, v328);
-    g4_std::string::construct_copy(v378, &v355);
-    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v286, (const void **)&v377);
+    g4_std::string::construct_copy(&p377.first, v328);
+    g4_std::string::construct_copy(&p377.second, &v355);
+    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v286, (const void **)&p377.first);
     v286 = v312[0];
-    v228 = (void *)(v378[0] - 12);
-    if ( (void *)(v378[0] - 12) != &unk_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v378[0] - 4), 0xFFFFFFFF) <= 0 )
+    v228 = (void *)(p377.second - 12);
+    if ( (void *)(p377.second - 12) != &unk_213B808
+      && __sync_fetch_and_add((volatile int32_t *)(p377.second - 4), 0xFFFFFFFF) <= 0 )
     {
       g4_std::string::Rep::M_destroy(v228);
     }
-    v229 = v377 - 3;
-    if ( v377 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v377 - 1, 0xFFFFFFFF) <= 0 )
+    v229 = p377.first - 3;
+    if ( p377.first - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(p377.first - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v229);
     v230 = v355 - 3;
     if ( v355 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v355 - 1, 0xFFFFFFFF) <= 0 )
@@ -2002,25 +1638,25 @@ LABEL_102:
   v82 = InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 96);
   InAppBilling::getAttByID((InAppBilling::Self *)v331, s1, v82);
   v83 = (char *)InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 96);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)v330, v83, (int)(uintptr_t)&v315 + 1);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)v330, v83, (int)(uintptr_t)&alloc_dummy[6]);
   v84 = *((uint32_t *)v277 + 4);
   if ( v84 == 0 )
   {
     v287 = (int)(uintptr_t)(v277 + 12);
 LABEL_312:
     v356 = (volatile int32_t *)&unk_213B814;
-    g4_std::string::construct_copy(&v379, v330);
-    g4_std::string::construct_copy(v380, &v356);
-    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v287, (const void **)&v379);
+    g4_std::string::construct_copy(&p379.first, v330);
+    g4_std::string::construct_copy(&p379.second, &v356);
+    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v287, (const void **)&p379.first);
     v287 = v312[0];
-    v231 = (void *)(v380[0] - 12);
-    if ( (void *)(v380[0] - 12) != &unk_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v380[0] - 4), 0xFFFFFFFF) <= 0 )
+    v231 = (void *)(p379.second - 12);
+    if ( (void *)(p379.second - 12) != &unk_213B808
+      && __sync_fetch_and_add((volatile int32_t *)(p379.second - 4), 0xFFFFFFFF) <= 0 )
     {
       g4_std::string::Rep::M_destroy(v231);
     }
-    v232 = v379 - 3;
-    if ( v379 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v379 - 1, 0xFFFFFFFF) <= 0 )
+    v232 = p379.first - 3;
+    if ( p379.first - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(p379.first - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v232);
     v233 = v356 - 3;
     if ( v356 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v356 - 1, 0xFFFFFFFF) <= 0 )
@@ -2083,25 +1719,25 @@ LABEL_119:
   v95 = InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 85);
   InAppBilling::getAttByID((InAppBilling::Self *)v333, s1, v95);
   v96 = (char *)InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 85);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)v332, v96, (int)(uintptr_t)&v315 + 2);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)v332, v96, (int)(uintptr_t)&alloc_dummy[7]);
   v97 = *((uint32_t *)v277 + 4);
   if ( v97 == 0 )
   {
     v288 = (int)(uintptr_t)(v277 + 12);
 LABEL_318:
     v357 = (volatile int32_t *)&unk_213B814;
-    g4_std::string::construct_copy(&v381, v332);
-    g4_std::string::construct_copy(v382, &v357);
-    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v288, (const void **)&v381);
+    g4_std::string::construct_copy(&p381.first, v332);
+    g4_std::string::construct_copy(&p381.second, &v357);
+    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v288, (const void **)&p381.first);
     v288 = v312[0];
-    v234 = (void *)(v382[0] - 12);
-    if ( (void *)(v382[0] - 12) != &unk_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v382[0] - 4), 0xFFFFFFFF) <= 0 )
+    v234 = (void *)(p381.second - 12);
+    if ( (void *)(p381.second - 12) != &unk_213B808
+      && __sync_fetch_and_add((volatile int32_t *)(p381.second - 4), 0xFFFFFFFF) <= 0 )
     {
       g4_std::string::Rep::M_destroy(v234);
     }
-    v235 = v381 - 3;
-    if ( v381 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v381 - 1, 0xFFFFFFFF) <= 0 )
+    v235 = p381.first - 3;
+    if ( p381.first - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(p381.first - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v235);
     v236 = v357 - 3;
     if ( v357 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v357 - 1, 0xFFFFFFFF) <= 0 )
@@ -2164,25 +1800,25 @@ LABEL_136:
   v108 = InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 103);
   InAppBilling::getAttByID((InAppBilling::Self *)v335, s1, v108);
   v109 = (char *)InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 103);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)v334, v109, (int)(uintptr_t)&v315 + 3);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)v334, v109, (int)(uintptr_t)&alloc_dummy[8]);
   v110 = *((uint32_t *)v277 + 4);
   if ( v110 == 0 )
   {
     v289 = (int)(uintptr_t)(v277 + 12);
 LABEL_324:
     v358 = (volatile int32_t *)&unk_213B814;
-    g4_std::string::construct_copy(&v383, v334);
-    g4_std::string::construct_copy(v384, &v358);
-    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v289, (const void **)&v383);
+    g4_std::string::construct_copy(&p383.first, v334);
+    g4_std::string::construct_copy(&p383.second, &v358);
+    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v289, (const void **)&p383.first);
     v289 = v312[0];
-    v237 = (void *)(v384[0] - 12);
-    if ( (void *)(v384[0] - 12) != &unk_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v384[0] - 4), 0xFFFFFFFF) <= 0 )
+    v237 = (void *)(p383.second - 12);
+    if ( (void *)(p383.second - 12) != &unk_213B808
+      && __sync_fetch_and_add((volatile int32_t *)(p383.second - 4), 0xFFFFFFFF) <= 0 )
     {
       g4_std::string::Rep::M_destroy(v237);
     }
-    v238 = v383 - 3;
-    if ( v383 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v383 - 1, 0xFFFFFFFF) <= 0 )
+    v238 = p383.first - 3;
+    if ( p383.first - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(p383.first - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v238);
     v239 = v358 - 3;
     if ( v358 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v358 - 1, 0xFFFFFFFF) <= 0 )
@@ -2245,25 +1881,25 @@ LABEL_153:
   v121 = InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 58);
   InAppBilling::getBillingAttByID((InAppBilling::Self *)v337, s1, v121);
   v122 = (char *)InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 58);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)v336, v122, (int)(uintptr_t)&v316);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)v336, v122, (int)(uintptr_t)&alloc_dummy[9]);
   v123 = *((uint32_t *)v277 + 4);
   if ( v123 == 0 )
   {
     v290 = (int)(uintptr_t)(v277 + 12);
 LABEL_330:
     v359 = (volatile int32_t *)&unk_213B814;
-    g4_std::string::construct_copy(&v385, v336);
-    g4_std::string::construct_copy(v386, &v359);
-    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v290, (const void **)&v385);
+    g4_std::string::construct_copy(&p385.first, v336);
+    g4_std::string::construct_copy(&p385.second, &v359);
+    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v290, (const void **)&p385.first);
     v290 = v312[0];
-    v240 = (void *)(v386[0] - 12);
-    if ( (void *)(v386[0] - 12) != &unk_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v386[0] - 4), 0xFFFFFFFF) <= 0 )
+    v240 = (void *)(p385.second - 12);
+    if ( (void *)(p385.second - 12) != &unk_213B808
+      && __sync_fetch_and_add((volatile int32_t *)(p385.second - 4), 0xFFFFFFFF) <= 0 )
     {
       g4_std::string::Rep::M_destroy(v240);
     }
-    v241 = v385 - 3;
-    if ( v385 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v385 - 1, 0xFFFFFFFF) <= 0 )
+    v241 = p385.first - 3;
+    if ( p385.first - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(p385.first - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v241);
     v242 = v359 - 3;
     if ( v359 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v359 - 1, 0xFFFFFFFF) <= 0 )
@@ -2326,25 +1962,25 @@ LABEL_170:
   v134 = InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 87);
   InAppBilling::getBillingAttByID((InAppBilling::Self *)v339, s1, v134);
   v135 = (char *)InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 87);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)v338, v135, (int)(uintptr_t)&v316 + 1);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)v338, v135, (int)(uintptr_t)&alloc_dummy[10]);
   v136 = *((uint32_t *)v277 + 4);
   if ( v136 == 0 )
   {
     v291 = (int)(uintptr_t)(v277 + 12);
 LABEL_336:
     v360 = (volatile int32_t *)&unk_213B814;
-    g4_std::string::construct_copy(&v387, v338);
-    g4_std::string::construct_copy(v388, &v360);
-    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v291, (const void **)&v387);
+    g4_std::string::construct_copy(&p387.first, v338);
+    g4_std::string::construct_copy(&p387.second, &v360);
+    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v291, (const void **)&p387.first);
     v291 = v312[0];
-    v243 = (void *)(v388[0] - 12);
-    if ( (void *)(v388[0] - 12) != &unk_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v388[0] - 4), 0xFFFFFFFF) <= 0 )
+    v243 = (void *)(p387.second - 12);
+    if ( (void *)(p387.second - 12) != &unk_213B808
+      && __sync_fetch_and_add((volatile int32_t *)(p387.second - 4), 0xFFFFFFFF) <= 0 )
     {
       g4_std::string::Rep::M_destroy(v243);
     }
-    v244 = v387 - 3;
-    if ( v387 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v387 - 1, 0xFFFFFFFF) <= 0 )
+    v244 = p387.first - 3;
+    if ( p387.first - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(p387.first - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v244);
     v245 = v360 - 3;
     if ( v360 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v360 - 1, 0xFFFFFFFF) <= 0 )
@@ -2407,25 +2043,25 @@ LABEL_187:
   v147 = InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 59);
   InAppBilling::getBillingAttByID((InAppBilling::Self *)v341, s1, v147);
   v148 = (char *)InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 59);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)v340, v148, (int)(uintptr_t)&v316 + 2);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)v340, v148, (int)(uintptr_t)&alloc_dummy[11]);
   v149 = *((uint32_t *)v277 + 4);
   if ( v149 == 0 )
   {
     v292 = (int)(uintptr_t)(v277 + 12);
 LABEL_342:
     v361 = (volatile int32_t *)&unk_213B814;
-    g4_std::string::construct_copy(&v389, v340);
-    g4_std::string::construct_copy(v390, &v361);
-    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v292, (const void **)&v389);
+    g4_std::string::construct_copy(&p389.first, v340);
+    g4_std::string::construct_copy(&p389.second, &v361);
+    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v292, (const void **)&p389.first);
     v292 = v312[0];
-    v246 = (void *)(v390[0] - 12);
-    if ( (void *)(v390[0] - 12) != &unk_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v390[0] - 4), 0xFFFFFFFF) <= 0 )
+    v246 = (void *)(p389.second - 12);
+    if ( (void *)(p389.second - 12) != &unk_213B808
+      && __sync_fetch_and_add((volatile int32_t *)(p389.second - 4), 0xFFFFFFFF) <= 0 )
     {
       g4_std::string::Rep::M_destroy(v246);
     }
-    v247 = v389 - 3;
-    if ( v389 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v389 - 1, 0xFFFFFFFF) <= 0 )
+    v247 = p389.first - 3;
+    if ( p389.first - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(p389.first - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v247);
     v248 = v361 - 3;
     if ( v361 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v361 - 1, 0xFFFFFFFF) <= 0 )
@@ -2488,25 +2124,25 @@ LABEL_204:
   v160 = InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 60);
   InAppBilling::getBillingAttByID((InAppBilling::Self *)v343, s1, v160);
   v161 = (char *)InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 60);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)v342, v161, (int)(uintptr_t)&v316 + 3);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)v342, v161, (int)(uintptr_t)&alloc_dummy[12]);
   v162 = *((uint32_t *)v277 + 4);
   if ( v162 == 0 )
   {
     v293 = (int)(uintptr_t)(v277 + 12);
 LABEL_348:
     v362 = (volatile int32_t *)&unk_213B814;
-    g4_std::string::construct_copy(&v391, v342);
-    g4_std::string::construct_copy(v392, &v362);
-    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v293, (const void **)&v391);
+    g4_std::string::construct_copy(&p391.first, v342);
+    g4_std::string::construct_copy(&p391.second, &v362);
+    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v293, (const void **)&p391.first);
     v293 = v312[0];
-    v249 = (void *)(v392[0] - 12);
-    if ( (void *)(v392[0] - 12) != &unk_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v392[0] - 4), 0xFFFFFFFF) <= 0 )
+    v249 = (void *)(p391.second - 12);
+    if ( (void *)(p391.second - 12) != &unk_213B808
+      && __sync_fetch_and_add((volatile int32_t *)(p391.second - 4), 0xFFFFFFFF) <= 0 )
     {
       g4_std::string::Rep::M_destroy(v249);
     }
-    v250 = v391 - 3;
-    if ( v391 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v391 - 1, 0xFFFFFFFF) <= 0 )
+    v250 = p391.first - 3;
+    if ( p391.first - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(p391.first - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v250);
     v251 = v362 - 3;
     if ( v362 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v362 - 1, 0xFFFFFFFF) <= 0 )
@@ -2569,25 +2205,25 @@ LABEL_221:
   v173 = InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 74);
   InAppBilling::getBillingAttByID((InAppBilling::Self *)v345, s1, v173);
   v174 = (char *)InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 74);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)v344, v174, (int)(uintptr_t)&v317);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)v344, v174, (int)(uintptr_t)&alloc_dummy[13]);
   v175 = *((uint32_t *)v277 + 4);
   if ( v175 == 0 )
   {
     v294 = (int)(uintptr_t)(v277 + 12);
 LABEL_354:
     v363 = (volatile int32_t *)&unk_213B814;
-    g4_std::string::construct_copy(&v393, v344);
-    g4_std::string::construct_copy(v394, &v363);
-    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v294, (const void **)&v393);
+    g4_std::string::construct_copy(&p393.first, v344);
+    g4_std::string::construct_copy(&p393.second, &v363);
+    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v294, (const void **)&p393.first);
     v294 = v312[0];
-    v252 = (void *)(v394[0] - 12);
-    if ( (void *)(v394[0] - 12) != &unk_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v394[0] - 4), 0xFFFFFFFF) <= 0 )
+    v252 = (void *)(p393.second - 12);
+    if ( (void *)(p393.second - 12) != &unk_213B808
+      && __sync_fetch_and_add((volatile int32_t *)(p393.second - 4), 0xFFFFFFFF) <= 0 )
     {
       g4_std::string::Rep::M_destroy(v252);
     }
-    v253 = v393 - 3;
-    if ( v393 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v393 - 1, 0xFFFFFFFF) <= 0 )
+    v253 = p393.first - 3;
+    if ( p393.first - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(p393.first - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v253);
     v254 = v363 - 3;
     if ( v363 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v363 - 1, 0xFFFFFFFF) <= 0 )
@@ -2650,25 +2286,25 @@ LABEL_238:
   v186 = InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 80);
   InAppBilling::getBillingAttByID((InAppBilling::Self *)v347, s1, v186);
   v187 = (char *)InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 80);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)v346, v187, (int)(uintptr_t)&v317 + 1);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)v346, v187, (int)(uintptr_t)&alloc_dummy[14]);
   v188 = *((uint32_t *)v277 + 4);
   if ( v188 == 0 )
   {
     v295 = (int)(uintptr_t)(v277 + 12);
 LABEL_360:
     v364 = (volatile int32_t *)&unk_213B814;
-    g4_std::string::construct_copy(&v395, v346);
-    g4_std::string::construct_copy(v396, &v364);
-    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v295, (const void **)&v395);
+    g4_std::string::construct_copy(&p395.first, v346);
+    g4_std::string::construct_copy(&p395.second, &v364);
+    sub_4D0FC0(v312, (uint32_t *)v277 + 2, v295, (const void **)&p395.first);
     v295 = v312[0];
-    v255 = (void *)(v396[0] - 12);
-    if ( (void *)(v396[0] - 12) != &unk_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v396[0] - 4), 0xFFFFFFFF) <= 0 )
+    v255 = (void *)(p395.second - 12);
+    if ( (void *)(p395.second - 12) != &unk_213B808
+      && __sync_fetch_and_add((volatile int32_t *)(p395.second - 4), 0xFFFFFFFF) <= 0 )
     {
       g4_std::string::Rep::M_destroy(v255);
     }
-    v256 = v395 - 3;
-    if ( v395 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v395 - 1, 0xFFFFFFFF) <= 0 )
+    v256 = p395.first - 3;
+    if ( p395.first - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(p395.first - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v256);
     v257 = v364 - 3;
     if ( v364 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v364 - 1, 0xFFFFFFFF) <= 0 )
@@ -2731,25 +2367,25 @@ LABEL_255:
   v199 = InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 62);
   InAppBilling::getBillingAttByID((InAppBilling::Self *)v349, s1, v199);
   v200 = (char *)InAppBilling::readChar((InAppBilling::Self *)v399, 0x20u, 62);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)v348, v200, (int)(uintptr_t)&v317 + 2);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)v348, v200, (int)(uintptr_t)&alloc_dummy[15]);
   v201 = *((char **)v277 + 4);
   if ( v201 == nullptr )
   {
     s2o = v277 + 12;
 LABEL_366:
     v365 = (volatile int32_t *)&unk_213B814;
-    g4_std::string::construct_copy(&v397, v348);
-    g4_std::string::construct_copy(v398, &v365);
-    sub_4D0FC0(v312, (uint32_t *)v277 + 2, (int)(uintptr_t)s2o, (const void **)&v397);
+    g4_std::string::construct_copy(&p397.first, v348);
+    g4_std::string::construct_copy(&p397.second, &v365);
+    sub_4D0FC0(v312, (uint32_t *)v277 + 2, (int)(uintptr_t)s2o, (const void **)&p397.first);
     s2o = (const char *)v312[0];
-    v258 = (void *)(v398[0] - 12);
-    if ( (void *)(v398[0] - 12) != &unk_213B808
-      && __sync_fetch_and_add((volatile int32_t *)(v398[0] - 4), 0xFFFFFFFF) <= 0 )
+    v258 = (void *)(p397.second - 12);
+    if ( (void *)(p397.second - 12) != &unk_213B808
+      && __sync_fetch_and_add((volatile int32_t *)(p397.second - 4), 0xFFFFFFFF) <= 0 )
     {
       g4_std::string::Rep::M_destroy(v258);
     }
-    v259 = v397 - 3;
-    if ( v397 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v397 - 1, 0xFFFFFFFF) <= 0 )
+    v259 = p397.first - 3;
+    if ( p397.first - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(p397.first - 1, 0xFFFFFFFF) <= 0 )
       g4_std::string::Rep::M_destroy((void *)v259);
     v260 = v365 - 3;
     if ( v365 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v365 - 1, 0xFFFFFFFF) <= 0 )
@@ -2894,70 +2530,26 @@ int InAppBilling::init(int a1, int a2)
   InAppBilling::Self *v19;
   InAppBilling::Self *v20;
   InAppBilling::Self *v21;
-  typedef InAppBilling::Self *_g4_t_Char;
-  typedef InAppBilling::Self *_g4_t_v23;
-  typedef InAppBilling::Self *_g4_t_v24;
-  typedef InAppBilling::Self *_g4_t_v25;
-  typedef InAppBilling::Self *_g4_t_v26;
-  typedef InAppBilling::Self *_g4_t_v27;
-  typedef InAppBilling::Self *_g4_t_v28;
-  typedef InAppBilling::Self *_g4_t_v29;
-  typedef InAppBilling::Self *_g4_t_v30;
-  typedef InAppBilling::Self *_g4_t_v31;
-  typedef InAppBilling::Self *_g4_t_v32;
-  typedef InAppBilling::Self *_g4_t_v33;
-  typedef InAppBilling::Self *_g4_t_v34;
-  typedef InAppBilling::Self *_g4_t_v35;
-  typedef InAppBilling::Self *_g4_t_v36;
-  typedef char _g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef uint8_t _g4_t_v39[512];
-  typedef uint8_t _g4_t_v40[512];
-  typedef uint8_t _g4_t_v41[540];
-  enum : size_t {
-    _g4_s0 = 1664u,
-    _g4_s1 = (8u + sizeof(_g4_t_Char)) > _g4_s0 ? (8u + sizeof(_g4_t_Char)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v23)) > _g4_s1 ? (8u + sizeof(_g4_t_v23)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v24)) > _g4_s2 ? (8u + sizeof(_g4_t_v24)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v25)) > _g4_s3 ? (8u + sizeof(_g4_t_v25)) : _g4_s3,
-    _g4_s5 = (8u + sizeof(_g4_t_v26)) > _g4_s4 ? (8u + sizeof(_g4_t_v26)) : _g4_s4,
-    _g4_s6 = (8u + sizeof(_g4_t_v27)) > _g4_s5 ? (8u + sizeof(_g4_t_v27)) : _g4_s5,
-    _g4_s7 = (8u + sizeof(_g4_t_v28)) > _g4_s6 ? (8u + sizeof(_g4_t_v28)) : _g4_s6,
-    _g4_s8 = (8u + sizeof(_g4_t_v29)) > _g4_s7 ? (8u + sizeof(_g4_t_v29)) : _g4_s7,
-    _g4_s9 = (8u + sizeof(_g4_t_v30)) > _g4_s8 ? (8u + sizeof(_g4_t_v30)) : _g4_s8,
-    _g4_s10 = (8u + sizeof(_g4_t_v31)) > _g4_s9 ? (8u + sizeof(_g4_t_v31)) : _g4_s9,
-    _g4_s11 = (8u + sizeof(_g4_t_v32)) > _g4_s10 ? (8u + sizeof(_g4_t_v32)) : _g4_s10,
-    _g4_s12 = (8u + sizeof(_g4_t_v33)) > _g4_s11 ? (8u + sizeof(_g4_t_v33)) : _g4_s11,
-    _g4_s13 = (8u + sizeof(_g4_t_v34)) > _g4_s12 ? (8u + sizeof(_g4_t_v34)) : _g4_s12,
-    _g4_s14 = (8u + sizeof(_g4_t_v35)) > _g4_s13 ? (8u + sizeof(_g4_t_v35)) : _g4_s13,
-    _g4_s15 = (8u + sizeof(_g4_t_v36)) > _g4_s14 ? (8u + sizeof(_g4_t_v36)) : _g4_s14,
-    _g4_s16 = (15u + sizeof(_g4_t_v37)) > _g4_s15 ? (15u + sizeof(_g4_t_v37)) : _g4_s15,
-    _g4_s17 = (28u + sizeof(_g4_t_v38)) > _g4_s16 ? (28u + sizeof(_g4_t_v38)) : _g4_s16,
-    _g4_s18 = (32u + sizeof(_g4_t_v39)) > _g4_s17 ? (32u + sizeof(_g4_t_v39)) : _g4_s17,
-    _g4_s19 = (544u + sizeof(_g4_t_v40)) > _g4_s18 ? (544u + sizeof(_g4_t_v40)) : _g4_s18,
-    _g4_s20 = (1056u + sizeof(_g4_t_v41)) > _g4_s19 ? (1056u + sizeof(_g4_t_v41)) : _g4_s19
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s20];
-  _g4_t_Char &Char = *reinterpret_cast<_g4_t_Char *>(_g4_sf + 8u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 8u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 8u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 8u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 8u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 8u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 8u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 8u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 8u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 8u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 8u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 8u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 8u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 8u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 8u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 15u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 28u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 32u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 544u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 1056u);
+  InAppBilling::Self *Char;
+  InAppBilling::Self *v23;
+  InAppBilling::Self *v24;
+  InAppBilling::Self *v25;
+  InAppBilling::Self *v26;
+  InAppBilling::Self *v27;
+  InAppBilling::Self *v28;
+  InAppBilling::Self *v29;
+  InAppBilling::Self *v30;
+  InAppBilling::Self *v31;
+  InAppBilling::Self *v32;
+  InAppBilling::Self *v33;
+  InAppBilling::Self *v34;
+  InAppBilling::Self *v35;
+  InAppBilling::Self *v36;
+  char v37;
+  int v38;
+  alignas(4) uint8_t v39[512];
+  alignas(4) uint8_t v40[512];
+  alignas(4) uint8_t v41[540];
 
   G4_PlatformLog(4, "IAP", "Version [%s]", "2.0.9133");
   v38 = 0;
@@ -3351,34 +2943,14 @@ int InAppBilling::fillBillingAttArrayByName(InAppBilling::Self *self, char ***a2
   int i;
   int BArray;
   int result;
-  typedef int _g4_t_v6;
-  typedef int *_g4_t_v7;
-  typedef int _g4_t_Data;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_TotalItems;
-  typedef char _g4_t_v11;
-  typedef InAppBilling::Self *_g4_t_v12;
-  typedef uint8_t _g4_t_v13[60];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (4u + sizeof(_g4_t_v6)) > _g4_s0 ? (4u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v7)) > _g4_s1 ? (8u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_Data)) > _g4_s2 ? (16u + sizeof(_g4_t_Data)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v9)) > _g4_s3 ? (20u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_TotalItems)) > _g4_s4 ? (24u + sizeof(_g4_t_TotalItems)) : _g4_s4,
-    _g4_s6 = (31u + sizeof(_g4_t_v11)) > _g4_s5 ? (31u + sizeof(_g4_t_v11)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v12)) > _g4_s6 ? (44u + sizeof(_g4_t_v12)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v13)) > _g4_s7 ? (48u + sizeof(_g4_t_v13)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_Data &Data = *reinterpret_cast<_g4_t_Data *>(_g4_sf + 16u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 20u);
-  _g4_t_TotalItems &TotalItems = *reinterpret_cast<_g4_t_TotalItems *>(_g4_sf + 24u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 31u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 44u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 48u);
+  int v6;
+  int *v7;
+  int Data;
+  int v9;
+  int TotalItems;
+  char v11;
+  InAppBilling::Self *v12;
+  alignas(4) uint8_t v13[60];
 
   v12 = nullptr;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v12, 65542) == -2 )
@@ -3445,34 +3017,14 @@ int InAppBilling::fillTypeArray(InAppBilling::Self *self)
   int i;
   int BArray;
   int result;
-  typedef int _g4_t_v5;
-  typedef int *_g4_t_v6;
-  typedef int _g4_t_Data;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_TotalItems;
-  typedef char _g4_t_v10;
-  typedef InAppBilling::Self *_g4_t_v11;
-  typedef uint8_t _g4_t_v12[60];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (4u + sizeof(_g4_t_v5)) > _g4_s0 ? (4u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v6)) > _g4_s1 ? (8u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_Data)) > _g4_s2 ? (16u + sizeof(_g4_t_Data)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v8)) > _g4_s3 ? (20u + sizeof(_g4_t_v8)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_TotalItems)) > _g4_s4 ? (24u + sizeof(_g4_t_TotalItems)) : _g4_s4,
-    _g4_s6 = (31u + sizeof(_g4_t_v10)) > _g4_s5 ? (31u + sizeof(_g4_t_v10)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v11)) > _g4_s6 ? (44u + sizeof(_g4_t_v11)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v12)) > _g4_s7 ? (48u + sizeof(_g4_t_v12)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_Data &Data = *reinterpret_cast<_g4_t_Data *>(_g4_sf + 16u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 20u);
-  _g4_t_TotalItems &TotalItems = *reinterpret_cast<_g4_t_TotalItems *>(_g4_sf + 24u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 31u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 44u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 48u);
+  int v5;
+  int *v6;
+  int Data;
+  int v8;
+  int TotalItems;
+  char v10;
+  InAppBilling::Self *v11;
+  alignas(4) uint8_t v12[60];
 
   v11 = nullptr;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v11, 65542) == -2 )
@@ -3537,34 +3089,14 @@ int InAppBilling::fillIdArray(InAppBilling::Self *self)
   int i;
   int BArray;
   int result;
-  typedef int _g4_t_v5;
-  typedef int *_g4_t_v6;
-  typedef int _g4_t_Data;
-  typedef int _g4_t_v8;
-  typedef int _g4_t_TotalItems;
-  typedef char _g4_t_v10;
-  typedef InAppBilling::Self *_g4_t_v11;
-  typedef uint8_t _g4_t_v12[60];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (4u + sizeof(_g4_t_v5)) > _g4_s0 ? (4u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v6)) > _g4_s1 ? (8u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_Data)) > _g4_s2 ? (16u + sizeof(_g4_t_Data)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v8)) > _g4_s3 ? (20u + sizeof(_g4_t_v8)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_TotalItems)) > _g4_s4 ? (24u + sizeof(_g4_t_TotalItems)) : _g4_s4,
-    _g4_s6 = (31u + sizeof(_g4_t_v10)) > _g4_s5 ? (31u + sizeof(_g4_t_v10)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v11)) > _g4_s6 ? (44u + sizeof(_g4_t_v11)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v12)) > _g4_s7 ? (48u + sizeof(_g4_t_v12)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_Data &Data = *reinterpret_cast<_g4_t_Data *>(_g4_sf + 16u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 20u);
-  _g4_t_TotalItems &TotalItems = *reinterpret_cast<_g4_t_TotalItems *>(_g4_sf + 24u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 31u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 44u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 48u);
+  int v5;
+  int *v6;
+  int Data;
+  int v8;
+  int TotalItems;
+  char v10;
+  InAppBilling::Self *v11;
+  alignas(4) uint8_t v12[60];
 
   v11 = nullptr;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v11, 65542) == -2 )
@@ -3629,34 +3161,14 @@ int InAppBilling::fillAttributeArrayByName(InAppBilling::Self *self, char ***a2)
   int i;
   int BArray;
   int result;
-  typedef int _g4_t_v6;
-  typedef int *_g4_t_v7;
-  typedef int _g4_t_Data;
-  typedef int _g4_t_v9;
-  typedef int _g4_t_TotalItems;
-  typedef char _g4_t_v11;
-  typedef InAppBilling::Self *_g4_t_v12;
-  typedef uint8_t _g4_t_v13[60];
-  enum : size_t {
-    _g4_s0 = 176u,
-    _g4_s1 = (4u + sizeof(_g4_t_v6)) > _g4_s0 ? (4u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v7)) > _g4_s1 ? (8u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_Data)) > _g4_s2 ? (16u + sizeof(_g4_t_Data)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v9)) > _g4_s3 ? (20u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_TotalItems)) > _g4_s4 ? (24u + sizeof(_g4_t_TotalItems)) : _g4_s4,
-    _g4_s6 = (31u + sizeof(_g4_t_v11)) > _g4_s5 ? (31u + sizeof(_g4_t_v11)) : _g4_s5,
-    _g4_s7 = (44u + sizeof(_g4_t_v12)) > _g4_s6 ? (44u + sizeof(_g4_t_v12)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v13)) > _g4_s7 ? (48u + sizeof(_g4_t_v13)) : _g4_s7
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 4u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_Data &Data = *reinterpret_cast<_g4_t_Data *>(_g4_sf + 16u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 20u);
-  _g4_t_TotalItems &TotalItems = *reinterpret_cast<_g4_t_TotalItems *>(_g4_sf + 24u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 31u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 44u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 48u);
+  int v6;
+  int *v7;
+  int Data;
+  int v9;
+  int TotalItems;
+  char v11;
+  InAppBilling::Self *v12;
+  alignas(4) uint8_t v13[60];
 
   v12 = nullptr;
   if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v12, 65542) == -2 )
@@ -3820,172 +3332,47 @@ int InAppBilling::nativeSendData(char *a1)
   void *v69;
   int v70;
   int v71;
-  typedef InAppBilling::Self *_g4_t_v72;
-  typedef InAppBilling::Self *_g4_t_v73;
-  typedef InAppBilling::Self *_g4_t_v74;
-  typedef InAppBilling::Self *_g4_t_v75;
-  typedef InAppBilling::Self *_g4_t_v76;
-  typedef InAppBilling::Self *_g4_t_v77;
-  typedef char _g4_t_v78;
-  typedef int _g4_t_v79;
-  typedef int _g4_t_v80;
-  typedef int _g4_t_v81;
-  typedef int _g4_t_v82;
-  typedef char _g4_t_v83;
-  typedef char _g4_t_v84;
-  typedef char _g4_t_v85;
-  typedef char _g4_t_v86;
-  typedef char _g4_t_v87;
-  typedef char _g4_t_v88;
-  typedef char _g4_t_v89;
-  typedef char _g4_t_v90;
-  typedef char _g4_t_v91;
-  typedef char _g4_t_v92;
-  typedef char _g4_t_v93;
-  typedef char _g4_t_v94;
-  typedef char _g4_t_v95;
-  typedef char _g4_t_v96;
-  typedef char _g4_t_v97;
-  typedef char _g4_t_v98;
-  typedef InAppBilling::Self *_g4_t_v99;
-  typedef int _g4_t_v100;
-  typedef int _g4_t_v101;
-  typedef uint8_t _g4_t_v102[8];
-  typedef uint8_t _g4_t_v103[8];
-  typedef uint8_t _g4_t_v104[32];
-  typedef uint8_t _g4_t_v105[32];
-  typedef int _g4_t_v106;
-  typedef int _g4_t_v107;
-  typedef int _g4_t_v108;
-  typedef char _g4_t_v109;
-  typedef int _g4_t_v110;
-  typedef int _g4_t_v111;
-  typedef volatile int32_t *_g4_t_v112;
-  typedef int _g4_t_v113;
-  typedef int _g4_t_v114;
-  typedef int _g4_t_v115;
-  typedef int _g4_t_v116;
-  typedef int _g4_t_v117;
-  typedef char _g4_t_v118[64];
-  typedef char _g4_t_v119[64];
-  typedef char _g4_t_dest[512];
-  typedef int _g4_t_v121[128];
-  typedef char _g4_t_v122[512];
-  typedef char _g4_t_src[520];
-  typedef char **_g4_t_v124;
-  typedef int *_g4_t_v125;
-  enum : size_t {
-    _g4_s0 = 2480u,
-    _g4_s1 = (0u + sizeof(_g4_t_v72)) > _g4_s0 ? (0u + sizeof(_g4_t_v72)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v73)) > _g4_s1 ? (0u + sizeof(_g4_t_v73)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_v74)) > _g4_s2 ? (0u + sizeof(_g4_t_v74)) : _g4_s2,
-    _g4_s4 = (0u + sizeof(_g4_t_v75)) > _g4_s3 ? (0u + sizeof(_g4_t_v75)) : _g4_s3,
-    _g4_s5 = (0u + sizeof(_g4_t_v76)) > _g4_s4 ? (0u + sizeof(_g4_t_v76)) : _g4_s4,
-    _g4_s6 = (0u + sizeof(_g4_t_v77)) > _g4_s5 ? (0u + sizeof(_g4_t_v77)) : _g4_s5,
-    _g4_s7 = (23u + sizeof(_g4_t_v78)) > _g4_s6 ? (23u + sizeof(_g4_t_v78)) : _g4_s6,
-    _g4_s8 = (24u + sizeof(_g4_t_v79)) > _g4_s7 ? (24u + sizeof(_g4_t_v79)) : _g4_s7,
-    _g4_s9 = (28u + sizeof(_g4_t_v80)) > _g4_s8 ? (28u + sizeof(_g4_t_v80)) : _g4_s8,
-    _g4_s10 = (50u + sizeof(_g4_t_v81)) > _g4_s9 ? (50u + sizeof(_g4_t_v81)) : _g4_s9,
-    _g4_s11 = (52u + sizeof(_g4_t_v82)) > _g4_s10 ? (52u + sizeof(_g4_t_v82)) : _g4_s10,
-    _g4_s12 = (56u + sizeof(_g4_t_v83)) > _g4_s11 ? (56u + sizeof(_g4_t_v83)) : _g4_s11,
-    _g4_s13 = (57u + sizeof(_g4_t_v84)) > _g4_s12 ? (57u + sizeof(_g4_t_v84)) : _g4_s12,
-    _g4_s14 = (58u + sizeof(_g4_t_v85)) > _g4_s13 ? (58u + sizeof(_g4_t_v85)) : _g4_s13,
-    _g4_s15 = (59u + sizeof(_g4_t_v86)) > _g4_s14 ? (59u + sizeof(_g4_t_v86)) : _g4_s14,
-    _g4_s16 = (60u + sizeof(_g4_t_v87)) > _g4_s15 ? (60u + sizeof(_g4_t_v87)) : _g4_s15,
-    _g4_s17 = (61u + sizeof(_g4_t_v88)) > _g4_s16 ? (61u + sizeof(_g4_t_v88)) : _g4_s16,
-    _g4_s18 = (62u + sizeof(_g4_t_v89)) > _g4_s17 ? (62u + sizeof(_g4_t_v89)) : _g4_s17,
-    _g4_s19 = (63u + sizeof(_g4_t_v90)) > _g4_s18 ? (63u + sizeof(_g4_t_v90)) : _g4_s18,
-    _g4_s20 = (64u + sizeof(_g4_t_v91)) > _g4_s19 ? (64u + sizeof(_g4_t_v91)) : _g4_s19,
-    _g4_s21 = (65u + sizeof(_g4_t_v92)) > _g4_s20 ? (65u + sizeof(_g4_t_v92)) : _g4_s20,
-    _g4_s22 = (66u + sizeof(_g4_t_v93)) > _g4_s21 ? (66u + sizeof(_g4_t_v93)) : _g4_s21,
-    _g4_s23 = (67u + sizeof(_g4_t_v94)) > _g4_s22 ? (67u + sizeof(_g4_t_v94)) : _g4_s22,
-    _g4_s24 = (68u + sizeof(_g4_t_v95)) > _g4_s23 ? (68u + sizeof(_g4_t_v95)) : _g4_s23,
-    _g4_s25 = (69u + sizeof(_g4_t_v96)) > _g4_s24 ? (69u + sizeof(_g4_t_v96)) : _g4_s24,
-    _g4_s26 = (70u + sizeof(_g4_t_v97)) > _g4_s25 ? (70u + sizeof(_g4_t_v97)) : _g4_s25,
-    _g4_s27 = (71u + sizeof(_g4_t_v98)) > _g4_s26 ? (71u + sizeof(_g4_t_v98)) : _g4_s26,
-    _g4_s28 = (72u + sizeof(_g4_t_v99)) > _g4_s27 ? (72u + sizeof(_g4_t_v99)) : _g4_s27,
-    _g4_s29 = (76u + sizeof(_g4_t_v100)) > _g4_s28 ? (76u + sizeof(_g4_t_v100)) : _g4_s28,
-    _g4_s30 = (80u + sizeof(_g4_t_v101)) > _g4_s29 ? (80u + sizeof(_g4_t_v101)) : _g4_s29,
-    _g4_s31 = (84u + sizeof(_g4_t_v102)) > _g4_s30 ? (84u + sizeof(_g4_t_v102)) : _g4_s30,
-    _g4_s32 = (92u + sizeof(_g4_t_v103)) > _g4_s31 ? (92u + sizeof(_g4_t_v103)) : _g4_s31,
-    _g4_s33 = (100u + sizeof(_g4_t_v104)) > _g4_s32 ? (100u + sizeof(_g4_t_v104)) : _g4_s32,
-    _g4_s34 = (132u + sizeof(_g4_t_v105)) > _g4_s33 ? (132u + sizeof(_g4_t_v105)) : _g4_s33,
-    _g4_s35 = (164u + sizeof(_g4_t_v106)) > _g4_s34 ? (164u + sizeof(_g4_t_v106)) : _g4_s34,
-    _g4_s36 = (168u + sizeof(_g4_t_v107)) > _g4_s35 ? (168u + sizeof(_g4_t_v107)) : _g4_s35,
-    _g4_s37 = (172u + sizeof(_g4_t_v108)) > _g4_s36 ? (172u + sizeof(_g4_t_v108)) : _g4_s36,
-    _g4_s38 = (176u + sizeof(_g4_t_v109)) > _g4_s37 ? (176u + sizeof(_g4_t_v109)) : _g4_s37,
-    _g4_s39 = (180u + sizeof(_g4_t_v110)) > _g4_s38 ? (180u + sizeof(_g4_t_v110)) : _g4_s38,
-    _g4_s40 = (184u + sizeof(_g4_t_v111)) > _g4_s39 ? (184u + sizeof(_g4_t_v111)) : _g4_s39,
-    _g4_s41 = (188u + sizeof(_g4_t_v112)) > _g4_s40 ? (188u + sizeof(_g4_t_v112)) : _g4_s40,
-    _g4_s42 = (192u + sizeof(_g4_t_v113)) > _g4_s41 ? (192u + sizeof(_g4_t_v113)) : _g4_s41,
-    _g4_s43 = (196u + sizeof(_g4_t_v114)) > _g4_s42 ? (196u + sizeof(_g4_t_v114)) : _g4_s42,
-    _g4_s44 = (200u + sizeof(_g4_t_v115)) > _g4_s43 ? (200u + sizeof(_g4_t_v115)) : _g4_s43,
-    _g4_s45 = (204u + sizeof(_g4_t_v116)) > _g4_s44 ? (204u + sizeof(_g4_t_v116)) : _g4_s44,
-    _g4_s46 = (208u + sizeof(_g4_t_v117)) > _g4_s45 ? (208u + sizeof(_g4_t_v117)) : _g4_s45,
-    _g4_s47 = (212u + sizeof(_g4_t_v118)) > _g4_s46 ? (212u + sizeof(_g4_t_v118)) : _g4_s46,
-    _g4_s48 = (276u + sizeof(_g4_t_v119)) > _g4_s47 ? (276u + sizeof(_g4_t_v119)) : _g4_s47,
-    _g4_s49 = (340u + sizeof(_g4_t_dest)) > _g4_s48 ? (340u + sizeof(_g4_t_dest)) : _g4_s48,
-    _g4_s50 = (852u + sizeof(_g4_t_v121)) > _g4_s49 ? (852u + sizeof(_g4_t_v121)) : _g4_s49,
-    _g4_s51 = (1364u + sizeof(_g4_t_v122)) > _g4_s50 ? (1364u + sizeof(_g4_t_v122)) : _g4_s50,
-    _g4_s52 = (1876u + sizeof(_g4_t_src)) > _g4_s51 ? (1876u + sizeof(_g4_t_src)) : _g4_s51,
-    _g4_s53 = (2396u + sizeof(_g4_t_v124)) > _g4_s52 ? (2396u + sizeof(_g4_t_v124)) : _g4_s52,
-    _g4_s54 = (2400u + sizeof(_g4_t_v125)) > _g4_s53 ? (2400u + sizeof(_g4_t_v125)) : _g4_s53
+  InAppBilling::Self *v72;
+  InAppBilling::Self *v73;
+  InAppBilling::Self *v74;
+  InAppBilling::Self *v75;
+  InAppBilling::Self *v76;
+  InAppBilling::Self *v77;
+  char v78;
+  int v79;
+  int v80;
+  char alloc_dummy[2];
+  InAppBilling::Self *v99;
+  int v100;
+  int v101;
+  alignas(4) uint8_t v102[8];
+  alignas(4) uint8_t v103[8];
+  alignas(4) uint8_t v104[32];
+  alignas(4) uint8_t v105[32];
+  struct alignas(4) IapTransaction {
+    int v106;
+    int v107;
+    int v108;
+    char v109;
+    char pad[3];
+    int v110;
+    int v111;
+    volatile int32_t *v112;
+    int v113;
+    int v114;
+    int v115;
+    int v116;
+    int v117;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s54];
-  _g4_t_v72 &v72 = *reinterpret_cast<_g4_t_v72 *>(_g4_sf + 0u);
-  _g4_t_v73 &v73 = *reinterpret_cast<_g4_t_v73 *>(_g4_sf + 0u);
-  _g4_t_v74 &v74 = *reinterpret_cast<_g4_t_v74 *>(_g4_sf + 0u);
-  _g4_t_v75 &v75 = *reinterpret_cast<_g4_t_v75 *>(_g4_sf + 0u);
-  _g4_t_v76 &v76 = *reinterpret_cast<_g4_t_v76 *>(_g4_sf + 0u);
-  _g4_t_v77 &v77 = *reinterpret_cast<_g4_t_v77 *>(_g4_sf + 0u);
-  _g4_t_v78 &v78 = *reinterpret_cast<_g4_t_v78 *>(_g4_sf + 23u);
-  _g4_t_v79 &v79 = *reinterpret_cast<_g4_t_v79 *>(_g4_sf + 24u);
-  _g4_t_v80 &v80 = *reinterpret_cast<_g4_t_v80 *>(_g4_sf + 28u);
-  _g4_t_v81 &v81 = *reinterpret_cast<_g4_t_v81 *>(_g4_sf + 50u);
-  _g4_t_v82 &v82 = *reinterpret_cast<_g4_t_v82 *>(_g4_sf + 52u);
-  _g4_t_v83 &v83 = *reinterpret_cast<_g4_t_v83 *>(_g4_sf + 56u);
-  _g4_t_v84 &v84 = *reinterpret_cast<_g4_t_v84 *>(_g4_sf + 57u);
-  _g4_t_v85 &v85 = *reinterpret_cast<_g4_t_v85 *>(_g4_sf + 58u);
-  _g4_t_v86 &v86 = *reinterpret_cast<_g4_t_v86 *>(_g4_sf + 59u);
-  _g4_t_v87 &v87 = *reinterpret_cast<_g4_t_v87 *>(_g4_sf + 60u);
-  _g4_t_v88 &v88 = *reinterpret_cast<_g4_t_v88 *>(_g4_sf + 61u);
-  _g4_t_v89 &v89 = *reinterpret_cast<_g4_t_v89 *>(_g4_sf + 62u);
-  _g4_t_v90 &v90 = *reinterpret_cast<_g4_t_v90 *>(_g4_sf + 63u);
-  _g4_t_v91 &v91 = *reinterpret_cast<_g4_t_v91 *>(_g4_sf + 64u);
-  _g4_t_v92 &v92 = *reinterpret_cast<_g4_t_v92 *>(_g4_sf + 65u);
-  _g4_t_v93 &v93 = *reinterpret_cast<_g4_t_v93 *>(_g4_sf + 66u);
-  _g4_t_v94 &v94 = *reinterpret_cast<_g4_t_v94 *>(_g4_sf + 67u);
-  _g4_t_v95 &v95 = *reinterpret_cast<_g4_t_v95 *>(_g4_sf + 68u);
-  _g4_t_v96 &v96 = *reinterpret_cast<_g4_t_v96 *>(_g4_sf + 69u);
-  _g4_t_v97 &v97 = *reinterpret_cast<_g4_t_v97 *>(_g4_sf + 70u);
-  _g4_t_v98 &v98 = *reinterpret_cast<_g4_t_v98 *>(_g4_sf + 71u);
-  _g4_t_v99 &v99 = *reinterpret_cast<_g4_t_v99 *>(_g4_sf + 72u);
-  _g4_t_v100 &v100 = *reinterpret_cast<_g4_t_v100 *>(_g4_sf + 76u);
-  _g4_t_v101 &v101 = *reinterpret_cast<_g4_t_v101 *>(_g4_sf + 80u);
-  _g4_t_v102 &v102 = *reinterpret_cast<_g4_t_v102 *>(_g4_sf + 84u);
-  _g4_t_v103 &v103 = *reinterpret_cast<_g4_t_v103 *>(_g4_sf + 92u);
-  _g4_t_v104 &v104 = *reinterpret_cast<_g4_t_v104 *>(_g4_sf + 100u);
-  _g4_t_v105 &v105 = *reinterpret_cast<_g4_t_v105 *>(_g4_sf + 132u);
-  _g4_t_v106 &v106 = *reinterpret_cast<_g4_t_v106 *>(_g4_sf + 164u);
-  _g4_t_v107 &v107 = *reinterpret_cast<_g4_t_v107 *>(_g4_sf + 168u);
-  _g4_t_v108 &v108 = *reinterpret_cast<_g4_t_v108 *>(_g4_sf + 172u);
-  _g4_t_v109 &v109 = *reinterpret_cast<_g4_t_v109 *>(_g4_sf + 176u);
-  _g4_t_v110 &v110 = *reinterpret_cast<_g4_t_v110 *>(_g4_sf + 180u);
-  _g4_t_v111 &v111 = *reinterpret_cast<_g4_t_v111 *>(_g4_sf + 184u);
-  _g4_t_v112 &v112 = *reinterpret_cast<_g4_t_v112 *>(_g4_sf + 188u);
-  _g4_t_v113 &v113 = *reinterpret_cast<_g4_t_v113 *>(_g4_sf + 192u);
-  _g4_t_v114 &v114 = *reinterpret_cast<_g4_t_v114 *>(_g4_sf + 196u);
-  _g4_t_v115 &v115 = *reinterpret_cast<_g4_t_v115 *>(_g4_sf + 200u);
-  _g4_t_v116 &v116 = *reinterpret_cast<_g4_t_v116 *>(_g4_sf + 204u);
-  _g4_t_v117 &v117 = *reinterpret_cast<_g4_t_v117 *>(_g4_sf + 208u);
-  _g4_t_v118 &v118 = *reinterpret_cast<_g4_t_v118 *>(_g4_sf + 212u);
-  _g4_t_v119 &v119 = *reinterpret_cast<_g4_t_v119 *>(_g4_sf + 276u);
-  _g4_t_dest &dest = *reinterpret_cast<_g4_t_dest *>(_g4_sf + 340u);
-  _g4_t_v121 &v121 = *reinterpret_cast<_g4_t_v121 *>(_g4_sf + 852u);
-  _g4_t_v122 &v122 = *reinterpret_cast<_g4_t_v122 *>(_g4_sf + 1364u);
-  _g4_t_src &src = *reinterpret_cast<_g4_t_src *>(_g4_sf + 1876u);
-  _g4_t_v124 &v124 = *reinterpret_cast<_g4_t_v124 *>(_g4_sf + 2396u);
-  _g4_t_v125 &v125 = *reinterpret_cast<_g4_t_v125 *>(_g4_sf + 2400u);
+  static_assert(sizeof(IapTransaction) == 48, "IapTransaction size");
+  IapTransaction tx;
+  alignas(4) char v118[64];
+  alignas(4) char v119[64];
+  alignas(4) char dest[512];
+  int v121[128];
+  alignas(4) char v122[512];
+  alignas(4) char src[520];
+  char **v124;
 
   v124 = &a1;
   v99 = nullptr;
@@ -4021,26 +3408,26 @@ int InAppBilling::nativeSendData(char *a1)
       BArray = InAppBilling::bundleReadBArray((InAppBilling::Self *)v105, (int)(uintptr_t)v1);
       InAppBilling::readChar((InAppBilling::Self *)v103, 8u, 31);
       v11 = InAppBilling::bundleReadInt((InAppBilling::Self *)v103, v1);
-      v107 = 0;
-      v109 = 0;
-      v110 = (int)(uintptr_t)&unk_213B814;
-      v111 = (int)(uintptr_t)&unk_213B814;
-      v112 = (volatile int32_t *)&unk_213B814;
-      v113 = (int)(uintptr_t)&unk_213B814;
-      v114 = (int)(uintptr_t)&unk_213B814;
-      v115 = (int)(uintptr_t)&unk_213B814;
-      v116 = (int)(uintptr_t)&unk_213B814;
-      v117 = (int)(uintptr_t)&unk_213B814;
-      v106 = v11;
+      tx.v107 = 0;
+      tx.v109 = 0;
+      tx.v110 = (int)(uintptr_t)&unk_213B814;
+      tx.v111 = (int)(uintptr_t)&unk_213B814;
+      tx.v112 = (volatile int32_t *)&unk_213B814;
+      tx.v113 = (int)(uintptr_t)&unk_213B814;
+      tx.v114 = (int)(uintptr_t)&unk_213B814;
+      tx.v115 = (int)(uintptr_t)&unk_213B814;
+      tx.v116 = (int)(uintptr_t)&unk_213B814;
+      tx.v117 = (int)(uintptr_t)&unk_213B814;
+      tx.v106 = v11;
       if ( BArray != 0 )
       {
         v12 = G4_VCALL<int>(v99, 684, BArray);
         v13 = alloca(v12 + 16);
         v72 = (InAppBilling::Self *)v12;
-        memset(&a1, 0, v12 + 1);
-        G4_VCALL<void>(v99, 800, BArray, 0, v72, &a1);
+        memset(v13, 0, v12 + 1);
+        G4_VCALL<void>(v99, 800, BArray, 0, v72, v13);
         G4_VCALL<void>(v99, 92, BArray);
-        g4_std::string::assign((int)(uintptr_t)&v110, &a1, strlen((const char *)&a1));
+        g4_std::string::assign((int)(uintptr_t)&tx.v110, (char *)v13, strlen((const char *)v13));
         memset(v121, 0, sizeof(v121));
         InAppBilling::readChar((InAppBilling::Self *)v105, 0x20u, 40);
         v14 = InAppBilling::bundleReadBArray((InAppBilling::Self *)v105, (int)(uintptr_t)v1);
@@ -4050,7 +3437,7 @@ int InAppBilling::nativeSendData(char *a1)
           G4_VCALL<void>(v99, 800, v14, 0, v15, v121);
           G4_VCALL<void>(v99, 92, v14);
         }
-        g4_std::string::assign((int)(uintptr_t)&v111, v121, strlen((const char *)v121));
+        g4_std::string::assign((int)(uintptr_t)&tx.v111, v121, strlen((const char *)v121));
         memset(v118, 0, sizeof(v118));
         InAppBilling::readChar((InAppBilling::Self *)v105, 0x20u, 41);
         v16 = InAppBilling::bundleReadBArray((InAppBilling::Self *)v105, (int)(uintptr_t)v1);
@@ -4060,14 +3447,14 @@ int InAppBilling::nativeSendData(char *a1)
           G4_VCALL<void>(v99, 800, v16, 0, v17, v118);
           G4_VCALL<void>(v99, 92, v16);
         }
-        g4_std::string::assign((int)(uintptr_t)&v116, v118, strlen(v118));
+        g4_std::string::assign((int)(uintptr_t)&tx.v116, v118, strlen(v118));
         InAppBilling::readChar((InAppBilling::Self *)v105, 8u, 82);
         v18 = InAppBilling::bundleContainsKey((InAppBilling::Self *)v105, (int)(uintptr_t)v1);
         v19 = 0;
         if ( v18 == 1 )
           v19 = InAppBilling::bundleReadInt((InAppBilling::Self *)v105, v1);
         memset(v122, 0, sizeof(v122));
-        v107 = v19;
+        tx.v107 = v19;
         InAppBilling::readChar((InAppBilling::Self *)v105, 0x20u, 83);
         v20 = InAppBilling::bundleReadBArray((InAppBilling::Self *)v105, (int)(uintptr_t)v1);
         if ( v20 != 0 )
@@ -4076,14 +3463,14 @@ int InAppBilling::nativeSendData(char *a1)
           G4_VCALL<void>(v99, 800, v20, 0, v21, v122);
           G4_VCALL<void>(v99, 92, v20);
         }
-        g4_std::string::assign((int)(uintptr_t)&v113, v122, strlen(v122));
+        g4_std::string::assign((int)(uintptr_t)&tx.v113, v122, strlen(v122));
         InAppBilling::readChar((InAppBilling::Self *)v105, 0x20u, 213);
         v22 = InAppBilling::bundleContainsKey((InAppBilling::Self *)v105, (int)(uintptr_t)v1);
         v23 = 0;
         if ( v22 == 1 )
           v23 = InAppBilling::bundleReadInt((InAppBilling::Self *)v105, v1);
         memset(src, 0, 0x200u);
-        v108 = v23;
+        tx.v108 = v23;
         InAppBilling::readChar((InAppBilling::Self *)v105, 0x20u, 214);
         if ( (uint8_t)InAppBilling::bundleContainsKey((InAppBilling::Self *)v105, (int)(uintptr_t)v1) == 1 )
         {
@@ -4095,7 +3482,7 @@ int InAppBilling::nativeSendData(char *a1)
             G4_VCALL<void>(v99, 92, v70);
           }
         }
-        g4_std::string::assign((int)(uintptr_t)&v117, src, strlen(src));
+        g4_std::string::assign((int)(uintptr_t)&tx.v117, src, strlen(src));
         InAppBilling::readChar((InAppBilling::Self *)v105, 0x20u, 206);
         v24 = InAppBilling::bundleReadBArray((InAppBilling::Self *)v105, (int)(uintptr_t)v1);
         if ( v24 != 0 )
@@ -4103,10 +3490,10 @@ int InAppBilling::nativeSendData(char *a1)
           v25 = G4_VCALL<int>(v99, 684, v24);
           v26 = alloca(v25 + 16);
           v73 = (InAppBilling::Self *)v25;
-          memset(&a1, 0, v25 + 1);
-          G4_VCALL<void>(v99, 800, v24, 0, v73, &a1);
+          memset(v26, 0, v25 + 1);
+          G4_VCALL<void>(v99, 800, v24, 0, v73, v26);
           G4_VCALL<void>(v99, 92, v24);
-          g4_std::string::assign((int)(uintptr_t)&v114, &a1, strlen((const char *)&a1));
+          g4_std::string::assign((int)(uintptr_t)&tx.v114, (char *)v26, strlen((const char *)v26));
         }
         memset(v119, 0, sizeof(v119));
         InAppBilling::readChar((InAppBilling::Self *)v105, 0x20u, 37);
@@ -4117,63 +3504,55 @@ int InAppBilling::nativeSendData(char *a1)
           G4_VCALL<void>(v99, 800, v27, 0, v28, v119);
           G4_VCALL<void>(v99, 92, v27);
         }
-        g4_std::string::assign((int)(uintptr_t)&v115, v119, strlen(v119));
+        g4_std::string::assign((int)(uintptr_t)&tx.v115, v119, strlen(v119));
       }
       Instance = (int)(uintptr_t)iap::TransactionManager::GetInstance((iap::TransactionManager::Self *)v124);
-      iap::TransactionManager::AddTransaction((int *)(uintptr_t)Instance, (int)(uintptr_t)&v106);
-      v30 = (void *)(v117 - 12);
-      if ( (void *)(v117 - 12) != &unk_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v117 - 4), 0xFFFFFFFF) <= 0 )
+      iap::TransactionManager::AddTransaction((int *)(uintptr_t)Instance, (int)(uintptr_t)&tx);
+      v30 = (void *)(tx.v117 - 12);
+      if ( (void *)(tx.v117 - 12) != &unk_213B808
+        && __sync_fetch_and_add((volatile int32_t *)(tx.v117 - 4), 0xFFFFFFFF) <= 0 )
       {
-        v125 = &v82;
         g4_std::string::Rep::M_destroy(v30);
       }
-      v31 = (void *)(v116 - 12);
-      if ( (void *)(v116 - 12) != &unk_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v116 - 4), 0xFFFFFFFF) <= 0 )
+      v31 = (void *)(tx.v116 - 12);
+      if ( (void *)(tx.v116 - 12) != &unk_213B808
+        && __sync_fetch_and_add((volatile int32_t *)(tx.v116 - 4), 0xFFFFFFFF) <= 0 )
       {
-        v125 = (int *)((char *)&v82 + 1);
         g4_std::string::Rep::M_destroy(v31);
       }
-      v32 = (void *)(v115 - 12);
-      if ( (void *)(v115 - 12) != &unk_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v115 - 4), 0xFFFFFFFF) <= 0 )
+      v32 = (void *)(tx.v115 - 12);
+      if ( (void *)(tx.v115 - 12) != &unk_213B808
+        && __sync_fetch_and_add((volatile int32_t *)(tx.v115 - 4), 0xFFFFFFFF) <= 0 )
       {
-        v125 = (int *)((char *)&v82 + 2);
         g4_std::string::Rep::M_destroy(v32);
       }
-      v33 = (void *)(v114 - 12);
-      if ( (void *)(v114 - 12) != &unk_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v114 - 4), 0xFFFFFFFF) <= 0 )
+      v33 = (void *)(tx.v114 - 12);
+      if ( (void *)(tx.v114 - 12) != &unk_213B808
+        && __sync_fetch_and_add((volatile int32_t *)(tx.v114 - 4), 0xFFFFFFFF) <= 0 )
       {
-        v125 = (int *)((char *)&v82 + 3);
         g4_std::string::Rep::M_destroy(v33);
       }
-      v34 = (void *)(v113 - 12);
-      if ( (void *)(v113 - 12) != &unk_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v113 - 4), 0xFFFFFFFF) <= 0 )
+      v34 = (void *)(tx.v113 - 12);
+      if ( (void *)(tx.v113 - 12) != &unk_213B808
+        && __sync_fetch_and_add((volatile int32_t *)(tx.v113 - 4), 0xFFFFFFFF) <= 0 )
       {
-        v125 = (int *)&v83;
         g4_std::string::Rep::M_destroy(v34);
       }
-      v35 = v112 - 3;
-      if ( v112 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v112 - 1, 0xFFFFFFFF) <= 0 )
+      v35 = tx.v112 - 3;
+      if ( tx.v112 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(tx.v112 - 1, 0xFFFFFFFF) <= 0 )
       {
-        v125 = (int *)&v84;
         g4_std::string::Rep::M_destroy((void *)v35);
       }
-      v36 = (void *)(v111 - 12);
-      if ( (void *)(v111 - 12) != &unk_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v111 - 4), 0xFFFFFFFF) <= 0 )
+      v36 = (void *)(tx.v111 - 12);
+      if ( (void *)(tx.v111 - 12) != &unk_213B808
+        && __sync_fetch_and_add((volatile int32_t *)(tx.v111 - 4), 0xFFFFFFFF) <= 0 )
       {
-        v125 = (int *)&v85;
         g4_std::string::Rep::M_destroy(v36);
       }
-      v37 = (void *)(v110 - 12);
-      if ( (void *)(v110 - 12) != &unk_213B808
-        && __sync_fetch_and_add((volatile int32_t *)(v110 - 4), 0xFFFFFFFF) <= 0 )
+      v37 = (void *)(tx.v110 - 12);
+      if ( (void *)(tx.v110 - 12) != &unk_213B808
+        && __sync_fetch_and_add((volatile int32_t *)(tx.v110 - 4), 0xFFFFFFFF) <= 0 )
       {
-        v125 = (int *)&v86;
         g4_std::string::Rep::M_destroy(v37);
       }
       break;
@@ -4185,11 +3564,11 @@ int InAppBilling::nativeSendData(char *a1)
         v39 = G4_VCALL<int>(v99, 684, v38);
         v40 = alloca(v39 + 16);
         v74 = (InAppBilling::Self *)v39;
-        memset(&a1, 0, v39 + 1);
-        G4_VCALL<void>(v99, 800, v38, 0, v74, &a1);
+        memset(v40, 0, v39 + 1);
+        G4_VCALL<void>(v99, 800, v38, 0, v74, v40);
         G4_VCALL<void>(v99, 92, v38);
         TotalItems = InAppBilling::getTotalItems();
-        InAppBilling_GetItemListCB((char *)&a1, TotalItems);
+        InAppBilling_GetItemListCB((char *)v40, TotalItems);
       }
       else
       {
@@ -4254,10 +3633,10 @@ LABEL_15:
         v50 = G4_VCALL<int>(v99, 684, v48);
         v51 = alloca(v50 + 16);
         v76 = (InAppBilling::Self *)v50;
-        memset(&a1, 0, v50 + 1);
-        G4_VCALL<void>(v99, 800, v48, 0, v76, &a1);
+        memset(v51, 0, v50 + 1);
+        G4_VCALL<void>(v99, 800, v48, 0, v76, v51);
         G4_VCALL<void>(v99, 92, v48);
-        g4_std::string::assign((int)(uintptr_t)&v121[4], &a1, strlen((const char *)&a1));
+        g4_std::string::assign((int)(uintptr_t)&v121[4], (char *)v51, strlen((const char *)v51));
         memset(src, 0, 0x200u);
         InAppBilling::readChar((InAppBilling::Self *)v119, 0x20u, 40);
         v52 = InAppBilling::bundleReadBArray((InAppBilling::Self *)v119, (int)(uintptr_t)v1);
@@ -4275,10 +3654,10 @@ LABEL_15:
           v55 = G4_VCALL<int>(v99, 684, v54);
           v56 = alloca(v55 + 16);
           v77 = (InAppBilling::Self *)v55;
-          memset(&a1, 0, v55 + 1);
-          G4_VCALL<void>(v99, 800, v54, 0, v77, &a1);
+          memset(v56, 0, v55 + 1);
+          G4_VCALL<void>(v99, 800, v54, 0, v77, v56);
           G4_VCALL<void>(v99, 92, v54);
-          g4_std::string::assign((int)(uintptr_t)&v121[8], &a1, strlen((const char *)&a1));
+          g4_std::string::assign((int)(uintptr_t)&v121[8], (char *)v56, strlen((const char *)v56));
         }
         memset(v122, 0, 0x40u);
         InAppBilling::readChar((InAppBilling::Self *)v119, 0x20u, 37);
@@ -4296,56 +3675,48 @@ LABEL_15:
       }
       if ( v49 - 3 != (volatile int32_t *)&unk_213B808 && __sync_fetch_and_add(v49 - 1, 0xFFFFFFFF) <= 0 )
       {
-        v125 = (int *)&v87;
         g4_std::string::Rep::M_destroy((void *)(v49 - 3));
       }
       v60 = (void *)(v121[10] - 12);
       if ( (void *)(v121[10] - 12) != &unk_213B808
         && __sync_fetch_and_add((volatile int32_t *)(v121[10] - 4), 0xFFFFFFFF) <= 0 )
       {
-        v125 = (int *)&v88;
         g4_std::string::Rep::M_destroy(v60);
       }
       v61 = (void *)(v121[9] - 12);
       if ( (void *)(v121[9] - 12) != &unk_213B808
         && __sync_fetch_and_add((volatile int32_t *)(v121[9] - 4), 0xFFFFFFFF) <= 0 )
       {
-        v125 = (int *)&v89;
         g4_std::string::Rep::M_destroy(v61);
       }
       v62 = (void *)(v121[8] - 12);
       if ( (void *)(v121[8] - 12) != &unk_213B808
         && __sync_fetch_and_add((volatile int32_t *)(v121[8] - 4), 0xFFFFFFFF) <= 0 )
       {
-        v125 = (int *)&v90;
         g4_std::string::Rep::M_destroy(v62);
       }
       v63 = (void *)(v121[7] - 12);
       if ( (void *)(v121[7] - 12) != &unk_213B808
         && __sync_fetch_and_add((volatile int32_t *)(v121[7] - 4), 0xFFFFFFFF) <= 0 )
       {
-        v125 = (int *)&v91;
         g4_std::string::Rep::M_destroy(v63);
       }
       v64 = (void *)(v121[6] - 12);
       if ( (void *)(v121[6] - 12) != &unk_213B808
         && __sync_fetch_and_add((volatile int32_t *)(v121[6] - 4), 0xFFFFFFFF) <= 0 )
       {
-        v125 = (int *)&v92;
         g4_std::string::Rep::M_destroy(v64);
       }
       v65 = (void *)(v121[5] - 12);
       if ( (void *)(v121[5] - 12) != &unk_213B808
         && __sync_fetch_and_add((volatile int32_t *)(v121[5] - 4), 0xFFFFFFFF) <= 0 )
       {
-        v125 = (int *)&v93;
         g4_std::string::Rep::M_destroy(v65);
       }
       v66 = (void *)(v121[4] - 12);
       if ( (void *)(v121[4] - 12) != &unk_213B808
         && __sync_fetch_and_add((volatile int32_t *)(v121[4] - 4), 0xFFFFFFFF) <= 0 )
       {
-        v125 = (int *)&v94;
         g4_std::string::Rep::M_destroy(v66);
       }
       break;
@@ -4363,14 +3734,13 @@ LABEL_15:
       *(uint32_t *)src = (uint32_t)(uintptr_t)&unk_213B814;
       InAppBilling::readChar((InAppBilling::Self *)v103, 8u, 31);
       InAppBilling::readChar((InAppBilling::Self *)dest, 0x200u, 132);
-      g4_std::string::construct_from_cstr((int)(uintptr_t)&v100, dest, (int)(uintptr_t)&v81);
+      g4_std::string::construct_from_cstr((int)(uintptr_t)&v100, dest, (int)(uintptr_t)&alloc_dummy[0]);
       v3 = (int)(uintptr_t)iap::TransactionManager::GetInstance((iap::TransactionManager::Self *)v124);
       iap::TransactionManager::GetSettings(v3, (int)(uintptr_t)&v100, (int)(uintptr_t)src);
       v4 = (void *)(v100 - 12);
       if ( (void *)(v100 - 12) != &unk_213B808
         && __sync_fetch_and_add((volatile int32_t *)(v100 - 4), 0xFFFFFFFF) <= 0 )
       {
-        v125 = (int *)&v95;
         g4_std::string::Rep::M_destroy(v4);
       }
       InAppBilling::bundlePutString((InAppBilling::Self *)v103, *(InAppBilling::Self **)src, v80);
@@ -4378,7 +3748,6 @@ LABEL_15:
       if ( (void *)(*(uint32_t *)src - 12) != &unk_213B808
         && __sync_fetch_and_add((volatile int32_t *)(*(uint32_t *)src - 4), 0xFFFFFFFF) <= 0 )
       {
-        v125 = (int *)&v96;
         g4_std::string::Rep::M_destroy(v5);
       }
       break;
@@ -4386,14 +3755,13 @@ LABEL_15:
       *(uint32_t *)src = (uint32_t)(uintptr_t)&unk_213B814;
       InAppBilling::readChar((InAppBilling::Self *)v103, 8u, 31);
       InAppBilling::readChar((InAppBilling::Self *)dest, 0x200u, 133);
-      g4_std::string::construct_from_cstr((int)(uintptr_t)&v101, dest, (int)(uintptr_t)&v81 + 1);
+      g4_std::string::construct_from_cstr((int)(uintptr_t)&v101, dest, (int)(uintptr_t)&alloc_dummy[1]);
       v67 = (int)(uintptr_t)iap::TransactionManager::GetInstance((iap::TransactionManager::Self *)v124);
       iap::TransactionManager::GetSettings(v67, (int)(uintptr_t)&v101, (int)(uintptr_t)src);
       v68 = (void *)(v101 - 12);
       if ( (void *)(v101 - 12) != &unk_213B808
         && __sync_fetch_and_add((volatile int32_t *)(v101 - 4), 0xFFFFFFFF) <= 0 )
       {
-        v125 = (int *)&v97;
         g4_std::string::Rep::M_destroy(v68);
       }
       InAppBilling::bundlePutString((InAppBilling::Self *)v103, *(InAppBilling::Self **)src, v80);
@@ -4401,7 +3769,6 @@ LABEL_15:
       if ( (void *)(*(uint32_t *)src - 12) != &unk_213B808
         && __sync_fetch_and_add((volatile int32_t *)(*(uint32_t *)src - 4), 0xFFFFFFFF) <= 0 )
       {
-        v125 = (int *)&v98;
         g4_std::string::Rep::M_destroy(v69);
       }
       break;

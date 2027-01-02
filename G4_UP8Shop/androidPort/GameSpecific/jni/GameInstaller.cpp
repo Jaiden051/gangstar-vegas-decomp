@@ -93,55 +93,21 @@ size_t Java_com_gameloft_android_GAND_GloftGGSS_installer_GameInstaller_nativeGe
   int v35;
   const void *v36;
   FILE *v37;
-  typedef int _g4_t_whence;
-  typedef size_t _g4_t_n;
-  typedef size_t _g4_t_na;
-  typedef size_t _g4_t_nb;
-  typedef size_t _g4_t_nc;
-  typedef size_t _g4_t_nd;
-  typedef size_t _g4_t_ne;
-  typedef size_t _g4_t_v45;
-  typedef size_t _g4_t_v46;
-  typedef int _g4_t_v47;
-  typedef size_t _g4_t_v48;
-  typedef int _g4_t_v49;
-  typedef char _g4_t_v50[256];
-  typedef char _g4_t_s[256];
-  typedef char _g4_t_filename[1052];
-  enum : size_t {
-    _g4_s0 = 1680u,
-    _g4_s1 = (8u + sizeof(_g4_t_whence)) > _g4_s0 ? (8u + sizeof(_g4_t_whence)) : _g4_s0,
-    _g4_s2 = (32u + sizeof(_g4_t_n)) > _g4_s1 ? (32u + sizeof(_g4_t_n)) : _g4_s1,
-    _g4_s3 = (32u + sizeof(_g4_t_na)) > _g4_s2 ? (32u + sizeof(_g4_t_na)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_nb)) > _g4_s3 ? (32u + sizeof(_g4_t_nb)) : _g4_s3,
-    _g4_s5 = (32u + sizeof(_g4_t_nc)) > _g4_s4 ? (32u + sizeof(_g4_t_nc)) : _g4_s4,
-    _g4_s6 = (32u + sizeof(_g4_t_nd)) > _g4_s5 ? (32u + sizeof(_g4_t_nd)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_ne)) > _g4_s6 ? (32u + sizeof(_g4_t_ne)) : _g4_s6,
-    _g4_s8 = (40u + sizeof(_g4_t_v45)) > _g4_s7 ? (40u + sizeof(_g4_t_v45)) : _g4_s7,
-    _g4_s9 = (40u + sizeof(_g4_t_v46)) > _g4_s8 ? (40u + sizeof(_g4_t_v46)) : _g4_s8,
-    _g4_s10 = (40u + sizeof(_g4_t_v47)) > _g4_s9 ? (40u + sizeof(_g4_t_v47)) : _g4_s9,
-    _g4_s11 = (40u + sizeof(_g4_t_v48)) > _g4_s10 ? (40u + sizeof(_g4_t_v48)) : _g4_s10,
-    _g4_s12 = (44u + sizeof(_g4_t_v49)) > _g4_s11 ? (44u + sizeof(_g4_t_v49)) : _g4_s11,
-    _g4_s13 = (48u + sizeof(_g4_t_v50)) > _g4_s12 ? (48u + sizeof(_g4_t_v50)) : _g4_s12,
-    _g4_s14 = (304u + sizeof(_g4_t_s)) > _g4_s13 ? (304u + sizeof(_g4_t_s)) : _g4_s13,
-    _g4_s15 = (560u + sizeof(_g4_t_filename)) > _g4_s14 ? (560u + sizeof(_g4_t_filename)) : _g4_s14
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s15];
-  _g4_t_whence &whence = *reinterpret_cast<_g4_t_whence *>(_g4_sf + 8u);
-  _g4_t_n &n = *reinterpret_cast<_g4_t_n *>(_g4_sf + 32u);
-  _g4_t_na &na = *reinterpret_cast<_g4_t_na *>(_g4_sf + 32u);
-  _g4_t_nb &nb = *reinterpret_cast<_g4_t_nb *>(_g4_sf + 32u);
-  _g4_t_nc &nc = *reinterpret_cast<_g4_t_nc *>(_g4_sf + 32u);
-  _g4_t_nd &nd = *reinterpret_cast<_g4_t_nd *>(_g4_sf + 32u);
-  _g4_t_ne &ne = *reinterpret_cast<_g4_t_ne *>(_g4_sf + 32u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 40u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 40u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 40u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 40u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 44u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 48u);
-  _g4_t_s &s = *reinterpret_cast<_g4_t_s *>(_g4_sf + 304u);
-  _g4_t_filename &filename = *reinterpret_cast<_g4_t_filename *>(_g4_sf + 560u);
+  int whence;
+  size_t n;
+  size_t na;
+  size_t nb;
+  size_t nc;
+  size_t nd;
+  size_t ne;
+  size_t v45;
+  size_t v46;
+  int v47;
+  size_t v48;
+  int v49;
+  alignas(4) char v50[256];
+  alignas(4) char s[256];
+  alignas(4) char filename[1052];
 
   drmDebugLog("installer_GameInstaller_nativeGDrmGetDevID");
   memset(v50, 0, sizeof(v50));

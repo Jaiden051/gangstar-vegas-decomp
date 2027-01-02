@@ -679,64 +679,42 @@ int Java_com_gameloft_android_GAND_GloftGGSS_GL2JNILib_keyboardKeyPressed(int a1
   int Keyboard;
   int v12;
   int EventMgr;
-  typedef glf::Self *_g4_t_v14;
-  typedef glf::App::Self *_g4_t_v15;
-  typedef glf::App::Self *_g4_t_v16;
-  typedef uint16_t _g4_t_v17[2];
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  typedef int _g4_t_v22;
-  typedef int _g4_t_v23;
-  typedef int _g4_t_v24;
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (0u + sizeof(_g4_t_v14)) > _g4_s0 ? (0u + sizeof(_g4_t_v14)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v15)) > _g4_s1 ? (0u + sizeof(_g4_t_v15)) : _g4_s1,
-    _g4_s3 = (0u + sizeof(_g4_t_v16)) > _g4_s2 ? (0u + sizeof(_g4_t_v16)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v17)) > _g4_s3 ? (16u + sizeof(_g4_t_v17)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v18)) > _g4_s4 ? (20u + sizeof(_g4_t_v18)) : _g4_s4,
-    _g4_s6 = (24u + sizeof(_g4_t_v19)) > _g4_s5 ? (24u + sizeof(_g4_t_v19)) : _g4_s5,
-    _g4_s7 = (28u + sizeof(_g4_t_v20)) > _g4_s6 ? (28u + sizeof(_g4_t_v20)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v21)) > _g4_s7 ? (32u + sizeof(_g4_t_v21)) : _g4_s7,
-    _g4_s9 = (36u + sizeof(_g4_t_v22)) > _g4_s8 ? (36u + sizeof(_g4_t_v22)) : _g4_s8,
-    _g4_s10 = (40u + sizeof(_g4_t_v23)) > _g4_s9 ? (40u + sizeof(_g4_t_v23)) : _g4_s9,
-    _g4_s11 = (44u + sizeof(_g4_t_v24)) > _g4_s10 ? (44u + sizeof(_g4_t_v24)) : _g4_s10
+  glf::Self *v14 = nullptr;
+  glf::App::Self *v15 = nullptr;
+  glf::App::Self *v16 = nullptr;
+  struct alignas(8) KeyboardEvent {
+    uint16_t v17[2];
+    int v18;
+    int v19;
+    int v20;
+    int v21;
+    int v22;
+    int v23;
+    int v24;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s11];
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 0u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 0u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 0u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 16u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 20u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 24u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 28u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 32u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 36u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 40u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 44u);
+  static_assert(sizeof(KeyboardEvent) == 32, "KeyboardEvent size");
+  KeyboardEvent ev;
 
-  v17[0] = 204;
-  v17[1] = 0;
+  ev.v17[0] = 204;
+  ev.v17[1] = 0;
   {
     int64_t t64 = glf::GetMilliseconds(v14);
     Milliseconds = (int)t64;
     v5 = (int)(t64 >> 32);
   }
-  v20 = v5;
-  v19 = Milliseconds;
-  v21 = 0;
-  v22 = -1;
-  v23 = 0;
-  v24 = 0;
+  ev.v20 = v5;
+  ev.v19 = Milliseconds;
+  ev.v21 = 0;
+  ev.v22 = -1;
+  ev.v23 = 0;
+  ev.v24 = 0;
   Instance = (glf::App::Self *)glf::App::GetInstance(v15);
   InputMgr = (glf::InputManager::Self *)glf::App::GetInputMgr(Instance);
   result = glf::InputManager::GetKeyboard(InputMgr, 0);
-  v18 = result;
+  ev.v18 = result;
   if ( a4 > 0 )
   {
-    v21 = a3;
+    ev.v21 = a3;
     v9 = (glf::App::Self *)glf::App::GetInstance(v16);
     v10 = (glf::InputManager::Self *)glf::App::GetInputMgr(v9);
     Keyboard = glf::InputManager::GetKeyboard(v10, 0);
@@ -749,16 +727,16 @@ int Java_com_gameloft_android_GAND_GloftGGSS_GL2JNILib_keyboardKeyPressed(int a1
         break;
       }
     }
-    v22 = v12;
+    ev.v22 = v12;
     goto LABEL_6;
   }
   if ( a4 == 0 )
   {
-    v21 = 0;
-    v22 = 54;
+    ev.v21 = 0;
+    ev.v22 = 54;
 LABEL_6:
     EventMgr = glf::GetEventMgr(v16);
-    return glf::EventManager::PostEvent(EventMgr, v17);
+    return glf::EventManager::PostEvent(EventMgr, ev.v17);
   }
   return result;
 }
@@ -868,38 +846,26 @@ int Java_com_gameloft_GLSocialLib_facebook_FacebookAndroidGLSocialLib_nativeTrac
   char *v4;
   int v5;
   void *v6;
-  typedef sociallib::ClientSNSInterface::Self *_g4_t_v7;
-  typedef char _g4_t_v8;
-  typedef uint16_t _g4_t_v9[3];
-  typedef int _g4_t_v10[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (8u + sizeof(_g4_t_v7)) > _g4_s0 ? (8u + sizeof(_g4_t_v7)) : _g4_s0,
-    _g4_s2 = (15u + sizeof(_g4_t_v8)) > _g4_s1 ? (15u + sizeof(_g4_t_v8)) : _g4_s1,
-    _g4_s3 = (22u + sizeof(_g4_t_v9)) > _g4_s2 ? (22u + sizeof(_g4_t_v9)) : _g4_s2,
-    _g4_s4 = (28u + sizeof(_g4_t_v10)) > _g4_s3 ? (28u + sizeof(_g4_t_v10)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 8u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 15u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 22u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 28u);
+  sociallib::ClientSNSInterface::Self *v7;
+  char v8;
+  char alloc_dummy;
+  uint32_t env = 0;
+  int v10[4];
 
-  *(uint32_t *)&v9[1] = 0;
-  if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v9[1], 65542) == -2 )
+  if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &env, 65542) == -2 )
   {
-    G4_VCALL<void>(AndroidOS_JavaVM, 16, &v9[1], 0);
+    G4_VCALL<void>(AndroidOS_JavaVM, 16, &env, 0);
     v8 = 1;
   }
   else
   {
     v8 = 0;
   }
-  result = *(uint32_t *)&v9[1];
-  if ( *(uint32_t *)&v9[1] != 0 )
+  result = env;
+  if ( env != 0 )
   {
-    v4 = (char *)(*(int (**)(uint32_t, int, uint32_t))(**(uint32_t **)&v9[1] + 676))(*(uint32_t *)&v9[1], a3, 0);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)v10, v4, (int)(uintptr_t)v9);
+    v4 = (char *)(*(int (**)(uint32_t, int, uint32_t))(*(uint32_t *)(uintptr_t)env + 676))(env, a3, 0);
+    g4_std::string::construct_from_cstr((int)(uintptr_t)v10, v4, (int)(uintptr_t)&alloc_dummy);
     v5 = dword_20D2420;
     if ( dword_20D2420 == 0 )
     {
@@ -915,7 +881,7 @@ int Java_com_gameloft_GLSocialLib_facebook_FacebookAndroidGLSocialLib_nativeTrac
     {
       g4_std::string::Rep::M_destroy(v6);
     }
-    result = (*(int (**)(uint32_t, int, char *))(**(uint32_t **)&v9[1] + 680))(*(uint32_t *)&v9[1], a3, v4);
+    result = (*(int (**)(uint32_t, int, char *))(*(uint32_t *)(uintptr_t)env + 680))(env, a3, v4);
   }
   if ( v8 != 0 )
     return G4_VCALL<int>(AndroidOS_JavaVM, 20);
@@ -940,35 +906,25 @@ int Java_com_gameloft_GLSocialLib_facebook_FacebookAndroidGLSocialLib_nativeOnFB
   int result;
   char *v4;
   void *v5;
-  typedef char _g4_t_v6;
-  typedef uint16_t _g4_t_v7[3];
-  typedef int _g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (15u + sizeof(_g4_t_v6)) > _g4_s0 ? (15u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (22u + sizeof(_g4_t_v7)) > _g4_s1 ? (22u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v8)) > _g4_s2 ? (28u + sizeof(_g4_t_v8)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 15u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 22u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
+  char v6;
+  char alloc_dummy;
+  uint32_t env = 0;
+  int v8[4];
 
-  *(uint32_t *)&v7[1] = 0;
-  if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v7[1], 65542) == -2 )
+  if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &env, 65542) == -2 )
   {
-    G4_VCALL<void>(AndroidOS_JavaVM, 16, &v7[1], 0);
+    G4_VCALL<void>(AndroidOS_JavaVM, 16, &env, 0);
     v6 = 1;
   }
   else
   {
     v6 = 0;
   }
-  result = *(uint32_t *)&v7[1];
-  if ( *(uint32_t *)&v7[1] != 0 )
+  result = env;
+  if ( env != 0 )
   {
-    v4 = (char *)(*(int (**)(uint32_t, int, uint32_t))(**(uint32_t **)&v7[1] + 676))(*(uint32_t *)&v7[1], a3, 0);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)v8, v4, (int)(uintptr_t)v7);
+    v4 = (char *)(*(int (**)(uint32_t, int, uint32_t))(*(uint32_t *)(uintptr_t)env + 676))(env, a3, 0);
+    g4_std::string::construct_from_cstr((int)(uintptr_t)v8, v4, (int)(uintptr_t)&alloc_dummy);
     appGLSocialLib_OnFBFailWithError((int)(uintptr_t)v8);
     v5 = (void *)(v8[0] - 12);
     if ( (uint32_t *)(v8[0] - 12) != dword_213B808
@@ -976,7 +932,7 @@ int Java_com_gameloft_GLSocialLib_facebook_FacebookAndroidGLSocialLib_nativeOnFB
     {
       g4_std::string::Rep::M_destroy(v5);
     }
-    result = (*(int (**)(uint32_t, int, char *))(**(uint32_t **)&v7[1] + 680))(*(uint32_t *)&v7[1], a3, v4);
+    result = (*(int (**)(uint32_t, int, char *))(*(uint32_t *)(uintptr_t)env + 680))(env, a3, v4);
   }
   if ( v6 != 0 )
     return G4_VCALL<int>(AndroidOS_JavaVM, 20);
@@ -1001,35 +957,25 @@ int Java_com_gameloft_GLSocialLib_facebook_FacebookAndroidGLSocialLib_nativeOnFB
   int result;
   char *v4;
   void *v5;
-  typedef char _g4_t_v6;
-  typedef uint16_t _g4_t_v7[3];
-  typedef int _g4_t_v8[4];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (15u + sizeof(_g4_t_v6)) > _g4_s0 ? (15u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (22u + sizeof(_g4_t_v7)) > _g4_s1 ? (22u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (28u + sizeof(_g4_t_v8)) > _g4_s2 ? (28u + sizeof(_g4_t_v8)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 15u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 22u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 28u);
+  char v6;
+  char alloc_dummy;
+  uint32_t env = 0;
+  int v8[4];
 
-  *(uint32_t *)&v7[1] = 0;
-  if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v7[1], 65542) == -2 )
+  if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &env, 65542) == -2 )
   {
-    G4_VCALL<void>(AndroidOS_JavaVM, 16, &v7[1], 0);
+    G4_VCALL<void>(AndroidOS_JavaVM, 16, &env, 0);
     v6 = 1;
   }
   else
   {
     v6 = 0;
   }
-  result = *(uint32_t *)&v7[1];
-  if ( *(uint32_t *)&v7[1] != 0 )
+  result = env;
+  if ( env != 0 )
   {
-    v4 = (char *)(*(int (**)(uint32_t, int, uint32_t))(**(uint32_t **)&v7[1] + 676))(*(uint32_t *)&v7[1], a3, 0);
-    g4_std::string::construct_from_cstr((int)(uintptr_t)v8, v4, (int)(uintptr_t)v7);
+    v4 = (char *)(*(int (**)(uint32_t, int, uint32_t))(*(uint32_t *)(uintptr_t)env + 676))(env, a3, 0);
+    g4_std::string::construct_from_cstr((int)(uintptr_t)v8, v4, (int)(uintptr_t)&alloc_dummy);
     appGLSocialLib_OnFBDataLoad(v8);
     v5 = (void *)(v8[0] - 12);
     if ( (uint32_t *)(v8[0] - 12) != dword_213B808
@@ -1037,7 +983,7 @@ int Java_com_gameloft_GLSocialLib_facebook_FacebookAndroidGLSocialLib_nativeOnFB
     {
       g4_std::string::Rep::M_destroy(v5);
     }
-    result = (*(int (**)(uint32_t, int, char *))(**(uint32_t **)&v7[1] + 680))(*(uint32_t *)&v7[1], a3, v4);
+    result = (*(int (**)(uint32_t, int, char *))(*(uint32_t *)(uintptr_t)env + 680))(env, a3, v4);
   }
   if ( v6 != 0 )
     return G4_VCALL<int>(AndroidOS_JavaVM, 20);

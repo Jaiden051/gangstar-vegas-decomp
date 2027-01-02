@@ -200,24 +200,13 @@ DataSharing::Self * DataSharing::getSharedValue(DataSharing::Self *self, DataSha
   int v2;
   int v3;
   char *v4;
-  typedef char _g4_t_v6;
-  typedef char _g4_t_v7[4];
-  typedef int _g4_t_v8[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v7)) > _g4_s1 ? (24u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (25u + sizeof(_g4_t_v8)) > _g4_s2 ? (25u + sizeof(_g4_t_v8)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 24u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 25u);
+  char v6;
+  char v7;
+  int v8 = 0;
 
-  v8[0] = 0;
-  if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v8, 65542) == -2 )
+  if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v8, 65542) == -2 )
   {
-    G4_VCALL<void>(AndroidOS_JavaVM, 16, v8, 0);
+    G4_VCALL<void>(AndroidOS_JavaVM, 16, &v8, 0);
     v6 = 1;
   }
   else
@@ -225,12 +214,12 @@ DataSharing::Self * DataSharing::getSharedValue(DataSharing::Self *self, DataSha
     v6 = 0;
   }
   v2 = DataSharing::charToString(a2);
-  v3 = JNIEnv::CallStaticObjectMethod(v8[0], DataSharing::mClassGLGame, DataSharing::mGetSharedValue, v2);
-  G4_VCALL<void>(v8[0], 92, v2);
-  v4 = (char *)G4_VCALL<int>(v8[0], 676, v3, 0);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)self, v4, (int)(uintptr_t)v7);
-  G4_VCALL<void>(v8[0], 680, v3, v4);
-  G4_VCALL<void>(v8[0], 92, v3);
+  v3 = JNIEnv::CallStaticObjectMethod(v8, DataSharing::mClassGLGame, DataSharing::mGetSharedValue, v2);
+  G4_VCALL<void>(v8, 92, v2);
+  v4 = (char *)G4_VCALL<int>(v8, 676, v3, 0);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)self, v4, (int)(uintptr_t)&v7);
+  G4_VCALL<void>(v8, 680, v3, v4);
+  G4_VCALL<void>(v8, 92, v3);
   if ( v6 != 0 )
     G4_VCALL<void>(AndroidOS_JavaVM, 20);
   return self;
@@ -440,24 +429,13 @@ DataSharingGangstar::Self * DataSharingGangstar::getSharedValue(DataSharingGangs
   int v2;
   int v3;
   char *v4;
-  typedef char _g4_t_v6;
-  typedef char _g4_t_v7[4];
-  typedef int _g4_t_v8[8];
-  enum : size_t {
-    _g4_s0 = 128u,
-    _g4_s1 = (12u + sizeof(_g4_t_v6)) > _g4_s0 ? (12u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (24u + sizeof(_g4_t_v7)) > _g4_s1 ? (24u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (25u + sizeof(_g4_t_v8)) > _g4_s2 ? (25u + sizeof(_g4_t_v8)) : _g4_s2
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s3];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 24u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 25u);
+  char v6;
+  char v7;
+  int v8 = 0;
 
-  v8[0] = 0;
-  if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, v8, 65542) == -2 )
+  if ( G4_VCALL<int>(AndroidOS_JavaVM, 24, &v8, 65542) == -2 )
   {
-    G4_VCALL<void>(AndroidOS_JavaVM, 16, v8, 0);
+    G4_VCALL<void>(AndroidOS_JavaVM, 16, &v8, 0);
     v6 = 1;
   }
   else
@@ -466,15 +444,15 @@ DataSharingGangstar::Self * DataSharingGangstar::getSharedValue(DataSharingGangs
   }
   v2 = DataSharingGangstar::charToString(a2);
   v3 = JNIEnv::CallStaticObjectMethod(
-         v8[0],
+         v8,
          DataSharingGangstar::mClassGLGame,
          DataSharingGangstar::mGetSharedValue,
          v2);
-  G4_VCALL<void>(v8[0], 92, v2);
-  v4 = (char *)G4_VCALL<int>(v8[0], 676, v3, 0);
-  g4_std::string::construct_from_cstr((int)(uintptr_t)self, v4, (int)(uintptr_t)v7);
-  G4_VCALL<void>(v8[0], 680, v3, v4);
-  G4_VCALL<void>(v8[0], 92, v3);
+  G4_VCALL<void>(v8, 92, v2);
+  v4 = (char *)G4_VCALL<int>(v8, 676, v3, 0);
+  g4_std::string::construct_from_cstr((int)(uintptr_t)self, v4, (int)(uintptr_t)&v7);
+  G4_VCALL<void>(v8, 680, v3, v4);
+  G4_VCALL<void>(v8, 92, v3);
   if ( v6 != 0 )
     G4_VCALL<void>(AndroidOS_JavaVM, 20);
   return self;
