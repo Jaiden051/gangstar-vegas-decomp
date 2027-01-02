@@ -304,22 +304,10 @@ int iap::Command::ProcessEvent(iap::Command::Self *self, const iap::Event::Self 
 {
   int Data;
   int v3;
-  typedef int _g4_t_v5;
-  typedef int _g4_t_v6;
-  typedef uint8_t _g4_t_v7[16];
-  typedef uint32_t _g4_t_v8[15];
-  enum : size_t {
-    _g4_s0 = 160u,
-    _g4_s1 = (12u + sizeof(_g4_t_v5)) > _g4_s0 ? (12u + sizeof(_g4_t_v5)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v6)) > _g4_s1 ? (12u + sizeof(_g4_t_v6)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_v7)) > _g4_s2 ? (16u + sizeof(_g4_t_v7)) : _g4_s2,
-    _g4_s4 = (32u + sizeof(_g4_t_v8)) > _g4_s3 ? (32u + sizeof(_g4_t_v8)) : _g4_s3
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s4];
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 12u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 12u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 16u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 32u);
+  int v5;
+  int v6;
+  alignas(8) uint8_t v7[16];
+  alignas(8) uint32_t v8[15];
 
   v5 = -2147483645;
   if ( iap::Command::IsValid(self) && iap::Command::IsRunning(self) )

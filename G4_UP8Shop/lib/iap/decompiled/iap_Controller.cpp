@@ -207,67 +207,43 @@ int iap::Controller::ExecuteCommand(iap::Controller::Self *self, const char *a2,
   uint32_t *v29;
   void *v30;
   void *v31;
-  typedef int _g4_t_v33;
-  typedef int *_g4_t_v34;
-  typedef int _g4_t_Rule;
-  typedef uint32_t *_g4_t_v36;
-  typedef char *_g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef char *_g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef int _g4_t_v41;
-  typedef char *_g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef uint32_t *_g4_t_v44;
-  typedef uint32_t _g4_t_v45[4];
-  typedef int _g4_t_v46;
-  typedef uint32_t *_g4_t_v47[9];
-  typedef int _g4_t_v48;
-  typedef uint32_t _g4_t_v49[11];
-  typedef uint8_t _g4_t_v50[4];
-  typedef int _g4_t_v51;
-  enum : size_t {
-    _g4_s0 = 240u,
-    _g4_s1 = (0u + sizeof(_g4_t_v33)) > _g4_s0 ? (0u + sizeof(_g4_t_v33)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v34)) > _g4_s1 ? (8u + sizeof(_g4_t_v34)) : _g4_s1,
-    _g4_s3 = (16u + sizeof(_g4_t_Rule)) > _g4_s2 ? (16u + sizeof(_g4_t_Rule)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v36)) > _g4_s3 ? (16u + sizeof(_g4_t_v36)) : _g4_s3,
-    _g4_s5 = (20u + sizeof(_g4_t_v37)) > _g4_s4 ? (20u + sizeof(_g4_t_v37)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v38)) > _g4_s5 ? (20u + sizeof(_g4_t_v38)) : _g4_s5,
-    _g4_s7 = (24u + sizeof(_g4_t_v39)) > _g4_s6 ? (24u + sizeof(_g4_t_v39)) : _g4_s6,
-    _g4_s8 = (24u + sizeof(_g4_t_v40)) > _g4_s7 ? (24u + sizeof(_g4_t_v40)) : _g4_s7,
-    _g4_s9 = (24u + sizeof(_g4_t_v41)) > _g4_s8 ? (24u + sizeof(_g4_t_v41)) : _g4_s8,
-    _g4_s10 = (28u + sizeof(_g4_t_v42)) > _g4_s9 ? (28u + sizeof(_g4_t_v42)) : _g4_s9,
-    _g4_s11 = (28u + sizeof(_g4_t_v43)) > _g4_s10 ? (28u + sizeof(_g4_t_v43)) : _g4_s10,
-    _g4_s12 = (28u + sizeof(_g4_t_v44)) > _g4_s11 ? (28u + sizeof(_g4_t_v44)) : _g4_s11,
-    _g4_s13 = (48u + sizeof(_g4_t_v45)) > _g4_s12 ? (48u + sizeof(_g4_t_v45)) : _g4_s12,
-    _g4_s14 = (64u + sizeof(_g4_t_v46)) > _g4_s13 ? (64u + sizeof(_g4_t_v46)) : _g4_s13,
-    _g4_s15 = (68u + sizeof(_g4_t_v47)) > _g4_s14 ? (68u + sizeof(_g4_t_v47)) : _g4_s14,
-    _g4_s16 = (104u + sizeof(_g4_t_v48)) > _g4_s15 ? (104u + sizeof(_g4_t_v48)) : _g4_s15,
-    _g4_s17 = (108u + sizeof(_g4_t_v49)) > _g4_s16 ? (108u + sizeof(_g4_t_v49)) : _g4_s16,
-    _g4_s18 = (152u + sizeof(_g4_t_v50)) > _g4_s17 ? (152u + sizeof(_g4_t_v50)) : _g4_s17,
-    _g4_s19 = (156u + sizeof(_g4_t_v51)) > _g4_s18 ? (156u + sizeof(_g4_t_v51)) : _g4_s18
+  int v33;
+  int *v34;
+  int Rule;
+  uint32_t *v36;
+  char *v37;
+  int v38;
+  char *v39;
+  int v40;
+  int v41;
+  char *v42;
+  int v43;
+  uint32_t *v44;
+  alignas(4) uint32_t v45[4];
+  struct alignas(4) RuleSetStorage {
+    int v46;
+    uint32_t *v47[9];
   };
-  alignas(16) uint8_t _g4_sf[_g4_s19];
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 0u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 8u);
-  _g4_t_Rule &Rule = *reinterpret_cast<_g4_t_Rule *>(_g4_sf + 16u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 16u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 20u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 20u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 24u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 24u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 24u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 28u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 28u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 28u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 48u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 64u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 68u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 104u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 108u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 152u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 156u);
+  static_assert(sizeof(RuleSetStorage) == 40, "iap::RuleSet storage must be 40 bytes");
+  static_assert(offsetof(RuleSetStorage, v47) == 4, "iap::RuleSet tree must be at +4");
+  RuleSetStorage ruleSetStorage;
+  int &v46 = ruleSetStorage.v46;
+  uint32_t *(&v47)[9] = ruleSetStorage.v47;
+  struct alignas(4) CommandStorage {
+    int v48;
+    uint32_t v49[11];
+    uint8_t v50[4];
+    int v51;
+  };
+  static_assert(sizeof(CommandStorage) == 56, "iap::Command storage must be 56 bytes");
+  static_assert(offsetof(CommandStorage, v49) == 4, "Command v49 must be at +4");
+  static_assert(offsetof(CommandStorage, v50) == 48, "Command v50 must be at +48");
+  static_assert(offsetof(CommandStorage, v51) == 52, "Command v51 must be at +52");
+  CommandStorage commandStorage;
+  int &v48 = commandStorage.v48;
+  uint32_t (&v49)[11] = commandStorage.v49;
+  uint8_t (&v50)[4] = commandStorage.v50;
+  int &v51 = commandStorage.v51;
 
   if ( a2 == nullptr )
     return -2147483646;

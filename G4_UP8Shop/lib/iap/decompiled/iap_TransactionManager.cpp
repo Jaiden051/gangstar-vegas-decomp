@@ -878,124 +878,106 @@ int iap::TransactionManager::PopTransaction(iap::TransactionManager::Self *self,
   uint32_t *v16;
   uint32_t *v17;
   uint32_t *v18;
-  typedef int _g4_t_v20;
-  typedef glwebtools::Self *_g4_t_v21;
-  typedef volatile int32_t *_g4_t_v22;
-  typedef glwebtools::Mutex::Self *_g4_t_v23;
-  typedef char *_g4_t_v24;
-  typedef char *_g4_t_v25;
-  typedef char *_g4_t_v26;
-  typedef volatile int32_t *_g4_t_v27;
-  typedef uint32_t (**_g4_t_v28)(iap::iABAndroidItemV1::Self *, const glwebtools::JsonReader::Self *);
-  typedef uint32_t *_g4_t_v29;
-  typedef char _g4_t_v30;
-  typedef uint32_t *_g4_t_v31;
-  typedef char _g4_t_v32;
-  typedef uint32_t *_g4_t_v33;
-  typedef char _g4_t_v34;
-  typedef uint32_t *_g4_t_v35;
-  typedef char _g4_t_v36;
-  typedef uint32_t *_g4_t_v37;
-  typedef char _g4_t_v38;
-  typedef uint32_t *_g4_t_v39;
-  typedef char _g4_t_v40;
-  typedef uint32_t *_g4_t_v41;
-  typedef char _g4_t_v42;
-  typedef uint32_t *_g4_t_v43;
-  typedef char _g4_t_v44;
-  typedef int _g4_t_v45;
-  typedef char _g4_t_v46;
-  typedef char _g4_t_v47;
-  typedef char _g4_t_v48;
-  typedef char *_g4_t_v49;
-  typedef char *_g4_t_v50;
-  typedef int _g4_t_v51;
-  typedef int _g4_t_v52;
-  typedef int _g4_t_v53;
-  typedef uint32_t *_g4_t_v54;
-  typedef int *_g4_t_v55;
-  typedef int *_g4_t_v56;
-  typedef int _g4_t_v57;
-  enum : size_t {
-    _g4_s0 = 256u,
-    _g4_s1 = (0u + sizeof(_g4_t_v20)) > _g4_s0 ? (0u + sizeof(_g4_t_v20)) : _g4_s0,
-    _g4_s2 = (0u + sizeof(_g4_t_v21)) > _g4_s1 ? (0u + sizeof(_g4_t_v21)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v22)) > _g4_s2 ? (4u + sizeof(_g4_t_v22)) : _g4_s2,
-    _g4_s4 = (20u + sizeof(_g4_t_v23)) > _g4_s3 ? (20u + sizeof(_g4_t_v23)) : _g4_s3,
-    _g4_s5 = (24u + sizeof(_g4_t_v24)) > _g4_s4 ? (24u + sizeof(_g4_t_v24)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v25)) > _g4_s5 ? (28u + sizeof(_g4_t_v25)) : _g4_s5,
-    _g4_s7 = (32u + sizeof(_g4_t_v26)) > _g4_s6 ? (32u + sizeof(_g4_t_v26)) : _g4_s6,
-    _g4_s8 = (48u + sizeof(_g4_t_v27)) > _g4_s7 ? (48u + sizeof(_g4_t_v27)) : _g4_s7,
-    _g4_s9 = (52u + sizeof(_g4_t_v28)) > _g4_s8 ? (52u + sizeof(_g4_t_v28)) : _g4_s8,
-    _g4_s10 = (56u + sizeof(_g4_t_v29)) > _g4_s9 ? (56u + sizeof(_g4_t_v29)) : _g4_s9,
-    _g4_s11 = (62u + sizeof(_g4_t_v30)) > _g4_s10 ? (62u + sizeof(_g4_t_v30)) : _g4_s10,
-    _g4_s12 = (64u + sizeof(_g4_t_v31)) > _g4_s11 ? (64u + sizeof(_g4_t_v31)) : _g4_s11,
-    _g4_s13 = (70u + sizeof(_g4_t_v32)) > _g4_s12 ? (70u + sizeof(_g4_t_v32)) : _g4_s12,
-    _g4_s14 = (72u + sizeof(_g4_t_v33)) > _g4_s13 ? (72u + sizeof(_g4_t_v33)) : _g4_s13,
-    _g4_s15 = (78u + sizeof(_g4_t_v34)) > _g4_s14 ? (78u + sizeof(_g4_t_v34)) : _g4_s14,
-    _g4_s16 = (80u + sizeof(_g4_t_v35)) > _g4_s15 ? (80u + sizeof(_g4_t_v35)) : _g4_s15,
-    _g4_s17 = (86u + sizeof(_g4_t_v36)) > _g4_s16 ? (86u + sizeof(_g4_t_v36)) : _g4_s16,
-    _g4_s18 = (88u + sizeof(_g4_t_v37)) > _g4_s17 ? (88u + sizeof(_g4_t_v37)) : _g4_s17,
-    _g4_s19 = (94u + sizeof(_g4_t_v38)) > _g4_s18 ? (94u + sizeof(_g4_t_v38)) : _g4_s18,
-    _g4_s20 = (96u + sizeof(_g4_t_v39)) > _g4_s19 ? (96u + sizeof(_g4_t_v39)) : _g4_s19,
-    _g4_s21 = (102u + sizeof(_g4_t_v40)) > _g4_s20 ? (102u + sizeof(_g4_t_v40)) : _g4_s20,
-    _g4_s22 = (104u + sizeof(_g4_t_v41)) > _g4_s21 ? (104u + sizeof(_g4_t_v41)) : _g4_s21,
-    _g4_s23 = (110u + sizeof(_g4_t_v42)) > _g4_s22 ? (110u + sizeof(_g4_t_v42)) : _g4_s22,
-    _g4_s24 = (112u + sizeof(_g4_t_v43)) > _g4_s23 ? (112u + sizeof(_g4_t_v43)) : _g4_s23,
-    _g4_s25 = (118u + sizeof(_g4_t_v44)) > _g4_s24 ? (118u + sizeof(_g4_t_v44)) : _g4_s24,
-    _g4_s26 = (120u + sizeof(_g4_t_v45)) > _g4_s25 ? (120u + sizeof(_g4_t_v45)) : _g4_s25,
-    _g4_s27 = (126u + sizeof(_g4_t_v46)) > _g4_s26 ? (126u + sizeof(_g4_t_v46)) : _g4_s26,
-    _g4_s28 = (134u + sizeof(_g4_t_v47)) > _g4_s27 ? (134u + sizeof(_g4_t_v47)) : _g4_s27,
-    _g4_s29 = (142u + sizeof(_g4_t_v48)) > _g4_s28 ? (142u + sizeof(_g4_t_v48)) : _g4_s28,
-    _g4_s30 = (144u + sizeof(_g4_t_v49)) > _g4_s29 ? (144u + sizeof(_g4_t_v49)) : _g4_s29,
-    _g4_s31 = (148u + sizeof(_g4_t_v50)) > _g4_s30 ? (148u + sizeof(_g4_t_v50)) : _g4_s30,
-    _g4_s32 = (152u + sizeof(_g4_t_v51)) > _g4_s31 ? (152u + sizeof(_g4_t_v51)) : _g4_s31,
-    _g4_s33 = (156u + sizeof(_g4_t_v52)) > _g4_s32 ? (156u + sizeof(_g4_t_v52)) : _g4_s32,
-    _g4_s34 = (160u + sizeof(_g4_t_v53)) > _g4_s33 ? (160u + sizeof(_g4_t_v53)) : _g4_s33,
-    _g4_s35 = (164u + sizeof(_g4_t_v54)) > _g4_s34 ? (164u + sizeof(_g4_t_v54)) : _g4_s34,
-    _g4_s36 = (168u + sizeof(_g4_t_v55)) > _g4_s35 ? (168u + sizeof(_g4_t_v55)) : _g4_s35,
-    _g4_s37 = (172u + sizeof(_g4_t_v56)) > _g4_s36 ? (172u + sizeof(_g4_t_v56)) : _g4_s36,
-    _g4_s38 = (176u + sizeof(_g4_t_v57)) > _g4_s37 ? (176u + sizeof(_g4_t_v57)) : _g4_s37
+  int v20;
+  glwebtools::Self *v21;
+  volatile int32_t *v22;
+  glwebtools::Mutex::Self *v23;
+  char *v24;
+  char *v25;
+  char *v26;
+  volatile int32_t *v27;
+  struct alignas(4) IabAndroidItemV1Storage {
+    uint32_t (**v28)(iap::iABAndroidItemV1::Self *, const glwebtools::JsonReader::Self *);
+    uint32_t *v29;
+    uint16_t pad_08;
+    char v30;
+    uint8_t pad_0b;
+    uint32_t *v31;
+    uint16_t pad_10;
+    char v32;
+    uint8_t pad_13;
+    uint32_t *v33;
+    uint16_t pad_18;
+    char v34;
+    uint8_t pad_1b;
+    uint32_t *v35;
+    uint16_t pad_20;
+    char v36;
+    uint8_t pad_23;
+    uint32_t *v37;
+    uint16_t pad_28;
+    char v38;
+    uint8_t pad_2b;
+    uint32_t *v39;
+    uint16_t pad_30;
+    char v40;
+    uint8_t pad_33;
+    uint32_t *v41;
+    uint16_t pad_38;
+    char v42;
+    uint8_t pad_3b;
+    uint32_t *v43;
+    uint16_t pad_40;
+    char v44;
+    uint8_t pad_43;
+    int v45;
+    uint16_t pad_48;
+    char v46;
+    uint8_t pad_4b[7];
+    char v47;
+    uint8_t pad_53[7];
+    char v48;
+    uint8_t pad_5b;
+    char *v49;
+    char *v50;
+    int v51;
+    int v52;
+    int v53;
+    uint32_t *v54;
+    int *v55;
+    int *v56;
+    int v57;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s38];
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 0u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 0u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 4u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 20u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 24u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 28u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 32u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 48u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 52u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 56u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 62u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 64u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 70u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 72u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 78u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 80u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 86u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 88u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 94u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 96u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 102u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 104u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 110u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 112u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 118u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 120u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 126u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 134u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 142u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 144u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 148u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 152u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 156u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 160u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 164u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 168u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 172u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 176u);
+  static_assert(sizeof(IabAndroidItemV1Storage) == 128, "iap::iABAndroidItemV1 must be 128 bytes");
+  static_assert(offsetof(IabAndroidItemV1Storage, v30) == 10, "v30 offset");
+  static_assert(offsetof(IabAndroidItemV1Storage, v45) == 68, "v45 offset");
+  static_assert(offsetof(IabAndroidItemV1Storage, v46) == 74, "v46 offset");
+  static_assert(offsetof(IabAndroidItemV1Storage, v47) == 82, "v47 offset");
+  static_assert(offsetof(IabAndroidItemV1Storage, v48) == 90, "v48 offset");
+  static_assert(offsetof(IabAndroidItemV1Storage, v49) == 92, "v49 offset");
+  static_assert(offsetof(IabAndroidItemV1Storage, v52) == 104, "v52 offset");
+  static_assert(offsetof(IabAndroidItemV1Storage, v57) == 124, "v57 offset");
+  IabAndroidItemV1Storage itemStorage;
+  auto &v28 = itemStorage.v28;
+  auto &v29 = itemStorage.v29;
+  auto &v30 = itemStorage.v30;
+  auto &v31 = itemStorage.v31;
+  auto &v32 = itemStorage.v32;
+  auto &v33 = itemStorage.v33;
+  auto &v34 = itemStorage.v34;
+  auto &v35 = itemStorage.v35;
+  auto &v36 = itemStorage.v36;
+  auto &v37 = itemStorage.v37;
+  auto &v38 = itemStorage.v38;
+  auto &v39 = itemStorage.v39;
+  auto &v40 = itemStorage.v40;
+  auto &v41 = itemStorage.v41;
+  auto &v42 = itemStorage.v42;
+  auto &v43 = itemStorage.v43;
+  auto &v44 = itemStorage.v44;
+  auto &v45 = itemStorage.v45;
+  auto &v46 = itemStorage.v46;
+  auto &v47 = itemStorage.v47;
+  auto &v48 = itemStorage.v48;
+  auto &v49 = itemStorage.v49;
+  auto &v50 = itemStorage.v50;
+  auto &v51 = itemStorage.v51;
+  auto &v52 = itemStorage.v52;
+  auto &v53 = itemStorage.v53;
+  auto &v54 = itemStorage.v54;
+  auto &v55 = itemStorage.v55;
+  auto &v56 = itemStorage.v56;
+  auto &v57 = itemStorage.v57;
 
   v23 = *((glwebtools::Mutex::Self **)self + 1);
   glwebtools::Mutex::Lock(v23);

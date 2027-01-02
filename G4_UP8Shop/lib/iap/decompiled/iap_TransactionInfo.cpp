@@ -90,64 +90,51 @@ int iap::TransactionInfo::GetSecondSinceTimeStamp(void **self)
 {
   time_t CurrentTimestamp;
   int v2;
-  typedef int _g4_t_v4;
-  typedef int _g4_t_v5;
-  typedef void *_g4_t_v6;
-  typedef uint16_t _g4_t_v7[3];
-  typedef int (**_g4_t_v8)(int);
-  typedef int _g4_t_v9;
-  typedef int (**_g4_t_v10)(int);
-  typedef uint32_t _g4_t_v11[7];
-  typedef char _g4_t_v12[4];
-  typedef int _g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef uint32_t _g4_t_v15[29];
-  typedef char _g4_t_v16;
-  typedef char _g4_t_v17;
-  typedef int _g4_t_v18;
-  typedef int _g4_t_v19;
-  typedef int _g4_t_v20;
-  typedef int _g4_t_v21;
-  enum : size_t {
-    _g4_s0 = 336u,
-    _g4_s1 = (4u + sizeof(_g4_t_v4)) > _g4_s0 ? (4u + sizeof(_g4_t_v4)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v5)) > _g4_s1 ? (4u + sizeof(_g4_t_v5)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v6)) > _g4_s2 ? (8u + sizeof(_g4_t_v6)) : _g4_s2,
-    _g4_s4 = (46u + sizeof(_g4_t_v7)) > _g4_s3 ? (46u + sizeof(_g4_t_v7)) : _g4_s3,
-    _g4_s5 = (52u + sizeof(_g4_t_v8)) > _g4_s4 ? (52u + sizeof(_g4_t_v8)) : _g4_s4,
-    _g4_s6 = (56u + sizeof(_g4_t_v9)) > _g4_s5 ? (56u + sizeof(_g4_t_v9)) : _g4_s5,
-    _g4_s7 = (60u + sizeof(_g4_t_v10)) > _g4_s6 ? (60u + sizeof(_g4_t_v10)) : _g4_s6,
-    _g4_s8 = (64u + sizeof(_g4_t_v11)) > _g4_s7 ? (64u + sizeof(_g4_t_v11)) : _g4_s7,
-    _g4_s9 = (92u + sizeof(_g4_t_v12)) > _g4_s8 ? (92u + sizeof(_g4_t_v12)) : _g4_s8,
-    _g4_s10 = (96u + sizeof(_g4_t_v13)) > _g4_s9 ? (96u + sizeof(_g4_t_v13)) : _g4_s9,
-    _g4_s11 = (100u + sizeof(_g4_t_v14)) > _g4_s10 ? (100u + sizeof(_g4_t_v14)) : _g4_s10,
-    _g4_s12 = (104u + sizeof(_g4_t_v15)) > _g4_s11 ? (104u + sizeof(_g4_t_v15)) : _g4_s11,
-    _g4_s13 = (220u + sizeof(_g4_t_v16)) > _g4_s12 ? (220u + sizeof(_g4_t_v16)) : _g4_s12,
-    _g4_s14 = (221u + sizeof(_g4_t_v17)) > _g4_s13 ? (221u + sizeof(_g4_t_v17)) : _g4_s13,
-    _g4_s15 = (224u + sizeof(_g4_t_v18)) > _g4_s14 ? (224u + sizeof(_g4_t_v18)) : _g4_s14,
-    _g4_s16 = (228u + sizeof(_g4_t_v19)) > _g4_s15 ? (228u + sizeof(_g4_t_v19)) : _g4_s15,
-    _g4_s17 = (232u + sizeof(_g4_t_v20)) > _g4_s16 ? (232u + sizeof(_g4_t_v20)) : _g4_s16,
-    _g4_s18 = (236u + sizeof(_g4_t_v21)) > _g4_s17 ? (236u + sizeof(_g4_t_v21)) : _g4_s17
+  int v4;
+  int v5;
+  void *v6;
+  char allocDummy;
+  uint32_t parsedTs;
+  struct alignas(4) StringStreamStorage {
+    int (**v8)(int);
+    int v9;
+    int (**v10)(int);
+    uint32_t v11[7];
+    char v12[4];
+    int v13;
+    int v14;
+    uint32_t v15[29];
+    char v16;
+    char v17;
+    uint16_t pad_aa;
+    int v18;
+    int v19;
+    int v20;
+    int v21;
   };
-  alignas(16) uint8_t _g4_sf[_g4_s18];
-  _g4_t_v4 &v4 = *reinterpret_cast<_g4_t_v4 *>(_g4_sf + 4u);
-  _g4_t_v5 &v5 = *reinterpret_cast<_g4_t_v5 *>(_g4_sf + 4u);
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 8u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 46u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 52u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 56u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 60u);
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 64u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 92u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 96u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 100u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 104u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 220u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 221u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 224u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 228u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 232u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 236u);
+  static_assert(sizeof(StringStreamStorage) == 188, "stringstream storage must be 188 bytes");
+  static_assert(offsetof(StringStreamStorage, v10) == 8, "v10 offset");
+  static_assert(offsetof(StringStreamStorage, v11) == 12, "v11 offset");
+  static_assert(offsetof(StringStreamStorage, v12) == 40, "v12 offset");
+  static_assert(offsetof(StringStreamStorage, v15) == 52, "v15 offset");
+  static_assert(offsetof(StringStreamStorage, v16) == 168, "v16 offset");
+  static_assert(offsetof(StringStreamStorage, v18) == 172, "v18 offset");
+  static_assert(offsetof(StringStreamStorage, v21) == 184, "v21 offset");
+  StringStreamStorage ss;
+  auto &v8 = ss.v8;
+  auto &v9 = ss.v9;
+  auto &v10 = ss.v10;
+  auto &v11 = ss.v11;
+  auto &v12 = ss.v12;
+  auto &v13 = ss.v13;
+  auto &v14 = ss.v14;
+  auto &v15 = ss.v15;
+  auto &v16 = ss.v16;
+  auto &v17 = ss.v17;
+  auto &v18 = ss.v18;
+  auto &v19 = ss.v19;
+  auto &v20 = ss.v20;
+  auto &v21 = ss.v21;
 
   sub_1900810(v15);
   v15[28] = 0;
@@ -175,16 +162,16 @@ int iap::TransactionInfo::GetSecondSinceTimeStamp(void **self)
   sub_1903A70(v12);
   v13 = 0;
   v11[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-  sub_193A970((int)(uintptr_t)(&v14), *(self + 6), *((uint32_t *)*(self + 6) - 3), (int)(uintptr_t)(v7));
+  sub_193A970((int)(uintptr_t)(&v14), *(self + 6), *((uint32_t *)*(self + 6) - 3), (int)(uintptr_t)(&allocDummy));
   v13 = 24;
   sub_1931CD0(v11, v14, 0, 0);
   sub_19119D0(v15, v11);
-  sub_19153C0(&v8, &v7[1]);
+  sub_19153C0(&v8, &parsedTs);
   CurrentTimestamp = glwebtools::Time::GetCurrentTimestamp();
   v8 = (int (**)(int))(uintptr_t)(&off_20AAFEC);
   v15[0] = (uint32_t)(uintptr_t)(&off_20AB014);
   v11[0] = (uint32_t)(uintptr_t)(&off_20AADA8);
-  v2 = CurrentTimestamp - *(uint32_t *)&v7[1];
+  v2 = CurrentTimestamp - parsedTs;
   v10 = (int (**)(int))(uintptr_t)(((uint32_t)(uintptr_t)&off_20AB000));
   v6 = (void *)(v14 - 12);
   if ( (uint32_t *)(v14 - 12) != dword_213B808
@@ -711,79 +698,50 @@ int iap::TransactionInfo::UpdateTimeStamp(iap::TransactionInfo::Self *self)
   size_t *v2;
   uint32_t *v3;
   uint32_t *v4;
-  typedef uint32_t *_g4_t_v6;
-  typedef uint8_t *_g4_t_v7;
-  typedef size_t *_g4_t_v8;
-  typedef size_t *_g4_t_v9;
-  typedef size_t _g4_t_v10;
-  typedef time_t _g4_t_CurrentTimestamp;
-  typedef size_t _g4_t_v12;
-  typedef uint32_t *_g4_t_v13;
-  typedef uint8_t *_g4_t_v14;
-  typedef uint32_t *_g4_t_v15;
-  typedef uint32_t *_g4_t_v16;
-  typedef uint32_t *_g4_t_v17;
-  typedef int (**_g4_t_v18)(int);
-  typedef int _g4_t_v19;
-  typedef int (**_g4_t_v20)(int);
-  typedef uint32_t _g4_t_v21[3];
-  typedef uint8_t *_g4_t_v22;
-  typedef uint8_t *_g4_t_v23;
-  typedef uint8_t *_g4_t_v24;
-  typedef int _g4_t_v25;
-  typedef uint32_t _g4_t_v26[2];
-  typedef uint32_t *_g4_t_v27;
-  typedef uint32_t _g4_t_v28[38];
-  enum : size_t {
-    _g4_s0 = 320u,
-    _g4_s1 = (0u + sizeof(_g4_t_v6)) > _g4_s0 ? (0u + sizeof(_g4_t_v6)) : _g4_s0,
-    _g4_s2 = (4u + sizeof(_g4_t_v7)) > _g4_s1 ? (4u + sizeof(_g4_t_v7)) : _g4_s1,
-    _g4_s3 = (4u + sizeof(_g4_t_v8)) > _g4_s2 ? (4u + sizeof(_g4_t_v8)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v9)) > _g4_s3 ? (8u + sizeof(_g4_t_v9)) : _g4_s3,
-    _g4_s5 = (8u + sizeof(_g4_t_v10)) > _g4_s4 ? (8u + sizeof(_g4_t_v10)) : _g4_s4,
-    _g4_s6 = (12u + sizeof(_g4_t_CurrentTimestamp)) > _g4_s5 ? (12u + sizeof(_g4_t_CurrentTimestamp)) : _g4_s5,
-    _g4_s7 = (12u + sizeof(_g4_t_v12)) > _g4_s6 ? (12u + sizeof(_g4_t_v12)) : _g4_s6,
-    _g4_s8 = (12u + sizeof(_g4_t_v13)) > _g4_s7 ? (12u + sizeof(_g4_t_v13)) : _g4_s7,
-    _g4_s9 = (12u + sizeof(_g4_t_v14)) > _g4_s8 ? (12u + sizeof(_g4_t_v14)) : _g4_s8,
-    _g4_s10 = (36u + sizeof(_g4_t_v15)) > _g4_s9 ? (36u + sizeof(_g4_t_v15)) : _g4_s9,
-    _g4_s11 = (40u + sizeof(_g4_t_v16)) > _g4_s10 ? (40u + sizeof(_g4_t_v16)) : _g4_s10,
-    _g4_s12 = (44u + sizeof(_g4_t_v17)) > _g4_s11 ? (44u + sizeof(_g4_t_v17)) : _g4_s11,
-    _g4_s13 = (48u + sizeof(_g4_t_v18)) > _g4_s12 ? (48u + sizeof(_g4_t_v18)) : _g4_s12,
-    _g4_s14 = (52u + sizeof(_g4_t_v19)) > _g4_s13 ? (52u + sizeof(_g4_t_v19)) : _g4_s13,
-    _g4_s15 = (56u + sizeof(_g4_t_v20)) > _g4_s14 ? (56u + sizeof(_g4_t_v20)) : _g4_s14,
-    _g4_s16 = (60u + sizeof(_g4_t_v21)) > _g4_s15 ? (60u + sizeof(_g4_t_v21)) : _g4_s15,
-    _g4_s17 = (72u + sizeof(_g4_t_v22)) > _g4_s16 ? (72u + sizeof(_g4_t_v22)) : _g4_s16,
-    _g4_s18 = (76u + sizeof(_g4_t_v23)) > _g4_s17 ? (76u + sizeof(_g4_t_v23)) : _g4_s17,
-    _g4_s19 = (80u + sizeof(_g4_t_v24)) > _g4_s18 ? (80u + sizeof(_g4_t_v24)) : _g4_s18,
-    _g4_s20 = (84u + sizeof(_g4_t_v25)) > _g4_s19 ? (84u + sizeof(_g4_t_v25)) : _g4_s19,
-    _g4_s21 = (88u + sizeof(_g4_t_v26)) > _g4_s20 ? (88u + sizeof(_g4_t_v26)) : _g4_s20,
-    _g4_s22 = (96u + sizeof(_g4_t_v27)) > _g4_s21 ? (96u + sizeof(_g4_t_v27)) : _g4_s21,
-    _g4_s23 = (100u + sizeof(_g4_t_v28)) > _g4_s22 ? (100u + sizeof(_g4_t_v28)) : _g4_s22
+  uint32_t *v6;
+  uint8_t *v7;
+  size_t *v8;
+  size_t *v9;
+  size_t v10;
+  time_t CurrentTimestamp;
+  size_t v12;
+  uint32_t *v13;
+  uint8_t *v14;
+  uint32_t *v15;
+  uint32_t *v16;
+  uint32_t *v17;
+  struct alignas(4) StringStreamStorage {
+    int (**v18)(int);
+    int v19;
+    int (**v20)(int);
+    uint32_t v21[3];
+    uint8_t *v22;
+    uint8_t *v23;
+    uint8_t *v24;
+    int v25;
+    uint32_t v26[2];
+    uint32_t *v27;
+    uint32_t v28[38];
   };
-  alignas(16) uint8_t _g4_sf[_g4_s23];
-  _g4_t_v6 &v6 = *reinterpret_cast<_g4_t_v6 *>(_g4_sf + 0u);
-  _g4_t_v7 &v7 = *reinterpret_cast<_g4_t_v7 *>(_g4_sf + 4u);
-  _g4_t_v8 &v8 = *reinterpret_cast<_g4_t_v8 *>(_g4_sf + 4u);
-  _g4_t_v9 &v9 = *reinterpret_cast<_g4_t_v9 *>(_g4_sf + 8u);
-  _g4_t_v10 &v10 = *reinterpret_cast<_g4_t_v10 *>(_g4_sf + 8u);
-  _g4_t_CurrentTimestamp &CurrentTimestamp = *reinterpret_cast<_g4_t_CurrentTimestamp *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 12u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 36u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 40u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 44u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 48u);
-  _g4_t_v19 &v19 = *reinterpret_cast<_g4_t_v19 *>(_g4_sf + 52u);
-  _g4_t_v20 &v20 = *reinterpret_cast<_g4_t_v20 *>(_g4_sf + 56u);
-  _g4_t_v21 &v21 = *reinterpret_cast<_g4_t_v21 *>(_g4_sf + 60u);
-  _g4_t_v22 &v22 = *reinterpret_cast<_g4_t_v22 *>(_g4_sf + 72u);
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 76u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 80u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 84u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 88u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 96u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 100u);
+  static_assert(sizeof(StringStreamStorage) == 204, "stringstream storage must be 204 bytes");
+  static_assert(offsetof(StringStreamStorage, v20) == 8, "v20 offset");
+  static_assert(offsetof(StringStreamStorage, v21) == 12, "v21 offset");
+  static_assert(offsetof(StringStreamStorage, v22) == 24, "v22 offset");
+  static_assert(offsetof(StringStreamStorage, v26) == 40, "v26 offset");
+  static_assert(offsetof(StringStreamStorage, v27) == 48, "v27 offset");
+  static_assert(offsetof(StringStreamStorage, v28) == 52, "v28 offset");
+  StringStreamStorage ss;
+  auto &v18 = ss.v18;
+  auto &v19 = ss.v19;
+  auto &v20 = ss.v20;
+  auto &v21 = ss.v21;
+  auto &v22 = ss.v22;
+  auto &v23 = ss.v23;
+  auto &v24 = ss.v24;
+  auto &v25 = ss.v25;
+  auto &v26 = ss.v26;
+  auto &v27 = ss.v27;
+  auto &v28 = ss.v28;
 
   CurrentTimestamp = glwebtools::Time::GetCurrentTimestamp();
   sub_1900810(v28);

@@ -116,123 +116,43 @@ char * iap::TransactionInfoLegacy::read(long double a1, iap::TransactionInfoLega
   const glwebtools::Json::Value::Self *v27;
   char *v28;
   int v29;
-  typedef char *_g4_t_v30;
-  typedef char *_g4_t_v31;
-  typedef char *_g4_t_v32;
-  typedef char *_g4_t_v33;
-  typedef glwebtools::Self *_g4_t_v34;
-  typedef char *_g4_t_v35;
-  typedef char *_g4_t_v36;
-  typedef char *_g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef int _g4_t_v39;
-  typedef int _g4_t_v40;
-  typedef int _g4_t_v41[3];
-  typedef int _g4_t_v42;
-  typedef int _g4_t_v43;
-  typedef char *_g4_t_v44;
-  typedef int _g4_t_v45;
-  typedef char *_g4_t_v46;
-  typedef int _g4_t_v47;
-  typedef char *_g4_t_v48;
-  typedef int _g4_t_v49;
-  typedef char *_g4_t_v50;
-  typedef int _g4_t_v51;
-  typedef char *_g4_t_v52;
-  typedef int _g4_t_v53;
-  typedef char *_g4_t_v54;
-  typedef int _g4_t_v55;
-  typedef char *_g4_t_v56;
-  typedef int _g4_t_v57;
-  typedef char *_g4_t_v58;
-  typedef int _g4_t_v59;
-  typedef char *_g4_t_v60;
-  typedef int _g4_t_v61;
-  typedef char *_g4_t_v62;
-  typedef uint8_t _g4_t_v63[16];
-  typedef char *_g4_t_v64[4];
-  typedef char *_g4_t_v65[12];
-  typedef char *_g4_t_v66[3];
-  enum : size_t {
-    _g4_s0 = 416u,
-    _g4_s1 = (8u + sizeof(_g4_t_v30)) > _g4_s0 ? (8u + sizeof(_g4_t_v30)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v31)) > _g4_s1 ? (8u + sizeof(_g4_t_v31)) : _g4_s1,
-    _g4_s3 = (8u + sizeof(_g4_t_v32)) > _g4_s2 ? (8u + sizeof(_g4_t_v32)) : _g4_s2,
-    _g4_s4 = (8u + sizeof(_g4_t_v33)) > _g4_s3 ? (8u + sizeof(_g4_t_v33)) : _g4_s3,
-    _g4_s5 = (12u + sizeof(_g4_t_v34)) > _g4_s4 ? (12u + sizeof(_g4_t_v34)) : _g4_s4,
-    _g4_s6 = (16u + sizeof(_g4_t_v35)) > _g4_s5 ? (16u + sizeof(_g4_t_v35)) : _g4_s5,
-    _g4_s7 = (16u + sizeof(_g4_t_v36)) > _g4_s6 ? (16u + sizeof(_g4_t_v36)) : _g4_s6,
-    _g4_s8 = (20u + sizeof(_g4_t_v37)) > _g4_s7 ? (20u + sizeof(_g4_t_v37)) : _g4_s7,
-    _g4_s9 = (28u + sizeof(_g4_t_v38)) > _g4_s8 ? (28u + sizeof(_g4_t_v38)) : _g4_s8,
-    _g4_s10 = (45u + sizeof(_g4_t_v39)) > _g4_s9 ? (45u + sizeof(_g4_t_v39)) : _g4_s9,
-    _g4_s11 = (48u + sizeof(_g4_t_v40)) > _g4_s10 ? (48u + sizeof(_g4_t_v40)) : _g4_s10,
-    _g4_s12 = (64u + sizeof(_g4_t_v41)) > _g4_s11 ? (64u + sizeof(_g4_t_v41)) : _g4_s11,
-    _g4_s13 = (76u + sizeof(_g4_t_v42)) > _g4_s12 ? (76u + sizeof(_g4_t_v42)) : _g4_s12,
-    _g4_s14 = (80u + sizeof(_g4_t_v43)) > _g4_s13 ? (80u + sizeof(_g4_t_v43)) : _g4_s13,
-    _g4_s15 = (84u + sizeof(_g4_t_v44)) > _g4_s14 ? (84u + sizeof(_g4_t_v44)) : _g4_s14,
-    _g4_s16 = (96u + sizeof(_g4_t_v45)) > _g4_s15 ? (96u + sizeof(_g4_t_v45)) : _g4_s15,
-    _g4_s17 = (100u + sizeof(_g4_t_v46)) > _g4_s16 ? (100u + sizeof(_g4_t_v46)) : _g4_s16,
-    _g4_s18 = (112u + sizeof(_g4_t_v47)) > _g4_s17 ? (112u + sizeof(_g4_t_v47)) : _g4_s17,
-    _g4_s19 = (116u + sizeof(_g4_t_v48)) > _g4_s18 ? (116u + sizeof(_g4_t_v48)) : _g4_s18,
-    _g4_s20 = (128u + sizeof(_g4_t_v49)) > _g4_s19 ? (128u + sizeof(_g4_t_v49)) : _g4_s19,
-    _g4_s21 = (132u + sizeof(_g4_t_v50)) > _g4_s20 ? (132u + sizeof(_g4_t_v50)) : _g4_s20,
-    _g4_s22 = (144u + sizeof(_g4_t_v51)) > _g4_s21 ? (144u + sizeof(_g4_t_v51)) : _g4_s21,
-    _g4_s23 = (148u + sizeof(_g4_t_v52)) > _g4_s22 ? (148u + sizeof(_g4_t_v52)) : _g4_s22,
-    _g4_s24 = (160u + sizeof(_g4_t_v53)) > _g4_s23 ? (160u + sizeof(_g4_t_v53)) : _g4_s23,
-    _g4_s25 = (164u + sizeof(_g4_t_v54)) > _g4_s24 ? (164u + sizeof(_g4_t_v54)) : _g4_s24,
-    _g4_s26 = (176u + sizeof(_g4_t_v55)) > _g4_s25 ? (176u + sizeof(_g4_t_v55)) : _g4_s25,
-    _g4_s27 = (180u + sizeof(_g4_t_v56)) > _g4_s26 ? (180u + sizeof(_g4_t_v56)) : _g4_s26,
-    _g4_s28 = (192u + sizeof(_g4_t_v57)) > _g4_s27 ? (192u + sizeof(_g4_t_v57)) : _g4_s27,
-    _g4_s29 = (196u + sizeof(_g4_t_v58)) > _g4_s28 ? (196u + sizeof(_g4_t_v58)) : _g4_s28,
-    _g4_s30 = (208u + sizeof(_g4_t_v59)) > _g4_s29 ? (208u + sizeof(_g4_t_v59)) : _g4_s29,
-    _g4_s31 = (212u + sizeof(_g4_t_v60)) > _g4_s30 ? (212u + sizeof(_g4_t_v60)) : _g4_s30,
-    _g4_s32 = (224u + sizeof(_g4_t_v61)) > _g4_s31 ? (224u + sizeof(_g4_t_v61)) : _g4_s31,
-    _g4_s33 = (228u + sizeof(_g4_t_v62)) > _g4_s32 ? (228u + sizeof(_g4_t_v62)) : _g4_s32,
-    _g4_s34 = (240u + sizeof(_g4_t_v63)) > _g4_s33 ? (240u + sizeof(_g4_t_v63)) : _g4_s33,
-    _g4_s35 = (256u + sizeof(_g4_t_v64)) > _g4_s34 ? (256u + sizeof(_g4_t_v64)) : _g4_s34,
-    _g4_s36 = (272u + sizeof(_g4_t_v65)) > _g4_s35 ? (272u + sizeof(_g4_t_v65)) : _g4_s35,
-    _g4_s37 = (320u + sizeof(_g4_t_v66)) > _g4_s36 ? (320u + sizeof(_g4_t_v66)) : _g4_s36
-  };
-  alignas(16) uint8_t _g4_sf[_g4_s37];
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 8u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 8u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 8u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 8u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 12u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 16u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 16u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 20u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 28u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 45u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 48u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 64u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 76u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 80u);
-  _g4_t_v44 &v44 = *reinterpret_cast<_g4_t_v44 *>(_g4_sf + 84u);
-  _g4_t_v45 &v45 = *reinterpret_cast<_g4_t_v45 *>(_g4_sf + 96u);
-  _g4_t_v46 &v46 = *reinterpret_cast<_g4_t_v46 *>(_g4_sf + 100u);
-  _g4_t_v47 &v47 = *reinterpret_cast<_g4_t_v47 *>(_g4_sf + 112u);
-  _g4_t_v48 &v48 = *reinterpret_cast<_g4_t_v48 *>(_g4_sf + 116u);
-  _g4_t_v49 &v49 = *reinterpret_cast<_g4_t_v49 *>(_g4_sf + 128u);
-  _g4_t_v50 &v50 = *reinterpret_cast<_g4_t_v50 *>(_g4_sf + 132u);
-  _g4_t_v51 &v51 = *reinterpret_cast<_g4_t_v51 *>(_g4_sf + 144u);
-  _g4_t_v52 &v52 = *reinterpret_cast<_g4_t_v52 *>(_g4_sf + 148u);
-  _g4_t_v53 &v53 = *reinterpret_cast<_g4_t_v53 *>(_g4_sf + 160u);
-  _g4_t_v54 &v54 = *reinterpret_cast<_g4_t_v54 *>(_g4_sf + 164u);
-  _g4_t_v55 &v55 = *reinterpret_cast<_g4_t_v55 *>(_g4_sf + 176u);
-  _g4_t_v56 &v56 = *reinterpret_cast<_g4_t_v56 *>(_g4_sf + 180u);
-  _g4_t_v57 &v57 = *reinterpret_cast<_g4_t_v57 *>(_g4_sf + 192u);
-  _g4_t_v58 &v58 = *reinterpret_cast<_g4_t_v58 *>(_g4_sf + 196u);
-  _g4_t_v59 &v59 = *reinterpret_cast<_g4_t_v59 *>(_g4_sf + 208u);
-  _g4_t_v60 &v60 = *reinterpret_cast<_g4_t_v60 *>(_g4_sf + 212u);
-  _g4_t_v61 &v61 = *reinterpret_cast<_g4_t_v61 *>(_g4_sf + 224u);
-  _g4_t_v62 &v62 = *reinterpret_cast<_g4_t_v62 *>(_g4_sf + 228u);
-  _g4_t_v63 &v63 = *reinterpret_cast<_g4_t_v63 *>(_g4_sf + 240u);
-  _g4_t_v64 &v64 = *reinterpret_cast<_g4_t_v64 *>(_g4_sf + 256u);
-  _g4_t_v65 &v65 = *reinterpret_cast<_g4_t_v65 *>(_g4_sf + 272u);
-  _g4_t_v66 &v66 = *reinterpret_cast<_g4_t_v66 *>(_g4_sf + 320u);
+  char *v30;
+  char *v31;
+  char *v32;
+  char *v33;
+  glwebtools::Self *v34;
+  char *v35;
+  char *v36;
+  char *v37;
+  int v38;
+  int v39;
+  int v40;
+  alignas(4) int v41[3];
+  int v42;
+  int v43;
+  char *v44;
+  int v45;
+  char *v46;
+  int v47;
+  char *v48;
+  int v49;
+  char *v50;
+  int v51;
+  char *v52;
+  int v53;
+  char *v54;
+  int v55;
+  char *v56;
+  int v57;
+  char *v58;
+  int v59;
+  char *v60;
+  int v61;
+  char *v62;
+  alignas(8) uint8_t v63[16];
+  alignas(8) char *v64[4];
+  alignas(8) char *v65[12];
 
-  v66[2] = (char *)&self;
   v3 = self;
   v4 = (glwebtools::JsonReader::Self *)(a3);
   v38 = iap::TransactionInfo::read(self, a3);
@@ -259,7 +179,7 @@ char * iap::TransactionInfoLegacy::read(long double a1, iap::TransactionInfoLega
            a1,
            v4,
            (const char **)v65,
-           (const char **)v66,
+           (const char **)(v65 + 12),
            (iap::TransactionInfoLegacy::Self *)((char *)v3 + 104));
     if ( v5 == 0 )
     {
@@ -507,7 +427,7 @@ char * iap::TransactionInfoLegacy::read(long double a1, iap::TransactionInfoLega
                 v38 = glwebtools::JsonReader::exclude(
                         (glwebtools::JsonReader::Self *)v63,
                         (const char **)v64,
-                        (const char **)v65,
+                        (const char **)(v64 + 4),
                         (iap::TransactionInfoLegacy::Self *)((char *)v3 + 128));
                 if ( v38 == 0 )
                   goto LABEL_7;

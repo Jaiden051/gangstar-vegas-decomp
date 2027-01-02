@@ -668,34 +668,20 @@ int iap::Rule::AddAction(iap::Rule::Self *self, const char **a2, unsigned int a3
   int v8;
   void *v9;
   void *v10;
-  typedef const char **_g4_t_v11;
-  typedef const char **_g4_t_v12;
-  typedef const char **_g4_t_v13;
-  typedef int _g4_t_v14;
-  typedef void *_g4_t_v15;
-  typedef void *_g4_t_v16;
-  typedef int _g4_t_v17;
-  typedef uint32_t _g4_t_v18[6];
-  enum : size_t {
-    _g4_s0 = 144u,
-    _g4_s1 = (12u + sizeof(_g4_t_v11)) > _g4_s0 ? (12u + sizeof(_g4_t_v11)) : _g4_s0,
-    _g4_s2 = (12u + sizeof(_g4_t_v12)) > _g4_s1 ? (12u + sizeof(_g4_t_v12)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v13)) > _g4_s2 ? (12u + sizeof(_g4_t_v13)) : _g4_s2,
-    _g4_s4 = (16u + sizeof(_g4_t_v14)) > _g4_s3 ? (16u + sizeof(_g4_t_v14)) : _g4_s3,
-    _g4_s5 = (28u + sizeof(_g4_t_v15)) > _g4_s4 ? (28u + sizeof(_g4_t_v15)) : _g4_s4,
-    _g4_s6 = (28u + sizeof(_g4_t_v16)) > _g4_s5 ? (28u + sizeof(_g4_t_v16)) : _g4_s5,
-    _g4_s7 = (48u + sizeof(_g4_t_v17)) > _g4_s6 ? (48u + sizeof(_g4_t_v17)) : _g4_s6,
-    _g4_s8 = (52u + sizeof(_g4_t_v18)) > _g4_s7 ? (52u + sizeof(_g4_t_v18)) : _g4_s7
+  const char **v11;
+  const char **v12;
+  const char **v13;
+  int v14;
+  void *v15;
+  void *v16;
+  struct alignas(4) ActionStorage {
+    int v17;
+    uint32_t v18[6];
   };
-  alignas(16) uint8_t _g4_sf[_g4_s8];
-  _g4_t_v11 &v11 = *reinterpret_cast<_g4_t_v11 *>(_g4_sf + 12u);
-  _g4_t_v12 &v12 = *reinterpret_cast<_g4_t_v12 *>(_g4_sf + 12u);
-  _g4_t_v13 &v13 = *reinterpret_cast<_g4_t_v13 *>(_g4_sf + 12u);
-  _g4_t_v14 &v14 = *reinterpret_cast<_g4_t_v14 *>(_g4_sf + 16u);
-  _g4_t_v15 &v15 = *reinterpret_cast<_g4_t_v15 *>(_g4_sf + 28u);
-  _g4_t_v16 &v16 = *reinterpret_cast<_g4_t_v16 *>(_g4_sf + 28u);
-  _g4_t_v17 &v17 = *reinterpret_cast<_g4_t_v17 *>(_g4_sf + 48u);
-  _g4_t_v18 &v18 = *reinterpret_cast<_g4_t_v18 *>(_g4_sf + 52u);
+  static_assert(offsetof(ActionStorage, v18) == 4, "ActionStorage v18 must be at +4");
+  ActionStorage actionStorage;
+  int &v17 = actionStorage.v17;
+  uint32_t (&v18)[6] = actionStorage.v18;
 
   result = 0;
   if ( a3 != 1 )
@@ -801,75 +787,34 @@ int iap::Rule::read(iap::Rule::Self *self, const glwebtools::JsonReader::Self *a
   void *v20;
   void *v21;
   void *v22;
-  typedef glwebtools::Self **_g4_t_v23;
-  typedef glwebtools::Self *_g4_t_v24;
-  typedef glwebtools::Self *_g4_t_v25;
-  typedef int _g4_t_v26;
-  typedef glwebtools::Self *_g4_t_v27;
-  typedef char _g4_t_v28;
-  typedef int _g4_t_v29;
-  typedef int _g4_t_v30;
-  typedef int _g4_t_v31;
-  typedef int _g4_t_v32;
-  typedef glwebtools::Self **_g4_t_v33;
-  typedef int _g4_t_v34;
-  typedef glwebtools::Self **_g4_t_v35;
-  typedef int _g4_t_v36;
-  typedef int _g4_t_v37;
-  typedef int _g4_t_v38;
-  typedef int _g4_t_v39[3];
-  typedef int _g4_t_v40[2];
-  typedef uint8_t _g4_t_v41[8];
-  typedef uint8_t _g4_t_v42[16];
-  typedef uint32_t _g4_t_v43[10];
-  enum : size_t {
-    _g4_s0 = 256u,
-    _g4_s1 = (4u + sizeof(_g4_t_v23)) > _g4_s0 ? (4u + sizeof(_g4_t_v23)) : _g4_s0,
-    _g4_s2 = (8u + sizeof(_g4_t_v24)) > _g4_s1 ? (8u + sizeof(_g4_t_v24)) : _g4_s1,
-    _g4_s3 = (12u + sizeof(_g4_t_v25)) > _g4_s2 ? (12u + sizeof(_g4_t_v25)) : _g4_s2,
-    _g4_s4 = (12u + sizeof(_g4_t_v26)) > _g4_s3 ? (12u + sizeof(_g4_t_v26)) : _g4_s3,
-    _g4_s5 = (12u + sizeof(_g4_t_v27)) > _g4_s4 ? (12u + sizeof(_g4_t_v27)) : _g4_s4,
-    _g4_s6 = (20u + sizeof(_g4_t_v28)) > _g4_s5 ? (20u + sizeof(_g4_t_v28)) : _g4_s5,
-    _g4_s7 = (21u + sizeof(_g4_t_v29)) > _g4_s6 ? (21u + sizeof(_g4_t_v29)) : _g4_s6,
-    _g4_s8 = (32u + sizeof(_g4_t_v30)) > _g4_s7 ? (32u + sizeof(_g4_t_v30)) : _g4_s7,
-    _g4_s9 = (36u + sizeof(_g4_t_v31)) > _g4_s8 ? (36u + sizeof(_g4_t_v31)) : _g4_s8,
-    _g4_s10 = (48u + sizeof(_g4_t_v32)) > _g4_s9 ? (48u + sizeof(_g4_t_v32)) : _g4_s9,
-    _g4_s11 = (52u + sizeof(_g4_t_v33)) > _g4_s10 ? (52u + sizeof(_g4_t_v33)) : _g4_s10,
-    _g4_s12 = (64u + sizeof(_g4_t_v34)) > _g4_s11 ? (64u + sizeof(_g4_t_v34)) : _g4_s11,
-    _g4_s13 = (68u + sizeof(_g4_t_v35)) > _g4_s12 ? (68u + sizeof(_g4_t_v35)) : _g4_s12,
-    _g4_s14 = (80u + sizeof(_g4_t_v36)) > _g4_s13 ? (80u + sizeof(_g4_t_v36)) : _g4_s13,
-    _g4_s15 = (84u + sizeof(_g4_t_v37)) > _g4_s14 ? (84u + sizeof(_g4_t_v37)) : _g4_s14,
-    _g4_s16 = (96u + sizeof(_g4_t_v38)) > _g4_s15 ? (96u + sizeof(_g4_t_v38)) : _g4_s15,
-    _g4_s17 = (100u + sizeof(_g4_t_v39)) > _g4_s16 ? (100u + sizeof(_g4_t_v39)) : _g4_s16,
-    _g4_s18 = (112u + sizeof(_g4_t_v40)) > _g4_s17 ? (112u + sizeof(_g4_t_v40)) : _g4_s17,
-    _g4_s19 = (120u + sizeof(_g4_t_v41)) > _g4_s18 ? (120u + sizeof(_g4_t_v41)) : _g4_s18,
-    _g4_s20 = (128u + sizeof(_g4_t_v42)) > _g4_s19 ? (128u + sizeof(_g4_t_v42)) : _g4_s19,
-    _g4_s21 = (144u + sizeof(_g4_t_v43)) > _g4_s20 ? (144u + sizeof(_g4_t_v43)) : _g4_s20
+  glwebtools::Self **v23;
+  glwebtools::Self *v24;
+  glwebtools::Self *v25;
+  int v26;
+  glwebtools::Self *v27;
+  char v28;
+  int v29;
+  int v30;
+  int v31;
+  int v32;
+  glwebtools::Self **v33;
+  int v34;
+  glwebtools::Self **v35;
+  int v36;
+  int v37;
+  struct alignas(4) ActionStorage {
+    int v38;
+    int v39[3];
   };
-  alignas(16) uint8_t _g4_sf[_g4_s21];
-  _g4_t_v23 &v23 = *reinterpret_cast<_g4_t_v23 *>(_g4_sf + 4u);
-  _g4_t_v24 &v24 = *reinterpret_cast<_g4_t_v24 *>(_g4_sf + 8u);
-  _g4_t_v25 &v25 = *reinterpret_cast<_g4_t_v25 *>(_g4_sf + 12u);
-  _g4_t_v26 &v26 = *reinterpret_cast<_g4_t_v26 *>(_g4_sf + 12u);
-  _g4_t_v27 &v27 = *reinterpret_cast<_g4_t_v27 *>(_g4_sf + 12u);
-  _g4_t_v28 &v28 = *reinterpret_cast<_g4_t_v28 *>(_g4_sf + 20u);
-  _g4_t_v29 &v29 = *reinterpret_cast<_g4_t_v29 *>(_g4_sf + 21u);
-  _g4_t_v30 &v30 = *reinterpret_cast<_g4_t_v30 *>(_g4_sf + 32u);
-  _g4_t_v31 &v31 = *reinterpret_cast<_g4_t_v31 *>(_g4_sf + 36u);
-  _g4_t_v32 &v32 = *reinterpret_cast<_g4_t_v32 *>(_g4_sf + 48u);
-  _g4_t_v33 &v33 = *reinterpret_cast<_g4_t_v33 *>(_g4_sf + 52u);
-  _g4_t_v34 &v34 = *reinterpret_cast<_g4_t_v34 *>(_g4_sf + 64u);
-  _g4_t_v35 &v35 = *reinterpret_cast<_g4_t_v35 *>(_g4_sf + 68u);
-  _g4_t_v36 &v36 = *reinterpret_cast<_g4_t_v36 *>(_g4_sf + 80u);
-  _g4_t_v37 &v37 = *reinterpret_cast<_g4_t_v37 *>(_g4_sf + 84u);
-  _g4_t_v38 &v38 = *reinterpret_cast<_g4_t_v38 *>(_g4_sf + 96u);
-  _g4_t_v39 &v39 = *reinterpret_cast<_g4_t_v39 *>(_g4_sf + 100u);
-  _g4_t_v40 &v40 = *reinterpret_cast<_g4_t_v40 *>(_g4_sf + 112u);
-  _g4_t_v41 &v41 = *reinterpret_cast<_g4_t_v41 *>(_g4_sf + 120u);
-  _g4_t_v42 &v42 = *reinterpret_cast<_g4_t_v42 *>(_g4_sf + 128u);
-  _g4_t_v43 &v43 = *reinterpret_cast<_g4_t_v43 *>(_g4_sf + 144u);
+  static_assert(offsetof(ActionStorage, v39) == 4, "ActionStorage v39 must be at +4");
+  ActionStorage actionStorage;
+  int &v38 = actionStorage.v38;
+  int (&v39)[3] = actionStorage.v39;
+  alignas(4) int v40[2];
+  alignas(4) uint8_t v41[8];
+  alignas(8) uint8_t v42[16];
+  alignas(8) uint32_t v43[10];
 
-  v43[6] = (uint32_t)(uintptr_t)(&self);
   v2 = (glwebtools::Json::Value::Self *)(a2);
   v25 = (glwebtools::Self *)(self);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v30), "name", (int)(uintptr_t)(&v28));
