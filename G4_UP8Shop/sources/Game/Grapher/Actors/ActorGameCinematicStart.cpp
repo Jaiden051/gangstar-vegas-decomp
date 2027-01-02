@@ -15,7 +15,7 @@ int ActorGameCinematicStart::CreateInstance(int a1, int a2, int a3)
 
   if ( a1 == -1 )
   {
-    v3 = gll_operator_new(0x38u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = gll_operator_new(0x38u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameCinematicStart::Construct(v3, -1);
     if ( v3 != 0 )
     {
@@ -28,7 +28,7 @@ int ActorGameCinematicStart::CreateInstance(int a1, int a2, int a3)
   }
   else
   {
-    v3 = gll_operator_new(0x38u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = gll_operator_new(0x38u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameCinematicStart::Construct(v3, a1);
   }
   return v3;

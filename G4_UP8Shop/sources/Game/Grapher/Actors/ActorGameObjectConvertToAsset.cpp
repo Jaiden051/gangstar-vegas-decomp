@@ -14,7 +14,7 @@ int ActorGameObjectConvertToAsset::CreateInstance(int a1, int a2, int a3)
 
   if ( a1 == -1 )
   {
-    v3 = gll_operator_new(0x38u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = gll_operator_new(0x38u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameObjectConvertToAsset::Construct((grapher::ActorBase::Self *)(uintptr_t)(v3), -1);
     if ( v3 != 0 )
     {
@@ -27,7 +27,7 @@ int ActorGameObjectConvertToAsset::CreateInstance(int a1, int a2, int a3)
   }
   else
   {
-    v3 = gll_operator_new(0x38u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = gll_operator_new(0x38u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameObjectConvertToAsset::Construct((grapher::ActorBase::Self *)(uintptr_t)(v3), a1);
   }
   return v3;
@@ -80,13 +80,13 @@ LABEL_7:
   if ( v4 == (uint32_t *)&unk_20D6728 || (unsigned int)(uintptr_t)(v2) < v4[4] )
   {
 LABEL_20:
-    v5 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorContext.h"), 141);
+    v5 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 141);
     v5[1] = 0;
     *v5 = (uint32_t)(uintptr_t)(&off_205CD10);
   }
   else
   {
-    v5 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorContext.h"), 141);
+    v5 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 141);
     v5[1] = 0;
     *v5 = (uint32_t)(uintptr_t)(&off_205CD10);
     v6 = v4[5];

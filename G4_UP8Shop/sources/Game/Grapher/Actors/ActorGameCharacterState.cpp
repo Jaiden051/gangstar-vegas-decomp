@@ -14,7 +14,7 @@ int ActorGameCharacterState::CreateInstance(int a1, int a2, int a3)
 
   if ( a1 == -1 )
   {
-    v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameCharacterState::Construct(v3, -1);
     if ( v3 != 0 )
     {
@@ -27,7 +27,7 @@ int ActorGameCharacterState::CreateInstance(int a1, int a2, int a3)
   }
   else
   {
-    v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameCharacterState::Construct(v3, a1);
   }
   return v3;
@@ -103,7 +103,7 @@ int sub_83C550(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v15);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), "The character whom to save/restore state.", (int)(uintptr_t)(&v6));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10), "Target", (int)(uintptr_t)(&v5) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v3 = v1;

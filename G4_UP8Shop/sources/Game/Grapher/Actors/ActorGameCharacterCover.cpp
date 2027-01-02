@@ -14,7 +14,7 @@ grapher::ActorBase::Self * ActorGameCharacterCover::CreateInstance(unsigned int 
 
   if ( a1 == -1 )
   {
-    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameCharacterCover::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
@@ -27,7 +27,7 @@ grapher::ActorBase::Self * ActorGameCharacterCover::CreateInstance(unsigned int 
   }
   else
   {
-    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameCharacterCover::Construct(v3, a1);
   }
   return v3;

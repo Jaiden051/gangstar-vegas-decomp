@@ -44,7 +44,7 @@ LABEL_3:
   if ( (dword_20D5BE0 & 0x20) == 0 )
     goto LABEL_3;
 LABEL_11:
-  v5 = (uint32_t *)gll_operator_new(4u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorContext.cpp"), 26);
+  v5 = (uint32_t *)gll_operator_new(4u, "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorContext.cpp", 26);
   result = (grapher::ActorContext::Self *)&dword_213B814;
   *v5 = (uint32_t)(uintptr_t)(&dword_213B814);
   *((uint32_t *)self + 13) = (uint32_t)(uintptr_t)(v5);
@@ -437,7 +437,7 @@ int grapher::ActorContext::RegisterAVar(grapher::ActorContext::Self *self)
   int v4;
   int v5;
 
-  v1 = (grapher::ActorVariable::Self *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorContext.cpp"), 118);
+  v1 = (grapher::ActorVariable::Self *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorContext.cpp", 118);
   grapher::ActorVariable::Construct(v1);
   v2 = *((uint32_t *)v1 + 3);
   if ( v2 != 0 )
@@ -488,7 +488,7 @@ int grapher::ActorContext::LoadAVar(grapher::ActorContext::Self *self, grapher::
     v11 = grapher::ActorContext::GetAValue((grapher::ActorContext::Self *)&unk_20D6720, a2);
     AValue = (grapher::ActorVariable::Self *)gll_operator_new(
                                          0x10u,
-                                         (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorContext.cpp"),
+                                         "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorContext.cpp",
                                          142);
     grapher::ActorVariable::Construct(AValue);
     if ( v11 != 0 )
@@ -538,7 +538,7 @@ int grapher::ActorContext::SaveAVar(grapher::ActorContext::Self *self, grapher::
   {
     AValue = (grapher::ActorVariable::Self *)gll_operator_new(
                                          0x10u,
-                                         (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorContext.cpp"),
+                                         "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorContext.cpp",
                                          161);
     grapher::ActorVariable::Construct(AValue);
     grapher::ActorContext::SetAValue(self, a2, AValue);

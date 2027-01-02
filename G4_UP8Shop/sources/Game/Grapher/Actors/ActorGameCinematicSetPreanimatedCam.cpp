@@ -15,7 +15,7 @@ int ActorGameCinematicSetPreanimatedCam::CreateInstance(int a1, int a2, int a3)
 
   if ( a1 == -1 )
   {
-    v3 = gll_operator_new(0x38u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = gll_operator_new(0x38u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameCinematicSetPreanimatedCam::Construct(v3, -1);
     if ( v3 != 0 )
     {
@@ -28,7 +28,7 @@ int ActorGameCinematicSetPreanimatedCam::CreateInstance(int a1, int a2, int a3)
   }
   else
   {
-    v3 = gll_operator_new(0x38u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = gll_operator_new(0x38u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameCinematicSetPreanimatedCam::Construct(v3, a1);
   }
   return v3;
@@ -124,7 +124,7 @@ int sub_842BB0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v31);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), "Bdae in which to get the camera.", (int)(uintptr_t)(&v12) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v19), "File", (int)(uintptr_t)(&v11) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v5 = v1;
@@ -141,7 +141,7 @@ int sub_842BB0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v21);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), "The marker to align the camera on.", (int)(uintptr_t)(&v13));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), "Marker", (int)(uintptr_t)(&v12) + 2);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v7 = v2;
@@ -158,7 +158,7 @@ int sub_842BB0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v24);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), "The clip to play in the camera animation.", (int)(uintptr_t)(&v13) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), "Clip", (int)(uintptr_t)(&v13) + 1);
-  v3 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v3 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v3 = (uint32_t)(uintptr_t)(&off_205C408);
   v3[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v9 = v3;

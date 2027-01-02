@@ -14,7 +14,7 @@ int ActorGameObjectList::CreateInstance(int a1, int a2, int a3)
 
   if ( a1 == -1 )
   {
-    v3 = gll_operator_new(0x3Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = gll_operator_new(0x3Cu, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameObjectList::Construct((grapher::ActorBase::Self *)(uintptr_t)(v3), -1);
     if ( v3 != 0 )
     {
@@ -27,7 +27,7 @@ int ActorGameObjectList::CreateInstance(int a1, int a2, int a3)
   }
   else
   {
-    v3 = gll_operator_new(0x3Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = gll_operator_new(0x3Cu, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameObjectList::Construct((grapher::ActorBase::Self *)(uintptr_t)(v3), a1);
   }
   return v3;
@@ -149,7 +149,7 @@ int sub_C33620(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v24);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "List of objects to iter on", (int)(uintptr_t)(&v9));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), "Source", (int)(uintptr_t)(&v8) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v4 = v1;
@@ -166,7 +166,7 @@ int sub_C33620(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v17);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v20), "Object returned", (int)(uintptr_t)(&v9) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18), "Result", (int)(uintptr_t)(&v9) + 1);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v2;

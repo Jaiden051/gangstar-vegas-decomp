@@ -34,7 +34,7 @@ struct vox::AmbienceFileReader::Self *vox::AmbienceFileReader::AmbienceFileReade
 // Function: vox::AmbienceFileReader::GetParameters  (binary VA: 0xfd15d0)
 // Original: vox::AmbienceFileReader::GetParameters
 // ----------------------------------------------------------------------------
-int vox::AmbienceFileReader::GetParameters(vox::AmbienceFileReader::Self *self, char *a2)
+int vox::AmbienceFileReader::GetParameters(vox::AmbienceFileReader::Self *self, const char *a2)
 {
   char *v2;
   char *v4;

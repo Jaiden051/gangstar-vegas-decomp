@@ -59,7 +59,7 @@ LABEL_9:
   if ( v5 == (uint32_t *)((char *)a2 + 8) || (unsigned int)v2 < v5[4] )
   {
 LABEL_12:
-    v7 = (uint32_t *)gll_operator_new(8u, (int)"../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 193);
+    v7 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 193);
     *v7 = &off_205CD10;
     v7[1] = *((uint32_t *)a1 + 13);
     result = (uint32_t *)std::map<void *,grapher::ActorContext::ICVar *>::operator[](
@@ -322,7 +322,7 @@ LABEL_36:
   if ( (uint32_t *)((char *)v30 + 8) == v18 || (unsigned int)v29 < v18[4] )
   {
 LABEL_63:
-    v26 = (uint32_t *)gll_operator_new(8u, (int)"../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 193);
+    v26 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 193);
     *v26 = &off_205CD10;
     v26[1] = *((uint32_t *)v33 + 13);
     *(uint32_t *)std::map<void *,grapher::ActorContext::ICVar *>::operator[](

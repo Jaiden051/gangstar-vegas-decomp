@@ -14,7 +14,7 @@ int ActorGameConditionInRange::CreateInstance(int a1, int a2, int a3)
 
   if ( a1 == -1 )
   {
-    v3 = gll_operator_new(0x40u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = gll_operator_new(0x40u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameConditionInRange::Construct(v3, -1);
     if ( v3 != 0 )
     {
@@ -27,7 +27,7 @@ int ActorGameConditionInRange::CreateInstance(int a1, int a2, int a3)
   }
   else
   {
-    v3 = gll_operator_new(0x40u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = gll_operator_new(0x40u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameConditionInRange::Construct(v3, a1);
   }
   return v3;
@@ -149,7 +149,7 @@ int sub_C43290(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v36);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), "Object to compare to the targets", (int)(uintptr_t)(&v11));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v19), "Reference", (int)(uintptr_t)(&v10) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v4 = v1;
@@ -166,7 +166,7 @@ int sub_C43290(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v21);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), "Targets the subject must be in range of", (int)(uintptr_t)(&v11) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), "Targets", (int)(uintptr_t)(&v11) + 1);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v2;

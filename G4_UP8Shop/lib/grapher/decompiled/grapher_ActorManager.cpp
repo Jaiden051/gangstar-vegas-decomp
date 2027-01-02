@@ -126,7 +126,7 @@ void grapher::ActorManager::AddIntoUpdateList(grapher::ActorManager::Self *self,
         }
       }
       v14 = -1431655765 * ((int)(uintptr_t)(&v3[-*((uint32_t *)self + 16)]) >> 2);
-      v16 = gll_operator_new(v15, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+      v16 = gll_operator_new(v15, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
       v6 = (uint32_t *)(v16 + 12 * v14);
       if ( v6 != nullptr )
       {
@@ -235,7 +235,7 @@ void grapher::ActorManager::RemoveFromUpdateList(grapher::ActorManager::Self *se
         }
       }
       v14 = -1431655765 * ((int)(uintptr_t)(&v3[-*((uint32_t *)self + 16)]) >> 2);
-      v16 = gll_operator_new(v15, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+      v16 = gll_operator_new(v15, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
       v6 = (uint32_t *)(v16 + 12 * v14);
       if ( v6 != nullptr )
       {
@@ -344,7 +344,7 @@ void grapher::ActorManager::RemoveFromUpdateList(grapher::ActorManager::Self *se
         }
       }
       v13 = -1431655765 * ((int)(uintptr_t)(&v2[-*((uint32_t *)self + 16)]) >> 2);
-      v15 = gll_operator_new(v14, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+      v15 = gll_operator_new(v14, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
       v5 = (uint32_t *)(v15 + 12 * v13);
       if ( v5 != nullptr )
       {
@@ -570,7 +570,7 @@ int grapher::ActorManager::AddActorVariable(grapher::ActorManager::Self *self, g
         }
       }
       v15 = (int)(uintptr_t)(&v6[-v5[3]]) >> 2;
-      v20 = gll_operator_new(v16, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+      v20 = gll_operator_new(v16, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
       v19 = v20 + 4;
       v9 = (uint32_t *)(v20 + 4 * v15);
       if ( v9 != nullptr )
@@ -1347,7 +1347,7 @@ grapher::ActorFile::Self *grapher::ActorManager::GetActorFileFromEventNameHash(
 // ============================================================================
 grapher::ActorFile::Self *grapher::ActorManager::FireManualEvent(
         grapher::ActorManager::Self *self,
-        char *a2,
+        const char *a2,
         grapher::ActorContext::Self *obj)
 {
   return (grapher::ActorFile::Self *)(uintptr_t)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_13c77c0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)(uintptr_t)obj);
@@ -1846,7 +1846,7 @@ grapher::ActorBase::Self **grapher::ActorManager::QueueEvent(
   }
   if ( (*(uint8_t *)unk_20D5BE4) == 0 )
     return grapher::ActorBase::FireEvent(a2, a3, a4);
-  v4 = (uint32_t *)gll_operator_new(0x14u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+  v4 = (uint32_t *)gll_operator_new(0x14u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
   if ( v4 != (uint32_t *)-8 )
   {
     v4[4] = (uint32_t)(uintptr_t)(a3);
@@ -2195,7 +2195,7 @@ LABEL_65:
               if ( v5 == v26 )
                 v68 = v87 < *((uint32_t *)v88 + 5);
               v82 = v68;
-              v69 = (char *)gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+              v69 = (char *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
               v88 = v69;
               if ( v69 != (char *)-16 )
               {
@@ -2221,7 +2221,7 @@ LABEL_65:
                 if ( v5 == v71 )
                   v59 = v87 < *((uint32_t *)v88 + 5);
                 v79 = v59;
-                v60 = (char *)gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+                v60 = (char *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
                 v88 = v60;
                 if ( v60 != (char *)-16 )
                 {
@@ -2232,7 +2232,7 @@ LABEL_65:
                 sub_1904970(v79, v60, v70, v3);
                 goto LABEL_83;
               }
-              v33 = (char *)gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+              v33 = (char *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
               v88 = v33;
               if ( v33 != (char *)-16 )
               {
@@ -2272,7 +2272,7 @@ LABEL_84:
           v92 = *((char **)self + 13);
           if ( v92 == v88 )
           {
-            v33 = (char *)gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+            v33 = (char *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
             v88 = v33;
             if ( v33 != (char *)-16 )
             {
@@ -2318,7 +2318,7 @@ LABEL_166:
               }
 LABEL_141:
               v74 = v51;
-              v53 = (char *)gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+              v53 = (char *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
               v88 = v53;
               if ( v53 != (char *)-16 )
               {
@@ -2350,7 +2350,7 @@ LABEL_135:
           }
           if ( *((uint32_t *)v35 + 3) != 0 )
           {
-            v38 = (char *)gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+            v38 = (char *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
             v88 = v38;
             if ( v38 != (char *)-16 )
             {
@@ -2371,7 +2371,7 @@ LABEL_118:
           }
           v73 = v35;
           v78 = v44;
-          v45 = (char *)gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+          v45 = (char *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
           v88 = v45;
           if ( v45 != (char *)-16 )
           {
@@ -2426,7 +2426,7 @@ LABEL_118:
             v65 = v87 < *((uint32_t *)v95 + 5);
         }
         v76 = v65;
-        v67 = (char *)gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+        v67 = (char *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
         if ( v67 != (char *)-16 )
         {
           *((uint32_t *)v67 + 4) = v5;
@@ -2460,7 +2460,7 @@ LABEL_147:
         }
         v75 = k;
         v80 = v62;
-        v64 = (char *)gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+        v64 = (char *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
         v95 = v64;
         if ( v64 != (char *)-16 )
         {
@@ -2604,7 +2604,7 @@ grapher::ActorFile::Self *grapher::ActorManager::AddFile(grapher::ActorFile::Sel
     g4_std_compat::string_construct_from_cstr((int)(uintptr_t)(v25), a2, (int)(uintptr_t)(&v23) + 2);
     v_actorFile = (grapher::ActorFile::Self *)gll_operator_new(
                                         0x3Cu,
-                                        (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorManager.cpp"),
+                                        "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorManager.cpp",
                                         520);
     grapher::ActorFile::Construct(v_actorFile, self, v16, v25);
     v5 = (void *)(v25[0] - 12);
@@ -2644,7 +2644,7 @@ LABEL_9:
     v22 = v10;
 LABEL_12:
     v17 = v6 - *(self + 7);
-    v20 = gll_operator_new(v9, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+    v20 = gll_operator_new(v9, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
     v11 = (grapher::ActorFile::Self **)(v20 + 4 * v17);
     if ( v11 != nullptr )
       *v11 = v_actorFile;
@@ -3816,7 +3816,7 @@ unsigned int grapher::ActorManager::DBG_Print(uint32_t *a1, uint32_t *a2)
       v8 = (v7 - v13) >> 2;
       if ( v8 != 0 )
       {
-        v5 = gll_operator_new(4 * v8, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+        v5 = gll_operator_new(4 * v8, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
         v7 = *(char **)(v6 + 28);
         v16 = v5;
         v13 = *(char **)(v6 + 24);

@@ -706,7 +706,7 @@ long double gameswf::getNAN()
 // Function: gameswf::call_method  (binary VA: 0x106c2d0)
 // Original: gameswf::call_method
 // ----------------------------------------------------------------------------
-gameswf::Self * gameswf::call_method(gameswf::Self *self, const gameswf::ASValue::Self *a2, gameswf::ASEnvironment::Self *a3, const gameswf::ASValue::Self *a4, int a5, int a6, char *a7)
+gameswf::Self * gameswf::call_method(gameswf::Self *self, const gameswf::ASValue::Self *a2, gameswf::ASEnvironment::Self *a3, const gameswf::ASValue::Self *a4, int a5, int a6, const char *a7)
 {
   int *v7;
   int v8;
@@ -12169,7 +12169,7 @@ int gameswf::NativePreloadGlyphs(int a1)
     }
   }
   gameswf::RenderFX::preloadGlyphs(*(uint32_t *)(v3 + 208), v8);
-  gameswf::CharacterHandle::Destroy(v8);
+  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v8);
   return gameswf::ASValue::setBool(*(gameswf::ASValue::Self **)a1, 1);
 }
 
@@ -12244,7 +12244,7 @@ int gameswf::NativeSetLanguage(gameswf::ASValue::Self **a1)
       s_v23.v26 = 0;
       gameswf::RenderFX::getRootHandle((gameswf::RenderFX::Self *)v27, (int)(uintptr_t)(v14));
       gameswf::RenderFX::findCharacters(v14, (int)(uintptr_t)(&s_v23.v23), (gameswf::CharacterHandle::Self *)v27, nullptr, 8);
-      gameswf::CharacterHandle::Destroy(v27);
+      gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v27);
       if ( s_v23.v24 > 0 )
       {
         v19 = v1;
@@ -12294,7 +12294,7 @@ int gameswf::NativeSetLanguage(gameswf::ASValue::Self **a1)
         for ( i = nullptr; i != v20; i = (gameswf::ASValue::Self *)((char *)i + 1) )
         {
           v16 = v9;
-          gameswf::CharacterHandle::Destroy((gameswf::Self **)((char *)s_v23.v23 + v9));
+          gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)((char *)s_v23.v23 + v9));
           v9 = v16 + 36;
         }
       }

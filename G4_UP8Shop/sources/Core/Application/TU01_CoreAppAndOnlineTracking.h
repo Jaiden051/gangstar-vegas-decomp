@@ -1212,7 +1212,7 @@
 // [0x545800] (439 bytes) sub_545800
 // void sub_545800(int a1);
 // [0x5459c0] (46 bytes) sub_5459C0
-// int sub_5459C0(volatile int32_t *a1);
+// int sub_5459C0(volatile void *a1);
 // [0x5459f0] (273 bytes) sub_5459F0
 // int sub_5459F0(int a1, int a2);
 // [0x545b10] (88 bytes) sub_545B10

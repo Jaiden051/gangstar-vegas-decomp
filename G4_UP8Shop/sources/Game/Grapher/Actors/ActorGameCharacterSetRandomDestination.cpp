@@ -13,7 +13,7 @@ int ActorGameCharacterSetRandomDestination::CreateInstance(int a1, int a2, int a
 
   if ( a1 == -1 )
   {
-    v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameCharacterSetRandomDestination::Construct(v3, -1);
     if ( v3 != 0 )
     {
@@ -26,7 +26,7 @@ int ActorGameCharacterSetRandomDestination::CreateInstance(int a1, int a2, int a
   }
   else
   {
-    v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameCharacterSetRandomDestination::Construct(v3, a1);
   }
   return v3;
@@ -115,7 +115,7 @@ int sub_C64410(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v31);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v20), "The character setting his destination.", (int)(uintptr_t)(&v11));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18), "Subject", (int)(uintptr_t)(&v10) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v4 = v1;
@@ -132,7 +132,7 @@ int sub_C64410(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v20);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), "The wanted destination.", (int)(uintptr_t)(&v11) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), "Target", (int)(uintptr_t)(&v11) + 1);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v2;

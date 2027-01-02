@@ -1541,7 +1541,7 @@ void hkClass::Construct(hkClass::Self *self, const char *a2, const hkClass::Self
 // Function: hkClass::getName  (binary VA: 0x154aa20)
 // Original: hkClass::getName
 // ----------------------------------------------------------------------------
-int hkClass::getName(hkClass::Self *self)
+int hkClass::getName(const hkClass::Self *self)
 {
   return *(uint32_t *)self;
 }
@@ -1573,7 +1573,7 @@ bool hkClass::equals(hkClass::Self *self, const hkClass::Self *a2)
 // Function: hkClass::getParent  (binary VA: 0x154aaa0)
 // Original: hkClass::getParent
 // ----------------------------------------------------------------------------
-int hkClass::getParent(hkClass::Self *self)
+int hkClass::getParent(const hkClass::Self *self)
 {
   return *((uint32_t *)self + 1);
 }
@@ -1790,7 +1790,7 @@ hkString::Self ** hkClass::getDeclaredEnumByName(hkClass::Self *self, char *a2)
 // Function: hkClass::getNumMembers  (binary VA: 0x154ad50)
 // Original: hkClass::getNumMembers
 // ----------------------------------------------------------------------------
-int hkClass::getNumMembers(hkClass::Self *self)
+int hkClass::getNumMembers(const hkClass::Self *self)
 {
   int v1;
   int result;
@@ -1805,11 +1805,11 @@ int hkClass::getNumMembers(hkClass::Self *self)
 // Function: hkClass::getMember  (binary VA: 0x154ad70)
 // Original: hkClass::getMember
 // ----------------------------------------------------------------------------
-int hkClass::getMember(hkClass::Self *self, int a2)
+int hkClass::getMember(const hkClass::Self *self, int a2)
 {
   int v2;
   int v3;
-  hkClass::Self *v4;
+  const hkClass::Self *v4;
 
   v2 = a2 - hkClass::getNumMembers(self);
   if ( self == nullptr )
@@ -1885,7 +1885,7 @@ hkString::Self ** hkClass::getDeclaredMemberByName(hkClass::Self *self, char *a2
 // Function: hkClass::getMemberByName  (binary VA: 0x154aea0)
 // Original: hkClass::getMemberByName
 // ----------------------------------------------------------------------------
-hkString::Self ** hkClass::getMemberByName(hkClass::Self *self, char *a2)
+hkString::Self ** hkClass::getMemberByName(const hkClass::Self *self, const char *a2)
 {
   int i;
   hkString::Self **Member;
@@ -1988,7 +1988,7 @@ hkClass::Self * hkClass::setObjectSize(hkClass::Self *self, int a2)
 // Function: hkClass::hasVtable  (binary VA: 0x154b080)
 // Original: hkClass::hasVtable
 // ----------------------------------------------------------------------------
-hkClass::Self * hkClass::hasVtable(hkClass::Self *self, hkClass::Self *Parent)
+hkClass::Self * hkClass::hasVtable(hkClass::Self *self, const hkClass::Self *Parent)
 {
   while ( hkClass::getParent(Parent) != 0 )
     Parent = (hkClass::Self *)hkClass::getParent(Parent);

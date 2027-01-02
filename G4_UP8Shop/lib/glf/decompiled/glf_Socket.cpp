@@ -631,7 +631,7 @@ int glf::Socket::Reject(glf::Socket::Self *self, int a2)
 // Function: glf::Socket::Send  (binary VA: 0xcced80)
 // Original: glf::Socket::Send
 // ----------------------------------------------------------------------------
-ssize_t glf::Socket::Send(glf::Socket::Self *self, void *buf, size_t n, int a4)
+ssize_t glf::Socket::Send(glf::Socket::Self *self, const void *buf, size_t n, int a4)
 {
   uint32_t *v4;
   int fd;

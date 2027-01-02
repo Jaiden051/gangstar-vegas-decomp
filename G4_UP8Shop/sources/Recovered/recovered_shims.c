@@ -152,7 +152,7 @@ extern char g4sym_4ebb90[] __asm__("_Z8opDeletePv");
 extern char g4sym_4ebbc0[] __asm__("_Z13opDeleteArrayPv");
 extern char g4sym_4ebdc0[] __asm__("_Z10sub_4EBDC0j");
 extern char g4sym_4ebe40[] __asm__("_Z10sub_4EBE40i");
-extern char g4sym_5459c0[] __asm__("_Z10sub_5459C0PVi");
+extern char g4sym_5459c0[] __asm__("_Z10sub_5459C0PVv");
 extern char g4sym_548e60[] __asm__("_ZN6g4_std20vector_int_id_9b890312M_insert_auxEiPcPi");
 extern char g4sym_54c4c0[] __asm__("_ZN6g4_std37vector_unsigned_int_SAllocator_8578e913M_fill_insertEPiPcjPj");
 extern char g4sym_5ed3d0[] __asm__("_Z10sub_5ED3D0Pf");

@@ -14,7 +14,7 @@ grapher::ActorBase::Self * ActorGameCharacterEquipWeapon::CreateInstance(unsigne
 
   if ( a1 == -1 )
   {
-    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameCharacterEquipWeapon::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
@@ -27,7 +27,7 @@ grapher::ActorBase::Self * ActorGameCharacterEquipWeapon::CreateInstance(unsigne
   }
   else
   {
-    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameCharacterEquipWeapon::Construct(v3, a1);
   }
   return v3;
@@ -115,7 +115,7 @@ int sub_84FF40(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v18);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), "Character to give the weapon", (int)(uintptr_t)(&v6) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10), "Target", (int)(uintptr_t)(&v5) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v3 = v1;

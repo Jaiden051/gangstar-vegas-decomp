@@ -14,7 +14,7 @@ int ActorGameCharacterToggleRubberBanding::CreateInstance(int a1, int a2, int a3
 
   if ( a1 == -1 )
   {
-    v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameCharacterToggleRubberBanding::Construct(v3, -1);
     if ( v3 != 0 )
     {
@@ -27,7 +27,7 @@ int ActorGameCharacterToggleRubberBanding::CreateInstance(int a1, int a2, int a3
   }
   else
   {
-    v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameCharacterToggleRubberBanding::Construct(v3, a1);
   }
   return v3;
@@ -125,7 +125,7 @@ int sub_83E4C0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v37);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), "The character who will be chased.", (int)(uintptr_t)(&v12));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v20), "Target", (int)(uintptr_t)(&v11) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v4 = v1;
@@ -142,7 +142,7 @@ int sub_83E4C0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v22);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), "List of characters who will pursue the target.", (int)(uintptr_t)(&v12) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), "Pursuer", (int)(uintptr_t)(&v12) + 1);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v2;

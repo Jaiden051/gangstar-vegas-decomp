@@ -15,7 +15,7 @@ int ActorGameCharacterGetIn::CreateInstance(int a1, int a2, int a3)
 
   if ( a1 == -1 )
   {
-    v3 = gll_operator_new(0x38u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = gll_operator_new(0x38u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameCharacterGetIn::Construct(v3, -1);
     if ( v3 != 0 )
     {
@@ -28,7 +28,7 @@ int ActorGameCharacterGetIn::CreateInstance(int a1, int a2, int a3)
   }
   else
   {
-    v3 = gll_operator_new(0x38u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = gll_operator_new(0x38u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameCharacterGetIn::Construct(v3, a1);
   }
   return v3;
@@ -146,7 +146,7 @@ int sub_C5DBA0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v52);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v29), "Character who will get in the vehicle", (int)(uintptr_t)(&v16));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), "Subject", (int)(uintptr_t)(&v15) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v5 = v1;
@@ -163,7 +163,7 @@ int sub_C5DBA0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v29);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v32), "Vehicle to get in", (int)(uintptr_t)(&v16) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v30), "Vehicle", (int)(uintptr_t)(&v16) + 1);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v7 = v2;
@@ -181,7 +181,7 @@ int sub_C5DBA0(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v36), "The position of the actor in the vehicle.", (int)(uintptr_t)(&v17) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v34), "Door", (int)(uintptr_t)(&v17) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v33), "VehicleDoor.Driver", (int)(uintptr_t)(&v17));
-  v3 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v3 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v3 = (uint32_t)(uintptr_t)(&off_205C408);
   v3[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v9 = v3;

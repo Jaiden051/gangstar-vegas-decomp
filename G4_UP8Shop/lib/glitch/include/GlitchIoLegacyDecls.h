@@ -221,7 +221,7 @@ namespace glitch {
     int createIrrXMLReaderUTF32_eae941d0(glitch::io::Self *self);
     glitch::io::Self * createFileSystem(glitch::io::Self *self, glf::Fs::Self *a2);
     glitch::io::Self * createWriteFile(glitch::io::Self *self, glf::CrcChecker::Self *a2, bool a3, bool a4);
-    glitch::io::Self * createMemoryReadFile(glitch::io::Self *self, void *a2, int a3, char *a4, bool a5);
+    glitch::io::Self * createMemoryReadFile(glitch::io::Self *self, void *a2, int a3, const char *a4, bool a5);
     glitch::io::Self * createLimitReadFile(glitch::io::Self *self, char *a2, volatile int32_t **a3, char *a4);
     glitch::io::Self * createReadFile(glitch::io::Self *self, const char *a2);
     glitch::io::Self * createIXMLReader(glitch::io::Self *self, const boost::intrusive_ptr<glitch::io::IReadFile> *a2);
@@ -238,7 +238,6 @@ namespace glitch { namespace io {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::io::Self *>::value) || (g4_can_pass<A1, int>::value)), int>::type = 0> inline int createIrrXMLReaderUTF16(A1 a1) { return glitch::io::createIrrXMLReaderUTF16(g4_arg_cast<glitch::io::Self *>(a1)); }
 } }
 namespace glitch { namespace io {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!((g4_can_pass<A1, glitch::io::Self *>::value && g4_can_pass<A2, void *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, char *>::value && g4_can_pass<A5, bool>::value)), int>::type = 0> inline glitch::io::Self * createMemoryReadFile(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return glitch::io::createMemoryReadFile(g4_arg_cast<glitch::io::Self *>(a1), g4_arg_cast<void *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<char *>(a4), g4_arg_cast<bool>(a5)); }
 } }
 namespace glitch { namespace io {
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glitch::io::Self *>::value && g4_can_pass<A2, const boost::intrusive_ptr<glitch::video::ITexture::Self> *>::value && g4_can_pass<A3, glitch::video::CTextureManager::Self **>::value)), int>::type = 0> inline glitch::io::Self * toString(A1 a1, A2 a2, A3 a3) { return glitch::io::toString(g4_arg_cast<glitch::io::Self *>(a1), g4_arg_cast<const boost::intrusive_ptr<glitch::video::ITexture::Self> *>(a2), g4_arg_cast<glitch::video::CTextureManager::Self **>(a3)); }

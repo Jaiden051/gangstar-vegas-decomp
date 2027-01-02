@@ -14,7 +14,7 @@ int ActorGameConditionHasVehicle::CreateInstance(int a1, int a2, int a3)
 
   if ( a1 == -1 )
   {
-    v3 = gll_operator_new(0x38u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = gll_operator_new(0x38u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameConditionHasVehicle::Construct((grapher::ActorBase::Self *)(uintptr_t)(v3), -1);
     if ( v3 != 0 )
     {
@@ -27,7 +27,7 @@ int ActorGameConditionHasVehicle::CreateInstance(int a1, int a2, int a3)
   }
   else
   {
-    v3 = gll_operator_new(0x38u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = gll_operator_new(0x38u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameConditionHasVehicle::Construct((grapher::ActorBase::Self *)(uintptr_t)(v3), a1);
   }
   return v3;
@@ -136,7 +136,7 @@ int sub_C42AF0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v39);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), "Subject", (int)(uintptr_t)(&v13));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), "Subject", (int)(uintptr_t)(&v12) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v1;
@@ -162,7 +162,7 @@ int sub_C42AF0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v27);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v30), "Vehicle of the subject, if any", (int)(uintptr_t)(&v14) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), "Vehicle", (int)(uintptr_t)(&v14));
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v8 = v2;
@@ -180,7 +180,7 @@ int sub_C42AF0(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v34), "Filter that matches vehicle the player should have (GIV_vehicleinfo.xml).", (int)(uintptr_t)(&v15) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v32), "Vehicle Filter", (int)(uintptr_t)(&v15));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v31), "VehicleFilter.All", (int)(uintptr_t)(&v14) + 3);
-  v3 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v3 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v3 = (uint32_t)(uintptr_t)(&off_205C408);
   v3[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v10 = v3;

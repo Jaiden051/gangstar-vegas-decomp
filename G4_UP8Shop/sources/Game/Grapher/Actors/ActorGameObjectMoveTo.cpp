@@ -15,7 +15,7 @@ int ActorGameObjectMoveTo::CreateInstance(int a1, int a2, int a3)
 
   if ( a1 == -1 )
   {
-    v3 = gll_operator_new(0xA0u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = gll_operator_new(0xA0u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameObjectMoveTo::Construct(v3, -1);
     if ( v3 != 0 )
     {
@@ -28,7 +28,7 @@ int ActorGameObjectMoveTo::CreateInstance(int a1, int a2, int a3)
   }
   else
   {
-    v3 = gll_operator_new(0xA0u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = gll_operator_new(0xA0u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameObjectMoveTo::Construct(v3, a1);
   }
   return v3;
@@ -161,7 +161,7 @@ int sub_C33AC0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v47);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v29), "Object to teleport", (int)(uintptr_t)(&v17) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), "Object", (int)(uintptr_t)(&v16) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v1;
@@ -178,7 +178,7 @@ int sub_C33AC0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v29);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v32), "Destination the object should move to", (int)(uintptr_t)(&v18));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v30), "Destination", (int)(uintptr_t)(&v17) + 2);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v8 = v2;
@@ -213,7 +213,7 @@ int sub_C33AC0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v38);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v41), "Target the object should orient towards", (int)(uintptr_t)(&v20) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v39), "Look At", (int)(uintptr_t)(&v19) + 3);
-  v3 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v3 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v3 = (uint32_t)(uintptr_t)(&off_205C408);
   v3[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v12 = v3;
@@ -230,7 +230,7 @@ int sub_C33AC0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v41);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v44), "Time to do the orientation interpolation", (int)(uintptr_t)(v21));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v42), "Look At Time", (int)(uintptr_t)(&v20) + 2);
-  v4 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v4 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v4 = (uint32_t)(uintptr_t)(&off_205C408);
   v4[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v14 = v4;

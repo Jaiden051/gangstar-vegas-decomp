@@ -66,7 +66,7 @@ int sub_823150(grapher::ActorBase *a1)
   std::string::~string(v37);
   g4_std_compat::string_construct_from_cstr((int)&v22, "Object where to place the explosion.", (int)&v12);
   g4_std_compat::string_construct_from_cstr((int)&v20, "Object", (int)&v11 + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)"../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = &off_205C408;
   v1[1] = &unk_213B814;
   v6 = v1;
@@ -102,7 +102,7 @@ int sub_823150(grapher::ActorBase *a1)
   g4_std_compat::string_construct_from_cstr((int)&v32, "VFX to play.", (int)&v14 + 2);
   g4_std_compat::string_construct_from_cstr((int)&v30, "VFX", (int)&v14);
   g4_std_compat::string_construct_from_cstr((int)&v29, "VFXInfos.", (int)&v13 + 3);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)"../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = &off_205C408;
   v2[1] = &unk_213B814;
   v8 = v2;
@@ -175,7 +175,7 @@ int sub_8238A0(grapher::ActorBase *a1)
   g4_std_compat::string_construct_from_cstr((int)&v13, "Gear ID from gear_.xml.", (int)&v7);
   g4_std_compat::string_construct_from_cstr((int)&v11, "GearID", (int)&v6 + 2);
   g4_std_compat::string_construct_from_cstr((int)&v10, "Gears.", (int)&v6 + 1);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)"../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = &off_205C408;
   v1[1] = &unk_213B814;
   v3 = v1;

@@ -1428,7 +1428,7 @@ char * glf::Strstr_eac80280(glf::Self *self, char *needle)
 // Function: glf::Strcpy  (binary VA: 0xc802b0)
 // Original: glf::Strcpy
 // ----------------------------------------------------------------------------
-char * glf::Strcpy(glf::Self *self, char *src)
+char * glf::Strcpy(glf::Self *self, const char *src)
 {
   return strcpy((char *)self, src);
 }
@@ -1446,7 +1446,7 @@ int glf::Strcmp(glf::Self *self, char *s2)
 // Function: glf::Strncmp  (binary VA: 0xc80310)
 // Original: glf::Strncmp
 // ----------------------------------------------------------------------------
-int glf::Strncmp(glf::Self *self, char *s2, size_t n)
+int glf::Strncmp(glf::Self *self, const char *s2, size_t n)
 {
   return strncmp((const char *)self, s2, n);
 }

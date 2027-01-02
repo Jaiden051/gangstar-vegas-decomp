@@ -14,7 +14,7 @@ grapher::ActorBase::Self * ActorBehaviorChild::CreateInstance(unsigned int a1, i
 
   if ( a1 == -1 )
   {
-    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x38u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x38u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorBehaviorChild::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
@@ -27,7 +27,7 @@ grapher::ActorBase::Self * ActorBehaviorChild::CreateInstance(unsigned int a1, i
   }
   else
   {
-    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x38u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x38u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorBehaviorChild::Construct(v3, a1);
   }
   return v3;
@@ -120,7 +120,7 @@ int sub_84EC10(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v31);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), "Name of behavior", (int)(uintptr_t)(&v12) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v19), "BehaviorName", (int)(uintptr_t)(&v11) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v5 = v1;
@@ -138,7 +138,7 @@ int sub_84EC10(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), "Execution order type ('Prioritized' or 'NonBlocking')", (int)(uintptr_t)(&v13) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), "Type", (int)(uintptr_t)(&v12) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), "Prioritized", (int)(uintptr_t)(&v12) + 2);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v7 = v2;
@@ -156,7 +156,7 @@ int sub_84EC10(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v25);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), "Condition that must be verified to resolve this child behavior", (int)(uintptr_t)(v14));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), "Predicate", (int)(uintptr_t)(&v13) + 2);
-  v3 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v3 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v3 = (uint32_t)(uintptr_t)(&off_205C408);
   v3[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v9 = v3;

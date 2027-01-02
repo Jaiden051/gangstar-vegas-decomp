@@ -14,7 +14,7 @@ grapher::ActorBase::Self * ActorSoundAction::CreateInstance(unsigned int a1, int
 
   if ( a1 == -1 )
   {
-    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorSoundAction::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
@@ -27,7 +27,7 @@ grapher::ActorBase::Self * ActorSoundAction::CreateInstance(unsigned int a1, int
   }
   else
   {
-    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorSoundAction::Construct(v3, a1);
   }
   return v3;
@@ -121,7 +121,7 @@ int sub_852AB0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v14);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "The character on which to trigger the sound action if not the current subject", (int)(uintptr_t)(&v7) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), "Target", (int)(uintptr_t)(&v7) + 1);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v4 = v1;

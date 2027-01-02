@@ -37,7 +37,7 @@ glwebtools::Job::Self * glwebtools::Job::Reset(glwebtools::Job::Self *self)
 // Function: glwebtools::Job::IsSet  (binary VA: 0x13e9cb0)
 // Original: glwebtools::Job::IsSet
 // ----------------------------------------------------------------------------
-bool glwebtools::Job::IsSet(glwebtools::Job::Self *self)
+bool glwebtools::Job::IsSet(const glwebtools::Job::Self *self)
 {
   return *(uint32_t *)self != 0;
 }

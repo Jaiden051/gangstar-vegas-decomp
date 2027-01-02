@@ -15,7 +15,7 @@ grapher::ActorBase::Self * ActorGameCharacterSwitchJetpackMode::CreateInstance(u
 
   if ( a1 == -1 )
   {
-    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x38u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x38u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameCharacterSwitchJetpackMode::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
@@ -28,7 +28,7 @@ grapher::ActorBase::Self * ActorGameCharacterSwitchJetpackMode::CreateInstance(u
   }
   else
   {
-    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x38u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x38u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameCharacterSwitchJetpackMode::Construct(v3, a1);
   }
   return v3;
@@ -118,7 +118,7 @@ int sub_852EB0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v22);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), "The jetpack's driver.", (int)(uintptr_t)(&v7) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), "Subject", (int)(uintptr_t)(&v7) + 1);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v3 = v1;

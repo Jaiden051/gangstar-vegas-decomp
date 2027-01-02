@@ -33,9 +33,9 @@ int glwebtools::JSONValue::Construct(uint32_t *a1, int a2)
 // Function: glwebtools::JSONValue::op_std::string_const  (binary VA: 0x13de040)
 // Original: `glwebtools::JSONValue::operator std::string const&`
 // ----------------------------------------------------------------------------
-void * glwebtools::JSONValue::op_std::string_const(void *self)
+void * glwebtools::JSONValue::op_std::string_const(const void *self)
 {
-  return self;
+  return const_cast<void *>(self);
 }
 
 // ----------------------------------------------------------------------------

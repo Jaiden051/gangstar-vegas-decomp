@@ -199,7 +199,7 @@ grapher::ActorBase::Self * grapher::ActorBase::Construct(grapher::ActorBase::Sel
   *((uint32_t *)self + 12) = 0;
   if ( (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)&dword_20, (int)(uintptr_t)(v5)) != 0 )
   {
-    v4 = (uint32_t *)gll_operator_new(0x9Cu, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorBase.cpp"), 118);
+    v4 = (uint32_t *)gll_operator_new(0x9Cu, "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorBase.cpp", 118);
     v4[1] = 0;
     v4[3] = (uint32_t)(uintptr_t)(v4 + 1);
     v4[4] = (uint32_t)(uintptr_t)(v4 + 1);
@@ -972,7 +972,7 @@ LABEL_93:
         }
       }
       v62 = v28 == v76;
-      v29 = (uint32_t *)gll_operator_new(0x20u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+      v29 = (uint32_t *)gll_operator_new(0x20u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
       v10 = v29;
       if ( v29 != (uint32_t *)-16 )
       {
@@ -990,7 +990,7 @@ LABEL_93:
         {
           v58 = v29;
           v64 = 4 * v31;
-          v90 = gll_operator_new(4 * v31, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+          v90 = gll_operator_new(4 * v31, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
           v83 = pin_pair.vec_begin;
           v75 = pin_pair.vec_end;
           v10 = v58;
@@ -1054,7 +1054,7 @@ LABEL_23:
     {
       if ( v7[3] != 0 )
       {
-        v9 = (uint32_t *)gll_operator_new(0x20u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+        v9 = (uint32_t *)gll_operator_new(0x20u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
         v10 = v9;
         if ( v9 != (uint32_t *)-16 )
         {
@@ -1072,7 +1072,7 @@ LABEL_23:
           {
             v55 = v9;
             v61 = 4 * v12;
-            v79 = gll_operator_new(4 * v12, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+            v79 = gll_operator_new(4 * v12, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
             v72 = pin_pair.vec_begin;
             v67 = pin_pair.vec_end;
             v10 = v55;
@@ -1107,7 +1107,7 @@ LABEL_23:
       }
       else
       {
-        v36 = (uint32_t *)gll_operator_new(0x20u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+        v36 = (uint32_t *)gll_operator_new(0x20u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
         v10 = v36;
         if ( v36 != (uint32_t *)-16 )
         {
@@ -1125,7 +1125,7 @@ LABEL_23:
           {
             v59 = v36;
             v65 = 4 * v38;
-            v92 = gll_operator_new(4 * v38, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+            v92 = gll_operator_new(4 * v38, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
             v84 = pin_pair.vec_begin;
             v69 = pin_pair.vec_end;
             v10 = v59;
@@ -1813,7 +1813,7 @@ LABEL_10:
               v62 = 0;
               v37 = (grapher::HolderT<int> *)gll_operator_new(
                                                8u,
-                                               (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"),
+                                               "../../../../../lib/grapher/inc/grapher/Core/Any.h",
                                                102);
               *(uint32_t *)v37 = (uint32_t)(uintptr_t)(&off_205C508);
               grapher::HolderT_int_id_fe4c74::From(v37, &v62);
@@ -1839,7 +1839,7 @@ LABEL_10:
               v63[0] = lrand48() % (v23 - v21 + 1) + v21;
               v24 = (grapher::HolderT<int> *)gll_operator_new(
                                                8u,
-                                               (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"),
+                                               "../../../../../lib/grapher/inc/grapher/Core/Any.h",
                                                102);
               *(uint32_t *)v24 = (uint32_t)(uintptr_t)(&off_205C508);
               grapher::HolderT_int_id_fe4c74::From(v24, v63);
@@ -1880,7 +1880,7 @@ LABEL_10:
               G4_VCALL<void>(v43, 32, v61);
               G4_VCALL<void>(v53, 44);
             }
-            v44 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+            v44 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
             *v44 = (uint32_t)(uintptr_t)(&off_205C408);
             v44[1] = (uint32_t)(uintptr_t)(&dword_213B814);
             v54 = v44;
@@ -2363,7 +2363,7 @@ LABEL_38:
     {
       if ( *(uint32_t *)(v10 + 12) != 0 )
       {
-        v6 = (uint32_t *)gll_operator_new(0x20u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+        v6 = (uint32_t *)gll_operator_new(0x20u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
         v12 = (char *)self + 12;
         if ( v6 != (uint32_t *)-16 )
         {
@@ -2380,7 +2380,7 @@ LABEL_38:
           if ( -1431655765 * v14 != 0 )
           {
             v29 = 4 * v14;
-            v25 = gll_operator_new(4 * v14, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+            v25 = gll_operator_new(4 * v14, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
             v24 = pin_pair.vec_begin;
             v23 = pin_pair.vec_end;
             v12 = (char *)self + 12;
@@ -2596,7 +2596,7 @@ unsigned int grapher::ActorBase::UnSerializeConnections(void **a1, int a2, graph
       {
         v14 = (grapher::ActorProperty::Self *)gll_operator_new(
                                           0x18u,
-                                          (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorBase.cpp"),
+                                          "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorBase.cpp",
                                           702);
         grapher::ActorProperty::Construct(v14);
         *((uint32_t *)a1[8] + j) = (uint32_t)(uintptr_t)(v14);
@@ -2914,7 +2914,7 @@ LABEL_18:
       }
       *(uint32_t *)(v23 + 20) = a2;
     }
-    v20 = (grapher::ActorProperty::Self *)gll_operator_new(0x18u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorBase.cpp"), 403);
+    v20 = (grapher::ActorProperty::Self *)gll_operator_new(0x18u, "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorBase.cpp", 403);
     grapher::ActorProperty::Construct((int)(uintptr_t)(v20), a5, a6, (int)(uintptr_t)a7, a8);
     *(void **)v20 = a1;
     grapher::ActorProperty::AddVariable(v20, a4);

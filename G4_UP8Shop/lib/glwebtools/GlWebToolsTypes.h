@@ -169,7 +169,7 @@ public:
     static void Destroy(glwebtools::IOStream::Self *self);
     static void Destroy_ea1405ab0(glwebtools::IOStream::Self *self);
     static int (**Construct(::glwebtools::IOStream::Self *self))(glf::FileStreamImpl::Self *) __asm__("_ZN10glwebtools8IOStream8IOStreamEPNS0_4SelfE");
-    template <typename A1, typename std::enable_if<!(std::is_same<A1, ::glwebtools::IOStream::Self *>::value), int>::type = 0> static inline auto Construct(A1 a1) -> int (**)( glf::FileStreamImpl::Self * ) { return glwebtools::IOStream::Construct(g4_arg_cast<::glwebtools::IOStream::Self *>(a1)); }
+    template <typename A1, typename std::enable_if<!(g4_can_pass<A1, ::glwebtools::IOStream::Self *>::value), int>::type = 0> static inline auto Construct(A1 a1) -> int (**)( glf::FileStreamImpl::Self * ) { return glwebtools::IOStream::Construct(g4_arg_cast<::glwebtools::IOStream::Self *>(a1)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, int16_t>::value)), int>::type = 0> static inline int Open(A1 a1, A2 a2, A3 a3) { return glwebtools::IOStream::Open(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int16_t>(a3)); }
 };
 

@@ -340,7 +340,7 @@ namespace glitch {
 
     // [Step 2] extern uintptr_t vector2d; // replaced by template <typename T0> struct vector2d
 
-    glitch::core::Self * stringc2stringw(glitch::core::Self *self, char *s);
+    glitch::core::Self * stringc2stringw(glitch::core::Self *self, const char *s);
     glitch::core::Self * stringw2stringc(glitch::core::Self *self, const wchar_t *s);
     float * normalize_float_id_c8d10b(float *a1, float *a2);
     float * absoluteCameraPositionFromViewMatrix_float_id_782a2b(float *a1, float *a2);
@@ -644,13 +644,13 @@ namespace g4_std { namespace vector_SSharedString_SAllocator_cee9fb {
   void M_insert_aux(int *a1, glitch::core::detail::SSharedStringHeapEntry::SData::Self **a2, glitch::core::detail::SSharedStringHeapEntry::SData::Self **a3);
 } }
 namespace glitch { namespace os { namespace Printer {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, int>::value), int>::type = 0> inline int log(A1 a1, A2 a2) { return glitch::os::Printer::log(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
+  template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> inline int log(A1 a1, A2 a2) { return glitch::os::Printer::log(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 } } }
 namespace glitch { namespace os { namespace Timer {
   template <typename A1> inline uint64_t getRealTime(A1) { return glitch::os::Timer::getRealTime(); }
 } } }
 namespace glitch { namespace core {
-  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, uint32_t *>::value && std::is_same<A3, int>::value && std::is_same<A4, char>::value && std::is_same<A5, char>::value && std::is_same<A6, char>::value), int>::type = 0> inline int overrideVertexStreams(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return glitch::core::overrideVertexStreams(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<char>(a4), g4_arg_cast<char>(a5), g4_arg_cast<char>(a6)); }
+  template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, char>::value && g4_can_pass<A5, char>::value && g4_can_pass<A6, char>::value), int>::type = 0> inline int overrideVertexStreams(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return glitch::core::overrideVertexStreams(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<char>(a4), g4_arg_cast<char>(a5), g4_arg_cast<char>(a6)); }
 } }
 namespace boost { namespace intrusive_ptr_SSharedStringHeapEntry_S_d44db5 {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glitch::core::detail::SSharedStringHeapEntry::SData::Self **>::value)), int>::type = 0> inline void Destroy(A1 a1) { boost::intrusive_ptr_SSharedStringHeapEntry_S_d44db5::Destroy(g4_arg_cast<glitch::core::detail::SSharedStringHeapEntry::SData::Self **>(a1)); }
@@ -663,7 +663,7 @@ namespace glitch { namespace core {
   template <typename A1, typename A2> inline int allocProcessBuffer(A1 a1, A2) { return glitch::core::allocProcessBuffer(g4_arg_cast<size_t>(a1)); }
   template <typename A1, typename A2> inline void releaseProcessBuffer(A1 a1, A2) { glitch::core::releaseProcessBuffer(g4_arg_cast<glitch::core::Self *>(a1)); }
   template <typename A1, typename A2> inline int setProcessBufferHeapExcessEnabled(A1 a1, A2) { return glitch::core::setProcessBufferHeapExcessEnabled(g4_arg_cast<glitch::core::Self *>(a1)); }
-  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::core::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> inline glitch::core::Self * stringc2stringw(A1 a1, A2 a2) { return glitch::core::stringc2stringw(g4_arg_cast<glitch::core::Self *>(a1), g4_arg_cast<char *>(a2)); }
+  template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glitch::core::Self *>::value && g4_can_pass<A2, const char *>::value)), int>::type = 0> inline glitch::core::Self * stringc2stringw(A1 a1, A2 a2) { return glitch::core::stringc2stringw(g4_arg_cast<glitch::core::Self *>(a1), g4_arg_cast<const char *>(a2)); }
 } }
 namespace glitch { namespace core { namespace CIntMapHelper_SIntMapItem_unsigned_int_7e00f5 {
   template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, unsigned int *>::value && g4_can_pass<A3, int *>::value && g4_can_pass<A4, uint32_t *>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, unsigned int **>::value && g4_can_pass<A3, int *>::value && g4_can_pass<A4, uint32_t *>::value)), int>::type = 0> inline int * insert(A1 a1, A2 a2, A3 a3, A4 a4) { return glitch::core::CIntMapHelper_SIntMapItem_unsigned_int_7e00f5::insert(g4_arg_cast<int>(a1), g4_arg_cast<unsigned int *>(a2), g4_arg_cast<int *>(a3), g4_arg_cast<uint32_t *>(a4)); }

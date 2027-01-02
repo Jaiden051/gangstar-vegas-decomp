@@ -42,9 +42,9 @@ public:
     static FILE * OpenFile(void (***a1)(int *), int a2, int a3);
     static int GetFileSize(void (***a1)(int *), int a2, __off_t *a3);
     static int char2pathString_t(int a1, const char **a2, int a3);
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, void (***)(int *)>::value && std::is_same<A2, int>::value), int>::type = 0> static inline int Remove(A1 a1, A2 a2) { return savemanager::IStorageWrapper::Remove(g4_arg_cast<void (***)(int *)>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, void (***)(int *)>::value && std::is_same<A2, int>::value && std::is_same<A3, int>::value), int>::type = 0> static inline int Rename(A1 a1, A2 a2, A3 a3) { return savemanager::IStorageWrapper::Rename(g4_arg_cast<void (***)(int *)>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, void (***)(int *)>::value && std::is_same<A2, int>::value && std::is_same<A3, int>::value), int>::type = 0> static inline FILE * OpenFile(A1 a1, A2 a2, A3 a3) { return savemanager::IStorageWrapper::OpenFile(g4_arg_cast<void (***)(int *)>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, void (***)(int *)>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline int Remove(A1 a1, A2 a2) { return savemanager::IStorageWrapper::Remove(g4_arg_cast<void (***)(int *)>(a1), g4_arg_cast<int>(a2)); }
+    template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, void (***)(int *)>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value), int>::type = 0> static inline int Rename(A1 a1, A2 a2, A3 a3) { return savemanager::IStorageWrapper::Rename(g4_arg_cast<void (***)(int *)>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
+    template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, void (***)(int *)>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, int>::value), int>::type = 0> static inline FILE * OpenFile(A1 a1, A2 a2, A3 a3) { return savemanager::IStorageWrapper::OpenFile(g4_arg_cast<void (***)(int *)>(a1), g4_arg_cast<int>(a2), g4_arg_cast<int>(a3)); }
 };
 
 // [27C-S02] savemanager::SavesStorageWrapper (_ZTVN11savemanager19SavesStorageWrapperE @ 0x2093f60, 12 B, 1 slot, NO vdtor)

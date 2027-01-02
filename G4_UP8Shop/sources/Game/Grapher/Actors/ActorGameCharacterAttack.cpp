@@ -14,7 +14,7 @@ grapher::ActorBase::Self * ActorGameCharacterAttack::CreateInstance(unsigned int
 
   if ( a1 == -1 )
   {
-    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameCharacterAttack::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
@@ -27,7 +27,7 @@ grapher::ActorBase::Self * ActorGameCharacterAttack::CreateInstance(unsigned int
   }
   else
   {
-    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameCharacterAttack::Construct(v3, a1);
   }
   return v3;
@@ -129,7 +129,7 @@ int sub_84E480(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v21);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), "List of NPCs who will attack", (int)(uintptr_t)(&v13) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), "Attacker", (int)(uintptr_t)(&v12) + 3);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v4 = v1;
@@ -146,7 +146,7 @@ int sub_84E480(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v24);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), "List of targets to attack", (int)(uintptr_t)(&v14));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), "Target", (int)(uintptr_t)(&v13) + 2);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v2;

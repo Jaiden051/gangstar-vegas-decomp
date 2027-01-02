@@ -13,7 +13,7 @@ grapher::ActorBase::Self * ActorGameSkillsMenu::CreateInstance(unsigned int a1, 
 
   if ( a1 == -1 )
   {
-    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameBase::Construct(v3, 0xFFFFFFFF);
     *(uint32_t *)v3 = (uint32_t)(uintptr_t)(&off_206CBC8);
     sub_C41D00(v3);
@@ -24,7 +24,7 @@ grapher::ActorBase::Self * ActorGameSkillsMenu::CreateInstance(unsigned int a1, 
   }
   else
   {
-    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameBase::Construct(v3, a1);
     *(uint32_t *)v3 = (uint32_t)(uintptr_t)(&off_206CBC8);
   }

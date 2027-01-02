@@ -951,11 +951,11 @@ void png_error(int a1, int a2)
 // Function: png_warning  (binary VA: 0xf9d850)
 // Original: png_warning
 // ----------------------------------------------------------------------------
-int png_warning(int a1, uint8_t *a2)
+int png_warning(int a1, const char *a2)
 {
-  uint8_t *v2;
-  int (*v3)(int, uint8_t *);
-  uint8_t *v5;
+  const char *v2;
+  int (*v3)(int, const char *);
+  const char *v5;
   int v6;
 
   v2 = a2;
@@ -978,7 +978,7 @@ int png_warning(int a1, uint8_t *a2)
       v2 = v5;
     }
 LABEL_3:
-    v3 = *(int (**)(int, uint8_t *))(a1 + 48);
+    v3 = *(int (**)(int, const char *))(a1 + 48);
     if ( v3 != nullptr )
       return v3(a1, v2);
   }
@@ -1264,7 +1264,7 @@ LABEL_16:
     v20 = v19 + 4;
     goto LABEL_9;
   }
-  return png_warning(0, (uint8_t *)a2);
+  return png_warning(0, (const char *)(uintptr_t)a2);
 }
 
 // ----------------------------------------------------------------------------
@@ -2374,8 +2374,8 @@ char * png_create_read_struct_2(char *a1, int a2, int a3, int a4, int a5, int a6
 LABEL_16:
     header_ver = (int)(uintptr_t)(png_get_header_ver(0));
     snprintf(s, 0x50u, "Application  is  running with png.c from libpng-%.20s", header_ver);
-    png_warning(struct_2, s);
-    png_warning(struct_2, "Incompatible libpng version in application and library");
+    png_warning((int)(uintptr_t)struct_2, s);
+    png_warning((int)(uintptr_t)struct_2, "Incompatible libpng version in application and library");
     v18 = true;
     goto LABEL_10;
   }
@@ -2384,7 +2384,7 @@ LABEL_16:
   {
 LABEL_15:
     snprintf(s, 0x50u, "Application was compiled with png.h from libpng-%.20s", a1);
-    png_warning(struct_2, s);
+    png_warning((int)(uintptr_t)struct_2, s);
     goto LABEL_16;
   }
   v15 = *a1;
@@ -2413,7 +2413,7 @@ LABEL_10:
     case 0:
       goto LABEL_11;
     case -6:
-      png_warning(struct_2, "zlib version error");
+      png_warning((int)(uintptr_t)struct_2, "zlib version error");
       v18 = true;
 LABEL_11:
       if ( v18 )
@@ -2432,11 +2432,11 @@ LABEL_11:
       }
     case -4:
     case -2:
-      png_warning(struct_2, "zlib memory error");
+      png_warning((int)(uintptr_t)struct_2, "zlib memory error");
       v18 = true;
       goto LABEL_11;
     default:
-      png_warning(struct_2, "Unknown zlib error");
+      png_warning((int)(uintptr_t)struct_2, "Unknown zlib error");
       v18 = true;
       goto LABEL_11;
   }
@@ -16035,7 +16035,7 @@ LABEL_5:
 // Function: png_create_write_struct_2  (binary VA: 0xfb27b0)
 // Original: png_create_write_struct_2
 // ----------------------------------------------------------------------------
-void * png_create_write_struct_2(char *a1, int a2, int a3, int a4, int a5, int a6, int a7)
+void * png_create_write_struct_2(const char *a1, int a2, int a3, int a4, int a5, int a6, int a7)
 {
   struct __jmp_buf_tag *env;
   int v8;
@@ -16080,8 +16080,8 @@ void * png_create_write_struct_2(char *a1, int a2, int a3, int a4, int a5, int a
 LABEL_12:
       header_ver = (int)(uintptr_t)(png_get_header_ver(0));
       snprintf(s, 0x50u, "Application  is  running with png.c from libpng-%.20s", header_ver);
-      png_warning(struct_2, s);
-      png_warning(struct_2, "Incompatible libpng version in application and library");
+      png_warning((int)(uintptr_t)struct_2, s);
+      png_warning((int)(uintptr_t)struct_2, "Incompatible libpng version in application and library");
       v16 = true;
       goto LABEL_13;
     }
@@ -16090,7 +16090,7 @@ LABEL_12:
     {
 LABEL_11:
       snprintf(s, 0x50u, "Application was compiled with png.h from libpng-%.20s", a1);
-      png_warning(struct_2, s);
+      png_warning((int)(uintptr_t)struct_2, s);
       goto LABEL_12;
     }
     v14 = *a1;
@@ -16131,7 +16131,7 @@ LABEL_13:
 // Function: png_create_write_struct  (binary VA: 0xfb2b50)
 // Original: png_create_write_struct
 // ----------------------------------------------------------------------------
-void * png_create_write_struct(char *a1, int a2, int a3, int a4)
+void * png_create_write_struct(const char *a1, int a2, int a3, int a4)
 {
   return png_create_write_struct_2(a1, a2, a3, a4, 0, 0, 0);
 }

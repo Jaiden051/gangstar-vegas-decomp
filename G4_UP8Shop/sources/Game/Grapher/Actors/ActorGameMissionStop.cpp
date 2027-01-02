@@ -14,7 +14,7 @@ int ActorGameMissionStop::CreateInstance(int a1, int a2, int a3)
 
   if ( a1 == -1 )
   {
-    v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameMissionStop::Construct(v3, -1);
     if ( v3 != 0 )
     {
@@ -27,7 +27,7 @@ int ActorGameMissionStop::CreateInstance(int a1, int a2, int a3)
   }
   else
   {
-    v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameMissionStop::Construct(v3, a1);
   }
   return v3;
@@ -141,7 +141,7 @@ int sub_C2EEE0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v53);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v31), (char *)&unk_1B15112, (int)(uintptr_t)(&v18) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v29), "Mission ID", (int)(uintptr_t)(&v17) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v1;
@@ -168,7 +168,7 @@ int sub_C2EEE0(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v38), "Failure type (from GIV_MissionFailTypes in GIV_mission_constants.xml)", (int)(uintptr_t)(&v20));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v36), "Fail Type", (int)(uintptr_t)(&v19) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v35), "GIV_MissionFailTypes.None", (int)(uintptr_t)(&v19) + 1);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v9 = v2;
@@ -186,7 +186,7 @@ int sub_C2EEE0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v38);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v41), "The text label specified as PACK_ID.TEXT_ID.", (int)(uintptr_t)(&v20) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v39), "Fail Text ID", (int)(uintptr_t)(&v20) + 1);
-  v3 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v3 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v3 = (uint32_t)(uintptr_t)(&off_205C408);
   v3[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v11 = v3;
@@ -203,7 +203,7 @@ int sub_C2EEE0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v41);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v44), "The text label specified as PACK_ID.TEXT_ID.", (int)(uintptr_t)(&v21) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v42), "Fail Hint ID", (int)(uintptr_t)(&v21));
-  v4 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v4 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v4 = (uint32_t)(uintptr_t)(&off_205C408);
   v4[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v13 = v4;

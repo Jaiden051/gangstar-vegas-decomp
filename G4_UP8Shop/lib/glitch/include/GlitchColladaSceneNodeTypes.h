@@ -694,7 +694,7 @@ public:
     static void DestroyDeleting(Self *self);
     static int bind(Self *self, glitch::collada::CParticleSystemEmitterSceneNode::Self *a2);
     static glitch::scene::ISceneNode::Self *setAbsolute(glitch::scene::ISceneNode::Self **self, bool a2);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, glitch::IObject::Self *>::value && std::is_same<A2, uint32_t *>::value && std::is_same<A3, int>::value), int>::type = 0>
+    template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, glitch::IObject::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value), int>::type = 0>
     static inline int Construct(A1 a1, A2 a2, A3 a3) { return Construct(g4_arg_cast<glitch::IObject::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline int Destroy(A1 a1) { Destroy(g4_arg_cast<Self *>(a1)); return 0; }
@@ -719,7 +719,7 @@ public:
     static void DestroyDeleting(Self *self);
     static int bind(Self *self, glitch::collada::CParticleSystemEmitterSceneNode::Self *a2);
     static glitch::scene::ISceneNode::Self *setAbsolute(glitch::scene::ISceneNode::Self **self, bool a2);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, glitch::IObject::Self *>::value && std::is_same<A2, uint32_t *>::value && std::is_same<A3, int>::value), int>::type = 0>
+    template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, glitch::IObject::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value), int>::type = 0>
     static inline int Construct(A1 a1, A2 a2, A3 a3) { return Construct(g4_arg_cast<glitch::IObject::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline int Destroy(A1 a1) { Destroy(g4_arg_cast<Self *>(a1)); return 0; }
@@ -748,7 +748,7 @@ public:
     static void DestroyDeleting(Self *self);
     static int bind(Self *self, glitch::collada::CParticleSystemEmitterSceneNode::Self *a2);
     static glitch::scene::ISceneNode::Self *setAbsolute(glitch::scene::ISceneNode::Self **self, bool a2);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, glitch::IObject::Self *>::value && std::is_same<A2, uint32_t *>::value && std::is_same<A3, int>::value), int>::type = 0>
+    template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, glitch::IObject::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value), int>::type = 0>
     static inline int Construct(A1 a1, A2 a2, A3 a3) { return Construct(g4_arg_cast<glitch::IObject::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline int Destroy(A1 a1) { Destroy(g4_arg_cast<Self *>(a1)); return 0; }
@@ -773,7 +773,7 @@ public:
     static void DestroyDeleting(Self *self);
     static int bind(Self *self, glitch::collada::CParticleSystemEmitterSceneNode::Self *a2);
     static glitch::scene::ISceneNode::Self *setAbsolute(glitch::scene::ISceneNode::Self **self, bool a2);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, glitch::IObject::Self *>::value && std::is_same<A2, uint32_t *>::value && std::is_same<A3, int>::value), int>::type = 0>
+    template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, glitch::IObject::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value), int>::type = 0>
     static inline int Construct(A1 a1, A2 a2, A3 a3) { return Construct(g4_arg_cast<glitch::IObject::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Self *>::value)), int>::type = 0>
     static inline int Destroy(A1 a1) { Destroy(g4_arg_cast<Self *>(a1)); return 0; }

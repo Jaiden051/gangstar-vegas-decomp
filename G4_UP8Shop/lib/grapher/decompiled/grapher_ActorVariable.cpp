@@ -81,7 +81,7 @@ grapher::ActorVariable::Self * grapher::ActorVariable::Construct(grapher::ActorV
   else if ( (dword_20D5BE0 & 0x20) != 0 )
   {
 LABEL_6:
-    v4 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorVariable.cpp"), 81);
+    v4 = (uint32_t *)gll_operator_new(0x18u, "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorVariable.cpp", 81);
     *v4 = (uint32_t)(uintptr_t)(&dword_213B814);
     v4[1] = (uint32_t)(uintptr_t)(&dword_213B814);
     v4[2] = (uint32_t)(uintptr_t)(&dword_213B814);
@@ -228,7 +228,7 @@ int grapher::ActorVariable::Construct(void *a1_raw, const void *a2, int a3, doub
   {
     goto LABEL_3;
   }
-  v7 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorVariable.cpp"), 140);
+  v7 = (uint32_t *)gll_operator_new(0x18u, "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorVariable.cpp", 140);
   *v7 = (uint32_t)(uintptr_t)(&dword_213B814);
   v7[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v7[2] = (uint32_t)(uintptr_t)(&dword_213B814);
@@ -236,7 +236,7 @@ int grapher::ActorVariable::Construct(void *a1_raw, const void *a2, int a3, doub
   v7[4] = (uint32_t)(uintptr_t)(&dword_213B814);
   a1[3] = (int)(uintptr_t)(v7);
 LABEL_3:
-  v5 = (grapher::HolderT<double> *)gll_operator_new(0xCu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
+  v5 = (grapher::HolderT<double> *)gll_operator_new(0xCu, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
   *(uint32_t *)v5 = (uint32_t)(uintptr_t)(&off_205C488);
   grapher::HolderT_double_id_90764b::From(v5, v8);
   v9 = v5;
@@ -275,7 +275,7 @@ int grapher::ActorVariable::Construct(void *a1_raw, const void *a2, int a3, floa
   {
     goto LABEL_3;
   }
-  v7 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorVariable.cpp"), 132);
+  v7 = (uint32_t *)gll_operator_new(0x18u, "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorVariable.cpp", 132);
   *v7 = (uint32_t)(uintptr_t)(&dword_213B814);
   v7[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v7[2] = (uint32_t)(uintptr_t)(&dword_213B814);
@@ -283,7 +283,7 @@ int grapher::ActorVariable::Construct(void *a1_raw, const void *a2, int a3, floa
   v7[4] = (uint32_t)(uintptr_t)(&dword_213B814);
   a1[3] = (int)(uintptr_t)(v7);
 LABEL_3:
-  v5 = (grapher::HolderT<float> *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
+  v5 = (grapher::HolderT<float> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
   *(uint32_t *)v5 = (uint32_t)(uintptr_t)(&off_205C4C8);
   grapher::HolderT_float_id_458ea9::From(v5, &a4);
   v8[0] = (int)(uintptr_t)(v5);
@@ -379,14 +379,14 @@ char * grapher::ActorVariable::FromString(char *a1, int a2, const char **a3)
       if ( g4_std::string::compare((int)(uintptr_t)(a3), "true") != 0 && g4_std::string::compare((int)(uintptr_t)(a3), "1") != 0 )
       {
         v13 = false;
-        v7 = (grapher::HolderT<bool> *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
+        v7 = (grapher::HolderT<bool> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
         *(uint32_t *)v7 = (uint32_t)(uintptr_t)(&off_205C448);
         v8 = &v13;
       }
       else
       {
         v14 = true;
-        v7 = (grapher::HolderT<bool> *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
+        v7 = (grapher::HolderT<bool> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
         *(uint32_t *)v7 = (uint32_t)(uintptr_t)(&off_205C448);
         v8 = &v14;
       }
@@ -398,7 +398,7 @@ char * grapher::ActorVariable::FromString(char *a1, int a2, const char **a3)
       break;
     case 1:
       v15 = atoi(*a3);
-      v10 = (grapher::HolderT<int> *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
+      v10 = (grapher::HolderT<int> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
       *(uint32_t *)v10 = (uint32_t)(uintptr_t)(&off_205C508);
       grapher::HolderT_int_id_fe4c74::From(v10, &v15);
       result = *(char **)(a2 + 4);
@@ -409,7 +409,7 @@ char * grapher::ActorVariable::FromString(char *a1, int a2, const char **a3)
     case 2:
       v11 = strtod(*a3, nullptr);
       v16 = v11;
-      v12 = (grapher::HolderT<float> *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
+      v12 = (grapher::HolderT<float> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
       *(uint32_t *)v12 = (uint32_t)(uintptr_t)(&off_205C4C8);
       grapher::HolderT_float_id_458ea9::From(v12, &v16);
       result = *(char **)(a2 + 4);
@@ -419,7 +419,7 @@ char * grapher::ActorVariable::FromString(char *a1, int a2, const char **a3)
       break;
     case 3:
       v17 = strtod(*a3, nullptr);
-      v6 = (grapher::HolderT<double> *)gll_operator_new(0xCu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
+      v6 = (grapher::HolderT<double> *)gll_operator_new(0xCu, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
       *(uint32_t *)v6 = (uint32_t)(uintptr_t)(&off_205C488);
       grapher::HolderT_double_id_90764b::From(v6, &v17);
       result = *(char **)(a2 + 4);
@@ -432,7 +432,7 @@ char * grapher::ActorVariable::FromString(char *a1, int a2, const char **a3)
     case 0xA:
     case 0xB:
     case 0xC:
-      v5 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+      v5 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
       *v5 = (uint32_t)(uintptr_t)(&off_205C408);
       v5[1] = (uint32_t)(uintptr_t)(&dword_213B814);
       grapher::HolderT_string_e830be::From(v5, a3);
@@ -569,7 +569,7 @@ int grapher::ActorVariable::Construct(grapher::Self *a1, int a2)
     if ( (dword_20D5BE0 & 0x20) != 0 )
     {
 LABEL_11:
-      v4 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorVariable.cpp"), 197);
+      v4 = (uint32_t *)gll_operator_new(0x18u, "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorVariable.cpp", 197);
       *v4 = (uint32_t)(uintptr_t)(&dword_213B814);
       v2 = byte_20D5B50 == 0;
       v4[1] = (uint32_t)(uintptr_t)(&dword_213B814);
@@ -635,7 +635,7 @@ int grapher::ActorVariable::Construct(void *a1_raw, const void *a2, const void *
     if ( (dword_20D5BE0 & 0x20) != 0 )
     {
 LABEL_14:
-      v9 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorVariable.cpp"), 157);
+      v9 = (uint32_t *)gll_operator_new(0x18u, "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorVariable.cpp", 157);
       *v9 = (uint32_t)(uintptr_t)(&dword_213B814);
       v4 = byte_20D5B50 == 0;
       v9[1] = (uint32_t)(uintptr_t)(&dword_213B814);
@@ -1082,7 +1082,7 @@ int grapher::ActorVariable::UnSerialize(int a1, int a2)
     case 0:
       G4_VCALL<void>(v2, 12, v29, 1);
       v23 = (*(uint8_t *)v29) != 0;
-      v4 = (grapher::HolderT<bool> *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
+      v4 = (grapher::HolderT<bool> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
       *(uint32_t *)v4 = (uint32_t)(uintptr_t)(&off_205C448);
       grapher::HolderT_bool_id_87484c::From(v4, &v23);
       goto LABEL_4;
@@ -1091,14 +1091,14 @@ int grapher::ActorVariable::UnSerialize(int a1, int a2)
     case 2:
       G4_VCALL<void>(v2, 12, v29, 4);
       v26 = *(float *)v29;
-      v4 = (grapher::HolderT<bool> *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
+      v4 = (grapher::HolderT<bool> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
       *(uint32_t *)v4 = (uint32_t)(uintptr_t)(&off_205C4C8);
       grapher::HolderT_float_id_458ea9::From(v4, &v26);
       goto LABEL_4;
     case 3:
       G4_VCALL<void>(v2, 12, v29, 8);
       v28 = *(double *)v29;
-      v4 = (grapher::HolderT<bool> *)gll_operator_new(0xCu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
+      v4 = (grapher::HolderT<bool> *)gll_operator_new(0xCu, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
       *(uint32_t *)v4 = (uint32_t)(uintptr_t)(&off_205C488);
       grapher::HolderT_double_id_90764b::From(v4, &v28);
       goto LABEL_4;
@@ -1124,7 +1124,7 @@ int grapher::ActorVariable::UnSerialize(int a1, int a2)
         }
         v18(v2, v8, v9);
       }
-      v10 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+      v10 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
       *v10 = (uint32_t)(uintptr_t)(&off_205C408);
       v10[1] = (uint32_t)(uintptr_t)(&dword_213B814);
       grapher::HolderT_string_e830be::From(v10, &v24);
@@ -1159,7 +1159,7 @@ int grapher::ActorVariable::UnSerialize(int a1, int a2)
         }
         v17(v2, v13, v14);
       }
-      v15 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+      v15 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
       *v15 = (uint32_t)(uintptr_t)(&off_205C408);
       v15[1] = (uint32_t)(uintptr_t)(&dword_213B814);
       grapher::HolderT_string_e830be::From(v15, &v24);
@@ -1180,7 +1180,7 @@ LABEL_16:
 LABEL_3:
       G4_VCALL<void>(v2, 12, v29, 4);
       v25 = v29[0];
-      v4 = (grapher::HolderT<bool> *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
+      v4 = (grapher::HolderT<bool> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
       *(uint32_t *)v4 = (uint32_t)(uintptr_t)(&off_205C508);
       grapher::HolderT_int_id_fe4c74::From(v4, &v25);
 LABEL_4:

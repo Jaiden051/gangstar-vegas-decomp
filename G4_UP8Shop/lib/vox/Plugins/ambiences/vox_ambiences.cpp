@@ -87,7 +87,7 @@ vox::AmbienceFileParams::Self * vox::AmbienceInternal::Construct(int a1, int a2)
     if ( vox::AmbienceInternal::s_pAmbienceReader != 0 )
     {
       result = (vox::AmbienceFileParams::Self *)vox::AmbienceFileReader::GetParameters(
-                                            vox::AmbienceInternal::s_pAmbienceReader,
+                                            (vox::AmbienceFileReader::Self *)vox::AmbienceInternal::s_pAmbienceReader,
                                             *(const char **)a2);
       v3 = (const char **)result;
       if ( result != nullptr )

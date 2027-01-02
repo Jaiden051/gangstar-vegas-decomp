@@ -40764,7 +40764,7 @@ int sub_A6A800(uint32_t *a1, int a2)
 // Function: sub_A6A8F0  (binary VA: 0xa6a8f0)
 // Original: XmlMap::XmlMap(const char *)
 // ----------------------------------------------------------------------------
-int sub_A6A8F0(int a1, char *a2)
+int sub_A6A8F0(int a1, const char *a2)
 {
   return XmlMap::ConstructBase(reinterpret_cast<XmlMap *>(static_cast<uintptr_t>(a1)), a2);
 }
@@ -46144,7 +46144,7 @@ LABEL_18:
 // Function: sub_A77410  (binary VA: 0xa77410)
 // Original: ServerTimer::ServerTimer(bool, bool, const char *) [g4sym_a77410]
 // ----------------------------------------------------------------------------
-int * sub_A77410(uint32_t *a1, char a2, uint8_t a3, char *a4)
+int * sub_A77410(uint32_t *a1, char a2, uint8_t a3, const char *a4)
 {
   new (a1) ServerTimer(a2 != 0, a3 != 0, a4);
   return reinterpret_cast<int *>(static_cast<uintptr_t>(a3));

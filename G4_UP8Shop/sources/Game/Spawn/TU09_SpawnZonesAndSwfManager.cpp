@@ -21331,14 +21331,14 @@ int sub_7438B0(int a1, int a2, char a3)
   v25 = *(uint32_t **)(dword_20DDDC0 + 864);
   gameswf::ASValue::setString((gameswf::ASValue::Self *)v40, *(const char **)(a1 + 28));
   sub_776320((gameswf::String::Self *)v52, (gameswf::Self *)"id");
-  sub_776540(a2, v52, v40);
+  sub_776540((void *)(uintptr_t)a2, v52, v40);
   sub_59CE50((int)(uintptr_t)(v52));
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v40);
   v4 = *(uint32_t *)a1;
   v39[0] = 2;
   *(double *)&v39[2] = (double)v4;
   sub_776320((gameswf::String::Self *)v51, (gameswf::Self *)"rank");
-  sub_776540(a2, v51, v39);
+  sub_776540((void *)(uintptr_t)a2, v51, v39);
   sub_59CE50((int)(uintptr_t)(v51));
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v39);
   v5 = *(const char **)(a1 + 20);
@@ -21346,7 +21346,7 @@ int sub_7438B0(int a1, int a2, char a3)
   v38[1] = 0;
   gameswf::ASValue::setString((gameswf::ASValue::Self *)v38, v5);
   sub_776320((gameswf::String::Self *)v50, (gameswf::Self *)"name");
-  sub_776540(a2, v50, v38);
+  sub_776540((void *)(uintptr_t)a2, v50, v38);
   sub_59CE50((int)(uintptr_t)(v50));
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v38);
   v6 = *(uint8_t *)(a1 + 32);
@@ -21354,7 +21354,7 @@ int sub_7438B0(int a1, int a2, char a3)
   v37[4] = v6;
   v37[1] = 0;
   sub_776320((gameswf::String::Self *)v49, (gameswf::Self *)"isSelf");
-  sub_776540(a2, v49, v37);
+  sub_776540((void *)(uintptr_t)a2, v49, v37);
   sub_59CE50((int)(uintptr_t)(v49));
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v37);
   v7 = *(uint8_t *)(a1 + 33);
@@ -21362,14 +21362,14 @@ int sub_7438B0(int a1, int a2, char a3)
   v36[4] = v7;
   v36[1] = 0;
   sub_776320((gameswf::String::Self *)v48, (gameswf::Self *)"vipStatus");
-  sub_776540(a2, v48, v36);
+  sub_776540((void *)(uintptr_t)a2, v48, v36);
   sub_59CE50((int)(uintptr_t)(v48));
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v36);
   v8 = *(uint32_t *)(a1 + 36);
   v35[0] = 2;
   *(double *)&v35[2] = (double)v8;
   sub_776320((gameswf::String::Self *)v47, (gameswf::Self *)"vipLevel");
-  sub_776540(a2, v47, v35);
+  sub_776540((void *)(uintptr_t)a2, v47, v35);
   sub_59CE50((int)(uintptr_t)(v47));
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v35);
   v9 = *(const char **)(a1 + 40);
@@ -21377,7 +21377,7 @@ int sub_7438B0(int a1, int a2, char a3)
   v34[1] = 0;
   gameswf::ASValue::setString((gameswf::ASValue::Self *)v34, v9);
   sub_776320((gameswf::String::Self *)v46, (gameswf::Self *)"country");
-  sub_776540(a2, v46, v34);
+  sub_776540((void *)(uintptr_t)a2, v46, v34);
   sub_59CE50((int)(uintptr_t)(v46));
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v34);
   v10 = *(uint32_t *)(a1 + 8);
@@ -21392,7 +21392,7 @@ int sub_7438B0(int a1, int a2, char a3)
   v33[1] = 0;
   gameswf::ASValue::setString((gameswf::ASValue::Self *)v33, v11);
   sub_776320((gameswf::String::Self *)v45, (gameswf::Self *)"levelStr");
-  sub_776540(a2, v45, v33);
+  sub_776540((void *)(uintptr_t)a2, v45, v33);
   sub_59CE50((int)(uintptr_t)(v45));
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v33);
   v12 = *(uint32_t *)(a1 + 12);
@@ -21402,7 +21402,7 @@ int sub_7438B0(int a1, int a2, char a3)
   v24 = v14;
   v32[0] = 2;
   sub_776320((gameswf::String::Self *)v44, (gameswf::Self *)"type");
-  sub_776540(a2, v44, v32);
+  sub_776540((void *)(uintptr_t)a2, v44, v32);
   sub_59CE50((int)(uintptr_t)(v44));
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v32);
   v27[0] = (const char *)&dword_213B814;
@@ -21416,7 +21416,7 @@ int sub_7438B0(int a1, int a2, char a3)
   v31[1] = 0;
   gameswf::ASValue::setString((gameswf::ASValue::Self *)v31, v27[0]);
   sub_776320((gameswf::String::Self *)v43, (gameswf::Self *)"score");
-  sub_776540(a2, v43, v31);
+  sub_776540((void *)(uintptr_t)a2, v43, v31);
   sub_59CE50((int)(uintptr_t)(v43));
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v31);
   v19 = g4_std_compat::string_find(a1 + 28, ":", 0, 1) + 1;
@@ -21436,7 +21436,7 @@ int sub_7438B0(int a1, int a2, char a3)
   v30[0] = 1;
   v30[1] = 0;
   sub_776320((gameswf::String::Self *)v42, (gameswf::Self *)"isFriend");
-  sub_776540(a2, v42, v30);
+  sub_776540((void *)(uintptr_t)a2, v42, v30);
   sub_59CE50((int)(uintptr_t)(v42));
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v30);
   v21 = *(const char **)(a1 + 44);
@@ -21444,7 +21444,7 @@ int sub_7438B0(int a1, int a2, char a3)
   v29[1] = 0;
   gameswf::ASValue::setString((gameswf::ASValue::Self *)v29, v21);
   sub_776320((gameswf::String::Self *)v41, (gameswf::Self *)"clanId");
-  sub_776540(a2, v41, v29);
+  sub_776540((void *)(uintptr_t)a2, v41, v29);
   sub_59CE50((int)(uintptr_t)(v41));
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v29);
   g4_std::string::Destroy(&v28);
@@ -39902,11 +39902,11 @@ unsigned int sub_7763C0(gameswf::String::Self *a1, char *a2)
 // Function: sub_776540  (binary VA: 0x776540)
 // Original: sub_776540
 // ----------------------------------------------------------------------------
-int sub_776540(int a1, gameswf::Self *a2, int a3)
+int sub_776540(void *a1, const void *a2, void *a3)
 {
   int StandardMemberID;
 
-  StandardMemberID = gameswf::getStandardMemberID(a2);
+  StandardMemberID = gameswf::getStandardMemberID((gameswf::Self *)a2);
   if ( StandardMemberID != -1
     && G4_VCALL<uint8_t>(a1, 32, StandardMemberID, a3) != 0 )
   {

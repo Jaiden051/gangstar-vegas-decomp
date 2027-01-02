@@ -14,7 +14,7 @@ grapher::ActorBase::Self * ActorTimer::CreateInstance(unsigned int a1, int a2, i
 
   if ( a1 == -1 )
   {
-    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x3Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x3Cu, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorTimer::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
@@ -27,7 +27,7 @@ grapher::ActorBase::Self * ActorTimer::CreateInstance(unsigned int a1, int a2, i
   }
   else
   {
-    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x3Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = (grapher::ActorBase::Self *)gll_operator_new(0x3Cu, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorTimer::Construct(v3, a1);
   }
   return v3;
@@ -84,13 +84,13 @@ LABEL_7:
   if ( v5 == (uint32_t *)&unk_20D6728 || (unsigned int)(uintptr_t)(v4) < v5[4] )
   {
 LABEL_20:
-    v6 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorContext.h"), 141);
+    v6 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 141);
     v6[1] = 0;
     *v6 = (uint32_t)(uintptr_t)(&off_205DD50);
   }
   else
   {
-    v6 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorContext.h"), 141);
+    v6 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 141);
     v6[1] = 0;
     *v6 = (uint32_t)(uintptr_t)(&off_205DD50);
     v7 = v5[5];

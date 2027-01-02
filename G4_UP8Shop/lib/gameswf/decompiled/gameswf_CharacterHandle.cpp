@@ -21,13 +21,13 @@ void g4r_1085810(void);
 // Function: gameswf::CharacterHandle::Destroy  (binary VA: 0x1082cc0)
 // Original: gameswf::CharacterHandle::~CharacterHandle
 // ----------------------------------------------------------------------------
-void gameswf::CharacterHandle::Destroy(gameswf::Self **self)
+void gameswf::CharacterHandle::Destroy(gameswf::CharacterHandle::Self *self)
 {
   gameswf::Self *v1;
 
   if ( *((uint8_t *)self + 12) == 0xFF && (*((uint8_t *)self + 31) & 1) != 0 )
-    gameswf::free_internal(*(self + 6));
-  v1 = *(self + 1);
+    gameswf::free_internal(*((gameswf::Self **)self + 6));
+  v1 = *((gameswf::Self **)self + 1);
   if ( v1 != nullptr && (*(uint16_t *)v1)-- == 1 )
     gameswf::free_internal(v1);
 }
@@ -805,7 +805,7 @@ int gameswf::CharacterHandle::getChildren(gameswf::CharacterHandle::Self *a1, ga
       v8 = v7;
       ++v6;
       v7 += 36;
-      gameswf::CharacterHandle::Destroy((gameswf::Self **)((char *)*a2 + v8));
+      gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)((char *)*a2 + v8));
     }
     while ( v6 != v34 );
   }
@@ -929,7 +929,7 @@ int gameswf::CharacterHandle::getChildren(gameswf::CharacterHandle::Self *a1, ga
           v13[32] = s_ch.v38;
         }
         a2[1] = (gameswf::Self *)v32;
-        gameswf::CharacterHandle::Destroy((gameswf::Self **)s_ch.v35);
+        gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)s_ch.v35);
         result = v31;
         ++v33;
       }

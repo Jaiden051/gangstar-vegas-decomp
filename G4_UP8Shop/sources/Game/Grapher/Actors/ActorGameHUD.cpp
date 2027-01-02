@@ -14,7 +14,7 @@ int ActorGameHUD::CreateInstance(int a1, int a2, int a3)
 
   if ( a1 == -1 )
   {
-    v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameHUD::Construct(v3, -1);
     if ( v3 != 0 )
     {
@@ -27,7 +27,7 @@ int ActorGameHUD::CreateInstance(int a1, int a2, int a3)
   }
   else
   {
-    v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameHUD::Construct(v3, a1);
   }
   return v3;
@@ -132,7 +132,7 @@ int sub_C470C0(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), "HUDElementsGroup to apply the action to", (int)(uintptr_t)(&v16));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), "Hud Group", (int)(uintptr_t)(&v15) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), "HUDElementsGroup.None", (int)(uintptr_t)(&v15) + 1);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v1;
@@ -154,7 +154,7 @@ int sub_C470C0(grapher::ActorBase::Self *a1)
     (int)(uintptr_t)(&v17));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v30), "Enable", (int)(uintptr_t)(&v16) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v29), "OnOff.Ignore", (int)(uintptr_t)(&v16) + 1);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v8 = v2;
@@ -173,7 +173,7 @@ int sub_C470C0(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v36), "Show or hide the HUDElementsGroup.", (int)(uintptr_t)(&v18));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v34), "Show", (int)(uintptr_t)(&v17) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v33), "OnOff.Ignore", (int)(uintptr_t)(&v17) + 1);
-  v3 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v3 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v3 = (uint32_t)(uintptr_t)(&off_205C408);
   v3[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v10 = v3;
@@ -192,7 +192,7 @@ int sub_C470C0(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v40), "Highlight a HUDElementsGroup or make it blink.", (int)(uintptr_t)(v19));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v38), "Highlight", (int)(uintptr_t)(&v18) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v37), "HudHighlight.Ignore", (int)(uintptr_t)(&v18) + 1);
-  v4 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v4 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v4 = (uint32_t)(uintptr_t)(&off_205C408);
   v4[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v12 = v4;

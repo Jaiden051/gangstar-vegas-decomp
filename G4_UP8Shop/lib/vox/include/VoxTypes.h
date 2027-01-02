@@ -601,7 +601,7 @@ public:
     static void Destroy(void **self);
     static void Destroy_ea1015cf0(void **self);
     static int isValid(vox::CZipReader::Self *self);
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!(std::is_same<A1, vox::CZipReader::Self *>::value && std::is_same<A2, vox::FileInterface::Self *>::value && std::is_same<A3, vox::FileArchive::FileRange::Self *>::value && std::is_same<A4, bool>::value && std::is_same<A5, bool>::value && std::is_same<A6, char *>::value), int>::type = 0> static inline void Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { vox::CZipReader::Construct(g4_arg_cast<vox::CZipReader::Self *>(a1), g4_arg_cast<vox::FileInterface::Self *>(a2), g4_arg_cast<vox::FileArchive::FileRange::Self *>(a3), g4_arg_cast<bool>(a4), g4_arg_cast<bool>(a5), g4_arg_cast<char *>(a6)); }
+    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!(g4_can_pass<A1, vox::CZipReader::Self *>::value && g4_can_pass<A2, vox::FileInterface::Self *>::value && g4_can_pass<A3, vox::FileArchive::FileRange::Self *>::value && g4_can_pass<A4, bool>::value && g4_can_pass<A5, bool>::value && g4_can_pass<A6, char *>::value), int>::type = 0> static inline void Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { vox::CZipReader::Construct(g4_arg_cast<vox::CZipReader::Self *>(a1), g4_arg_cast<vox::FileInterface::Self *>(a2), g4_arg_cast<vox::FileArchive::FileRange::Self *>(a3), g4_arg_cast<bool>(a4), g4_arg_cast<bool>(a5), g4_arg_cast<char *>(a6)); }
 };
 
 // [VOX-2] vox::VoxArchive (0x208dc08, 10 slots, 0 pure, sizeof=104, dsize=104, align=4)
@@ -877,7 +877,7 @@ public:
     static int GetDataStartPosition(vox::vs::VSStream::Self *self);
     static int IsValid(vox::vs::VSStream::Self *self);
     static vox::vs::VSBufferStreamCursor *CreateNewCursor(vox::vs::VSStream::Self *self, int a2, int a3, bool a4); // return-type cycle break (zero mangling drift)
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, vox::vs::VSStream::Self *>::value && std::is_same<A2, uint32_t *>::value), int>::type = 0> static inline void Construct(A1 a1, A2 a2) { vox::vs::VSStream::Construct(g4_arg_cast<vox::vs::VSStream::Self *>(a1), g4_arg_cast<uint32_t *>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, vox::vs::VSStream::Self *>::value && g4_can_pass<A2, uint32_t *>::value), int>::type = 0> static inline void Construct(A1 a1, A2 a2) { vox::vs::VSStream::Construct(g4_arg_cast<vox::vs::VSStream::Self *>(a1), g4_arg_cast<uint32_t *>(a2)); }
     static int ParseHeader(vox::vs::VSStream::Self *self);
         template <typename... A> static inline int ParseHeader(A&&... a) { return g4_adapt_call(static_cast<int (*)(vox::vs::VSStream::Self *)>(&ParseHeader), a...); } // was a catch-all stub returning 0; real definition exists
 };
@@ -1057,7 +1057,7 @@ public:
     static void Destroy(vox::DecoderRawCursor::Self *self);
     static int AllowBufferReference(vox::DecoderRawCursor::Self *self);
     static void Destroy_eafdf8c0(vox::DecoderRawCursor::Self *self);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, uint32_t *>::value && std::is_same<A3, int>::value), int>::type = 0> static inline void Construct(A1 a1, A2 a2, A3 a3) { vox::DecoderRawCursor::Construct(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3)); }
+    template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value), int>::type = 0> static inline void Construct(A1 a1, A2 a2, A3 a3) { vox::DecoderRawCursor::Construct(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3)); }
 };
 
 // [VOX-3] vox::DecoderMPC8 (0x208cd88, 8 slots, 0 pure, sizeof=8, dsize=8, align=4)
@@ -1728,9 +1728,9 @@ public:
     static void Destroy_eafc87f0(vox::ReverbHQ::Self *self);
     static void Construct(vox::ReverbHQ::Self *self);
     static int SetParameters(vox::ReverbHQ::Self *self, vox::ReverbHQParameters::Self *a2, float a3);
-    static int LoadParameterBank(void ***self, char *a2);
+    static int LoadParameterBank(void ***self, const char *a2);
     static bool SetBankPresetByName(vox::ReverbHQC::Self **self, char *a2, float a3);
-    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, void ***>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> static inline int LoadParameterBank(A1 a1, A2 a2) { return vox::ReverbHQ::LoadParameterBank(g4_arg_cast<void ***>(a1), g4_arg_cast<char *>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, void ***>::value && g4_can_pass<A2, const char *>::value)), int>::type = 0> static inline int LoadParameterBank(A1 a1, A2 a2) { return vox::ReverbHQ::LoadParameterBank(g4_arg_cast<void ***>(a1), g4_arg_cast<const char *>(a2)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, vox::ReverbHQC::Self **>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, float>::value)), int>::type = 0> static inline bool SetBankPresetByName(A1 a1, A2 a2, A3 a3) { return vox::ReverbHQ::SetBankPresetByName(g4_arg_cast<vox::ReverbHQC::Self **>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<float>(a3)); }
 };
 
@@ -1975,7 +1975,7 @@ public:
     static int LoadAsync(vox::EmitterObj::Self *self);
     static void Update(pthread_mutex_t **self, float a2);
     static void SetInteractiveMusicState(vox::EmitterObj::Self *self, char *s, bool a3, bool a4);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, int>::value && std::is_same<A3, uint32_t *>::value), int>::type = 0> static inline pthread_mutex_t * Set3DParameterfv(A1 a1, A2 a2, A3 a3) { return vox::EmitterObj::Set3DParameterfv(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3)); }
+    template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint32_t *>::value), int>::type = 0> static inline pthread_mutex_t * Set3DParameterfv(A1 a1, A2 a2, A3 a3) { return vox::EmitterObj::Set3DParameterfv(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint32_t *>(a3)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, uint32_t *>::value && g4_can_pass<A4, uint32_t *>::value)), int>::type = 0> static inline int NeedToSendStateChangedCallback(A1 a1, A2 a2, A3 a3, A4 a4) { return vox::EmitterObj::NeedToSendStateChangedCallback(g4_arg_cast<int>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<uint32_t *>(a3), g4_arg_cast<uint32_t *>(a4)); }
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, vox::EmitterObj::Self *>::value && g4_can_pass<A2, uint32_t *>::value && g4_can_pass<A3, int>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, char *>::value && g4_can_pass<A6, char *>::value)), int>::type = 0> static inline int Serialize(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return vox::EmitterObj::Serialize(g4_arg_cast<vox::EmitterObj::Self *>(a1), g4_arg_cast<uint32_t *>(a2), g4_arg_cast<int>(a3), g4_arg_cast<int>(a4), g4_arg_cast<char *>(a5), g4_arg_cast<char *>(a6)); }
 };
@@ -2162,8 +2162,8 @@ public:
     static int * GetWorkBuffer(int self);
     static int Serialize(void *a1, uint32_t *a2, char a3);
     static vox::DriverCallbackSourceInterface::Self * CreateDriverSource(vox::DriverCallbackInterface::Self *self);
-    template <typename A1, typename std::enable_if<!(std::is_same<A1, vox::DriverCallbackInterface::Self *>::value), int>::type = 0> static inline void SetDefaultParameter(A1 a1) { vox::DriverCallbackInterface::SetDefaultParameter(g4_arg_cast<vox::DriverCallbackInterface::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!(std::is_same<A1, vox::DriverCallbackInterface::Self *>::value), int>::type = 0> static inline vox::DriverCallbackInterface::Self * Construct(A1 a1) { return vox::DriverCallbackInterface::Construct(g4_arg_cast<vox::DriverCallbackInterface::Self *>(a1)); }
+    template <typename A1, typename std::enable_if<!(g4_can_pass<A1, vox::DriverCallbackInterface::Self *>::value), int>::type = 0> static inline void SetDefaultParameter(A1 a1) { vox::DriverCallbackInterface::SetDefaultParameter(g4_arg_cast<vox::DriverCallbackInterface::Self *>(a1)); }
+    template <typename A1, typename std::enable_if<!(g4_can_pass<A1, vox::DriverCallbackInterface::Self *>::value), int>::type = 0> static inline vox::DriverCallbackInterface::Self * Construct(A1 a1) { return vox::DriverCallbackInterface::Construct(g4_arg_cast<vox::DriverCallbackInterface::Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, vox::DriverCallbackInterface::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { vox::DriverCallbackInterface::Destroy(g4_arg_cast<vox::DriverCallbackInterface::Self *>(a1)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, vox::DriverCallbackInterface::Self *>::value && g4_can_pass<A2, int16_t *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int FillBuffer(A1 a1, A2 a2, A3 a3) { return vox::DriverCallbackInterface::FillBuffer(g4_arg_cast<vox::DriverCallbackInterface::Self *>(a1), g4_arg_cast<int16_t *>(a2), g4_arg_cast<int>(a3)); }
 };

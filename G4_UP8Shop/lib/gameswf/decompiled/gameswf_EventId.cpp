@@ -6,7 +6,7 @@
 // Function: gameswf::EventId::get_function_name  (binary VA: 0x106d4b0)
 // Original: gameswf::EventId::get_function_name
 // ----------------------------------------------------------------------------
-char * gameswf::EventId::get_function_name(gameswf::EventId::Self *self)
+char * gameswf::EventId::get_function_name(const gameswf::EventId::Self *self)
 {
   gameswf::Self *v1;
   int v3;

@@ -34660,7 +34660,7 @@ void sub_923340(char *a1, int *a2)
         *v4 = 0;
       v5 = v4;
       g4_std::string::construct_from_cstr((int)(uintptr_t)(v6) + 1, s, (int)(uintptr_t)(v6));
-      g4_std::vector_string_86c307::push_back(a2, (int)(uintptr_t)(v6) + 1);
+      g4_std::vector_string_86c307::push_back(a2, (char *)v6 + 1);
       g4_std::string::Destroy((char *)v6 + 1);
       if ( v5 == nullptr )
         break;
@@ -34742,7 +34742,7 @@ int sub_9233D0(int a1, char **a2, const char **a3)
         *v5 = 0;
       v21 = v5;
       g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), v3, (int)(uintptr_t)(&v25) + 1);
-      g4_std::vector_string_86c307::push_back(&v28, (int)(uintptr_t)(&v26));
+      g4_std::vector_string_86c307::push_back(&v28, &v26);
       g4_std::string::Destroy(&v26);
       if ( v21 == nullptr )
         break;

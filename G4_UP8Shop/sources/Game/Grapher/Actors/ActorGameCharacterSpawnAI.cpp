@@ -15,7 +15,7 @@ int ActorGameCharacterSpawnAI::CreateInstance(int a1, int a2, int a3)
 
   if ( a1 == -1 )
   {
-    v3 = gll_operator_new(0x48u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = gll_operator_new(0x48u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameCharacterSpawnAI::Construct((grapher::ActorBase::Self *)(uintptr_t)(v3), -1);
     if ( v3 != 0 )
     {
@@ -28,7 +28,7 @@ int ActorGameCharacterSpawnAI::CreateInstance(int a1, int a2, int a3)
   }
   else
   {
-    v3 = gll_operator_new(0x48u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = gll_operator_new(0x48u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameCharacterSpawnAI::Construct((grapher::ActorBase::Self *)(uintptr_t)(v3), a1);
   }
   return v3;
@@ -167,7 +167,7 @@ int sub_83B8D0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v64);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v35), "Base name of the object. A number will be appended, starting from 01.", (int)(uintptr_t)(&v20) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v33), "Base Name", (int)(uintptr_t)(&v20));
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v1;
@@ -185,7 +185,7 @@ int sub_83B8D0(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v39), "Spawn group in which a random template will be picked.", (int)(uintptr_t)(&v21) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v37), "SpawnGroup", (int)(uintptr_t)(&v21));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v36), "AllSpawnGroups", (int)(uintptr_t)(&v20) + 3);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v8 = v2;
@@ -230,7 +230,7 @@ int sub_83B8D0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v48);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v51), "Point to spawn the object on", (int)(uintptr_t)(&v24) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v49), "Spawn Point", (int)(uintptr_t)(&v24));
-  v3 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v3 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v3 = (uint32_t)(uintptr_t)(&off_205C408);
   v3[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v13 = v3;
@@ -256,7 +256,7 @@ int sub_83B8D0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v54);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v57), "Last object spawned.", (int)(uintptr_t)(&v26));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v55), "Spawned", (int)(uintptr_t)(&v25) + 2);
-  v4 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v4 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v4 = (uint32_t)(uintptr_t)(&off_205C408);
   v4[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v16 = v4;

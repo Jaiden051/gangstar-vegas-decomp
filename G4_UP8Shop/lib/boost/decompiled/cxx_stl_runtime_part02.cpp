@@ -10775,8 +10775,9 @@ uint32_t * sub_1922580(uint32_t *a1, int a2, int a3, int a4, uint32_t *a5, char 
 // Function: sub_19225E0  (binary VA: 0x19225e0)
 // Original: sub_19225E0
 // ----------------------------------------------------------------------------
-int sub_19225E0(uint32_t *a1)
+int sub_19225E0(void *a1_raw)
 {
+  uint32_t *a1 = static_cast<uint32_t *>(a1_raw);
   int result;
   uint32_t *v2;
   uint8_t *v3;

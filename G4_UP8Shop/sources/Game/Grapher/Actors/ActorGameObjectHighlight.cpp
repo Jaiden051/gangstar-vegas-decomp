@@ -14,7 +14,7 @@ int ActorGameObjectHighlight::CreateInstance(int a1, int a2, int a3)
 
   if ( a1 == -1 )
   {
-    v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameObjectHighlight::Construct(v3, -1);
     if ( v3 != 0 )
     {
@@ -27,7 +27,7 @@ int ActorGameObjectHighlight::CreateInstance(int a1, int a2, int a3)
   }
   else
   {
-    v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameObjectHighlight::Construct(v3, a1);
   }
   return v3;
@@ -121,7 +121,7 @@ int sub_C32F90(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v33);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v20), "List of objects to highlight.", (int)(uintptr_t)(&v11) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18), "Object", (int)(uintptr_t)(&v11));
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v4 = v1;
@@ -139,7 +139,7 @@ int sub_C32F90(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), (char *)&unk_1B15112, (int)(uintptr_t)(&v12) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), "Highlight", (int)(uintptr_t)(&v12));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), "Highlight", (int)(uintptr_t)(&v11) + 3);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v2;

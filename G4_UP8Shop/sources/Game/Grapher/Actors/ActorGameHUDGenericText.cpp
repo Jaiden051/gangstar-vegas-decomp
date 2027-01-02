@@ -14,7 +14,7 @@ int ActorGameHUDGenericText::CreateInstance(int a1, int a2, int a3)
 
   if ( a1 == -1 )
   {
-    v3 = gll_operator_new(0x134u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = gll_operator_new(0x134u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameHUDGenericText::Construct((uint8_t *)(uintptr_t)(v3), -1);
     if ( v3 != 0 )
     {
@@ -27,7 +27,7 @@ int ActorGameHUDGenericText::CreateInstance(int a1, int a2, int a3)
   }
   else
   {
-    v3 = gll_operator_new(0x134u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = gll_operator_new(0x134u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameHUDGenericText::Construct((uint8_t *)(uintptr_t)(v3), a1);
   }
   return v3;
@@ -211,7 +211,7 @@ int sub_C47D20(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v48), "The title of the dialog.", (int)(uintptr_t)(&v27) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v46), "Title", (int)(uintptr_t)(&v27));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v45), "StrID", (int)(uintptr_t)(&v26) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v7 = v1;
@@ -230,7 +230,7 @@ int sub_C47D20(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v52), "The subtitle of the dialog.", (int)(uintptr_t)(&v28) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v50), "Subtitle", (int)(uintptr_t)(&v28));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v49), "StrID", (int)(uintptr_t)(&v27) + 3);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v9 = v2;
@@ -249,7 +249,7 @@ int sub_C47D20(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v56), "The content of the dialog.", (int)(uintptr_t)(&v29) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v54), "Content", (int)(uintptr_t)(&v29));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v53), "StrID", (int)(uintptr_t)(&v28) + 3);
-  v3 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v3 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v3 = (uint32_t)(uintptr_t)(&off_205C408);
   v3[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v11 = v3;
@@ -268,7 +268,7 @@ int sub_C47D20(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v60), "The type of dialog from dialogs_.xml.", (int)(uintptr_t)(&v30) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v58), "Type", (int)(uintptr_t)(&v30));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v57), "Dialogs", (int)(uintptr_t)(&v29) + 3);
-  v4 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v4 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v4 = (uint32_t)(uintptr_t)(&off_205C408);
   v4[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v13 = v4;
@@ -291,7 +291,7 @@ int sub_C47D20(grapher::ActorBase::Self *a1)
     (int)(uintptr_t)(&v31) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v62), "IconType", (int)(uintptr_t)(&v31));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v61), "MapIcons.None", (int)(uintptr_t)(&v30) + 3);
-  v5 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v5 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v5 = (uint32_t)(uintptr_t)(&off_205C408);
   v5[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v15 = v5;

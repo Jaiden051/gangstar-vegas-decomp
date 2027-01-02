@@ -997,7 +997,7 @@ int glwebtools::Json::Value::opNe(const char **self, const glwebtools::Json::Val
 // Function: glwebtools::Json::Value::asCString  (binary VA: 0x13f67b0)
 // Original: glwebtools::Json::Value::asCString
 // ----------------------------------------------------------------------------
-int glwebtools::Json::Value::asCString(glwebtools::Json::Value::Self *self)
+int glwebtools::Json::Value::asCString(const glwebtools::Json::Value::Self *self)
 {
   return *(uint32_t *)self;
 }
@@ -1045,7 +1045,7 @@ glwebtools::Json::Value::Self * glwebtools::Json::Value::asString(glwebtools::Js
 // Function: glwebtools::Json::Value::asInt  (binary VA: 0x13f6880)
 // Original: glwebtools::Json::Value::asInt
 // ----------------------------------------------------------------------------
-int glwebtools::Json::Value::asInt(glwebtools::Json::Value::Self *self)
+int glwebtools::Json::Value::asInt(const glwebtools::Json::Value::Self *self)
 {
   uint8_t v1;
 
@@ -1068,7 +1068,7 @@ int glwebtools::Json::Value::asInt(glwebtools::Json::Value::Self *self)
 // Function: glwebtools::Json::Value::asUInt  (binary VA: 0x13f68d0)
 // Original: glwebtools::Json::Value::asUInt
 // ----------------------------------------------------------------------------
-int glwebtools::Json::Value::asUInt(glwebtools::Json::Value::Self *self)
+int glwebtools::Json::Value::asUInt(const glwebtools::Json::Value::Self *self)
 {
   uint8_t v1;
   __m128d v3;
@@ -1097,7 +1097,7 @@ int glwebtools::Json::Value::asUInt(glwebtools::Json::Value::Self *self)
 // Function: glwebtools::Json::Value::asDouble  (binary VA: 0x13f6940)
 // Original: glwebtools::Json::Value::asDouble
 // ----------------------------------------------------------------------------
-long double glwebtools::Json::Value::asDouble(glwebtools::Json::Value::Self *self)
+long double glwebtools::Json::Value::asDouble(const glwebtools::Json::Value::Self *self)
 {
   uint8_t v1;
   long double result; // fst7
@@ -1125,7 +1125,7 @@ long double glwebtools::Json::Value::asDouble(glwebtools::Json::Value::Self *sel
 // Function: glwebtools::Json::Value::asBool  (binary VA: 0x13f69c0)
 // Original: glwebtools::Json::Value::asBool
 // ----------------------------------------------------------------------------
-int glwebtools::Json::Value::asBool(glwebtools::Json::Value::Self *self)
+int glwebtools::Json::Value::asBool(const glwebtools::Json::Value::Self *self)
 {
   char result;
 
@@ -1283,7 +1283,7 @@ LABEL_4:
 // Function: glwebtools::Json::Value::size  (binary VA: 0x13f6c30)
 // Original: glwebtools::Json::Value::size
 // ----------------------------------------------------------------------------
-int glwebtools::Json::Value::size(glwebtools::Json::Value::Self *self)
+int glwebtools::Json::Value::size(const glwebtools::Json::Value::Self *self)
 {
   char v1;
   int result;
@@ -1367,7 +1367,7 @@ LABEL_8:
 // Function: glwebtools::Json::Value::isValidIndex  (binary VA: 0x13f6d90)
 // Original: glwebtools::Json::Value::isValidIndex
 // ----------------------------------------------------------------------------
-bool glwebtools::Json::Value::isValidIndex(glwebtools::Json::Value::Self *self, unsigned int a2)
+bool glwebtools::Json::Value::isValidIndex(const glwebtools::Json::Value::Self *self, unsigned int a2)
 {
   return glwebtools::Json::Value::size(self) > a2;
 }
@@ -1510,7 +1510,7 @@ bool glwebtools::Json::Value::isString(glwebtools::Json::Value::Self *self)
 // Function: glwebtools::Json::Value::isArray  (binary VA: 0x13f7060)
 // Original: glwebtools::Json::Value::isArray
 // ----------------------------------------------------------------------------
-int glwebtools::Json::Value::isArray(glwebtools::Json::Value::Self *self)
+int glwebtools::Json::Value::isArray(const glwebtools::Json::Value::Self *self)
 {
   unsigned int v1;
   char v2;
@@ -1525,7 +1525,7 @@ int glwebtools::Json::Value::isArray(glwebtools::Json::Value::Self *self)
 // Function: glwebtools::Json::Value::isObject  (binary VA: 0x13f7080)
 // Original: glwebtools::Json::Value::isObject
 // ----------------------------------------------------------------------------
-int glwebtools::Json::Value::isObject(glwebtools::Json::Value::Self *self)
+int glwebtools::Json::Value::isObject(const glwebtools::Json::Value::Self *self)
 {
   unsigned int v1;
   char v2;

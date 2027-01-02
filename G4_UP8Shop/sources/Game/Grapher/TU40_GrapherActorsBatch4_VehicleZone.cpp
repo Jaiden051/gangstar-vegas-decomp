@@ -2387,7 +2387,7 @@ int sub_C42AF0_eac42af0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v39);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), "Subject", (int)(uintptr_t)(&v13));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), "Subject", (int)(uintptr_t)(&v12) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v1;
@@ -2413,7 +2413,7 @@ int sub_C42AF0_eac42af0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v27);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v30), "Vehicle of the subject, if any", (int)(uintptr_t)(&v14) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), "Vehicle", (int)(uintptr_t)(&v14));
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v8 = v2;
@@ -2431,7 +2431,7 @@ int sub_C42AF0_eac42af0(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v34), "Filter that matches vehicle the player should have (GIV_vehicleinfo.xml).", (int)(uintptr_t)(&v15) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v32), "Vehicle Filter", (int)(uintptr_t)(&v15));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v31), "VehicleFilter.All", (int)(uintptr_t)(&v14) + 3);
-  v3 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v3 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v3 = (uint32_t)(uintptr_t)(&off_205C408);
   v3[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v10 = v3;
@@ -2515,7 +2515,7 @@ int sub_C43290_eac43290(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v36);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), "Object to compare to the targets", (int)(uintptr_t)(&v11));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v19), "Reference", (int)(uintptr_t)(&v10) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v4 = v1;
@@ -2532,7 +2532,7 @@ int sub_C43290_eac43290(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v21);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), "Targets the subject must be in range of", (int)(uintptr_t)(&v11) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), "Targets", (int)(uintptr_t)(&v11) + 1);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v2;
@@ -2636,7 +2636,7 @@ int sub_C439E0_eac439e0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v31);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v19), "The targets to kill or to keep alive", (int)(uintptr_t)(&v10) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "Target", (int)(uintptr_t)(&v10) + 1);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v4 = v1;
@@ -2654,7 +2654,7 @@ int sub_C439E0_eac439e0(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), "Filter on the damage that must be done", (int)(uintptr_t)(&v11) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), "Damage Filter", (int)(uintptr_t)(&v11) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v20), "DamageFilter.All", (int)(uintptr_t)(&v11));
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v2;
@@ -2724,7 +2724,7 @@ int sub_C44010_eac44010(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v16);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), "Subject to test if idle (not in vehicle, not in cover, not in parkour, etc.)", (int)(uintptr_t)(&v6) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10), "Subject", (int)(uintptr_t)(&v6) + 1);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v3 = v1;
@@ -2780,7 +2780,7 @@ int sub_C44340_eac44340(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v15);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), "The gameobject that will must go in the zone", (int)(uintptr_t)(&v6));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10), "Target", (int)(uintptr_t)(&v5) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v3 = v1;
@@ -2856,7 +2856,7 @@ int sub_C44620_eac44620(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v26);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), "the vehicle to stole", (int)(uintptr_t)(&v10) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v19), "Target", (int)(uintptr_t)(&v10));
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v4 = v1;
@@ -2874,7 +2874,7 @@ int sub_C44620_eac44620(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), "Filter that matches vehicle to steal. Exclusive with target.", (int)(uintptr_t)(&v11[2]));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), "Vehicle Filter", (int)(uintptr_t)(v11));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), "VehicleFilter.All", (int)(uintptr_t)(&v10) + 3);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v2;
@@ -2968,7 +2968,7 @@ int sub_C44B40(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v18);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), "List of objects which lock/unlock drop loot", (int)(uintptr_t)(&v7) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v11), "NPC Filter", (int)(uintptr_t)(&v7));
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v3 = v1;
@@ -3070,7 +3070,7 @@ int sub_C44ED0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v42);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), "List of killer that can raise kill event", (int)(uintptr_t)(&v14) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), "Attacker", (int)(uintptr_t)(&v14));
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v5 = v1;
@@ -3087,7 +3087,7 @@ int sub_C44ED0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v25);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), "List of killed that can raise kill event", (int)(uintptr_t)(&v15) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), "NPC Filter", (int)(uintptr_t)(&v14) + 3);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v7 = v2;
@@ -3105,7 +3105,7 @@ int sub_C44ED0(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v32), "DamageFilter that can raise kill event", (int)(uintptr_t)(&v16) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v30), "Damage Filter", (int)(uintptr_t)(&v15) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v29), "DamageFilter.All", (int)(uintptr_t)(&v15) + 2);
-  v3 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v3 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v3 = (uint32_t)(uintptr_t)(&off_205C408);
   v3[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v9 = v3;
@@ -3196,7 +3196,7 @@ int sub_C45720(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), "Type of items to pick up", (int)(uintptr_t)(&v8));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), "Type", (int)(uintptr_t)(&v7) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v12), "AllStockItems.", (int)(uintptr_t)(&v7) + 1);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v4 = v1;
@@ -3285,7 +3285,7 @@ int sub_C45B70_eac45b70(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18), "HUDElement to check for press or release.", (int)(uintptr_t)(&v9) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), "Hud Element", (int)(uintptr_t)(&v9));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), "HudElements.", (int)(uintptr_t)(&v8) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v1;
@@ -3416,7 +3416,7 @@ int sub_C461C0_eac461c0(grapher::ActorBase::Self *a1)
     (int)(uintptr_t)(&v6) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v11), "ScriptLOD", (int)(uintptr_t)(&v6) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v10), "ScriptLOD.VeryHigh", (int)(uintptr_t)(&v6));
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v3 = v1;
@@ -3481,7 +3481,7 @@ int sub_C46510_eac46510(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v28);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "Character", (int)(uintptr_t)(&v9));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), "Character", (int)(uintptr_t)(&v8) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v1;
@@ -3559,7 +3559,7 @@ int sub_C46AA0_eac46aa0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v13);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v11), "Clan type", (int)(uintptr_t)(&v6) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v9), "Clan", (int)(uintptr_t)(&v5) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v3 = v1;
@@ -3652,7 +3652,7 @@ int sub_C46D30_eac46d30(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v18);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v13), "Clan type", (int)(uintptr_t)(&v7) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v11), "Clan", (int)(uintptr_t)(&v7));
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v3 = v1;
@@ -3769,7 +3769,7 @@ int sub_C470C0_eac470c0(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), "HUDElementsGroup to apply the action to", (int)(uintptr_t)(&v16));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), "Hud Group", (int)(uintptr_t)(&v15) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), "HUDElementsGroup.None", (int)(uintptr_t)(&v15) + 1);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v1;
@@ -3791,7 +3791,7 @@ int sub_C470C0_eac470c0(grapher::ActorBase::Self *a1)
     (int)(uintptr_t)(&v17));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v30), "Enable", (int)(uintptr_t)(&v16) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v29), "OnOff.Ignore", (int)(uintptr_t)(&v16) + 1);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v8 = v2;
@@ -3810,7 +3810,7 @@ int sub_C470C0_eac470c0(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v36), "Show or hide the HUDElementsGroup.", (int)(uintptr_t)(&v18));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v34), "Show", (int)(uintptr_t)(&v17) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v33), "OnOff.Ignore", (int)(uintptr_t)(&v17) + 1);
-  v3 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v3 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v3 = (uint32_t)(uintptr_t)(&off_205C408);
   v3[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v10 = v3;
@@ -3829,7 +3829,7 @@ int sub_C470C0_eac470c0(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v40), "Highlight a HUDElementsGroup or make it blink.", (int)(uintptr_t)(v19));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v38), "Highlight", (int)(uintptr_t)(&v18) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v37), "HudHighlight.Ignore", (int)(uintptr_t)(&v18) + 1);
-  v4 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v4 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v4 = (uint32_t)(uintptr_t)(&off_205C408);
   v4[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v12 = v4;
@@ -3898,7 +3898,7 @@ int sub_C478A0_eac478a0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v24);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "Which follower to display.", (int)(uintptr_t)(&v9));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), "Target", (int)(uintptr_t)(&v8) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v4 = v1;
@@ -3916,7 +3916,7 @@ int sub_C478A0_eac478a0(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), "The priority of this follower from FollowerPriority.", (int)(uintptr_t)(&v10));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v19), "Priority", (int)(uintptr_t)(&v9) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18), "FollowerPriority.Medium", (int)(uintptr_t)(&v9) + 1);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v2;
@@ -4077,7 +4077,7 @@ int sub_C47D20_eac47d20(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v48), "The title of the dialog.", (int)(uintptr_t)(&v27) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v46), "Title", (int)(uintptr_t)(&v27));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v45), "StrID", (int)(uintptr_t)(&v26) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v7 = v1;
@@ -4096,7 +4096,7 @@ int sub_C47D20_eac47d20(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v52), "The subtitle of the dialog.", (int)(uintptr_t)(&v28) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v50), "Subtitle", (int)(uintptr_t)(&v28));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v49), "StrID", (int)(uintptr_t)(&v27) + 3);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v9 = v2;
@@ -4115,7 +4115,7 @@ int sub_C47D20_eac47d20(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v56), "The content of the dialog.", (int)(uintptr_t)(&v29) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v54), "Content", (int)(uintptr_t)(&v29));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v53), "StrID", (int)(uintptr_t)(&v28) + 3);
-  v3 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v3 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v3 = (uint32_t)(uintptr_t)(&off_205C408);
   v3[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v11 = v3;
@@ -4134,7 +4134,7 @@ int sub_C47D20_eac47d20(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v60), "The type of dialog from dialogs_.xml.", (int)(uintptr_t)(&v30) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v58), "Type", (int)(uintptr_t)(&v30));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v57), "Dialogs", (int)(uintptr_t)(&v29) + 3);
-  v4 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v4 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v4 = (uint32_t)(uintptr_t)(&off_205C408);
   v4[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v13 = v4;
@@ -4157,7 +4157,7 @@ int sub_C47D20_eac47d20(grapher::ActorBase::Self *a1)
     (int)(uintptr_t)(&v31) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v62), "IconType", (int)(uintptr_t)(&v31));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v61), "MapIcons.None", (int)(uintptr_t)(&v30) + 3);
-  v5 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v5 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v5 = (uint32_t)(uintptr_t)(&off_205C408);
   v5[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v15 = v5;
@@ -4371,7 +4371,7 @@ int sub_C48F10(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v37), "The title label specified as PACK_ID.TEXT_ID", (int)(uintptr_t)(&v20) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v35), "Title", (int)(uintptr_t)(&v19) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v34), "StrID", (int)(uintptr_t)(&v19) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v1;
@@ -4390,7 +4390,7 @@ int sub_C48F10(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v41), "The content label specified as PACK_ID.TEXT_ID", (int)(uintptr_t)(&v21) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v39), "Content", (int)(uintptr_t)(&v20) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v38), "StrID", (int)(uintptr_t)(&v20) + 2);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v8 = v2;
@@ -4409,7 +4409,7 @@ int sub_C48F10(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v45), "IconType to display (from MapIcons in menu_constants.xml).", (int)(uintptr_t)(&v22) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v43), "IconType", (int)(uintptr_t)(&v21) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v42), "MapIcons.None", (int)(uintptr_t)(&v21) + 2);
-  v3 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v3 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v3 = (uint32_t)(uintptr_t)(&off_205C408);
   v3[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v10 = v3;
@@ -4464,7 +4464,7 @@ int sub_C48F10(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v61), "The id of the persistent timeout", (int)(uintptr_t)(&v26) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v59), "Timeout Id", (int)(uintptr_t)(&v25) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v58), (char *)&unk_1B15112, (int)(uintptr_t)(&v25) + 2);
-  v4 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v4 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v4 = (uint32_t)(uintptr_t)(&off_205C408);
   v4[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v16 = v4;
@@ -4538,7 +4538,7 @@ int sub_C49BD0_eac49bd0(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "The text label specified as PACK_ID.TEXT_ID", (int)(uintptr_t)(&v9) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), "Text", (int)(uintptr_t)(&v9));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v14), "StrID", (int)(uintptr_t)(&v8) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v4 = v1;
@@ -4556,7 +4556,7 @@ int sub_C49BD0_eac49bd0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v17);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v20), (char *)&unk_1B15112, (int)(uintptr_t)(&v10[1]));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18), "Text", (int)(uintptr_t)(&v9) + 3);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v2;
@@ -4669,7 +4669,7 @@ int sub_C49FF0_eac49ff0(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v31), "The text label specified as PACK_ID.TEXT_ID.", (int)(uintptr_t)(&v17) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v29), "Text", (int)(uintptr_t)(&v17));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), "StrID", (int)(uintptr_t)(&v16) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v5 = v1;
@@ -4688,7 +4688,7 @@ int sub_C49FF0_eac49ff0(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v35), "The type of dialog from dialogs_.xml.", (int)(uintptr_t)(&v18) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v33), "Type", (int)(uintptr_t)(&v18));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v32), "Dialogs", (int)(uintptr_t)(&v17) + 3);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v7 = v2;
@@ -4711,7 +4711,7 @@ int sub_C49FF0_eac49ff0(grapher::ActorBase::Self *a1)
     (int)(uintptr_t)(&v19) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v37), "IconType", (int)(uintptr_t)(&v19));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v36), "MapIcons.None", (int)(uintptr_t)(&v18) + 3);
-  v3 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v3 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v3 = (uint32_t)(uintptr_t)(&off_205C408);
   v3[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v9 = v3;
@@ -4858,7 +4858,7 @@ int sub_C4AAD0_eac4aad0(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), "The title text label specified as PACK_ID.TEXT_ID.", (int)(uintptr_t)(&v13) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v22), "Title", (int)(uintptr_t)(&v13));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v21), "StrID", (int)(uintptr_t)(&v12) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v5 = v1;
@@ -4877,7 +4877,7 @@ int sub_C4AAD0_eac4aad0(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), "The failure text label specified as PACK_ID.TEXT_ID.", (int)(uintptr_t)(&v14) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), "Text", (int)(uintptr_t)(&v14));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), "StrID", (int)(uintptr_t)(&v13) + 3);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v7 = v2;
@@ -4904,7 +4904,7 @@ int sub_C4AAD0_eac4aad0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v31);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v34), "IconType to display.", (int)(uintptr_t)(v16));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v32), "IconType", (int)(uintptr_t)(&v15) + 2);
-  v3 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v3 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v3 = (uint32_t)(uintptr_t)(&off_205C408);
   v3[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v10 = v3;
@@ -4997,7 +4997,7 @@ int sub_C4B1F0_eac4b1f0(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v26), "The text label specified as PACK_ID.TEXT_ID", (int)(uintptr_t)(&v14) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v24), "Text", (int)(uintptr_t)(&v14) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), "StrID", (int)(uintptr_t)(&v14));
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v4 = v1;
@@ -5015,7 +5015,7 @@ int sub_C4B1F0_eac4b1f0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v26);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v29), (char *)&unk_1B15112, (int)(uintptr_t)(&v15) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), "Text", (int)(uintptr_t)(&v15));
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v2;
@@ -5128,7 +5128,7 @@ int sub_C4BB00(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v17);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v20), "The animated character.", (int)(uintptr_t)(&v10) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18), "Target", (int)(uintptr_t)(&v10));
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v1;
@@ -5224,7 +5224,7 @@ int sub_C4C0E0_eac4c0e0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v16);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v19), "List of targets to kill or to keep alive.", (int)(uintptr_t)(&v9));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v17), "Target", (int)(uintptr_t)(&v8) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v4 = v1;
@@ -5316,7 +5316,7 @@ int sub_C4C550_eac4c550(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v24);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), "List of objects that must go in the zone.", (int)(uintptr_t)(&v14) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), "Target", (int)(uintptr_t)(&v14));
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v1;
@@ -5333,7 +5333,7 @@ int sub_C4C550_eac4c550(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v27);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v30), "List of zones where to go.", (int)(uintptr_t)(&v15) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), "Zone", (int)(uintptr_t)(&v14) + 3);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v8 = v2;
@@ -5362,7 +5362,7 @@ int sub_C4C550_eac4c550(grapher::ActorBase::Self *a1)
     "Object that trapped into one of the zones. Note, that the variable is modified by module",
     (int)(uintptr_t)(&v16[3]));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v34), "ObjectIn", (int)(uintptr_t)(&v16[1]));
-  v3 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v3 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v3 = (uint32_t)(uintptr_t)(&off_205C408);
   v3[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v10 = v3;
@@ -5549,7 +5549,7 @@ int sub_C4CC70_eac4cc70(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v34), "Type of dialog to display the timer.", (int)(uintptr_t)(&v14));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v32), "Dialog type", (int)(uintptr_t)(&v13) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v31), "Dialogs", (int)(uintptr_t)(&v13) + 1);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v7 = v1;
@@ -5682,7 +5682,7 @@ void sub_C4DA10(grapher::ActorBase::Self *a1, int a2, grapher::ActorContext::Sel
       v6 = (grapher::ActorVariable::Self *)v4[i];
       if ( v6 != nullptr )
       {
-        v7 = (grapher::HolderT<int> *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
+        v7 = (grapher::HolderT<int> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
         *(uint32_t *)v7 = (uint32_t)(uintptr_t)(&off_205C508);
         grapher::HolderT_int_id_fe4c74::From(v7, &v12);
         v8 = *((uint32_t *)v6 + 3);
@@ -5759,7 +5759,7 @@ void sub_C4DBA0(grapher::ActorBase::Self *a1, int a2, int a3, grapher::ActorCont
       v7 = (grapher::ActorVariable::Self *)v5[i];
       if ( v7 != nullptr )
       {
-        v8 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+        v8 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
         *v8 = (uint32_t)(uintptr_t)(&off_205C408);
         v8[1] = (uint32_t)(uintptr_t)(&dword_213B814);
         grapher::HolderT_string_e830be::From(v8, a3);
@@ -6741,7 +6741,7 @@ LABEL_7:
       v5 = (uint32_t *)(&unk_20D6728);
   }
   v17 = v5;
-  v6 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorContext.h"), 141);
+  v6 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 141);
   *v6 = (uint32_t)(uintptr_t)(&off_206CC00);
   v7 = v23;
   v2 = v23 == 0;
@@ -7443,7 +7443,7 @@ LABEL_42:
       (void *const *)&dword_20D6724,
       (unsigned int *)&v51[2]);
     *((uint8_t *)v4 + 64) = *(uint8_t *)(*(uint32_t *)(v49[0] + 20) + 4);
-    v9 = gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorContext.h"), 177);
+    v9 = gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 177);
     *(uint32_t *)v9 = (uint32_t)(uintptr_t)(&off_206CC10);
     *(uint8_t *)(v9 + 4) = *((uint8_t *)v4 + 64);
     *g4_std::map_void_grapher_ActorContex_7fce1e::opIndex(
@@ -7563,7 +7563,7 @@ LABEL_21:
     if ( v48 == v14 || (unsigned int)(uintptr_t)(v42) < v14[4] )
     {
 LABEL_26:
-      v18 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorContext.h"), 193);
+      v18 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 193);
       *v18 = (uint32_t)(uintptr_t)(&off_205CD10);
       v18[1] = v4[13];
       v40 = v18;
@@ -7654,7 +7654,7 @@ LABEL_42:
       (void *const *)&dword_20D6724,
       (unsigned int *)&v27[1]);
     *((uint8_t *)a1 + 64) = *(uint8_t *)(*((uint32_t *)v26 + 5) + 4);
-    v7 = gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorContext.h"), 177);
+    v7 = gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 177);
     *(uint32_t *)v7 = (uint32_t)(uintptr_t)(&off_206CC10);
     *(uint8_t *)(v7 + 4) = *((uint8_t *)a1 + 64);
     v15 = (grapher::ActorManager::Self *)v7;
@@ -8377,13 +8377,13 @@ LABEL_7:
   if ( v3 == (uint32_t *)&unk_20D6728 || (unsigned int)(uintptr_t)(a1) < v3[4] )
   {
 LABEL_20:
-    v4 = gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorContext.h"), 141);
+    v4 = gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 141);
     *(uint32_t *)v4 = (uint32_t)(uintptr_t)(&off_206CC10);
     *(uint8_t *)(v4 + 4) = a2;
   }
   else
   {
-    v4 = gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorContext.h"), 141);
+    v4 = gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 141);
     *(uint32_t *)v4 = (uint32_t)(uintptr_t)(&off_206CC10);
     *(uint8_t *)(v4 + 4) = a2;
     v5 = v3[5];
@@ -8556,7 +8556,7 @@ LABEL_6:
   if ( a1 + 2 == v3 || (unsigned int)(uintptr_t)(a2) < v3[4] )
   {
 LABEL_9:
-    v5 = gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorContext.h"), 193);
+    v5 = gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 193);
     *(uint32_t *)v5 = (uint32_t)(uintptr_t)(&off_206CC10);
     *(uint8_t *)(v5 + 4) = *a2;
     v6 = v5;

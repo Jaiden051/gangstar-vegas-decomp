@@ -12,7 +12,7 @@
 #include <cstring>
 
 int gll_operator_delete_arr(int ptr);
-int sub_5459C0(volatile int32_t *ptr);
+int sub_5459C0(volatile void *ptr);
 
 extern "C" {
 // Shared dtor helpers (verified against live ARM32 libGangstar4.so)

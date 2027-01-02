@@ -47,7 +47,7 @@ LABEL_4:
       if ( v8 == nullptr )
       {
         v9 = nullptr;
-        ERR_put_error(40, 110, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+        ERR_put_error(40, 110, 65, &unk_1B15112, 0);
         goto LABEL_14;
       }
       if ( a4 != nullptr )
@@ -57,7 +57,7 @@ LABEL_6:
         if ( v9 == nullptr )
         {
 LABEL_13:
-          ERR_put_error(40, 110, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+          ERR_put_error(40, 110, 65, &unk_1B15112, 0);
 LABEL_14:
           if ( v7 != nullptr )
             CRYPTO_free(v7);
@@ -95,7 +95,7 @@ LABEL_11:
       goto LABEL_4;
     goto LABEL_11;
   }
-  ERR_put_error(40, 110, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+  ERR_put_error(40, 110, 65, &unk_1B15112, 0);
   return -1;
 }
 
@@ -124,7 +124,7 @@ int UI_dup_info_string(int a1, char *a2)
   v2 = BUF_strdup(a2);
   if ( v2 != nullptr )
     return sub_1A27A50(a1, (int)(uintptr_t)(v2), 1, 4, 0, 0, nullptr, nullptr, nullptr);
-  ERR_put_error(40, 102, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+  ERR_put_error(40, 102, 65, &unk_1B15112, 0);
   return -1;
 }
 
@@ -153,7 +153,7 @@ int UI_dup_error_string(int a1, char *a2)
   v2 = BUF_strdup(a2);
   if ( v2 != nullptr )
     return sub_1A27A50(a1, (int)(uintptr_t)(v2), 1, 5, 0, 0, nullptr, nullptr, nullptr);
-  ERR_put_error(40, 101, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+  ERR_put_error(40, 101, 65, &unk_1B15112, 0);
   return -1;
 }
 
@@ -340,13 +340,13 @@ int UI_ctrl(int a1, int a2, int a3)
     }
     else
     {
-      ERR_put_error(40, 111, 106, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(40, 111, 106, &unk_1B15112, 0);
       return -1;
     }
   }
   else
   {
-    ERR_put_error(40, 111, 67, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(40, 111, 67, &unk_1B15112, 0);
     return -1;
   }
   return result;
@@ -430,7 +430,7 @@ uint32_t * UI_new_method(int a1)
   }
   else
   {
-    ERR_put_error(40, 104, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(40, 104, 65, &unk_1B15112, 0);
   }
   return v2;
 }
@@ -747,12 +747,12 @@ int UI_get0_result(int a1, int a2)
 
   if ( a2 < 0 )
   {
-    ERR_put_error(40, 107, 103, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(40, 107, 103, &unk_1B15112, 0);
     return 0;
   }
   else if ( a2 >= sk_num(*(uint32_t *)(a1 + 4)) )
   {
-    ERR_put_error(40, 107, 102, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(40, 107, 102, &unk_1B15112, 0);
     return 0;
   }
   else
@@ -846,7 +846,7 @@ int UI_set_result(int a1, unsigned int *a2, char *s)
     if ( v3 < (int)a2[4] )
     {
       *(uint32_t *)(a1 + 20) |= 1u;
-      ERR_put_error(40, 105, 101, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(40, 105, 101, &unk_1B15112, 0);
     }
     else
     {
@@ -862,7 +862,7 @@ int UI_set_result(int a1, unsigned int *a2, char *s)
         goto LABEL_23;
       }
       *(uint32_t *)(a1 + 20) |= 1u;
-      ERR_put_error(40, 105, 100, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(40, 105, 100, &unk_1B15112, 0);
     }
     ERR_add_error_data(5, "You must type in ", v14, " to ", v15, " characters");
     return -1;
@@ -873,7 +873,7 @@ int UI_set_result(int a1, unsigned int *a2, char *s)
   if ( v6 == nullptr )
   {
 LABEL_23:
-    ERR_put_error(40, 105, 105, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(40, 105, 105, &unk_1B15112, 0);
     return -1;
   }
   *v6 = 0;
@@ -1876,7 +1876,7 @@ void * sub_1A2B1A0(int a1, int a2, int a3, uint32_t *a4)
   {
     if ( a2 != 2 )
     {
-      ERR_put_error(11, 103, 112, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(11, 103, 112, &unk_1B15112, 0);
       return nullptr;
     }
     v26[0] = (uint32_t)(uintptr_t)(&v27);
@@ -1887,7 +1887,7 @@ void * sub_1A2B1A0(int a1, int a2, int a3, uint32_t *a4)
     if ( v5 != nullptr )
       goto LABEL_7;
 LABEL_35:
-    ERR_put_error(11, 103, 7, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(11, 103, 7, &unk_1B15112, 0);
     return nullptr;
   }
   v30 = a3;
@@ -1911,7 +1911,7 @@ LABEL_7:
     v6 = strlen((const char *)*v15);
     if ( BUF_MEM_grow(v5, v6 + 17) == 0 )
     {
-      ERR_put_error(11, 103, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(11, 103, 65, &unk_1B15112, 0);
       v10 = 0;
       goto LABEL_37;
     }
@@ -2065,7 +2065,7 @@ int sub_1A2B880(int **a1, char *a2, char *a3)
   src = a2;
   if ( a2 == nullptr || (v4 = *a2, v15 = a2 + 1, *a2 == 0) )
   {
-    ERR_put_error(11, 100, 113, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(11, 100, 113, &unk_1B15112, 0);
     return 0;
   }
   while ( v4 != 0 && v4 != 58 )
@@ -2097,7 +2097,7 @@ LABEL_18:
     *a1 = v12;
     if ( v12 == nullptr )
     {
-      ERR_put_error(11, 100, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(11, 100, 65, &unk_1B15112, 0);
       return 0;
     }
   }
@@ -2146,7 +2146,7 @@ int sub_1A2BAE0(int a1, int a2, char *a3, char *a4)
       result = sub_1A2B880((int **)(v4 + 4), default_cert_dir, (uint8_t *)&dword_0 + 1);
       if ( result == 0 )
       {
-        ERR_put_error(11, 102, 103, (int)(uintptr_t)(&unk_1B15112), 0);
+        ERR_put_error(11, 102, 103, &unk_1B15112, 0);
         return 0;
       }
     }
@@ -2181,7 +2181,7 @@ bool sub_1A2C1F0(int a1, int a2, char *a3, int a4)
     }
     else
     {
-      ERR_put_error(11, 101, 104, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(11, 101, 104, &unk_1B15112, 0);
       return 0;
     }
   }
@@ -2451,7 +2451,7 @@ void ** X509v3_add_ext(void ***a1, int a2, int a3)
   if ( a1 == nullptr )
   {
     v4 = nullptr;
-    ERR_put_error(11, 104, 67, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(11, 104, 67, &unk_1B15112, 0);
     return v4;
   }
   v4 = *a1;
@@ -2480,7 +2480,7 @@ void ** X509v3_add_ext(void ***a1, int a2, int a3)
   if ( sk_insert((int)(uintptr_t)(v4), v6, v3) == 0 )
   {
 LABEL_14:
-    ERR_put_error(11, 104, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(11, 104, 65, &unk_1B15112, 0);
     if ( v7 != 0 )
       X509_EXTENSION_free(v7);
 LABEL_16:
@@ -2718,7 +2718,7 @@ LABEL_5:
           {
 LABEL_12:
             v7 = 0;
-            ERR_put_error(34, 122, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+            ERR_put_error(34, 122, 65, &unk_1B15112, 0);
             goto LABEL_13;
           }
         }
@@ -2735,13 +2735,13 @@ LABEL_12:
       }
       while ( sk_push(a2, (int)(uintptr_t)(v6)) != 0 );
       v11 = nullptr;
-      ERR_put_error(34, 122, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(34, 122, 65, &unk_1B15112, 0);
       goto LABEL_13;
     }
   }
   v7 = 0;
   v11 = nullptr;
-  ERR_put_error(34, 122, 125, (int)(uintptr_t)(&unk_1B15112), 0);
+  ERR_put_error(34, 122, 125, &unk_1B15112, 0);
 LABEL_13:
   GENERAL_NAME_free(v7);
   ASN1_STRING_free(v11);
@@ -2954,7 +2954,7 @@ uint32_t * a2i_GENERAL_NAME(uint32_t *a1, int a2, int a3, int a4, char *src, int
               }
             }
           }
-          ERR_put_error(34, 164, 147, (int)(uintptr_t)(&unk_1B15112), 0);
+          ERR_put_error(34, 164, 147, &unk_1B15112, 0);
           goto LABEL_5;
         case 1:
         case 2:
@@ -2968,7 +2968,7 @@ uint32_t * a2i_GENERAL_NAME(uint32_t *a1, int a2, int a3, int a4, char *src, int
             if ( ASN1_STRING_set((int)(uintptr_t)(v19), src, v13) != 0 )
               goto LABEL_11;
           }
-          ERR_put_error(34, 164, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+          ERR_put_error(34, 164, 65, &unk_1B15112, 0);
           goto LABEL_5;
         case 4:
           v10 = X509_NAME_new();
@@ -2992,12 +2992,12 @@ uint32_t * a2i_GENERAL_NAME(uint32_t *a1, int a2, int a3, int a4, char *src, int
           }
           else
           {
-            ERR_put_error(34, 144, 150, (int)(uintptr_t)(&unk_1B15112), 0);
+            ERR_put_error(34, 144, 150, &unk_1B15112, 0);
             ERR_add_error_data(2, "section=", src);
             X509_NAME_free((int)(uintptr_t)(v18));
           }
 LABEL_32:
-          ERR_put_error(34, 164, 149, (int)(uintptr_t)(&unk_1B15112), 0);
+          ERR_put_error(34, 164, 149, &unk_1B15112, 0);
           goto LABEL_5;
         case 7:
           if ( a6 != 0 )
@@ -3007,7 +3007,7 @@ LABEL_32:
           v6[1] = v9;
           if ( v9 != 0 )
             goto LABEL_11;
-          ERR_put_error(34, 164, 118, (int)(uintptr_t)(&unk_1B15112), 0);
+          ERR_put_error(34, 164, 118, &unk_1B15112, 0);
           goto LABEL_16;
         case 8:
           v8 = OBJ_txt2obj(src, 0);
@@ -3019,7 +3019,7 @@ LABEL_11:
           }
           else
           {
-            ERR_put_error(34, 164, 119, (int)(uintptr_t)(&unk_1B15112), 0);
+            ERR_put_error(34, 164, 119, &unk_1B15112, 0);
 LABEL_16:
             ERR_add_error_data(2, "value=", src);
 LABEL_5:
@@ -3036,19 +3036,19 @@ LABEL_5:
           }
           break;
         default:
-          ERR_put_error(34, 164, 167, (int)(uintptr_t)(&unk_1B15112), 0);
+          ERR_put_error(34, 164, 167, &unk_1B15112, 0);
           goto LABEL_5;
       }
     }
     else
     {
-      ERR_put_error(34, 164, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(34, 164, 65, &unk_1B15112, 0);
     }
   }
   else
   {
     v6 = nullptr;
-    ERR_put_error(34, 164, 124, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 164, 124, &unk_1B15112, 0);
   }
   return v6;
 }
@@ -3096,7 +3096,7 @@ uint32_t * v2i_GENERAL_NAME_ex(uint32_t *a1, int a2, int a3, int a4, int a5)
       && (v14 = name_cmp(s1, "dirName"), v8 = 4, v14 != 0)
       && (v15 = name_cmp(s1, "otherName"), v8 = 0, v15 != 0) )
     {
-      ERR_put_error(34, 117, 117, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(34, 117, 117, &unk_1B15112, 0);
       ERR_add_error_data(2, "name=", s1);
       return nullptr;
     }
@@ -3107,7 +3107,7 @@ uint32_t * v2i_GENERAL_NAME_ex(uint32_t *a1, int a2, int a3, int a4, int a5)
   }
   else
   {
-    ERR_put_error(34, 117, 124, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 117, 124, &unk_1B15112, 0);
     return nullptr;
   }
 }
@@ -3169,7 +3169,7 @@ int * sub_1A2FE80(int a1, uint32_t *a2, int *a3)
         if ( v5 == 0 )
         {
 LABEL_21:
-          ERR_put_error(34, 123, 127, (int)(uintptr_t)(&unk_1B15112), 0);
+          ERR_put_error(34, 123, 127, &unk_1B15112, 0);
 LABEL_22:
           sk_pop_free((void **)v14, (void (*)(uint32_t))GENERAL_NAME_free);
           return nullptr;
@@ -3191,11 +3191,11 @@ LABEL_22:
               if ( sk_push(v14, v10) == 0 )
                 break;
             }
-            ERR_put_error(34, 123, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+            ERR_put_error(34, 123, 65, &unk_1B15112, 0);
           }
           else
           {
-            ERR_put_error(34, 123, 126, (int)(uintptr_t)(&unk_1B15112), 0);
+            ERR_put_error(34, 123, 126, &unk_1B15112, 0);
           }
           goto LABEL_22;
         }
@@ -3204,7 +3204,7 @@ LABEL_18:
       ;
     }
   }
-  ERR_put_error(34, 153, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+  ERR_put_error(34, 153, 65, &unk_1B15112, 0);
   return v14;
 }
 
@@ -3260,7 +3260,7 @@ LABEL_15:
     v7 = sub_1A2EF50(a2, v10, 0);
     goto LABEL_14;
   }
-  ERR_put_error(34, 154, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+  ERR_put_error(34, 154, 65, &unk_1B15112, 0);
   return v10;
 }
 
@@ -3292,7 +3292,7 @@ void ** v2i_GENERAL_NAMES(int a1, int a2, int *a3)
   }
   else
   {
-    ERR_put_error(34, 118, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 118, 65, &unk_1B15112, 0);
   }
   return v3;
 }
@@ -3353,7 +3353,7 @@ int sub_1A304C0(int a1, int a2, int *a3)
         if ( strcmp(*(const char **)(v4 + 4), "pathlen") != 0 )
         {
           v6 = (uint32_t *)v4;
-          ERR_put_error(34, 102, 106, (int)(uintptr_t)(&unk_1B15112), 0);
+          ERR_put_error(34, 102, 106, &unk_1B15112, 0);
           ERR_add_error_data(6, "section:", *v6, ",name:", v6[1], ",value:", v6[2]);
 LABEL_9:
           BASIC_CONSTRAINTS_free(v7);
@@ -3366,7 +3366,7 @@ LABEL_9:
   }
   else
   {
-    ERR_put_error(34, 102, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 102, 65, &unk_1B15112, 0);
   }
   return v7;
 }
@@ -3487,7 +3487,7 @@ void ** sub_1A30860(char *a1, char *a2, int a3, int a4, int a5)
   v6 = OBJ_txt2obj(a1, 0);
   if ( v6 == nullptr )
   {
-    ERR_put_error(34, 116, 115, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 116, 115, &unk_1B15112, 0);
     v14 = a1;
     v7 = "name=";
     goto LABEL_5;
@@ -3511,7 +3511,7 @@ void ** sub_1A30860(char *a1, char *a2, int a3, int a4, int a5)
   if ( v10 == nullptr )
   {
 LABEL_4:
-    ERR_put_error(34, 116, 116, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 116, 116, &unk_1B15112, 0);
     v14 = a2;
     v7 = "value=";
 LABEL_5:
@@ -3524,7 +3524,7 @@ LABEL_5:
   v8 = v11;
   if ( v11 == nullptr )
   {
-    ERR_put_error(34, 116, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 116, 65, &unk_1B15112, 0);
     ASN1_OBJECT_free(v6);
     ASN1_STRING_free(nullptr);
     CRYPTO_free(v10);
@@ -3575,7 +3575,7 @@ void ** sub_1A30A70(int a1, int (**a2)(int, uint8_t **), unsigned int a3, int a4
     }
 LABEL_9:
     v8 = nullptr;
-    ERR_put_error(34, 135, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 135, 65, &unk_1B15112, 0);
     return v8;
   }
   v12 = nullptr;
@@ -3619,7 +3619,7 @@ void ** sub_1A30BB0(int a1, int a2, unsigned int a3, int a4, char *a5)
     if ( nid == 0 )
     {
       v5 = nullptr;
-      ERR_put_error(34, 151, 129, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(34, 151, 129, &unk_1B15112, 0);
       return v5;
     }
     if ( *(uint32_t *)(nid + 40) != 0 )
@@ -3630,7 +3630,7 @@ void ** sub_1A30BB0(int a1, int a2, unsigned int a3, int a4, char *a5)
         section = (void **)X509V3_parse_list(a5);
       if ( sk_num((int)(uintptr_t)(section)) <= 0 )
       {
-        ERR_put_error(34, 151, 105, (int)(uintptr_t)(&unk_1B15112), 0);
+        ERR_put_error(34, 151, 105, &unk_1B15112, 0);
         v5 = nullptr;
         v12 = OBJ_nid2sn(a3);
         ERR_add_error_data(4, "name=", v12, ",section=", a5);
@@ -3648,7 +3648,7 @@ void ** sub_1A30BB0(int a1, int a2, unsigned int a3, int a4, char *a5)
         v11 = *(int (**)(int, int, char *))(v8 + 48);
         if ( v11 == nullptr )
         {
-          ERR_put_error(34, 151, 103, (int)(uintptr_t)(&unk_1B15112), 0);
+          ERR_put_error(34, 151, 103, &unk_1B15112, 0);
           v5 = nullptr;
           v13 = OBJ_nid2sn(a3);
           ERR_add_error_data(2, "name=", v13);
@@ -3657,7 +3657,7 @@ void ** sub_1A30BB0(int a1, int a2, unsigned int a3, int a4, char *a5)
         if ( *(uint32_t *)(a2 + 24) == 0 || *(uint32_t *)(a2 + 20) == 0 )
         {
           v5 = nullptr;
-          ERR_put_error(34, 151, 136, (int)(uintptr_t)(&unk_1B15112), 0);
+          ERR_put_error(34, 151, 136, &unk_1B15112, 0);
           return v5;
         }
       }
@@ -3678,7 +3678,7 @@ void ** sub_1A30BB0(int a1, int a2, unsigned int a3, int a4, char *a5)
   }
   else
   {
-    ERR_put_error(34, 151, 130, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 151, 130, &unk_1B15112, 0);
   }
   return v5;
 }
@@ -3704,7 +3704,7 @@ void ** X509V3_EXT_nconf(int a1, int a2, char *a3, char *a4)
   result = sub_1A30BB0(a1, a2, v6, v4, v8);
   if ( result == nullptr )
   {
-    ERR_put_error(34, 152, 128, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 152, 128, &unk_1B15112, 0);
     ERR_add_error_data(4, "name=", a3, ", value=", a4);
     return nullptr;
   }
@@ -3742,7 +3742,7 @@ void ** X509V3_EXT_i2d(unsigned int a1, int a2, int a3)
   nid = X509V3_EXT_get_nid(a1);
   if ( nid != 0 )
     return sub_1A30A70(*(uint32_t *)(nid + 8), (int (**)(int, uint8_t **))(nid + 24), a1, a2, a3);
-  ERR_put_error(34, 136, 129, (int)(uintptr_t)(&unk_1B15112), 0);
+  ERR_put_error(34, 136, 129, &unk_1B15112, 0);
   return nullptr;
 }
 
@@ -3861,7 +3861,7 @@ int X509V3_get_string(int a1, int a2, int a3)
         return v4(*(uint32_t *)(a1 + 24), a2, a3);
     }
   }
-  ERR_put_error(34, 143, 148, (int)(uintptr_t)(&unk_1B15112), 0);
+  ERR_put_error(34, 143, 148, &unk_1B15112, 0);
   return 0;
 }
 
@@ -3884,7 +3884,7 @@ int X509V3_get_section(int a1, int a2)
         return v3(*(uint32_t *)(a1 + 24), a2);
     }
   }
-  ERR_put_error(34, 142, 148, (int)(uintptr_t)(&unk_1B15112), 0);
+  ERR_put_error(34, 142, 148, &unk_1B15112, 0);
   return 0;
 }
 
@@ -4068,7 +4068,7 @@ int X509V3_EXT_add(int a1)
     if ( sk_push(v1, a1) != 0 )
       return 1;
   }
-  ERR_put_error(34, 104, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+  ERR_put_error(34, 104, 65, &unk_1B15112, 0);
   return 0;
 }
 
@@ -4188,13 +4188,13 @@ int X509V3_EXT_add_alias(int a1, int a2)
     }
     else
     {
-      ERR_put_error(34, 106, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(34, 106, 65, &unk_1B15112, 0);
       return 0;
     }
   }
   else
   {
-    ERR_put_error(34, 106, 102, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 106, 102, &unk_1B15112, 0);
     return 0;
   }
 }
@@ -4360,7 +4360,7 @@ LABEL_6:
     }
     else
     {
-      ERR_put_error(34, 140, 144, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(34, 140, 144, &unk_1B15112, 0);
       return 0;
     }
   }
@@ -4378,7 +4378,7 @@ LABEL_12:
   result = 0;
   if ( (a5 & 0x10) == 0 )
   {
-    ERR_put_error(34, 140, v8, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 140, v8, &unk_1B15112, 0);
     return 0;
   }
   return result;
@@ -4534,7 +4534,7 @@ void ** sub_1A322F0(void ***a1, char **a2, size_t a3)
     if ( v3 != nullptr && (a1 == nullptr || *a1 != v3) )
       ASN1_STRING_free(v3);
     v3 = nullptr;
-    ERR_put_error(39, 102, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(39, 102, 65, &unk_1B15112, 0);
   }
   return v3;
 }
@@ -4607,7 +4607,7 @@ int sub_1A32550(uint32_t *a1, int a2)
     *(uint32_t *)a2 = v11;
     if ( v11 == 0 )
     {
-      ERR_put_error(34, 150, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(34, 150, 65, &unk_1B15112, 0);
       ERR_add_error_data(6, "section:", *a1, ",name:", a1[1], ",value:", a1[2]);
       return 0;
     }
@@ -4631,11 +4631,11 @@ int sub_1A32550(uint32_t *a1, int a2)
       CRYPTO_free(src);
       *(uint32_t *)(*(uint32_t *)a2 + 8) = 0;
       **(uint32_t **)a2 = 0;
-      ERR_put_error(34, 150, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(34, 150, 65, &unk_1B15112, 0);
     }
     else
     {
-      ERR_put_error(34, 150, 113, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(34, 150, 113, &unk_1B15112, 0);
     }
   }
   else if ( memcmp((const void *)a1[2], "file:", 5u) == 0 )
@@ -4658,7 +4658,7 @@ int sub_1A32550(uint32_t *a1, int a2)
           {
             BIO_free_all(v12);
 LABEL_23:
-            ERR_put_error(34, 150, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+            ERR_put_error(34, 150, 65, &unk_1B15112, 0);
             goto LABEL_6;
           }
           *(uint32_t *)(*(uint32_t *)a2 + 8) = (uint32_t)(uintptr_t)(v10);
@@ -4677,11 +4677,11 @@ LABEL_23:
         }
       }
       BIO_free_all(v12);
-      ERR_put_error(34, 150, 32, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(34, 150, 32, &unk_1B15112, 0);
     }
     else
     {
-      ERR_put_error(34, 150, 32, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(34, 150, 32, &unk_1B15112, 0);
     }
   }
   else if ( memcmp((const void *)a1[2], "text:", 5u) == 0 )
@@ -4698,11 +4698,11 @@ LABEL_23:
     }
     *(uint32_t *)(*(uint32_t *)a2 + 8) = 0;
     **(uint32_t **)a2 = 0;
-    ERR_put_error(34, 150, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 150, 65, &unk_1B15112, 0);
   }
   else
   {
-    ERR_put_error(34, 150, 152, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 150, 152, &unk_1B15112, 0);
   }
 LABEL_6:
   ERR_add_error_data(6, "section:", *a1, ",name:", a1[1], ",value:", a1[2]);
@@ -4733,7 +4733,7 @@ int sub_1A32AA0(uint32_t *a1, char ***a2, int **a3, int a4)
   {
     if ( *a2 != nullptr )
     {
-      ERR_put_error(34, 150, 155, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(34, 150, 155, &unk_1B15112, 0);
 LABEL_4:
       ERR_add_error_data(6, "section:", *a1, ",name:", a1[1], ",value:", a1[2]);
       return 0;
@@ -4744,7 +4744,7 @@ LABEL_4:
     result = 1;
     if ( v8 )
     {
-      ERR_put_error(34, 150, 110, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(34, 150, 110, &unk_1B15112, 0);
       goto LABEL_4;
     }
   }
@@ -4752,14 +4752,14 @@ LABEL_4:
   {
     if ( *a3 != nullptr )
     {
-      ERR_put_error(34, 150, 157, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(34, 150, 157, &unk_1B15112, 0);
       goto LABEL_4;
     }
     value_int = X509V3_get_value_int((int)(uintptr_t)(a1), a3);
     result = 1;
     if ( value_int == 0 )
     {
-      ERR_put_error(34, 150, 156, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(34, 150, 156, &unk_1B15112, 0);
       goto LABEL_4;
     }
   }
@@ -4821,7 +4821,7 @@ uint32_t * sub_1A32C90(int a1, int a2, char *a3)
     if ( v6 == nullptr )
     {
 LABEL_22:
-      ERR_put_error(34, 155, 153, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(34, 155, 153, &unk_1B15112, 0);
 LABEL_23:
       ERR_add_error_data(6, "section:", *v5, ",name:", v5[1], ",value:", v5[2]);
       goto LABEL_13;
@@ -4831,7 +4831,7 @@ LABEL_23:
       section = (int *)X509V3_get_section(a2, (int)(uintptr_t)(v6 + 1));
       if ( section == nullptr )
       {
-        ERR_put_error(34, 155, 135, (int)(uintptr_t)(&unk_1B15112), 0);
+        ERR_put_error(34, 155, 135, &unk_1B15112, 0);
         goto LABEL_23;
       }
       v8 = 0;
@@ -4860,7 +4860,7 @@ LABEL_23:
     v12 = OBJ_obj2nid((int)(uintptr_t)(v17));
     if ( (v12 == 665 || v12 == 667) && *(uint32_t *)v19 != 0 )
     {
-      ERR_put_error(34, 155, 159, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(34, 155, 159, &unk_1B15112, 0);
     }
     else
     {
@@ -4878,12 +4878,12 @@ LABEL_23:
         v18 = nullptr;
         goto LABEL_20;
       }
-      ERR_put_error(34, 155, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(34, 155, 65, &unk_1B15112, 0);
     }
   }
   else
   {
-    ERR_put_error(34, 155, 154, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 155, 154, &unk_1B15112, 0);
   }
 LABEL_13:
   if ( v17 != nullptr )
@@ -5107,7 +5107,7 @@ char * s2i_ASN1_OCTET_STRING(int a1, int a2, char *a3)
   }
   else
   {
-    ERR_put_error(34, 112, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 112, 65, &unk_1B15112, 0);
   }
   return v3;
 }
@@ -5142,7 +5142,7 @@ char * sub_1A33B40(int a1, uint32_t *a2, char *a3)
   v3 = (void **)ASN1_STRING_type_new(4);
   if ( v3 == nullptr )
   {
-    ERR_put_error(34, 115, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 115, 65, &unk_1B15112, 0);
     return (char *)v3;
   }
   if ( a2 == nullptr )
@@ -5167,7 +5167,7 @@ char * sub_1A33B40(int a1, uint32_t *a2, char *a3)
       EVP_Digest(v5[2], *v5, (int)(uintptr_t)(s), &v10, v6, nullptr);
       if ( ASN1_STRING_set((int)(uintptr_t)(v3), s, v10) != 0 )
         return (char *)v3;
-      ERR_put_error(34, 115, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(34, 115, 65, &unk_1B15112, 0);
 LABEL_14:
       v9 = v3;
       v3 = nullptr;
@@ -5175,7 +5175,7 @@ LABEL_14:
       return (char *)v3;
     }
 LABEL_15:
-    ERR_put_error(34, 115, 114, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 115, 114, &unk_1B15112, 0);
     goto LABEL_14;
   }
   return (char *)v3;
@@ -5264,7 +5264,7 @@ int SXNET_get_id_ulong(int a1, int a2)
   else
   {
     id_INTEGER = 0;
-    ERR_put_error(34, 129, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 129, 65, &unk_1B15112, 0);
     ASN1_STRING_free(v2);
   }
   return id_INTEGER;
@@ -5290,7 +5290,7 @@ int SXNET_get_id_asc(int a1, int *a2)
   else
   {
     id_INTEGER = 0;
-    ERR_put_error(34, 128, 131, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 128, 131, &unk_1B15112, 0);
   }
   return id_INTEGER;
 }
@@ -5319,7 +5319,7 @@ int SXNET_add_id_INTEGER(int *a1, int a2, char *s, signed int a4)
   v4 = a4;
   if ( a2 == 0 || a1 == nullptr || s == nullptr )
   {
-    ERR_put_error(34, 126, 107, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 126, 107, &unk_1B15112, 0);
     return 0;
   }
   if ( a4 != -1 )
@@ -5327,7 +5327,7 @@ int SXNET_add_id_INTEGER(int *a1, int a2, char *s, signed int a4)
     if ( a4 <= 64 )
       goto LABEL_6;
 LABEL_16:
-    ERR_put_error(34, 126, 132, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 126, 132, &unk_1B15112, 0);
     return 0;
   }
   v4 = strlen(s);
@@ -5353,7 +5353,7 @@ LABEL_6:
 LABEL_14:
     v14 = v5;
     v17 = v7;
-    ERR_put_error(34, 126, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 126, 65, &unk_1B15112, 0);
     SXNETID_free(v17);
     SXNET_free(v14);
     *a1 = 0;
@@ -5364,7 +5364,7 @@ LABEL_7:
   v12 = v5;
   if ( SXNET_get_id_INTEGER(v5, a2) != 0 )
   {
-    ERR_put_error(34, 126, 133, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 126, 133, &unk_1B15112, 0);
     return 0;
   }
   v7 = SXNETID_new();
@@ -5405,7 +5405,7 @@ int SXNET_add_id_ulong(int *a1, int a2, char *a3, size_t a4)
   v4 = (void **)ASN1_STRING_type_new(2);
   if ( v4 != nullptr && ASN1_INTEGER_set((int)(uintptr_t)(v4), a2) != 0 )
     return SXNET_add_id_INTEGER(a1, (int)(uintptr_t)(v4), a3, a4);
-  ERR_put_error(34, 127, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+  ERR_put_error(34, 127, 65, &unk_1B15112, 0);
   ASN1_STRING_free(v4);
   return 0;
 }
@@ -5421,7 +5421,7 @@ int SXNET_add_id_asc(int *a1, int *a2, char *a3, size_t a4)
   v4 = s2i_ASN1_INTEGER(0, a2);
   if ( v4 != nullptr )
     return SXNET_add_id_INTEGER(a1, (int)(uintptr_t)(v4), a3, a4);
-  ERR_put_error(34, 125, 131, (int)(uintptr_t)(&unk_1B15112), 0);
+  ERR_put_error(34, 125, 131, &unk_1B15112, 0);
   return 0;
 }
 
@@ -5733,7 +5733,7 @@ int sub_1A35FE0(int *a1, int a2, int a3, int a4, int a5, int a6)
     v7 = a1[105];
     if ( v7 == 20 )
     {
-      ERR_put_error(13, 176, 174, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(13, 176, 174, &unk_1B15112, 0);
       return 0;
     }
     else
@@ -5758,7 +5758,7 @@ int sub_1A35FE0(int *a1, int a2, int a3, int a4, int a5, int a6)
   }
   else
   {
-    ERR_put_error(13, 176, 179, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(13, 176, 179, &unk_1B15112, 0);
     return 0;
   }
 }
@@ -5791,7 +5791,7 @@ int sub_1A36100(const char *nptr, int a2, signed int *a3, uint32_t *a4)
       if ( v7 < 0 )
       {
         v4 = 0;
-        ERR_put_error(13, 182, 187, (int)(uintptr_t)(&unk_1B15112), 0);
+        ERR_put_error(13, 182, 187, &unk_1B15112, 0);
         return v4;
       }
       *a3 = v7;
@@ -5828,7 +5828,7 @@ int sub_1A36100(const char *nptr, int a2, signed int *a3, uint32_t *a4)
       v11[0] = *v8;
       v11[1] = 0;
       v4 = 0;
-      ERR_put_error(13, 182, 186, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(13, 182, 186, &unk_1B15112, 0);
       ERR_add_error_data(2, "Char=", v11);
     }
   }
@@ -5920,7 +5920,7 @@ LABEL_7:
   if ( v7 == -1 )
   {
 LABEL_43:
-    ERR_put_error(13, 177, 194, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(13, 177, 194, &unk_1B15112, 0);
     ERR_add_error_data(2, "tag=", s);
     return -1;
   }
@@ -5931,7 +5931,7 @@ LABEL_43:
       case 65537:
         if ( *a3 == -1 )
           return sub_1A36100(v11, (int)(uintptr_t)(v13), a3, a3 + 1) == 0 ? -1 : 1;
-        ERR_put_error(13, 177, 181, (int)(uintptr_t)(&unk_1B15112), 0);
+        ERR_put_error(13, 177, 181, &unk_1B15112, 0);
         return -1;
       case 65538:
         v10 = sub_1A36100(v11, (int)(uintptr_t)(v13), &v14, v15);
@@ -5979,7 +5979,7 @@ LABEL_26:
         }
         else
         {
-          ERR_put_error(13, 177, 195, (int)(uintptr_t)(&unk_1B15112), 0);
+          ERR_put_error(13, 177, 195, &unk_1B15112, 0);
           result = -1;
         }
         break;
@@ -5995,7 +5995,7 @@ LABEL_26:
     a3[4] = (signed int)(uintptr_t)(v11);
     if ( v11 == nullptr && s[v12] != 0 )
     {
-      ERR_put_error(13, 177, 189, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(13, 177, 189, &unk_1B15112, 0);
       return -1;
     }
   }
@@ -6021,7 +6021,7 @@ int sub_1A36710(char *nptr, int a2, int *a3)
       if ( v4 < 0 )
       {
         v3 = 0;
-        ERR_put_error(13, 180, 187, (int)(uintptr_t)(&unk_1B15112), 0);
+        ERR_put_error(13, 180, 187, &unk_1B15112, 0);
       }
       else
       {
@@ -6029,7 +6029,7 @@ int sub_1A36710(char *nptr, int a2, int *a3)
         if ( ASN1_BIT_STRING_set_bit(a3, v4, 1) == 0 )
         {
           LOWORD(v3) = 0;
-          ERR_put_error(13, 180, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+          ERR_put_error(13, 180, 65, &unk_1B15112, 0);
         }
       }
     }
@@ -6135,7 +6135,7 @@ int a2i_ASN1_INTEGER(uint32_t *a1, uint32_t *a2, uint8_t *a3, int a4)
   if ( v4 <= 0 )
   {
 LABEL_41:
-    ERR_put_error(13, 102, 150, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(13, 102, 150, &unk_1B15112, 0);
     return 0;
   }
   v22 = 1;
@@ -6199,7 +6199,7 @@ LABEL_11:
     v21 = v20 == 92;
     if ( (v10 & 1) != 0 )
     {
-      ERR_put_error(13, 102, 145, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(13, 102, 145, &unk_1B15112, 0);
       return 0;
     }
     v19 = v10 / 2;
@@ -6221,7 +6221,7 @@ LABEL_20:
             {
               if ( (unsigned int)(v14 - 65) > 5 )
               {
-                ERR_put_error(13, 102, 141, (int)(uintptr_t)(&unk_1B15112), 0);
+                ERR_put_error(13, 102, 141, &unk_1B15112, 0);
                 return 0;
               }
               v15 = v14 - 55;
@@ -6262,7 +6262,7 @@ LABEL_20:
     v25 = v23 + 2 * v19;
     goto LABEL_20;
   }
-  ERR_put_error(13, 102, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+  ERR_put_error(13, 102, 65, &unk_1B15112, 0);
   result = 0;
   if ( ptr != nullptr )
   {
@@ -6402,7 +6402,7 @@ LABEL_10:
       v9 = v6 - (v18 == 92);
       if ( (v9 & 1) != 0 )
       {
-        ERR_put_error(13, 103, 145, (int)(uintptr_t)(&unk_1B15112), 0);
+        ERR_put_error(13, 103, 145, &unk_1B15112, 0);
         return 0;
       }
       v10 = v9 >> 1;
@@ -6415,7 +6415,7 @@ LABEL_10:
           v11 = CRYPTO_malloc(v19 + 2 * v10, (int)(uintptr_t)(&unk_1B15112), 0);
         if ( v11 == nullptr )
         {
-          ERR_put_error(13, 103, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+          ERR_put_error(13, 103, 65, &unk_1B15112, 0);
           result = 0;
           if ( v20 != nullptr )
           {
@@ -6443,7 +6443,7 @@ LABEL_10:
               {
                 if ( (unsigned int)(v15 - 65) > 5 )
                 {
-                  ERR_put_error(13, 103, 141, (int)(uintptr_t)(&unk_1B15112), 0);
+                  ERR_put_error(13, 103, 141, &unk_1B15112, 0);
                   return 0;
                 }
                 v16 = v15 - 55;
@@ -6468,7 +6468,7 @@ LABEL_10:
       if ( v4 <= 0 )
       {
 LABEL_37:
-        ERR_put_error(13, 103, 150, (int)(uintptr_t)(&unk_1B15112), 0);
+        ERR_put_error(13, 103, 150, &unk_1B15112, 0);
         return 0;
       }
       v19 += v10;
@@ -7542,7 +7542,7 @@ char *** cms_CompressedData_create(int a1)
   else
   {
     v1 = nullptr;
-    ERR_put_error(46, 105, 151, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(46, 105, 151, &unk_1B15112, 0);
   }
   return v1;
 }
@@ -7566,13 +7566,13 @@ uint8_t * cms_CompressedData_init_bio(int *a1)
     }
     else
     {
-      ERR_put_error(46, 106, 151, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(46, 106, 151, &unk_1B15112, 0);
       return nullptr;
     }
   }
   else
   {
-    ERR_put_error(46, 106, 106, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(46, 106, 106, &unk_1B15112, 0);
     return nullptr;
   }
 }
@@ -7658,12 +7658,12 @@ bool cms_DigestedData_do_final(int a1, int **a2, int a3)
         if ( memcmp(s1, *(const void **)(v6 + 8), *(uint32_t *)v6) != 0 )
         {
           LOWORD(v3) = 0;
-          ERR_put_error(46, 117, 158, (int)(uintptr_t)(&unk_1B15112), 0);
+          ERR_put_error(46, 117, 158, &unk_1B15112, 0);
         }
       }
       else
       {
-        ERR_put_error(46, 117, 121, (int)(uintptr_t)(&unk_1B15112), 0);
+        ERR_put_error(46, 117, 121, &unk_1B15112, 0);
       }
     }
     else
@@ -7734,7 +7734,7 @@ uint8_t * cms_EncryptedContent_init_bio(uint32_t *a1)
   v3 = BIO_new((int)(uintptr_t)(v2));
   if ( v3 == nullptr )
   {
-    ERR_put_error(46, 120, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(46, 120, 65, &unk_1B15112, 0);
     return v3;
   }
   v4 = v1 != 0;
@@ -7752,13 +7752,13 @@ uint8_t * cms_EncryptedContent_init_bio(uint32_t *a1)
     cipherbyname = (uint32_t *)EVP_get_cipherbyname((int)(uintptr_t)(v19));
     if ( cipherbyname == nullptr )
     {
-      ERR_put_error(46, 120, 148, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(46, 120, 148, &unk_1B15112, 0);
       goto LABEL_35;
     }
   }
   if ( EVP_CipherInit_ex((uint32_t *)v26, cipherbyname, nullptr, 0, nullptr, v4) <= 0 )
   {
-    ERR_put_error(46, 120, 101, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(46, 120, 101, &unk_1B15112, 0);
     goto LABEL_35;
   }
   if ( !v4 )
@@ -7766,7 +7766,7 @@ uint8_t * cms_EncryptedContent_init_bio(uint32_t *a1)
     v25 = nullptr;
     if ( EVP_CIPHER_asn1_to_param(v26, v24[1]) > 0 )
       goto LABEL_8;
-    ERR_put_error(46, 120, 102, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(46, 120, 102, &unk_1B15112, 0);
 LABEL_35:
     v23 = 1;
     v6 = 0;
@@ -7810,7 +7810,7 @@ LABEL_35:
 LABEL_10:
       if ( EVP_CipherInit_ex((uint32_t *)v26, nullptr, nullptr, a1[4], v25, v4) <= 0 )
       {
-        ERR_put_error(46, 120, 101, (int)(uintptr_t)(&unk_1B15112), 0);
+        ERR_put_error(46, 120, 101, &unk_1B15112, 0);
         v6 = 0;
       }
       else
@@ -7826,20 +7826,20 @@ LABEL_10:
             v6 = 1;
             if ( v8 <= 0 )
             {
-              ERR_put_error(46, 120, 102, (int)(uintptr_t)(&unk_1B15112), 0);
+              ERR_put_error(46, 120, 102, &unk_1B15112, 0);
               v6 = 0;
             }
           }
           else
           {
-            ERR_put_error(46, 120, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+            ERR_put_error(46, 120, 65, &unk_1B15112, 0);
             v6 = 0;
           }
         }
       }
       goto LABEL_15;
     }
-    ERR_put_error(46, 120, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(46, 120, 65, &unk_1B15112, 0);
     goto LABEL_35;
   }
 LABEL_8:
@@ -7852,7 +7852,7 @@ LABEL_8:
   v23 = 1;
   if ( EVP_CIPHER_CTX_set_key_length((uint32_t *)v26, a1[5]) > 0 )
     goto LABEL_10;
-  ERR_put_error(46, 120, 118, (int)(uintptr_t)(&unk_1B15112), 0);
+  ERR_put_error(46, 120, 118, &unk_1B15112, 0);
   v6 = 0;
 LABEL_15:
   v9 = (uint8_t *)a1[4];
@@ -8503,7 +8503,7 @@ LABEL_50:
       {
         if ( (char)v35 != v33 )
         {
-          ERR_put_error(14, 101, 102, (int)(uintptr_t)(&unk_1B15112), 0);
+          ERR_put_error(14, 101, 102, &unk_1B15112, 0);
           goto LABEL_20;
         }
         v34 = v19 + 1;
@@ -8519,7 +8519,7 @@ LABEL_50:
       *v19 = v35;
       if ( string == nullptr )
       {
-        ERR_put_error(14, 101, 104, (int)(uintptr_t)(&unk_1B15112), 0);
+        ERR_put_error(14, 101, 104, &unk_1B15112, 0);
         goto LABEL_20;
       }
       v28 = string;
@@ -8744,7 +8744,7 @@ int sub_1A3FB60(int a1, uint32_t *a2, int *a3)
       v51 = 65;
 LABEL_5:
       v5 = nullptr;
-      ERR_put_error(14, 121, v51, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(14, 121, v51, &unk_1B15112, 0);
       v58 = 0;
       goto LABEL_6;
     }
@@ -8763,7 +8763,7 @@ LABEL_23:
       if ( BUF_MEM_grow(v53, v8 + 512) == 0 )
       {
         v5 = nullptr;
-        ERR_put_error(14, 121, 7, (int)(uintptr_t)(&unk_1B15112), 0);
+        ERR_put_error(14, 121, 7, &unk_1B15112, 0);
         goto LABEL_6;
       }
       s = v53[1] + v8;
@@ -9037,7 +9037,7 @@ LABEL_43:
                       section = (uint32_t *)(CONF_new_section(a1, v37));
                       if ( section == nullptr )
                       {
-                        ERR_put_error(14, 121, 103, (int)(uintptr_t)(&unk_1B15112), 0);
+                        ERR_put_error(14, 121, 103, &unk_1B15112, 0);
                         goto LABEL_6;
                       }
                     }
@@ -9046,11 +9046,11 @@ LABEL_43:
                     goto LABEL_23;
                 }
               }
-              ERR_put_error(14, 121, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+              ERR_put_error(14, 121, 65, &unk_1B15112, 0);
               goto LABEL_6;
             }
             v5 = nullptr;
-            ERR_put_error(14, 121, 101, (int)(uintptr_t)(&unk_1B15112), 0);
+            ERR_put_error(14, 121, 101, &unk_1B15112, 0);
             goto LABEL_6;
           }
           v23 = v22[1];
@@ -9075,7 +9075,7 @@ LABEL_43:
             if ( v28 == 0 )
             {
               v5 = nullptr;
-              ERR_put_error(14, 121, 100, (int)(uintptr_t)(&unk_1B15112), 0);
+              ERR_put_error(14, 121, 100, &unk_1B15112, 0);
               goto LABEL_6;
             }
           }
@@ -9095,7 +9095,7 @@ LABEL_6:
             if ( v60 == nullptr )
             {
               v5 = nullptr;
-              ERR_put_error(14, 121, 103, (int)(uintptr_t)(&unk_1B15112), 0);
+              ERR_put_error(14, 121, 103, &unk_1B15112, 0);
               goto LABEL_6;
             }
           }
@@ -9104,7 +9104,7 @@ LABEL_6:
     }
   }
   v5 = nullptr;
-  ERR_put_error(14, 121, 7, (int)(uintptr_t)(&unk_1B15112), 0);
+  ERR_put_error(14, 121, 7, &unk_1B15112, 0);
   v58 = 0;
 LABEL_7:
   if ( s1 != nullptr )
@@ -9168,9 +9168,9 @@ int sub_1A405D0(int a1, char *a2, int *a3)
   {
     v5 = 0;
     if ( (ERR_peek_last_error() & 0xFFF) == 0x80 )
-      ERR_put_error(14, 120, 114, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(14, 120, 114, &unk_1B15112, 0);
     else
-      ERR_put_error(14, 120, 2, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(14, 120, 2, &unk_1B15112, 0);
   }
   return v5;
 }
@@ -9645,7 +9645,7 @@ int sub_1A41940(uint32_t *a1, uint32_t *a2, uint32_t *a3, uint32_t *a4, int *a5)
 
   if ( a2 == a4 )
   {
-    ERR_put_error(16, 208, 112, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(16, 208, 112, &unk_1B15112, 0);
     return 0;
   }
   if ( a3 == nullptr || a4 == nullptr || a3[1] == 0 || EC_POINT_is_at_infinity((int)(uintptr_t)(a1), a4) != 0 )
@@ -9944,7 +9944,7 @@ int sub_1A44730(int a1, uint32_t *a2, int *a3)
       if ( strcmp(*(const char **)(v5 + 4), "issuer") != 0 )
       {
         v22 = v5;
-        ERR_put_error(34, 119, 120, (int)(uintptr_t)(&unk_1B15112), 0);
+        ERR_put_error(34, 119, 120, &unk_1B15112, 0);
         ERR_add_error_data(2, "name=", *(uint32_t *)(v22 + 4));
         return 0;
       }
@@ -9979,7 +9979,7 @@ int sub_1A44730(int a1, uint32_t *a2, int *a3)
       if ( v23 == 2 )
       {
         v9 = nullptr;
-        ERR_put_error(34, 119, 123, (int)(uintptr_t)(&unk_1B15112), 0);
+        ERR_put_error(34, 119, 123, &unk_1B15112, 0);
         return (int)(uintptr_t)(v9);
       }
       if ( v20 )
@@ -9994,7 +9994,7 @@ LABEL_23:
           v24 = ASN1_STRING_dup(serialNumber);
           if ( v24 == nullptr || v8 == 0 )
           {
-            ERR_put_error(34, 119, 122, (int)(uintptr_t)(&unk_1B15112), 0);
+            ERR_put_error(34, 119, 122, &unk_1B15112, 0);
             goto LABEL_26;
           }
 LABEL_15:
@@ -10028,7 +10028,7 @@ LABEL_21:
                 }
               }
             }
-            ERR_put_error(34, 119, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+            ERR_put_error(34, 119, 65, &unk_1B15112, 0);
           }
 LABEL_26:
           v9 = nullptr;
@@ -10049,7 +10049,7 @@ LABEL_14:
       return AUTHORITY_KEYID_new();
   }
   v9 = nullptr;
-  ERR_put_error(34, 119, 121, (int)(uintptr_t)(&unk_1B15112), 0);
+  ERR_put_error(34, 119, 121, &unk_1B15112, 0);
   return (int)(uintptr_t)(v9);
 }
 
@@ -10138,14 +10138,14 @@ void ** v2i_ASN1_BIT_STRING(int a1, int a2, int *a3)
       }
       if ( ASN1_BIT_STRING_set_bit((int *)v10, *(uint32_t *)v4, 1) == 0 )
       {
-        ERR_put_error(34, 101, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+        ERR_put_error(34, 101, 65, &unk_1B15112, 0);
         ASN1_STRING_free(v10);
         return nullptr;
       }
       if ( *(uint32_t *)(v4 + 4) == 0 )
       {
 LABEL_14:
-        ERR_put_error(34, 101, 111, (int)(uintptr_t)(&unk_1B15112), 0);
+        ERR_put_error(34, 101, 111, &unk_1B15112, 0);
         ERR_add_error_data(6, "section:", *v9, ",name:", v9[1], ",value:", v9[2]);
         ASN1_STRING_free(v10);
         return nullptr;
@@ -10154,7 +10154,7 @@ LABEL_14:
   }
   else
   {
-    ERR_put_error(34, 101, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 101, 65, &unk_1B15112, 0);
   }
   return v10;
 }
@@ -10236,7 +10236,7 @@ void ** sub_1A44F60(int a1, int a2, int *a3)
       if ( v4 == nullptr )
       {
         sk_pop_free(v8, (void (*)(uint32_t))ASN1_OBJECT_free);
-        ERR_put_error(34, 103, 110, (int)(uintptr_t)(&unk_1B15112), 0);
+        ERR_put_error(34, 103, 110, &unk_1B15112, 0);
         ERR_add_error_data(6, "section:", *v5, ",name:", v5[1], ",value:", v5[2]);
         return nullptr;
       }
@@ -10245,7 +10245,7 @@ void ** sub_1A44F60(int a1, int a2, int *a3)
   }
   else
   {
-    ERR_put_error(34, 103, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 103, 65, &unk_1B15112, 0);
   }
   return v8;
 }
@@ -10280,7 +10280,7 @@ void ** sub_1A45190(int a1, int a2, char *s)
   if ( s == nullptr )
   {
     v3 = nullptr;
-    ERR_put_error(34, 100, 107, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 100, 107, &unk_1B15112, 0);
     return v3;
   }
   v3 = (void **)ASN1_STRING_type_new(22);
@@ -10292,7 +10292,7 @@ void ** sub_1A45190(int a1, int a2, char *s)
     ASN1_STRING_free(v3);
 LABEL_6:
     v3 = nullptr;
-    ERR_put_error(34, 100, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(34, 100, 65, &unk_1B15112, 0);
   }
   return v3;
 }
@@ -10318,7 +10318,7 @@ uint8_t * sub_1A45270(int a1, int a2)
     }
     else
     {
-      ERR_put_error(34, 149, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(34, 149, 65, &unk_1B15112, 0);
     }
   }
   return dest;
@@ -10920,7 +10920,7 @@ int sub_1A46330(uint32_t *a1, int a2)
     v7 = BIO_push(v5, a1);
     v8 = ASN1_item_d2i_bio(a2, v7, nullptr);
     if ( v8 == 0 )
-      ERR_put_error(13, 209, 110, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(13, 209, 110, &unk_1B15112, 0);
     BIO_ctrl(v7, 11, 0, 0);
     BIO_pop(v7);
     BIO_free(v6);
@@ -10928,7 +10928,7 @@ int sub_1A46330(uint32_t *a1, int a2)
   else
   {
     v8 = 0;
-    ERR_put_error(13, 209, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(13, 209, 65, &unk_1B15112, 0);
   }
   return v8;
 }
@@ -11002,7 +11002,7 @@ int SMIME_read_ASN1(uint32_t *a1, int *a2, int a3)
   if ( v14 == nullptr )
   {
     v6 = 0;
-    ERR_put_error(13, 212, 207, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(13, 212, 207, &unk_1B15112, 0);
     return v6;
   }
   v3 = sub_1A46450(v14);
@@ -11011,7 +11011,7 @@ int SMIME_read_ASN1(uint32_t *a1, int *a2, int a3)
   {
     v6 = 0;
     sk_pop_free((void **)v14, (void (*)(uint32_t))sub_1A45C70);
-    ERR_put_error(13, 212, 209, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(13, 212, 209, &unk_1B15112, 0);
     return v6;
   }
   if ( strcmp(v5, "multipart/signed") != 0 )
@@ -11021,11 +11021,11 @@ int SMIME_read_ASN1(uint32_t *a1, int *a2, int a3)
       sk_pop_free((void **)v14, (void (*)(uint32_t))sub_1A45C70);
       v6 = sub_1A46330(a1, a3);
       if ( v6 == 0 )
-        ERR_put_error(13, 212, 203, (int)(uintptr_t)(&unk_1B15112), 0);
+        ERR_put_error(13, 212, 203, &unk_1B15112, 0);
     }
     else
     {
-      ERR_put_error(13, 212, 205, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(13, 212, 205, &unk_1B15112, 0);
       v6 = 0;
       ERR_add_error_data(2, "type: ", *(uint32_t *)(v4 + 4));
       sk_pop_free((void **)v14, (void (*)(uint32_t))sub_1A45C70);
@@ -11038,7 +11038,7 @@ int SMIME_read_ASN1(uint32_t *a1, int *a2, int a3)
   {
     v6 = 0;
     sk_pop_free((void **)v14, (void (*)(uint32_t))sub_1A45C70);
-    ERR_put_error(13, 212, 211, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(13, 212, 211, &unk_1B15112, 0);
     return v6;
   }
   v11 = sub_1A45D30(a1, v10, (int **)&v17);
@@ -11054,7 +11054,7 @@ int SMIME_read_ASN1(uint32_t *a1, int *a2, int a3)
       {
         v6 = 0;
         sk_pop_free((void **)v15, (void (*)(uint32_t))sub_1A45C70);
-        ERR_put_error(13, 212, 212, (int)(uintptr_t)(&unk_1B15112), 0);
+        ERR_put_error(13, 212, 212, &unk_1B15112, 0);
         return v6;
       }
       if ( strcmp(*(const char **)(v12 + 4), "application/x-pkcs7-signature") == 0
@@ -11074,24 +11074,24 @@ int SMIME_read_ASN1(uint32_t *a1, int *a2, int a3)
         }
         else
         {
-          ERR_put_error(13, 212, 204, (int)(uintptr_t)(&unk_1B15112), 0);
+          ERR_put_error(13, 212, 204, &unk_1B15112, 0);
         }
         sk_pop_free((void **)v17, (void (*)(uint32_t))BIO_vfree);
         return v6;
       }
       v13 = v12;
       sk_pop_free((void **)v15, (void (*)(uint32_t))sub_1A45C70);
-      ERR_put_error(13, 212, 213, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(13, 212, 213, &unk_1B15112, 0);
       ERR_add_error_data(2, "type: ", *(uint32_t *)(v13 + 4));
     }
     else
     {
-      ERR_put_error(13, 212, 208, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(13, 212, 208, &unk_1B15112, 0);
     }
   }
   else
   {
-    ERR_put_error(13, 212, 210, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(13, 212, 210, &unk_1B15112, 0);
   }
   sk_pop_free((void **)v17, (void (*)(uint32_t))BIO_vfree);
   return 0;
@@ -11132,7 +11132,7 @@ int sub_1A46CB0(uint32_t *a1, int a2, uint32_t *a3, int a4, int a5)
   else
   {
     v11 = 0;
-    ERR_put_error(13, 210, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(13, 210, 65, &unk_1B15112, 0);
   }
   return v11;
 }
@@ -11173,7 +11173,7 @@ bool SMIME_text(uint32_t *a1, uint32_t *a2)
   v2 = sub_1A46070(a1);
   if ( v2 == nullptr )
   {
-    ERR_put_error(13, 213, 207, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(13, 213, 207, &unk_1B15112, 0);
     return false;
   }
   v8 = (void **)v2;
@@ -11181,12 +11181,12 @@ bool SMIME_text(uint32_t *a1, uint32_t *a2)
   v7 = v3;
   if ( v3 == 0 || (v4 = *(const char **)(v3 + 4)) == nullptr )
   {
-    ERR_put_error(13, 213, 206, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(13, 213, 206, &unk_1B15112, 0);
     goto LABEL_10;
   }
   if ( strcmp(v4, "text/plain") != 0 )
   {
-    ERR_put_error(13, 213, 205, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(13, 213, 205, &unk_1B15112, 0);
     ERR_add_error_data(2, "type: ", *(uint32_t *)(v7 + 4));
 LABEL_10:
     sk_pop_free(v8, (void (*)(uint32_t))sub_1A45C70);

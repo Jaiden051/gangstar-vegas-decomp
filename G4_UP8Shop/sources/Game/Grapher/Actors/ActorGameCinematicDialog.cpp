@@ -16,7 +16,7 @@ int ActorGameCinematicDialog::CreateInstance(int a1, int a2, int a3)
 
   if ( a1 == -1 )
   {
-    v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameCinematicDialog::Construct(v3, -1);
     if ( v3 != 0 )
     {
@@ -29,7 +29,7 @@ int ActorGameCinematicDialog::CreateInstance(int a1, int a2, int a3)
   }
   else
   {
-    v3 = gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameCinematicDialog::Construct(v3, a1);
   }
   return v3;
@@ -156,7 +156,7 @@ int sub_8400C0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(v66);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v38), "The character who will talk", (int)(uintptr_t)(&v22) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v36), "Speaker", (int)(uintptr_t)(&v22) + 1);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v7 = v1;
@@ -173,7 +173,7 @@ int sub_8400C0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v38);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v41), "The text label specified as PACK_ID.TEXT_ID", (int)(uintptr_t)(&v23) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v39), "Text", (int)(uintptr_t)(&v23));
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v9 = v2;
@@ -199,7 +199,7 @@ int sub_8400C0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v44);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v47), "The single animation when talking", (int)(uintptr_t)(&v25));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v45), "TalkAnimation", (int)(uintptr_t)(&v24) + 2);
-  v3 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v3 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v3 = (uint32_t)(uintptr_t)(&off_205C408);
   v3[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v11 = v3;
@@ -225,7 +225,7 @@ int sub_8400C0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v50);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v53), "The single animation when listening", (int)(uintptr_t)(&v26) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v51), "ListenAnimation", (int)(uintptr_t)(&v26));
-  v4 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v4 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v4 = (uint32_t)(uintptr_t)(&off_205C408);
   v4[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v14 = v4;
@@ -252,7 +252,7 @@ int sub_8400C0(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v60), "Type of dialog from dialogs_.xml", (int)(uintptr_t)(&v28) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v58), "Dialog Type", (int)(uintptr_t)(&v27) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v57), "Dialogs.SubtitleDialog", (int)(uintptr_t)(&v27) + 2);
-  v5 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v5 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v5 = (uint32_t)(uintptr_t)(&off_205C408);
   v5[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v17 = v5;

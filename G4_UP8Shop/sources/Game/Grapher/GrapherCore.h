@@ -185,7 +185,7 @@ public:
     static int SetGraphName(int a1, int a2);
     static int SetActorName(int a1, int a2);
 
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, int>::value), int>::type = 0>
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0>
     static inline int SetActorName(A1 a1, A2 a2) { return SetActorName(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename std::enable_if<!(g4_can_pass<A1, ActorVariable::Self *>::value), int>::type = 0>
     static inline int *GetName(A1 a1) { return GetName(g4_arg_cast<ActorVariable::Self *>(a1)); }
@@ -593,7 +593,7 @@ public:
     static void DeregisterActorForManualEvent(uint32_t *a1, char **a2);
     static bool IsActorRegisteredForManualEvent(int a1, char **a2, int a3, int a4);
     static ActorFile::Self *GetActorFileFromEventNameHash(ActorManager::Self *self, unsigned int a2);
-    static ActorFile::Self *FireManualEvent(ActorManager::Self *self, char *a2, ActorContext::Self *obj);
+    static ActorFile::Self *FireManualEvent(ActorManager::Self *self, const char *a2, ActorContext::Self *obj);
     static void Cancel(ActorManager::Self *self, ActorBase::Self *a2, ActorContext::Self *a3, bool a4, int a5);
     static void ManualCancel(ActorManager::Self *self, char *a2, ActorContext::Self *obj, bool a4, int a5);
     static ActorBase::Self **QueueEvent(ActorManager::Self *self, ActorBase::Self *a2, ActorBase::Self **a3, ActorContext::Self *a4);

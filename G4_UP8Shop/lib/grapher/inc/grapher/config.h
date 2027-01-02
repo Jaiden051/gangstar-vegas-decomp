@@ -381,7 +381,7 @@ int sub_96E100(
               v104 = 24 * v45;
           }
           a1 = v45;
-          v102 = gll_operator_new(v104, (int)"../../../../../lib/grapher/inc/grapher/../config.h", 146);
+          v102 = gll_operator_new(v104, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
           v103 = v102 + 12;
           v46 = (uint32_t *)(v102 + 12 * a1);
           if ( v46 != nullptr )
@@ -859,7 +859,7 @@ void sub_96F440(int a1, int *a2)
                     v88 = 24 * v38;
                 }
                 v79 = v38;
-                v86 = gll_operator_new(v88, (int)"../../../../../lib/grapher/inc/grapher/../config.h", 146);
+                v86 = gll_operator_new(v88, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
                 v87 = v86 + 12;
                 v39 = (uint32_t *)(v86 + 12 * v79);
                 if ( v39 != nullptr )

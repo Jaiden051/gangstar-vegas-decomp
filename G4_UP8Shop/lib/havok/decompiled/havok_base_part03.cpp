@@ -802,7 +802,7 @@ int hkString::vsnprintf(hkString::Self *self, size_t maxlen, char *format, __gnu
 // Function: hkString::snprintf  (binary VA: 0x157eec0)
 // Original: hkString::snprintf
 // ----------------------------------------------------------------------------
-int hkString::snprintf(hkString::Self *self, size_t maxlen, char *format, ...)
+int hkString::snprintf(hkString::Self *self, size_t maxlen, const char *format, ...)
 {
   va_list g4_ap;
   va_start(g4_ap, format);
@@ -833,7 +833,7 @@ int hkString::strCmp(hkString::Self *self, const char *s2)
 // Function: hkString::strNcmp  (binary VA: 0x157ef70)
 // Original: hkString::strNcmp
 // ----------------------------------------------------------------------------
-int hkString::strNcmp(hkString::Self *self, char *s2, size_t n)
+int hkString::strNcmp(hkString::Self *self, const char *s2, size_t n)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_157ef70)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)s2, (uint32_t)n);
 }

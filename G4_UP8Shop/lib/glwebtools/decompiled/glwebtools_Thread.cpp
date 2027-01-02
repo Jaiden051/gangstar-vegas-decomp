@@ -5,7 +5,7 @@
 // Function: glwebtools::Thread::Construct  (binary VA: 0x13e9980)
 // Original: glwebtools::Thread::Thread
 // ----------------------------------------------------------------------------
-glwebtools::Thread::Self * glwebtools::Thread::Construct(glwebtools::Thread::Self *self, void (*a2)(void *, void *), void *a3, void *a4, char *s)
+glwebtools::Thread::Self * glwebtools::Thread::Construct(glwebtools::Thread::Self *self, void (*a2)(void *, void *), void *a3, void *a4, const char *s)
 {
   size_t v5;
   char *v6;

@@ -512,7 +512,7 @@ int * g4_std_compat::ostream_write(int *a1, int a2, int a3)
 // Function: sub_192D410  (binary VA: 0x192d410)
 // Original: sub_192D410
 // ----------------------------------------------------------------------------
-int * sub_192D410(int *a1, char *a2)
+int * sub_192D410(int *a1, const char *a2)
 {
   size_t v2;
   int64_t s;
@@ -6513,7 +6513,7 @@ int sub_1937E30(uint32_t *a1, char **a2, unsigned int a3)
 // Function: sub_1937E60  (binary VA: 0x1937e60)
 // Original: sub_1937E60
 // ----------------------------------------------------------------------------
-int sub_1937E60(uint32_t *a1, char *s, unsigned int a3)
+int sub_1937E60(uint32_t *a1, const char *s, unsigned int a3)
 {
   size_t v3;
 
@@ -6548,7 +6548,7 @@ char * sub_1937EB0(int *a1, char a2, unsigned int a3)
 // Function: sub_1937F30  (binary VA: 0x1937f30)
 // Original: sub_1937F30
 // ----------------------------------------------------------------------------
-unsigned int sub_1937F30(int *a1, void *s2, unsigned int a3, size_t n)
+unsigned int sub_1937F30(int *a1, const void *s2, unsigned int a3, size_t n)
 {
   int v4;
   unsigned int v5;
@@ -6628,7 +6628,7 @@ int sub_1938040(uint32_t *a1, char a2, unsigned int a3)
 // Function: sub_1938090  (binary VA: 0x1938090)
 // Original: sub_1938090
 // ----------------------------------------------------------------------------
-unsigned int sub_1938090(int *a1, void *s, unsigned int a3, size_t n)
+unsigned int sub_1938090(int *a1, const void *s, unsigned int a3, size_t n)
 {
   unsigned int v4;
   unsigned int v5;
@@ -6674,7 +6674,7 @@ unsigned int sub_1938130(int *a1, char *s, unsigned int a3)
 // Function: sub_1938190  (binary VA: 0x1938190)
 // Original: sub_1938190
 // ----------------------------------------------------------------------------
-unsigned int sub_1938190(int *a1, void *s, unsigned int a3, size_t n)
+unsigned int sub_1938190(int *a1, const void *s, unsigned int a3, size_t n)
 {
   int v4;
   int v5;

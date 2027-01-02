@@ -20,7 +20,7 @@ extern char g4sym_4eb8a0[] __asm__("_Znwj");
 extern char g4sym_4ebb90[] __asm__("_Z8opDeletePv");
 extern char g4sym_4ebdc0[] __asm__("_Z10sub_4EBDC0j");
 extern char g4sym_4ebe40[] __asm__("_Z10sub_4EBE40i");
-extern char g4sym_5459c0[] __asm__("_Z10sub_5459C0PVi");
+extern char g4sym_5459c0[] __asm__("_Z10sub_5459C0PVv");
 extern char g4sym_8b1b00[] __asm__("_Z10sub_8B1B00PVi");
 extern char g4sym_cd6760[] __asm__("_Znwj");
 extern char g4sym_cd6b40[] __asm__("_Znaj");

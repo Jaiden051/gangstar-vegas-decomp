@@ -3122,7 +3122,7 @@ void hkStringBuf::Construct(hkStringBuf::Self *self, hkString::Self *a2)
 // Function: hkStringBuf::Construct  (binary VA: 0x1570db0)
 // Original: hkStringBuf::hkStringBuf
 // ----------------------------------------------------------------------------
-void hkStringBuf::Construct(hkStringBuf::Self *self, char *a2, size_t a3)
+void hkStringBuf::Construct(hkStringBuf::Self *self, const char *a2, size_t a3)
 {
   reinterpret_cast<void (*)(uint32_t, uint32_t, uint32_t)>(&g4r_1570db0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }
@@ -3239,7 +3239,7 @@ hkStringBuf::Self * hkStringBuf::opLt(hkStringBuf::Self *self, const char *a2, c
 // Function: hkStringBuf::opEq  (binary VA: 0x1571720)
 // Original: hkStringBuf::operator==
 // ----------------------------------------------------------------------------
-bool hkStringBuf::opEq(hkString::Self **self, char *a2)
+bool hkStringBuf::opEq(hkString::Self **self, const char *a2)
 {
   return (bool)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_1571720)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }

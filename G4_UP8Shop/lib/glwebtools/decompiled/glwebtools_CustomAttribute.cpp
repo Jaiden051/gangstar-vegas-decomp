@@ -33,7 +33,7 @@ glwebtools::CustomAttribute::Self * glwebtools::CustomAttribute::key(const glweb
 // Function: glwebtools::CustomAttribute::value  (binary VA: 0x13d8f60)
 // Original: glwebtools::CustomAttribute::value
 // ----------------------------------------------------------------------------
-char * glwebtools::CustomAttribute::value(glwebtools::CustomAttribute::Self *self)
+char * glwebtools::CustomAttribute::value(const glwebtools::CustomAttribute::Self *self)
 {
   return (char *)self + 4;
 }

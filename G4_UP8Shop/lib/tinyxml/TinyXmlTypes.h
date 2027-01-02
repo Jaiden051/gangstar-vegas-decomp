@@ -65,9 +65,9 @@ public:
     static uint8_t * SkipWhiteSpace(uint8_t *a1, int a2);
     static char * ReadName(char *a1, TiXmlString::Self *a2);
     static char * GetEntity(char *s2, uint8_t *a2, char *a3, int a4);
-    static char StringEqual(uint8_t *a1, char *a2, char a3, int a4);
+    static char StringEqual(uint8_t *a1, const char *a2, char a3, int a4);
     static char * ReadText(char *a1, TiXmlString::Self *a2, char a3, char *s, char a5, int a6);
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, char>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline char StringEqual(A1 a1, A2 a2, A3 a3, A4 a4) { return TiXmlBase::StringEqual(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<char>(a3), g4_arg_cast<int>(a4)); }
+    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, uint8_t *>::value && g4_can_pass<A2, const char *>::value && g4_can_pass<A3, char>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline char StringEqual(A1 a1, A2 a2, A3 a3, A4 a4) { return TiXmlBase::StringEqual(g4_arg_cast<uint8_t *>(a1), g4_arg_cast<const char *>(a2), g4_arg_cast<char>(a3), g4_arg_cast<int>(a4)); }
     template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, char *>::value && g4_can_pass<A2, uint8_t *>::value && g4_can_pass<A3, char *>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline char * GetEntity(A1 a1, A2 a2, A3 a3, A4 a4) { return TiXmlBase::GetEntity(g4_arg_cast<char *>(a1), g4_arg_cast<uint8_t *>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<int>(a4)); }
 
     TiXmlCursor location; // +0x04..+0x0b
@@ -191,8 +191,8 @@ public:
     static int ToText_ea1063020();
     static int ToDeclaration_ea1063030();
     static int Identify(TiXmlNode::Self *a1, uint8_t *a2, int a3);
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, uint32_t *>::value && std::is_same<A2, int>::value), int>::type = 0> static inline uint32_t * Construct(A1 a1, A2 a2) { return TiXmlNode::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
-    template <typename A1, typename std::enable_if<!(std::is_same<A1, TiXmlNode::Self *>::value), int>::type = 0> static inline int NextSiblingElement(A1 a1) { return TiXmlNode::NextSiblingElement(g4_arg_cast<TiXmlNode::Self *>(a1)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline uint32_t * Construct(A1 a1, A2 a2) { return TiXmlNode::Construct(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int>(a2)); }
+    template <typename A1, typename std::enable_if<!(g4_can_pass<A1, TiXmlNode::Self *>::value), int>::type = 0> static inline int NextSiblingElement(A1 a1) { return TiXmlNode::NextSiblingElement(g4_arg_cast<TiXmlNode::Self *>(a1)); }
 
     TiXmlNode       *parent;     // +0x10
     int32_t          type;       // +0x14

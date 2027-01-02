@@ -135,7 +135,7 @@ int grapher::ActorCompareInt::Init(grapher::ActorCompareInt::Self *self)
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v23), (char *)&unk_1B15112, (int)(uintptr_t)(&v20) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v22), "A", (int)(uintptr_t)(&v20));
-  v16 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorCompare.cpp"), 40);
+  v16 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorCompare.cpp", 40);
   grapher::ActorVariable::Construct(v16, v22, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v34), "A", (int)(uintptr_t)(&v20) + 1);
   grapher::ActorBase::AddProperty(self, 0, &v34, v16, 1, 1, v23, 1);
@@ -159,7 +159,7 @@ int grapher::ActorCompareInt::Init(grapher::ActorCompareInt::Self *self)
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v25), (char *)&unk_1B15112, (int)(uintptr_t)(v21) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v24), "B", (int)(uintptr_t)(&v20) + 3);
-  v17 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorCompare.cpp"), 41);
+  v17 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorCompare.cpp", 41);
   grapher::ActorVariable::Construct(v17, v24, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v35), "B", (int)(uintptr_t)(v21));
   grapher::ActorBase::AddProperty(self, 1, v35, v17, 1, 1, v25, 1);

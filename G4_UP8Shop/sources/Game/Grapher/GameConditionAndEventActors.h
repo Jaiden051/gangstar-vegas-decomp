@@ -23,7 +23,7 @@ public:
     static int (**Construct(grapher::ActorBase::Self *a1, unsigned int a2))(int);
     static int CreateInstance(int a1, int a2, int a3);
     static int Destroy(grapher::ActorBase::Self *a1);
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameSetActionZone::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameSetActionZone::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> static inline int Destroy(A1 a1) { return ActorGameSetActionZone::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 };
 
@@ -150,7 +150,7 @@ public:
     static void Destroy(grapher::ActorBase::Self *a1);
     static int CreateInstance_eabc9a20(int a1, int a2, int a3);
     static void Destroy_eac3f5c0(grapher::ActorBase::Self *a1);
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameConditionIsAttacked::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameConditionIsAttacked::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { ActorGameConditionIsAttacked::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 };
 
@@ -171,7 +171,7 @@ public:
     static void Destroy(grapher::ActorBase::Self *a1);
     static int CreateInstance_eabc9b10(int a1, int a2, int a3);
     static void Destroy_eac3f590(grapher::ActorBase::Self *a1);
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameConditionIsIdle::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameConditionIsIdle::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { ActorGameConditionIsIdle::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 };
 
@@ -193,7 +193,7 @@ public:
     static void Destroy(grapher::ActorBase::Self *a1);
     static int CreateInstance_eabc9c00(int a1, int a2, int a3);
     static void Destroy_eac3f560(grapher::ActorBase::Self *a1);
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameConditionLanded::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameConditionLanded::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { ActorGameConditionLanded::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 };
 
@@ -399,7 +399,7 @@ public:
     static int (**Construct(grapher::ActorBase::Self *a1, unsigned int a2))(int);
     static int CreateInstance(int a1, int a2, int a3);
     static void Destroy(grapher::ActorBase::Self *a1);
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameScriptLODFilter::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameScriptLODFilter::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { ActorGameScriptLODFilter::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 };
 
@@ -420,7 +420,7 @@ public:
     static void Destroy(grapher::ActorBase::Self *a1);
     static int CreateInstance_eabca470(int a1, int a2, int a3);
     static void Destroy_eac3f4a0(grapher::ActorBase::Self *a1);
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameGangBattlesApplyProfile::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameGangBattlesApplyProfile::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { ActorGameGangBattlesApplyProfile::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 };
 
@@ -441,7 +441,7 @@ public:
     static void Destroy(grapher::ActorBase::Self *a1);
     static int CreateInstance_eabca560(int a1, int a2, int a3);
     static void Destroy_eac3f470(grapher::ActorBase::Self *a1);
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameGangBattlesResetMemberList::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameGangBattlesResetMemberList::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { ActorGameGangBattlesResetMemberList::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 };
 
@@ -462,7 +462,7 @@ public:
     static void Destroy(grapher::ActorBase::Self *a1);
     static int CreateInstance_eabca650(int a1, int a2, int a3);
     static void Destroy_eac3f440(grapher::ActorBase::Self *a1);
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameGangBattlesRetrieveMember::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameGangBattlesRetrieveMember::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { ActorGameGangBattlesRetrieveMember::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 };
 
@@ -485,7 +485,7 @@ public:
     static int (**Construct(grapher::ActorBase::Self *a1, unsigned int a2))(int);
     static int CreateInstance(int a1, int a2, int a3);
     static int Destroy(grapher::ActorBase::Self *a1);
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameScriptExec::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameScriptExec::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> static inline int Destroy(A1 a1) { return ActorGameScriptExec::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 };
 
@@ -506,6 +506,6 @@ public:
     static int (**Construct(grapher::ActorBase::Self *a1, unsigned int a2))(int);
     static int CreateInstance(int a1, int a2, int a3);
     static int Destroy(grapher::ActorBase::Self *a1);
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameStatCounters::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) -> int (**)( int ) { return ActorGameStatCounters::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorBase::Self *>::value)), int>::type = 0> static inline int Destroy(A1 a1) { return ActorGameStatCounters::Destroy(g4_arg_cast<grapher::ActorBase::Self *>(a1)); }
 };

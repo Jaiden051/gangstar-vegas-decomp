@@ -52,7 +52,7 @@ iap::Event::Self * iap::Event::Construct(iap::Event::Self *self, const iap::Even
 // Function: iap::Event::GetData  (binary VA: 0x1514ce0)
 // Original: iap::Event::GetData
 // ----------------------------------------------------------------------------
-int iap::Event::GetData(iap::Event::Self *self)
+int iap::Event::GetData(const iap::Event::Self *self)
 {
   return *(uint32_t *)self;
 }
@@ -89,7 +89,7 @@ iap::Event::Self * iap::Event::Swap(iap::Event::Self *self, iap::Event::Self *a2
 // Function: iap::Event::IsValid  (binary VA: 0x1514d30)
 // Original: iap::Event::IsValid
 // ----------------------------------------------------------------------------
-bool iap::Event::IsValid(iap::Event::Self *self)
+bool iap::Event::IsValid(const iap::Event::Self *self)
 {
   return *(uint32_t *)self != 0;
 }

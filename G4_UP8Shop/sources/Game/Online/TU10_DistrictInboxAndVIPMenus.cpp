@@ -12720,7 +12720,7 @@ int sub_78DBA0(int a1, int a2, int a3)
 // Function: sub_78DC40  (binary VA: 0x78dc40)
 // Original: sub_78DC40
 // ----------------------------------------------------------------------------
-int sub_78DC40(int a1, int a2)
+int sub_78DC40(int a1, gameswf::ASClass::Self **a2)
 {
   alignas(4) uint8_t v3[20];
   alignas(16) uint8_t v4[20];
@@ -38445,14 +38445,14 @@ char sub_7BF290(int a1, int a2, int a3)
         v387[1] = 0;
         gameswf::ASValue::setString((gameswf::ASValue::Self *)v387, "menu_sk_back");
         sub_776320((gameswf::String::Self *)v678, (gameswf::Self *)"labelID");
-        sub_776540((int)(uintptr_t)(v25), (gameswf::Self *)v678, (int)(uintptr_t)(v387));
+        sub_776540(v25, (gameswf::Self *)v678, v387);
         sub_59CE50((int)(uintptr_t)(v678));
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v387);
         v386 = 0xBFF0000000000000LL;
         v385[0] = 2;
         v385[1] = 0;
         sub_776320((gameswf::String::Self *)v677, (gameswf::Self *)&off_1B23754);
-        sub_776540((int)(uintptr_t)(v25), (gameswf::Self *)v677, (int)(uintptr_t)(v385));
+        sub_776540(v25, (gameswf::Self *)v677, v385);
         sub_59CE50((int)(uintptr_t)(v677));
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v385);
         v101[0] = 5;
@@ -38469,14 +38469,14 @@ char sub_7BF290(int a1, int a2, int a3)
         v384[1] = 0;
         gameswf::ASValue::setString((gameswf::ASValue::Self *)v384, "menu_map_clothing_shop");
         sub_776320((gameswf::String::Self *)v676, (gameswf::Self *)"labelID");
-        sub_776540((int)(uintptr_t)(v26), (gameswf::Self *)v676, (int)(uintptr_t)(v384));
+        sub_776540(v26, (gameswf::Self *)v676, v384);
         sub_59CE50((int)(uintptr_t)(v676));
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v384);
         v383 = 0x3FF0000000000000LL;
         v382[0] = 2;
         v382[1] = 0;
         sub_776320((gameswf::String::Self *)v675, (gameswf::Self *)&off_1B23754);
-        sub_776540((int)(uintptr_t)(v26), (gameswf::Self *)v675, (int)(uintptr_t)(v382));
+        sub_776540(v26, (gameswf::Self *)v675, v382);
         sub_59CE50((int)(uintptr_t)(v675));
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v382);
         v99[0] = 5;
@@ -38493,14 +38493,14 @@ char sub_7BF290(int a1, int a2, int a3)
         v381[1] = 0;
         gameswf::ASValue::setString((gameswf::ASValue::Self *)v381, "menu_map_shop_gun");
         sub_776320((gameswf::String::Self *)v674, (gameswf::Self *)"labelID");
-        sub_776540((int)(uintptr_t)(v27), (gameswf::Self *)v674, (int)(uintptr_t)(v381));
+        sub_776540(v27, (gameswf::Self *)v674, v381);
         sub_59CE50((int)(uintptr_t)(v674));
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v381);
         v380 = 0;
         v379[0] = 2;
         v379[1] = 0;
         sub_776320((gameswf::String::Self *)v673, (gameswf::Self *)&off_1B23754);
-        sub_776540((int)(uintptr_t)(v27), (gameswf::Self *)v673, (int)(uintptr_t)(v379));
+        sub_776540(v27, (gameswf::Self *)v673, v379);
         sub_59CE50((int)(uintptr_t)(v673));
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v379);
         v97[0] = 5;
@@ -38517,14 +38517,14 @@ char sub_7BF290(int a1, int a2, int a3)
         v378[1] = 0;
         gameswf::ASValue::setString((gameswf::ASValue::Self *)v378, "menu_map_shop_car");
         sub_776320((gameswf::String::Self *)v672, (gameswf::Self *)"labelID");
-        sub_776540((int)(uintptr_t)(v28), (gameswf::Self *)v672, (int)(uintptr_t)(v378));
+        sub_776540(v28, (gameswf::Self *)v672, v378);
         sub_59CE50((int)(uintptr_t)(v672));
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v378);
         v377 = 0x4000000000000000LL;
         v376[0] = 2;
         v376[1] = 0;
         sub_776320((gameswf::String::Self *)v671, (gameswf::Self *)&off_1B23754);
-        sub_776540((int)(uintptr_t)(v28), (gameswf::Self *)v671, (int)(uintptr_t)(v376));
+        sub_776540(v28, (gameswf::Self *)v671, v376);
         sub_59CE50((int)(uintptr_t)(v671));
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v376);
         v95[0] = 5;
@@ -40022,14 +40022,14 @@ LABEL_35:
         }
         sub_7E5F40((int)(uintptr_t)(v117), v93);
         sub_776320((gameswf::String::Self *)v543, (gameswf::Self *)"pattern");
-        sub_776540((int)(uintptr_t)(v82), (gameswf::Self *)v543, (int)(uintptr_t)(v117));
+        sub_776540(v82, (gameswf::Self *)v543, v117);
         sub_59CE50((int)(uintptr_t)(v543));
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v117);
         v115[0] = 2;
         v115[1] = 0;
         v116 = (double)*(int *)((char *)v87 + dword_20D9A90 + 16);
         sub_776320((gameswf::String::Self *)v542, (gameswf::Self *)"value");
-        sub_776540((int)(uintptr_t)(v82), (gameswf::Self *)v542, (int)(uintptr_t)(v115));
+        sub_776540(v82, (gameswf::Self *)v542, v115);
         sub_59CE50((int)(uintptr_t)(v542));
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v115);
         sub_7E5F40((int)(uintptr_t)(v114), v82);
@@ -40372,7 +40372,7 @@ char sub_7C5B50(gameswf::FlashFX::Self *a1, gameswf::ASClass::Self *a2)
       return (char)(uintptr_t)(v2);
     }
     sub_77F530(v15, a2);
-    sub_78DC40((int)(uintptr_t)(a1), (int)(uintptr_t)(v15));
+    sub_78DC40((int)(uintptr_t)(a1), (gameswf::ASClass::Self **)v15);
     v2 = v15[0];
     if ( v15[0] == nullptr )
       return (char)(uintptr_t)(v2);

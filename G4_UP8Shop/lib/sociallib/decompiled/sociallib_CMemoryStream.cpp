@@ -119,7 +119,7 @@ int sociallib::CMemoryStream::getData(sociallib::CMemoryStream::Self *self)
 // Function: sociallib::CMemoryStream::getSize  (binary VA: 0x1427550)
 // Original: sociallib::CMemoryStream::getSize
 // ----------------------------------------------------------------------------
-int sociallib::CMemoryStream::getSize(sociallib::CMemoryStream::Self *self)
+int sociallib::CMemoryStream::getSize(const sociallib::CMemoryStream::Self *self)
 {
   return *((uint32_t *)self + 2);
 }

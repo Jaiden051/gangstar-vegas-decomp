@@ -15,7 +15,7 @@ int ActorGameEventsHudOnTouch::CreateInstance(int a1, int a2, int a3)
 
   if ( a1 == -1 )
   {
-    v3 = gll_operator_new(0x3Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = gll_operator_new(0x3Cu, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameEventsHudOnTouch::Construct(v3, -1);
     if ( v3 != 0 )
     {
@@ -28,7 +28,7 @@ int ActorGameEventsHudOnTouch::CreateInstance(int a1, int a2, int a3)
   }
   else
   {
-    v3 = gll_operator_new(0x3Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = gll_operator_new(0x3Cu, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameEventsHudOnTouch::Construct(v3, a1);
   }
   return v3;
@@ -128,7 +128,7 @@ int sub_C45B70(grapher::ActorBase::Self *a1)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v18), "HUDElement to check for press or release.", (int)(uintptr_t)(&v9) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v16), "Hud Element", (int)(uintptr_t)(&v9));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v15), "HudElements.", (int)(uintptr_t)(&v8) + 2);
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v1;

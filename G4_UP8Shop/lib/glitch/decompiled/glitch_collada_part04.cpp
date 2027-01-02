@@ -230,7 +230,7 @@ namespace CColladaDatabase {
   uint32_t * constructForce(uint32_t *a1, glitch::collada::CColladaDatabase::Self *a2, int a3, int a4);
   uint32_t * constructForce_eadab190(uint32_t *a1, glitch::collada::CColladaDatabase::Self *a2, int a3);
   uint32_t * constructForce(uint32_t *a1, glitch::collada::CColladaDatabase::Self *a2, char *a3);
-  volatile int32_t ** constructAnimationPackage(volatile int32_t **self, char *a2, char *a3);
+  volatile int32_t ** constructAnimationPackage(volatile int32_t **self, const char *a2, const char *a3);
   volatile int32_t ** constructAnimationSet(volatile int32_t **a1, int a2, int a3);
   volatile int32_t ** constructAnimationSet(volatile int32_t **self, glitch::collada::CColladaDatabase::Self *a2, char *a3);
   int constructCommandNode(int a1, glitch::collada::CColladaDatabase::Self *a2, int *a3, int a4);
@@ -7005,7 +7005,7 @@ const char **glitch::collada::CColladaDatabase::getVisualScene(
 // ============================================================================
 const char **glitch::collada::CColladaDatabase::find(
         glitch::collada::CColladaDatabase::Self *self,
-        char *a2,
+        const char *a2,
         unsigned int *a3)
 {
   int v3;
@@ -7034,7 +7034,7 @@ const char **glitch::collada::CColladaDatabase::find(
   }
   if ( (v3 & 4) != 0 )
   {
-    result = glitch::collada::CColladaDatabase::getImage(self, a2);
+    result = glitch::collada::CColladaDatabase::getImage(self, (char *)a2);
     if ( result != nullptr )
     {
       *a3 = 4;
@@ -7074,7 +7074,7 @@ const char **glitch::collada::CColladaDatabase::find(
   }
   if ( (v3 & 0x40) != 0 )
   {
-    result = (const char **)glitch::collada::CColladaDatabase::getController(self, a2);
+    result = (const char **)glitch::collada::CColladaDatabase::getController(self, (char *)a2);
     if ( result != nullptr )
     {
       *a3 = 64;
@@ -8854,12 +8854,12 @@ uint32_t *glitch::collada::CColladaDatabase::constructForce_eadab190(
 // ============================================================================
 volatile int32_t **glitch::collada::CColladaDatabase::constructAnimationPackage(
         volatile int32_t **self,
-        char *a2,
-        char *a3)
+        const char *a2,
+        const char *a3)
 {
   volatile int32_t **v3;
-  char *v4;
-  char *v5;
+  const char *v4;
+  const char *v5;
   volatile int32_t *v6;
   volatile int32_t *v7;
   volatile int32_t *v9[7];
@@ -8872,7 +8872,7 @@ volatile int32_t **glitch::collada::CColladaDatabase::constructAnimationPackage(
   void *g4pack = (void *)(uintptr_t)glitch::collada::CColladaDatabase::getAnimationPackage((glitch::collada::CColladaDatabase::Self *)v4, v5);
   if ( g4pack != nullptr )
   {
-    (*(void (**)(volatile int32_t **, uint32_t, char *, void *))(**((uint32_t **)v4 + 1) + 188))(v9, *((uint32_t *)v4 + 1), v4, g4pack); // createAnimationPackage(sret, factory, db, pack)
+    (*(void (**)(volatile int32_t **, uint32_t, const char *, void *))(**((uint32_t **)v4 + 1) + 188))(v9, *((uint32_t *)v4 + 1), v4, g4pack); // createAnimationPackage(sret, factory, db, pack)
     v6 = v9[0];
     if ( v9[0] != nullptr )
       sub_8B1B00(v9[0] + 1);

@@ -3639,7 +3639,7 @@ Json::Value::Self * Json::Value::swap(Json::Value::Self *self, Json::Value::Self
 // Function: Json::Value::type  (binary VA: 0x11a1fd0)
 // Original: Json::Value::type
 // ----------------------------------------------------------------------------
-int Json::Value::type(Json::Value::Self *self)
+int Json::Value::type(const Json::Value::Self *self)
 {
   return *((uint8_t *)self + 8);
 }

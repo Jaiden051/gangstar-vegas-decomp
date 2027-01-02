@@ -989,7 +989,7 @@ void glf::EventManager::Destroy_eac7a100(glf::EventManager::Self *self)
 // Function: glf::EventManager::RegisterUserEventType  (binary VA: 0xc7a140)
 // Original: glf::EventManager::RegisterUserEventType
 // ----------------------------------------------------------------------------
-int glf::EventManager::RegisterUserEventType(glf::EventManager::Self *self, int *a2, char *a3, unsigned int a4)
+int glf::EventManager::RegisterUserEventType(glf::EventManager::Self *self, int *a2, const char *a3, unsigned int a4)
 {
   size_t v5;
   size_t v6;
@@ -1031,7 +1031,7 @@ int glf::EventManager::RegisterUserEventType(glf::EventManager::Self *self, int 
   union { size_t v45; char v46; };
   char *v47;
   unsigned int v48;
-  char *s;
+  const char *s;
   int *v50;
   glf::EventManager::Self *v51;
   union { size_t v52; size_t v53; };

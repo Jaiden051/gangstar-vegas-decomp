@@ -224,8 +224,8 @@ LABEL_11:
   gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)evArgs.val_and_tail);
   if ( evArgs.tag == -1 && (evArgs.flags & 0x1000000) != 0 )
     gameswf::free_internal(evArgs.heap);
-  gameswf::CharacterHandle::Destroy(v37);
-  gameswf::CharacterHandle::Destroy(v36);
+  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v37);
+  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v36);
 }
 // ----------------------------------------------------------------------------
 // Function: gameswf::ASNativeEventListenerFunction::is  (binary VA: 0x109c4f0)

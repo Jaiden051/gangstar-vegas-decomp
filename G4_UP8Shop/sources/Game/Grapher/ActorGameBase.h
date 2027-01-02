@@ -48,7 +48,7 @@ public:
     static void Destroy_ov8(grapher::ActorBase::Self *a1);
     static void Destroy_ea84cd50(grapher::ActorBase::Self *a1);
     static grapher::ActorBase::Self *CreateInstance_eabc4980(unsigned int a1, int a2, int a3);
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, grapher::ActorBase::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0>
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, grapher::ActorBase::Self *>::value && g4_can_pass<A2, unsigned int>::value), int>::type = 0>
     static inline auto Construct(A1 a1, A2 a2) -> int (**)(grapher::ActorBase::Self *) {
         return ActorGameBase::Construct(g4_arg_cast<grapher::ActorBase::Self *>(a1), g4_arg_cast<unsigned int>(a2));
     }

@@ -422,8 +422,8 @@ public:
     static int read(iap::Result::Self *self, const glwebtools::JsonReader::Self *a2);
     static glwebtools::Self * write(iap::Result::Self *self, glwebtools::JsonWriter::Self *a2);
     static struct iap::Result::Self *Construct(iap::Result::Self *self) __asm__("_ZN3iap6Result6ResultEPNS0_4SelfE");
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, iap::Result::Self *>::value && std::is_same<A2, glwebtools::JsonWriter::Self *>::value), int>::type = 0> static inline glwebtools::Self * write(A1 a1, A2 a2) { return iap::Result::write(g4_arg_cast<iap::Result::Self *>(a1), g4_arg_cast<glwebtools::JsonWriter::Self *>(a2)); }
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, iap::Result::Self *>::value && std::is_same<A2, const glwebtools::JsonReader::Self *>::value), int>::type = 0> static inline int read(A1 a1, A2 a2) { return iap::Result::read(g4_arg_cast<iap::Result::Self *>(a1), g4_arg_cast<const glwebtools::JsonReader::Self *>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, iap::Result::Self *>::value && g4_can_pass<A2, glwebtools::JsonWriter::Self *>::value), int>::type = 0> static inline glwebtools::Self * write(A1 a1, A2 a2) { return iap::Result::write(g4_arg_cast<iap::Result::Self *>(a1), g4_arg_cast<glwebtools::JsonWriter::Self *>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, iap::Result::Self *>::value && g4_can_pass<A2, const glwebtools::JsonReader::Self *>::value), int>::type = 0> static inline int read(A1 a1, A2 a2) { return iap::Result::read(g4_arg_cast<iap::Result::Self *>(a1), g4_arg_cast<const glwebtools::JsonReader::Self *>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, iap::Result::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { iap::Result::Destroy(g4_arg_cast<iap::Result::Self *>(a1)); }
 };
 

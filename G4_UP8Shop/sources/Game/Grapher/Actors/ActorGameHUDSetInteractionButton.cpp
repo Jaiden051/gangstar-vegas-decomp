@@ -13,7 +13,7 @@ int ActorGameHUDSetInteractionButton::CreateInstance(int a1, int a2, int a3)
 
   if ( a1 == -1 )
   {
-    v3 = gll_operator_new(0x3Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = gll_operator_new(0x3Cu, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameHUDSetInteractionButton::Construct((grapher::ActorBase::Self *)(uintptr_t)(v3), -1);
     if ( v3 != 0 )
     {
@@ -26,7 +26,7 @@ int ActorGameHUDSetInteractionButton::CreateInstance(int a1, int a2, int a3)
   }
   else
   {
-    v3 = gll_operator_new(0x3Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = gll_operator_new(0x3Cu, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameHUDSetInteractionButton::Construct((grapher::ActorBase::Self *)(uintptr_t)(v3), a1);
   }
   return v3;

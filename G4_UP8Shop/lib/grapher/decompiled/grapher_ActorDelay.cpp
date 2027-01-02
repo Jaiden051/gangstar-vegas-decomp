@@ -131,7 +131,7 @@ int grapher::ActorDelay::Init(grapher::ActorDelay::Self *self)
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v26), (char *)&unk_1B15112, (int)(uintptr_t)(&v23) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v25), "Delay (ms)", (int)(uintptr_t)(&v22) + 3);
-  v18 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorDelay.cpp"), 40);
+  v18 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorDelay.cpp", 40);
   grapher::ActorVariable::Construct(v18, v25, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v38), "Delay", (int)(uintptr_t)(&v23));
   grapher::ActorBase::AddProperty(self, 0, &v38, v18, 1, 1, v26, 1);
@@ -155,7 +155,7 @@ int grapher::ActorDelay::Init(grapher::ActorDelay::Self *self)
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v28), "Elapsed time", (int)(uintptr_t)(&v24));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v27), "Elapsed (ms)", (int)(uintptr_t)(&v23) + 2);
-  v19 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorDelay.cpp"), 41);
+  v19 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorDelay.cpp", 41);
   grapher::ActorVariable::Construct(v19, v27, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v39), "Elapsed", (int)(uintptr_t)(&v23) + 3);
   grapher::ActorBase::AddProperty(self, 1, &v39, v19, 1, 0, v28, 2);
@@ -179,7 +179,7 @@ int grapher::ActorDelay::Init(grapher::ActorDelay::Self *self)
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v30), (char *)&unk_1B15112, (int)(uintptr_t)(&v24) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v29), "Start will Restart", (int)(uintptr_t)(&v24) + 1);
-  v20 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorDelay.cpp"), 42);
+  v20 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorDelay.cpp", 42);
   grapher::ActorVariable::Construct(v20, v29, 0, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v40), "Start will restart", (int)(uintptr_t)(&v24) + 2);
   grapher::ActorBase::AddProperty(self, 2, v40, v20, 0, 0, v30, 1);
@@ -291,14 +291,14 @@ LABEL_7:
   if ( v4 == (uint32_t *)&unk_20D6728 || (unsigned int)(uintptr_t)(v2) < v4[4] )
   {
 LABEL_56:
-    v5 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorContext.h"), 141);
+    v5 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 141);
     v5[1] = 0;
     *v5 = (uint32_t)(uintptr_t)(&off_205CD10);
   }
   else
   {
     v25 = v4;
-    v5 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorContext.h"), 141);
+    v5 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 141);
     *v5 = (uint32_t)(uintptr_t)(&off_205CD10);
     v5[1] = 0;
     v6 = v25[5];
@@ -367,14 +367,14 @@ LABEL_24:
   if ( v12 == (uint32_t *)&unk_20D6728 || (unsigned int)(uintptr_t)(v10) < v12[4] )
   {
 LABEL_55:
-    v13 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorContext.h"), 141);
+    v13 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 141);
     *v13 = (uint32_t)(uintptr_t)(&off_205CD10);
     v13[1] = v34;
   }
   else
   {
     v27 = v12;
-    v13 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorContext.h"), 141);
+    v13 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 141);
     *v13 = (uint32_t)(uintptr_t)(&off_205CD10);
     v13[1] = v34;
     v14 = v27[5];
@@ -442,14 +442,14 @@ LABEL_41:
   if ( v19 == (uint32_t *)&unk_20D6728 || v19[4] > (unsigned int)(uintptr_t)(v18) )
   {
 LABEL_54:
-    v20 = gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorContext.h"), 141);
+    v20 = gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 141);
     *(uint32_t *)v20 = (uint32_t)(uintptr_t)(&off_206CC10);
     *(uint8_t *)(v20 + 4) = v35;
   }
   else
   {
     v29 = v19;
-    v20 = gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorContext.h"), 141);
+    v20 = gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/ActorContext.h", 141);
     *(uint32_t *)v20 = (uint32_t)(uintptr_t)(&off_206CC10);
     *(uint8_t *)(v20 + 4) = v35;
     v21 = v29[5];

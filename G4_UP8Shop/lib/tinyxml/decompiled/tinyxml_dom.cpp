@@ -3785,10 +3785,10 @@ LABEL_19:
 // Function: TiXmlBase::StringEqual  (binary VA: 0x1063d20)
 // Original: TiXmlBase::StringEqual
 // ----------------------------------------------------------------------------
-char TiXmlBase::StringEqual(uint8_t *a1, char *a2, char a3, int a4)
+char TiXmlBase::StringEqual(uint8_t *a1, const char *a2, char a3, int a4)
 {
   uint8_t *v4;
-  char *v5;
+  const char *v5;
   char v6;
   char v7;
   char v8;

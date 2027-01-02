@@ -56,7 +56,7 @@ glwebtools::Self * glwebtools::UrlResponseCore::GetDataAsString(glwebtools::UrlR
 // Function: glwebtools::UrlResponseCore::GetHeaderField  (binary VA: 0x13f5010)
 // Original: glwebtools::UrlResponseCore::GetHeaderField
 // ----------------------------------------------------------------------------
-const char * glwebtools::UrlResponseCore::GetHeaderField(glwebtools::UrlResponseCore::Self *self, char *a2)
+const char * glwebtools::UrlResponseCore::GetHeaderField(glwebtools::UrlResponseCore::Self *self, const char *a2)
 {
   const char *result;
   const char **v3;

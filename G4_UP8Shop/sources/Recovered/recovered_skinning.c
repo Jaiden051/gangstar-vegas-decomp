@@ -15,7 +15,7 @@ extern char g4sym_19048f0[] __asm__("_Z11sub_19048F0Pj");
 extern char g4sym_1904970[] __asm__("_Z11sub_1904970cPjS_S_");
 extern char g4sym_4ebdc0[] __asm__("_Z10sub_4EBDC0j");
 extern char g4sym_4ebe40[] __asm__("_Z10sub_4EBE40i");
-extern char g4sym_5459c0[] __asm__("_Z10sub_5459C0PVi");
+extern char g4sym_5459c0[] __asm__("_Z10sub_5459C0PVv");
 extern char g4sym_d394e0[] __asm__("_ZN6glitch4core49rowMatrixProduct34_CMatrix4_float_CMatrix4_2ae000EiPfS1_");
 extern char g4sym_d3ebc0[] __asm__("_ZN6glitch7collada6detail14ISkinTechnique7DestroyEPS2_");
 extern char g4sym_d83ff0[] __asm__("_ZN6g4_std39Rb_tree_unsigned_short_pair_unsi_5ddac57M_eraseEii");

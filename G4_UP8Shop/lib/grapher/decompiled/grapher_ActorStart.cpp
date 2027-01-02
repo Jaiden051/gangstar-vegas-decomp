@@ -106,7 +106,7 @@ int grapher::ActorStart::Loaded(grapher::ActorStart::Self *self)
     if ( v13 == -1 )
     {
       v31 = 0;
-      v20 = (grapher::HolderT<int> *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
+      v20 = (grapher::HolderT<int> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
       *(uint32_t *)v20 = (uint32_t)(uintptr_t)(&off_205C508);
       grapher::HolderT_int_id_fe4c74::From(v20, &v31);
       v26[0] = (uint32_t)(uintptr_t)(&dword_213B814);
@@ -129,7 +129,7 @@ int grapher::ActorStart::Loaded(grapher::ActorStart::Self *self)
         v14 = v15;
       }
       v32[0] = lrand48() % (v16 - v14 + 1) + v14;
-      v17 = (grapher::HolderT<int> *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
+      v17 = (grapher::HolderT<int> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
       *(uint32_t *)v17 = (uint32_t)(uintptr_t)(&off_205C508);
       grapher::HolderT_int_id_fe4c74::From(v17, v32);
       v26[0] = (uint32_t)(uintptr_t)(&dword_213B814);
@@ -170,7 +170,7 @@ int grapher::ActorStart::Loaded(grapher::ActorStart::Self *self)
       G4_VCALL<void>(v9, 32, &v29);
       G4_VCALL<void>(v22, 44);
     }
-    v10 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+    v10 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
     *v10 = (uint32_t)(uintptr_t)(&off_205C408);
     v10[1] = (uint32_t)(uintptr_t)(&dword_213B814);
     v23 = v10;

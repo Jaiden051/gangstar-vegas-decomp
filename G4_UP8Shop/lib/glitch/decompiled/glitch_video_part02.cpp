@@ -6375,7 +6375,7 @@ const glitch::video::CMaterial::Self ** glitch::video::CMaterial::removeFromRoot
 // Function: glitch::video::CMaterialRenderer::getTechniqueID  (binary VA: 0xe225f0)
 // Original: glitch::video::CMaterialRenderer::getTechniqueID
 // ----------------------------------------------------------------------------
-int glitch::video::CMaterialRenderer::getTechniqueID(glitch::video::CMaterialRenderer::Self *self, const glitch::core::SSharedString::Self *a2)
+int glitch::video::CMaterialRenderer::getTechniqueID(const glitch::video::CMaterialRenderer::Self *self, const glitch::core::SSharedString::Self *a2)
 {
   int result;
   int i;
@@ -15905,7 +15905,7 @@ LABEL_71:
 // Function: glitch::video::IShader::Construct  (binary VA: 0xe3b5a0)
 // Original: glitch::video::IShader::IShader
 // ----------------------------------------------------------------------------
-glitch::video::IShader::Self * glitch::video::IShader::Construct(glitch::video::IShader::Self *self, uint16_t a2, char *s, void *a4_raw)
+glitch::video::IShader::Self * glitch::video::IShader::Construct(glitch::video::IShader::Self *self, uint16_t a2, const char *s, void *a4_raw)
 {
   glitch::video::IVideoDriver::Self *a4 = static_cast<glitch::video::IVideoDriver::Self *>(a4_raw);
   size_t v4;

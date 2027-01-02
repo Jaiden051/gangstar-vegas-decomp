@@ -277,9 +277,9 @@ __asm__(
   ".syntax unified\n"
   ".arm\n"
   ".balign 4\n"
-  ".globl _ZN6g4_std6string4findEPjPcjj\n"
-  ".type _ZN6g4_std6string4findEPjPcjj, %function\n"
-  "_ZN6g4_std6string4findEPjPcjj:\n"
+  ".globl _ZN6g4_std6string4findEPjPKcjj\n"
+  ".type _ZN6g4_std6string4findEPjPKcjj, %function\n"
+  "_ZN6g4_std6string4findEPjPKcjj:\n"
   "  b _ZN13g4_std_compat11string_findEPjPKcjj\n"
   ".thumb\n"
 );

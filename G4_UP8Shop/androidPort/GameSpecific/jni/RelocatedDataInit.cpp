@@ -465,7 +465,7 @@ extern "C" {
   void g4_relfn_20993(void) __asm__("_Z10sub_655300iiiii");
   void g4_relfn_20994(void) __asm__("_Z10sub_655370iiiii");
   void g4_relva_1550170(void) __asm__("_ZN9hkOstream6printfEPNS_4SelfEPcz");
-  void g4_relva_157eec0(void) __asm__("_ZN8hkString8snprintfEPNS_4SelfEjPcz");
+  void g4_relva_157eec0(void) __asm__("_ZN8hkString8snprintfEPNS_4SelfEjPKcz");
   void g4_relva_14cf2e0(void) __asm__("_ZN4gaia7Console5PrintEPNS0_4SelfEPcz");
   void g4_relva_10a6920(void) __asm__("_ZN7gameswf8logErrorEPNS_4SelfEz");
   void g4_relva_d1f810(void) __asm__("_ZN6glitch2os7Printer4logfEiiz");
@@ -481,7 +481,7 @@ extern "C" {
   void g4_relva_ade030(void) __asm__("_ZN7xmldata11DataManager4LoadEPiPKci");
   void g4_relva_198fa00(void) __asm__("_Z10BIO_printfiiiPcz");
   void g4_relva_1a4db10(void) __asm__("_Z10Curl_failfiPcz");
-  void g4_relva_1a4e200(void) __asm__("_Z10Curl_infofiPcz");
+  void g4_relva_1a4e200(void) __asm__("_Z10Curl_infofiPKcz");
   void g4_relva_4bff00(void) __asm__("_Z10sub_4BFF00iiiz");
   void g4_relva_4c17b0(void) __asm__("_Z10sub_4C17B0iiiz");
   void g4_relva_5f5650(void) __asm__("_Z10sub_5F5650PN3glf4SelfEPcz");

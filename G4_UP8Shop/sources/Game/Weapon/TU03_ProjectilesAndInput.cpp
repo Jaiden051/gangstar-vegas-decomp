@@ -18829,7 +18829,7 @@ int sub_5C8C20(int a1, int a2, uint8_t a3)
 // Function: sub_5C8D90  (binary VA: 0x5c8d90)
 // Original: sub_5C8D90
 // ----------------------------------------------------------------------------
-int sub_5C8D90(uint32_t *a1, char *s1, char a3)
+int sub_5C8D90(uint32_t *a1, const char *s1, char a3)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_5c8d90)((uint32_t)(uintptr_t)a1, (uint32_t)(uintptr_t)s1, (uint32_t)a3);
 }
@@ -35674,7 +35674,7 @@ LABEL_24:
 // Function: g4_std::map_int_string_4b92f9::opIndex  (binary VA: 0x5f58e0)
 // Original: std::map<int,std::string>::operator[]
 // ----------------------------------------------------------------------------
-uint32_t * g4_std::map_int_string_4b92f9::opIndex(std::map<int,std::string> *self, int *a2)
+uint32_t * g4_std::map_int_string_4b92f9::opIndex(std::map<int,std::string> *self, const int *a2)
 {
   uint32_t *v2;
   int v3;

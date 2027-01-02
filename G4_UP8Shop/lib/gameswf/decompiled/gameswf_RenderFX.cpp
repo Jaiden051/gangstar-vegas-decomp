@@ -1081,7 +1081,7 @@ void gameswf::RenderFX::setFocus(gameswf::Character::Self **a1, gameswf::Charact
     }
   }
 LABEL_14:
-  gameswf::CharacterHandle::Destroy(v41);
+  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v41);
 }
 
 // ----------------------------------------------------------------------------
@@ -1095,7 +1095,7 @@ int gameswf::RenderFX::resetFocus(gameswf::Character::Self **self, int a2)
 
   gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v3, nullptr);
   gameswf::RenderFX::setFocus(self, (gameswf::CharacterHandle::Self *)v3, a2, 0);
-  gameswf::CharacterHandle::Destroy(v3);
+  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v3);
   result = (int)(uintptr_t)(*(self + 9 * a2 + 32));
   if ( result != 0 )
   {
@@ -1567,7 +1567,7 @@ void gameswf::RenderFX::setContext(int a1, int a2)
   HIBYTE(s_ch.v24) = HIBYTE(v10) | 1;
   s_ch.v25 = *(uint8_t *)(v2 + 32);
   gameswf::CharacterHandle::opAssign((gameswf::CharacterHandle::Self *)(a1 + 44), &s_ch.v17);
-  gameswf::CharacterHandle::Destroy(&s_ch.v17);
+  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)&s_ch.v17);
 }
 
 // ----------------------------------------------------------------------------
@@ -1735,7 +1735,7 @@ void gameswf::RenderFX::unload(gameswf::RefCounted::Self **self)
   }
   gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v11, nullptr);
   gameswf::RenderFX::setContext((int)(uintptr_t)(self), (int)(uintptr_t)(v11));
-  gameswf::CharacterHandle::Destroy(v11);
+  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v11);
 }
 
 // ----------------------------------------------------------------------------
@@ -1798,7 +1798,7 @@ void gameswf::RenderFX::Destroy(gameswf::RenderFX::Self *self)
   while ( (gameswf::RenderFX::Self *)((char *)self + 104) != v4 );
   if ( *((uint8_t *)self + 80) == 0xFF && (*((uint8_t *)self + 99) & 1) != 0 )
     gameswf::free_internal(*((gameswf::Self **)self + 23));
-  gameswf::CharacterHandle::Destroy((gameswf::Self **)self + 11);
+  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)((char *)self + 44));
   if ( *((uint32_t *)self + 10) != 0 )
     gameswf::RefCounted::dropRef(*((gameswf::RefCounted::Self **)self + 10));
   if ( *((uint32_t *)self + 9) != 0 )
@@ -2015,7 +2015,7 @@ void gameswf::RenderFX::load(gameswf::RenderFX::Self *self, char *a2, gameswf::P
   Stage = (gameswf::Character::Self *)gameswf::Root::getStage(*((gameswf::Root::Self **)v3 + 10));
   gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v30, Stage);
   gameswf::RenderFX::setContext((int)(uintptr_t)(v3), (int)(uintptr_t)(v30));
-  gameswf::CharacterHandle::Destroy(v30);
+  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v30);
 }
 
 // ----------------------------------------------------------------------------
@@ -2307,7 +2307,7 @@ int gameswf::RenderFX::findCharacters(int a1, uint32_t *a2, gameswf::CharacterHa
     {
       v12 = v7;
       v14 = v6;
-      gameswf::CharacterHandle::Destroy((gameswf::Self **)(v6 + *a2));
+      gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)(v6 + *a2));
       v7 = v12 + 1;
       v6 = v14 + 36;
     }
@@ -2386,7 +2386,7 @@ int gameswf::RenderFX::preloadGlyphs(int a1, gameswf::CharacterHandle::Self *a2)
   {
     gameswf::RenderFX::getRootHandle((gameswf::RenderFX::Self *)v44, v30);
     gameswf::CharacterHandle::opAssign(v2, v44);
-    gameswf::CharacterHandle::Destroy(v44);
+    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v44);
   }
   v3 = *(uint32_t *)v2;
   s_arr.v33 = nullptr;
@@ -2465,7 +2465,7 @@ int gameswf::RenderFX::preloadGlyphs(int a1, gameswf::CharacterHandle::Self *a2)
   HIBYTE(s_ch.v42) = HIBYTE(v12) | 1;
   s_ch.v43 = *((uint8_t *)v2 + 32);
   gameswf::RenderFX::findCharacters(v30, &s_arr.v33, (gameswf::CharacterHandle::Self *)s_ch.v37, nullptr, 16);
-  gameswf::CharacterHandle::Destroy((gameswf::Self **)s_ch.v37);
+  gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)s_ch.v37);
   v13 = s_arr.v34;
   if ( s_arr.v34 <= 0 )
     goto LABEL_35;
@@ -2508,7 +2508,7 @@ LABEL_35:
     for ( i = 0; i != v32; ++i )
     {
       v27 = v16;
-      gameswf::CharacterHandle::Destroy((gameswf::Self **)((char *)s_arr.v33 + v16));
+      gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)((char *)s_arr.v33 + v16));
       v16 = v27 + 36;
     }
   }
@@ -3064,7 +3064,7 @@ LABEL_12:
           }
           gameswf::Character::getHandle((gameswf::Character::Self *)v48, v14);
           gameswf::RenderFX::setFocus((gameswf::Character::Self **)v4, (gameswf::CharacterHandle::Self *)v48, 0, 1);
-          gameswf::CharacterHandle::Destroy(v48);
+          gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v48);
         }
       }
       return;

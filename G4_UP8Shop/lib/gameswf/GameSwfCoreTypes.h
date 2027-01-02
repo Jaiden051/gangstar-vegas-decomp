@@ -298,7 +298,7 @@ public:
     static void Destroy(gameswf::render::DummyBitmapInfo::Self *self);
     static void Destroy_ea10c3680(gameswf::render::DummyBitmapInfo::Self *self);
     static void (**ConstructLegacy(gameswf::Self **self))(::gameswf::render::DummyBitmapInfo::Self *) __asm__("_ZN7gameswf6render15DummyBitmapInfo15DummyBitmapInfoEPPNS_4SelfE");
-    template <typename A1, typename std::enable_if<!(std::is_same<A1, gameswf::Self **>::value), int>::type = 0> static inline auto ConstructLegacy(A1 a1) -> void (**)( ::gameswf::render::DummyBitmapInfo::Self * ) { return gameswf::render::DummyBitmapInfo::ConstructLegacy(g4_arg_cast<gameswf::Self **>(a1)); }
+    template <typename A1, typename std::enable_if<!(g4_can_pass<A1, gameswf::Self **>::value), int>::type = 0> static inline auto ConstructLegacy(A1 a1) -> void (**)( ::gameswf::render::DummyBitmapInfo::Self * ) { return gameswf::render::DummyBitmapInfo::ConstructLegacy(g4_arg_cast<gameswf::Self **>(a1)); }
 };
 } // namespace render
 
@@ -661,7 +661,7 @@ public:
     static int computeBound(gameswf::ShapeCharacterDef::Self *self, const gameswf::array<gameswf::Path::Self> *a2);
     static int flushCache(gameswf::ShapeCharacterDef::Self *self);
     static void (**ConstructLegacy(gameswf::Self **self, gameswf::Player::Self *a2))(::gameswf::ShapeCharacterDef::Self *) __asm__("_ZN7gameswf17ShapeCharacterDef17ShapeCharacterDefEPPNS_4SelfEPNS_6Player4SelfE");
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, gameswf::Self **>::value && std::is_same<A2, gameswf::Player::Self *>::value), int>::type = 0> static inline auto ConstructLegacy(A1 a1, A2 a2) -> void (**)( ::gameswf::ShapeCharacterDef::Self * ) { return gameswf::ShapeCharacterDef::ConstructLegacy(g4_arg_cast<gameswf::Self **>(a1), g4_arg_cast<gameswf::Player::Self *>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, gameswf::Self **>::value && g4_can_pass<A2, gameswf::Player::Self *>::value), int>::type = 0> static inline auto ConstructLegacy(A1 a1, A2 a2) -> void (**)( ::gameswf::ShapeCharacterDef::Self * ) { return gameswf::ShapeCharacterDef::ConstructLegacy(g4_arg_cast<gameswf::Self **>(a1), g4_arg_cast<gameswf::Player::Self *>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, gameswf::ShapeCharacterDef::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { gameswf::ShapeCharacterDef::Destroy(g4_arg_cast<gameswf::ShapeCharacterDef::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::ShapeCharacterDef::Self *>::value && g4_can_pass<A2, const gameswf::ShapeCharacterDef::Self *>::value)), int>::type = 0> static inline gameswf::MeshSet::Self * createMeshSet(A1 a1, A2 a2) { return gameswf::ShapeCharacterDef::createMeshSet(g4_arg_cast<gameswf::ShapeCharacterDef::Self *>(a1), g4_arg_cast<const gameswf::ShapeCharacterDef::Self *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, gameswf::ShapeCharacterDef::Self *>::value && g4_can_pass<A2, const gameswf::array<gameswf::Path::Self> *>::value)), int>::type = 0> static inline int computeBound(A1 a1, A2 a2) { return gameswf::ShapeCharacterDef::computeBound(g4_arg_cast<gameswf::ShapeCharacterDef::Self *>(a1), g4_arg_cast<const gameswf::array<gameswf::Path::Self> *>(a2)); }
@@ -1028,7 +1028,7 @@ public:
     static bool is(gameswf::MovieDefImpl::Self *self, int a2);
     static int hasInitActions(gameswf::MovieDefImpl::Self *self);
     static bool isMultiThread(gameswf::MovieDefImpl::Self *self);
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!(std::is_same<A1, pthread_mutex_t **>::value && std::is_same<A2, gameswf::RefCounted::Self *>::value && std::is_same<A3, pthread_mutex_t *>::value && std::is_same<A4, pthread_mutex_t *>::value && std::is_same<A5, char *>::value), int>::type = 0> static inline pthread_mutex_t * Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return gameswf::MovieDefImpl::Construct(g4_arg_cast<pthread_mutex_t **>(a1), g4_arg_cast<gameswf::RefCounted::Self *>(a2), g4_arg_cast<pthread_mutex_t *>(a3), g4_arg_cast<pthread_mutex_t *>(a4), g4_arg_cast<char *>(a5)); }
+    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename std::enable_if<!(g4_can_pass<A1, pthread_mutex_t **>::value && g4_can_pass<A2, gameswf::RefCounted::Self *>::value && g4_can_pass<A3, pthread_mutex_t *>::value && g4_can_pass<A4, pthread_mutex_t *>::value && g4_can_pass<A5, char *>::value), int>::type = 0> static inline pthread_mutex_t * Construct(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5) { return gameswf::MovieDefImpl::Construct(g4_arg_cast<pthread_mutex_t **>(a1), g4_arg_cast<gameswf::RefCounted::Self *>(a2), g4_arg_cast<pthread_mutex_t *>(a3), g4_arg_cast<pthread_mutex_t *>(a4), g4_arg_cast<char *>(a5)); }
 
     uint8_t m_rawData[227]; // +69..+295
 };

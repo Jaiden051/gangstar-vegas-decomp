@@ -43,7 +43,7 @@ LABEL_4:
       if ( ENGINE_init(pkey_meth_engine) == 0 )
       {
         v8 = nullptr;
-        ERR_put_error(6, 157, 38, (int)(uintptr_t)(&unk_1B15112), 0);
+        ERR_put_error(6, 157, 38, &unk_1B15112, 0);
         return v8;
       }
       goto LABEL_5;
@@ -101,13 +101,13 @@ LABEL_6:
     {
       if ( pkey_meth_engine != nullptr )
         ENGINE_finish(pkey_meth_engine);
-      ERR_put_error(6, 157, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(6, 157, 65, &unk_1B15112, 0);
     }
   }
   else
   {
     v8 = nullptr;
-    ERR_put_error(6, 157, 156, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(6, 157, 156, &unk_1B15112, 0);
   }
   return v8;
 }
@@ -3262,7 +3262,7 @@ int sub_19C8F60(uint32_t *a1, uint32_t *a2, int a3, uint32_t *a4)
     {
       if ( EVP_PKEY_CTX_ctrl((int)(uintptr_t)(v6), -1, 512, 4, 0, a3) <= 0 )
       {
-        ERR_put_error(33, 133, 152, (int)(uintptr_t)(&unk_1B15112), 0);
+        ERR_put_error(33, 133, 152, &unk_1B15112, 0);
         EVP_PKEY_CTX_free(v6);
         return v5;
       }
@@ -3274,7 +3274,7 @@ int sub_19C8F60(uint32_t *a1, uint32_t *a2, int a3, uint32_t *a4)
           v9 = v7;
           if ( EVP_PKEY_decrypt((int *)v6, (int)(uintptr_t)(v7), v12, *(uint32_t *)(*(uint32_t *)(a3 + 12) + 8), **(uint32_t **)(a3 + 12)) <= 0 )
           {
-            ERR_put_error(33, 133, 6, (int)(uintptr_t)(&unk_1B15112), 0);
+            ERR_put_error(33, 133, 6, &unk_1B15112, 0);
             EVP_PKEY_CTX_free(v6);
             CRYPTO_free(v9);
             return v5;
@@ -3285,7 +3285,7 @@ int sub_19C8F60(uint32_t *a1, uint32_t *a2, int a3, uint32_t *a4)
         }
         else
         {
-          ERR_put_error(33, 133, 65, (int)(uintptr_t)(&unk_1B15112), 0);
+          ERR_put_error(33, 133, 65, &unk_1B15112, 0);
         }
       }
     }
@@ -3403,7 +3403,7 @@ int sub_19C9310(int *a1, int **a2, int a3)
     v7 = (int)(uintptr_t)(type);
     if ( type == nullptr )
     {
-      ERR_put_error(33, 127, 108, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(33, 127, 108, &unk_1B15112, 0);
       return v7;
     }
     BIO_ctrl(type, 120, 0, (int)(uintptr_t)(a1));
@@ -3414,7 +3414,7 @@ int sub_19C9310(int *a1, int **a2, int a3)
       return v7;
     a2 = (int **)BIO_next(v7);
   }
-  ERR_put_error(33, 127, 68, (int)(uintptr_t)(&unk_1B15112), 0);
+  ERR_put_error(33, 127, 68, &unk_1B15112, 0);
   return 0;
 }
 
@@ -3436,7 +3436,7 @@ int sub_19C9400(uint32_t **a1, int *a2)
   v5 = BIO_new(v4);
   if ( v5 == nullptr )
   {
-    ERR_put_error(33, 125, 32, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(33, 125, 32, &unk_1B15112, 0);
     return 0;
   }
   v6 = OBJ_obj2nid(*a2);
@@ -3444,7 +3444,7 @@ int sub_19C9400(uint32_t **a1, int *a2)
   digestbyname = EVP_get_digestbyname((int)(uintptr_t)(v7));
   if ( digestbyname == 0 )
   {
-    ERR_put_error(33, 125, 109, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(33, 125, 109, &unk_1B15112, 0);
 LABEL_9:
     BIO_free(v5);
     return 0;
@@ -3459,7 +3459,7 @@ LABEL_9:
   result = 1;
   if ( v9 == nullptr )
   {
-    ERR_put_error(33, 125, 32, (int)(uintptr_t)(&unk_1B15112), 0);
+    ERR_put_error(33, 125, 32, &unk_1B15112, 0);
     goto LABEL_9;
   }
   return result;

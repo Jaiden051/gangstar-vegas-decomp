@@ -108,7 +108,7 @@ int sub_C22380(int a1, char *a2)
 }
 
 // Function: sub_C223C0  (binary VA: 0xc223c0) -> FileStream::FileStream(const char*, int)
-char sub_C223C0(uint32_t *a1, char *a2, char a3)
+char sub_C223C0(uint32_t *a1, const char *a2, char a3)
 {
   FileStream *fs = new (reinterpret_cast<void *>(a1)) FileStream(a2, static_cast<int>(static_cast<uint8_t>(a3)));
   return fs->IsOpen() ? 1 : 0;

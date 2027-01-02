@@ -13,7 +13,7 @@ int ActorGameConditionWithin::CreateInstance(int a1, int a2, int a3)
 
   if ( a1 == -1 )
   {
-    v3 = gll_operator_new(0x4Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = gll_operator_new(0x4Cu, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameConditionWithin::Construct((grapher::ActorBase::Self *)(uintptr_t)(v3), -1);
     if ( v3 != 0 )
     {
@@ -26,7 +26,7 @@ int ActorGameConditionWithin::CreateInstance(int a1, int a2, int a3)
   }
   else
   {
-    v3 = gll_operator_new(0x4Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = gll_operator_new(0x4Cu, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameConditionWithin::Construct((grapher::ActorBase::Self *)(uintptr_t)(v3), a1);
   }
   return v3;
@@ -149,7 +149,7 @@ int sub_C4C550(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v24);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v27), "List of objects that must go in the zone.", (int)(uintptr_t)(&v14) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v25), "Target", (int)(uintptr_t)(&v14));
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v6 = v1;
@@ -166,7 +166,7 @@ int sub_C4C550(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v27);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v30), "List of zones where to go.", (int)(uintptr_t)(&v15) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v28), "Zone", (int)(uintptr_t)(&v14) + 3);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v8 = v2;
@@ -195,7 +195,7 @@ int sub_C4C550(grapher::ActorBase::Self *a1)
     "Object that trapped into one of the zones. Note, that the variable is modified by module",
     (int)(uintptr_t)(&v16[3]));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v34), "ObjectIn", (int)(uintptr_t)(&v16[1]));
-  v3 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v3 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v3 = (uint32_t)(uintptr_t)(&off_205C408);
   v3[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v10 = v3;

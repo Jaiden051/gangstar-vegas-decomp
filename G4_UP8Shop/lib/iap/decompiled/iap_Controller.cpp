@@ -465,7 +465,7 @@ LABEL_41:
 // Function: iap::Controller::ExecuteCommand  (binary VA: 0x1531d50)
 // Original: iap::Controller::ExecuteCommand
 // ----------------------------------------------------------------------------
-int iap::Controller::ExecuteCommand(iap::Controller::Self *self, char *a2, char *a3, char *a4, unsigned int *a5)
+int iap::Controller::ExecuteCommand(iap::Controller::Self *self, const char *a2, const char *a3, const char *a4, unsigned int *a5)
 {
   return iap::Controller::ExecuteCommand(self, a2, a3, a4, "User", a5);
 }

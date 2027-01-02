@@ -2532,7 +2532,7 @@ LABEL_5:
 // Function: sub_1A61FC0  (binary VA: 0x1a61fc0)
 // Original: sub_1A61FC0
 // ----------------------------------------------------------------------------
-int sub_1A61FC0(uint32_t **a1, uint64_t *a2, char *a3, ...)
+int sub_1A61FC0(uint32_t **a1, uint64_t *a2, const char *a3, ...)
 {
   char s[4100];
   va_list va;

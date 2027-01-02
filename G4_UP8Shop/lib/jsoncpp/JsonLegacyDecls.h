@@ -83,7 +83,7 @@ namespace Json {
     int Construct_ea11a1e60(int a1, uint32_t *a2);
     Json::Value::Self * Construct(Json::Value::Self *self, bool a2);
     Json::Value::Self * swap(Json::Value::Self *self, Json::Value::Self *a2);
-    int type(Json::Value::Self *self);
+    int type(const Json::Value::Self *self);
     int compare();
     char opLt(Json::Value::Self *self, const char **a2);
     int opGe(Json::Value::Self *self, const char **a2);
@@ -225,7 +225,7 @@ namespace Json { namespace Value {
   Json::Value::Self * Construct(Json::Value::Self *self, int a2);
 } }
 namespace g4_std { namespace Deque_base_Json_Value_740ed4 {
-  template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, std::_Deque_base<Json::Value::Self *> *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> inline int M_initialize_map(A1 a1, A2 a2) { return g4_std::Deque_base_Json_Value_740ed4::M_initialize_map(g4_arg_cast<std::_Deque_base<Json::Value::Self *> *>(a1), g4_arg_cast<unsigned int>(a2)); }
+  template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, std::_Deque_base<Json::Value::Self *> *>::value && g4_can_pass<A2, unsigned int>::value), int>::type = 0> inline int M_initialize_map(A1 a1, A2 a2) { return g4_std::Deque_base_Json_Value_740ed4::M_initialize_map(g4_arg_cast<std::_Deque_base<Json::Value::Self *> *>(a1), g4_arg_cast<unsigned int>(a2)); }
 } }
 namespace Json {
   namespace Reader {
@@ -241,7 +241,7 @@ namespace Json { namespace Value {
   template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Json::Value::Self *>::value)), int>::type = 0> inline bool isNull(A1 a1) { return Json::Value::isNull(g4_arg_cast<Json::Value::Self *>(a1)); }
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, Json::Value::Self *>::value && g4_can_pass<A2, const Json::Value::Self *>::value)), int>::type = 0> inline Json::Value::Self * opAssign(A1 a1, A2 a2) { return Json::Value::opAssign(g4_arg_cast<Json::Value::Self *>(a1), g4_arg_cast<const Json::Value::Self *>(a2)); }
   template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, int>::value) || (g4_can_pass<A1, int>::value && g4_can_pass<A2, char **>::value && g4_can_pass<A3, int>::value)), int>::type = 0> inline int setComment(A1 a1, A2 a2, A3 a3) { return Json::Value::setComment(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int>(a3)); }
-  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, Json::Value::Self *>::value)), int>::type = 0> inline int type(A1 a1) { return Json::Value::type(g4_arg_cast<Json::Value::Self *>(a1)); }
+  template <typename A1, typename std::enable_if<!((g4_can_pass<A1, const Json::Value::Self *>::value)), int>::type = 0> inline int type(A1 a1) { return Json::Value::type(g4_arg_cast<const Json::Value::Self *>(a1)); }
 } }
 namespace g4_std { namespace deque_Json_Value_be3ad0 {
   template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, std::deque<Json::Value::Self *> *>::value && g4_can_pass<A2, Json::Value::Self **>::value)), int>::type = 0> inline Json::Value::Self ** push_back(A1 a1, A2 a2) { return g4_std::deque_Json_Value_be3ad0::push_back(g4_arg_cast<std::deque<Json::Value::Self *> *>(a1), g4_arg_cast<Json::Value::Self **>(a2)); }

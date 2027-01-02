@@ -7989,7 +7989,7 @@ int glf::fs2::IndexData::Lock(glf::fs2::IndexData::Self *self, int a2, bool a3)
 // Function: glf::fs2::IndexData::NewEntry  (binary VA: 0xcab370)
 // Original: glf::fs2::IndexData::NewEntry
 // ----------------------------------------------------------------------------
-unsigned int glf::fs2::IndexData::NewEntry(glf::fs2::IndexData::Self *self, int a2, uint16_t a3, char *a4, glf::fs2::FileSystem::Self *a5, const glf::fs2::Path::Self *a6)
+unsigned int glf::fs2::IndexData::NewEntry(glf::fs2::IndexData::Self *self, int a2, uint16_t a3, const char *a4, glf::fs2::FileSystem::Self *a5, const glf::fs2::Path::Self *a6)
 {
   return (unsigned int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_cab370)((uint32_t)(uintptr_t)self, (uint32_t)a2, (uint32_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5, (uint32_t)(uintptr_t)a6);
 }
@@ -8018,7 +8018,7 @@ unsigned int glf::fs2::IndexData::NewFile(glf::fs2::IndexData::Self *self, int a
 // Function: glf::fs2::IndexData::NewDir  (binary VA: 0xcac5b0)
 // Original: glf::fs2::IndexData::NewDir
 // ----------------------------------------------------------------------------
-int glf::fs2::IndexData::NewDir(glf::fs2::IndexData::Self *self, int a2, uint16_t a3, char *a4, glf::fs2::FileSystem::Self *a5, const glf::fs2::Path::Self *a6)
+int glf::fs2::IndexData::NewDir(glf::fs2::IndexData::Self *self, int a2, uint16_t a3, const char *a4, glf::fs2::FileSystem::Self *a5, const glf::fs2::Path::Self *a6)
 {
   int v6;
   unsigned int v7;

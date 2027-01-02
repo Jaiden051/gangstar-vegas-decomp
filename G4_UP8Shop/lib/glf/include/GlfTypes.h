@@ -211,14 +211,14 @@ public:
     static void Construct(glf::EventManager::Self *self);
     static void Destroy(glf::EventManager::Self *self);
     static void Destroy_eac7a100(glf::EventManager::Self *self);
-    static int RegisterUserEventType(glf::EventManager::Self *self, int *a2, char *a3, unsigned int a4);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, glf::EventManager::Self *>::value && std::is_same<A2, glf::EventReceiver::Self *>::value && std::is_same<A3, glf::EventReceiver::Self *>::value), int>::type = 0> static inline void AddEventReceiver(A1 a1, A2 a2, A3 a3) { glf::EventManager::AddEventReceiver(g4_arg_cast<glf::EventManager::Self *>(a1), g4_arg_cast<glf::EventReceiver::Self *>(a2), g4_arg_cast<glf::EventReceiver::Self *>(a3)); }
+    static int RegisterUserEventType(glf::EventManager::Self *self, int *a2, const char *a3, unsigned int a4);
+    template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, glf::EventManager::Self *>::value && g4_can_pass<A2, glf::EventReceiver::Self *>::value && g4_can_pass<A3, glf::EventReceiver::Self *>::value), int>::type = 0> static inline void AddEventReceiver(A1 a1, A2 a2, A3 a3) { glf::EventManager::AddEventReceiver(g4_arg_cast<glf::EventManager::Self *>(a1), g4_arg_cast<glf::EventReceiver::Self *>(a2), g4_arg_cast<glf::EventReceiver::Self *>(a3)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glf::EventManager::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { glf::EventManager::Destroy(g4_arg_cast<glf::EventManager::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glf::EventManager::Self *>::value && g4_can_pass<A2, glf::EventReceiver::Self *>::value)), int>::type = 0> static inline int RemoveEventReceiver(A1 a1, A2 a2) { return glf::EventManager::RemoveEventReceiver(g4_arg_cast<glf::EventManager::Self *>(a1), g4_arg_cast<glf::EventReceiver::Self *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glf::EventManager::Self *>::value && g4_can_pass<A2, uint16_t *>::value)), int>::type = 0> static inline int SendEvent(A1 a1, A2 a2) { return glf::EventManager::SendEvent(g4_arg_cast<glf::EventManager::Self *>(a1), g4_arg_cast<uint16_t *>(a2)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, uint32_t *>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int RegisterEventSerializer(A1 a1, A2 a2, A3 a3) { return glf::EventManager::RegisterEventSerializer(g4_arg_cast<uint32_t *>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, uint16_t *>::value)), int>::type = 0> static inline int PostEvent(A1 a1, A2 a2) { return glf::EventManager::PostEvent(g4_arg_cast<int>(a1), g4_arg_cast<uint16_t *>(a2)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, glf::EventManager::Self *>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, char *>::value && g4_can_pass<A4, unsigned int>::value)), int>::type = 0> static inline int RegisterUserEventType(A1 a1, A2 a2, A3 a3, A4 a4) { return glf::EventManager::RegisterUserEventType(g4_arg_cast<glf::EventManager::Self *>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<char *>(a3), g4_arg_cast<unsigned int>(a4)); }
+    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, glf::EventManager::Self *>::value && g4_can_pass<A2, int *>::value && g4_can_pass<A3, const char *>::value && g4_can_pass<A4, unsigned int>::value)), int>::type = 0> static inline int RegisterUserEventType(A1 a1, A2 a2, A3 a3, A4 a4) { return glf::EventManager::RegisterUserEventType(g4_arg_cast<glf::EventManager::Self *>(a1), g4_arg_cast<int *>(a2), g4_arg_cast<const char *>(a3), g4_arg_cast<unsigned int>(a4)); }
 };
 namespace remote {
 
@@ -1193,11 +1193,11 @@ public:
     static int Awaken(glf::io2::File::Self *self);
     static glf::io2::File::Self * PreventSleep(glf::io2::File::Self *self, bool a2);
     static int AllowSleep(glf::io2::File::Self *self);
-    template <typename A1, typename std::enable_if<!(std::is_same<A1, glf::io2::File::Self *>::value), int>::type = 0> static inline int Awaken(A1 a1) { return glf::io2::File::Awaken(g4_arg_cast<glf::io2::File::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!(std::is_same<A1, glf::io2::File::Self *>::value), int>::type = 0> static inline int RegisterFile(A1 a1) { return glf::io2::File::RegisterFile(g4_arg_cast<glf::io2::File::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!(std::is_same<A1, glf::io2::File::Self *>::value), int>::type = 0> static inline int Close(A1 a1) { return glf::io2::File::Close(g4_arg_cast<glf::io2::File::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!(std::is_same<A1, glf::io2::File::Self *>::value), int>::type = 0> static inline int UnregisterFile(A1 a1) { return glf::io2::File::UnregisterFile(g4_arg_cast<glf::io2::File::Self *>(a1)); }
-    template <typename A1, typename std::enable_if<!(std::is_same<A1, glf::io2::File::Self *>::value), int>::type = 0> static inline void Destroy(A1 a1) { glf::io2::File::Destroy(g4_arg_cast<glf::io2::File::Self *>(a1)); }
+    template <typename A1, typename std::enable_if<!(g4_can_pass<A1, glf::io2::File::Self *>::value), int>::type = 0> static inline int Awaken(A1 a1) { return glf::io2::File::Awaken(g4_arg_cast<glf::io2::File::Self *>(a1)); }
+    template <typename A1, typename std::enable_if<!(g4_can_pass<A1, glf::io2::File::Self *>::value), int>::type = 0> static inline int RegisterFile(A1 a1) { return glf::io2::File::RegisterFile(g4_arg_cast<glf::io2::File::Self *>(a1)); }
+    template <typename A1, typename std::enable_if<!(g4_can_pass<A1, glf::io2::File::Self *>::value), int>::type = 0> static inline int Close(A1 a1) { return glf::io2::File::Close(g4_arg_cast<glf::io2::File::Self *>(a1)); }
+    template <typename A1, typename std::enable_if<!(g4_can_pass<A1, glf::io2::File::Self *>::value), int>::type = 0> static inline int UnregisterFile(A1 a1) { return glf::io2::File::UnregisterFile(g4_arg_cast<glf::io2::File::Self *>(a1)); }
+    template <typename A1, typename std::enable_if<!(g4_can_pass<A1, glf::io2::File::Self *>::value), int>::type = 0> static inline void Destroy(A1 a1) { glf::io2::File::Destroy(g4_arg_cast<glf::io2::File::Self *>(a1)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, glf::io2::FileDevice::Self *>::value && g4_can_pass<A2, int *>::value)), int>::type = 0> static inline int Construct(A1 a1, A2 a2) { return glf::io2::File::Construct(g4_arg_cast<glf::io2::FileDevice::Self *>(a1), g4_arg_cast<int *>(a2)); }
 };
 
@@ -1449,9 +1449,9 @@ public:
     static int64_t GetFileSize(glf::fs2::IndexData::Self *self, unsigned int a2);
     static int SortEntries(glf::fs2::IndexData::Self *self, uint16_t a2);
     static int Lock(glf::fs2::IndexData::Self *self, int a2, bool a3);
-    static unsigned int NewEntry(glf::fs2::IndexData::Self *self, int a2, uint16_t a3, char *a4, glf::fs2::FileSystem::Self *a5, const glf::fs2::Path::Self *a6);
+    static unsigned int NewEntry(glf::fs2::IndexData::Self *self, int a2, uint16_t a3, const char *a4, glf::fs2::FileSystem::Self *a5, const glf::fs2::Path::Self *a6);
     static unsigned int NewFile(glf::fs2::IndexData::Self *self, int a2, uint16_t a3, char *a4, glf::fs2::FileSystem::Self *a5, const glf::fs2::Path::Self *a6);
-    static int NewDir(glf::fs2::IndexData::Self *self, int a2, uint16_t a3, char *a4, glf::fs2::FileSystem::Self *a5, const glf::fs2::Path::Self *a6);
+    static int NewDir(glf::fs2::IndexData::Self *self, int a2, uint16_t a3, const char *a4, glf::fs2::FileSystem::Self *a5, const glf::fs2::Path::Self *a6);
     static int Construct(glf::fs2::FileSystem::Self *a1, glf::fs2::Path::Self *a2, int a3, glf::fs2::FileSystem::Self **a4);
     static int Load(glf::fs2::IndexData::Self *a1, glf::fs2::Path::Self *a2, volatile int32_t **a3);
     static glf::fs2::FileSystem::Self * FromFile(glf::fs2::Path::Self *a1, volatile int32_t **a2);
@@ -1461,7 +1461,7 @@ public:
     template <typename A1> static inline void * GetRoot(A1) { return glf::fs2::IndexData::GetRoot(); }
     template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, glf::fs2::IndexData::Self *>::value && g4_can_pass<A2, int16_t>::value && g4_can_pass<A3, size_t>::value && g4_can_pass<A4, int>::value && g4_can_pass<A5, const void **>::value && g4_can_pass<A6, char>::value)), int>::type = 0> static inline unsigned int GetSubFileIdx(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return glf::fs2::IndexData::GetSubFileIdx(g4_arg_cast<glf::fs2::IndexData::Self *>(a1), g4_arg_cast<int16_t>(a2), g4_arg_cast<size_t>(a3), g4_arg_cast<int>(a4), g4_arg_cast<const void **>(a5), g4_arg_cast<char>(a6)); }
     template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, glf::fs2::IndexData::Self *>::value && g4_can_pass<A2, uint16_t>::value && g4_can_pass<A3, uint16_t>::value) || (g4_can_pass<A1, glf::fs2::IndexData::Self *>::value && g4_can_pass<A2, uint16_t>::value && g4_can_pass<A3, const void **>::value) || (g4_can_pass<A1, glf::fs2::IndexData::Self *>::value && g4_can_pass<A2, uint16_t>::value && g4_can_pass<A3, const char *>::value)), int>::type = 0> static inline int16_t GetSubFolderIdx(A1 a1, A2 a2, A3 a3) { return glf::fs2::IndexData::GetSubFolderIdx(g4_arg_cast<glf::fs2::IndexData::Self *>(a1), g4_arg_cast<uint16_t>(a2), g4_arg_cast<uint16_t>(a3)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, glf::fs2::IndexData::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint16_t>::value && g4_can_pass<A4, char *>::value && g4_can_pass<A5, glf::fs2::FileSystem::Self *>::value && g4_can_pass<A6, const glf::fs2::Path::Self *>::value)), int>::type = 0> static inline int NewDir(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return glf::fs2::IndexData::NewDir(g4_arg_cast<glf::fs2::IndexData::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint16_t>(a3), g4_arg_cast<char *>(a4), g4_arg_cast<glf::fs2::FileSystem::Self *>(a5), g4_arg_cast<const glf::fs2::Path::Self *>(a6)); }
+    template <typename A1, typename A2, typename A3, typename A4, typename A5, typename A6, typename std::enable_if<!((g4_can_pass<A1, glf::fs2::IndexData::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, uint16_t>::value && g4_can_pass<A4, const char *>::value && g4_can_pass<A5, glf::fs2::FileSystem::Self *>::value && g4_can_pass<A6, const glf::fs2::Path::Self *>::value)), int>::type = 0> static inline int NewDir(A1 a1, A2 a2, A3 a3, A4 a4, A5 a5, A6 a6) { return glf::fs2::IndexData::NewDir(g4_arg_cast<glf::fs2::IndexData::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<uint16_t>(a3), g4_arg_cast<const char *>(a4), g4_arg_cast<glf::fs2::FileSystem::Self *>(a5), g4_arg_cast<const glf::fs2::Path::Self *>(a6)); }
 };
 
 } // namespace fs2
@@ -1969,7 +1969,7 @@ public:
     static void Destroy(glf::InputManager::Self *self);
     static void Destroy_eacb59d0(glf::InputManager::Self *self);
     static int UpdateFrame(glf::InputManager::Self *self);
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, pthread_mutex_t **>::value && std::is_same<A2, glf::InputDevice::Self *>::value), int>::type = 0> static inline int AddUpdatedDevice(A1 a1, A2 a2) { return glf::InputManager::AddUpdatedDevice(g4_arg_cast<pthread_mutex_t **>(a1), g4_arg_cast<glf::InputDevice::Self *>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, pthread_mutex_t **>::value && g4_can_pass<A2, glf::InputDevice::Self *>::value), int>::type = 0> static inline int AddUpdatedDevice(A1 a1, A2 a2) { return glf::InputManager::AddUpdatedDevice(g4_arg_cast<pthread_mutex_t **>(a1), g4_arg_cast<glf::InputDevice::Self *>(a2)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glf::InputManager::Self *>::value)), int>::type = 0> static inline void Destroy(A1 a1) { glf::InputManager::Destroy(g4_arg_cast<glf::InputManager::Self *>(a1)); }
     template <typename A1, typename A2> static inline int GetGamepad(A1 a1, A2) { return glf::InputManager::GetGamepad(g4_arg_cast<glf::InputManager::Self *>(a1)); }
     template <typename A1, typename A2> static inline int GetKeyboard(A1 a1, A2) { return glf::InputManager::GetKeyboard(g4_arg_cast<glf::InputManager::Self *>(a1)); }
@@ -2051,7 +2051,7 @@ public:
     static glf::WaitForFrame::Self * start(glf::WaitForFrame::Self *self, unsigned int a2);
     static void Destroy(glf::WaitForFrame::Self *self);
     static void Destroy_eac7b200(glf::WaitForFrame::Self *self);
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, glf::WaitForFrame::Self *>::value && std::is_same<A2, unsigned int>::value), int>::type = 0> static inline glf::WaitForFrame::Self * start(A1 a1, A2 a2) { return glf::WaitForFrame::start(g4_arg_cast<glf::WaitForFrame::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, glf::WaitForFrame::Self *>::value && g4_can_pass<A2, unsigned int>::value), int>::type = 0> static inline glf::WaitForFrame::Self * start(A1 a1, A2 a2) { return glf::WaitForFrame::start(g4_arg_cast<glf::WaitForFrame::Self *>(a1), g4_arg_cast<unsigned int>(a2)); }
 };
 
 // [86] glf::WaitForTime (off_206D608 [6], dtor=[4,5]; sizeof=20, dsize=20, align=4; align-8 trap split)
@@ -2070,7 +2070,7 @@ public:
     static int start(glf::WaitForTime::Self *self, int64_t a2);
     static void Destroy(glf::WaitForTime::Self *self);
     static void Destroy_eac7b1d0(glf::WaitForTime::Self *self);
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, glf::WaitForTime::Self *>::value && std::is_same<A2, int64_t>::value), int>::type = 0> static inline int start(A1 a1, A2 a2) { return glf::WaitForTime::start(g4_arg_cast<glf::WaitForTime::Self *>(a1), g4_arg_cast<int64_t>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, glf::WaitForTime::Self *>::value && g4_can_pass<A2, int64_t>::value), int>::type = 0> static inline int start(A1 a1, A2 a2) { return glf::WaitForTime::start(g4_arg_cast<glf::WaitForTime::Self *>(a1), g4_arg_cast<int64_t>(a2)); }
 };
 
 // [87] glf::WaitForNotification (off_206D628 [6], dtor=[4,5]; sizeof=12, dsize=9, align=4)
@@ -2178,7 +2178,7 @@ public:
     static bool Listen(glf::Socket::Self *self, int n);
     static int Accept(int a1, int a2);
     static int Reject(glf::Socket::Self *self, int a2);
-    static ssize_t Send(glf::Socket::Self *self, void *buf, size_t n, int a4);
+    static ssize_t Send(glf::Socket::Self *self, const void *buf, size_t n, int a4);
     static ssize_t SendTo(int a1, int a2, void *buf, size_t n);
     static int IsReadable(glf::Socket::Self *self, int a2);
     static ssize_t Receive(glf::Socket::Self *self, void *buf, size_t n, int a4);
@@ -2188,7 +2188,7 @@ public:
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glf::Socket::Self *>::value)), int>::type = 0> static inline int GetLastError(A1 a1) { return glf::Socket::GetLastError(g4_arg_cast<glf::Socket::Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glf::Socket::Self *>::value)), int>::type = 0> static inline glf::Socket::Self * Construct(A1 a1) { return glf::Socket::Construct(g4_arg_cast<glf::Socket::Self *>(a1)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, glf::Socket::Self *>::value)), int>::type = 0> static inline bool IsConnected(A1 a1) { return glf::Socket::IsConnected(g4_arg_cast<glf::Socket::Self *>(a1)); }
-    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, glf::Socket::Self *>::value && g4_can_pass<A2, void *>::value && g4_can_pass<A3, size_t>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline ssize_t Send(A1 a1, A2 a2, A3 a3, A4 a4) { return glf::Socket::Send(g4_arg_cast<glf::Socket::Self *>(a1), g4_arg_cast<void *>(a2), g4_arg_cast<size_t>(a3), g4_arg_cast<int>(a4)); }
+    template <typename A1, typename A2, typename A3, typename A4, typename std::enable_if<!((g4_can_pass<A1, glf::Socket::Self *>::value && g4_can_pass<A2, const void *>::value && g4_can_pass<A3, size_t>::value && g4_can_pass<A4, int>::value)), int>::type = 0> static inline ssize_t Send(A1 a1, A2 a2, A3 a3, A4 a4) { return glf::Socket::Send(g4_arg_cast<glf::Socket::Self *>(a1), g4_arg_cast<const void *>(a2), g4_arg_cast<size_t>(a3), g4_arg_cast<int>(a4)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int Accept(A1 a1, A2 a2) { return glf::Socket::Accept(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline bool Bind(A1 a1, A2 a2) { return glf::Socket::Bind(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline int Connect(A1 a1, A2 a2) { return glf::Socket::Connect(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }

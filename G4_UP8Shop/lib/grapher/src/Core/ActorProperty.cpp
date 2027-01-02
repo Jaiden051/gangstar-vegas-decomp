@@ -25,7 +25,7 @@ struct grapher::ActorProperty::Self *grapher::ActorProperty::Construct(grapher::
   *((uint32_t *)self + 5) = 0;
   if ( (uint8_t)grapher::IsGrapherModeOn((grapher::Self *)&dword_20, (int)(uintptr_t)(obj)) != 0 )
   {
-    v2 = gll_operator_new(0xCu, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorProperty.cpp"), 19);
+    v2 = gll_operator_new(0xCu, "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorProperty.cpp", 19);
     *(uint8_t *)v2 = 0;
     *(uint8_t *)(v2 + 1) = 0;
     *(uint32_t *)(v2 + 4) = (uint32_t)(uintptr_t)(&unk_213B814);

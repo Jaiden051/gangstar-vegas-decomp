@@ -329,7 +329,7 @@ iap::Rule::Self * iap::Rule::Construct(iap::Rule::Self *self, char *s)
 // Function: iap::Rule::GetName  (binary VA: 0x1533b50)
 // Original: iap::Rule::GetName
 // ----------------------------------------------------------------------------
-int iap::Rule::GetName(iap::Rule::Self *self)
+int iap::Rule::GetName(const iap::Rule::Self *self)
 {
   return *(uint32_t *)self;
 }
@@ -391,7 +391,7 @@ iap::Rule::Self * iap::Rule::End(iap::Rule::Self *self, int a2)
 // Function: iap::Rule::IsValid  (binary VA: 0x1533c00)
 // Original: iap::Rule::IsValid
 // ----------------------------------------------------------------------------
-int iap::Rule::IsValid(iap::Rule::Self *self)
+int iap::Rule::IsValid(const iap::Rule::Self *self)
 {
   int result;
   iap::Rule::Action::Self *v2;

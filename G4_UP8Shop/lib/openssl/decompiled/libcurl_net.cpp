@@ -2484,7 +2484,7 @@ int Curl_write_plain(int *a1, int a2, void *a3, size_t a4, ssize_t *a5)
 // Function: Curl_infof  (binary VA: 0x1a4e200)
 // Original: Curl_infof
 // ----------------------------------------------------------------------------
-void Curl_infof(int a1, char *a2, ...)
+void Curl_infof(int a1, const char *a2, ...)
 {
   size_t v2;
   char s[2049];
@@ -15114,7 +15114,7 @@ int Curl_splayremovebyaddr(int *a1, int *a2, int **a3)
 // Function: curl_strequal  (binary VA: 0x1a727a0)
 // Original: curl_strequal
 // ----------------------------------------------------------------------------
-bool curl_strequal(char *s1, char *s2)
+bool curl_strequal(const char *s1, const char *s2)
 {
   return strcasecmp(s1, s2) == 0;
 }

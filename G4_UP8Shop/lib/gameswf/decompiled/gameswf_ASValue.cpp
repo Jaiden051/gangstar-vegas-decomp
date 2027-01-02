@@ -1473,7 +1473,7 @@ char gameswf::ASValue::toBool(gameswf::ASValue::Self *self)
 // Function: gameswf::ASValue::toNumber  (binary VA: 0x1110cd0)
 // Original: gameswf::ASValue::toNumber
 // ----------------------------------------------------------------------------
-long double gameswf::ASValue::toNumber(gameswf::ASValue::Self *self)
+long double gameswf::ASValue::toNumber(const gameswf::ASValue::Self *self)
 {
   long double result; // fst7
   int v2;
@@ -1677,7 +1677,7 @@ int gameswf::ASValue::opNe(gameswf::ASValue::Self *self, const gameswf::ASValue:
 // Function: gameswf::ASValue::toString  (binary VA: 0x11110f0)
 // Original: gameswf::ASValue::toString
 // ----------------------------------------------------------------------------
-gameswf::String::Self * gameswf::ASValue::toString(gameswf::ASValue::Self *self, gameswf::Self **a2)
+gameswf::String::Self * gameswf::ASValue::toString(const gameswf::ASValue::Self *self, gameswf::Self **a2)
 {
   gameswf::String::Self *v2;
   char *v3;

@@ -15,7 +15,7 @@ int ActorGameWorldRace::CreateInstance(int a1, int a2, int a3)
 
   if ( a1 == -1 )
   {
-    v3 = gll_operator_new(0x5Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = gll_operator_new(0x5Cu, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     ActorGameWorldRace::Construct(v3, -1);
     if ( v3 != 0 )
     {
@@ -28,7 +28,7 @@ int ActorGameWorldRace::CreateInstance(int a1, int a2, int a3)
   }
   else
   {
-    v3 = gll_operator_new(0x5Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = gll_operator_new(0x5Cu, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     ActorGameWorldRace::Construct(v3, a1);
   }
   return v3;
@@ -229,7 +229,7 @@ int sub_8277B0(grapher::ActorBase::Self *a1)
     "Name of the 3 paths that delimit the race. Must have left, right and center in their name.",
     (int)(uintptr_t)(&v17) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v30), "Delimiter paths", (int)(uintptr_t)(&v17));
-  v1 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v1 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v1 = (uint32_t)(uintptr_t)(&off_205C408);
   v1[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v5 = v1;
@@ -246,7 +246,7 @@ int sub_8277B0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v32);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v35), "Name of the racer npcs that will race, already placed in their vehicles.", (int)(uintptr_t)(&v18) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v33), "Racers", (int)(uintptr_t)(&v17) + 3);
-  v2 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v2 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v2 = (uint32_t)(uintptr_t)(&off_205C408);
   v2[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v7 = v2;
@@ -263,7 +263,7 @@ int sub_8277B0(grapher::ActorBase::Self *a1)
   g4_std::string::Destroy(&v35);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v38), "Name of the path that will have the visual cues for the player.", (int)(uintptr_t)(&v19));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v36), "Visual Path", (int)(uintptr_t)(&v18) + 2);
-  v3 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+  v3 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
   *v3 = (uint32_t)(uintptr_t)(&off_205C408);
   v3[1] = (uint32_t)(uintptr_t)(&dword_213B814);
   v9 = v3;

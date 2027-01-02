@@ -1536,7 +1536,7 @@ glitch::io::CZipReader::Self * glitch::io::CZipReader::openFile(glitch::io::CZip
           inflateEnd(v58);
           inflateEnd(v58);
           glitch::io::createMemoryReadFile(
-            v56,
+            (glitch::io::Self *)v56,
             (void *)v50,
             (int)(uintptr_t)(v45),
             *(const char **)(*(uint32_t *)(v3 + 16) + v4),
@@ -11709,7 +11709,7 @@ bool glitch::io::CMemoryReadFile::isValid(glitch::io::CMemoryReadFile::Self *sel
 // Function: glitch::io::createMemoryReadFile  (binary VA: 0xeb46c0)
 // Original: glitch::io::createMemoryReadFile
 // ----------------------------------------------------------------------------
-glitch::io::Self * glitch::io::createMemoryReadFile(glitch::io::Self *self, void *a2, int a3, char *a4, bool a5)
+glitch::io::Self * glitch::io::createMemoryReadFile(glitch::io::Self *self, void *a2, int a3, const char *a4, bool a5)
 {
   volatile int32_t *v5;
 

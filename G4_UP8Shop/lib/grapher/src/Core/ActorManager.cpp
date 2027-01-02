@@ -43,7 +43,7 @@ grapher::ActorFile::Self * grapher::ActorManager::AddFile(grapher::ActorFile::Se
     g4_std::string::construct_from_cstr((int)(uintptr_t)(v25), a2, (int)(uintptr_t)(&v23) + 2);
     ActorFile = (grapher::ActorFile::Self *)gll_operator_new(
                                         0x3Cu,
-                                        (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorManager.cpp"),
+                                        "F:/G4/G4_UP8Shop/lib/grapher/src/Core/ActorManager.cpp",
                                         520);
     grapher::ActorFile::Construct(ActorFile, self, v16, v25);
     v5 = (void *)(v25[0] - 12);
@@ -83,7 +83,7 @@ LABEL_9:
     v22 = v10;
 LABEL_12:
     v17 = v6 - *(self + 7);
-    v20 = gll_operator_new(v9, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+    v20 = gll_operator_new(v9, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
     v11 = (grapher::ActorFile::Self **)(v20 + 4 * v17);
     if ( v11 != nullptr )
       *v11 = ActorFile;

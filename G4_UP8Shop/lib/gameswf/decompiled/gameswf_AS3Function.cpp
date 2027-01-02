@@ -1939,7 +1939,7 @@ void gameswf::AS3Function::execute(long double nan_arg, gameswf::AS3Function::Se
           {
             if ( val616.b0 == 5 )
               v341 = (int)(uintptr_t)(val616.ptr);
-            sub_776540(v341, v443, env645.data + 4 * (3 * (uint32_t)(uintptr_t)(env645.size) - 3));
+            sub_776540((void *)(uintptr_t)v341, v443, (void *)(uintptr_t)(env645.data + 4 * (3 * (uint32_t)(uintptr_t)(env645.size) - 3)));
           }
         }
         goto LABEL_295;
@@ -4467,7 +4467,7 @@ LABEL_225:
                         + gameswf::readVU30((gameswf::Self *)v573, (int *)((char *)v552 + v10));
         v433 = (gameswf::RefCounted::Self *)((char *)*v485 + 12 * v573[0]);
         {
-          double _a = (double)gameswf::ASValue::toNumber(v433);
+          double _a = (double)gameswf::ASValue::toNumber((const gameswf::ASValue::Self *)v433);
           gameswf::ASValue::setDouble(v433, _a + 1.0);
         }
         goto LABEL_10;

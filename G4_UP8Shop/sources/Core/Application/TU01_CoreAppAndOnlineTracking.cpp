@@ -33411,15 +33411,16 @@ void sub_545800(int a1)
 // Function: sub_5459C0  (binary VA: 0x5459c0)
 // Original: sub_5459C0
 // ----------------------------------------------------------------------------
-int sub_5459C0(volatile int32_t *a1)
+int sub_5459C0(volatile void *a1_raw)
 {
+  volatile int32_t *a1 = static_cast<volatile int32_t *>(a1_raw);
   int result;
 
   result = __sync_fetch_and_add(a1 + 1, 0xFFFFFFFF);
   if ( result == 1 )
   {
-    G4_VCALL<void>(a1, 8);
-    return G4_VCALL<int>(a1, 4);
+    G4_VCALL<void>(const_cast<void *>(a1_raw), 8);
+    return G4_VCALL<int>(const_cast<void *>(a1_raw), 4);
   }
   return result;
 }
@@ -38168,18 +38169,19 @@ LABEL_13:
 // Function: g4_std::vector_string_86c307::push_back  (binary VA: 0x549240)
 // Original: std::vector<std::string>::push_back
 // ----------------------------------------------------------------------------
-char * g4_std::vector_string_86c307::push_back(int *a1, int a2)
+char * g4_std::vector_string_86c307::push_back(void *a1_raw, const void *a2)
 {
+  int *a1 = static_cast<int *>(a1_raw);
   char *result;
   int v3;
 
   result = (char *)a1[1];
   if ( result == (char *)a1[2] )
-    return (char *)g4_std::vector_string_86c307::M_insert_aux(a1, result, a2);
+    return (char *)g4_std::vector_string_86c307::M_insert_aux(a1, result, (int)(uintptr_t)a2);
   v3 = 0;
   if ( result != nullptr )
   {
-    result = (char *)g4_std::string::construct_copy(result, a2);
+    result = (char *)g4_std::string::construct_copy(result, (int)(uintptr_t)a2);
     v3 = a1[1];
   }
   a1[1] = v3 + 4;

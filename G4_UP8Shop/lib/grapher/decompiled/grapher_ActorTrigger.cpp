@@ -94,7 +94,7 @@ int grapher::ActorTrigger::Init(grapher::ActorTrigger::Self *self)
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v15), "Key to use to toggle this box", (int)(uintptr_t)(&v12));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v13), "Key", (int)(uintptr_t)(&v11) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v14), "t", (int)(uintptr_t)(&v11) + 2);
-  v9 = (grapher::Self *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorTrigger.cpp"), 32);
+  v9 = (grapher::Self *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorTrigger.cpp", 32);
   grapher::ActorVariable::Construct(v9, v13, v14, 4);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v19), "Key", (int)(uintptr_t)(&v11) + 3);
   grapher::ActorBase::AddProperty(self, 0, v19, v9, 1, 1, v15, 1);

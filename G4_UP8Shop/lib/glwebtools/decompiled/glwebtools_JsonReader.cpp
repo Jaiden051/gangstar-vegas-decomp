@@ -838,7 +838,7 @@ int glwebtools::JsonReader::isObject(const glwebtools::JsonReader::Self *self)
 // Function: glwebtools::JsonReader::isArray  (binary VA: 0x13e0e30)
 // Original: glwebtools::JsonReader::isArray
 // ----------------------------------------------------------------------------
-int glwebtools::JsonReader::isArray(glwebtools::JsonReader::Self *self)
+int glwebtools::JsonReader::isArray(const glwebtools::JsonReader::Self *self)
 {
   return glwebtools::Json::Value::isArray(self);
 }
@@ -865,7 +865,7 @@ glwebtools::JsonReader::Self * glwebtools::JsonReader::end(glwebtools::JsonReade
 // Function: glwebtools::JsonReader::size  (binary VA: 0x13e0f40)
 // Original: glwebtools::JsonReader::size
 // ----------------------------------------------------------------------------
-int glwebtools::JsonReader::size(glwebtools::JsonReader::Self *self)
+int glwebtools::JsonReader::size(const glwebtools::JsonReader::Self *self)
 {
   return glwebtools::Json::Value::size(self);
 }
@@ -1282,7 +1282,7 @@ LABEL_18:
 // Function: glwebtools::JsonReader::exclude  (binary VA: 0x13e1a60)
 // Original: glwebtools::JsonReader::exclude
 // ----------------------------------------------------------------------------
-int glwebtools::JsonReader::exclude(glwebtools::JsonReader::Self *self, const char **a2, const char **a3, glwebtools::JSONObject::Self *a4)
+int glwebtools::JsonReader::exclude(const glwebtools::JsonReader::Self *self, const char **a2, const char **a3, glwebtools::JSONObject::Self *a4)
 {
   int v4;
   void *v5;
@@ -1378,7 +1378,7 @@ LABEL_13:
 // Function: glwebtools::JsonReader::exclude  (binary VA: 0x13e1d30)
 // Original: glwebtools::JsonReader::exclude
 // ----------------------------------------------------------------------------
-int glwebtools::JsonReader::exclude(glwebtools::JsonReader::Self *self, unsigned int *a2, unsigned int *a3, glwebtools::JSONArray::Self *a4)
+int glwebtools::JsonReader::exclude(const glwebtools::JsonReader::Self *self, unsigned int *a2, unsigned int *a3, glwebtools::JSONArray::Self *a4)
 {
   int v4;
   int v5;
@@ -1495,7 +1495,7 @@ int glwebtools::JsonReader::ToString(glwebtools::Json::Value::Self *a1, int a2)
 // Function: glwebtools::JsonReader::exclude  (binary VA: 0x13e1fd0)
 // Original: glwebtools::JsonReader::exclude
 // ----------------------------------------------------------------------------
-int glwebtools::JsonReader::exclude(long double a1, glwebtools::JsonReader::Self *self, const char **a3, const char **a4, glwebtools::CustomAttributeList::Self *a5)
+int glwebtools::JsonReader::exclude(long double a1, const glwebtools::JsonReader::Self *self, const char **a3, const char **a4, glwebtools::CustomAttributeList::Self *a5)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t, uint32_t)>(&g4r_13e1fd0)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a3, (uint32_t)(uintptr_t)a4, (uint32_t)(uintptr_t)a5);
 }

@@ -96,7 +96,7 @@ int grapher::ActorCancel::Init(grapher::ActorCancel::Self *self)
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v14), "Is the cancel command will spread to all the box of the branch it is link", (int)(uintptr_t)(&v12) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v13), "Recurse", (int)(uintptr_t)(&v12) + 1);
-  v10 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorCancel.cpp"), 36);
+  v10 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorCancel.cpp", 36);
   grapher::ActorVariable::Construct(v10, v13, 0, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v20), "Recurse", (int)(uintptr_t)(&v12) + 2);
   grapher::ActorBase::AddProperty(self, 0, v20, v10, 0, 0, v14, 3);

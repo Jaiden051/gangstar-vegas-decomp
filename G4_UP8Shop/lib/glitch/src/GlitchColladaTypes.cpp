@@ -26,7 +26,7 @@ static inline float g4_u32_to_float(uint32_t u) {
 // External runtime helpers (already in Gangstar4Core)
 extern uint32_t dword_20D3E6C;
 int gll_operator_delete_arr(int ptr);
-int sub_5459C0(volatile int32_t *ptr);
+int sub_5459C0(volatile void *ptr);
 
 // Exact x86/ARM32 linked slot & destructor target declarations
 extern "C" void g4dtor_CAnimationFilterBase(uintptr_t) __asm__("_ZN6glitch7collada20CAnimationFilterBase7DestroyEPPVi");

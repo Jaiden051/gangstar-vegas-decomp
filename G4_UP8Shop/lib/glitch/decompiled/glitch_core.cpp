@@ -240,7 +240,7 @@ void g4_std::vector_void_bool_SAllocator_voi_ecf520::Destroy(std::vector<void (*
 // Function: glitch::core::stringc2stringw  (binary VA: 0xcf0200)
 // Original: glitch::core::stringc2stringw
 // ----------------------------------------------------------------------------
-glitch::core::Self * glitch::core::stringc2stringw(glitch::core::Self *self, char *s)
+glitch::core::Self * glitch::core::stringc2stringw(glitch::core::Self *self, const char *s)
 {
   const char *v2;
   size_t v3;
@@ -2538,13 +2538,13 @@ glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShade
 // Function: glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_bcb73e::getId  (binary VA: 0xe572c0)
 // Original: glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader>,unsigned short,false,glitch::video::detail::shadermanager::SShaderProperties,glitch::core::detail::sidedcollection::SValueTraits,1>::getId
 // ----------------------------------------------------------------------------
-int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_bcb73e::getId(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader::Self>, unsigned short, false, glitch::video::detail::shadermanager::SShaderProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self, char *s)
+int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_bcb73e::getId(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader::Self>, unsigned short, false, glitch::video::detail::shadermanager::SShaderProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self, const char *s)
 {
   unsigned int v2;
   size_t v3;
   int v4;
   const char *v5;
-  char *v6;
+  const char *v6;
   int v7;
   int result;
   uint32_t *v9;
@@ -3009,13 +3009,13 @@ int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ITex_233089::size(
 // Function: glitch::core::detail::SIDedCollection_intrusive_ptr_video_ITex_233089::getId  (binary VA: 0xe57950)
 // Original: glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::ITexture>,unsigned short,false,glitch::video::detail::SLookupTableProperties,glitch::core::detail::sidedcollection::SValueTraits,1>::getId
 // ----------------------------------------------------------------------------
-int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ITex_233089::getId(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::ITexture::Self>, unsigned short, false, glitch::video::detail::SLookupTableProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self, char *s)
+int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ITex_233089::getId(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::ITexture::Self>, unsigned short, false, glitch::video::detail::SLookupTableProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self, const char *s)
 {
   unsigned int v2;
   size_t v3;
   int v4;
   const char *v5;
-  char *v6;
+  const char *v6;
   int v7;
   int result;
   uint32_t *v9;
@@ -3086,13 +3086,13 @@ void * glitch::core::detail::SIDedCollection_intrusive_ptr_video_ITex_233089::ge
 // Function: glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_43d1e3::getId  (binary VA: 0xe57a80)
 // Original: glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShaderCode>,unsigned short,false,glitch::core::detail::sidedcollection::SEmptyProperties,glitch::core::detail::sidedcollection::SValueTraits,1>::getId
 // ----------------------------------------------------------------------------
-int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_43d1e3::getId(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShaderCode::Self>, unsigned short, false, glitch::core::detail::sidedcollection::SEmptyProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self, char *s)
+int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_43d1e3::getId(glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShaderCode::Self>, unsigned short, false, glitch::core::detail::sidedcollection::SEmptyProperties, glitch::core::detail::sidedcollection::SValueTraits, 1> *self, const char *s)
 {
   unsigned int v2;
   size_t v3;
   int v4;
   const char *v5;
-  char *v6;
+  const char *v6;
   int v7;
   int result;
   uint32_t *v9;
@@ -7474,7 +7474,7 @@ void glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_43d1e3::SEnt
 // Function: glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_43d1e3::insert  (binary VA: 0xe701f0)
 // Original: glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShaderCode>,unsigned short,false,glitch::core::detail::sidedcollection::SEmptyProperties,glitch::core::detail::sidedcollection::SValueTraits,1>::insert
 // ----------------------------------------------------------------------------
-int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_43d1e3::insert(volatile int32_t **self, char *a2, const boost::intrusive_ptr<glitch::video::IShaderCode::Self> *a3, bool a4)
+int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_43d1e3::insert(volatile int32_t **self, const char *a2, const boost::intrusive_ptr<glitch::video::IShaderCode::Self> *a3, bool a4)
 {
   volatile int32_t **v4;
   unsigned int v5;
@@ -7641,7 +7641,7 @@ void glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_bcb73e::SEnt
 // Function: glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_bcb73e::insert  (binary VA: 0xe70850)
 // Original: glitch::core::detail::SIDedCollection<boost::intrusive_ptr<glitch::video::IShader>,unsigned short,false,glitch::video::detail::shadermanager::SShaderProperties,glitch::core::detail::sidedcollection::SValueTraits,1>::insert
 // ----------------------------------------------------------------------------
-int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_bcb73e::insert(volatile int32_t **self, char *a2, const boost::intrusive_ptr<glitch::video::IShader::Self> *a3, bool a4)
+int glitch::core::detail::SIDedCollection_intrusive_ptr_video_ISha_bcb73e::insert(volatile int32_t **self, const char *a2, const boost::intrusive_ptr<glitch::video::IShader::Self> *a3, bool a4)
 {
   volatile int32_t **v4;
   unsigned int v5;

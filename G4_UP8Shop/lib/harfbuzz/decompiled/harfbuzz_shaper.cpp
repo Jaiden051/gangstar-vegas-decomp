@@ -3613,13 +3613,13 @@ const char * hb_direction_to_string(int a1)
 // Function: hb_language_from_string  (binary VA: 0x12ae4a0)
 // Original: hb_language_from_string
 // ----------------------------------------------------------------------------
-char * hb_language_from_string(char *s, signed int a2)
+char * hb_language_from_string(const char *s, signed int a2)
 {
   char *result;
   int v3;
   size_t n;
   uint32_t *v5;
-  char *v6;
+  const char *v6;
   uint32_t *v7;
   uint8_t v8;
   char *v9;

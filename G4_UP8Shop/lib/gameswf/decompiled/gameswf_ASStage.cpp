@@ -205,7 +205,7 @@ int gameswf::ASStage::setStandardMember(gameswf::Player::Self **a2, int a3, game
     }
     gameswf::CharacterHandle::Construct((gameswf::CharacterHandle::Self *)v10, v8);
     gameswf::RenderFX::setFocus(*((gameswf::Character::Self ***)a2[4] + 52), (gameswf::CharacterHandle::Self *)v10, 0, 1);
-    gameswf::CharacterHandle::Destroy(v10);
+    gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v10);
     return 1;
   }
   else

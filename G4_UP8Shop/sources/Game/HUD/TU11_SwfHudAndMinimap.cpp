@@ -14724,7 +14724,7 @@ LABEL_9:
 // Function: sub_8182E0  (binary VA: 0x8182e0)
 // Original: sub_8182E0
 // ----------------------------------------------------------------------------
-long double sub_8182E0(const void *a1_raw, char *s, char a3)
+long double sub_8182E0(const void *a1_raw, const char *s, char a3)
 {
   const uint8_t *a1 = static_cast<const uint8_t *>(a1_raw);
   int v3;

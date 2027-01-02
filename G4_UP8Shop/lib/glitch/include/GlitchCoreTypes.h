@@ -358,7 +358,7 @@ public:
     static void Destroy(glitch::irradiance::IIrradianceManager::Self *self);
     static void Destroy_ead8abb0(glitch::irradiance::IIrradianceManager::Self *self);
     static glitch::irradiance::IIrradianceManager::Self * Construct(glitch::irradiance::IIrradianceManager::Self *self, glitch::IDevice::Self *a2);
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, glitch::irradiance::IIrradianceManager::Self *>::value && std::is_same<A2, glitch::IDevice::Self *>::value), int>::type = 0> static inline glitch::irradiance::IIrradianceManager::Self * Construct(A1 a1, A2 a2) { return glitch::irradiance::IIrradianceManager::Construct(g4_arg_cast<glitch::irradiance::IIrradianceManager::Self *>(a1), g4_arg_cast<glitch::IDevice::Self *>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, glitch::irradiance::IIrradianceManager::Self *>::value && g4_can_pass<A2, glitch::IDevice::Self *>::value), int>::type = 0> static inline glitch::irradiance::IIrradianceManager::Self * Construct(A1 a1, A2 a2) { return glitch::irradiance::IIrradianceManager::Construct(g4_arg_cast<glitch::irradiance::IIrradianceManager::Self *>(a1), g4_arg_cast<glitch::IDevice::Self *>(a2)); }
 };
 } // namespace irradiance
 

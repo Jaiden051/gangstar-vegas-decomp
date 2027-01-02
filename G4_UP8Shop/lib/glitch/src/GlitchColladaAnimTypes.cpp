@@ -18,7 +18,7 @@ static inline int64_t g4_pack_i64(uint32_t lo, uint32_t hi) {
 } // namespace
 
 int gll_operator_delete_arr(int ptr);
-int sub_5459C0(volatile int32_t *ptr);
+int sub_5459C0(volatile void *ptr);
 
 // Always-active W26-S9D1 Dictionary slot targets
 extern "C" uintptr_t g4s_d3f7d0(uintptr_t, uintptr_t) __asm__("_ZN6glitch7collada20CAnimationDictionary18getAnimationClipIDEPNS1_4SelfEPKc");

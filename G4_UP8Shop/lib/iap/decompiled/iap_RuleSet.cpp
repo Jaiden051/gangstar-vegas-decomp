@@ -29,7 +29,7 @@ struct iap::RuleSet::Self *iap::RuleSet::Construct(iap::RuleSet::Self *self)
 // Function: iap::RuleSet::Construct  (binary VA: 0x1534ef0)
 // Original: iap::RuleSet::RuleSet
 // ----------------------------------------------------------------------------
-iap::RuleSet::Self * iap::RuleSet::Construct(iap::RuleSet::Self *self, char *s)
+iap::RuleSet::Self * iap::RuleSet::Construct(iap::RuleSet::Self *self, const char *s)
 {
   iap::RuleSet::Self *result;
   size_t v3;

@@ -344,7 +344,7 @@ public:
     static int readGeometry(hkDisplaySerializeIStream::Self *self, hkGeometry::Self *a2);
     static int readHash(hkDisplaySerializeIStream::Self *self, uint64_t *a2);
     static int readAabb(hkDisplaySerializeIStream::Self *self, hkAabb::Self *a2);
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, hkDisplaySerializeIStream::Self *>::value && std::is_same<A2, hkVector4f::Self *>::value), int>::type = 0> static inline int readQuadVector4(A1 a1, A2 a2) { return hkDisplaySerializeIStream::readQuadVector4(g4_arg_cast<hkDisplaySerializeIStream::Self *>(a1), g4_arg_cast<hkVector4f::Self *>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, hkDisplaySerializeIStream::Self *>::value && g4_can_pass<A2, hkVector4f::Self *>::value), int>::type = 0> static inline int readQuadVector4(A1 a1, A2 a2) { return hkDisplaySerializeIStream::readQuadVector4(g4_arg_cast<hkDisplaySerializeIStream::Self *>(a1), g4_arg_cast<hkVector4f::Self *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkDisplaySerializeIStream::Self *>::value && g4_can_pass<A2, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>::value)), int>::type = 0> static inline int readVectorArray(A1 a1, A2 a2) { return hkDisplaySerializeIStream::readVectorArray(g4_arg_cast<hkDisplaySerializeIStream::Self *>(a1), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(a2)); }
 };
 
@@ -626,12 +626,12 @@ public:
     uint32_t m_words[5];
     // Legacy decompiled static members & shims (zero-mangling-churn)
     static void Construct(hkProcessFactory::Self *self);
-    static int registerProcess(int a1, char *a2, int a3);
+    static int registerProcess(int a1, const char *a2, int a3);
     static unsigned int getProcessName(hkProcessFactory::Self *self, int a2);
     static int getProcessId(hkProcessFactory::Self *self, char *a2);
     static int createProcess(int a1, int a2, int a3);
     static int createProcess(hkProcessFactory::Self *a1, char *a2, int a3);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, char *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int registerProcess(A1 a1, A2 a2, A3 a3) { return hkProcessFactory::registerProcess(g4_arg_cast<int>(a1), g4_arg_cast<char *>(a2), g4_arg_cast<int>(a3)); }
+    template <typename A1, typename A2, typename A3, typename std::enable_if<!((g4_can_pass<A1, int>::value && g4_can_pass<A2, const char *>::value && g4_can_pass<A3, int>::value)), int>::type = 0> static inline int registerProcess(A1 a1, A2 a2, A3 a3) { return hkProcessFactory::registerProcess(g4_arg_cast<int>(a1), g4_arg_cast<const char *>(a2), g4_arg_cast<int>(a3)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkProcessFactory::Self *>::value && g4_can_pass<A2, char *>::value)), int>::type = 0> static inline int getProcessId(A1 a1, A2 a2) { return hkProcessFactory::getProcessId(g4_arg_cast<hkProcessFactory::Self *>(a1), g4_arg_cast<char *>(a2)); }
     template <typename A1, typename A2, typename std::enable_if<!((g4_can_pass<A1, hkProcessFactory::Self *>::value && g4_can_pass<A2, int>::value)), int>::type = 0> static inline unsigned int getProcessName(A1 a1, A2 a2) { return hkProcessFactory::getProcessName(g4_arg_cast<hkProcessFactory::Self *>(a1), g4_arg_cast<int>(a2)); }
 };
@@ -911,7 +911,7 @@ public:
     static int buildShapeDisplay_ExtendedMeshShape(int a1, int a2, hkTransformf::Self *a3, hkMemoryAllocator::Self *a4);
     static int buildShapeDisplay_ListShape(int a1, uint32_t *a2, hkTransformf::Self *a3, hkMemoryAllocator::Self *a4);
     static int buildShapeDisplay_StaticCompound(int a1, int a2, hkTransformf::Self *a3, hkMemoryAllocator::Self *a4, float *a5);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, hkpShapeDisplayBuilder::Self *>::value && std::is_same<A2, int>::value && std::is_same<A3, hkMemoryAllocator::Self *>::value), int>::type = 0> static inline uint8_t * buildDisplayGeometries(A1 a1, A2 a2, A3 a3) { return hkpShapeDisplayBuilder::buildDisplayGeometries(g4_arg_cast<hkpShapeDisplayBuilder::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<hkMemoryAllocator::Self *>(a3)); }
+    template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, hkpShapeDisplayBuilder::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, hkMemoryAllocator::Self *>::value), int>::type = 0> static inline uint8_t * buildDisplayGeometries(A1 a1, A2 a2, A3 a3) { return hkpShapeDisplayBuilder::buildDisplayGeometries(g4_arg_cast<hkpShapeDisplayBuilder::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<hkMemoryAllocator::Self *>(a3)); }
     template <typename... Args> static inline int buildShapeDisplay_Cylinder(Args...) { return 0; }
     template <typename... Args> static inline int buildShapeDisplay_Capsule(Args...) { return 0; }
     template <typename... Args> static inline int buildShapeDisplay_ShapeContainer(Args...) { return 0; }

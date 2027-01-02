@@ -226,7 +226,7 @@ public:
     static void Destroy(hkpBallGun::Self *self);
     static void Destroy_ea183b180(hkpBallGun::Self *self);
     static void Construct(hkpBallGun::Self *self, int a2);
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, hkpBallGun::Self *>::value && std::is_same<A2, int>::value), int>::type = 0> static inline void Construct(A1 a1, A2 a2) { hkpBallGun::Construct(g4_arg_cast<hkpBallGun::Self *>(a1), g4_arg_cast<int>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, hkpBallGun::Self *>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline void Construct(A1 a1, A2 a2) { hkpBallGun::Construct(g4_arg_cast<hkpBallGun::Self *>(a1), g4_arg_cast<int>(a2)); }
 };
 
 // hkpBoxMotion (32B-1: sizeof=288, dsize=288, x86_align=16 (Phase2 align=4); _ZTV12hkpBoxMotion @ 0x20a0160, 132B, 31 slots)

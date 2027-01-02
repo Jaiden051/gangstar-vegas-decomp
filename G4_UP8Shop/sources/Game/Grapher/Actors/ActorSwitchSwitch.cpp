@@ -15,7 +15,7 @@ grapher::ActorSwitchSwitch::Self * ActorSwitchSwitch::CreateInstance(unsigned in
   {
     v3 = (grapher::ActorSwitchSwitch::Self *)gll_operator_new(
                                          0x34u,
-                                         (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
+                                         "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h",
                                          30);
     grapher::ActorSwitchSwitch::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
@@ -31,7 +31,7 @@ grapher::ActorSwitchSwitch::Self * ActorSwitchSwitch::CreateInstance(unsigned in
   {
     v3 = (grapher::ActorSwitchSwitch::Self *)gll_operator_new(
                                          0x34u,
-                                         (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
+                                         "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h",
                                          43);
     grapher::ActorSwitchSwitch::Construct(v3, a1);
   }

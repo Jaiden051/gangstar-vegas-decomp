@@ -707,7 +707,7 @@ gameswf::hash<gameswf::StringPointer, gameswf::ASValue::Self, gameswf::string_po
 // Function: gameswf::hash_gameswf_StringPointer_ga_2dbc64::add  (binary VA: 0x107af70)
 // Original: gameswf::hash<gameswf::StringPointer,gameswf::ASValue,gameswf::string_pointer_hash_functor<gameswf::StringPointer>>::add
 // ----------------------------------------------------------------------------
-int gameswf::hash_gameswf_StringPointer_ga_2dbc64::add(gameswf::hash<gameswf::StringPointer, gameswf::ASValue::Self, gameswf::string_pointer_hash_functor<gameswf::StringPointer>> **a1, int *a2, gameswf::ASValue::Self *a3)
+int gameswf::hash_gameswf_StringPointer_ga_2dbc64::add(gameswf::hash<gameswf::StringPointer, gameswf::ASValue::Self, gameswf::string_pointer_hash_functor<gameswf::StringPointer>> **a1, int *a2, const gameswf::ASValue::Self *a3)
 {
   gameswf::hash<gameswf::StringPointer, gameswf::ASValue::Self, gameswf::string_pointer_hash_functor<gameswf::StringPointer>> *v3;
   int v4;
@@ -3387,7 +3387,7 @@ gameswf::hash<gameswf::String::Self, gameswf::SharedDefEntry, gameswf::string_ha
 // Function: gameswf::hash_gameswf_String_gameswf_S_307bef::add  (binary VA: 0x10b1710)
 // Original: gameswf::hash<gameswf::String,gameswf::SharedDefEntry,gameswf::string_hash_functor<gameswf::String>>::add
 // ----------------------------------------------------------------------------
-gameswf::RefCounted::Self * gameswf::hash_gameswf_String_gameswf_S_307bef::add(gameswf::hash<gameswf::String::Self, gameswf::SharedDefEntry, gameswf::string_hash_functor<gameswf::String::Self>> **a1, gameswf::String::Self *a2, uint32_t *a3)
+gameswf::RefCounted::Self * gameswf::hash_gameswf_String_gameswf_S_307bef::add(gameswf::hash<gameswf::String::Self, gameswf::SharedDefEntry, gameswf::string_hash_functor<gameswf::String::Self>> **a1, const gameswf::String::Self *a2, uint32_t *a3)
 {
   gameswf::hash<gameswf::String::Self, gameswf::SharedDefEntry, gameswf::string_hash_functor<gameswf::String::Self>> *v3;
   int v4;
@@ -3551,7 +3551,7 @@ gameswf::RefCounted::Self * gameswf::hash_gameswf_String_gameswf_S_307bef::add(g
 // Function: gameswf::hash_gameswf_StringIPointer_g_5eef2f::add  (binary VA: 0x10b4df0)
 // Original: gameswf::hash<gameswf::StringIPointer,gameswf::ASValue,gameswf::string_pointer_hash_functor<gameswf::StringIPointer>>::add
 // ----------------------------------------------------------------------------
-int * gameswf::hash_gameswf_StringIPointer_g_5eef2f::add(gameswf::Self **a1, char **a2, gameswf::ASValue::Self *a3)
+int * gameswf::hash_gameswf_StringIPointer_g_5eef2f::add(gameswf::Self **a1, char **a2, const gameswf::ASValue::Self *a3)
 {
   gameswf::Self *v3;
   int v4;

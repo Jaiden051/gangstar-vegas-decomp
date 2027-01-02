@@ -110,7 +110,7 @@ int vox::ReverbHQ::SetParameters(vox::ReverbHQ::Self *self, vox::ReverbHQParamet
 // Function: vox::ReverbHQ::LoadParameterBank  (binary VA: 0xfccd80)
 // Original: vox::ReverbHQ::LoadParameterBank
 // ----------------------------------------------------------------------------
-int vox::ReverbHQ::LoadParameterBank(void ***self, char *a2)
+int vox::ReverbHQ::LoadParameterBank(void ***self, const char *a2)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t)>(&g4r_fccd80)((uint32_t)(uintptr_t)self, (uint32_t)(uintptr_t)a2);
 }

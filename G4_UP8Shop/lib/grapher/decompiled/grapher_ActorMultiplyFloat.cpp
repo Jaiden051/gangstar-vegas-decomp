@@ -97,7 +97,7 @@ int grapher::ActorMultiplyFloat::Init(grapher::ActorMultiplyFloat::Self *self)
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v27), (char *)&unk_1B15112, (int)(uintptr_t)(&v22) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v26), "A", (int)(uintptr_t)(&v22) + 1);
-  v17 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorMath.cpp"), 74);
+  v17 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorMath.cpp", 74);
   grapher::ActorVariable::Construct(v17, v26, 2, 0.0f);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v37), "A", (int)(uintptr_t)(&v22) + 2);
   grapher::ActorBase::AddProperty(self, 0, &v37, v17, 1, 1, v27, 1);
@@ -121,7 +121,7 @@ int grapher::ActorMultiplyFloat::Init(grapher::ActorMultiplyFloat::Self *self)
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v29), (char *)&unk_1B15112, (int)(uintptr_t)(&v23) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v28), "B", (int)(uintptr_t)(&v23));
-  v18 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorMath.cpp"), 75);
+  v18 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorMath.cpp", 75);
   grapher::ActorVariable::Construct(v18, v28, 2, 0.0f);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v38), "B", (int)(uintptr_t)(&v23) + 1);
   grapher::ActorBase::AddProperty(self, 1, &v38, v18, 1, 1, v29, 1);
@@ -145,7 +145,7 @@ int grapher::ActorMultiplyFloat::Init(grapher::ActorMultiplyFloat::Self *self)
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v31), "Result in FLOAT", (int)(uintptr_t)(&v24) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v30), "Float Result", (int)(uintptr_t)(&v23) + 3);
-  v19 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorMath.cpp"), 76);
+  v19 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorMath.cpp", 76);
   grapher::ActorVariable::Construct(v19, v30, 2, 0.0f);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v39), "Float Result", (int)(uintptr_t)(&v24));
   grapher::ActorBase::AddProperty(self, 2, &v39, v19, 1, 1, v31, 2);
@@ -169,7 +169,7 @@ int grapher::ActorMultiplyFloat::Init(grapher::ActorMultiplyFloat::Self *self)
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v33), "Result in INT", (int)(uintptr_t)(&v25));
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v32), "Int Result", (int)(uintptr_t)(&v24) + 2);
-  v20 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorMath.cpp"), 77);
+  v20 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorMath.cpp", 77);
   grapher::ActorVariable::Construct(v20, v32, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v40), "Int Result", (int)(uintptr_t)(&v24) + 3);
   grapher::ActorBase::AddProperty(self, 3, v40, v20, 1, 0, &v33, 2);

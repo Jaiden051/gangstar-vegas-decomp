@@ -6775,7 +6775,7 @@ void hkProcessFactory::Construct(hkProcessFactory::Self *self)
 // Function: hkProcessFactory::registerProcess  (binary VA: 0x18e4090)
 // Original: hkProcessFactory::registerProcess
 // ----------------------------------------------------------------------------
-int hkProcessFactory::registerProcess(int a1, char *a2, int a3)
+int hkProcessFactory::registerProcess(int a1, const char *a2, int a3)
 {
   return (int)reinterpret_cast<uint32_t (*)(uint32_t, uint32_t, uint32_t)>(&g4r_18e4090)((uint32_t)a1, (uint32_t)(uintptr_t)a2, (uint32_t)a3);
 }

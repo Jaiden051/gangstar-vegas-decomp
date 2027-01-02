@@ -270,7 +270,7 @@ public:
     static int setConnectivity(hkpConvexVerticesShape::Self *self, const hkpConvexVerticesConnectivity::Self *a2, int a3);
     static hkpConvexVerticesShape::Self * setPlaneEquations(hkpConvexVerticesShape::Self *self, const hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *a2);
     static void Construct(hkpConvexVerticesConnectivity::Self *a1, hkpConvexVerticesConnectivity::Self *a2, int a3);
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, hkpConvexVerticesShape::Self *>::value && std::is_same<A2, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>::value), int>::type = 0> static inline hkArrayUtil::Self * getOriginalVertices(A1 a1, A2 a2) { return hkpConvexVerticesShape::getOriginalVertices(g4_arg_cast<hkpConvexVerticesShape::Self *>(a1), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, hkpConvexVerticesShape::Self *>::value && g4_can_pass<A2, hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>::value), int>::type = 0> static inline hkArrayUtil::Self * getOriginalVertices(A1 a1, A2 a2) { return hkpConvexVerticesShape::getOriginalVertices(g4_arg_cast<hkpConvexVerticesShape::Self *>(a1), g4_arg_cast<hkArray<hkVector4f::Self, hkContainerHeapAllocator::Self> *>(a2)); }
     template <typename A1, typename A2, typename A3, typename A4> static inline int getSize(A1, A2, A3, A4) { return hkpConvexVerticesShape::getSize(); }
     static void (**Construct( int a1, int a2))(hkpConvexVerticesShape::Self * self);
 };
@@ -319,7 +319,7 @@ public:
     static void Destroy(hkpBvCompressedMeshShape::Self *self);
     static void Destroy_ea17e3390(hkpBvCompressedMeshShape::Self *self);
     static void (**ConstructLegacy(int a1, int a2))(::hkpBvCompressedMeshShape::Self *) __asm__("_ZN24hkpBvCompressedMeshShape24hkpBvCompressedMeshShapeEii");
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, int>::value), int>::type = 0> static inline auto ConstructLegacy(A1 a1, A2 a2) -> void (**)( ::hkpBvCompressedMeshShape::Self * ) { return ConstructLegacy(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline auto ConstructLegacy(A1 a1, A2 a2) -> void (**)( ::hkpBvCompressedMeshShape::Self * ) { return ConstructLegacy(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 };
 
 // hkpBvCompressedMeshShapeCinfo (32A-1: sizeof=40, dsize=40, align=4; _ZTV29hkpBvCompressedMeshShapeCinfo @ 0x20a12c0, 64B, 14 slots)
@@ -791,8 +791,8 @@ public:
     static hkpMeshShape::Self * setScaling(hkpMeshShape::Self *self, const hkVector4f::Self *a2);
     static void assertSubpartValidity();
     static void (**Construct(int a1, int a2))(hkpMeshShape::Self * self);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, hkpMeshShape::Self *>::value && std::is_same<A2, float>::value && std::is_same<A3, int>::value), int>::type = 0> static inline void Construct(A1 a1, A2 a2, A3 a3) { hkpMeshShape::Construct(g4_arg_cast<hkpMeshShape::Self *>(a1), g4_arg_cast<float>(a2), g4_arg_cast<int>(a3)); }
-    template <typename A1, typename A2, typename std::enable_if<!(std::is_same<A1, int>::value && std::is_same<A2, int>::value), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) -> void (**)( hkpMeshShape::Self * self ) { return hkpMeshShape::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
+    template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, hkpMeshShape::Self *>::value && g4_can_pass<A2, float>::value && g4_can_pass<A3, int>::value), int>::type = 0> static inline void Construct(A1 a1, A2 a2, A3 a3) { hkpMeshShape::Construct(g4_arg_cast<hkpMeshShape::Self *>(a1), g4_arg_cast<float>(a2), g4_arg_cast<int>(a3)); }
+    template <typename A1, typename A2, typename std::enable_if<!(g4_can_pass<A1, int>::value && g4_can_pass<A2, int>::value), int>::type = 0> static inline auto Construct(A1 a1, A2 a2) -> void (**)( hkpMeshShape::Self * self ) { return hkpMeshShape::Construct(g4_arg_cast<int>(a1), g4_arg_cast<int>(a2)); }
 };
 
 // hkpExtendedMeshShape (32A-1: sizeof=240, dsize=240, x86_align=16 (Phase2 align=4); _ZTV20hkpExtendedMeshShape @ 0x209b580, 164B, 37 slots)

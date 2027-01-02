@@ -5,7 +5,7 @@
 // Function: vox::JsonObject::opIndex  (binary VA: 0x1040e40)
 // Original: vox::JsonObject::operator[]
 // ----------------------------------------------------------------------------
-int vox::JsonObject::opIndex(vox::JsonObject::Self *self, char *s2)
+int vox::JsonObject::opIndex(vox::JsonObject::Self *self, const char *s2)
 {
   int i;
 

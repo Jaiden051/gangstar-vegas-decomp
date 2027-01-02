@@ -137,7 +137,7 @@ int glwebtools::SecureString::Set(int a1, int a2, int a3, int a4)
 // Function: glwebtools::SecureString::Set  (binary VA: 0x13e67c0)
 // Original: glwebtools::SecureString::Set
 // ----------------------------------------------------------------------------
-int glwebtools::SecureString::Set(unsigned int (*self)[2], char *a2, unsigned int a3)
+int glwebtools::SecureString::Set(unsigned int (*self)[2], const char *a2, unsigned int a3)
 {
   void *v3;
   int result;

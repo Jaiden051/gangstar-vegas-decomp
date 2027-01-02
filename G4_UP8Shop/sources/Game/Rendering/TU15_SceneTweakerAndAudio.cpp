@@ -40151,10 +40151,10 @@ uint32_t * sub_8B79A0(void *a1_raw)
 // Function: sub_8B7A30  (binary VA: 0x8b7a30)
 // Original: sub_8B7A30
 // ----------------------------------------------------------------------------
-int sub_8B7A30(int a1, char *a2, int a3, int a4)
+int sub_8B7A30(int a1, const char *a2, int a3, int a4)
 {
   uint32_t *v4;
-  char *v5;
+  const char *v5;
   union {
     alignas(16) uint8_t _g4_raw[12];
     struct { uint8_t _p[7]; uint8_t _m[4]; } _s0;
@@ -40220,7 +40220,7 @@ int sub_8B7B60(int a1, char *a2, int a3, int a4)
 // Function: g4_std::basic_string_char_char_traits_char_SA_77cf59::append  (binary VA: 0x8b7c10)
 // Original: std::basic_string<char,std::char_traits<char>,glitch::core::SAllocator<char,(glitch::memory::E_MEMORY_HINT)0>>::append
 // ----------------------------------------------------------------------------
-std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> * g4_std::basic_string_char_char_traits_char_SA_77cf59::append(std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *self, char *s)
+std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> * g4_std::basic_string_char_char_traits_char_SA_77cf59::append(std::basic_string<char, std::char_traits<char>, glitch::core::SAllocator<char, (glitch::memory::E_MEMORY_HINT)0>> *self, const char *s)
 {
   const char *src;
   unsigned int n;
@@ -40757,7 +40757,7 @@ int sub_8B8B60(int a1, const char *a2, int a3)
 // Function: sub_8B8D00  (binary VA: 0x8b8d00)
 // Original: sub_8B8D00
 // ----------------------------------------------------------------------------
-void sub_8B8D00(uint32_t *a1, int a2, char *a3, char *a4)
+void sub_8B8D00(uint32_t *a1, int a2, const char *a3, const char *a4)
 {
   int v4;
   int v5;
@@ -40765,7 +40765,7 @@ void sub_8B8D00(uint32_t *a1, int a2, char *a3, char *a4)
   uint32_t *v7;
   char *v8;
   int v9;
-  char *v10;
+  const char *v10;
   int v11;
   size_t v12;
   char *v13;

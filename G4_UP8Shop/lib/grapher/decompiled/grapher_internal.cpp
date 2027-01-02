@@ -71,7 +71,7 @@ long double grapher::ActorBase::GetFromVar_double_id_76447b(grapher::ActorBase::
     if ( v16 == -1 )
     {
       v38 = 0;
-      v23 = (grapher::HolderT<int> *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
+      v23 = (grapher::HolderT<int> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
       *(uint32_t *)v23 = (uint32_t)(uintptr_t)(&off_205C508);
       grapher::HolderT_int_id_fe4c74::From(v23, &v38);
       G4_VCALL<void>(v23, 16, v42);
@@ -95,7 +95,7 @@ long double grapher::ActorBase::GetFromVar_double_id_76447b(grapher::ActorBase::
         v17 = v18;
       }
       v39 = lrand48() % (v19 - v17 + 1) + v17;
-      v20 = (grapher::HolderT<int> *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
+      v20 = (grapher::HolderT<int> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
       *(uint32_t *)v20 = (uint32_t)(uintptr_t)(&off_205C508);
       grapher::HolderT_int_id_fe4c74::From(v20, &v39);
       G4_VCALL<void>(v20, 16, v42);
@@ -153,7 +153,7 @@ long double grapher::ActorBase::GetFromVar_double_id_76447b(grapher::ActorBase::
   if ( v10 == -1 )
   {
     v40 = -1;
-    v24 = (grapher::HolderT<int> *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
+    v24 = (grapher::HolderT<int> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
     *(uint32_t *)v24 = (uint32_t)(uintptr_t)(&off_205C508);
     grapher::HolderT_int_id_fe4c74::From(v24, &v40);
     G4_VCALL<void>(v24, 16, v42);
@@ -175,7 +175,7 @@ LABEL_43:
     __cxa_atexit((void (*)(void *))grapher::DebugConstants::Destroy, &unk_20D6760, &unk_20D1280);
   }
   Constant = grapher::DebugConstants::GetConstant(&unk_20D6760, v37, v36);
-  v11 = (grapher::HolderT<int> *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
+  v11 = (grapher::HolderT<int> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
   *(uint32_t *)v11 = (uint32_t)(uintptr_t)(&off_205C508);
   grapher::HolderT_int_id_fe4c74::From(v11, &Constant);
   G4_VCALL<void>(v11, 16, v42);
@@ -580,7 +580,7 @@ uint32_t * sub_13B44D0(uint32_t *a1, int a2, int a3, int a4, uint32_t *a5)
   v19 = v5;
   if ( a3 == 0 && a4 != v5 )
     v20 = (int32_t)(*a5) < (int32_t)*(uint32_t *)(a4 + 16);
-  v6 = gll_operator_new(0x20u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+  v6 = gll_operator_new(0x20u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
   v7 = (uint32_t *)v6;
   if ( v6 != -16 )
   {
@@ -594,7 +594,7 @@ uint32_t * sub_13B44D0(uint32_t *a1, int a2, int a3, int a4, uint32_t *a5)
     if ( -1431655765 * v9 != 0 )
     {
       v14 = 4 * v9;
-      v15 = gll_operator_new(4 * v9, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+      v15 = gll_operator_new(4 * v9, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
       v8 = v14;
     }
     v10 = (uint32_t *)v15;
@@ -685,7 +685,7 @@ LABEL_14:
     v11 = 1;
     if ( v20 != v19 )
       v11 = (int32_t)v19[4] > v6;
-    v12 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+    v12 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
     if ( v12 != -16 )
     {
       v13 = *a3;
@@ -705,7 +705,7 @@ LABEL_12:
     if ( v20 != v4 )
       v14 = *a3 < (int32_t)v4[4];
     v17 = v14;
-    v15 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+    v15 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
     if ( v15 != -16 )
     {
       v16 = *a3;
@@ -787,7 +787,7 @@ LABEL_14:
     v11 = 1;
     if ( v19 != v17 )
       v11 = (int32_t)v17[4] > v6;
-    v12 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+    v12 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
     v13 = v12;
     if ( v12 != -16 )
     {
@@ -806,7 +806,7 @@ LABEL_12:
     v18 = 1;
     if ( v19 != v4 )
       v18 = *a3 < (int32_t)v4[4];
-    v14 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+    v14 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
     v15 = v14;
     if ( v14 != -16 )
     {
@@ -896,7 +896,7 @@ LABEL_14:
     v26 = 1;
     if ( v23 != v22 )
       v26 = v6 < (int32_t)v22[4];
-    v11 = gll_operator_new(0x20u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+    v11 = gll_operator_new(0x20u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
     v12 = (uint32_t *)v11;
     if ( v11 != -16 )
     {
@@ -911,7 +911,7 @@ LABEL_14:
       if ( -1431655765 * v15 != 0 )
       {
         v19 = 4 * v15;
-        v24 = gll_operator_new(4 * v15, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+        v24 = gll_operator_new(4 * v15, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
         v13 = v19;
       }
       v12[5] = v24;
@@ -1032,7 +1032,7 @@ int * sub_13B4C20(int *a1, uint32_t *a2, uint32_t *a3, int *a4)
       if ( (int32_t)v16[4] < *a4 )
       {
         v62 = a3 == v16;
-        v8 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+        v8 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
         v9 = a2;
         if ( v8 != -16 )
         {
@@ -1071,7 +1071,7 @@ LABEL_18:
       if ( a3[3] != 0 )
       {
         v54 = v12;
-        v13 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+        v13 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
         v5 = v13;
         v14 = v47;
         if ( v13 != -16 )
@@ -1091,7 +1091,7 @@ LABEL_17:
         goto LABEL_18;
       }
 LABEL_42:
-      v8 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+      v8 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
       v9 = v47;
       if ( v8 != -16 )
       {
@@ -1121,7 +1121,7 @@ LABEL_21:
     {
 LABEL_6:
       v45 = v4;
-      v8 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+      v8 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
       v9 = v45;
       if ( v8 != -16 )
       {
@@ -1141,7 +1141,7 @@ LABEL_9:
       return a1;
     }
     v55 = v7;
-    v24 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+    v24 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
     v5 = v24;
     v14 = a2;
     if ( v24 != -16 )
@@ -1193,7 +1193,7 @@ LABEL_9:
       v31 = v6 < (int32_t)v17[4];
     v57 = v31;
     v53 = v4;
-    v27 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+    v27 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
     v28 = v53;
     v30 = v57;
     if ( v27 != -16 )
@@ -1218,7 +1218,7 @@ LABEL_30:
     if ( v59 != v17 )
       v63 = v6 < (int32_t)v17[4];
     v51 = v4;
-    v27 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+    v27 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
     v28 = v51;
     if ( v27 != -16 )
     {
@@ -1347,7 +1347,7 @@ LABEL_29:
         goto LABEL_17;
       }
       v49 = (uint32_t *)((char *)self + 4) == v15;
-      v16 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+      v16 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
       v17 = (char *)self + 4;
       v18 = v16 + 20;
       if ( v16 != -16 )
@@ -1376,7 +1376,7 @@ LABEL_29:
           {
             if ( *(uint32_t *)(v7 + 12) == 0 )
             {
-              v20 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+              v20 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
               v21 = (char *)self + 4;
               v22 = v20 + 20;
               if ( v20 != -16 )
@@ -1392,7 +1392,7 @@ LABEL_29:
               result = v40;
               goto LABEL_17;
             }
-            v8 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+            v8 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
             v9 = (char *)self + 4;
             if ( v8 != -16 )
             {
@@ -1412,7 +1412,7 @@ LABEL_29:
         }
 LABEL_24:
         v33 = v6;
-        v12 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+        v12 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
         v13 = v33;
         v14 = v12 + 20;
         if ( v12 != -16 )
@@ -1444,7 +1444,7 @@ LABEL_24:
         }
         if ( v4[3] == 0 )
         {
-          v8 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+          v8 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
           v23 = (char *)self + 4;
           if ( v8 != -16 )
           {
@@ -1468,7 +1468,7 @@ LABEL_16:
         goto LABEL_24;
       }
       v45 = entry.key < (int32_t)v4[4];
-      v24 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+      v24 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
       v25 = (char *)self + 4;
       v18 = v24 + 20;
       if ( v24 != -16 )
@@ -2843,7 +2843,7 @@ int g4_std::vector_grapher_ActorInputEvent_bd5a31::M_insert_aux(int *a1, void (*
     v14 = -1431655765 * (a2 - (void (***)(size_t))v10);
   }
   v25 = v14;
-  v27 = gll_operator_new(v30, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+  v27 = gll_operator_new(v30, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
   v29 = v27 + 12;
   v14 = v25;
 LABEL_12:
@@ -2972,7 +2972,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_72637e::M_copy(int a1, uint3
   int *v51;
   uint32_t *v52;
 
-  v52 = (uint32_t *)gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+  v52 = (uint32_t *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
   if ( v52 != (uint32_t *)-16 )
   {
     g4_std::string::construct_copy(v52 + 4, a2 + 4);
@@ -2986,7 +2986,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_72637e::M_copy(int a1, uint3
   v4 = (uint32_t *)a2[3];
   if ( v4 != nullptr )
   {
-    v48 = (uint32_t *)gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+    v48 = (uint32_t *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
     if ( v48 != (uint32_t *)-16 )
     {
       g4_std::string::construct_copy(v48 + 4, v4 + 4);
@@ -3007,7 +3007,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_72637e::M_copy(int a1, uint3
     {
       for ( i = v48; ; i = v40 )
       {
-        v7 = gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+        v7 = gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
         v40 = (uint32_t *)v7;
         if ( v7 != -16 )
         {
@@ -3024,7 +3024,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_72637e::M_copy(int a1, uint3
         v10 = (uint32_t *)v46[3];
         if ( v10 != nullptr )
         {
-          v43 = (uint32_t *)gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+          v43 = (uint32_t *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
           if ( v43 != (uint32_t *)-16 )
           {
             g4_std::string::construct_copy(v43 + 4, v10 + 4);
@@ -3046,7 +3046,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_72637e::M_copy(int a1, uint3
           {
             while ( 1 )
             {
-              v14 = (uint32_t *)gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+              v14 = (uint32_t *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
               if ( v14 != (uint32_t *)-16 )
               {
                 g4_std::string::construct_copy(v14 + 4, v12 + 4);
@@ -3087,7 +3087,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_72637e::M_copy(int a1, uint3
   {
     while ( 1 )
     {
-      v49 = (uint32_t *)gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+      v49 = (uint32_t *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
       if ( v49 != (uint32_t *)-16 )
       {
         g4_std::string::construct_copy(v49 + 4, v51 + 4);
@@ -3102,7 +3102,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_72637e::M_copy(int a1, uint3
       v41 = (uint32_t *)v51[3];
       if ( v41 != nullptr )
       {
-        v19 = gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+        v19 = gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
         v50 = (uint32_t *)v19;
         if ( v19 != -16 )
         {
@@ -3117,7 +3117,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_72637e::M_copy(int a1, uint3
         v21 = (uint32_t *)v41[3];
         if ( v21 != nullptr )
         {
-          v44 = (uint32_t *)gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+          v44 = (uint32_t *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
           if ( v44 != (uint32_t *)-16 )
           {
             g4_std::string::construct_copy(v44 + 4, v21 + 4);
@@ -3139,7 +3139,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_72637e::M_copy(int a1, uint3
           {
             while ( 1 )
             {
-              v25 = (uint32_t *)gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+              v25 = (uint32_t *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
               if ( v25 != (uint32_t *)-16 )
               {
                 g4_std::string::construct_copy(v25 + 4, v23 + 4);
@@ -3172,7 +3172,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_72637e::M_copy(int a1, uint3
         {
           while ( 1 )
           {
-            v29 = gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+            v29 = gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
             v42 = (uint32_t *)v29;
             if ( v29 != -16 )
             {
@@ -3189,7 +3189,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_72637e::M_copy(int a1, uint3
             v32 = (uint32_t *)v47[3];
             if ( v32 != nullptr )
             {
-              v45 = (uint32_t *)gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+              v45 = (uint32_t *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
               if ( v45 != (uint32_t *)-16 )
               {
                 g4_std::string::construct_copy(v45 + 4, v32 + 4);
@@ -3211,7 +3211,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_72637e::M_copy(int a1, uint3
               {
                 while ( 1 )
                 {
-                  v36 = (uint32_t *)gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+                  v36 = (uint32_t *)gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
                   if ( v36 != (uint32_t *)-16 )
                   {
                     g4_std::string::construct_copy(v36 + 4, v34 + 4);
@@ -3328,7 +3328,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_b7b5a6::M_copy(int a1, uint3
   uint32_t *v68;
   uint32_t *v69;
 
-  v68 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+  v68 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
   if ( v68 != (uint32_t *)-16 )
   {
     g4_std::string::construct_copy(v68 + 4, a2 + 4);
@@ -3341,7 +3341,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_b7b5a6::M_copy(int a1, uint3
   v55 = (uint32_t *)a2[3];
   if ( v55 != nullptr )
   {
-    v3 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+    v3 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
     v52 = (uint32_t *)v3;
     if ( v3 != -16 )
     {
@@ -3356,7 +3356,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_b7b5a6::M_copy(int a1, uint3
     v5 = (int *)v55[3];
     if ( v5 != nullptr )
     {
-      v6 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+      v6 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
       if ( v6 != (uint32_t *)-16 )
       {
         g4_std::string::construct_copy(v6 + 4, v5 + 4);
@@ -3379,7 +3379,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_b7b5a6::M_copy(int a1, uint3
         v59 = v6;
         while ( 1 )
         {
-          v10 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+          v10 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
           if ( v10 != (uint32_t *)-16 )
           {
             g4_std::string::construct_copy(v10 + 4, v9 + 4);
@@ -3413,7 +3413,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_b7b5a6::M_copy(int a1, uint3
     {
       while ( 1 )
       {
-        v56 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+        v56 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
         if ( v56 != (uint32_t *)-16 )
         {
           g4_std::string::construct_copy(v56 + 4, v62 + 4);
@@ -3429,7 +3429,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_b7b5a6::M_copy(int a1, uint3
         v16 = (uint32_t *)v62[3];
         if ( v16 != nullptr )
         {
-          v60 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+          v60 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
           if ( v60 != (uint32_t *)-16 )
           {
             g4_std::string::construct_copy(v60 + 4, v16 + 4);
@@ -3451,7 +3451,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_b7b5a6::M_copy(int a1, uint3
           {
             while ( 1 )
             {
-              v20 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+              v20 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
               if ( v20 != (uint32_t *)-16 )
               {
                 g4_std::string::construct_copy(v20 + 4, v18 + 4);
@@ -3492,7 +3492,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_b7b5a6::M_copy(int a1, uint3
   {
     while ( 1 )
     {
-      v66 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+      v66 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
       if ( v66 != (uint32_t *)-16 )
       {
         g4_std::string::construct_copy(v66 + 4, v67 + 4);
@@ -3507,7 +3507,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_b7b5a6::M_copy(int a1, uint3
       v57 = (uint32_t *)v67[3];
       if ( v57 != nullptr )
       {
-        v25 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+        v25 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
         v69 = (uint32_t *)v25;
         if ( v25 != -16 )
         {
@@ -3522,7 +3522,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_b7b5a6::M_copy(int a1, uint3
         v27 = (uint32_t *)v57[3];
         if ( v27 != nullptr )
         {
-          v53 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+          v53 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
           if ( v53 != (uint32_t *)-16 )
           {
             g4_std::string::construct_copy(v53 + 4, v27 + 4);
@@ -3544,7 +3544,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_b7b5a6::M_copy(int a1, uint3
           {
             while ( 1 )
             {
-              v31 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+              v31 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
               if ( v31 != (uint32_t *)-16 )
               {
                 g4_std::string::construct_copy(v31 + 4, v29 + 4);
@@ -3577,7 +3577,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_b7b5a6::M_copy(int a1, uint3
         {
           while ( 1 )
           {
-            v35 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+            v35 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
             v63 = (uint32_t *)v35;
             if ( v35 != -16 )
             {
@@ -3594,7 +3594,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_b7b5a6::M_copy(int a1, uint3
             v38 = (uint32_t *)v65[3];
             if ( v38 != nullptr )
             {
-              v64 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+              v64 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
               if ( v64 != (uint32_t *)-16 )
               {
                 g4_std::string::construct_copy(v64 + 4, v38 + 4);
@@ -3615,7 +3615,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_b7b5a6::M_copy(int a1, uint3
               {
                 for ( i = v64; ; i = v54 )
                 {
-                  v41 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+                  v41 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
                   v54 = (uint32_t *)v41;
                   if ( v41 != -16 )
                   {
@@ -3632,7 +3632,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_b7b5a6::M_copy(int a1, uint3
                   v44 = (uint32_t *)v61[3];
                   if ( v44 != nullptr )
                   {
-                    v58 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+                    v58 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
                     if ( v58 != (uint32_t *)-16 )
                     {
                       g4_std::string::construct_copy(v58 + 4, v44 + 4);
@@ -3656,7 +3656,7 @@ uint32_t * g4_std::Rb_tree_string_pair_string_const_b7b5a6::M_copy(int a1, uint3
                       {
                         v48 = (uint32_t *)gll_operator_new(
                                           0x18u,
-                                          (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"),
+                                          "../../../../../lib/grapher/inc/grapher/../config.h",
                                           146);
                         if ( v48 != (uint32_t *)-16 )
                         {
@@ -3797,7 +3797,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_bool_19bdda::M_copy(int a1, int *a
   uint32_t *v83;
   uint32_t *v84;
 
-  v83 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+  v83 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
   if ( v83 != (uint32_t *)-16 )
   {
     v3 = a2[5];
@@ -3812,7 +3812,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_bool_19bdda::M_copy(int a1, int *a
   v70 = (uint32_t *)a2[3];
   if ( v70 != nullptr )
   {
-    v67 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+    v67 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
     if ( v67 != (uint32_t *)-16 )
     {
       v5 = v70[5];
@@ -3828,7 +3828,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_bool_19bdda::M_copy(int a1, int *a
     v8 = (int *)v70[3];
     if ( v8 != nullptr )
     {
-      v9 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+      v9 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
       if ( v9 != (uint32_t *)-16 )
       {
         v10 = v8[4];
@@ -3852,7 +3852,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_bool_19bdda::M_copy(int a1, int *a
         v74 = v9;
         while ( 1 )
         {
-          v14 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+          v14 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
           if ( v14 != (uint32_t *)-16 )
           {
             v15 = v13[4];
@@ -3887,7 +3887,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_bool_19bdda::M_copy(int a1, int *a
     {
       while ( 1 )
       {
-        v71 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+        v71 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
         if ( v71 != (uint32_t *)-16 )
         {
           v19 = v77[5];
@@ -3903,7 +3903,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_bool_19bdda::M_copy(int a1, int *a
         v21 = (uint32_t *)v77[3];
         if ( v21 != nullptr )
         {
-          v22 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+          v22 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
           v75 = v22;
           if ( v22 != (uint32_t *)-16 )
           {
@@ -3927,7 +3927,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_bool_19bdda::M_copy(int a1, int *a
           {
             while ( 1 )
             {
-              v27 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+              v27 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
               if ( v27 != (uint32_t *)-16 )
               {
                 v28 = v25[4];
@@ -3968,7 +3968,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_bool_19bdda::M_copy(int a1, int *a
   {
     while ( 1 )
     {
-      v81 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+      v81 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
       if ( v81 != (uint32_t *)-16 )
       {
         v32 = v82[5];
@@ -3984,7 +3984,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_bool_19bdda::M_copy(int a1, int *a
       v72 = (int *)v82[3];
       if ( v72 != nullptr )
       {
-        v84 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+        v84 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
         if ( v84 != (uint32_t *)-16 )
         {
           v34 = v72[5];
@@ -3999,7 +3999,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_bool_19bdda::M_copy(int a1, int *a
         v36 = (uint32_t *)v72[3];
         if ( v36 != nullptr )
         {
-          v37 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+          v37 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
           v68 = v37;
           if ( v37 != (uint32_t *)-16 )
           {
@@ -4023,7 +4023,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_bool_19bdda::M_copy(int a1, int *a
           {
             while ( 1 )
             {
-              v42 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+              v42 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
               if ( v42 != (uint32_t *)-16 )
               {
                 v43 = v40[4];
@@ -4056,7 +4056,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_bool_19bdda::M_copy(int a1, int *a
         {
           while ( 1 )
           {
-            v78 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+            v78 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
             if ( v78 != (uint32_t *)-16 )
             {
               v47 = v80[5];
@@ -4072,7 +4072,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_bool_19bdda::M_copy(int a1, int *a
             v49 = (uint32_t *)v80[3];
             if ( v49 != nullptr )
             {
-              v50 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+              v50 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
               v79 = v50;
               if ( v50 != (uint32_t *)-16 )
               {
@@ -4095,7 +4095,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_bool_19bdda::M_copy(int a1, int *a
               {
                 for ( i = v79; ; i = v69 )
                 {
-                  v69 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+                  v69 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
                   if ( v69 != (uint32_t *)-16 )
                   {
                     v54 = v76[5];
@@ -4111,7 +4111,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_bool_19bdda::M_copy(int a1, int *a
                   v56 = (uint32_t *)v76[3];
                   if ( v56 != nullptr )
                   {
-                    v57 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+                    v57 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
                     v73 = v57;
                     if ( v57 != (uint32_t *)-16 )
                     {
@@ -4137,7 +4137,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_bool_19bdda::M_copy(int a1, int *a
                       {
                         v62 = (uint32_t *)gll_operator_new(
                                           0x18u,
-                                          (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"),
+                                          "../../../../../lib/grapher/inc/grapher/../config.h",
                                           146);
                         if ( v62 != (uint32_t *)-16 )
                         {
@@ -4267,7 +4267,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_strin_7f7a4b::M_copy(int a1, uint3
   uint32_t *v73;
   uint32_t *v74;
 
-  v73 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+  v73 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
   if ( v73 != (uint32_t *)-16 )
   {
     v73[4] = a2[4];
@@ -4280,7 +4280,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_strin_7f7a4b::M_copy(int a1, uint3
   v60 = (uint32_t *)a2[3];
   if ( v60 != nullptr )
   {
-    v57 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+    v57 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
     if ( v57 != (uint32_t *)-16 )
     {
       v57[4] = v60[4];
@@ -4294,7 +4294,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_strin_7f7a4b::M_copy(int a1, uint3
     v4 = (int *)v60[3];
     if ( v4 != nullptr )
     {
-      v5 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+      v5 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
       v6 = (uint32_t *)v5;
       if ( v5 != -16 )
       {
@@ -4318,7 +4318,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_strin_7f7a4b::M_copy(int a1, uint3
         v64 = v6;
         while ( 1 )
         {
-          v10 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+          v10 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
           v11 = (uint32_t *)v10;
           if ( v10 != -16 )
           {
@@ -4353,7 +4353,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_strin_7f7a4b::M_copy(int a1, uint3
     {
       while ( 1 )
       {
-        v61 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+        v61 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
         if ( v61 != (uint32_t *)-16 )
         {
           v61[4] = v67[4];
@@ -4369,7 +4369,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_strin_7f7a4b::M_copy(int a1, uint3
         v17 = (uint32_t *)v67[3];
         if ( v17 != nullptr )
         {
-          v18 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+          v18 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
           v65 = (uint32_t *)v18;
           if ( v18 != -16 )
           {
@@ -4392,7 +4392,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_strin_7f7a4b::M_copy(int a1, uint3
           {
             while ( 1 )
             {
-              v22 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+              v22 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
               v23 = (uint32_t *)v22;
               if ( v22 != -16 )
               {
@@ -4434,7 +4434,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_strin_7f7a4b::M_copy(int a1, uint3
   {
     while ( 1 )
     {
-      v71 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+      v71 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
       if ( v71 != (uint32_t *)-16 )
       {
         v71[4] = v72[4];
@@ -4449,7 +4449,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_strin_7f7a4b::M_copy(int a1, uint3
       v62 = (uint32_t *)v72[3];
       if ( v62 != nullptr )
       {
-        v74 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+        v74 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
         if ( v74 != (uint32_t *)-16 )
         {
           v74[4] = v62[4];
@@ -4463,7 +4463,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_strin_7f7a4b::M_copy(int a1, uint3
         v29 = (uint32_t *)v62[3];
         if ( v29 != nullptr )
         {
-          v30 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+          v30 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
           v58 = (uint32_t *)v30;
           if ( v30 != -16 )
           {
@@ -4486,7 +4486,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_strin_7f7a4b::M_copy(int a1, uint3
           {
             while ( 1 )
             {
-              v34 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+              v34 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
               v35 = (uint32_t *)v34;
               if ( v34 != -16 )
               {
@@ -4520,7 +4520,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_strin_7f7a4b::M_copy(int a1, uint3
         {
           while ( 1 )
           {
-            v68 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+            v68 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
             if ( v68 != (uint32_t *)-16 )
             {
               v68[4] = v70[4];
@@ -4536,7 +4536,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_strin_7f7a4b::M_copy(int a1, uint3
             v41 = (uint32_t *)v70[3];
             if ( v41 != nullptr )
             {
-              v42 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+              v42 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
               v69 = (uint32_t *)v42;
               if ( v42 != -16 )
               {
@@ -4558,7 +4558,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_strin_7f7a4b::M_copy(int a1, uint3
               {
                 for ( i = v69; ; i = v59 )
                 {
-                  v59 = (uint32_t *)gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+                  v59 = (uint32_t *)gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
                   if ( v59 != (uint32_t *)-16 )
                   {
                     v59[4] = v66[4];
@@ -4574,7 +4574,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_strin_7f7a4b::M_copy(int a1, uint3
                   v47 = (uint32_t *)v66[3];
                   if ( v47 != nullptr )
                   {
-                    v48 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+                    v48 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
                     v63 = (uint32_t *)v48;
                     if ( v48 != -16 )
                     {
@@ -4597,7 +4597,7 @@ uint32_t * g4_std::Rb_tree_int_pair_int_const_strin_7f7a4b::M_copy(int a1, uint3
                     {
                       while ( 1 )
                       {
-                        v52 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+                        v52 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
                         v53 = (uint32_t *)v52;
                         if ( v52 != -16 )
                         {
@@ -4745,7 +4745,7 @@ void g4_std::vector_grapher_ActorProperty_gr_41e2c5::M_fill_insert(int *a1, char
       v29 = 4 * v8;
     }
     v42 = v9;
-    v49 = gll_operator_new(v29, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+    v49 = gll_operator_new(v29, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
     v9 = v42;
     v10 = v49;
 LABEL_10:
@@ -4977,7 +4977,7 @@ int * g4_std::Rb_tree_string_pair_string_const_72637e::M_insert(int *a1, int a2,
       v11 = v10;
     v5 = v11 >> 31;
   }
-  v6 = gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+  v6 = gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
   if ( v6 != -16 )
   {
     v12 = v6;
@@ -5112,7 +5112,7 @@ LABEL_12:
           v22 = v21;
         v28 = v22 >> 31;
       }
-      v23 = gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+      v23 = gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
       if ( v23 != -16 )
       {
         g4_std::string::construct_copy(v23 + 16, a3);
@@ -5200,7 +5200,7 @@ int * g4_std::Rb_tree_string_pair_string_const_72637e::M_insert_unique(int *a1, 
             v23 = v22;
           v21 = v23 >> 31;
         }
-        v24 = gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+        v24 = gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
         if ( v24 != -16 )
         {
           g4_std::string::construct_copy(v24 + 16, a4);
@@ -5266,7 +5266,7 @@ LABEL_37:
         goto LABEL_37;
       if ( *(uint32_t *)(a3 + 12) != 0 )
       {
-        v11 = gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+        v11 = gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
         if ( v11 != -16 )
         {
           g4_std::string::construct_copy(v11 + 16, a4);
@@ -5303,7 +5303,7 @@ LABEL_37:
       {
         if ( *(uint32_t *)(v34 + 12) != 0 )
         {
-          v11 = gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+          v11 = gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
           if ( v11 != -16 )
           {
             g4_std::string::construct_copy(v11 + 16, a4);
@@ -5324,7 +5324,7 @@ LABEL_17:
             v25 = v26;
           v21 = v25 >> 31;
         }
-        v24 = gll_operator_new(0x1Cu, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+        v24 = gll_operator_new(0x1Cu, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
         if ( v24 != -16 )
         {
           g4_std::string::construct_copy(v24 + 16, a4);
@@ -5498,7 +5498,7 @@ int * g4_std::Rb_tree_string_pair_string_const_b7b5a6::M_insert(int *a1, int a2,
       v11 = v10;
     v5 = v11 >> 31;
   }
-  v6 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+  v6 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
   if ( v6 != -16 )
   {
     v12 = v6;
@@ -5633,7 +5633,7 @@ LABEL_12:
           v22 = v21;
         v28 = v22 >> 31;
       }
-      v23 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+      v23 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
       if ( v23 != -16 )
       {
         g4_std::string::construct_copy(v23 + 16, a3);
@@ -5721,7 +5721,7 @@ int * g4_std::Rb_tree_string_pair_string_const_b7b5a6::M_insert_unique(int *a1, 
             v23 = v22;
           v21 = v23 >> 31;
         }
-        v24 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+        v24 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
         if ( v24 != -16 )
         {
           g4_std::string::construct_copy(v24 + 16, a4);
@@ -5787,7 +5787,7 @@ LABEL_37:
         goto LABEL_37;
       if ( *(uint32_t *)(a3 + 12) != 0 )
       {
-        v11 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+        v11 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
         if ( v11 != -16 )
         {
           g4_std::string::construct_copy(v11 + 16, a4);
@@ -5824,7 +5824,7 @@ LABEL_37:
       {
         if ( *(uint32_t *)(v34 + 12) != 0 )
         {
-          v11 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+          v11 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
           if ( v11 != -16 )
           {
             g4_std::string::construct_copy(v11 + 16, a4);
@@ -5845,7 +5845,7 @@ LABEL_17:
             v25 = v26;
           v21 = v25 >> 31;
         }
-        v24 = gll_operator_new(0x18u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/../config.h"), 146);
+        v24 = gll_operator_new(0x18u, "../../../../../lib/grapher/inc/grapher/../config.h", 146);
         if ( v24 != -16 )
         {
           g4_std::string::construct_copy(v24 + 16, a4);
@@ -6252,7 +6252,7 @@ uint32_t * sub_13C1580(uint32_t *a1, grapher::ActorVariable::Self *a2)
     if ( v11 == -1 )
     {
       v34[0] = 0;
-      v20 = (grapher::HolderT<int> *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
+      v20 = (grapher::HolderT<int> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
       *(uint32_t *)v20 = (uint32_t)(uintptr_t)(&off_205C508);
       v29 = v20;
       grapher::HolderT_int_id_fe4c74::From(v20, v34);
@@ -6277,7 +6277,7 @@ uint32_t * sub_13C1580(uint32_t *a1, grapher::ActorVariable::Self *a2)
         v13 = v12;
       }
       v33 = lrand48() % (v14 - v13 + 1) + v13;
-      v15 = (grapher::HolderT<int> *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 102);
+      v15 = (grapher::HolderT<int> *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 102);
       *(uint32_t *)v15 = (uint32_t)(uintptr_t)(&off_205C508);
       v28 = v15;
       grapher::HolderT_int_id_fe4c74::From(v15, &v33);
@@ -6331,7 +6331,7 @@ uint32_t * sub_13C1580(uint32_t *a1, grapher::ActorVariable::Self *a2)
       G4_VCALL<void>(v7, 32, v32);
       G4_VCALL<void>(v24, 44);
     }
-    v8 = (uint32_t *)gll_operator_new(8u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/Any.h"), 104);
+    v8 = (uint32_t *)gll_operator_new(8u, "../../../../../lib/grapher/inc/grapher/Core/Any.h", 104);
     *v8 = (uint32_t)(uintptr_t)(&off_205C408);
     v8[1] = (uint32_t)(uintptr_t)(&dword_213B814);
     v25 = v8;

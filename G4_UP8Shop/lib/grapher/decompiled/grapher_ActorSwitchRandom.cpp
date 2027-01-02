@@ -175,7 +175,7 @@ int grapher::ActorSwitchRandom::Init(grapher::ActorSwitchRandom::Self *self)
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v28), "Index", (int)(uintptr_t)(&v25) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v27), "Result Index", (int)(uintptr_t)(&v25));
-  v20 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorSwitch.cpp"), 40);
+  v20 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorSwitch.cpp", 40);
   grapher::ActorVariable::Construct(v20, v27, 1, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v43), "Result Index", (int)(uintptr_t)(&v25) + 1);
   grapher::ActorBase::AddProperty(self, 0, &v43, v20, 1, 1, v28, 2);
@@ -199,7 +199,7 @@ int grapher::ActorSwitchRandom::Init(grapher::ActorSwitchRandom::Self *self)
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v30), "Index", (int)(uintptr_t)(v26) + 1);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v29), "Max", (int)(uintptr_t)(&v25) + 3);
-  v21 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorSwitch.cpp"), 41);
+  v21 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorSwitch.cpp", 41);
   grapher::ActorVariable::Construct(v21, v29, 1, 10);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v44), "Max", (int)(uintptr_t)(v26));
   grapher::ActorBase::AddProperty(self, 1, v44, v21, 1, 1, v30, 2);

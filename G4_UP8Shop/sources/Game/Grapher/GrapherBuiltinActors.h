@@ -112,7 +112,7 @@ public:
     static int Init(grapher::ActorSequence::Self *self);
     static void Destroy(grapher::ActorSequence::Self *self);
     static void Destroy_ea13afca0(grapher::ActorSequence::Self *self);
-    template <typename A1, typename A2, typename A3, typename std::enable_if<!(std::is_same<A1, grapher::ActorSequence::Self *>::value && std::is_same<A2, int>::value && std::is_same<A3, grapher::ActorContext::Self *>::value), int>::type = 0> static inline int Event(A1 a1, A2 a2, A3 a3) { return grapher::ActorSequence::Event(g4_arg_cast<grapher::ActorSequence::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<grapher::ActorContext::Self *>(a3)); }
+    template <typename A1, typename A2, typename A3, typename std::enable_if<!(g4_can_pass<A1, grapher::ActorSequence::Self *>::value && g4_can_pass<A2, int>::value && g4_can_pass<A3, grapher::ActorContext::Self *>::value), int>::type = 0> static inline int Event(A1 a1, A2 a2, A3 a3) { return grapher::ActorSequence::Event(g4_arg_cast<grapher::ActorSequence::Self *>(a1), g4_arg_cast<int>(a2), g4_arg_cast<grapher::ActorContext::Self *>(a3)); }
     template <typename A1, typename std::enable_if<!((g4_can_pass<A1, grapher::ActorSequence::Self *>::value)), int>::type = 0> static inline int Init(A1 a1) { return grapher::ActorSequence::Init(g4_arg_cast<grapher::ActorSequence::Self *>(a1)); }
 };
 

@@ -59,7 +59,7 @@ int gameswf::FlashFX::updateCursor(gameswf::FlashFX::Self *self, Cursor *a2, int
           (gameswf::ASValue::Self *)&v6,
           2u);
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v5);
-        gameswf::CharacterHandle::Destroy((gameswf::Self **)v9);
+        gameswf::CharacterHandle::Destroy((gameswf::CharacterHandle::Self *)v9);
         gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)v8);
         return gameswf::ASValue::dropRefs((gameswf::ASValue::Self *)&v6);
       }

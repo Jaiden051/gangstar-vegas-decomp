@@ -5992,7 +5992,7 @@ void * BUF_memdup(void *src, size_t n)
 // Function: BUF_strlcpy  (binary VA: 0x1995120)
 // Original: BUF_strlcpy
 // ----------------------------------------------------------------------------
-int BUF_strlcpy(char *a1, char *a2, unsigned int a3)
+int BUF_strlcpy(char *a1, const char *a2, unsigned int a3)
 {
   unsigned int v3;
   const char *s;
@@ -6035,7 +6035,7 @@ int BUF_strlcpy(char *a1, char *a2, unsigned int a3)
 // Function: BUF_strndup  (binary VA: 0x19951a0)
 // Original: BUF_strndup
 // ----------------------------------------------------------------------------
-char * BUF_strndup(char *a1, int a2)
+char * BUF_strndup(const char *a1, int a2)
 {
   char *v2;
   char *v3;
@@ -6057,7 +6057,7 @@ char * BUF_strndup(char *a1, int a2)
 // Function: BUF_strdup  (binary VA: 0x1995250)
 // Original: BUF_strdup
 // ----------------------------------------------------------------------------
-char * BUF_strdup(char *s)
+char * BUF_strdup(const char *s)
 {
   char *result;
   size_t v2;
@@ -16908,7 +16908,7 @@ int sub_19B2E90(uint32_t *a1, int a2, int a3, int a4)
   {
     return 1;
   }
-  ERR_put_error(6, 133, 143, (int)(uintptr_t)(&unk_1B15112), 0);
+  ERR_put_error(6, 133, 143, &unk_1B15112, 0);
   return 0;
 }
 
@@ -17701,7 +17701,7 @@ int sub_19B4290(int a1, int a2)
 {
   if ( (int)Camellia_set_key(a2, 8 * *(uint32_t *)(a1 + 88), *(uint32_t *)(a1 + 96)) >= 0 )
     return 1;
-  ERR_put_error(6, 159, 157, (int)(uintptr_t)(&unk_1B15112), 0);
+  ERR_put_error(6, 159, 157, &unk_1B15112, 0);
   return 0;
 }
 
@@ -18745,7 +18745,7 @@ int sub_19B5E40(int a1, int a2)
         break;
       default:
         v2 = -1;
-        ERR_put_error(6, 109, 108, (int)(uintptr_t)(&unk_1B15112), 0);
+        ERR_put_error(6, 109, 108, &unk_1B15112, 0);
         return v2;
     }
     if ( v2 > 0 )
@@ -19591,7 +19591,7 @@ bool sub_19B9510(int a1, uint32_t *a2, uint32_t *a3, uint32_t *a4, int a5, int a
     if ( (int)EVP_PKEY_get_default_digest_nid(a5, v22) <= 0
       || (v21 = (int)(uintptr_t)(OBJ_nid2sn(v22[0])), (digestbyname = (uint32_t *)EVP_get_digestbyname(v21)) == nullptr) )
     {
-      ERR_put_error(6, 161, 158, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(6, 161, 158, &unk_1B15112, 0);
       return false;
     }
   }
@@ -19749,7 +19749,7 @@ LABEL_11:
     }
     else
     {
-      ERR_put_error(6, 158, 156, (int)(uintptr_t)(&unk_1B15112), 0);
+      ERR_put_error(6, 158, 156, &unk_1B15112, 0);
       return 0;
     }
     return result;

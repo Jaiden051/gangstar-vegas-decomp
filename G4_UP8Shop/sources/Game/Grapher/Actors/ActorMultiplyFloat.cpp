@@ -15,7 +15,7 @@ grapher::ActorMultiplyFloat::Self * ActorMultiplyFloat::CreateInstance(unsigned 
   {
     v3 = (grapher::ActorMultiplyFloat::Self *)gll_operator_new(
                                           0x34u,
-                                          (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
+                                          "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h",
                                           30);
     grapher::ActorMultiplyFloat::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
@@ -31,7 +31,7 @@ grapher::ActorMultiplyFloat::Self * ActorMultiplyFloat::CreateInstance(unsigned 
   {
     v3 = (grapher::ActorMultiplyFloat::Self *)gll_operator_new(
                                           0x34u,
-                                          (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"),
+                                          "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h",
                                           43);
     grapher::ActorMultiplyFloat::Construct(v3, a1);
   }

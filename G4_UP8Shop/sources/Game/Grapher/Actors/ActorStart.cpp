@@ -13,7 +13,7 @@ grapher::ActorStart::Self * ActorStart::CreateInstance(unsigned int a1, int a2, 
 
   if ( a1 == -1 )
   {
-    v3 = (grapher::ActorStart::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 30);
+    v3 = (grapher::ActorStart::Self *)gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 30);
     grapher::ActorStart::Construct(v3, 0xFFFFFFFF);
     if ( v3 != nullptr )
     {
@@ -26,7 +26,7 @@ grapher::ActorStart::Self * ActorStart::CreateInstance(unsigned int a1, int a2, 
   }
   else
   {
-    v3 = (grapher::ActorStart::Self *)gll_operator_new(0x34u, (int)(uintptr_t)("../../../../../lib/grapher/inc/grapher/Core/ActorManager.h"), 43);
+    v3 = (grapher::ActorStart::Self *)gll_operator_new(0x34u, "../../../../../lib/grapher/inc/grapher/Core/ActorManager.h", 43);
     grapher::ActorStart::Construct(v3, a1);
   }
   return v3;

@@ -95,7 +95,7 @@ int grapher::ActorSetterCst::Init(grapher::ActorSetterCst::Self *self)
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v17), (char *)&unk_1B15112, (int)(uintptr_t)(&v14) + 3);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v16), "Value", (int)(uintptr_t)(&v14) + 1);
-  v11 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorSetter.cpp"), 67);
+  v11 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorSetter.cpp", 67);
   grapher::ActorVariable::Construct(v11, v16, 11, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(&v23), "Value", (int)(uintptr_t)(&v14) + 2);
   grapher::ActorBase::AddProperty(self, 0, &v23, v11, 1, 1, v17, 1);
@@ -119,7 +119,7 @@ int grapher::ActorSetterCst::Init(grapher::ActorSetterCst::Self *self)
   }
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v19), "Variable to set", (int)(uintptr_t)(&v15) + 2);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v18), "Target", (int)(uintptr_t)(&v15));
-  v12 = (void *)gll_operator_new(0x10u, (int)(uintptr_t)("F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorSetter.cpp"), 68);
+  v12 = (void *)gll_operator_new(0x10u, "F:/G4/G4_UP8Shop/lib/grapher/src/Actors/ActorSetter.cpp", 68);
   grapher::ActorVariable::Construct(v12, v18, 11, 0);
   g4_std::string::construct_from_cstr((int)(uintptr_t)(v24), "Target", (int)(uintptr_t)(&v15) + 1);
   grapher::ActorBase::AddProperty(self, 1, v24, v12, 1, 1, v19, 2);

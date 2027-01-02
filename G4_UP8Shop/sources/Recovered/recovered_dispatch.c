@@ -64,7 +64,7 @@ extern char g4sym_195fcc0[] __asm__("_Z19_emutls_get_addressPj");
 extern char g4sym_1a6bfa0[] __asm__("_Z22Curl_multi_canPipelinei");
 extern char g4sym_1a7d9c0[] __asm__("_ZN10hkJobQueue10getNextJobEP15pthread_mutex_tii");
 extern char g4sym_4ebe40[] __asm__("_Z10sub_4EBE40i");
-extern char g4sym_5459c0[] __asm__("_Z10sub_5459C0PVi");
+extern char g4sym_5459c0[] __asm__("_Z10sub_5459C0PVv");
 extern char g4sym_8b1b00[] __asm__("_Z10sub_8B1B00PVi");
 extern char g4sym_c81ae0[] __asm__("_ZN3glf6Thread20AddStartExitHandlersEPFvPvES3_S1_");
 extern char g4sym_cd0b80[] __asm__("_ZN6glitch6thread11this_thread6uninitEv");
